@@ -30,6 +30,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Util.Attributes;
@@ -342,29 +343,32 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </summary>
         /// <param name="itemSchemeObject">The dataStructureObject.</param>
         /// <param name="includeFinalProperties">if set to <c>true</c> [include final properties].</param>
+        /// <param name="name"></param>
+        /// <param name=""></param>
+        /// <param name="diff"></param>
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
         protected internal bool DeepEqualsInternal(
             IItemSchemeObject<TItem> itemSchemeObject, 
-            bool includeFinalProperties)
+            bool includeFinalProperties,string name, IDiffReport diff)
         {
             if (itemSchemeObject == null)
             {
                 return false;
             }
-
-            if (!this.Equivalent(itemSchemeObject.Items, this.Items, includeFinalProperties))
+            bool returnVal = true;
+            if (!this.Equivalent(itemSchemeObject.Items, this.Items, includeFinalProperties,name,diff))
             {
-                return false;
+                returnVal = false;
             }
 
-            if (this._isPartial != itemSchemeObject.Partial)
+            if (!this.Equivalent(this._isPartial,itemSchemeObject.Partial,"IsPartial",diff))
             {
-                return false;
+                returnVal = false;
             }
 
-            return this.DeepEqualsMaintainable(itemSchemeObject, includeFinalProperties);
+            return this.DeepEqualsMaintainable(itemSchemeObject, includeFinalProperties,diff) && returnVal;
         }
 
         /// <summary>

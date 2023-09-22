@@ -29,6 +29,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
@@ -37,6 +38,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Util.Attributes;
     using Org.Sdmxsource.Util.Extensions;
     using Org.Sdmxsource.Util.Reflect;
+    using YourNamespace;
 
     /// <summary>
     ///     The sdmx object core.
@@ -249,6 +251,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
+        /// Gets the bean key.
+        /// </summary>
+        public virtual string BeanKey => null;
+
+        /// <summary>
         ///     The create tertiary.
         /// </summary>
         /// <param name="isSet">
@@ -281,9 +288,368 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </exception>
         public virtual bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            throw new SdmxNotImplementedException("Deep Equals on " + this);
+            if (this == sdmxObject)
+            {
+                //Early Out
+                return true;
+            }
+            return this.DeepEquals(sdmxObject, includeFinalProperties, null);
         }
 
+        /// <summary>
+        /// Deeps the equals.
+        /// </summary>
+        /// <param name="sdmxObject">The sdmx object.</param>
+        /// <param name="includeFinalProperties">If true, include final properties.</param>
+        /// <param name="diffReport">The diff report.</param>
+        /// <returns>A bool.</returns>
+        public virtual bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties, IDiffReport diffReport)
+        {
+            return false;
+        }
+
+        /// <summary>
+        /// Equivalents the.
+        /// </summary>
+        /// <param name="list1">The list1.</param>
+        /// <param name="list2">The list2.</param>
+        /// <param name="includeFinalProperties">If true, include final properties.</param>
+        /// <param name="property">The property.</param>
+        /// <param name="diffReport">The diff report.</param>
+        /// <returns>A bool.</returns>
+        protected bool Equivalent<T>(ICollection<T> list1, ICollection<T> list2, bool includeFinalProperties, string property, IDiffReport diffReport)
+            where T : ISdmxObject 
+        {
+            Dictionary<string, T> sourceByKey = new Dictionary<string, T>();
+            List<T> keylessSource = new List<T>();
+
+            foreach (T sourceBean in list1)
+            {
+                if (sourceBean.BeanKey == null)
+                {
+                    keylessSource.Add(sourceBean);
+                }
+                else
+                {
+                    sourceByKey.Add(sourceBean.BeanKey,sourceBean);
+                }
+            }
+
+            Dictionary<string, T> targetByKey = new Dictionary<string, T>();
+            List<T> keylessTarget = new List<T>();
+
+            foreach (T targetBean in list2)
+            {
+                if (targetBean.BeanKey == null)
+                {
+                    keylessTarget.Add(targetBean);
+                }
+                else
+                {
+                    targetByKey.Add(targetBean.BeanKey,targetBean);
+                }
+            }
+
+            bool returnVal = true;
+
+            foreach (string key in sourceByKey.Keys)
+            {
+                T sourceBean = sourceByKey[key];
+                T targetBean;
+
+                if (targetByKey.TryGetValue(key, out targetBean))
+                {
+                    targetByKey.Remove(key);
+
+                    if (!sourceBean.DeepEquals(targetBean, includeFinalProperties, diffReport))
+                    {
+                        if (diffReport == null)
+                        {
+                            return false;
+                        }
+                        returnVal = false;
+                    }
+                }
+                else
+                {
+                    if (diffReport == null)
+                    {
+                        return false;
+                    }
+                    returnVal = false;
+                    diffReport.AddDiff(sourceBean, property, sourceBean, null);
+                }
+            }
+
+            // Loop left over targets, with no source
+            foreach (string key in targetByKey.Keys)
+            {
+                T targetBean = targetByKey[key];
+
+                if (diffReport == null)
+                {
+                    return false;
+                }
+                returnVal = false;
+                diffReport.AddDiff(targetBean, property, null, targetBean);
+            }
+
+            for (int i = 0; i < keylessSource.Count; i++)
+            {
+                T sourceBean = keylessSource[i];
+                T targetBean = i < keylessTarget.Count ? keylessTarget[i] : default(T);
+
+                if (targetBean == null)
+                {
+                    if (diffReport == null)
+                    {
+                        return false;
+                    }
+                    returnVal = false;
+                    diffReport.AddDiff(sourceBean, property, sourceBean, null);
+                }
+                else if (!sourceBean.DeepEquals(targetBean, includeFinalProperties))
+                {
+                    if (diffReport == null)
+                    {
+                        return false;
+                    }
+                    diffReport.AddDiff(sourceBean, property, sourceBean, null);
+                    returnVal = false;
+                }
+            }
+
+            for (int i = keylessSource.Count; i < keylessTarget.Count; i++)
+            {
+                T targetBean = keylessTarget[i];
+
+                if (diffReport == null)
+                {
+                    return false;
+                }
+                returnVal = false;
+                diffReport.AddDiff(targetBean, property, null, targetBean);
+            }
+
+            return returnVal;
+        }
+
+        protected bool Equivalent(ISdmxObject bean1, ISdmxObject bean2, bool includeFinalProperties, IDiffReport diffReport)
+        {
+            if (bean1 == null)
+            {
+                bool equivalent = bean2 == null;
+                if (!equivalent && diffReport != null)
+                {
+                    diffReport.AddDiff(bean2, bean2.StructureType.ToString(), bean1, bean2);
+                }
+                return equivalent;
+            }
+
+            if (bean2 == null)
+            {
+                bool equivalent = bean1 == null;
+                if (!equivalent && diffReport != null)
+                {
+                    diffReport.AddDiff(bean1, bean1.StructureType.ToString(), bean1, bean2);
+                }
+                return equivalent;
+            }
+
+            return bean1.DeepEquals(bean2, includeFinalProperties);
+        }
+
+        protected bool Equivalent(List<ICrossReference> sourceRef, List<ICrossReference> targetRef, IDiffReport diffReport)
+        {
+            Dictionary<string, ICrossReference> sourceUrnMap = ToMap(sourceRef);
+            Dictionary<string, ICrossReference> targetUrnMap = ToMap(targetRef);
+            HashSet<string> sourceKeys = new HashSet<string>(sourceUrnMap.Keys);
+
+            var sourceExcept = sourceUrnMap.Keys.Except(targetUrnMap.Keys);
+            var targetExcept = targetUrnMap.Keys.Except(sourceKeys);
+
+            bool equivalent = sourceExcept.Count() == 0 && targetExcept.Count() == 0;
+
+            if (diffReport != null)
+            {
+                foreach (string key in sourceExcept)
+                {
+                    ICrossReference refBean = sourceUrnMap[key];
+                    diffReport.AddDiff(refBean.ReferencedFrom.GetParent<IIdentifiableObject>(true), refBean.TargetReference.GetType() + " Reference", FormatRef(refBean), null);
+                }
+
+                foreach (string key in targetExcept)
+                {
+                    ICrossReference refBean = targetUrnMap[key];
+                    diffReport.AddDiff(refBean.ReferencedFrom.GetParent<IIdentifiableObject>(true), refBean.TargetReference.GetType() + " Reference", null, FormatRef(refBean));
+                }
+            }
+
+            return equivalent;
+        }
+
+        /// <summary>
+        /// Tos the map.
+        /// </summary>
+        /// <param name="refList">The ref list.</param>
+        /// <returns>A Dictionary.</returns>
+        private Dictionary<string, ICrossReference> ToMap(List<ICrossReference> refList)
+        {
+            return refList.ToDictionary(xsRef => xsRef.TargetUrn.ToString(), xsRef => xsRef);
+        }
+
+        /// <summary>
+        /// Formats the ref.
+        /// </summary>
+        /// <param name="refBean">The ref bean.</param>
+        /// <returns>A string.</returns>
+        private string FormatRef(ICrossReference refBean)
+        {
+            if (refBean == null)
+            {
+                return null;
+            }
+
+            string[] parts = refBean.TargetUrn.ToString().Split('=');
+            if (parts.Length > 1)
+            {
+                return parts[1];
+            }
+            else
+            {
+                return null; // Handle the case where split('=') does not produce at least two parts
+            }
+        }
+
+        protected bool Equivalent(object o1, object o2, string property, IDiffReport diffReport)
+        {
+            if (!ObjectUtil.Equivalent(o1, o2))
+            {
+                if (diffReport != null)
+                {
+                    diffReport.AddDiff(this, property, o1, o2);
+                }
+                return false;
+            }
+            return true;
+        }
+
+        /// <summary>
+        /// Equivalents the map.
+        /// </summary>
+        /// <param name="bean">The bean.</param>
+        /// <param name="source">The source.</param>
+        /// <param name="target">The target.</param>
+        /// <param name="property">The property.</param>
+        /// <param name="diffReport">The diff report.</param>
+        /// <returns>A bool.</returns>
+        protected bool EquivalentMap(ISdmxObject bean, IDictionary<object, object> source, IDictionary<object, object> target, string property, IDiffReport diffReport)
+        {
+            bool equivalentCollection = EquivalentCollection(bean, source.Keys, target.Keys, property, diffReport);
+            if (!equivalentCollection && diffReport == null)
+            {
+                return false;
+            }
+            foreach (object sourceKey in source.Keys)
+            {
+                object targetVal;
+                if (target.TryGetValue(sourceKey, out targetVal))
+                {
+                    object sourceVal = source[sourceKey];
+                    if (!Equivalent(sourceVal, targetVal, property, diffReport))
+                    {
+                        equivalentCollection = false;
+                    }
+                }
+            }
+            return equivalentCollection;
+        }
+
+        protected bool Equivalent(ICrossReference sourceRef, ICrossReference targetRef, IDiffReport diffReport)
+        {
+            if (sourceRef == null && targetRef == null)
+            {
+                return true;
+            }
+
+            string structureRef = sourceRef != null ? sourceRef.TargetReference.ToString() : targetRef.TargetReference.ToString();
+            structureRef += " Reference";
+
+            if (sourceRef == null)
+            {
+                if (diffReport != null)
+                {
+                    diffReport.AddDiff(targetRef.ReferencedFrom.GetParent<IIdentifiableObject>(true), structureRef, sourceRef, FormatRef(targetRef));
+                }
+                return false;
+            }
+
+            if (targetRef == null)
+            {
+                if (diffReport != null)
+                {
+                    diffReport.AddDiff(sourceRef.ReferencedFrom.GetParent<IIdentifiableObject>(true), structureRef, FormatRef(sourceRef), targetRef);
+                }
+                return false;
+            }
+
+            if (!targetRef.TargetUrn.Equals(sourceRef.TargetUrn))
+            {
+                if (diffReport != null)
+                {
+                    diffReport.AddDiff(sourceRef.ReferencedFrom.GetParent<IIdentifiableObject>(true), structureRef, FormatRef(sourceRef), FormatRef(targetRef));
+                }
+                return false;
+            }
+
+            return true;
+        }
+
+        /// <summary>
+        /// Sames the order.
+        /// </summary>
+        /// <param name="list1">The list1.</param>
+        /// <param name="list2">The list2.</param>
+        /// <param name="property">The property.</param>
+        /// <param name="diffReport">The diff report.</param>
+        /// <returns>A bool.</returns>
+        protected bool SameOrder(List<ISdmxObject> list1, List<ISdmxObject> list2, string property, IDiffReport diffReport)
+        {
+            // Iterate through each element in the lists and check if they are equal
+            for (int i = 0; i < list1.Count; i++)
+            {
+                if (!list1[i].Equals(list2[i]))
+                {
+                    if (diffReport == null)
+                    {
+                        return false;
+                    }
+                    else
+                    {
+                        // Only report a single element; otherwise, a long list may report an unmanageable number of differences
+                        diffReport.AddDiff(this, property + " Order", list1[i].BeanKey, list2[i].BeanKey);
+                        break;
+                    }
+                }
+            }
+            return true;
+        }
+
+        /// <summary>
+        /// Deeps the equals internal.
+        /// </summary>
+        /// <param name="bean">The bean.</param>
+        /// <param name="includeFinalProperties">If true, include final properties.</param>
+        /// <param name="diffReport">The diff report.</param>
+        /// <returns>A bool.</returns>
+        protected bool DeepEqualsInternal(ISdmxObject bean, bool includeFinalProperties, IDiffReport diffReport)
+        {
+            if (bean.StructureType == this.StructureType)
+            {
+                return true;
+            }
+            return false;
+        }
         /// <summary>
         ///    Get the composites
         /// </summary>
@@ -387,28 +753,33 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="c1"></param>
         /// <param name="c2"></param>
         /// <param name="property">To be used when diff report</param>
+        /// <param name="diffReport"></param>
         /// <returns></returns>
         // TODO does this need to be public ?
-        public static bool EquivalentCollection<T>(ISdmxObject bean, ICollection<T> c1, ICollection<T> c2, string property)
+        public static bool EquivalentCollection<T>(ISdmxObject bean, ICollection<T> c1, ICollection<T> c2, string property, IDiffReport diffReport)
         {
             bool equivalent = true;
             if (ObjectUtil.ValidCollection(c1) && !ObjectUtil.ValidCollection(c2))
             {
                 equivalent = false;
-                /*if(diffReport != null) {
-                    foreach(Object currentSource in c1) {
+                if (diffReport != null)
+                {
+                    foreach (Object currentSource in c1)
+                    {
                         diffReport.AddDiff(bean, property, currentSource, null);
                     }
-                }*/
+                }
             }
             else if (!ObjectUtil.ValidCollection(c1) && ObjectUtil.ValidCollection(c2))
             {
                 equivalent = false;
-                /*if(diffReport != null) {
-                    foreach(Object currentSource in c2) {
+                if (diffReport != null)
+                {
+                    foreach (Object currentSource in c2)
+                    {
                         diffReport.AddDiff(bean, property, currentSource, null);
                     }
-                }*/
+                }
             }
             else
             {
@@ -418,14 +789,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 source.ExceptWith(target);
                 target.ExceptWith(c1);
                 equivalent = source.Count == 0 && target.Count == 0;
-                /*if(diffReport != null) {
-                    foreach(Object currentSource in source) {
+                if (diffReport != null)
+                {
+                    foreach (Object currentSource in source)
+                    {
                         diffReport.AddDiff(bean, property, currentSource, null);
                     }
-                    foreach(Object currentTarget in target) {
+                    foreach (Object currentTarget in target)
+                    {
                         diffReport.AddDiff(bean, property, null, currentTarget);
                     }
-                }*/
+                }
             }
             return equivalent;
         }
@@ -613,6 +987,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
 
             return _supportedLanguages;
+        }
+
+        /// <inheritdoc/>
+        public override string ToString()
+        {
+            return this.BeanKey;
         }
     }
 }

@@ -32,6 +32,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Util.Date;
@@ -701,58 +702,59 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///     <see cref="ServiceUrl" />
         ///     and <see cref="StructureUrl" />. Otherwise those are ignored.
         /// </param>
+        /// <param name="diffReport"></param>
         /// <returns>
         ///     True if the <paramref name="maintainableObject" /> deep equals this instance; otherwise false
         /// </returns>
-        protected internal bool DeepEqualsMaintainable(IMaintainableObject maintainableObject, bool includeFinalProperties)
+        protected internal bool DeepEqualsMaintainable(IMaintainableObject maintainableObject, bool includeFinalProperties, IDiffReport diffReport)
         {
             if (maintainableObject == null)
             {
                 return false;
             }
-
+            var retValue = true;
             if (includeFinalProperties)
             {
-                if (!ObjectUtil.Equivalent(this._startDate, maintainableObject.StartDate))
+                if (!this.Equivalent(this._startDate, maintainableObject.StartDate,"startDate",diffReport))
                 {
-                    return false;
+                    retValue = false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._endDate, maintainableObject.EndDate))
+                if (!this.Equivalent(this._endDate, maintainableObject.EndDate, "endDate", diffReport))
                 {
-                    return false;
+                    retValue = false;
                 }
 
                 if (
-                    !ObjectUtil.Equivalent(
+                    !this.Equivalent(
                         this._isExternalReference.IsTrue, 
-                        maintainableObject.IsExternalReference.IsTrue))
+                        maintainableObject.IsExternalReference.IsTrue,"externalReference",diffReport))
                 {
-                    return false;
+                    retValue = false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._serviceUrl, maintainableObject.ServiceUrl))
+                if (!this.Equivalent(this._serviceUrl, maintainableObject.ServiceUrl,"serviceUrl",diffReport))
                 {
-                    return false;
+                    retValue = false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._structureUrl, maintainableObject.StructureUrl))
+                if (!this.Equivalent(this._structureUrl, maintainableObject.StructureUrl, "structureUrl", diffReport))
                 {
-                    return false;
+                    retValue = false;
                 }
             }
 
-            if (!ObjectUtil.Equivalent(this._agencyId, maintainableObject.AgencyId))
+            if (!this.Equivalent(this._agencyId, maintainableObject.AgencyId, "agencyId", diffReport))
             {
-                return false;
+                retValue = false;
             }
 
-            if (!ObjectUtil.Equivalent(this._isFinal.IsTrue, maintainableObject.IsFinal.IsTrue))
+            if (!this.Equivalent(this._isFinal.IsTrue, maintainableObject.IsFinal.IsTrue,"isFinal",diffReport))
             {
-                return false;
+                retValue = false;
             }
 
-            return this.DeepEqualsNameable(maintainableObject, includeFinalProperties);
+            return this.DeepEqualsNameable(maintainableObject, includeFinalProperties) && retValue;
         }
 
         /// <summary>

@@ -32,6 +32,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
@@ -40,6 +41,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Attributes;
     using Org.Sdmxsource.Util.Extensions;
+    using YourNamespace;
 
     /// <summary>
     ///     The identifiable core.
@@ -494,10 +496,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
 
             // TOOD change to use DiffReport when implemented in .NET
-            if (!EquivalentCollection(this, this._links, identifiableObject.Links, "links") )
-            {
-                return false;
-            }
+            //if (!EquivalentCollection(this, this._links, identifiableObject.Links, "links",diffReport))
+            //{
+            //    return false;
+            //}
 
             if (!ObjectUtil.Equivalent(this.Urn, identifiableObject.Urn))
             {

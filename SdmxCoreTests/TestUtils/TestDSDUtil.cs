@@ -177,8 +177,9 @@ namespace SdmxCoreTests.TestUtils
             // Assuming this is used to test if we can use a SDMX 2.x DSD in 3.0.0 formats ?
             if (pm)
             {
-                dsdMutable.PrimaryMeasure = new PrimaryMeasureMutableCore();
-                dsdMutable.MeasureList.PrimaryMeasure.ConceptRef = CreateConceptReference("OBS_VALUE");
+                //dsdMutable.PrimaryMeasure = new PrimaryMeasureMutableCore();
+                dsdMutable.AddMeasure(new MeasureMutableCore() { ConceptRef = CreateConceptReference("OBS_VALUE") });
+                //dsdMutable.MeasureList[0].ConceptRef = CreateConceptReference("OBS_VALUE");
             }
             if (time)
             {

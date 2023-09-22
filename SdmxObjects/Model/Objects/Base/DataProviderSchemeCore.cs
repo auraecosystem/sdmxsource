@@ -32,6 +32,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
@@ -231,10 +232,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </summary>
         /// <param name="sdmxObject">The agencyScheme.</param>
         /// <param name="includeFinalProperties">The include final properties flag.</param>
+        /// <param name="diff"></param>
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties, IDiffReport diff)
         {
             if (sdmxObject == null)
             {
@@ -243,7 +245,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             if (sdmxObject.StructureType == this.StructureType)
             {
-                return this.DeepEqualsInternal((IDataProviderScheme)sdmxObject, includeFinalProperties);
+                return this.DeepEqualsInternal((IDataProviderScheme)sdmxObject, includeFinalProperties, "Data Provider", diff);
             }
 
             return false;

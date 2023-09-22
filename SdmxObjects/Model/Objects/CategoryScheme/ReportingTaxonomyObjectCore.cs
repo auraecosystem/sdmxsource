@@ -30,6 +30,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
@@ -263,10 +264,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         ///     The agencyScheme.
         /// </param>
         /// <param name="includeFinalProperties">The include final properties flag.</param>
+        /// <param name="diff"></param>
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties, IDiffReport diff)
         {
             if (sdmxObject == null)
             {
@@ -275,7 +277,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
 
             if (sdmxObject.StructureType == this.StructureType)
             {
-                return this.DeepEqualsInternal((IReportingTaxonomyObject)sdmxObject, includeFinalProperties);
+                return this.DeepEqualsInternal((IReportingTaxonomyObject)sdmxObject, includeFinalProperties, diff);
             }
 
             return false;

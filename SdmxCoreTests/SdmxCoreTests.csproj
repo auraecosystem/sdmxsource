@@ -20,6 +20,7 @@
     <ProjectReference Include="..\SdmxAPI\SdmxAPI.csproj" />
     <ProjectReference Include="..\SdmxCore\SdmxCore.csproj" />
     <ProjectReference Include="..\SdmxObjects\SdmxObjects.csproj" />
+    <ProjectReference Include="..\SdmxStructureRetrieval\SdmxStructureRetrieval.csproj" />
     <ProjectReference Include="..\TestUtils\TestUtils.csproj" />
   </ItemGroup>
 

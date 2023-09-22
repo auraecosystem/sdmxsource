@@ -31,6 +31,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ConceptScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
@@ -40,6 +41,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Extensions;
+    using YourNamespace;
 
     /// <summary>
     ///     The concept core.
@@ -345,10 +347,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         ///     The sdmxObject.
         /// </param>
         /// <param name="includeFinalProperties">The include final properties flag.</param>
+        /// <param name="diff"></param>
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties,IDiffReport diff)
         {
             if (sdmxObject == null)
             {
@@ -358,27 +361,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IConceptObject)sdmxObject;
-                if (!ObjectUtil.Equivalent(this._parentConcept, that.ParentConcept))
+                bool returnVal = true;
+                if (!base.Equivalent(this._parentConcept, that.ParentConcept, "Parent Concept", diff))
                 {
-                    return false;
+                    returnVal = false;
+                }
+                
+
+                if (!base.Equivalent(this._parentAgency, that.ParentAgency, "Parent Agency", diff))
+                {
+                    returnVal = false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._parentAgency, that.ParentAgency))
+                if (!base.Equivalent(this._isoConceptReference, that.IsoConceptReference, "ISO Concept Reference", diff))
                 {
-                    return false;
+                    returnVal = false;
                 }
 
-                if (!this.Equivalent(this._isoConceptReference, that.IsoConceptReference))
+                if (!base.Equivalent(this._coreRepresentation, that.Representation, includeFinalProperties,diff))
                 {
-                    return false;
+                    returnVal = false;
                 }
 
-                if (!this.Equivalent(this._coreRepresentation, that.Representation, includeFinalProperties))
-                {
-                    return false;
-                }
-
-                return this.DeepEqualsNameable(that, includeFinalProperties);
+                return this.DeepEqualsNameable(that, includeFinalProperties) && returnVal;
             }
 
             return false;

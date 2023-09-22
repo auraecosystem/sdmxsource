@@ -32,6 +32,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
@@ -267,10 +268,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///     The sdmxObject.
         /// </param>
         /// <param name="includeFinalProperties">The include final properties flag.</param>
+        /// <param name="diff"></param>
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties,IDiffReport diff)
         {
             if (sdmxObject != null && sdmxObject.StructureType == this.StructureType)
             {
@@ -279,8 +281,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 {
                     return false;
                 }
-
-                return this.DeepEqualsMaintainable(that, includeFinalProperties);
+                bool returnVal = true;
+                if (!base.Equivalent(this._keyFamilyRef, that.DataStructureRef, diff))
+                {
+                    returnVal = false;
+                }
+                return base.DeepEqualsInternal(that, includeFinalProperties, diff) && returnVal;
             }
 
             return false;

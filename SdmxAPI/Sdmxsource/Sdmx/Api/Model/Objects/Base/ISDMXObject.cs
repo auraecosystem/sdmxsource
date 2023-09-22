@@ -29,6 +29,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
     #endregion
@@ -86,6 +87,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         /// </returns>
         bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties);
 
+
+        /// <summary>
+        /// Same as deepEquals but also populates the diffReport with differences, if diffReport is not null.
+        /// </summary>
+        /// <param name="sdmxObject">The sdmx object.</param>
+        /// <param name="includeFinalProperties">If true, include final properties.</param>
+        /// <param name="report">The report.</param>
+        /// <returns>A bool.</returns>
+        bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties,IDiffReport report);
         /// <summary>
         ///     Gets any composites of this SdmxObject of the given type
         /// </summary>
@@ -124,5 +134,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         // Note not a property to avoid serialization
         // Note in Java it is a Set not a List but there is no support for IReadOnlySet in .NET Standard 2.0 , it was introduced in .NET 5
         IReadOnlyList<string> GetSupportedLanguages();
+        /// <summary>
+        /// A SDMXBean has an optional key, this can be used for sorting and comparing.  For example a key for an Identifiable structure will be the URN
+        /// the key for a TextType will be the locale, the key allows Beans to be compared without having to know their underlying type.
+        /// This method may return null    
+        /// </summary>
+        /// <returns></returns>
+        String BeanKey { get; }
     }
 }

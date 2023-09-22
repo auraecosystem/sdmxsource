@@ -26,7 +26,6 @@ namespace SdmxCore.IO.Sdmx.Format.Json.Constant
 {
     using System;
     using System.Collections.Generic;
-    using Io.Sdmx.Api.Sdmx.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants;
 
     public enum JsonSchemaEnumType

@@ -34,6 +34,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -738,10 +739,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///     The agencyScheme.
         /// </param>
         /// <param name="includeFinalProperties">The include final properties flag.</param>
+        /// <param name="diffReport"></param>
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties,IDiffReport diffReport)
         {
             if (sdmxObject == null)
             {
@@ -750,33 +752,34 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
             if (sdmxObject.StructureType == this.StructureType)
             {
+                bool returnVal = true;
                 var that = (IDataStructureObject)sdmxObject;
-                if (!this.Equivalent(this._groups, that.Groups, includeFinalProperties))
+                if (!this.Equivalent(this._groups, that.Groups, includeFinalProperties,"Group",diffReport))
                 {
-                    return false;
+                    returnVal = false;
                 }
 
-                if (!this.Equivalent(this._dimensionList, that.DimensionList, includeFinalProperties))
+                if (!this.Equivalent(this._dimensionList, that.DimensionList, includeFinalProperties, diffReport))
                 {
-                    return false;
+                    returnVal = false;
                 }
 
-                if (!this.Equivalent(this._attributeList, that.AttributeList, includeFinalProperties))
+                if (!this.Equivalent(this._attributeList, that.AttributeList, includeFinalProperties, diffReport))
                 {
-                    return false;
+                    returnVal = false;
                 }
 
-                if (!this.Equivalent(this._measureList, that.MeasureList, includeFinalProperties))
+                if (!this.Equivalent(this._measureList, that.MeasureList, includeFinalProperties, diffReport))
                 {
-                    return false;
+                    returnVal = false;
                 }
 
-                if (!this.Equivalent(this._metadataStructure, that.MetadataStructure))
+                if (!this.Equivalent(this._metadataStructure, that.MetadataStructure, diffReport))
                 {
-                    return false;
+                    returnVal = false;
                 }
 
-                return this.DeepEqualsMaintainable(that, includeFinalProperties);
+                return this.DeepEqualsMaintainable(that, includeFinalProperties, diffReport) && returnVal;
             }
 
             return false;

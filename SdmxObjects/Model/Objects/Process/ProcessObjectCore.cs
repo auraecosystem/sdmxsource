@@ -31,6 +31,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Process;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
@@ -285,10 +286,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         ///     The agencyScheme.
         /// </param>
         /// <param name="includeFinalProperties">The include final properties flag.</param>
+        /// <param name="diffReport"></param>
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties,IDiffReport diffReport)
         {
             if (sdmxObject == null)
             {
@@ -297,13 +299,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
 
             if (sdmxObject.StructureType == this.StructureType)
             {
+                var retValue = true;
                 var that = (IProcessObject)sdmxObject;
-                if (!this.Equivalent(this._processSteps, that.ProcessSteps, includeFinalProperties))
+                if (!this.Equivalent(this._processSteps, that.ProcessSteps, includeFinalProperties, "ProcessSteps", diffReport))
                 {
-                    return false;
+                    retValue = false;
                 }
 
-                return this.DeepEqualsMaintainable(that, includeFinalProperties);
+                return this.DeepEqualsMaintainable(that, includeFinalProperties,diffReport) && retValue;
             }
 
             return false;
