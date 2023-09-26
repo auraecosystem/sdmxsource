@@ -30,6 +30,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
@@ -360,10 +361,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///     The sdmxObject.
         /// </param>
         /// <param name="includeFinalProperties">The include final properties flag.</param>
+        /// <param name="diff"></param>
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties,IDiffReport diff)
         {
             if (sdmxObject == null)
             {
@@ -373,48 +375,55 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IRepresentation)sdmxObject;
-
-                if (!this.Equivalent(this._representation, that.Representation))
+                bool returnVal = true;
+                if (!this.Equivalent(this._representation, that.Representation, "Representation", diff))
                 {
-                    return false;
+                    returnVal = false;
                 }
-                if (!this.Equivalent(this._textFormat, that.TextFormat, includeFinalProperties))
+                if (!this.Equivalent(this._textFormat, that.TextFormat, includeFinalProperties,diff))
                 {
-                    return false;
+                    returnVal = false;
                 }
                 if (!Nullable<int>.Equals(this._minOccurs, that.MinOccurs))
                 {
+                    diff.AddDiff(this, "MinOccurs", this._minOccurs, that.MinOccurs);
                     return false;
                 }
 
+                var maxOccurs = true;
                 if (this._maxOccurs == null)
                 {
                     if (that.MaxOccurs != null)
                     {
-                        return false;
+                        maxOccurs = false;
                     }
                 }
                 else if (that.MaxOccurs == null)
                 {
-                    return false;
+                    maxOccurs = false;
                 }
                 else if (this._maxOccurs.IsUnbounded)
                 {
                     if (!that.MaxOccurs.IsUnbounded)
                     {
-                        return false;
+                        maxOccurs = false;
                     }
                 } 
                 else if (that.MaxOccurs.IsUnbounded)
                 {
-                    return false;
+                    maxOccurs = false;
                 }
                 else if (that.MaxOccurs.Occurrences != this._maxOccurs.Occurrences) 
-                { 
-                    return false;
+                {
+                    maxOccurs = false;
                 }
 
-                return true;
+                if (!maxOccurs)
+                {
+                    diff.AddDiff(this, "MaxOccurs", this._maxOccurs, that.MaxOccurs);
+                }
+
+                return returnVal && maxOccurs; 
             }
 
             return false;

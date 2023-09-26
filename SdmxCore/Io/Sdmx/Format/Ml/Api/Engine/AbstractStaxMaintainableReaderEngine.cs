@@ -28,8 +28,8 @@ namespace SdmxCore.IO.Sdmx.Format.Ml.Api.Engine
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-    using Io.Sdmx.Format.Ml.Api.Engine;
-    using Io.Sdmx.Api.Xml;
+    using global::Io.Sdmx.Format.Ml.Api.Engine;
+    using global::Io.Sdmx.Api.Xml;
 
     public abstract class AbstractStaxMaintainableReaderEngine<T> : IStaxMaintainableReaderEngine<T>
         where T : IMaintainableObject

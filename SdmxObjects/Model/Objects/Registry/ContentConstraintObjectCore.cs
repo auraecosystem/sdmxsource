@@ -34,6 +34,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
+    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
@@ -335,10 +336,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         ///     The sdmxObject.
         /// </param>
         /// <param name="includeFinalProperties">The include final properties flag.</param>
+        /// <param name="diffReport"></param>
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties,IDiffReport diffReport)
         {
             if (sdmxObject == null)
             {
@@ -347,33 +349,34 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             if (sdmxObject.StructureType == this.StructureType)
             {
+                var retValue = true;
                 var that = (IContentConstraintObject)sdmxObject;
-                if (!this.Equivalent(this.IncludedCubeRegion, that.IncludedCubeRegion, includeFinalProperties))
+                if (!this.Equivalent(this.IncludedCubeRegion, that.IncludedCubeRegion, includeFinalProperties, diffReport))
                 {
-                    return false;
+                    retValue = false;
                 }
 
-                if (!this.Equivalent(this.ExcludedCubeRegion, that.ExcludedCubeRegion, includeFinalProperties))
+                if (!this.Equivalent(this.ExcludedCubeRegion, that.ExcludedCubeRegion, includeFinalProperties, diffReport))
                 {
-                    return false;
+                    retValue = false;
                 }
 
-                if (!this.Equivalent(this._referencePeriod, that.ReferencePeriod, includeFinalProperties))
+                if (!this.Equivalent(this._referencePeriod, that.ReferencePeriod, includeFinalProperties,diffReport))
                 {
-                    return false;
+                    retValue = false;
                 }
 
-                if (!this.Equivalent(this._releaseCalendar, that.ReleaseCalendar, includeFinalProperties))
+                if (!this.Equivalent(this._releaseCalendar, that.ReleaseCalendar, includeFinalProperties,diffReport))
                 {
-                    return false;
+                    retValue = false;
                 }
 
                 if (this._isIsDefiningActualDataPresent != that.IsDefiningActualDataPresent)
                 {
-                    return false;
+                    retValue = false;
                 }
 
-                return this.DeepEqualsConstraint(that, includeFinalProperties);
+                return this.DeepEqualsConstraint(that, includeFinalProperties,diffReport) && retValue;
             }
 
             return false;

@@ -116,7 +116,16 @@ namespace SdmxCoreTests.TestInstances
                         if (TextType.Values.Count() - 9 > j - 6)
                         {
                             TextType tt = TextType.Values.ToList()[j - 6];
-                            tf.TextType = tt;
+                            //this is done because we use TextType.ParseString in SdmxJsonRepresentationUtil when parsing and there are elements with the same
+                            //Sdmx3 string but different enum type and values.
+                            //ex:
+                            //{TextEnumType.DateTime,new TextType(TextEnumType.DateTime, true, sdmx21: "DateTime")},
+                            //{TextEnumType.Date,new TextType(TextEnumType.Date, false, sdmx21: "DateTime")},
+                            // in class TextType
+                            //This leads to objects not to be equal and at least
+                            //one test fails AbstractTestReadingConceptScheme.TestMixedRepresentations
+                            var ttw = TextType.ParseString(tt.Sdmx3);
+                            tf.TextType = ttw;
                             rep.TextFormat = tf;
                         }
                         else

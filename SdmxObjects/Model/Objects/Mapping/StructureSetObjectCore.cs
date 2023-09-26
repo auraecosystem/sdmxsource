@@ -31,6 +31,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -412,10 +413,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         ///     The agencyScheme.
         /// </param>
         /// <param name="includeFinalProperties">The include final properties flag.</param>
+        /// <param name="diffReport"></param>
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties, IDiffReport diffReport)
         {
             if (sdmxObject == null)
             {
@@ -424,38 +426,39 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
 
             if (sdmxObject.StructureType == this.StructureType)
             {
+                var retValue = true;
                 var that = (IStructureSetObject)sdmxObject;
-                if (!this.Equivalent(this._relatedStructures, that.RelatedStructures, includeFinalProperties))
+                if (!this.Equivalent(this._relatedStructures, that.RelatedStructures, includeFinalProperties, diffReport))
                 {
-                    return false;
+                    retValue = false;
                 }
 
-                if (!this.Equivalent(this._structureMapList, that.StructureMapList, includeFinalProperties))
+                if (!this.Equivalent(this._structureMapList, that.StructureMapList, includeFinalProperties, "StructureMapList", diffReport))
                 {
-                    return false;
+                    retValue = false;
                 }
 
-                if (!this.Equivalent(this._codelistMapList, that.CodelistMapList, includeFinalProperties))
+                if (!this.Equivalent(this._codelistMapList, that.CodelistMapList, includeFinalProperties, "CodelistMapList", diffReport))
                 {
-                    return false;
+                    retValue = false;
                 }
 
-                if (!this.Equivalent(this._categorySchemeMapList, that.CategorySchemeMapList, includeFinalProperties))
+                if (!this.Equivalent(this._categorySchemeMapList, that.CategorySchemeMapList, includeFinalProperties, "CategorySchemeMapList", diffReport))
                 {
-                    return false;
+                    retValue = false;
                 }
 
-                if (!this.Equivalent(this._conceptSchemeMapList, that.ConceptSchemeMapList, includeFinalProperties))
+                if (!this.Equivalent(this._conceptSchemeMapList, that.ConceptSchemeMapList, includeFinalProperties, "ConceptSchemeMapList", diffReport))
                 {
-                    return false;
+                    retValue = false;
                 }
 
-                if (!this.Equivalent(this._organisationSchemeMapList, that.OrganisationSchemeMapList, includeFinalProperties))
+                if (!this.Equivalent(this._organisationSchemeMapList, that.OrganisationSchemeMapList, includeFinalProperties, "OrganisationSchemeMapList", diffReport))
                 {
-                    return false;
+                    retValue = false;
                 }
 
-                return this.DeepEqualsMaintainable(that, includeFinalProperties);
+                return this.DeepEqualsMaintainable(that, includeFinalProperties,diffReport) && retValue;
             }
 
             return false;
