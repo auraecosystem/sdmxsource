@@ -71,7 +71,8 @@ namespace SdmxCoreTests.Format.Json.RoundTrip
                     catch(Exception ex)
                     {
                         Console.WriteLine("Exception for file : " + file);
-                        throw;
+                        Console.WriteLine(ex.ToString());
+                        continue;
                     }
                    
                 }

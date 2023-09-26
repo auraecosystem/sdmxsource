@@ -41,7 +41,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Attributes;
     using Org.Sdmxsource.Util.Extensions;
-    using YourNamespace;
 
     /// <summary>
     ///     The identifiable core.
