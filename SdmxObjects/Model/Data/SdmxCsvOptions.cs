@@ -3,6 +3,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
     using System.Collections.Generic;
     using System.Text;
 
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+
     /// <summary>
     /// Class for defining Sdmx CSV options
     /// </summary>
@@ -11,7 +13,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <summary>
         /// Use labels in headers, in dimension & attribute columns
         /// </summary>
-        public bool UseLabels { get; set; }
+        public CsvLabels CsvLabels { get; set; } = CsvLabels.GetFromEnum(CsvLabelsEnumType.Id);
 
         /// <summary>
         /// Use normalized time

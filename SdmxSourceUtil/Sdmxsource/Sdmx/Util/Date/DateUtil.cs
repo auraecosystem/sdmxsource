@@ -67,6 +67,23 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <summary>
+        ///     Gets a DateFormat object that can be used to format a date
+        ///     string as a UTC date object.
+        ///     <p />
+        ///     For a String to be successfully formatted as a Date using the
+        ///     returned DateFormat object, it must conform to the ISO8601 Standard Date/Time format in UTC.
+        /// </summary>
+        /// <value> DateFormat object </value>
+        public static string DateTimeFormatZ
+        {
+            get
+            {
+                // ISO8601 Standard Date/Time format
+                return Hourly.SdmxDateTimeFormatZ;
+            }
+        }
+
+        /// <summary>
         ///     Gets the date time string now.
         /// </summary>
         public static string DateTimeStringNow
@@ -351,12 +368,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <param name="dt">
         ///     The dt.
         /// </param>
+        /// <param name="convertToUTC">
+        ///     Convert to UTC.
+        /// </param>
         /// <returns>
         ///     The <see cref="string" />.
         /// </returns>
-        public static string FormatDateUTC(DateTime dt)
+        public static string FormatDateUTC(DateTime dt, bool convertToUTC = true)
         {
-            return dt.ToUniversalTime().ToString(DateTimeFormat, CultureInfo.InvariantCulture) + 'Z';
+            return convertToUTC
+                ? dt.ToUniversalTime().ToString(DateTimeFormatZ, CultureInfo.InvariantCulture) 
+                : dt.ToString(DateTimeFormatZ, CultureInfo.InvariantCulture);
         }
 
         /// <summary>

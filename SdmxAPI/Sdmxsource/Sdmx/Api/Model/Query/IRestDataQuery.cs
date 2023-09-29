@@ -96,5 +96,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         ///     Gets the updated after date to  the data from, or null if undefined
         /// </summary>
         ISdmxDate UpdatedAfter { get; }
+
+        /// <summary>
+        ///     Gets the as of Date, or null if undefined
+        /// </summary>
+        ISdmxDate AsOfDate { get; }
     }
 }

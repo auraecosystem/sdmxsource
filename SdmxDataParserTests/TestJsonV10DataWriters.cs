@@ -982,13 +982,13 @@ namespace SdmxDataParserTests
             {
                 VerifyJObject("\"4\"", result, "data.dataSets[0].observations.0:0:0:0:0:0:0:4[0]");
 
-                VerifyJObject("\"NaN\"", result, "data.dataSets[1].observations.1:0:0:0:0:0:0:6[0]");
+                VerifyJObject("\"NaN\"", result, "data.dataSets[1].observations.0:0:0:0:0:0:0:0[0]");
             }
             else
             {
                 VerifyJObject("\"4\"", result, "data.dataSets[0].series.0:0:0:0:0:0:0.observations.4[0]");
 
-                VerifyJObject("\"NaN\"", result, "data.dataSets[1].series.1:0:0:0:0:0:0.observations.6[0]");
+                VerifyJObject("\"NaN\"", result, "data.dataSets[1].series.0:0:0:0:0:0:0.observations.0[0]");
             }
         }
 

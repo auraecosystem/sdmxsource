@@ -75,6 +75,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
         bool IncludeHistory { get; set; }
 
         /// <summary>
+        /// Gets asOf date (returns data as it was stored at the defined point in time), or null if undefined
+        /// </summary>
+        ISdmxDate AsOfDate { get; }
+
+        /// <summary>
         /// Gets or sets, whether the metadata availability information is needed.
         /// </summary>
         bool IsMetadataAvailabilityNeeded { get; set; }

@@ -669,17 +669,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     {
                         this.SetDetail(value);
                     }
-                    else if
-                        (key.Equals("includeHistory", StringComparison.OrdinalIgnoreCase))
+                    else if (key.Equals("includeHistory", StringComparison.OrdinalIgnoreCase))
                     {
                         this.SetIncludeHistory(value);
                     }
-
+                    else if (key.Equals("asOf", StringComparison.OrdinalIgnoreCase))
+                    {
+                        this.SetAsOfDate(value);
+                    }
                     else
                     {
                         throw new SdmxSemmanticException(
                             "Unknown query parameter  '" + key
-                            + "' allowed parameters [startPeriod, endPeriod, updatedAfter, firstNObservations, lastNObservations, dimensionAtObservation, detail]");
+                            + "' allowed parameters [startPeriod, endPeriod, updatedAfter, firstNObservations, lastNObservations, dimensionAtObservation, detail, includeHistory, asOf]");
                     }
                 }
 
@@ -842,5 +844,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 this._providerRef = ParseProviderRef(value);
             }
         }
+
+        /// <summary>
+        ///     Gets the as of Date, or null if undefined
+        /// </summary>
+        public virtual ISdmxDate AsOfDate { get; private set; }
+
+        /// <summary>
+        /// Sets the asOf date.
+        /// </summary>
+        /// <param name="asOfDate">The asOf date.</param>
+        /// <exception cref="SdmxSemmanticException">Could not format 'asOfDate' value  + asOfDate +  as a date</exception>
+        public void SetAsOfDate(string asOfDate)
+        {
+            try
+            {
+                this.AsOfDate = new SdmxDateCore(asOfDate);
+            }
+            catch (FormatException e)
+            {
+                throw new SdmxSemmanticException("Could not format 'asOfDate' value " + asOfDate + " as a date", e);
+            }
+        }
+
     }
 }

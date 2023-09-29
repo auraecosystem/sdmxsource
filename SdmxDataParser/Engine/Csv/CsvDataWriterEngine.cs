@@ -7,6 +7,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
     using Api.Constants.InterfaceConstant;
     using Api.Manager.Retrieval;
     using Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.DataParser.Model;
@@ -273,8 +274,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
         private string GetColumn(IComponent component)
         {
-            if (!this._csvOptions.UseLabels)
+            if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Id)))
+            {
                 return component.Id;
+            }
 
             var superObj = this.currentDsdSuperObject.GetComponentById(component.Id);
 
