@@ -283,14 +283,25 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         /// <param name="dataStructure"></param>
         protected abstract void WriteCsvHeader(IDataflowObject dataflow, IDataStructureObject dataStructure);
 
-        protected string GetAttrId(string id)
+        protected string GetAttrId(string id, bool isName = false)
         {
-            return "ATTR::" + id;
+            return !isName
+                ? $"ATTR::{id}"
+                : $"ATTR::NAME::{id}";
         }
 
-        protected string GetDimId(string id)
+        protected string GetDimId(string id, bool isName = false)
         {
-            return "DIM::" + id;
+            return !isName 
+                ? $"DIM::{id}" 
+                : $"DIM::NAME::{id}";
+        }
+
+        protected string GetMeasureId(string id, bool isName = false)
+        {
+            return !isName
+                ? $"MEASURE::{id}"
+                : $"MEASURE::NAME::{id}";
         }
 
         protected abstract void GenerateGroupBuffer(string timeValue);
@@ -328,16 +339,22 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
         #region Private methods
 
-        protected string GetValue(string value, Column column)
+        protected string GetValue(string value, Column column, bool isName = false)
         {
             value = GetCultureSpecificValue(value, column);
+            
+            if (column.IsMeta)
+            {
+                return isName ? string.Empty : value;
+            }
 
-            if (!this._csvOptions.UseLabels || column.IsMeta)
+            if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Id)) ||
+                (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)) && !isName))
             {
                 return value;
             }
 
-            return column.GetCodeLabel(this.currentDsdSuperObject, this._translator, value);
+            return column.GetCodeLabel(this.currentDsdSuperObject, this._translator, value, isName);
         }
 
         protected string GetCultureSpecificValue(string value, Column column)
@@ -420,7 +437,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 this.IsNumericTextType = isNumericTextType;
             }
 
-            public string GetCodeLabel(IDataStructureSuperObject currentDsdSuperObject, ITranslator translator, string value)
+            public string GetCodeLabel(IDataStructureSuperObject currentDsdSuperObject, ITranslator translator, string value, bool isName)
             {
                 if (!this._codelistInited)
                 {
@@ -430,14 +447,20 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 }
 
                 if (this._codelist == null)
-                    return value;
+                {
+                    return isName ? string.Empty : value;
+                }
 
                 var code = this._codelist.GetCodeByValue(value);
 
                 if (code == null)
+                {
                     return value;
+                }
 
-                return value + ": " + translator.GetTranslation(code.Names);
+                return !isName 
+                    ? $"{value}: {translator.GetTranslation(code.Names)}"
+                    : translator.GetTranslation(code.Names);
             }
         }
     }

@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Project>
    <PropertyGroup>
-      <VersionPrefix>9.4.0</VersionPrefix>
-      <VersionSuffix>alpha.local</VersionSuffix>
+      <VersionPrefix>9.5.0</VersionPrefix>
       <Authors>European Commission (Eurostat)</Authors>
       <Description>SDMX library $(ProjectName) .A common library and programming API for working with SDMX data and structural metadata. This is a port from Java of Eurostat's fork of Metadata Technologies SdmxSource v1.1.4.</Description>
       <Copyright>European Commission (Eurostat) 2013</Copyright>
@@ -12,7 +11,7 @@
       <RepositoryUrl>https://citnet.tech.ec.europa.eu/CITnet/stash/scm/sdmxri/sdmxsource.net.git</RepositoryUrl>
       <RepositoryType>GIT</RepositoryType>
       <PackageTags>SDMX;ESTAT;SdmxSource</PackageTags>
-      <PackageReleaseNotes>https://citnet.tech.ec.europa.eu/CITnet/stash/projects/SDMXRI/repos/sdmxsource.net/browse/CHANGELOG.md</PackageReleaseNotes>
+      <PackageReleaseNotes>$([System.IO.File]::ReadAllText("$(SolutionDir)/CHANGELOG.md").Substring(0,5000))</PackageReleaseNotes>
       <NoWarn>NU1605</NoWarn>
    </PropertyGroup>
    <ItemGroup>

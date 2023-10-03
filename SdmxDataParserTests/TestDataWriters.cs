@@ -29,7 +29,6 @@ namespace SdmxDataParserTests
     using System.Globalization;
     using System.IO;
     using System.Linq;
-    using System.Text;
     using System.Xml;
 
     using Newtonsoft.Json.Linq;
@@ -50,7 +49,6 @@ namespace SdmxDataParserTests
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.DataParser.Engine;
-    using Org.Sdmxsource.Sdmx.DataParser.Engine.Csv;
     using Org.Sdmxsource.Sdmx.DataParser.Factory;
     using Org.Sdmxsource.Sdmx.DataParser.Manager;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
@@ -1656,7 +1654,7 @@ namespace SdmxDataParserTests
 
             var csvOptions = new SdmxCsvOptions(null, componentsInReport, true)
             {
-                UseLabels = false, 
+                CsvLabels = CsvLabels.GetFromEnum(CsvLabelsEnumType.Id), 
                 UseNormalizedTime = true
             };
 
@@ -1726,7 +1724,7 @@ namespace SdmxDataParserTests
                 "ETA", "SESSO", "GRADO_ISTRUZ", "CATEG_PROF", "TIME_PERIOD"
             };
 
-            var csvOptions = new SdmxCsvOptions(null, reportedComponents, true) { UseLabels = false };
+            var csvOptions = new SdmxCsvOptions(null, reportedComponents, true) { CsvLabels = CsvLabels.GetFromEnum(CsvLabelsEnumType.Id) };
             var filePath = "tests/v21/264D_264_SALDI+2.1.xml";
             
             var lines = WriteCsvFile(filePath, dataEnumType, csvOptions, true, out var dsd, (dataWriter) =>
@@ -1798,7 +1796,7 @@ namespace SdmxDataParserTests
         [Test]
         public void TestCsvDataWriterEngine()
         {
-            var csvOptions = new SdmxCsvOptions(null, null, true) {UseLabels = false};
+            var csvOptions = new SdmxCsvOptions(null, null, true) { CsvLabels = CsvLabels.GetFromEnum(CsvLabelsEnumType.Id) };
             var filePath = "tests/v21/264D_264_SALDI+2.1.xml";
 
             var lines = WriteCsvFile(filePath, DataEnumType.Csv, csvOptions, false, out var dsd, (dataWriter)=>
@@ -1888,15 +1886,36 @@ namespace SdmxDataParserTests
         }
 
         [Test]
-        [TestCase("FREQ,REPORTING_TYPE,SERIES,REF_AREA,SEX,TIME_PERIOD,OBS_VALUE,OBS_STATUS,UNIT_MULT,UNIT_MEASURE,NATURE", "A,G,SI_POV_DAY1,1,F,2012,3656.221957,A,0,1,CON_USD,C")]
+        [TestCase("FREQ,REPORTING_TYPE,SERIES,REF_AREA,SEX,TIME_PERIOD,OBS_VALUE,OBS_STATUS,UNIT_MULT,UNIT_MEASURE,NATURE", "A,G,SI_POV_DAY1,1,F,2012,3656.221957,A,0,CON_USD,C")]
         [TestCase("FREQ,REPORTING_TYPE,SERIES,REF_AREA,SEX,TIME_PERIOD,STRING_TYPE,STRING_MULTILANG_TYPE", "A,G,SI_POV_DAY1,1,F,2012,String,Alphanumeric")]
-        [TestCase("FREQ,REPORTING_TYPE,SERIES,REF_AREA,SEX,OBS_STATUS,UNIT_MULT,UNIT_MEASURE,NATURE", "A,G,SI_POV_DAY1,1,F,2012,A,0,1,CON_USD,C")]
-        public void TestCsvV20DataWriterEngine(string componentsToReport, string valuesToWrite)
+        [TestCase("FREQ,REPORTING_TYPE,SERIES,REF_AREA,SEX,OBS_STATUS,UNIT_MULT,UNIT_MEASURE,NATURE", "A,G,SI_POV_DAY1,1,F,2012,0,CON_USD,1,CON_USD,C")]
+        [TestCase("FREQ,REPORTING_TYPE,SERIES,REF_AREA,SEX,TIME_PERIOD,OBS_VALUE,OBS_STATUS,UNIT_MULT,UNIT_MEASURE,NATURE", 
+            "A,G,SI_POV_DAY1,1,F,2012,3656.221957,A,0,CON_USD,C", 
+            true,
+            "STRUCTURE;STRUCTURE_ID;STRUCTURE_NAME;ACTION;FREQ;Frequency of observation;REPORTING_TYPE;Reporting type;SERIES;SDG Series;REF_AREA;Reference area;SEX;Sex;TIME_PERIOD;Time period;OBS_VALUE;Observation value;OBS_STATUS;Observation status;UNIT_MULT;Unit multiplier;UNIT_MEASURE;Unit of measure;NATURE;Nature of data points",
+            "DATAFLOW;UNSD:DF_JENS_DAILY(1.0);Jens Daily;I;A;Annual;G;Global;SI_POV_DAY1;Proportion of population below international poverty line;1;World;F;Female;2012;;3656,221957;;A;Normal value;0;Units;CON_USD;Constant USD;C;Country Data")]
+        [TestCase("FREQ,REPORTING_TYPE,SERIES,REF_AREA,SEX,TIME_PERIOD,STRING_TYPE,STRING_MULTILANG_TYPE", 
+            "A,G,SI_POV_DAY1,1,F,2012,String,Alphanumeric", 
+            true,
+            "STRUCTURE;STRUCTURE_ID;STRUCTURE_NAME;ACTION;FREQ;Frequency of observation;REPORTING_TYPE;Reporting type;SERIES;SDG Series;REF_AREA;Reference area;SEX;Sex;TIME_PERIOD;Time period;STRING_TYPE;String;STRING_MULTILANG_TYPE;String (multilang)",
+            "DATAFLOW;UNSD:DF_JENS_DAILY(1.0);Jens Daily;I;A;Annual;G;Global;SI_POV_DAY1;Proportion of population below international poverty line;1;World;F;Female;2012;;String;;Alphanumeric;")]
+        [TestCase("FREQ,REPORTING_TYPE,SERIES,REF_AREA,SEX,OBS_STATUS,UNIT_MULT,UNIT_MEASURE,NATURE", 
+            "A,G,SI_POV_DAY1,1,F,2012,0,CON_USD,1,CON_USD,C", 
+            true,
+            "STRUCTURE;STRUCTURE_ID;STRUCTURE_NAME;ACTION;FREQ;Frequency of observation;REPORTING_TYPE;Reporting type;SERIES;SDG Series;REF_AREA;Reference area;SEX;Sex;OBS_STATUS;Observation status;UNIT_MULT;Unit multiplier;UNIT_MEASURE;Unit of measure;NATURE;Nature of data points",
+            "DATAFLOW;UNSD:DF_JENS_DAILY(1.0);Jens Daily;I;A;Annual;G;Global;SI_POV_DAY1;Proportion of population below international poverty line;1;World;F;Female;2012;2012;0;Units;CON_USD;Constant USD;1;1")]
+        public void TestCsvV20DataWriterEngine(string componentsToReport, string valuesToWrite, bool isName = false, string expectedHeaderRow = null, string expectedRow = null)
         {
             var reportedComponents = componentsToReport.Split(",").ToList();
             var reportedValues = valuesToWrite.Split(",");
 
-            var csvOptions = new SdmxCsvOptions(null, reportedComponents, true) { UseLabels = true };
+            var csvOptions = new SdmxCsvOptions(null, reportedComponents, true)
+            {
+                CsvLabels = !isName 
+                    ? CsvLabels.GetFromEnum(CsvLabelsEnumType.Both) 
+                    : CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)
+            };
+
             var filePath = "tests/v21/CsvV2.xml";
 
             var sdmxObjects = GetSdmxObjects(filePath);
@@ -1959,13 +1978,29 @@ namespace SdmxDataParserTests
             Assert.AreEqual(2, lines.Count);
             Assert.AreEqual("STRUCTURE", csvHeaders[0]);
             Assert.AreEqual("STRUCTURE_ID", csvHeaders[1]);
-            Assert.AreEqual("ACTION", csvHeaders[2]);
-            Assert.AreEqual(3 + reportedComponents.Count, csvHeaders.Length);
 
-            for (var i = 0; i < reportedComponents.Count; i++)
+            
+
+            if (!isName)
             {
-                Assert.IsTrue(csvHeaders[i + 3].StartsWith(reportedComponents[i]));
-                Assert.IsTrue(rowValues[i + 3].StartsWith(reportedValues[i].Replace(".", ",")));
+                Assert.AreEqual("ACTION", csvHeaders[2]);
+                Assert.AreEqual(3 + reportedComponents.Count, csvHeaders.Length);
+
+                for (var i = 0; i < reportedComponents.Count; i++)
+                {
+                    Assert.IsTrue(csvHeaders[i + 3].StartsWith(reportedComponents[i]));
+                    Assert.IsTrue(rowValues[i + 3].StartsWith(reportedValues[i].Replace(".", ",")));
+                }
+            }
+            else
+            {
+                Assert.AreEqual("STRUCTURE_NAME", csvHeaders[2]);
+                Assert.AreEqual("ACTION", csvHeaders[3]);
+
+                Assert.AreEqual(4 + reportedComponents.Count * 2, csvHeaders.Length);
+
+                Assert.AreEqual(expectedHeaderRow, lines[0]);
+                Assert.AreEqual(expectedRow, lines[1]);
             }
         }
 
