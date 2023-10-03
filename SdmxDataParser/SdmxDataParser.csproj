@@ -11,6 +11,7 @@
     <PackageReference Include="CsvHelper" Version="28.0.1" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\SdmxCore\SdmxCore.csproj" />
     <ProjectReference Include="..\SdmxEdiDataWriter\SdmxEdiParser.csproj" />
     <ProjectReference Include="..\SdmxIo\SdmxParseBase.csproj" />
     <ProjectReference Include="..\SdmxMlConstants\SdmxMlConstants.csproj" />

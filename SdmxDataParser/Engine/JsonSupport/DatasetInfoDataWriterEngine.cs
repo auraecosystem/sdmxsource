@@ -51,10 +51,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
     /// </summary>
     public abstract class DatasetInfoDataWriterEngine : DecoratedDataWriterEngine
     {
-        /// <summary>
-        /// The _codes for component map.
-        /// </summary>
-        protected Dictionary<string, IList<string>> codesForComponentMap;
+        
 
         protected Dictionary<string, int> _dimensionOrder;
 
@@ -271,25 +268,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this.StoreComponentValue(dimensionId, dimensionValue, true);
         }
 
-        /// <summary>
-        /// The store component value.
-        /// </summary>
-        /// <param name="componentId">
-        /// The component id.
-        /// </param>
-        /// <param name="componentValue">
-        /// The component value.
-        /// </param>
-        /// <param name="isDimension">
-        /// Is dimension
-        /// </param>
-        protected virtual void StoreComponentValue(string componentId, string componentValue, bool isDimension)
-        {
-            if (this.codesForComponentMap.ContainsKey(componentId) && !this.codesForComponentMap[componentId].Contains(componentValue))
-            {
-                this.codesForComponentMap[componentId].Add(componentValue);
-            }
-        }
+        
         
         private void SetCurrentMsd(IDataStructureObject dsd)
         {

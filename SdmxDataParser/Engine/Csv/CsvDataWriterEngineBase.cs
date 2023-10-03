@@ -373,24 +373,31 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             this.groupBuffer = new string[this.groupBuffer.Length];
         }
 
-        public void WriteComplexAttributeValue(IKeyValue keyValue)
+        public virtual void WriteComplexAttributeValue(IKeyValue keyValue)
         {
-            throw new NotImplementedException();
+            throw new NotImplementedException("This can only be used by SDMX 3.0.0");
         }
 
-        public void WriteComplexMeasureValue(IKeyValue keyValue)
+
+        public virtual void WriteComplexMeasureValue(IKeyValue keyValue)
         {
-            throw new NotImplementedException();
+            throw new NotImplementedException("This can only be used by SDMX 3.0.0");
         }
+       
 
         public void WriteMeasureValue(string id, string value)
+        {
+            WriteScalarValue(id, value,false);
+        }
+
+        protected virtual void WriteScalarValue(string id, string value, bool v)
         {
             throw new NotImplementedException();
         }
 
         public void WriteObservation(string obsConceptValue, params IAnnotation[] annotations)
         {
-            throw new NotImplementedException();
+            this.WriteObservation(obsConceptValue, null, annotations);
         }
 
         #endregion

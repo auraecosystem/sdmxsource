@@ -431,7 +431,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                            DataEnumType.Json20,
                                                                                            new DataType(
                                                                                                DataEnumType.Json20,
-                                                                                               SdmxSchemaEnumType.Json,
+                                                                                               SdmxSchemaEnumType.JsonV20,
                                                                                                BaseDataFormatEnumType.Json)
                                                                                        },
                                                                                        {
