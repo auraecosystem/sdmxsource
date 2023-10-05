@@ -1,5 +1,3 @@
-using Org.Sdmxsource.Sdmx.Api.Constants;
-
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 {
     using System;
@@ -9,12 +7,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
     using Api.Constants.InterfaceConstant;
     using Api.Manager.Retrieval;
     using Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.DataParser.Model;
+    using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
     using SdmxObjects.Model.Data;
@@ -39,11 +39,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         private const string STRUCTURE_COLUMN_VALUE = "DATAFLOW";
         private const string VALUE_COLUMN_ID = "OBS_VALUE";
         private const string ACTION_COLUMN_ID = "ACTION";
-        
+
+        private const string VALID_FROM = "VALID_FROM";
+        private const string VALID_TO = "VALID_TO";
 
         private readonly List<string> _requestedComponentIds;
         private List<string> _metadataAttributes;
         private readonly Dictionary<string, IConceptSchemeObject> _metaConceptSchemes;
+        private readonly bool _includeHistory;
+        private string _currentValidFrom;
+        private string _currentValidTo;
+
         /// <summary>
         /// 
         /// </summary>
@@ -53,8 +59,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             this._structureColumnId = $"STRUCTURE{(options.MultipleValueDelimiter != null ? $"[{options.MultipleValueDelimiter}]" : "")}";
             this._requestedComponentIds = options.RequestedComponentIds ?? new List<string>();
             this._objectRetrievalManager = objectRetrievalManager;
-            _metadataAttributes = new List<string>();
+            this._metadataAttributes = new List<string>();
             this._metaConceptSchemes = new Dictionary<string, IConceptSchemeObject>();
+            this._includeHistory = options.IncludeHistory;
         }
 
         /// <summary>
@@ -84,8 +91,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
             if (this.datasetStarted)
             {
-                if(this._currentDataflow.Urn != dataflow.Urn)
+                if (this._currentDataflow.Urn != dataflow.Urn)
+                {
                     throw new InvalidOperationException("Dataset has been already started");
+                }
 
                 this.FlushRow();
                 this.ResetDatasetBuffer();
@@ -94,6 +103,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 this.ResetObsBuffer();
                 this.currentPosition = DataPosition.Dataset;
                 _currentAction = header?.Action ?? DatasetAction.GetFromEnum(DatasetActionEnumType.Information);
+                
+                this.SetCurrentIncludeHistoryValues(header);
 
                 // The same dataflow, different action (updated-after case)
                 return;
@@ -115,11 +126,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             this.currentDsdSuperObject = this.superObjectRetrievalManager.GetDataStructureSuperObject(dataStructure.AsReference.MaintainableReference);
 
             this.SetCurrentMsd(dataStructure);
-
+            this.SetCurrentIncludeHistoryValues(header);
             this.WriteCsvHeader(dataflow, dataStructure);
             this.datasetStarted = true;
         }
-
 
         /// <summary>
         /// Writes the attribute value.
@@ -338,6 +348,23 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                     this.groupBuffer[column.Index] = this.GetValue(value.Value, column, true);
                 }
             }
+
+            if (this._includeHistory)
+            {
+                if (!this.columnMap.TryGetValue(VALID_FROM, out var columnValidFrom))
+                {
+                    throw new InvalidOperationException("Invalid column: " + VALID_FROM);
+                }
+
+                this.groupBuffer[columnValidFrom.Index] = _currentValidFrom;
+
+                if (!this.columnMap.TryGetValue(VALID_TO, out var columnValidTo))
+                {
+                    throw new InvalidOperationException("Invalid column: " + VALID_TO);
+                }
+
+                this.groupBuffer[columnValidTo.Index] = _currentValidTo;
+            }
         }
 
         protected override void FlushRow()
@@ -483,6 +510,15 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 }
             }
 
+            if (_includeHistory)
+            {
+                this.columnMap[VALID_FROM] = new Column(VALID_FROM, index++, false, false);
+                this.csvWriter.WriteField(VALID_FROM);
+
+                this.columnMap[VALID_TO] = new Column(VALID_TO, index++, false, false);
+                this.csvWriter.WriteField(VALID_TO);
+            }
+
             this.datasetBuffer = new string[index];
             this.seriesBuffer = new string[index];
             this.currentObsBuffer = new string[index];
@@ -550,6 +586,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
             return conceptScheme;
         }
+
+        private void SetCurrentIncludeHistoryValues(IDatasetHeader header)
+        {
+            if (!this._includeHistory || header == null)
+            {
+                return;
+            }
+
+            _currentValidFrom = header.ValidFrom != default ? DateUtil.FormatDate(header.ValidFrom) : null;
+            _currentValidTo = header.ValidTo != default ? DateUtil.FormatDate(header.ValidTo) : null;
+        }
+
         #endregion
     }
 }
