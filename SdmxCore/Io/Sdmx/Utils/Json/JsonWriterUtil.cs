@@ -80,6 +80,33 @@ namespace Io.Sdmx.Utils.Json
             }
         }
 
+        public static void WriteNumberArray(JsonGenerator jsonGenerator, string property, int[] array)
+        {
+            try
+            {
+                if (ObjectUtilCore.ValidString(property))
+                {
+                    jsonGenerator.WriteArrayFieldStart(property);
+                }
+                else
+                {
+                    jsonGenerator.WriteStartArray();
+                }
+                if (array != null)
+                {
+                    foreach (int index in array)
+                    {
+                        jsonGenerator.WriteNumber(index);
+                    }
+                }
+                jsonGenerator.WriteEndArray();
+            }
+            catch (IOException e)
+            {
+                throw new SystemException(e.Message, e);
+            }
+        }
+
         /// <summary> 
         /// Writes an array of Strings as JSON 
         /// ["Foo","Bar"] 

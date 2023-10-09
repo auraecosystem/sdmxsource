@@ -39,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
     using System.IO;
     using System.Linq;
     using System.Reflection;
-
+    using Io.Sdmx.Utils.Json;
     using log4net;
 
     using Org.Sdmxsource.Json;
@@ -55,6 +55,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
     using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.Sdmxsource.Translator;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     /// SeriesDataWriter class.
@@ -460,7 +461,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this.JsonGenerator.WriteArrayFieldStart(seriesKey);
 
             // Write the observation value as the first array field.
-            this.JsonGenerator.WriteRawValue(this.GetObservationValueRawJsonString(obs.ObservationValue));
+            //this.JsonGenerator.WriteRawValue(this.GetObservationValueRawJsonString(obs.ObsTime));
+
+            
 
             // Write the attribute values.
             IList<int?> obsAttrs = new List<int?>();
@@ -488,19 +491,54 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 }
             }
 
+            foreach (var attr in this.CurrentDsdSuperObject.Measures)
+            {
+                var kv = obs.GetAttribute(attr.Id) ?? obs.SeriesKey.GetAttribute(attr.Id);
+
+                //Code is for simple values and we also need to check for multiple values
+                var attrValue = kv?.Code;
+
+                if (attrValue != null)
+                {
+                    this.JsonGenerator.WriteRawValue(attrValue);
+                }
+                else if (kv?.ComplexNodeValues != null && kv.ComplexNodeValues.Count > 0)
+                {
+                    //we have array values
+                    JsonWriterUtil.WriteStringArray(JsonGenerator, null, kv.ComplexNodeValues.Select(x => x.Code).ToArray());
+                }
+                else
+                {
+                    this.JsonGenerator.WriteNull();
+                }
+            }
+
             foreach (var attr in this.CurrentDsdSuperObject.ObservationAttributes)
             {
                 var kv = obs.GetAttribute(attr.Id) ?? obs.SeriesKey.GetAttribute(attr.Id);
                 var attrValue = kv?.Code;
 
-                if (attrValue == null)
-                {
-                    obsAttrs.Add(null);
-                }
-                else
+                if (attrValue != null)
                 {
                     var index = this.GetReportedIndex(attr.Id, attrValue);
                     obsAttrs.Add(index);
+                }
+                if (kv?.ComplexNodeValues != null && kv.ComplexNodeValues.Count > 0)
+                {
+                    //we have array values
+                    var indexes = new List<int>();
+                    foreach(var item in kv.ComplexNodeValues)
+                    {
+                        attrValue = item.Code;
+                        var indexComplex = this.GetReportedIndex(attr.Id, attrValue);
+                        indexes.Add(indexComplex);
+                    }
+                    
+                    JsonWriterUtil.WriteNumberArray(JsonGenerator, null, indexes.ToArray());
+                }
+                else
+                {
+                    obsAttrs.Add(null);
                 }
             }
 

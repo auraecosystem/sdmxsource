@@ -6,10 +6,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
     using System.Collections.Generic;
     using System.IO;
     using System.Linq;
+    using System.Text;
     using Api.Constants.InterfaceConstant;
     using Api.Manager.Retrieval;
     using Api.Model.Objects.DataStructure;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query;
     using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Data;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
@@ -132,6 +135,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         /// </param>
         public override void WriteAttributeValue(string id, string valueRen)
         {
+            WriteScalarValue(id, valueRen,true);
+        }
+
+        protected override void WriteScalarValue(string id, string valueRen, bool isAttribute)
+        {
             this.CheckClosed();
             this.CheckDatasetStarted();
 
@@ -181,16 +189,69 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             }
 
             arr[column.Index] = this.GetValue(valueRen, column);
+        }
+        public override void WriteComplexAttributeValue(IKeyValue keyValue)
+        {
+            WriteArrayValues(keyValue, true);
+        }
 
-            if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)))
+        public void WriteArrayValues(IKeyValue keyValue,bool isAttribute)
+        {
+            this.CheckClosed();
+            this.CheckDatasetStarted();
+
+            //build the string value
+            StringBuilder sb = new StringBuilder();
+            if (keyValue.ComplexNodeValues != null && keyValue.ComplexNodeValues.Count > 0)
             {
-                if (!this.columnMap.TryGetValue(this.GetAttrId(id, true), out column))
+                int countNodes = 0;
+                foreach (ComplexNodeValue node in keyValue.ComplexNodeValues.Cast<ComplexNodeValue>())
                 {
-                    throw new InvalidOperationException("Invalid Attribute: " + id);
-                }
+                    if (node.Code != null)
+                    {
+                        if (countNodes > 0)
+                        {
+                            //the value used in java is csvOutputConfig.getSubFieldSeparationChar() that defaults to ;
+                            sb.Append(";");
+                        }
 
-                arr[column.Index] = this.GetValue(valueRen, column, true);
+                        //in java csvOutputConfig.isInternalSdmxCsv() || csvOutputConfig.getEscapeValues() == EscapeCsvValues.ESCAPE_ALL ? "\"" + node.getCode() + "\"" : node.getCode()
+
+                        sb.Append(node.Code);
+                        countNodes++;
+                    }
+                    else if (node.TextValues != null && node.TextValues.Count > 0)
+                    {
+                        foreach (var text in node.TextValues)
+                        {
+                            if (countNodes > 0)
+                            {
+                                sb.Append(";");
+                            }
+
+                            //in java
+                            //if (csvOutputConfig.isInternalSdmxCsv() || csvOutputConfig.getEscapeValues() == EscapeCsvValues.ESCAPE_ALL)
+                            //{
+                            //    sb.append("\"").append(text.getLocale() != null ? text.getLocale() + ":" + text.getValue() : text.getValue()).append("\"");
+                            //}
+                            //else
+                            sb.Append(text.Locale != null ? text.Locale + ":" + text.Value : text.Value);
+                            countNodes++;
+                        }
+                    }
+                }
             }
+
+            if (!this.columnMap.TryGetValue(isAttribute ? this.GetAttrId(keyValue.Concept) : keyValue.Concept, out var column))
+            {
+                throw new InvalidOperationException("Invalid Attribute: " + keyValue.Code);
+            }
+
+            this.currentObsBuffer[column.Index] = sb.ToString();
+        }
+        public override void WriteComplexMeasureValue(IKeyValue keyValue)
+        {
+            WriteArrayValues(keyValue,false);
         }
 
         /// <summary>
@@ -409,7 +470,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 }
             }
 
-            // Requested Measures
+            // Requested Primary Measure
             if (dataStructure?.PrimaryMeasure?.Id != null)
             {
                 if (this._requestedComponentIds.Any(r => r.Equals(dataStructure.PrimaryMeasure.Id, StringComparison.CurrentCultureIgnoreCase)))
@@ -421,6 +482,26 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                     {
                         this.columnMap[this.GetMeasureId(dataStructure.PrimaryMeasure.Id, true)] = new Column(dataStructure.PrimaryMeasure.Id, index++, false, dataStructure.PrimaryMeasure.Representation?.TextFormat?.TextType?.IsNumericTextType ?? false);
                         this.csvWriter.WriteField(this.GetColumn(dataStructure.PrimaryMeasure.Id, dataStructure.PrimaryMeasure, true));
+                    }
+                }
+            }
+
+
+            // Requested Measures
+            if (dataStructure?.MeasureList?.Measures != null)
+            {
+                foreach (var measure in dataStructure.MeasureList?.Measures)
+                {
+                    if (this._requestedComponentIds.Any(r => r.Equals(measure.Id, StringComparison.CurrentCultureIgnoreCase)))
+                    {
+                        this.columnMap[this.GetColumn(measure.Id, measure)] = new Column(this.GetColumn(measure.Id, measure), index++, false, measure.Representation?.TextFormat?.TextType?.IsNumericTextType ?? false);
+                        this.csvWriter.WriteField(this.GetColumn(measure.Id, measure));
+
+                        if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)))
+                        {
+                            this.columnMap[measure.Id] = new Column(measure.Id, index++, false, measure.Representation?.TextFormat?.TextType?.IsNumericTextType ?? false);
+                            this.csvWriter.WriteField(this.GetColumn(measure.Id, measure));
+                        }
                     }
                 }
             }

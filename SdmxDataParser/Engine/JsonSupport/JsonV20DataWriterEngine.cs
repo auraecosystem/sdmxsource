@@ -265,12 +265,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
         public void WriteComplexAttributeValue(IKeyValue keyValue)
         {
-            throw new NotImplementedException();
+            this._internalWriter.WriteComplexAttributeValue(keyValue);
         }
 
         public void WriteComplexMeasureValue(IKeyValue keyValue)
         {
-            throw new NotImplementedException();
+            this.WriteComplexAttributeValue(keyValue);
         }
 
         /// <summary>
@@ -303,7 +303,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
         public void WriteMeasureValue(string id, string value)
         {
-            throw new NotImplementedException();
+            this.WriteAttributeValue(id, value);
         }
 
         /// <summary>
@@ -365,7 +365,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
         public void WriteObservation(string obsConceptValue, params IAnnotation[] annotations)
         {
-            throw new NotImplementedException();
+            this._internalWriter.WriteObservation(obsConceptValue,null,annotations);
         }
 
         /// <summary>

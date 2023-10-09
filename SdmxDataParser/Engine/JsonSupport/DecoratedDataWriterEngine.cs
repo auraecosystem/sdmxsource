@@ -31,7 +31,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 {
     using System;
     using System.Collections.Generic;
-
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Engine;
@@ -50,6 +51,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
     /// </summary>
     public abstract class DecoratedDataWriterEngine : IDataWriterEngine
     {
+        /// <summary>
+        /// The _codes for component map.
+        /// </summary>
+        protected Dictionary<string, IList<string>> codesForComponentMap;
         /// <summary>
         /// The _attribute list.
         /// </summary>
@@ -644,22 +649,82 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
         public void WriteComplexAttributeValue(IKeyValue keyValue)
         {
-            DataWriterEngine.WriteComplexAttributeValue(keyValue);
+            this.CheckClosed();
+
+            if (this.CurrentPosition == DataPosition.SeriesKey)
+            {
+                this.CurrentPosition = DataPosition.SeriesKeyAttribute;
+            }
+            else if (this.CurrentPosition == DataPosition.Observation)
+            {
+                this.CurrentPosition = DataPosition.ObservationAttribute;
+            }
+            else if (this.CurrentPosition == DataPosition.GroupKey)
+            {
+                this.CurrentPosition = DataPosition.GroupKeyAttribute;
+            }
+            else if (this.CurrentPosition == DataPosition.Dataset)
+            {
+                this.CurrentPosition = DataPosition.DatasetAttribute;
+                this._flushDatasetAttributesRequired = true;
+            }
+
+            this._attributeList.Add(keyValue);
+            StoreComponentValue(keyValue);
         }
 
         public void WriteComplexMeasureValue(IKeyValue keyValue)
         {
             DataWriterEngine.WriteComplexMeasureValue(keyValue);
+            StoreComponentValue(keyValue);
         }
+
+        
 
         public void WriteMeasureValue(string id, string value)
         {
             DataWriterEngine.WriteMeasureValue(id, value);
+            StoreComponentValue(id, value, false);
         }
 
         public void WriteObservation(string obsConceptValue, params IAnnotation[] annotations)
         {
             DataWriterEngine.WriteObservation(obsConceptValue, annotations);
+            StoreComponentValue("TIME_PERIOD", obsConceptValue,false);
+        }
+
+        /// <summary>
+        /// The store component value.
+        /// </summary>
+        /// <param name="componentId">
+        /// The component id.
+        /// </param>
+        /// <param name="componentValue">
+        /// The component value.
+        /// </param>
+        /// <param name="isDimension">
+        /// Is dimension
+        /// </param>
+        protected virtual void StoreComponentValue(string componentId, string componentValue, bool isDimension)
+        {
+            if (this.codesForComponentMap.ContainsKey(componentId) && !this.codesForComponentMap[componentId].Contains(componentValue))
+            {
+                this.codesForComponentMap[componentId].Add(componentValue);
+            }
+        }
+
+        private void StoreComponentValue(IKeyValue keyValue)
+        {
+            if (this.codesForComponentMap.ContainsKey(keyValue.Concept))
+            {
+                foreach (var item in keyValue.ComplexNodeValues)
+                {
+                    if (!this.codesForComponentMap[keyValue.Concept].Contains(item.Code))
+                    {
+                        this.codesForComponentMap[keyValue.Concept].Add(item.Code);
+                    }
+                }
+            }
         }
     }
 }
