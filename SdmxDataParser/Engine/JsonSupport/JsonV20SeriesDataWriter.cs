@@ -480,7 +480,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 var kv = obs.GetAttribute(attribute.Id) ?? obs.SeriesKey.GetAttribute(attribute.Id);
                 var attrValue = kv?.Code;
 
-                if (attrValue == null)
+                if (string.IsNullOrEmpty(attrValue))
                 {
                     obsAttrs.Add(null);
                 }
@@ -498,7 +498,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 //Code is for simple values and we also need to check for multiple values
                 var attrValue = kv?.Code;
 
-                if (attrValue != null)
+                if (!string.IsNullOrEmpty(attrValue))
                 {
                     this.JsonGenerator.WriteRawValue(attrValue);
                 }
@@ -518,12 +518,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 var kv = obs.GetAttribute(attr.Id) ?? obs.SeriesKey.GetAttribute(attr.Id);
                 var attrValue = kv?.Code;
 
-                if (attrValue != null)
+                if (!string.IsNullOrEmpty(attrValue))
                 {
                     var index = this.GetReportedIndex(attr.Id, attrValue);
                     obsAttrs.Add(index);
                 }
-                if (kv?.ComplexNodeValues != null && kv.ComplexNodeValues.Count > 0)
+                else if (kv?.ComplexNodeValues != null && kv.ComplexNodeValues.Count > 0)
                 {
                     //we have array values
                     var indexes = new List<int>();
