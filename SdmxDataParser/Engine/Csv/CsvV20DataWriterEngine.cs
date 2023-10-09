@@ -594,8 +594,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 return;
             }
 
-            _currentValidFrom = header.ValidFrom != default ? DateUtil.FormatDate(header.ValidFrom) : null;
-            _currentValidTo = header.ValidTo != default ? DateUtil.FormatDate(header.ValidTo) : null;
+            _currentValidFrom = header.ValidFrom != default ? DateUtil.FormatDateUTC(header.ValidFrom, false) : null;
+            _currentValidTo = header.ValidTo != default ? DateUtil.FormatDateUTC(header.ValidTo, false) : null;
         }
 
         #endregion

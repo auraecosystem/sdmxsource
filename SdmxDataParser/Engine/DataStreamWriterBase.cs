@@ -37,6 +37,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.Sdmxsource.Sdmx.Util.Objects;
     using Org.Sdmxsource.Util.Attributes;
 
@@ -583,12 +584,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
                 if (header.ValidFrom > DateTime.MinValue)
                 {
-                    this.TryWriteAttribute(AttributeNameTable.validFromDate, header.ValidFrom.ToString("s", DateTimeFormatInfo.InvariantInfo));
+                    this.TryWriteAttribute(AttributeNameTable.validFromDate, DateUtil.FormatDateUTC(header.ValidFrom, false));
                 }
 
                 if (header.ValidTo > DateTime.MinValue)
                 {
-                    this.TryWriteAttribute(AttributeNameTable.validToDate, header.ValidTo.ToString("s", DateTimeFormatInfo.InvariantInfo));
+                    this.TryWriteAttribute(AttributeNameTable.validToDate, DateUtil.FormatDateUTC(header.ValidFrom, false));
                 }
 
                 this.TryWriteAttribute(AttributeNameTable.action, header.Action.Action);
