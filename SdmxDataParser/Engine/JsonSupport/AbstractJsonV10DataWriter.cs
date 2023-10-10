@@ -835,22 +835,22 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             {
                 if (datasetHeader.ReportingBeginDate != default(DateTime))
                 {
-                    this.JsonGenerator.WriteStringField("reportingBegin", DateUtil.FormatDate(datasetHeader.ReportingBeginDate));
+                    this.JsonGenerator.WriteStringField("reportingBegin", DateUtil.FormatDateUTC(datasetHeader.ReportingBeginDate, false));
                 }
 
                 if (datasetHeader.ReportingEndDate != default(DateTime))
                 {
-                    this.JsonGenerator.WriteStringField("reportingEnd", DateUtil.FormatDate(datasetHeader.ReportingEndDate));
+                    this.JsonGenerator.WriteStringField("reportingEnd", DateUtil.FormatDateUTC(datasetHeader.ReportingEndDate, false));
                 }
 
                 if (datasetHeader.ValidFrom != default(DateTime))
                 {
-                    this.JsonGenerator.WriteStringField("validFrom", DateUtil.FormatDate(datasetHeader.ValidFrom));
+                    this.JsonGenerator.WriteStringField("validFrom", DateUtil.FormatDateUTC(datasetHeader.ValidFrom, false));
                 }
 
                 if (datasetHeader.ValidTo != default(DateTime))
                 {
-                    this.JsonGenerator.WriteStringField("validTo", DateUtil.FormatDate(datasetHeader.ValidTo));
+                    this.JsonGenerator.WriteStringField("validTo", DateUtil.FormatDateUTC(datasetHeader.ValidTo, false));
                 }
 
                 if (datasetHeader.PublicationYear > 0)
