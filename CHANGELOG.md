@@ -1,5 +1,20 @@
 # Changelog
 
+## sdmxsource.net-dotstat v8.18.5 (2023-10-13)
+
+### Details v8.18.5
+
+1. SDMX-CSV 2.0.0 improvements
+   1. Validity period columns
+   1. Multile structures
+
+### Tickets v8.18.5
+
+The following new features added:
+
+- SDMXRI-2256: IncludeHistory parameter should return extra columns for validFromDate and validToDate values in CSV v2.0 (OECD,PULL_REQUEST)
+- SDMXRI-2223: Update csv 2.0 reader to allow multiple structures in a source file (OECD)
+
 ## sdmxsource.net v8.18.4 (2023-09-08)
 
 ### Details v8.18.4
