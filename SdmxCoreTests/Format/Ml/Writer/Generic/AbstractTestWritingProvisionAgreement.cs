@@ -5,7 +5,7 @@ using SdmxCoreTests.TestInstances;
 
 namespace SdmxCoreTests.Format.Ml.Writer.Generic
 {
-    public class AbstractTestWritingProvisionAgreement : AbstractStaxWriterTest
+    public abstract class AbstractTestWritingProvisionAgreement : AbstractStaxWriterTest
     {
         public AbstractTestWritingProvisionAgreement(SdmxSchema version, IStructureWriterEngine writer) 
             : base(SdmxStructureEnumType.ProvisionAgreement, version, writer)
