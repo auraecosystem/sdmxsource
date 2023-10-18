@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------
-// <copyright file="DataProviderScheme.cs" company="EUROSTAT">
+// <copyright file="MetaDataProviderScheme.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
