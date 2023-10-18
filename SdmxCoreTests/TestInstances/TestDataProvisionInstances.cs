@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------
-// <copyright file="TestCategorisationInstances.cs" company="EUROSTAT">
+// <copyright file="TestDataProvisionInstances.cs" company="EUROSTAT">
 //   Date Created : 2023-05-17
 //   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
@@ -30,6 +30,7 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
 using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using SdmxCore.Io.Sdmx.Im.Util.Model;
 using SdmxCoreTests.TestUtils;
 
 namespace SdmxCoreTests.TestInstances

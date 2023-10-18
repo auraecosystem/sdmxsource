@@ -274,6 +274,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// </summary>
         MetadataProviderScheme,
 
+        /// <summary>
+        ///     The metadata provider 
+        /// </summary>
+        MetadataProvider,
+
         // CODELIST
 
         /// <summary>
@@ -996,6 +1001,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         "base",
                         "MetadataProviderscheme",
                         "Metadata Provider Scheme")
+                    },
+                    {
+                        SdmxStructureEnumType.MetadataProvider,
+                        new SdmxStructureType(
+                        SdmxStructureEnumType.MetadataProvider,
+                        typeof(IMetadataProvider),
+                        "base",
+                        "MetadataProvider",
+                        "Metadata Provider")
                     },
                     {
                         // CODELIST        
