@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<message:Structure xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/common" xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<message:Header>
+		<message:ID>IREF056101</message:ID>
+		<message:Test>false</message:Test>
+		<message:Prepared>2021-09-02T18:00:15Z</message:Prepared>
+		<message:Sender id="ZZZ"/>
+		<message:Receiver id="not_supplied"/>
+	</message:Header>
+	<message:Structures>
+		<str:ProvisionAgreements>
+			<str:ProvisionAgreement agencyID="ACY" id="DF_EXR_DP1" isExternalReference="false" urn="urn:sdmx:org.sdmx.infomodel.registry.ProvisionAgreement=ACY:DF_EXR_DP1(1.0.0)" version="1.0.0">
+				<com:Name xml:lang="en">TEST</com:Name>
+				<str:Dataflow>urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=ECB:DF_EXR(1.0.0)</str:Dataflow>
+				<str:DataProvider>urn:sdmx:org.sdmx.infomodel.base.DataProvider=ACY:DATA_PROVIDERS(1.0).DP1</str:DataProvider>
+			</str:ProvisionAgreement>
+		</str:ProvisionAgreements>
+	</message:Structures>
+</message:Structure>

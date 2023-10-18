@@ -2001,6 +2001,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 case SdmxStructureEnumType.HierarchyAssociation:
                 case SdmxStructureEnumType.ValueList:
                 case SdmxStructureEnumType.MetadataProviderScheme:
+                case SdmxStructureEnumType.MetadataProvider:
                 case SdmxStructureEnumType.MetadataProvisionAgreement:
                 case SdmxStructureEnumType.StructureMapV30:
                 case SdmxStructureEnumType.RepresentationMapV30:
