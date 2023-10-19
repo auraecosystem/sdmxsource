@@ -42,7 +42,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
             _structureTypesToNodeName.Put("AgencySchemes", SdmxStructureEnumType.AgencyScheme);
             _structureTypesToNodeName.Put("Categorisations", SdmxStructureEnumType.Categorisation);
             //CategorySchemeMaps
-            //        structureTypesToNodeName.put("CategorySchemes", SDMX_STRUCTURE_TYPE.CATEGORY_SCHEME);
+            _structureTypesToNodeName.Put("CategorySchemes", SdmxStructureEnumType.CategoryScheme);
             _structureTypesToNodeName.Put("Codelists", SdmxStructureEnumType.CodeList);
             //ConceptSchemeMaps
             _structureTypesToNodeName.Put("ConceptSchemes", SdmxStructureEnumType.ConceptScheme);
