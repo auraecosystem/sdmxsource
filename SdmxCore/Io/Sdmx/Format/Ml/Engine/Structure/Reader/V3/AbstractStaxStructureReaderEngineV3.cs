@@ -36,6 +36,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
     using System.Collections.Generic;
     using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Categorisation;
+    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Provision;
     using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.CategoryScheme;
 
 #pragma warning disable CS0308 // Warning CS0308: The non-generic type 'System.Collections.ArrayList' cannot be used with type arguments
@@ -156,6 +157,20 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
                 //		case CONTENT_CONSTRAINT:
                 //			ProcessConstraint(reader, objects);
                 //			break;
+                case SdmxStructureEnumType.ProvisionAgreement:
+                    foreach (IMaintainableObject maint in StaxProvisionReaderEngineV3.Instance.ProcessSDMX(reader))
+                    {
+                        //NOTE SDMXSOURCE_SDMXCORE CHANGE in core, AddIdentifiable() returns true if maint exists
+                        if (objects.GetMaintainables(structureType).Contains(maint))
+                        {
+                            throw new SdmxSemmanticException("Duplicate Structure found in message AgencyId=" + maint.AgencyId + " Id=" + maint.Id + " Version=" + maint.Version);
+                        }
+                        else
+                        {
+                            objects.AddIdentifiable(maint);
+                        }
+                    }
+                    break;
                 case SdmxStructureEnumType.Categorisation:
                     foreach (IMaintainableObject maint in StaxCategorisationReaderEngineV3.Instance.ProcessSDMX(reader))
                     {
