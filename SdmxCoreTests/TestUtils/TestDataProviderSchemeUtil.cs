@@ -22,17 +22,19 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
 namespace SdmxCoreTests.TestUtils
 {
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
     public class TestDataProviderSchemeUtil
     {
         public static IDataProviderScheme GenerateDataProviderScheme(string agencyId, List<string> providerIds)

@@ -34,6 +34,9 @@
     <None Update="Resources\Engine\Structure\3.0.0\DataProviderScheme\TestSimpleScheme.xml">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <None Update="Resources\Engine\Structure\3.0.0\ProvisionAgreement\TestSimpleProvision.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
     <None Update="Resources\Engine\Structure\SdmxJsonV2\Categorisation\TestCodeCategorisation.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

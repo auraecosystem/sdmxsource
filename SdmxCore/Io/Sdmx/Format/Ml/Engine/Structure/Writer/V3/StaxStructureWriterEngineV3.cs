@@ -38,6 +38,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
     using Io.Sdmx.Format.Ml.Constant;
     using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
     using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Categorisation;
+    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Provision;
     using Io.Sdmx.Utils.Core.Application;
     using Io.Sdmx.Utils.Core.Xml;
     using Io.Sdmx.Format.Ml.Api.Engine;
@@ -146,6 +147,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
                 SdmxStructureEnumType.ConceptScheme,
                 SdmxStructureEnumType.Dsd,
                 SdmxStructureEnumType.Dataflow,
+                SdmxStructureEnumType.ProvisionAgreement,
                 SdmxStructureEnumType.DataProviderScheme,
 
             }.Select(e => SdmxStructureType.GetFromEnum(e)).ToList();
@@ -319,7 +321,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
             //        //OrganisationSchemeMaps
             //        WriteStructures(writer, "OrganisationUnitSchemes", objects, SDMX_STRUCTURE_TYPE.ORGANISATION_UNIT_SCHEME, additionalLinks);
             //        WriteStructures(writer, "Processes", objects, SDMX_STRUCTURE_TYPE.PROCESS, additionalLinks);
-            //        WriteStructures(writer, "ProvisionAgreements", objects, SDMX_STRUCTURE_TYPE.PROVISION_AGREEMENT, additionalLinks);
+            WriteStructures(writer, "ProvisionAgreements", objects.ProvisionAgreements, StaxProvisionWriterEngineV3.Instance, additionalLinks);
             //        WriteStructures(writer, "ReportingTaxonomies", objects, SDMX_STRUCTURE_TYPE.REPORTING_TAXONOMY, additionalLinks);
             //        //ReportingTaxonomyMaps
             //        WriteStructures(writer, "RepresentationMaps", objects, SDMX_STRUCTURE_TYPE.REPRESENTATION_MAP, additionalLinks);

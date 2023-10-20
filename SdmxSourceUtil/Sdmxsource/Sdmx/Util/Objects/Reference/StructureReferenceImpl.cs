@@ -1083,6 +1083,30 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
             {
                 this._structureEnumType = targetStructureEnum;
             }
+
+            switch(this._structureEnumType.EnumType)
+            {
+                case SdmxStructureEnumType.AgencyScheme:
+                case SdmxStructureEnumType.Agency:
+                    this._maintainableId = AgencyScheme.FixedId;
+                    this._version = AgencyScheme.FixedVersion;
+                    break;
+                case SdmxStructureEnumType.DataProviderScheme:
+                case SdmxStructureEnumType.DataProvider:
+                    this._maintainableId = DataProviderScheme.FixedId;
+                    this._version = DataProviderScheme.FixedVersion;
+                    break;
+                case SdmxStructureEnumType.DataConsumerScheme:
+                case SdmxStructureEnumType.DataConsumer:
+                    this._maintainableId = DataConsumerScheme.FixedId;
+                    this._version = DataConsumerScheme.FixedVersion;
+                    break;
+                case SdmxStructureEnumType.MetadataProviderScheme:
+                case SdmxStructureEnumType.MetadataProvider:
+                    this._maintainableId = MetaDataProviderScheme.FixedId;
+                    this._version = MetaDataProviderScheme.FixedVersion;
+                    break;
+            }
         }
 
         /// <summary> 
