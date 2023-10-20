@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<message:Structure xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/common" xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<message:Header>
+		<message:ID>IREF057502</message:ID>
+		<message:Test>false</message:Test>
+		<message:Prepared>2021-09-02T18:02:35Z</message:Prepared>
+		<message:Sender id="ZZZ"/>
+		<message:Receiver id="not_supplied"/>
+	</message:Header>
+	<message:Structures>
+		<str:DataProviderSchemes>
+			<str:DataProviderScheme agencyID="SDMX" id="DATA_PROVIDERS" isExternalReference="false" urn="urn:sdmx:org.sdmx.infomodel.base.DataProviderScheme=SDMX:DATA_PROVIDERS(1.0)">
+				<com:Name xml:lang="en">TEST</com:Name>
+				<str:DataProvider id="BIS" urn="urn:sdmx:org.sdmx.infomodel.base.DataProvider=SDMX:DATA_PROVIDERS(1.0).BIS">
+					<com:Name xml:lang="en">Bank for International Settlements</com:Name>
+				</str:DataProvider>
+				<str:DataProvider id="ECB" urn="urn:sdmx:org.sdmx.infomodel.base.DataProvider=SDMX:DATA_PROVIDERS(1.0).ECB">
+					<com:Name xml:lang="en">European Central Bank</com:Name>
+				</str:DataProvider>
+			</str:DataProviderScheme>
+		</str:DataProviderSchemes>
+	</message:Structures>
+</message:Structure>
