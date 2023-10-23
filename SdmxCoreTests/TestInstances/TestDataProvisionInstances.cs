@@ -62,7 +62,7 @@ namespace SdmxCoreTests.TestInstances
             IProvisionAgreementObject prov = TestDataProvisionUtil.GenerateProvision(flowRef.AgencyId, providerId,
                     new StructureReferenceImpl(flowRef.AgencyId, flowRef.MaintainableId, flowRef.Version, SdmxStructureEnumType.Dataflow));
 
-            IDataProviderScheme dps = TestDataProviderSchemeUtil.GenerateDataProviderScheme(prov.DataproviderRef.AgencyId, prov.DataproviderRef.FullId);
+            IDataProviderScheme dps = TestDataProviderSchemeUtil.GenerateDataProviderScheme(prov.DataproviderRef.AgencyId,new List<string> { prov.DataproviderRef.FullId });
             objects.AddIdentifiable(dps);
 
             objects.AddIdentifiable(TestDataflowUtil.GenerateDataflow((IStructureReference)dsd));
