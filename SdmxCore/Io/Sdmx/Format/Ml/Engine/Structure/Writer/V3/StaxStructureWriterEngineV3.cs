@@ -53,6 +53,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using System.Dynamic;
     using System.Runtime.CompilerServices;
+    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.CategoryScheme;
 
     public class StaxStructureWriterEngineV3 : AbstractStructureWriterEngine, IStructureWriterEngine, IFusionSingleton
     {
@@ -68,6 +69,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
         private IStaxMaintainableWriterEngine<IConceptSchemeObject> conceptSchemeWriterEngine;
         private IStaxMaintainableWriterEngine<IDataflowObject> dataflowWriterEngine;
         private IStaxMaintainableWriterEngine<IDataStructureObject> dsdWriterEngine;
+        private IStaxMaintainableWriterEngine<IDataProviderScheme> dataproviderSchemeEngine;
 
         private readonly Namespace messageNs = SdmxNamespace.GetFromEnum(SdmxNamespaceEnumType.Message3).Namespace;
         private readonly Namespace structureNs = SdmxNamespace.GetFromEnum(SdmxNamespaceEnumType.Structure3).Namespace;
@@ -146,7 +148,8 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
                 SdmxStructureEnumType.ConceptScheme,
                 SdmxStructureEnumType.Dsd,
                 SdmxStructureEnumType.Dataflow,
-                SdmxStructureEnumType.ProvisionAgreement
+                SdmxStructureEnumType.ProvisionAgreement,
+                SdmxStructureEnumType.CategoryScheme
 
             }.Select(e => SdmxStructureType.GetFromEnum(e)).ToList();
 
@@ -296,7 +299,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
             //        WriteStructures(writer, "AgencySchemes", objects, SDMX_STRUCTURE_TYPE.AGENCY_SCHEME, additionalLinks);
             WriteStructures(writer, "Categorisations", objects.Categorisations, StaxCategorisationWriterEngineV3.Instance, additionalLinks);
             //        //CategorySchemeMaps
-            //        WriteStructures(writer, "CategorySchemes", objects, SDMX_STRUCTURE_TYPE.CATEGORY_SCHEME, additionalLinks);
+            WriteStructures(writer, "CategorySchemes", objects.CategorySchemes, StaxCategorySchemeWriterEngineV3.Instance, additionalLinks);
             WriteStructures(writer, "Codelists", standardCodelists, codelistWriterEngine, additionalLinks);
             //        //ConceptSchemeMaps
             WriteStructures(writer, "ConceptSchemes", objects.ConceptSchemes, conceptSchemeWriterEngine, additionalLinks);
@@ -304,7 +307,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
             //        WriteStructures(writer, "DataConstraints", objects, SDMX_STRUCTURE_TYPE.CONTENT_CONSTRAINT, additionalLinks);
             //        WriteStructures(writer, "DataConsumerSchemes", objects, SDMX_STRUCTURE_TYPE.DATA_CONSUMER_SCHEME, additionalLinks);
             WriteStructures(writer, "Dataflows", objects.Dataflows, dataflowWriterEngine, additionalLinks);
-            //        WriteStructures(writer, "DataProviderSchemes", objects, SDMX_STRUCTURE_TYPE.DATA_PROVIDER_SCHEME, additionalLinks);
+            WriteStructures(writer, "DataProviderSchemes", objects.DataProviderSchemes, StaxDataProviderSchemeWriterEngineV3.Instance, additionalLinks);
             WriteStructures(writer, "DataStructures", objects.DataStructures, dsdWriterEngine, additionalLinks);
             //        WriteStructures(writer, "GeographicCodelists", geographicalCodelists, StaxGeographicCodelistWriterEngineV3.Instance, additionalLinks);
             //        WriteStructures(writer, "GeoGridCodelists", geoCodelists, StaxGeoCodelistWriterEngineV3.Instance, additionalLinks);  //TODO Other writers

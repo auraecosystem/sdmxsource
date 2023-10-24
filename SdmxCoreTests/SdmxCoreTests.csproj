@@ -28,7 +28,7 @@
     <None Update="Resources\Engine\Structure\3.0.0\CategoryScheme\TestGenerateFlatScheme.xml">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Resources\Engine\Structure\3.0.0\CategoryScheme\TestGenerateHierarchicalScheme.xml">
+    <None Update="Resources\Engine\Structure\3.0.0\CategoryScheme\ΤestGenerateHierarchicalScheme.xml">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Update="Resources\Engine\Structure\3.0.0\ProvisionAgreement\TestSimpleProvision.xml">
