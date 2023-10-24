@@ -43,7 +43,7 @@ namespace SdmxCoreTests.Format.Ml.Writer.Generic
         }
 
         [Test]
-        public void ΤestGenerateHierarchicalScheme()
+        public void TestGenerateHierarchicalScheme()
         {
             AssertWriter(TestCategorySchemeInstances.GenerateHierarchicalScheme());
         }
