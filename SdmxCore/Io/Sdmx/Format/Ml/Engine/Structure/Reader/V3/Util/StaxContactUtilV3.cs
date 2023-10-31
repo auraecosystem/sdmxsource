@@ -32,7 +32,8 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util
     {
         public static void ProcessObject(IContactMutableObject contact, IStaxReader reader)
         {
-            contact.Id = reader.GetAttributes()["id"];
+            contact.Id = reader.GetAttributes().ContainsKey("id") ? reader.GetAttributes()["id"] : null;
+
             while (reader.MoveNextNode())
             {
                 string nodeName = reader.ElementName;
