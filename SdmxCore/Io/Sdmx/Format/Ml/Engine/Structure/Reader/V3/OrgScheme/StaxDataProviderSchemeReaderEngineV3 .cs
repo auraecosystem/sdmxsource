@@ -1,20 +1,42 @@
-using System;
-using System.Collections.Generic;
-using Io.Sdmx.Api.Singleton;
-using Io.Sdmx.Api.Xml;
-using Io.Sdmx.Format.Ml.Api.Engine;
-using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
-using Io.Sdmx.Format.Ml.Util;
-using Io.Sdmx.Utils.Core.Application;
-using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.OrgScheme;
+// -----------------------------------------------------------------------
+// <copyright file="StaxAbstractOrgansiationReaderV3.cs" company="EUROSTAT">
+//   DateTime Created : 2023-10-31
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxAPI.
+//     SdmxAPI is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxAPI is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
+// </copyright>
+// -----------------------------------------------------------------------
 
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.OrgScheme
 {
+    using System.Collections.Generic;
+    using Io.Sdmx.Api.Singleton;
+    using Io.Sdmx.Api.Xml;
+    using Io.Sdmx.Format.Ml.Api.Engine;
+    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
+    using Io.Sdmx.Format.Ml.Util;
+    using Io.Sdmx.Utils.Core.Application;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+
     public class StaxDataProviderSchemeReaderEngineV3 : StaxAbstractOrgansiationReaderV3, IStaxMaintainableReaderEngine<IDataProviderScheme>, IFusionSingleton
     {
         private static StaxDataProviderSchemeReaderEngineV3 _instance;
@@ -38,7 +60,6 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.OrgScheme
         {
             _instance = null;
         }
-
 
         public ISdmxObjects ObtainObjectsFromSDMX(IStaxReader reader)
         {
