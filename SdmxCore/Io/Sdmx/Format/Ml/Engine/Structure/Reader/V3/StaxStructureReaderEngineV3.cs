@@ -50,7 +50,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
             _structureTypesToNodeName.Put("DataConstraints", SdmxStructureEnumType.ContentConstraint);
             //        structureTypesToNodeName.put("DataConsumerSchemes", SDMX_STRUCTURE_TYPE.DATA_CONSUMER_SCHEME);
             _structureTypesToNodeName.Put("Dataflows", SdmxStructureEnumType.Dataflow);
-            //        structureTypesToNodeName.put("DataProviderSchemes", SDMX_STRUCTURE_TYPE.DATA_PROVIDER_SCHEME);
+            _structureTypesToNodeName.Put("DataProviderSchemes", SdmxStructureEnumType.DataProviderScheme);
             _structureTypesToNodeName.Put("DataStructures", SdmxStructureEnumType.Dsd);
             //        structureTypesToNodeName.put("GeographicCodelists", SDMX_STRUCTURE_TYPE.CODE_LIST);
             //        structureTypesToNodeName.put("GeoGridCodelists", SDMX_STRUCTURE_TYPE.CODE_LIST);

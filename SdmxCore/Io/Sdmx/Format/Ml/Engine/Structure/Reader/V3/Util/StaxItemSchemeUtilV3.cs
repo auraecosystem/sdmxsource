@@ -28,12 +28,11 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util
     using Io.Sdmx.Api.Xml;
     using Io.Sdmx.Format.Ml.Util;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
 
     public class StaxItemSchemeUtilV3
     {
-        public static void ProcessObject(IItemSchemeMutableObject<ICategoryMutableObject> obj, IStaxReader reader)
-        {
+        public static void ProcessObject<T>(IItemSchemeMutableObject<T> obj, IStaxReader reader) where T : IItemMutableObject
+        {            
             bool IsPartial = StaxStructureUtil.GetAttributeAsBoolean(reader.GetAttributes(), "IsPartial", false, false);
             obj.IsPartial = IsPartial;
             StaxMaintainableUtilV3.ProcessObject(obj, reader);
