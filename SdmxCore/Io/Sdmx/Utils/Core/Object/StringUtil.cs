@@ -60,7 +60,7 @@ namespace Io.Sdmx.Utils.Core.Object
             {
                 return str;
             }
-            WeakReference<string> cached = s_manualCache[str];
+            WeakReference<string> cached = s_manualCache.ContainsKey(str) ? s_manualCache[str] : null;
             if (cached != null)
             {
                 if (cached.TryGetTarget(out string value))

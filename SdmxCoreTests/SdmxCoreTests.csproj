@@ -31,6 +31,36 @@
     <None Update="Resources\Engine\Structure\3.0.0\CategoryScheme\TestGenerateHierarchicalScheme.xml">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <None Update="Resources\Engine\Structure\3.0.0\ContentConstraint\TestActualConstraint.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Engine\Structure\3.0.0\ContentConstraint\TestCascade.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Engine\Structure\3.0.0\ContentConstraint\TestCubeConstraintOnComponent.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Engine\Structure\3.0.0\ContentConstraint\TestCubeConstraintWithValidity.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Engine\Structure\3.0.0\ContentConstraint\TestCubesRemovePrefix.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Engine\Structure\3.0.0\ContentConstraint\TestMultipleCubes.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Engine\Structure\3.0.0\ContentConstraint\TestSeriesConstraint.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Engine\Structure\3.0.0\ContentConstraint\TestSeriesConstraintWithAttrValues.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Engine\Structure\3.0.0\ContentConstraint\TestSeriesConstraintWithMultiValues.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Engine\Structure\3.0.0\ContentConstraint\TestSeriesRemovePrefix.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
     <None Update="Resources\Engine\Structure\3.0.0\DataProviderScheme\TestContactDetails.xml">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

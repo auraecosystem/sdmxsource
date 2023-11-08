@@ -29,6 +29,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry
 
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
 
     #endregion
 
@@ -40,7 +41,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry
         /// <summary>
         ///     Gets the key values.
         /// </summary>
-        IList<IKeyValue> KeyValues { get; }
+        IList<IKeyValue> KeyValues { get; set; }
 
         /// <summary>
         ///     Adds the specified key value.
@@ -49,5 +50,28 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry
         ///     The key value.
         /// </param>
         void AddKeyValue(IKeyValue keyvalue);
+
+        /// <summary>
+        ///  Get Component Values
+        /// </summary>
+        IList<IConstrainedKeyValue> ComponentValues { get; set; }
+
+        /// <summary>
+        ///  Adds a Component Value
+        /// </summary>
+        /// <param name="componentValue"></param>
+        void AddComponentValues(IConstrainedKeyValue componentValue);
+
+        /// <summary>
+        ///   Property Valid From
+        /// </summary>
+        string ValidFrom { get; set; }
+
+        /// <summary>
+        ///   Property Valid To
+        /// </summary>
+        string ValidTo { get; set; }
+
+
     }
 }

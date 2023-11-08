@@ -280,6 +280,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
+        ///   Check if is earlier
+        /// </summary>
+        /// <param name="date"></param>
+        /// <returns></returns>
+        public virtual bool IsEarlier(ISdmxDate date)
+        {
+            return this.Date.TimeOfDay < date.Date.TimeOfDay;
+        }
+
+        /// <summary>
         /// Returns date + duration - 1 second
         /// </summary>
         public DateTime PeriodEndDate =>

@@ -27,6 +27,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry
 
     using System.Collections.Generic;
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
     #endregion
@@ -66,6 +67,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry
         IList<string> Values { get; }
 
         /// <summary>
+        ///   Gets or sets the code prefix.
+        /// </summary>
+        bool IsRemovePrefix { get; set; }
+
+        /// <summary>
         ///     Where the values are coded, and the codes have child codes, if a value if to be cascaded, then include all the
         ///     child
         ///     codes in the constraint for inclusion / exclusion
@@ -75,6 +81,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry
         ///     true if the value is set to be cascaded
         /// </returns>
         bool IsCascadeValue(string value);
+
+        /// <summary>
+        ///  the time range for which the value is constrained
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        ISdmxPeriod GetValidityPeriod(string value);
 
         /// <summary>
         /// The comparison operator for the component values.

@@ -24,15 +24,14 @@
 
 namespace SdmxCoreTests.Format.Ml.Reader
 {
+    using Io.Sdmx.Format.Ml.Api.Engine;
+    using NUnit.Framework;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Util.Io;
     using SdmxCoreTests.Format.Ml;
-    using Io.Sdmx.Format.Ml.Api.Engine;
-    using NUnit.Framework;
-    using Org.Sdmxsource.Util;
 
     public abstract class AbstractReaderTests : AbstractReadWriteTests
     {

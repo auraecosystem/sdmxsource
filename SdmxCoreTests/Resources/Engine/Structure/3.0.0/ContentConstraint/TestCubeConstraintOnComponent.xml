@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<message:Structure xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/common" xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<message:Header>
+		<message:ID>IREF126202</message:ID>
+		<message:Test>false</message:Test>
+		<message:Prepared>2021-09-08T14:50:28Z</message:Prepared>
+		<message:Sender id="ZZZ"/>
+		<message:Receiver id="not_supplied"/>
+	</message:Header>
+	<message:Structures>
+		<str:DataConstraints>
+			<str:DataConstraint agencyID="ACY" id="CONS9" isExternalReference="false" role="Allowed" urn="urn:sdmx:org.sdmx.infomodel.registry.DataConstraint=ACY:CONS9(1.0)" version="1.0">
+				<com:Name xml:lang="en">CONS9 Name</com:Name>
+				<str:ConstraintAttachment>
+					<str:DataStructure>urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ACY:EXR(1.0)</str:DataStructure>
+				</str:ConstraintAttachment>
+				<str:CubeRegion include="true">
+					<str:Component id="DECIMALS">
+						<str:Value>0</str:Value>
+						<str:Value>1</str:Value>
+					</str:Component>
+				</str:CubeRegion>
+				<str:CubeRegion include="false">
+					<str:Component id="UNIT_MULT">
+						<str:Value>15</str:Value>
+						<str:Value>12</str:Value>
+						<str:Value>9</str:Value>
+						<str:Value>8</str:Value>
+					</str:Component>
+				</str:CubeRegion>
+			</str:DataConstraint>
+		</str:DataConstraints>
+	</message:Structures>
+</message:Structure>

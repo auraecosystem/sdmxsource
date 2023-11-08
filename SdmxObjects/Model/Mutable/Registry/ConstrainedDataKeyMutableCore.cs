@@ -39,11 +39,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
     /// </summary>
     [Serializable]
     public class ConstrainedDataKeyMutableCore : MutableCore, IConstrainedDataKeyMutableObject
-    {
-        /// <summary>
-        ///     The key values.
-        /// </summary>
-        private readonly IList<IKeyValue> _keyValues;
+    {       
+        private IList<IKeyValue> _keyValues;
+        private IList<IConstrainedKeyValue> _componentValues;
+        private string _validFrom;
+        private string _validTo;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ConstrainedDataKeyMutableCore" /> class.
@@ -51,7 +51,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         public ConstrainedDataKeyMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConstrainedDataKey))
         {
-            this._keyValues = new List<IKeyValue>();
+            _keyValues = new List<IKeyValue>();
+            _componentValues = new List<IConstrainedKeyValue>();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -67,11 +68,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         public ConstrainedDataKeyMutableCore(IConstrainedDataKey immutable)
             : base(immutable)
         {
-            this._keyValues = new List<IKeyValue>();
+            _keyValues = new List<IKeyValue>();
 
             foreach (IKeyValue each in immutable.KeyValues)
             {
-                this._keyValues.Add(new KeyValueImpl(each.Code, each.Concept));
+                _keyValues.Add(new KeyValueImpl(each.Code, each.Concept));
+            }
+
+            foreach (IConstrainedKeyValue kv in immutable.ComponentValues)
+            {
+                _componentValues.Add(kv);
             }
         }
 
@@ -79,10 +85,34 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         ///     Gets the key values.
         /// </summary>
         public virtual IList<IKeyValue> KeyValues
+        {           
+            get => _keyValues;
+            set => _keyValues = value;
+        }
+      
+        public virtual IList<IConstrainedKeyValue> ComponentValues
         {
-            get
+            get => _componentValues;
+            set { _componentValues = value; }
+        }
+
+        public string ValidFrom
+        {
+            get => _validFrom;
+            set { _validFrom = value; }
+        }
+
+        public string ValidTo
+        {
+            get => _validTo;
+            set { _validTo = value; }
+        }
+
+        public void AddComponentValues(IConstrainedKeyValue componentValue)
+        {
+            if (componentValue == null)
             {
-                return new ReadOnlyCollection<IKeyValue>(this._keyValues);
+                _componentValues.Add(componentValue);
             }
         }
 
@@ -96,8 +126,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             if (keyvalue != null)
             {
-                this._keyValues.Add(keyvalue);
+                _keyValues.Add(keyvalue);
             }
         }
+    
     }
 }

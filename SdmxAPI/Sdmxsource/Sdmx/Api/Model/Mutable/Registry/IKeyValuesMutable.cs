@@ -57,6 +57,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry
         ITimeRangeMutableObject TimeRange { get; set; }
 
         /// <summary>
+        ///   Gets or sets the code prefix.
+        /// </summary>
+        bool IsRemovePrefix { get; set; }
+
+        /// <summary>
         ///     The add cascade.
         /// </summary>
         /// <param name="value_ren">The value</param>
@@ -76,5 +81,29 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry
         ///     True if cascade value .
         /// </returns>
         bool IsCascadeValue(string value);
+
+        /// <summary>
+        ///  Sets Validity
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="validFrom"></param>
+        /// <param name="validTo"></param>
+        /// <returns></returns>
+        IKeyValuesMutable SetValidity(string value, string validFrom, string validTo);
+
+        /// <summary>
+        ///  Get the validity from
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        string GetValidFrom(string value);
+
+        /// <summary>
+        ///  Get the validity to
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        string GetValidTo(string value);
+   
     }
 }

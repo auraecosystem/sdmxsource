@@ -27,7 +27,7 @@ namespace SdmxCoreTests.Utils
     using System.Collections.Generic;
 
     /// <summary> 
-    /// Utility class providing helper methods to expand the functionality of Java Collections. 
+    /// Utility class providing helper methods to expand the functionality of C# Collections. 
     /// </summary> 
     public class CollectionUtil
     {
@@ -40,6 +40,35 @@ namespace SdmxCoreTests.Utils
                 map.Add(key, set);
             }
             set.Add(value);
+        }
+
+        public static List<T> GetImmutableList<T>(params T[] contents)
+        {
+            List<T> list = new List<T>(contents == null ? 0 : contents.Length);
+
+            if (contents != null)
+            {
+                foreach (T item in contents)
+                {
+                    if (item != null)
+                    {
+                        list.Add(item);
+                    }
+                }
+            }
+
+            return list;
+        }
+
+        public static void AddToMappedList<V, T>(IDictionary<V, List<T>> map, V key, T value)
+        {
+            if (!map.TryGetValue(key, out List<T> list))
+            {
+                list = new List<T>();
+                map[key] = list;
+            }
+
+            list.Add(value);
         }
     }
 }

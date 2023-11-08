@@ -157,6 +157,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         }
 
         /// <summary>
+        ///   Add Url to data sources
+        /// </summary>
+        /// <param name="url"></param>
+        public virtual void AddDataSources(string url)
+        {           
+            if (url != null)
+            {
+                IDataSourceMutableObject simpleDs = new DataSourceMutableCore();
+                simpleDs.DataUrl = new Uri(url);
+                simpleDs.SimpleDatasource = true; 
+                _dataSources.Add(simpleDs);
+            }
+        }
+
+        /// <summary>
         ///     The add structure reference.
         /// </summary>
         /// <param name="structureReference">
