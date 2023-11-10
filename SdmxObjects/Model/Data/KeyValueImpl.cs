@@ -27,6 +27,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
     using System.Collections.Generic;
     using System.Linq;
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
+    using Org.Sdmxsource.Util.Object;
 
     /// <summary>
     ///     The key value impl.
@@ -48,7 +49,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         private static readonly Dictionary<string, WeakReference<KeyValueImpl>> cache = new Dictionary<string, WeakReference<KeyValueImpl>>();
 
         /// <summary>
-        /// 
+        ///   Initializes a new instance of the <see cref="KeyValueImpl" /> class.
+        ///   Caching Refernce Type of KeyValueImpl
         /// </summary>
         /// <param name="id"></param>
         /// <param name="value"></param>
@@ -113,14 +115,30 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             _concept = concept;
         }
 
-        private KeyValueImpl(string concept, string[] complexNodeValues)
+        /// <summary>
+        ///      Initializes a new instance of the <see cref="KeyValueImpl" /> class.
+        /// </summary>
+        /// <param name="concept"></param>
+        /// <param name="complexNodeValues"></param>
+        public KeyValueImpl(string concept, string[] complexNodeValues)
         {
-            _complexNodeValues = new List<IComplexNodeValue>(complexNodeValues.Select(x => new ComplexNodeValue(x)));
-            _concept = concept;
-            _code = complexNodeValues.First();
+            _concept = StringUtil.ManualIntern(concept);           
+            
+            if(complexNodeValues != null && complexNodeValues.Length > 0 ) 
+            {
+                if(complexNodeValues.Length > 1) 
+                {                   
+                    foreach (string value in complexNodeValues)
+                    {                       
+                        _complexNodeValues.Add(new ComplexNodeValue(value));
+                    }
+                }
+                else
+                {
+                    _code = StringUtil.ManualIntern(complexNodeValues.First());
+                }
+            }       
         }
-
-
 
         /// <summary>
         ///     Gets the code.
