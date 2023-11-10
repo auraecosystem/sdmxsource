@@ -35,6 +35,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
@@ -157,6 +158,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 throw new SdmxNoResultsException("Cannot find datasetructure for query " + Dataflow.DataStructureRef);
             }
 
+            MetadataStructure = query.MetadataStructure;
+
             FirstNObservations = query.FirstNObservations;
             LastNObservations = query.LastNObservations;
 
@@ -202,6 +205,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </summary>
         /// <value>The data provider.</value>
         public ISet<IDataProvider> DataProvider { get; private set; }
+
+        /// <summary>
+        ///     Gets or sets the metadata structure.
+        /// </summary>
+        /// <value>
+        ///     The metadata structure.
+        /// </value>
+        public IMetadataStructureDefinitionObject MetadataStructure { get; private set; }
 
         /// <summary>
         /// Gets the Key Family (Data Structure Definition) that this query is returning data for.

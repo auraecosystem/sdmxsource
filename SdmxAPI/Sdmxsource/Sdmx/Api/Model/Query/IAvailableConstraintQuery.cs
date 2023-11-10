@@ -30,6 +30,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
 
     /// <summary>
@@ -54,6 +55,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         ///     Gets the data provider(s) that the query is for, an empty list represents ALL
         /// </summary>
         ISet<IDataProvider> DataProvider { get; }
+
+        /// <summary>
+        ///     Gets the metadata structure.
+        /// </summary>
+        IMetadataStructureDefinitionObject MetadataStructure { get; }
 
         /// <summary>
         ///     Gets the Key Family (Data Structure Definition) that this query is returning data for.
