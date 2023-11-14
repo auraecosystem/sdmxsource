@@ -62,6 +62,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry
         void AddDataSources(IDataSourceMutableObject dataSourceMutableObject);
 
         /// <summary>
+        ///   Add url to data sources
+        /// </summary>
+        /// <param name="url"></param>
+        void AddDataSources(string url);
+
+        /// <summary>
         ///     The add structure reference.
         /// </summary>
         /// <param name="structureReference">

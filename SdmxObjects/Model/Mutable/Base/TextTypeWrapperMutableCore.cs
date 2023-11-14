@@ -109,5 +109,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                 this._valueren = value;
             }
         }
+
+        /// <summary>
+        ///  Get a new Instance of the object
+        /// </summary>
+        /// <param name="locale"></param>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public static TextTypeWrapperMutableCore GetInstance(string locale, string value)
+        {
+            return new TextTypeWrapperMutableCore(locale, value);
+        }
+
     }
 }

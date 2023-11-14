@@ -854,6 +854,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <summary>
+        ///   The number of Periods
+        /// </summary>
+        /// <param name="timeFormat"></param>
+        /// <returns></returns>
+        public static int GetNumberOfPeriods(TimeFormat timeFormat)
+        {
+            return PeriodicityFactory.Create(timeFormat).PeriodCount;
+        }
+
+        /// <summary>
         ///     The format date.
         /// </summary>
         /// <param name="valueRen">
@@ -930,6 +940,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                 returnList.Add(FormatDate(pointer, format));
                 pointer = periodicity.AddPeriod(pointer);
             }
-        }
+        }     
     }
 }

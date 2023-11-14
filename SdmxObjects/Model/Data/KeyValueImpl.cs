@@ -27,6 +27,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
     using System.Collections.Generic;
     using System.Linq;
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
+    using Org.Sdmxsource.Util.Object;
 
     /// <summary>
     ///     The key value impl.
@@ -44,7 +45,42 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// </summary>
         private readonly string _concept;
 
-        private readonly List<IComplexNodeValue> _complexNodeValues; 
+        private readonly List<IComplexNodeValue> _complexNodeValues;
+        private static readonly Dictionary<string, WeakReference<KeyValueImpl>> cache = new Dictionary<string, WeakReference<KeyValueImpl>>();
+
+        /// <summary>
+        ///   Initializes a new instance of the <see cref="KeyValueImpl" /> class.
+        ///   Caching Refernce Type of KeyValueImpl
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public static IKeyValue GetInstance(string id, params string[] value)
+        {
+            if (value != null && value.Length > 1)
+            {
+                return new KeyValueImpl(id, value);
+            }
+            if (value == null || value.Length == 0)
+            {
+                return new KeyValueImpl(id, value);
+            }
+            string key = id + ":" + value[0];
+
+            lock (cache)
+            {
+                if (cache.TryGetValue(key, out WeakReference<KeyValueImpl> weakKv) 
+                    && weakKv.TryGetTarget(out KeyValueImpl returnKv))
+                {
+                    return returnKv;
+                }
+              
+                var newKv = new KeyValueImpl(id, value);
+                weakKv = new WeakReference<KeyValueImpl>(newKv);
+                cache[key] = weakKv;
+                return newKv;
+            }
+        }
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="KeyValueImpl" /> class.
@@ -64,22 +100,45 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// </param>
         public KeyValueImpl(string code0, string concept1)
         {
-            this._code = code0;
-            this._concept = concept1;
+            _code = code0;
+            _concept = concept1;
         }
 
+        /// <summary>
+        ///      Initializes a new instance of the <see cref="KeyValueImpl" /> class.
+        /// </summary>
+        /// <param name="concept"></param>
+        /// <param name="complexNodeValues"></param>
         public KeyValueImpl(string concept, List<IComplexNodeValue> complexNodeValues)
         {
-            this._complexNodeValues = complexNodeValues;
-            this._concept = concept;
+            _complexNodeValues = complexNodeValues;
+            _concept = concept;
         }
+
+        /// <summary>
+        ///      Initializes a new instance of the <see cref="KeyValueImpl" /> class.
+        /// </summary>
+        /// <param name="concept"></param>
+        /// <param name="complexNodeValues"></param>
         public KeyValueImpl(string concept, string[] complexNodeValues)
         {
-            this._complexNodeValues = new List<IComplexNodeValue>(complexNodeValues.Select(x => new ComplexNodeValue(x)));
-            this._concept = concept;
+            _concept = StringUtil.ManualIntern(concept);           
+            
+            if(complexNodeValues != null && complexNodeValues.Length > 0 ) 
+            {
+                if(complexNodeValues.Length > 1) 
+                {                   
+                    foreach (string value in complexNodeValues)
+                    {                       
+                        _complexNodeValues.Add(new ComplexNodeValue(value));
+                    }
+                }
+                else
+                {
+                    _code = StringUtil.ManualIntern(complexNodeValues.First());
+                }
+            }       
         }
-
-
 
         /// <summary>
         ///     Gets the code.
@@ -156,7 +215,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         {
             var that = obj as IKeyValue;
             if (that != null)
-            {
+            {              
                 return this.Concept.Equals(that.Concept) && this.Code.Equals(that.Code);
             }
 
@@ -178,7 +237,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <returns> The <see cref="string" /> . </returns>
         public override string ToString()
         {
-            return this._concept + ":" + this._code;
+            return _concept + ":" + _code;
         }
     }
 }

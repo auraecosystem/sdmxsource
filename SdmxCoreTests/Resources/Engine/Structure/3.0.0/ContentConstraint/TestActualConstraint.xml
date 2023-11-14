@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<message:Structure xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/common" xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<message:Header>
+		<message:ID>IREF587108</message:ID>
+		<message:Test>false</message:Test>
+		<message:Prepared>2021-09-03T08:45:13Z</message:Prepared>
+		<message:Sender id="ZZZ"/>
+		<message:Receiver id="not_supplied"/>
+	</message:Header>
+	<message:Structures>
+		<str:DataConstraints>
+			<str:DataConstraint agencyID="ACY" id="CONS2" isExternalReference="false" role="Actual" urn="urn:sdmx:org.sdmx.infomodel.registry.DataConstraint=ACY:CONS2(1.0)" version="1.0">
+				<com:Name xml:lang="en">CONS2 Name</com:Name>
+				<str:ConstraintAttachment>
+					<str:DataStructure>urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ACY:EXR(1.0)</str:DataStructure>
+				</str:ConstraintAttachment>
+				<str:CubeRegion include="true">
+					<str:KeyValue id="REF_AREA">
+						<str:Value>EUR</str:Value>
+						<str:Value>ASIA</str:Value>
+					</str:KeyValue>
+				</str:CubeRegion>
+				<str:CubeRegion include="false">
+					<str:KeyValue id="INDICATOR">
+						<str:Value>BIR%</str:Value>
+					</str:KeyValue>
+				</str:CubeRegion>
+			</str:DataConstraint>
+		</str:DataConstraints>
+	</message:Structures>
+</message:Structure>

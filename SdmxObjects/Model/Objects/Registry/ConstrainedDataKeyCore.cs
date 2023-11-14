@@ -51,6 +51,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         private readonly IList<IKeyValue> _keyValues;
 
         /// <summary>
+        ///     The _component values
+        /// </summary>
+        private readonly IList<IConstrainedKeyValue> _componentValues;
+
+        /// <summary>
         ///     Initializes a new instance of the <see cref="ConstrainedDataKeyCore" /> class.
         /// </summary>
         /// <param name="mutable">
@@ -68,11 +73,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 throw new ArgumentNullException("mutable");
             }
 
-            this._keyValues = new List<IKeyValue>();
+            _keyValues = new List<IKeyValue>();
+            _componentValues = new List<IConstrainedKeyValue>();
 
             foreach (IKeyValue each in mutable.KeyValues)
             {
-                this._keyValues.Add(new KeyValueImpl(each.Code, each.Concept));
+                _keyValues.Add(new KeyValueImpl(each.Code, each.Concept));
+            }
+
+            foreach (IConstrainedKeyValue item in mutable.ComponentValues)
+            {
+                _componentValues.Add(item);
             }
 
             this.Validate();
@@ -170,6 +181,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 return new List<IKeyValue>(this._keyValues);
             }
         }
+
+        /// <summary>
+        ///   Gets the Components values.
+        /// </summary>
+        public virtual IList<IConstrainedKeyValue> ComponentValues => new List<IConstrainedKeyValue>(_componentValues);    
 
         /// <summary>
         ///     The deep equals.

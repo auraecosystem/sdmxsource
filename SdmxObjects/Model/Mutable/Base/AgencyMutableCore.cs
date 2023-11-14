@@ -24,7 +24,7 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 {
     using System;
-
+    using System.Collections.Generic;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -35,12 +35,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
     [Serializable]
     public class AgencyMutableCore : OrganisationMutableObjectCore, IAgencyMutableObject
     {
+        private IList<TextTypeWrapperMutableCore> _names;
         /// <summary>
         ///     Initializes a new instance of the <see cref="AgencyMutableCore" /> class.
         /// </summary>
         public AgencyMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Agency))
         {
+            _names = new List<TextTypeWrapperMutableCore>();
         }
 
         /// <summary>
@@ -52,6 +54,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         public AgencyMutableCore(IAgency objTarget)
             : base(objTarget)
         {
+            _names = new List<TextTypeWrapperMutableCore>();
+        }
+
+        /// <summary>
+        ///   Get or set the Names
+        /// </summary>
+        public virtual IList<TextTypeWrapperMutableCore> Names
+        {
+            get => (IList<TextTypeWrapperMutableCore>)base.Names;
+            set { _names = value; }
         }
     }
 }

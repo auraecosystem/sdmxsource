@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<message:Structure xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/common" xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<message:Header>
+		<message:ID>IREF586901</message:ID>
+		<message:Test>false</message:Test>
+		<message:Prepared>2021-09-03T08:44:55Z</message:Prepared>
+		<message:Sender id="ZZZ"/>
+		<message:Receiver id="not_supplied"/>
+	</message:Header>
+	<message:Structures>
+		<str:DataConstraints>
+			<str:DataConstraint agencyID="ACY" id="CONS3" isExternalReference="false" role="Allowed" urn="urn:sdmx:org.sdmx.infomodel.registry.DataConstraint=ACY:CONS3(1.0)" version="1.0">
+				<com:Name xml:lang="en">CONS3 Name</com:Name>
+				<str:ConstraintAttachment>
+					<str:DataStructure>urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ACY:EXR(1.0)</str:DataStructure>
+				</str:ConstraintAttachment>
+				<str:DataKeySet isIncluded="true">
+					<str:Key>
+						<str:KeyValue id="FREQ">
+							<str:Value>A</str:Value>
+						</str:KeyValue>
+						<str:KeyValue id="REF_AREA">
+							<str:Value>UK</str:Value>
+						</str:KeyValue>
+						<str:KeyValue id="INDICATOR">
+							<str:Value>ABC</str:Value>
+						</str:KeyValue>
+					</str:Key>
+				</str:DataKeySet>
+				<str:DataKeySet isIncluded="false">
+					<str:Key>
+						<str:KeyValue id="FREQ">
+							<str:Value>M</str:Value>
+						</str:KeyValue>
+						<str:KeyValue id="INDICATOR">
+							<str:Value>ABC</str:Value>
+						</str:KeyValue>
+						<str:KeyValue id="INDUSTRY" removePrefix="true">
+							<str:Value>REV1_%</str:Value>
+						</str:KeyValue>
+					</str:Key>
+				</str:DataKeySet>
+			</str:DataConstraint>
+		</str:DataConstraints>
+	</message:Structures>
+</message:Structure>

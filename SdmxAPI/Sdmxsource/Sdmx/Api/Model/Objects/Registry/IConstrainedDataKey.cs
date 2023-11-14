@@ -41,5 +41,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry
         ///     Gets the key values.
         /// </summary>
         IList<IKeyValue> KeyValues { get; }
+
+        /// <summary>
+        ///  Gets the Component values
+        /// </summary>
+        IList<IConstrainedKeyValue> ComponentValues { get; }
     }
 }

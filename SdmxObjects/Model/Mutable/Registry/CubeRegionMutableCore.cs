@@ -115,6 +115,58 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         }
 
         /// <summary>
+        ///     The add key value.
+        /// </summary>
+        /// <param name="inputValue">The input value.</param>
+        public virtual void AddKeyValue(IKeyValuesMutable inputValue)
+        {
+            if (inputValue == null)
+            {
+                return;
+            }
+
+            IKeyValuesMutable foundKvm = null;
+            foreach (IKeyValuesMutable kvm in _keyValues)
+            {
+                if (kvm.Id != null &&
+                    kvm.Id.Equals(inputValue.Id))
+                {
+                    foundKvm = kvm;
+                    break;
+                }
+            }
+
+            if (foundKvm == null)
+            {
+                // This id doesn't already exist so just add the KeyValuesMutable
+                _keyValues.Add(inputValue);
+            }
+            else
+            {
+                // A KeyValuesMutable with this id does already exist so merge the inputVlaue
+                foreach (string val in inputValue.KeyValues)
+                {
+                    bool valueFound = false;
+                    {
+                        foreach (string str in foundKvm.KeyValues)
+                        {
+                            if (str.Equals(val))
+                            {
+                                valueFound = true;
+                                break;
+                            }
+                        }
+
+                        if (!valueFound)
+                        {
+                            foundKvm.AddValue(val);
+                        }
+                    }
+                }
+            }
+
+        }
+        /// <summary>
         ///     The add attribute value.
         /// </summary>
         /// <param name="attvalue">
@@ -129,38 +181,38 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         ///     The add key value.
         /// </summary>
         /// <param name="inputValue">The input value.</param>
-        public virtual void AddKeyValue(IKeyValuesMutable inputValue)
-        {
-            if (inputValue == null)
-            {
-                return;
-            }
+        //public virtual void AddKeyValue(IKeyValuesMutable inputValue)
+        //{
+        //    if (inputValue == null)
+        //    {
+        //        return;
+        //    }
 
-            IKeyValuesMutable foundKvm = null;
-            foreach (IKeyValuesMutable kvm in this._keyValues)
-            {
-                if (kvm.Id != null && kvm.Id.Equals(inputValue.Id))
-                {
-                    foundKvm = kvm;
-                    break;
-                }
-            }
+        //    IKeyValuesMutable foundKvm = null;
+        //    foreach (IKeyValuesMutable kvm in this._keyValues)
+        //    {
+        //        if (kvm.Id != null && kvm.Id.Equals(inputValue.Id))
+        //        {
+        //            foundKvm = kvm;
+        //            break;
+        //        }
+        //    }
 
-            if (foundKvm == null)
-            {
-                // This id doesn't already exist so just add the KeyValuesMutable
-                this._keyValues.Add(inputValue);
-            }
-            else
-            {
-                // A KeyValuesMutable with this id does already exist so merge the inputVlaue
-                var q = (from x in inputValue.KeyValues select x).Distinct();
-                foreach (var itm in q)
-                {
-                    foundKvm.AddValue(itm);
-                }
-            }
-        }
+        //    if (foundKvm == null)
+        //    {
+        //        // This id doesn't already exist so just add the KeyValuesMutable
+        //        this._keyValues.Add(inputValue);
+        //    }
+        //    else
+        //    {
+        //        // A KeyValuesMutable with this id does already exist so merge the inputVlaue
+        //        var q = (from x in inputValue.KeyValues select x).Distinct();
+        //        foreach (var itm in q)
+        //        {
+        //            foundKvm.AddValue(itm);
+        //        }
+        //    }
+        //}
 
         /// <summary>
         ///     The create mutable instance.

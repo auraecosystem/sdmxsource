@@ -76,6 +76,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Base
         bool IsLater(ISdmxDate date);
 
         /// <summary>
+        ///  Gets a value indicating whether the is earlier then the date provided
+        /// </summary>
+        /// <param name="date"></param>
+        /// <returns></returns>
+        bool IsEarlier(ISdmxDate date);
+
+        /// <summary>
         /// Returns date + duration - 1 second
         /// </summary>
         DateTime PeriodEndDate { get; }

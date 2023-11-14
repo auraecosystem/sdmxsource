@@ -25,15 +25,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 {
     using System;
     using System.Collections.Generic;
-
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Util.Extensions;
+    using Org.Sdmxsource.Util.Object;
 
     /// <summary>
     ///     The key values impl.
@@ -64,6 +66,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// warnings 
         /// </summary>
         private readonly IList<string> _warnings = new List<string>();
+        /// <summary>
+        /// True if the code prefix should be removed before validation; otherwise, false.
+        /// </summary>
+        private bool _removePrefix;
+
+        private IDictionary<string, ISdmxPeriod> _validity = new Dictionary<string, ISdmxPeriod>();
 
 
         /// <summary>
@@ -86,6 +94,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             this._values = new List<string>();
             this._caseCadeList = new List<string>();
             this._id = mutable.Id;
+            _removePrefix = mutable.IsRemovePrefix;
             ISet<string> ensureUnique = new HashSet<string>(StringComparer.Ordinal);
             foreach(var value in mutable.KeyValues)
             {
@@ -107,6 +116,43 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             if (mutable.TimeRange != null)
             {
                 this._timeRange = new TimeRangeCore(mutable.TimeRange, this);
+            }
+
+            if (mutable.KeyValues != null)
+            {
+                //NOTE SDMXSOURCE_SDMXCORE CHANGE
+                List<string> allValues;
+                if (_caseCadeList.Count == 0)
+                {
+                    allValues = _values;
+                }
+                else
+                {
+                    allValues = new List<string>(_values);
+                    allValues.AddAll(_caseCadeList);
+                }
+                int size = allValues.Count;
+                
+                foreach (string value in allValues)
+                {
+                    var v = StringUtil.ManualIntern(value);
+                    string validFrom = mutable.GetValidFrom(v);
+                    string validTo = mutable.GetValidTo(v);
+                    ISdmxPeriod period;
+                    if (ObjectUtil.ValidString(validFrom) || ObjectUtil.ValidString(validTo))
+                    {
+                        period = new SdmxPeriodCore(validFrom, validTo);
+                    }
+                    else
+                    {
+                        period = SdmxPeriodCore.ALL_PERIODS;
+                    }
+
+                    if (!_validity.ContainsKey(value))
+                    {
+                        _validity.Add(value, period);
+                    }
+                }
             }
 
             this.Validate();
@@ -235,6 +281,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
+        /// Gets or Sets the code prefix if is to be removed before validation.
+        /// </summary>
+        public virtual bool IsRemovePrefix
+        {
+            get => _removePrefix;
+            set
+            {
+                if (_removePrefix != value)
+                {
+                    _removePrefix = value;
+                }
+            }
+        }
+
+        /// <summary>
         /// Get the comparison operator.
         /// Defaults to Equal.
         /// </summary>
@@ -326,6 +387,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 throw new SdmxSemmanticException("KeyValues requires an id");
             }
+        }
+
+        public ISdmxPeriod GetValidityPeriod(string value)
+        {
+            return _validity.GetOrDefault(value);
         }
 
         /// <summary>

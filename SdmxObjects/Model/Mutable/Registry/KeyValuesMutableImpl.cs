@@ -28,10 +28,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     ///     The key values mutable impl.
@@ -58,6 +60,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         ///     The values.
         /// </summary>
         private IList<string> _values;
+
+        /// <summary>
+        ///   Prefix flag
+        /// </summary>
+        private bool _removePrefix;
+
+        private IDictionary<string, string> _validFromMap;
+        private IDictionary<string, string> _validToMap;
+
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="KeyValuesMutableImpl" /> class.
@@ -91,12 +102,34 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
             this._values = new List<string>(immutable.Values);
             this._cascadeList = new List<string>();
             this._id = immutable.Id;
+            this._removePrefix = immutable.IsRemovePrefix;
 
             foreach (string each in this._values)
             {
                 if (immutable.IsCascadeValue(each))
                 {
                     this._cascadeList.Add(each);
+                }
+
+                ISdmxPeriod period = immutable.GetValidityPeriod(each);
+                if (!period.IsAllPeriods())
+                {
+                    if (period.GetStartPeriod() != null)
+                    {
+                        if (_validFromMap == null)
+                        {
+                            _validFromMap = new Dictionary<string, string>();
+                        }
+                        _validFromMap.Add(each, period.GetStartPeriod().DateInSdmxFormat);
+                    }
+                    if (period.GetEndPeriod() != null)
+                    {
+                        if (_validToMap == null)
+                        {
+                            _validToMap = new Dictionary<string, string>();
+                        }
+                        _validToMap.Add(each, period.GetEndPeriod().DateInSdmxFormat);
+                    }
                 }
             }
 
@@ -180,6 +213,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
             {
                 return this._values;
             }
+            set { this._values = value; }
         }
 
         /// <summary>
@@ -196,6 +230,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
             {
                 this._timeRange = value;
             }
+        }
+
+        /// <summary>
+        /// Gets or Sets the code prefix if is to be removed before validation.
+        /// </summary>
+        public virtual bool IsRemovePrefix 
+        {
+            get => _removePrefix; 
+            set { _removePrefix = value; }
         }
 
         /// <summary>
@@ -233,6 +276,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
             }
         }
 
+        public string GetValidFrom(string value)
+        {
+            if (_validFromMap == null)
+            {
+                return null;
+            }
+           
+            return _validFromMap.GetOrDefault(value);
+        }
+
+        public string GetValidTo(string value)
+        {
+            if(_validToMap == null)
+            { 
+                return null;
+            }
+
+            return _validToMap.GetOrDefault(value);
+        }
+
         /// <summary>
         ///     The is cascade value.
         /// </summary>
@@ -245,6 +308,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         public virtual bool IsCascadeValue(string value)
         {
             return this._cascadeList.Contains(value);
+        }
+
+        public IKeyValuesMutable SetValidity(string value, string validFrom, string validTo)
+        {
+            if (validFrom != null)
+            {
+                if (_validFromMap == null)
+                {
+                    _validFromMap = new Dictionary<string, string>();   
+                }
+                _validFromMap.Add(value, validFrom);
+            }
+            if (validTo != null)
+            {
+                if (_validToMap == null)
+                {
+                    _validToMap = new Dictionary<string, string>();
+                }
+                _validToMap.Add(value, validTo);
+            }
+            return this;
         }
     }
 }
