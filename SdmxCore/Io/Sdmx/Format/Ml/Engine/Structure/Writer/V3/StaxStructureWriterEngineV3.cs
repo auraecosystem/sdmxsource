@@ -24,36 +24,35 @@
 
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
 {
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+    using System.Collections.Generic;
+    using System.IO;
+    using System.Linq;
+    using Io.Sdmx.Api.Sdmx.Manager.Output;
     using Io.Sdmx.Api.Singleton;
+    using Io.Sdmx.Core.Sdmx.Api.Engine.Structure;
     using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
     using Io.Sdmx.Core.Sdmx.Engine.Structure;
     using Io.Sdmx.Core.Sdmx.Util;
+    using Io.Sdmx.Format.Ml.Api.Engine;
     using Io.Sdmx.Format.Ml.Constant;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
     using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Categorisation;
+    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.CategoryScheme;
+    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.OrgScheme;
     using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Provision;
+    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
     using Io.Sdmx.Utils.Core.Application;
     using Io.Sdmx.Utils.Core.Xml;
-    using Io.Sdmx.Format.Ml.Api.Engine;
-    using System.Collections.Generic;
-    using Io.Sdmx.Api.Sdmx.Manager.Output;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using System.Linq;
-    using System.IO;
-    using Org.Sdmxsource.Util;
-    using Io.Sdmx.Core.Sdmx.Api.Engine.Structure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Header;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using System.Dynamic;
-    using System.Runtime.CompilerServices;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.CategoryScheme;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+    using Org.Sdmxsource.Util;
 
     public class StaxStructureWriterEngineV3 : AbstractStructureWriterEngine, IStructureWriterEngine, IFusionSingleton
     {
@@ -149,7 +148,8 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
                 SdmxStructureEnumType.Dsd,
                 SdmxStructureEnumType.Dataflow,
                 SdmxStructureEnumType.ProvisionAgreement,
-                SdmxStructureEnumType.CategoryScheme
+                SdmxStructureEnumType.CategoryScheme,
+                SdmxStructureEnumType.OrganisationUnitScheme
 
             }.Select(e => SdmxStructureType.GetFromEnum(e)).ToList();
 
@@ -320,7 +320,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
             //        WriteStructures(writer, "MetadataStructures", objects, SDMX_STRUCTURE_TYPE.MSD, additionalLinks);
             //        WriteStructures(writer, "NamePersonalisationSchemes", objects, SDMX_STRUCTURE_TYPE.VTL_NAME_PERSONALISATION_SCHEME, additionalLinks);
             //        //OrganisationSchemeMaps
-            //        WriteStructures(writer, "OrganisationUnitSchemes", objects, SDMX_STRUCTURE_TYPE.ORGANISATION_UNIT_SCHEME, additionalLinks);
+            WriteStructures(writer, "OrganisationUnitSchemes", objects.OrganisationUnitSchemes, StaxOrgUnitSchemeWriterEngineV3.Instance, additionalLinks);
             //        WriteStructures(writer, "Processes", objects, SDMX_STRUCTURE_TYPE.PROCESS, additionalLinks);
             WriteStructures(writer, "ProvisionAgreements", objects.ProvisionAgreements, StaxProvisionWriterEngineV3.Instance, additionalLinks);
             //        WriteStructures(writer, "ReportingTaxonomies", objects, SDMX_STRUCTURE_TYPE.REPORTING_TAXONOMY, additionalLinks);
