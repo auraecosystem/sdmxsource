@@ -8,6 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Folder Include="Io\Sdmx\Im\Objects\Registry\" />
     <Folder Include="Io\Sdmx\Utils\Json\" />
   </ItemGroup>
 

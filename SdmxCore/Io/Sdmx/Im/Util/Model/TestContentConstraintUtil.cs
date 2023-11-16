@@ -2,10 +2,10 @@ namespace Io.Sdmx.Im.Util.Model
 {
     using System;
     using System.Collections.Generic;
-    using Io.Sdmx.Im.Objects.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
     public class TestContentConstraintUtil
     {

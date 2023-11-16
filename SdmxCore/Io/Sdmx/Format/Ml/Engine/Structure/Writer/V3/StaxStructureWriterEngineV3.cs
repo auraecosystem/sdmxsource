@@ -54,6 +54,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
     using System.Dynamic;
     using System.Runtime.CompilerServices;
     using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.CategoryScheme;
+    using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Constraint;
 
     public class StaxStructureWriterEngineV3 : AbstractStructureWriterEngine, IStructureWriterEngine, IFusionSingleton
     {
@@ -149,7 +150,8 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
                 SdmxStructureEnumType.Dsd,
                 SdmxStructureEnumType.Dataflow,
                 SdmxStructureEnumType.ProvisionAgreement,
-                SdmxStructureEnumType.CategoryScheme
+                SdmxStructureEnumType.CategoryScheme,
+                SdmxStructureEnumType.ContentConstraint,
 
             }.Select(e => SdmxStructureType.GetFromEnum(e)).ToList();
 
@@ -304,7 +306,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
             //        //ConceptSchemeMaps
             WriteStructures(writer, "ConceptSchemes", objects.ConceptSchemes, conceptSchemeWriterEngine, additionalLinks);
             //        WriteStructures(writer, "CustomTypeSchemes", objects, SDMX_STRUCTURE_TYPE.VTL_CUSTOM_TYPE_SCHEME, additionalLinks);
-            //        WriteStructures(writer, "DataConstraints", objects, SDMX_STRUCTURE_TYPE.CONTENT_CONSTRAINT, additionalLinks);
+            WriteStructures(writer, "DataConstraints", objects.ContentConstraintObjects, StaxContentConstraintWriterEngineV3.Instance, additionalLinks);
             //        WriteStructures(writer, "DataConsumerSchemes", objects, SDMX_STRUCTURE_TYPE.DATA_CONSUMER_SCHEME, additionalLinks);
             WriteStructures(writer, "Dataflows", objects.Dataflows, dataflowWriterEngine, additionalLinks);
             WriteStructures(writer, "DataProviderSchemes", objects.DataProviderSchemes, StaxDataProviderSchemeWriterEngineV3.Instance, additionalLinks);

@@ -28,16 +28,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     using System.Linq;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
+    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Util;
+    using YourNamespace;
 
     /// <summary>
     ///     The constrained data key core.
@@ -48,12 +52,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     The _key values.
         /// </summary>
-        private readonly IList<IKeyValue> _keyValues;
+        private readonly IList<IConstrainedKeyValue> _keyValues;
 
         /// <summary>
         ///     The _component values
         /// </summary>
         private readonly IList<IConstrainedKeyValue> _componentValues;
+
+        /// <summary>
+        ///     The validity Period
+        /// </summary>
+        private ISdmxPeriod _validityPeriod;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ConstrainedDataKeyCore" /> class.
@@ -73,12 +82,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 throw new ArgumentNullException("mutable");
             }
 
-            _keyValues = new List<IKeyValue>();
+            _keyValues = new List<IConstrainedKeyValue>();
             _componentValues = new List<IConstrainedKeyValue>();
 
-            foreach (IKeyValue each in mutable.KeyValues)
+            foreach (IConstrainedKeyValue each in mutable.KeyValues)
             {
-                _keyValues.Add(new KeyValueImpl(each.Code, each.Concept));
+                _keyValues.Add(ConstrainedKeyValue.GetInstance(each.Concept, each.IsRemovePrefix(), each.Code));
             }
 
             foreach (IConstrainedKeyValue item in mutable.ComponentValues)
@@ -86,6 +95,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 _componentValues.Add(item);
             }
 
+            if (mutable.ValidFrom != null || mutable.ValidTo != null)
+            {
+                this._validityPeriod = new SdmxPeriodCore(mutable.ValidFrom, mutable.ValidTo);
+            }
             this.Validate();
         }
 
@@ -114,7 +127,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 throw new ArgumentNullException("dataKeyType");
             }
 
-            this._keyValues = new List<IKeyValue>();
+            this._keyValues = new List<IConstrainedKeyValue>();
 
             foreach (var componentValueSet in dataKeyType.GetTypedKeyValue<DataKeyValueType>())
             {
@@ -126,7 +139,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 }
 
                 string valueren = componentValueSet.Value[0].TypedValue;
-                this._keyValues.Add(new KeyValueImpl(valueren, concept));
+                this._keyValues.Add(ConstrainedKeyValue.GetInstance(concept, false, valueren));
             }
 
             this.Validate();
@@ -153,7 +166,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 throw new ArgumentNullException("dataKeyType");
             }
 
-            this._keyValues = new List<IKeyValue>();
+            this._keyValues = new List<IConstrainedKeyValue>();
 
             foreach (var componentValueSet in dataKeyType.GetTypedKeyValue<MetadataKeyValueType>())
             {
@@ -165,7 +178,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 }
 
                 string valueren = componentValueSet.Value[0].TypedValue;
-                this._keyValues.Add(new KeyValueImpl(valueren, concept));
+                this._keyValues.Add(ConstrainedKeyValue.GetInstance(concept, false, valueren));
             }
 
             this.Validate();
@@ -185,8 +198,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///   Gets the Components values.
         /// </summary>
-        public virtual IList<IConstrainedKeyValue> ComponentValues => new List<IConstrainedKeyValue>(_componentValues);    
+        public virtual IList<IConstrainedKeyValue> ComponentValues => new List<IConstrainedKeyValue>(_componentValues);
 
+
+        /// <summary>
+        ///   Gets the Constraint values.
+        /// </summary>
+        public virtual IList<IConstrainedKeyValue> ConstrainedKeyValues => new List<IConstrainedKeyValue>(this._keyValues);
         /// <summary>
         ///     The deep equals.
         /// </summary>
@@ -194,10 +212,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         ///     The agencySchemeMutable.
         /// </param>
         /// <param name="includeFinalProperties">The include final properties flag.</param>
+        /// <param name="diffReport"></param>
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties, IDiffReport diffReport)
         {
             if (sdmxObject == null)
             {
@@ -211,12 +230,34 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 {
                     return false;
                 }
-
+                if (!this.Equivalent(this._validityPeriod, that.ValidityPeriod, "Validity Period", diffReport))
+                {
+                    return false;
+                }
                 return true;
             }
-
+            
             return false;
         }
+
+        public ISdmxPeriod ValidityPeriod
+        {
+            get
+            {
+                if (_validityPeriod == null)
+                {
+                    return SdmxPeriodCore.ALL_PERIODS;
+                }
+                return _validityPeriod;
+            }
+        }
+
+        public bool HasValidityPeriod
+        {
+
+            get { return _validityPeriod != null; }
+        }
+
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////VALIDATE                 //////////////////////////////////////////////////

@@ -30,7 +30,6 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
     using Io.Sdmx.Api.Xml;
     using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
     using Io.Sdmx.Format.Ml.Util;
-    using Io.Sdmx.Im.Objects.Registry;
     using Io.Sdmx.Utils.Core.Object;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -38,6 +37,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
     using Org.Sdmxsource.Util;
@@ -176,8 +176,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
                     break;
                 }
             }
-            //NOTE SDMXSOURCE_SDMXCORE CHANGE          
-            key.KeyValues = keyValues.Select(k => (IKeyValue)k).ToList();
+            keyValues.ForEach(k => key.AddKeyValue(k));
             key.ComponentValues = componentValues;
           
             return key;
