@@ -307,7 +307,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
             this.groupBuffer[0] = STRUCTURE_COLUMN_VALUE;
             this.groupBuffer[1] = UrnUtil.GetUrnPostfix(_currentDataflow.AgencyId, _currentDataflow.Id, _currentDataflow.Version);
-            this.groupBuffer[2] = _currentAction.ShortFormat;
+
+            if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)))
+            {
+                // STRUCTURE NAME
+                this.groupBuffer[2] = _currentDataflowName;
+                this.groupBuffer[3] = _currentAction.ShortFormat;
+            }
+            else
+            {
+                this.groupBuffer[2] = _currentAction.ShortFormat;
+            }
 
             foreach (var groupKeyVal in _currentGroupKey)
             {
