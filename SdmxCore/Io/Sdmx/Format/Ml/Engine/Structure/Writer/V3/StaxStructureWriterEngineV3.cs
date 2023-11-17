@@ -149,7 +149,8 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
                 SdmxStructureEnumType.Dataflow,
                 SdmxStructureEnumType.ProvisionAgreement,
                 SdmxStructureEnumType.CategoryScheme,
-                SdmxStructureEnumType.OrganisationUnitScheme
+                SdmxStructureEnumType.OrganisationUnitScheme,
+                SdmxStructureEnumType.DataProviderScheme
 
             }.Select(e => SdmxStructureType.GetFromEnum(e)).ToList();
 

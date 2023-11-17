@@ -196,6 +196,12 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
                         AddIdentifiable(objects, structureType, maint);
                     }
                     break;
+                case SdmxStructureEnumType.OrganisationUnitScheme:
+                    foreach (IMaintainableObject maint in StaxOrgUnitSchemeReaderEngineV3.Instance.ProcessSDMX(reader))
+                    {
+                        AddIdentifiable(objects, structureType, maint);
+                    }
+                    break;                   
                 default:
                     reader.SkipNode(); 
                     break;
