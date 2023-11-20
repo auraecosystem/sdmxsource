@@ -1,5 +1,24 @@
 # Changelog
 
+## sdmxsource.net-dotstat v8.18.7 (2023-11-20) 
+
+### Details v8.18.7
+
+1. Fix 'Unable to generate SQL' bug which occurs when range header is used and metadata should also be returned (either availability or actual metadata)
+1. Added a new constructor to DatasetHeaderCore that has structureUsage parameter
+1. Added support of `labels=name` option in SDMX-CSV 2.0
+
+### Tickets v8.18.7
+
+The following new features added:
+
+- SDMXRI-2182 Fix STRUCTURE_NAME column with metadata queries
+- SDMXRI-2285 Added a new constructor to DatasetHeaderCore that has structureUsage parameter
+
+The following bugs have been corrected:
+
+- SDMXRI-2220 Msd populated when range header is used
+
 ## sdmxsource.net-dotstat v8.18.5 (2023-10-13)
 
 ### Details v8.18.5
