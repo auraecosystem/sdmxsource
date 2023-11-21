@@ -32,6 +32,7 @@ using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
 using global::Io.Sdmx.Utils.Core.Xml;
 using Org.Sdmxsource.Sdmx.Api.Constants;
+using System;
 
 namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Constraint
 {
@@ -67,8 +68,19 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Constraint
                     {
                         foreach (var ds in constraintAttachment.DataSources)
                         {
+                        if (ds.SimpleDatasource)
+                        {
                             writer.WriteElement(Ns, "SimpleDataSource", ds.DataUrl.ToString());
                         }
+                        else
+                        {
+                            writer.WriteStartElement(Ns, "QueryableDataSource");
+                            writer.WriteAttribute("isRESTDatasource", ds.RESTDatasource.ToString());
+                            writer.WriteAttribute("isWebServiceDatasource", ds.WebServiceDatasource.ToString());
+                            writer.WriteElement(Ns, "DataURL", ds.DataUrl.ToString());
+                            writer.WriteEndElement(); // End QueryableDataSource
+                        }
+                    }
                     }
 
                     foreach (var xsRef in constraintAttachment.StructureReference)

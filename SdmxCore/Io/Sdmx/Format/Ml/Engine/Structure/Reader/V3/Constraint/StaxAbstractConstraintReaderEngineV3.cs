@@ -208,8 +208,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
                     {
                         throw new SdmxSemmanticException("Unexpected XML element : " + reader.GetXMLPath() + ". Expected XML element: DataURL or WSDLUrl");
                     }
-                    reader.SkipToEndNode(nodeName);
-                }
+                   }
                 else if (nodeName.Equals(exitElement))
                 {
                     break;

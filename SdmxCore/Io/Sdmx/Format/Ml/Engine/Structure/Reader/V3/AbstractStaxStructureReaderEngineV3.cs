@@ -148,15 +148,15 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
                 case SdmxStructureEnumType.ConceptScheme:
                 //TODO SDMXCORE remove when implemented, source engine skips them
                 case SdmxStructureEnumType.AgencyScheme:
+                case SdmxStructureEnumType.DataConstraint:
+                    //Already read from StructuresParsingEngine
+                    reader.SkipNode();
+                    break;
                 case SdmxStructureEnumType.ContentConstraint:
                     foreach (IMaintainableObject maint in StaxContentConstraintReaderEngineV3.Instance.ProcessSDMX(reader))
                     {
                         AddIdentifiable(objects, structureType, maint);
                     }
-                    break;
-                case SdmxStructureEnumType.DataConstraint:
-                    //Already read from StructuresParsingEngine
-                    reader.SkipNode();
                     break;
                 case SdmxStructureEnumType.OrganisationScheme:
                     //TODO
@@ -196,6 +196,12 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
                         AddIdentifiable(objects, structureType, maint);
                     }
                     break;
+                case SdmxStructureEnumType.OrganisationUnitScheme:
+                    foreach (IMaintainableObject maint in StaxOrgUnitSchemeReaderEngineV3.Instance.ProcessSDMX(reader))
+                    {
+                        AddIdentifiable(objects, structureType, maint);
+                    }
+                    break;                   
                 default:
                     reader.SkipNode(); 
                     break;
