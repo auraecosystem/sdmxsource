@@ -77,7 +77,7 @@ namespace SdmxCoreTests.Format.Ml.Writer
 
             // Assert the output is as expected
             FileInfo expectedFile = GetTestFile();
-
+            var x = Encoding.ASCII.GetString(bos.ToArray());
             try
             {
                 XMLParser.ValidateXml(new MemoryStream(bos.ToArray()), _version.EnumType);

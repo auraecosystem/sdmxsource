@@ -36,7 +36,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
     public abstract class AbstractV3Writer<T> : IStaxMaintainableWriterEngine<T> 
         where T : IMaintainableObject
     {
-        protected static Namespace Ns = StaxStructureWriterUtil.StrcutureNs;
+        protected static Namespace Ns = StaxStructureWriterUtil.StrcutureNs3_0;
 
         public virtual void WriteMaintainable(T maint, StaxWriter writer)
         {

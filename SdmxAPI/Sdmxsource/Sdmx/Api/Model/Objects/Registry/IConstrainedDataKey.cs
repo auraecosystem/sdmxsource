@@ -23,10 +23,11 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry
 {
+    using System;
     #region Using directives
 
     using System.Collections.Generic;
-
+    using Org.Sdmxsource.Sdmx.Api.Model.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
@@ -46,5 +47,21 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry
         ///  Gets the Component values
         /// </summary>
         IList<IConstrainedKeyValue> ComponentValues { get; }
+
+        /// <summary>
+        ///  Gets the Constraint values
+        /// </summary>
+        IList<IConstrainedKeyValue> ConstrainedKeyValues { get; }
+
+        /// <summary>
+        ///  Returns the validity period (valid from and to dates)
+        /// </summary>
+        ISdmxPeriod ValidityPeriod { get; }
+
+	    /// <summary>
+        ///  Returns true if there is a the validity period (valid from and to dates) for this object
+        /// </summary>
+	    bool HasValidityPeriod { get; }
+
     }
 }

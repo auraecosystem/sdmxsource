@@ -22,15 +22,14 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-namespace Io.Sdmx.Im.Objects.Registry
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
 {
     using System.Collections.Generic;
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
 
     public class ConstrainedKeyValue : IConstrainedKeyValue
-    {    
+    {
         private static readonly Dictionary<string, ConstrainedKeyValue> cache = new Dictionary<string, ConstrainedKeyValue>();
         private int hashCode = -1;
         private static readonly long serialVersionUID = 2L;
@@ -70,7 +69,7 @@ namespace Io.Sdmx.Im.Objects.Registry
                 return returnKv;
             }
         }
-      
+
         public bool IsRemovePrefix()
         {
             return removePrefix;
@@ -78,7 +77,7 @@ namespace Io.Sdmx.Im.Objects.Registry
 
         public int CompareTo(IKeyValue that)
         {
-            int rt = this.kv.CompareTo(that);
+            int rt = kv.CompareTo(that);
             if (rt == 0)
             {
                 bool removePrefix = false;
@@ -86,11 +85,11 @@ namespace Io.Sdmx.Im.Objects.Registry
                 {
                     removePrefix = ckv.IsRemovePrefix();
                 }
-                if (this.IsRemovePrefix() && removePrefix)
+                if (IsRemovePrefix() && removePrefix)
                 {
                     return 1;
                 }
-                if (!this.IsRemovePrefix() && removePrefix)
+                if (!IsRemovePrefix() && removePrefix)
                 {
                     return -1;
                 }
@@ -106,20 +105,20 @@ namespace Io.Sdmx.Im.Objects.Registry
             }
             if (obj is ConstrainedKeyValue that)
             {
-                if (!this.kv.Equals(that.kv))
+                if (!kv.Equals(that.kv))
                 {
                     return false;
                 }
-                return this.removePrefix == that.IsRemovePrefix();
+                return removePrefix == that.IsRemovePrefix();
             }
             if (obj is IKeyValue)
             {
-                if (this.removePrefix)
+                if (removePrefix)
                 {
                     return false;
                 }
                 IKeyValue t = (IKeyValue)obj;
-                return this.kv.Equals(t);
+                return kv.Equals(t);
             }
             return false;
         }
@@ -130,7 +129,7 @@ namespace Io.Sdmx.Im.Objects.Registry
             {
                 if (!removePrefix)
                 {
-                    hashCode = this.kv.GetHashCode();
+                    hashCode = kv.GetHashCode();
                 }
                 else
                 {
