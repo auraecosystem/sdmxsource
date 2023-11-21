@@ -452,9 +452,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 // Return null instead of "" when measure type is not a string
                 return isPrimaryMeasureStringType ? "\"\"" : "null";
             }
-
-            return isPrimaryMeasureStringType || observationValue.Equals(SdmxConstants.MissingDataValue, StringComparison.OrdinalIgnoreCase) ? $"\"{observationValue}\"" : observationValue;
-        }
+           
+            return isPrimaryMeasureStringType || observationValue.Equals(SdmxConstants.MissingDataValue, StringComparison.OrdinalIgnoreCase) ? $"\"{observationValue.Replace("\"", "\\\"")}\"" : observationValue; }
 
         /// <summary>
         /// Writes the observations.
