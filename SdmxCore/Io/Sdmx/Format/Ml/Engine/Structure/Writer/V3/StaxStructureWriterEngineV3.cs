@@ -53,6 +53,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
     using Org.Sdmxsource.Util;
+    using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Constraint;
 
     public class StaxStructureWriterEngineV3 : AbstractStructureWriterEngine, IStructureWriterEngine, IFusionSingleton
     {
