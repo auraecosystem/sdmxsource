@@ -25,6 +25,15 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Update="Resources\Engine\Structure\3.0.0\AgencyScheme\TestContactDetails.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Engine\Structure\3.0.0\AgencyScheme\TestMultipleSchemes.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Engine\Structure\3.0.0\AgencyScheme\TestSdmxScheme.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
     <None Update="Resources\Engine\Structure\3.0.0\CategoryScheme\TestGenerateFlatScheme.xml">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

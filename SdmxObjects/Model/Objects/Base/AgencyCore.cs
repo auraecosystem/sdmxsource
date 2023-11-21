@@ -164,18 +164,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return (IAgencyScheme)base.MaintainableParent;
             }
         }
-
-        /// <summary>
-        ///     Gets the urn.
-        /// </summary>
-        public override Uri Urn
-        {
-            get
-            {
-                return new Uri(this.StructureType.UrnPrefix + this.FullId);
-            }
-        }
-
+        
         /// <summary>
         ///     The deep equals.
         /// </summary>

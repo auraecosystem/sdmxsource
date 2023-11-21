@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<message:Structure xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/common" xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<message:Header>
+		<message:ID>IREF615101</message:ID>
+		<message:Test>false</message:Test>
+		<message:Prepared>2021-09-03T09:31:52Z</message:Prepared>
+		<message:Sender id="ZZZ"/>
+		<message:Receiver id="not_supplied"/>
+	</message:Header>
+	<message:Structures>
+		<str:AgencySchemes>
+			<str:AgencyScheme agencyID="SDMX" id="AGENCIES" isExternalReference="false" urn="urn:sdmx:org.sdmx.infomodel.base.AgencyScheme=SDMX:AGENCIES(1.0)">
+				<com:Name xml:lang="en">TEST</com:Name>
+				<str:Agency id="BIS" urn="urn:sdmx:org.sdmx.infomodel.base.Agency=SDMX:AGENCIES(1.0).BIS">
+					<com:Name xml:lang="en">Bank for International Settlements</com:Name>
+				</str:Agency>
+				<str:Agency id="ECB" urn="urn:sdmx:org.sdmx.infomodel.base.Agency=SDMX:AGENCIES(1.0).ECB">
+					<com:Name xml:lang="en">European Central Bank</com:Name>
+				</str:Agency>
+				<str:Agency id="ESTAT" urn="urn:sdmx:org.sdmx.infomodel.base.Agency=SDMX:AGENCIES(1.0).ESTAT">
+					<com:Name xml:lang="en">Eurostat</com:Name>
+				</str:Agency>
+				<str:Agency id="IMF" urn="urn:sdmx:org.sdmx.infomodel.base.Agency=SDMX:AGENCIES(1.0).IMF">
+					<com:Name xml:lang="en">International Monetary Fund</com:Name>
+				</str:Agency>
+				<str:Agency id="OECD" urn="urn:sdmx:org.sdmx.infomodel.base.Agency=SDMX:AGENCIES(1.0).OECD">
+					<com:Name xml:lang="en">Organisation for Economic Co-operation and Development</com:Name>
+				</str:Agency>
+				<str:Agency id="UN" urn="urn:sdmx:org.sdmx.infomodel.base.Agency=SDMX:AGENCIES(1.0).UN">
+					<com:Name xml:lang="en">United Nations</com:Name>
+				</str:Agency>
+				<str:Agency id="WB" urn="urn:sdmx:org.sdmx.infomodel.base.Agency=SDMX:AGENCIES(1.0).WB">
+					<com:Name xml:lang="en">World Bank</com:Name>
+				</str:Agency>
+			</str:AgencyScheme>
+		</str:AgencySchemes>
+	</message:Structures>
+</message:Structure>

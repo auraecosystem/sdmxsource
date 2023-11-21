@@ -150,7 +150,8 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
                 SdmxStructureEnumType.ProvisionAgreement,
                 SdmxStructureEnumType.CategoryScheme,
                 SdmxStructureEnumType.OrganisationUnitScheme,
-                SdmxStructureEnumType.DataProviderScheme
+                SdmxStructureEnumType.DataProviderScheme,
+                SdmxStructureEnumType.AgencyScheme
 
             }.Select(e => SdmxStructureType.GetFromEnum(e)).ToList();
 
@@ -297,7 +298,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
                 }
             }
 
-            //        WriteStructures(writer, "AgencySchemes", objects, SDMX_STRUCTURE_TYPE.AGENCY_SCHEME, additionalLinks);
+            WriteStructures(writer, "AgencySchemes", objects.AgenciesSchemes, StaxAgencySchemeWriterEngineV3.Instance, additionalLinks);
             WriteStructures(writer, "Categorisations", objects.Categorisations, StaxCategorisationWriterEngineV3.Instance, additionalLinks);
             //        //CategorySchemeMaps
             WriteStructures(writer, "CategorySchemes", objects.CategorySchemes, StaxCategorySchemeWriterEngineV3.Instance, additionalLinks);
