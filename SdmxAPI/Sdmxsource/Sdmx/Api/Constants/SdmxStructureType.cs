@@ -2409,19 +2409,22 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 // %%% Hardcoded the 1.0  as we cannot have const on interfaces 
                 // %%% version = IMaintainableObject.DEFAULT_VERSION;
                 version = DefaultVersion;
-            }
+            }          
 
-            if (this.EnumType == SdmxStructureEnumType.Agency && identifiableIds != null)
+            switch (this.EnumType)
             {
-                if (agencyId.Equals(AgencyScheme.DefaultScheme))
-                {
-                    return new Uri(this._urnPrefix + identifiableIds[0]);
-                }
-
-                string id = identifiableIds.Aggregate(
-                    string.Empty,
-                    (current, currentIdentId) => current + ("." + currentIdentId));
-                return new Uri(this._urnPrefix + agencyId + id);
+                case SdmxStructureEnumType.AgencyScheme:
+                case SdmxStructureEnumType.Agency:
+                case SdmxStructureEnumType.DataProviderScheme:
+                case SdmxStructureEnumType.DataProvider:
+                case SdmxStructureEnumType.DataConsumerScheme:
+                case SdmxStructureEnumType.DataConsumer:                
+                case SdmxStructureEnumType.MetadataProviderScheme:
+                case SdmxStructureEnumType.MetadataProvider:
+                    version = "1.0";  //Versionless structure
+                    break;
+                default:
+                    break;
             }
 
             if (identifiableIds != null && identifiableIds.Length > 0)
