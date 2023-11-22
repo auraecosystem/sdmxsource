@@ -281,5 +281,20 @@ namespace Io.Sdmx.Utils.Core.Xml
                 throw new SdmxException("Could not close Xml Writer", e);
             }
         }
+
+        internal void WriteElementText(string val)
+        {
+            if (val != null)
+            {
+                try
+                {
+                    _writer.WriteString(val);
+                }
+                catch (Exception e)
+                {
+                    throw new SdmxException("Could not create XML Writer", e);
+                }
+            }
+        }
     }
 }

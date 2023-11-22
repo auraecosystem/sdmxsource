@@ -105,12 +105,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 }
             }
 
-            foreach (string value in this._values)
+            foreach (string value in mutable.Cascade)
             {
-                if (mutable.IsCascadeValue(value))
-                {
-                    this._caseCadeList.Add(value);
-                }
+                this._caseCadeList.Add(value);
             }
 
             if (mutable.TimeRange != null)

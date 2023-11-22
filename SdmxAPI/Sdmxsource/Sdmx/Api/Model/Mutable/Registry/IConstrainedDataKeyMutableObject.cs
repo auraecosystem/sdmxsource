@@ -41,7 +41,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry
         /// <summary>
         ///     Gets the key values.
         /// </summary>
-        IList<IKeyValue> KeyValues { get; set; }
+        IList<IKeyValue> KeyValues { get; }
 
         /// <summary>
         ///     Adds the specified key value.
@@ -49,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry
         /// <param name="keyvalue">
         ///     The key value.
         /// </param>
-        void AddKeyValue(IKeyValue keyvalue);
+        void AddKeyValue(IConstrainedKeyValue keyvalue);
 
         /// <summary>
         ///  Get Component Values
@@ -72,6 +72,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry
         /// </summary>
         string ValidTo { get; set; }
 
+        /// <summary>
+        ///  Returns the list of constrainted key values
+        /// </summary>
+        List<IConstrainedKeyValue> ConstrainedKeyValues { get; }
 
     }
 }
