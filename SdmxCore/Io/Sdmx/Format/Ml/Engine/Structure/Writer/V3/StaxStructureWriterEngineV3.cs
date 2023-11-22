@@ -151,7 +151,8 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
                 SdmxStructureEnumType.ProvisionAgreement,
                 SdmxStructureEnumType.CategoryScheme,
                 SdmxStructureEnumType.OrganisationUnitScheme,
-                SdmxStructureEnumType.DataProviderScheme
+                SdmxStructureEnumType.DataProviderScheme,
+                SdmxStructureEnumType.ContentConstraint
 
             }.Select(e => SdmxStructureType.GetFromEnum(e)).ToList();
 

@@ -29,7 +29,7 @@ namespace SdmxCoreTests.Format.Ml.Reader.Generic
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using SdmxCoreTests.TestInstances;
 
-    public class AbstractTestReadingContentConstraint : AbstractReaderTests
+    public abstract class AbstractTestReadingContentConstraint : AbstractReaderTests
     {
         public AbstractTestReadingContentConstraint(SdmxSchema version, IStaxStructureReaderEngine writer)
            : base(SdmxStructureEnumType.ContentConstraint, version, writer)

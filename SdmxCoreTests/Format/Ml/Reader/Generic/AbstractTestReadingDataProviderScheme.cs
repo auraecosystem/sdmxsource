@@ -5,7 +5,7 @@ using SdmxCoreTests.TestInstances;
 
 namespace SdmxCoreTests.Format.Ml.Reader.Generic
 {
-    public class AbstractTestReadingDataProviderScheme : AbstractReaderTests
+    public abstract class AbstractTestReadingDataProviderScheme : AbstractReaderTests
     {
         public AbstractTestReadingDataProviderScheme(SdmxSchema version, IStaxStructureReaderEngine writer) :
             base(SdmxStructureEnumType.DataProviderScheme, version, writer)

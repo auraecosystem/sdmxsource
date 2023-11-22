@@ -230,7 +230,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 {
                     return false;
                 }
-                if (!this.Equivalent(this._validityPeriod, that.ValidityPeriod, "Validity Period", diffReport))
+                if (!this.Equivalent(ValidityPeriod, that.ValidityPeriod, "Validity Period", diffReport))
                 {
                     return false;
                 }
@@ -240,6 +240,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             return false;
         }
 
+        /// <summary>
+        ///  Get the ValidityPeriod or a default ALL_PERIODS if it does not exist
+        /// </summary>
         public ISdmxPeriod ValidityPeriod
         {
             get
@@ -252,13 +255,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
-        public bool HasValidityPeriod
-        {
+        /// <summary>
+        ///  Check if Has a Validity Period
+        /// </summary>
+        public bool HasValidityPeriod => _validityPeriod != null;
 
-            get { return _validityPeriod != null; }
-        }
-
-
+        
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////VALIDATE                 //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
