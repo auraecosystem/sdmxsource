@@ -22,7 +22,7 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Categorisation
+namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.OrgScheme
 {
     using System;
     using Io.Sdmx.Api.Singleton;
