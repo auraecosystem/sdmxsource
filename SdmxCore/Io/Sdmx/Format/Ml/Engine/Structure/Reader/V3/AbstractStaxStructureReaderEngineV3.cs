@@ -24,22 +24,22 @@
 
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
 {
+    using System.Collections.Generic;
     using Io.Sdmx.Api.Xml;
     using Io.Sdmx.Format.Ml.Api.Engine;
+    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Categorisation;
+    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.CategoryScheme;
+    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint;
+    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.OrgScheme;
+    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Provision;
     using Io.Sdmx.Utils.Core.Xml;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-    using System.Collections.Generic;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Categorisation;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Provision;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.CategoryScheme;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.OrgScheme;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint;
 
 #pragma warning disable CS0308 // Warning CS0308: The non-generic type 'System.Collections.ArrayList' cannot be used with type arguments
     public abstract class AbstractStaxStructureReaderEngineV3 : IStaxStructureReaderEngine
@@ -146,8 +146,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
                 case SdmxStructureEnumType.Dsd:
                 case SdmxStructureEnumType.CodeList:
                 case SdmxStructureEnumType.ConceptScheme:
-                //TODO SDMXCORE remove when implemented, source engine skips them
-                case SdmxStructureEnumType.AgencyScheme:
+                //TODO SDMXCORE remove when implemented, source engine skips them              
                 case SdmxStructureEnumType.DataConstraint:
                     //Already read from StructuresParsingEngine
                     reader.SkipNode();
@@ -201,7 +200,13 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
                     {
                         AddIdentifiable(objects, structureType, maint);
                     }
-                    break;                   
+                    break;
+                case SdmxStructureEnumType.AgencyScheme:
+                    foreach (IMaintainableObject maint in StaxAgencySchemeReaderEngineV3.Instance.ProcessSDMX(reader))
+                    {
+                        AddIdentifiable(objects, structureType, maint);
+                    }
+                    break;
                 default:
                     reader.SkipNode(); 
                     break;
