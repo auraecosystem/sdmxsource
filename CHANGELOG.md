@@ -1,15 +1,5 @@
 # Changelog
 
-## sdmxsource.net v9.7.0
-
-### Details v9.7.0
-
-1. Agency Scheme SDMX-ML 3.0.0 reader implementation
-
-### Tickets 9.7.0
-
-1. SDMXRI-2078 SdmxSource .NET AgencyScheme SDMX-ML 3.0.0 reader
-
 ## sdmxsource.net v9.5.0 (2023-09-xx)
 
 ### Details v9.5.0
