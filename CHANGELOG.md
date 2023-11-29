@@ -1,6 +1,44 @@
 # Changelog
 
-## sdmxsource.net v9.5.0 (2023-09-xx)
+## sdmxsource.net v9.7.0 (2023-xx-xx)
+
+### Details v9.7.0
+
+- Implemented Readers/Writers for SDMX-ML 3.0.0 (AgencyScheme, OrganisationUnitScheme, DataConstraint) 
+- Fixes: ContentConstraint Writer/Reader and DataProviderScheme Reader
+- Fixed two bugs for parsing xml 3.0
+
+### Tickets 9.7.0
+
+1. SDMXRI-2078 SdmxSource .NET AgencyScheme SDMX-ML 3.0.0 reader
+2. SDMXRI-2077 SdmxSource .NET AgencyScheme SDMX-ML 3.0.0 writer
+3. SDMXRI-2123 SdmxSource .NET OrganisationUnitScheme SDMX-ML 3.0.0 reader
+4. SDMXRI-2122 SdmxSource .NET OrganisationUnitScheme SDMX-ML 3.0.0 writer
+5. SDMXRI-2096 SdmxSource .NET DataConstraint SDMX-ML 3.0.0 reader
+6. SDMXRI-2095 SdmxSource .NET DataConstraint SDMX-ML 3.0.0 writerr
+
+## sdmxsource.net v9.6.0 (2023-11-03)
+
+### Details v9.6.0
+
+- Implemented Readers/Writers for SDMX-ML 3.0.0 (CateggoryScheme, ProvisionAgreemnt, DataProviderScheme) 
+- Implemented DataProviderScheme reader for SDMX-ML 3.0.0 Structure message
+- Update SDMX-CSV v2 and SDMX-JSON v2 to use 3.0.0 DataWriterEngine methods
+- Implement JSON 2.0.0 parsers for Dataflow, DataStructure (DSD), Codelist, Concept Scheme, Category Scheme, Categorisation
+
+### Tickets 9.6.0
+
+1. SDMXRI-2102 SdmxSource .NET DataProviderScheme SDMX-ML 3.0.0 reader
+2. SDMXRI-2101 SdmxSource .NET DataProviderScheme SDMX-ML 3.0.0 writer
+3. SDMXRI-2084 SdmxSource .NET CategoryScheme SDMX-ML 3.0.0 reader
+4. SDMXRI-2083 SdmxSource .NET CategoryScheme SDMX-ML 3.0.0 writer
+5. SDMXRI-2125 SdmxSource .NET ProvisionAgreement SDMX-ML 3.0.0 writer
+6. SDMXRI-2126 SdmxSource .NET ProvisionAgreement SDMX-ML 3.0.0 reader
+7. SDMXRI-2206 Update SDMX-CSV v2 and SDMX-JSON v2 to use 3.0.0 DataWriterEngine methods
+8. SDMXRI-1902 SdmxSource SDMX 2.0.0 JSON structure format parser (.NET)
+
+	
+## sdmxsource.net v9.5.0 (2023-09-21)
 
 ### Details v9.5.0
 
@@ -80,7 +118,6 @@ The following new features added:
 The following bugs have been corrected:
 
 - SDMXRI-2051: Json writer throws an error for DSD with a single non-time dimension (OECD,PULL_REQUEST)
-
 
 
 ## sdmxsource.net v9.4.0-alpha (2023-07-13)
