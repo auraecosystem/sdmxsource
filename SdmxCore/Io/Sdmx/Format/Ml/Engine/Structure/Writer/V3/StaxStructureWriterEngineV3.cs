@@ -153,7 +153,8 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
                 SdmxStructureEnumType.OrganisationUnitScheme,
                 SdmxStructureEnumType.DataProviderScheme,
                 SdmxStructureEnumType.AgencyScheme,              
-                SdmxStructureEnumType.ContentConstraint
+                SdmxStructureEnumType.ContentConstraint,
+                SdmxStructureEnumType.DataConsumerScheme
 
             }.Select(e => SdmxStructureType.GetFromEnum(e)).ToList();
 
@@ -309,7 +310,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
             WriteStructures(writer, "ConceptSchemes", objects.ConceptSchemes, conceptSchemeWriterEngine, additionalLinks);
             //        WriteStructures(writer, "CustomTypeSchemes", objects, SDMX_STRUCTURE_TYPE.VTL_CUSTOM_TYPE_SCHEME, additionalLinks);
             WriteStructures(writer, "DataConstraints", objects.ContentConstraintObjects, StaxContentConstraintWriterEngineV3.Instance, additionalLinks);
-            //        WriteStructures(writer, "DataConsumerSchemes", objects, SDMX_STRUCTURE_TYPE.DATA_CONSUMER_SCHEME, additionalLinks);
+            WriteStructures(writer, "DataConsumerSchemes", objects.DataConsumerSchemes, StaxDataConsumerSchemeWriterEngineV3.Instance, additionalLinks);
             WriteStructures(writer, "Dataflows", objects.Dataflows, dataflowWriterEngine, additionalLinks);
             WriteStructures(writer, "DataProviderSchemes", objects.DataProviderSchemes, StaxDataProviderSchemeWriterEngineV3.Instance, additionalLinks);
             WriteStructures(writer, "DataStructures", objects.DataStructures, dsdWriterEngine, additionalLinks);
