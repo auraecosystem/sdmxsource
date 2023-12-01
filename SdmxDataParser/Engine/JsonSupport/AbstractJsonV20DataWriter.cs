@@ -976,6 +976,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                         }
 
                         if (codelist != null && 
+                            !string.IsNullOrEmpty(currentCode) &&
                             !this._missingCodelistCodes.Contains(codelist + currentCode) &&
                             SpecialDimensionValue.Values.All(x => !x.DimensionValue.Equals(currentCode, StringComparison.OrdinalIgnoreCase)))
                         {
