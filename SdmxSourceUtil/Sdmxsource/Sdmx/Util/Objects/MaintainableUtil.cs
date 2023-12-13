@@ -26,6 +26,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
     #region Using directives
 
     using System;
+    using System.Collections;
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -411,5 +412,24 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
 
             return new HashSet<T>(maintainables);
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="reference"></param>
+        /// <returns></returns>       
+        public static bool IsReferencedByFinal(IStructureReference reference)
+        {
+            if (reference is ICrossReference)
+            {
+                IMaintainableObject referencedFrom = ((ICrossReference)reference).ReferencedFrom.GetParent<IMaintainableObject>(true);
+                if (referencedFrom != null)
+                {
+                    return VersionableUtil.IsFinal(referencedFrom.Version);
+                }
+            }
+            return false;
+        }
+
     }
 }
