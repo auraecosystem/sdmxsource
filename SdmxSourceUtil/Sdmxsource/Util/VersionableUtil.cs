@@ -369,7 +369,14 @@ namespace Org.Sdmxsource.Util
         /// <returns>The formated version.</returns>
         public static string FormatDraftVersion(string version)
         {
-            return string.Format(_draftVersionFormat, version);
+            var draftVersion = string.Format(_draftVersionFormat, version);
+            //we need to check if draft version is valid because we can have version 1.1
+            //and this method creates 1.1-draft which is not valid
+            if (IsSdmxV30Valid(draftVersion))
+            {
+                return draftVersion;
+            }
+            return version;
         }
 
         /// <summary>
