@@ -173,6 +173,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
             return new [] {_allInstance};
         }
 
+        /// <summary>
+        /// </summary>
+        /// <param name="version"> the version string in a reference</param>
+        /// <param name="isReferenceByFinal"> isReferencedByFinal weather the parent has stable version</param>
+        /// <returns>equivalent REST version request</returns>
+        public static IVersionRequest FromSdmxReference(string version, bool isReferenceByFinal)
+        {
+            return isReferenceByFinal ? 
+                new VersionRequestCore(version) : 
+                new VersionRequestCore(version.Replace('+', '~')); // in case of wildcard reference inside a non-final artefact, the LATEST artefact should be returned
+        }
+
         #region private methods
 
         private class Wildcard
