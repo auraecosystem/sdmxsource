@@ -1,6 +1,18 @@
 # Changelog
 
-## sdmxsource.net v9.7.0 (2023-xx-xx)
+## sdmxsource.net v9.8.0 (2023-12-15)
+
+### Details v9.8.0
+
+- Implemented writer for SDMX-ML 3.0.0 DataConsumerScheme 
+
+
+### Tickets 9.8.0
+
+1. SDMXRI-2098 SdmxSource .NET DataConsumerScheme SDMX-ML 3.0.0 writer
+
+
+## sdmxsource.net v9.7.0 (2023-12-05)
 
 ### Details v9.7.0
 
@@ -15,7 +27,7 @@
 3. SDMXRI-2123 SdmxSource .NET OrganisationUnitScheme SDMX-ML 3.0.0 reader
 4. SDMXRI-2122 SdmxSource .NET OrganisationUnitScheme SDMX-ML 3.0.0 writer
 5. SDMXRI-2096 SdmxSource .NET DataConstraint SDMX-ML 3.0.0 reader
-6. SDMXRI-2095 SdmxSource .NET DataConstraint SDMX-ML 3.0.0 writerr
+6. SDMXRI-2095 SdmxSource .NET DataConstraint SDMX-ML 3.0.0 writer
 
 ## sdmxsource.net v9.6.0 (2023-11-03)
 
