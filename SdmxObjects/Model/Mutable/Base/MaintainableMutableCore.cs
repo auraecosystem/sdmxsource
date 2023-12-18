@@ -31,6 +31,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common;
     using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Extensions;
 
@@ -369,6 +370,45 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                 this.StructureURL = new Uri(structureUrl);
             }
         }
+        
+        /// <inheritdoc/>
+
+        public override int GetHashCode()
+        {
+            int hash = 397; // Prime number to start with
+
+            // Combine hash codes of properties
+            hash = hash * 397 + _version == null? 0 : _version.GetHashCode();
+            hash = hash * 397 + Id == null? 0: Id.GetHashCode();
+            hash = hash * 397 + _agencyId == null ? 0 : _agencyId.GetHashCode();
+            hash = hash * 397 + (_startDate == null? 0 : _startDate.GetHashCode());
+            hash = hash * 397 + (_endDate == null? 0 : _endDate.GetHashCode());
+            hash = hash * 397 + (ServiceURL == null ? 0 : ServiceURL.GetHashCode());
+            hash = hash * 397 + (StructureURL == null ? 0 : StructureURL.GetHashCode());
+            
+            return hash;
+        }
+        
+        /// <inheritdoc/>
+
+        public override bool Equals(object obj)
+        {
+            if (obj == null || !(obj is MaintainableMutableCore<T>))
+            {
+                return false;
+            }
+
+            var other = obj as MaintainableMutableCore<T>;
+            return Equals(this.Version, other.Version) &&
+                   Equals(this.AgencyId, other.AgencyId) &&
+                   Equals(this.Id, other.Id) &&
+                   Equals(this.StartDate, other.StartDate) &&
+                   Equals(this.EndDate, other.EndDate) &&
+                   Equals(this.ServiceURL, other.ServiceURL) &&
+                   Equals(this.StructureURL, other.StructureURL)
+                   ;
+        }
+
 
         // TODO Test this method orders a list index 0 higher version then a list with index 1
     }
