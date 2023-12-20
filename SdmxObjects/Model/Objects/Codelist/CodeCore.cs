@@ -171,6 +171,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         {
             get
             {
+                //TODO make this faster
                 //this needs to be fixed for Hierarchical codelist
                 if (_childCodes == null)
                 {
