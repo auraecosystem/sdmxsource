@@ -1,5 +1,6 @@
 
 using System;
+using System.Collections.Generic;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Model.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
@@ -9,6 +10,7 @@ using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Util.Date;
 using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util.Extensions;
 using SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2;
 
 namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util
@@ -59,6 +61,70 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util
             }
         }
 
+
+        public static List<ITextTypeWrapperMutableObject> ReadLocalizedStrings(JsonReader jReader)
+        {
+            List<ITextTypeWrapperMutableObject> names = new List<ITextTypeWrapperMutableObject>();
+            String fieldName;
+            String value;
+            while (jReader.MoveNext())
+            {
+                if (jReader.IsEndObject())
+                {
+                    break;
+                }
+                fieldName = jReader.GetCurrentFieldName();
+                value = jReader.GetValueAsString();
+                names.Add(new TextTypeWrapperMutableCore(fieldName, value));
+            }
+            return names;
+        }
+
+        public static ISentinelValueMutableObject ReadSentinelValue(JsonReader jReader)
+        {
+            SentinelValueMutableCore sentinelMutableBean = new SentinelValueMutableCore();
+            String fieldName;
+            String value;
+            while (jReader.MoveNext())
+            {
+                if (jReader.IsEndObject())
+                {
+                    break;
+                }
+                fieldName = jReader.GetCurrentFieldName();
+                value = jReader.GetValueAsString();
+                switch (fieldName)
+                {
+                    case "value":
+                        sentinelMutableBean.Value = value;
+                        break;
+                    case "names":
+                        sentinelMutableBean.Names = ReadLocalizedStrings(jReader);
+                        break;
+                    case "descriptions":
+                        sentinelMutableBean.Descriptions = ReadLocalizedStrings(jReader);
+                        break;
+                    case "name":
+                    case "description":
+                        break;
+                }
+            }
+            return sentinelMutableBean;
+        }
+
+        public static List<ISentinelValueMutableObject> ReadSentinelValues(JsonReader jReader)
+        {
+            List<ISentinelValueMutableObject> sentinelMutableList = new List<ISentinelValueMutableObject>();
+            while (jReader.MoveNext())
+            {
+                if (jReader.IsEndArray())
+                {
+                    break;
+                }
+                sentinelMutableList.Add(ReadSentinelValue(jReader));
+            }
+            return sentinelMutableList;
+        }
         public static ITextFormatMutableObject ReadTextFormat(JsonReader jReader)
         {
             var tf = new TextFormatMutableCore();
@@ -119,6 +185,10 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util
                         break;
                     case "isMultiLingual":
                         tf.Multilingual = TertiaryBool.ParseBoolean(Convert.ToBoolean(value));
+                        break;
+                    case "sentinelValues":
+                        List<ISentinelValueMutableObject> sentinelMutableList = ReadSentinelValues(jReader);
+                        tf.SentinelValues.AddAll(sentinelMutableList);
                         break;
                 }
             }

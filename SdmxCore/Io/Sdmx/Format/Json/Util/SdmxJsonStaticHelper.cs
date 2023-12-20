@@ -374,11 +374,30 @@ namespace Io.Sdmx.Format.Json.Util
                 {
                     jsonGenerator.WriteStringField("timeInterval", tf.TimeInterval);
                 }
+
+                if (tf.SentinelValues != null && tf.SentinelValues.Any())
+                {
+                    WriteSentinelValues(jsonGenerator, tf.SentinelValues);
+                }
+
+
                 jsonGenerator.WriteEndObject();  // End Text Format
             }
         }
 
-        public static class RegistryJsonOrganisationWriter
+        private static void WriteSentinelValues(JsonGenerator jsonGenerator, IList<ISentinelValue> sentinelBeans)  {
+            jsonGenerator.WriteArrayFieldStart("sentinelValues");
+            foreach(ISentinelValue sentinelBean in sentinelBeans){
+                jsonGenerator.WriteStartObject();
+                jsonGenerator.WriteStringField("value", sentinelBean.Value);
+                WriteTextTypeWrapperArray(jsonGenerator, sentinelBean.Names, "names");
+                WriteTextTypeWrapperArray(jsonGenerator, sentinelBean.Descriptions, "descriptions");
+                jsonGenerator.WriteEndObject();
+            }
+            jsonGenerator.WriteEndArray();
+        }
+
+public static class RegistryJsonOrganisationWriter
         {
             public static void WriteStructure(JsonGenerator jsonGenerator, IOrganisation identifiable)
             {
