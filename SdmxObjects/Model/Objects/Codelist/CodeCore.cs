@@ -172,18 +172,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             get
             {
                 //this needs to be fixed for Hierarchical codelist
-                //the children items need to be determined when the codelist is retrieved
-                //and they need to be passed to the constructor
+                if (_childCodes == null)
+                {
+                    _childCodes = ((ICodelistObject)MaintainableParent).Items.Where(c => this.Id.Equals(c.ParentCode)).ToArray();
+                }
 
-
-                //if (_childCodes == null)
-                //{
-                //   _childCodes = ((ICodelistObject)MaintainableParent).Items.Where(c => this.Id.Equals(c.ParentCode)).ToArray();
-                //}
-
-                // TODO use ReadOnly to avoid copying
-                //return _childCodes.ToArray();
-                return new List<ICode>();
+                //TODO use ReadOnly to avoid copying
+                return _childCodes.ToArray();
             }
         }
 
