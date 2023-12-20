@@ -405,7 +405,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                    Equals(this.StartDate, other.StartDate) &&
                    Equals(this.EndDate, other.EndDate) &&
                    Equals(this.ServiceURL, other.ServiceURL) &&
-                   Equals(this.StructureURL, other.StructureURL)
+                   Equals(this.StructureURL, other.StructureURL) &&
+                   Equals(this.StructureType, other.StructureType)
                    ;
         }
 
