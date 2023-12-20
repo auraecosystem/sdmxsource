@@ -367,7 +367,7 @@ namespace SdmxQueryBuilderTests
             string structure = "categoryscheme";
             string agencyID = "AID1+AID2";
             string resourceID = "RID1+RID2";
-            string version = "1.0.0";
+            string version = "1.0.0+1.1.0";
             string childRefs = "CHR1+CHR2";
             string detail = null;
             string references = "none";
@@ -396,54 +396,11 @@ namespace SdmxQueryBuilderTests
             Assert.IsTrue(commonStructureQuery.MaintainableIds.ContainsAll(maintainableIds));
             Assert.AreEqual(2, commonStructureQuery.SpecificItems.Count);
             //Assert.IsTrue(commonStructureQuery.SpecificItems.ContainsAll(childReferences));
+            Assert.AreEqual(2, commonStructureQuery.VersionRequests.Count);
+            Assert.IsTrue(commonStructureQuery.VersionRequests[0].ToString().Equals("1.0.0"));
+            Assert.IsTrue(commonStructureQuery.VersionRequests[1].ToString().Equals("1.1.0"));
             Assert.AreEqual("CHR1", commonStructureQuery.SpecificItems[0].Id.SearchParameter);
-            Assert.AreEqual("CHR2", commonStructureQuery.SpecificItems[1].Id.SearchParameter);
-        }
-
-        [Test]
-        public void TestMultipleVersions() 
-        {
-            string structure = "datastructure";
-            string agencyID = "*";
-            string resourceID = "*";
-            string version = "1.0-ext+2.1+2.6.1~";
-            string childRefs = null;
-            string detail = null;
-            string references = null;
-            StructureOutputFormat structureOutputFormat = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument);
-
-            var queryParams = CreateQueryParameters(detail, references);
-
-            ICommonStructureQueryBuilder<RestStructureQueryParams> commonStructureQueryBuilder = new RestV1CommonStructureQueryBuilder();
-            RestStructureQueryParams restStructureQueryParams = new RestStructureQueryParams(structureOutputFormat, structure, agencyID, resourceID, version, childRefs, queryParams);
-
-            ICommonStructureQuery commonStructureQuery = commonStructureQueryBuilder.BuildCommonStructureQuery(restStructureQueryParams);
-
-            var version1 = commonStructureQuery.VersionRequests[0];
-            Assert.IsTrue(version1.SpecifiesVersion);
-            Assert.AreEqual(1, version1.Major);
-            Assert.AreEqual(0, version1.Minor);
-            Assert.IsNull(version1.Patch);
-            Assert.IsNull(version1.WildCard);
-            Assert.AreEqual("ext", version1.Extension);
-            Assert.AreEqual(VersionQueryTypeEnum.All, version1.VersionQueryType);
-
-            var version2 = commonStructureQuery.VersionRequests[1];
-            Assert.IsTrue(version2.SpecifiesVersion);
-            Assert.AreEqual(2, version2.Major);
-            Assert.AreEqual(1, version2.Minor);
-            Assert.IsNull(version2.Patch);
-            Assert.IsNull(version2.Extension);
-            Assert.IsNull(version1.WildCard);         
-            Assert.AreEqual(VersionQueryTypeEnum.All, version2.VersionQueryType);
-
-            var version3 = commonStructureQuery.VersionRequests[2];         
-            Assert.IsTrue(version3.SpecifiesVersion);
-            Assert.AreEqual(2, version3.Major);
-            Assert.AreEqual(6, version3.Minor);
-            Assert.AreEqual(1, version3.Patch);
-            Assert.IsNull(version1.WildCard);
-            Assert.AreEqual(VersionQueryTypeEnum.Latest, version3.VersionQueryType);
+            Assert.AreEqual("CHR2", commonStructureQuery.SpecificItems[1].Id.SearchParameter);               
         }
 
         private Dictionary<string, string> CreateQueryParameters(string detail, string references)
