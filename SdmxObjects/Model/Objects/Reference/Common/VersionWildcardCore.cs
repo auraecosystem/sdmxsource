@@ -51,5 +51,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
 
         /// <inheritdoc/>
         public VersionPosition WildcardPosition => _versionPosition;
+
+
+        public override bool Equals(object obj)
+        {
+            if (obj == null || !(obj is VersionWildcardCore))
+            {
+                return false;
+            }
+
+            var other = obj as VersionWildcardCore;
+            return Equals(this.WildcardType, other.WildcardType) &&
+                   Equals(this.WildcardPosition, other.WildcardPosition);
+        }
+
+        public override int GetHashCode()
+        {
+            int hash = 397; // Prime number to start with
+
+            // Combine hash codes of properties
+            hash = hash * 397 + WildcardType.GetHashCode();
+            hash = hash * 397 + WildcardPosition.GetHashCode();
+
+            return hash;
+        }
     }
 }

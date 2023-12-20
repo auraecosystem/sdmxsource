@@ -319,7 +319,37 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
         {
             return _versionString;
         }
+        /// <inheritdoc/>
 
+        public override bool Equals(object obj)
+        {
+            if (obj == null || !(obj is VersionRequestCore))
+            {
+                return false;
+            }
+
+            var other = obj as VersionRequestCore;
+            return Equals(this.Major, other.Major)&&
+                   Equals(this.Minor, other.Minor)&&
+                   Equals(this.Patch, other.Patch)&&
+                   Equals(this.Extension, other.Extension)&&
+                   Equals(this.WildCard, other.WildCard);
+        }
+        /// <inheritdoc/>
+
+        public override int GetHashCode()
+        {
+            int hash = 397; // Prime number to start with
+
+            // Combine hash codes of properties
+            hash = hash * 397 + Major.GetHashCode();
+            hash = hash * 397 + (Minor != null ? Minor.GetHashCode() : 0);
+            hash = hash * 397 + (Patch != null ? Patch.GetHashCode() : 0);
+            hash = hash * 397 + (Extension != null ? Extension.GetHashCode() : 0);
+            hash = hash * 397 + (WildCard != null ? WildCard.GetHashCode() : 0);
+
+            return hash;
+        }
         #endregion
     }
 }

@@ -171,12 +171,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         {
             get
             {
+                //TODO make this faster
+                //this needs to be fixed for Hierarchical codelist
                 if (_childCodes == null)
                 {
-                   _childCodes = ((ICodelistObject)MaintainableParent).Items.Where(c => this.Id.Equals(c.ParentCode)).ToArray();
+                    _childCodes = ((ICodelistObject)MaintainableParent).Items.Where(c => this.Id.Equals(c.ParentCode)).ToArray();
                 }
 
-                // TODO use ReadOnly to avoid copying
+                //TODO use ReadOnly to avoid copying
                 return _childCodes.ToArray();
             }
         }

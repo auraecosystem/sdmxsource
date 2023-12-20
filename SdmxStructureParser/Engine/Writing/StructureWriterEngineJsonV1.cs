@@ -56,6 +56,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
     using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
 
     /// <summary>
     ///     The Json V1.0 structure writing engine for SDMX.
@@ -2178,10 +2179,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                     }
 
                     var hierarchy = item as IHierarchicalItemObject<T>;
-                    if (hierarchy != null && hierarchy.Items != null && hierarchy.Items.Count > 0)
+                    //codes take too long to 
+                    if (code == null)
                     {
-                        WriteItems(hierarchy.Items, type);
+                        if (hierarchy != null && hierarchy.Items != null && hierarchy.Items.Count > 0)
+                        {
+                            WriteItems(hierarchy.Items, type);
+                        }
                     }
+                    
 
                     _jsonGenerator.WriteEndObject();
                 }
