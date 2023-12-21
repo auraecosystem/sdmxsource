@@ -378,9 +378,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             int hash = 397; // Prime number to start with
 
             // Combine hash codes of properties
-            hash = hash * 397 + _version == null? 0 : _version.GetHashCode();
-            hash = hash * 397 + Id == null? 0: Id.GetHashCode();
-            hash = hash * 397 + _agencyId == null ? 0 : _agencyId.GetHashCode();
+            hash = hash * 397 + (_version == null? 0 : _version.GetHashCode());
+            hash = hash * 397 + (Id == null? 0: Id.GetHashCode());
+            hash = hash * 397 + (_agencyId == null ? 0 : _agencyId.GetHashCode());
             hash = hash * 397 + (_startDate == null? 0 : _startDate.GetHashCode());
             hash = hash * 397 + (_endDate == null? 0 : _endDate.GetHashCode());
             hash = hash * 397 + (ServiceURL == null ? 0 : ServiceURL.GetHashCode());
