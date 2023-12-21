@@ -367,7 +367,7 @@ namespace SdmxQueryBuilderTests
             string structure = "categoryscheme";
             string agencyID = "AID1+AID2";
             string resourceID = "RID1+RID2";
-            string version = "1.0.0";
+            string version = "1.0.0+1.1.0";
             string childRefs = "CHR1+CHR2";
             string detail = null;
             string references = "none";
@@ -396,8 +396,11 @@ namespace SdmxQueryBuilderTests
             Assert.IsTrue(commonStructureQuery.MaintainableIds.ContainsAll(maintainableIds));
             Assert.AreEqual(2, commonStructureQuery.SpecificItems.Count);
             //Assert.IsTrue(commonStructureQuery.SpecificItems.ContainsAll(childReferences));
+            Assert.AreEqual(2, commonStructureQuery.VersionRequests.Count);
+            Assert.IsTrue(commonStructureQuery.VersionRequests[0].ToString().Equals("1.0.0"));
+            Assert.IsTrue(commonStructureQuery.VersionRequests[1].ToString().Equals("1.1.0"));
             Assert.AreEqual("CHR1", commonStructureQuery.SpecificItems[0].Id.SearchParameter);
-            Assert.AreEqual("CHR2", commonStructureQuery.SpecificItems[1].Id.SearchParameter);
+            Assert.AreEqual("CHR2", commonStructureQuery.SpecificItems[1].Id.SearchParameter);               
         }
 
         private Dictionary<string, string> CreateQueryParameters(string detail, string references)
