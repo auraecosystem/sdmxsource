@@ -33,6 +33,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
@@ -112,7 +113,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
                 }
 
                 ISdmxPeriod period = immutable.GetValidityPeriod(each);
-                if (!period.IsAllPeriods())
+                if (period != null && !period.IsAllPeriods())
                 {
                     if (period.GetStartPeriod() != null)
                     {
