@@ -197,7 +197,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <exception cref="SdmxSemmanticException">- If the structure message is syntactically correct, but the content is illegal</exception>
         public override ISdmxObjects GetMaintainables(IRestStructureQuery restquery)
         {
-            string restQuery = this._restUrl + "/" + this._restQueryBuilder.BuildStructureQuery(restquery);
+            string slash = this._restUrl.EndsWith("/") ? string.Empty : "/";
+            string restQuery = this._restUrl + slash + this._restQueryBuilder.BuildStructureQuery(restquery);
 
             using (IReadableDataLocation rdl = this._rdlFactory.GetReadableDataLocation(restQuery))
             {
