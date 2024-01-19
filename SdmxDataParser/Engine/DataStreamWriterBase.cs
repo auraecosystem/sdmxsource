@@ -327,12 +327,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             {
                 this._dimensionAtObservation = this.GetDimensionAtObservation();
 
-                this.WriteMessageTag();
-
                 var headerWriter = new HeaderWriter(this.SdmxMLWriter, this.Namespaces, this.TargetSchema);
 
                 var artefactForHeader = GetHeaderStructure(dataflow, dataStructure, _datasetHeader);
-                if(IsHigherThanTwoPoinZero && artefactForHeader.StructureType.EnumType == SdmxStructureEnumType.Dataflow)
+                this.WriteMessageTag(artefactForHeader);
+
+                if (IsHigherThanTwoPoinZero && artefactForHeader.StructureType.EnumType == SdmxStructureEnumType.Dataflow)
                 {
                     headerWriter.WriteHeader(this._header, this._dimensionAtObservation, _datasetHeader?.DataStructureReference, dataflow);
                 }
@@ -365,15 +365,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        ///     Build the DSD specific URN and set <see cref="_namespace" />
+        ///     Build the Header Artefact specific URN and set <see cref="_namespace" />
         /// </summary>
         /// <param name="namespacePrefix">
         ///     The namespace prefix
         /// </param>
+        /// <param name="artefactForHeader">
+        ///     The artefact specified in the header
+        /// </param>
         /// <returns>
         ///     The <see cref="NamespacePrefixPair" />.
         /// </returns>
-        protected virtual NamespacePrefixPair BuildDSDSpecificUrn(string namespacePrefix)
+        protected virtual NamespacePrefixPair BuildArtefactSpecificUrn(string namespacePrefix, IMaintainableObject artefactForHeader)
         {
             //// TODO if namespaces.UseEstatUrn is set we use the ESTAT Registry way.. 
             if (this.DimensionAtObservation == null)
@@ -385,11 +388,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             {
                 this._namespace = string.Format(
                     CultureInfo.InvariantCulture, 
-                    "{0}{1}:{2}:{3}:{4}", 
-                    "urn:estat:sdmx.infomodel.keyfamily.KeyFamily=", 
-                    this._keyFamilyBean.AgencyId, 
-                    this._keyFamilyBean.Id, 
-                    this._keyFamilyBean.Version, 
+                    "{0}{1}:{2}:{3}:{4}",
+                    artefactForHeader.StructureType.EnumType == SdmxStructureEnumType.Dsd
+                    ? "urn:estat:sdmx.infomodel.keyfamily.KeyFamily=" : "urn:estat:sdmx.infomodel.datastructure.Dataflow=", 
+                    artefactForHeader.AgencyId,
+                    artefactForHeader.Id,
+                    artefactForHeader.Version, 
                     GetDataFormat(this.DataFormatType));
             }
             else if(IsHigherThanTwoPoinZero)
@@ -397,8 +401,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 // TODO explict measure possibly in a different implementation ?
                 this._namespace = string.Format(
                     CultureInfo.InvariantCulture, 
-                    "{0}:ObsLevelDim:{1}", 
-                    this._keyFamilyBean.Urn, 
+                    "{0}:ObsLevelDim:{1}",
+                    artefactForHeader.Urn, 
                     this.DimensionAtObservation);
                 if (this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne
                     && this._datasetHeader!= null 
@@ -409,7 +413,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             }
             else
             {
-                this.Namespace = this._keyFamilyBean.Urn + ":compact";
+                this.Namespace = artefactForHeader.Urn + ":compact";
             }
 
             return new NamespacePrefixPair(this._namespace, this._namespacePrefix);
@@ -667,9 +671,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         ///     This method is used to write the root xml tag and *Data tag
         ///     with their corresponding attributes
         /// </summary>
-        protected void WriteMessageTag()
+        protected void WriteMessageTag(IMaintainableObject artefactForHeader)
         {
-            this.WriteMessageTag(this.MessageElement);
+            this.WriteMessageTag(this.MessageElement, artefactForHeader);
         }
 
         /// <summary>
@@ -679,8 +683,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <param name="element">
         ///     The first element tag name
         /// </param>
+        /// <param name="artefactForHeader">
+        ///     The artefact specified in the header
+        /// </param>
         /// <exception cref="ArgumentNullException"><paramref name="element"/> is <see langword="null" />.</exception>
-        protected void WriteMessageTag(string element)
+        protected void WriteMessageTag(string element, IMaintainableObject artefactForHeader)
         {
             if (element == null)
             {
@@ -739,7 +746,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 case BaseDataFormatEnumType.Compact:
                 case BaseDataFormatEnumType.CrossSectional:
                     this._dataSetNS = this._namespace == null
-                                          ? this.BuildDSDSpecificUrn(this._namespacePrefix)
+                                          ? this.BuildArtefactSpecificUrn(this._namespacePrefix, artefactForHeader)
                                           : new NamespacePrefixPair(this._namespace, this._namespacePrefix);
                     this.Namespaces.DataSetStructureSpecific = this._dataSetNS;
                     break;
