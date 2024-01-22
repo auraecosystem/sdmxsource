@@ -34,6 +34,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.DataParser.Properties;
 
@@ -475,15 +476,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        ///     Build the DSD specific URN
+        ///     Build the Artefact specific URN
         /// </summary>
         /// <param name="namespacePrefix">
         ///     The namespace Prefix.
         /// </param>
+        /// <param name="artefactForHeader">
+        ///     The artefact specified in the header. Unused for crossSectional data
+        /// </param>
         /// <returns>
         ///     The <see cref="NamespacePrefixPair" />.
         /// </returns>
-        protected override NamespacePrefixPair BuildDSDSpecificUrn(string namespacePrefix)
+        protected override NamespacePrefixPair BuildArtefactSpecificUrn(string namespacePrefix, IMaintainableObject artefactForHeader)
         {
             if (this.TargetSchema.EnumType != SdmxSchemaEnumType.VersionTwoPointOne && this.Namespaces.UseEstatUrn)
             {
