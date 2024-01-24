@@ -172,7 +172,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 currentPosition = DataPosition.SeriesKeyAttribute;
             }
 
-            if (!this.columnMap.TryGetValue(this.GetAttrId(id), out var column))
+            if (!this.columnMap.TryGetValue(isAttribute ? this.GetAttrId(id) : id, out var column))
             {
                 throw new InvalidOperationException("Invalid Attribute: " + id);
             }
