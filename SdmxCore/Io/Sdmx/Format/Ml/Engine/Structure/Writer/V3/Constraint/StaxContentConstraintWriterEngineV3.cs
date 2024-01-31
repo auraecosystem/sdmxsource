@@ -167,7 +167,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Constraint
                 {
                     string startNodeName = timeRange.Range ? "StartPeriod" : "BeforePeriod";
                     writer.WriteStartElement(Ns,startNodeName);
-                    writer.WriteAttribute("isInclusive", timeRange.StartInclusive.ToString());
+                    writer.WriteAttribute("isInclusive", System.Xml.XmlConvert.ToString(timeRange.StartInclusive));
                     writer.WriteElementText(timeRange.StartDate.DateInSdmxFormat);
                     writer.WriteEndElement(); // End Start|BeforePeriod
                 }
@@ -175,7 +175,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Constraint
                 {
                     string endNodeName = timeRange.Range ? "EndPeriod" : "AfterPeriod";
                     writer.WriteStartElement(Ns, endNodeName);
-                    writer.WriteAttribute("isInclusive", timeRange.EndInclusive.ToString());
+                    writer.WriteAttribute("isInclusive", System.Xml.XmlConvert.ToString(timeRange.EndInclusive));
                     writer.WriteElementText(timeRange.EndDate.DateInSdmxFormat);
                     writer.WriteEndElement(); // End Start|BeforePeriod
                 }
