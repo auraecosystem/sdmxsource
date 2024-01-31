@@ -337,11 +337,15 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
                     }
                     else if (nodeName.Equals("StartPeriod"))
                     {
+                        bool isInclusive = StaxStructureUtil.GetAttributeAsBoolean(reader.GetAttributes(), "isInclusive", false, false);
+                        returnBean.IsStartInclusive = isInclusive;
                         returnBean.StartDate = new SdmxDateCore(reader.GetElementText());
                         returnBean.IsRange = true; 
                     }
                     else if (nodeName.Equals("EndPeriod"))
                     {
+                        bool isInclusive = StaxStructureUtil.GetAttributeAsBoolean(reader.GetAttributes(), "isInclusive", false, false);
+                        returnBean.IsEndInclusive = isInclusive;
                         returnBean.EndDate = new SdmxDateCore(reader.GetElementText());
                         returnBean.IsRange = true; 
                     }
