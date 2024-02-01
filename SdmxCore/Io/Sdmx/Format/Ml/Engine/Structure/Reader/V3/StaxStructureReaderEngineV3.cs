@@ -48,7 +48,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
             _structureTypesToNodeName.Put("ConceptSchemes", SdmxStructureEnumType.ConceptScheme);
             //        structureTypesToNodeName.put("CustomTypeSchemes", SDMX_STRUCTURE_TYPE.VTL_CUSTOM_TYPE_SCHEME);
             _structureTypesToNodeName.Put("DataConstraints", SdmxStructureEnumType.ContentConstraint);
-            //        structureTypesToNodeName.put("DataConsumerSchemes", SDMX_STRUCTURE_TYPE.DATA_CONSUMER_SCHEME);
+            _structureTypesToNodeName.Put("DataConsumerSchemes", SdmxStructureEnumType.DataConsumerScheme);
             _structureTypesToNodeName.Put("Dataflows", SdmxStructureEnumType.Dataflow);
             _structureTypesToNodeName.Put("DataProviderSchemes", SdmxStructureEnumType.DataProviderScheme);
             _structureTypesToNodeName.Put("DataStructures", SdmxStructureEnumType.Dsd);
