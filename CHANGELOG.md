@@ -1,11 +1,37 @@
 # Changelog
 
+## sdmxsource.net v9.9.0 (2024-02-09)
+
+### Details v9.9.0
+
+1. Updated vulnerable 3rd party dependencies to their latest version
+1. Support for parsing Data Consumer Schemes from SDMX 3.0.0 XML structure
+1. Some performance improvements in generating hash codes in SDMX objects
+1. Many bugfixes discovered while testing SDMXRI
+
+### Tickets v9.9.0
+
+The following new features added:
+
+- SDMXRI-2355: Update vulnerable 3rd party dependencies
+- SDMXRI-2099: SdmxSource .NET DataConsumerScheme SDMX-ML 3.0.0 reader (DataConsumerScheme,SDMX-ML-Reader,SDMX3.0)
+- SDMXRI-2288: SDMXRI WS performance improvements (SDMXRI)
+
+The following bugs have been corrected:
+
+- SDMXRI-2319: SDMXRI minor issues found in v9.8.0-alpha (2023-12-14)
+- SDMXRI-2284: MAWEB .NET- Preview Data option, does not return data for SDMX 3.0 formats
+- SDMXRI-2209: MAWEB: header configuration
+- SDMXRI-2321: CLONE - MAWEBApp- Test valid NsiWs endpoint, returns error message
+- SDMXRI-2312: MAWEB .NET&Java- Import fails when importing content constraint file
+- SDMXRI-2302: MAWEB.NET- Import files functionality ignores the sentinel values
+- SDMXRI-2282: MAWEB .NET- Missing transcoding codes for components that reference codelists via wildcards
+
 ## sdmxsource.net v9.8.0 (2023-12-15)
 
 ### Details v9.8.0
 
-- Implemented writer for SDMX-ML 3.0.0 DataConsumerScheme 
-
+- Implemented writer for SDMX-ML 3.0.0 DataConsumerScheme
 
 ### Tickets 9.8.0
 
@@ -16,7 +42,7 @@
 
 ### Details v9.7.0
 
-- Implemented Readers/Writers for SDMX-ML 3.0.0 (AgencyScheme, OrganisationUnitScheme, DataConstraint) 
+- Implemented Readers/Writers for SDMX-ML 3.0.0 (AgencyScheme, OrganisationUnitScheme, DataConstraint)
 - Fixes: ContentConstraint Writer/Reader and DataProviderScheme Reader
 - Fixed two bugs for parsing xml 3.0
 
@@ -33,7 +59,7 @@
 
 ### Details v9.6.0
 
-- Implemented Readers/Writers for SDMX-ML 3.0.0 (CateggoryScheme, ProvisionAgreemnt, DataProviderScheme) 
+- Implemented Readers/Writers for SDMX-ML 3.0.0 (CateggoryScheme, ProvisionAgreemnt, DataProviderScheme)
 - Implemented DataProviderScheme reader for SDMX-ML 3.0.0 Structure message
 - Update SDMX-CSV v2 and SDMX-JSON v2 to use 3.0.0 DataWriterEngine methods
 - Implement JSON 2.0.0 parsers for Dataflow, DataStructure (DSD), Codelist, Concept Scheme, Category Scheme, Categorisation
