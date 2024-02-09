@@ -461,7 +461,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this.JsonGenerator.WriteArrayFieldStart(seriesKey);
 
             // Write the observation value as the first array field.
-            //this.JsonGenerator.WriteRawValue(this.GetObservationValueRawJsonString(obs.ObsTime));
+            this.WriteObservationValue(obs.ObservationValue);
 
             
 
