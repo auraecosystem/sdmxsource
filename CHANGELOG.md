@@ -6,6 +6,7 @@
 
 1. Fixed the bug at the textual values with double quotes (") making the JSON response invalid, as they are not properly escaped in the extracted SDMX-JSON format. The escaping was applied to all textual values, thus un-coded dimensions and textual observation and attribute values. The issue doesn't occur in SDMX-CSV or SDMX-ML.
 1. Fixed the json error "409 : Could not find code '' in codelist" caused by empty values.
+1. Fixed escaping issues encountered at observation values in JSON data messages.
 
 ### Tickets v8.18.8
 
@@ -13,6 +14,7 @@ The following bugs have been corrected:
 
 - SDMXRI-2296 Properly escape double quotes in text values in SDMX-JSON exports
 - SDMXRI-2307 Fix unnecessary json error 409 Could not find code in codelist
+- SDMXRI-2363 Use native json writer methods to escape observation value for non-numerical measure
 
 ## sdmxsource.net-dotstat v8.18.7 (2023-11-20)
 
