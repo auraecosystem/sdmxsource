@@ -460,7 +460,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this.JsonGenerator.WriteArrayFieldStart(seriesKey);
 
             // Write the observation value as the first array field.
-            this.JsonGenerator.WriteRawValue(this.GetObservationValueRawJsonString(obs.ObservationValue));
+            this.WriteObservationValue(obs.ObservationValue);
 
             // Write the attribute values.
             IList<int?> obsAttrs = new List<int?>();

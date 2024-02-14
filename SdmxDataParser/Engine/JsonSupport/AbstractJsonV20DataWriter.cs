@@ -510,24 +510,25 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         protected abstract void WriteDimensionsDataset();
 
         /// <summary>
-        /// Returns string that will be used as raw value in output Json
+        /// Writes observation value to JSON output
         /// </summary>
         /// <param name="observationValue"></param>
-        /// <returns></returns>
-        protected string GetObservationValueRawJsonString(string observationValue)
+        protected void WriteObservationValue(string observationValue)
         {
-            if (observationValue == null)
+            if (observationValue == null || (observationValue.Length == 0 && !isPrimaryMeasureStringType))
             {
-                return "null";
+                this.JsonGenerator.WriteNull();
+                return;
             }
 
-            if (observationValue.Length == 0)
+            if (isPrimaryMeasureStringType || observationValue.Equals(SdmxConstants.MissingDataValue, StringComparison.OrdinalIgnoreCase))
             {
-                // Return null instead of "" when measure type is not a string
-                return isPrimaryMeasureStringType ? "\"\"" : "null";
+                this.JsonGenerator.WriteString(observationValue);
+                return;
             }
 
-            return isPrimaryMeasureStringType || observationValue.Equals(SdmxConstants.MissingDataValue, StringComparison.OrdinalIgnoreCase) ? $"\"{observationValue.Replace("\"", "\\\"")}\"" : observationValue;
+            // numeric observation
+            this.JsonGenerator.WriteRawValue(observationValue.Replace(',', '.'));
         }
 
         /// <summary>
