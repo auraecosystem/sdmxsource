@@ -3,7 +3,7 @@
 pipeline {
   agent any
    options {
-     buildDiscarder(logRotator(artifactDaysToKeepStr: '10', artifactNumToKeepStr: '5', daysToKeepStr: '10', numToKeepStr: '5')) 
+     buildDiscarder(logRotator(artifactDaysToKeepStr: '10', artifactNumToKeepStr: '5', daysToKeepStr: '10', numToKeepStr: '5'))
   }
   parameters {
     string(description: 'date package was build (leave blank for current date)', name: 'buildDate')
@@ -58,7 +58,7 @@ pipeline {
     stage ('Increment version') {
       when {
         anyOf {
-          not { 
+          not {
             equals(actual: params.version_inc, expected: 'No')
           }
           expression {return params.forceVersion }
@@ -69,7 +69,7 @@ pipeline {
              sh 'git fetch'
              sh 'git checkout $BRANCH_NAME'
          }
-       
+
         script {
           env.OLD_COMMIT=sh(returnStdout: true, script: 'git rev-parse --verify HEAD')
           sh "./tools/update-deps.sh '${params.version_inc}' "
@@ -80,9 +80,6 @@ pipeline {
           }
           sh './tools/update-versions.sh $NEW_VERSION'
           env.NEW_COMMIT=sh(returnStdout: true, script: 'git rev-parse --verify HEAD')
-        }
-        withCredentials([gitUsernamePassword(credentialsId: 'citnet_user_with_token', gitToolName: 'Default')]) {
-          sh './tools/tag_n_push.sh "$OLD_COMMIT" "$NEW_COMMIT" "$NEW_VERSION"'
         }
       }
     }
@@ -109,6 +106,21 @@ pipeline {
       steps {
         dotnetNuGetPush (root: "*/bin/${params.build_config}/*.nupkg", noServiceEndpoint: true, source: env.NUGET_REPO)
         archiveArtifacts(artifacts: "*/bin/${params.build_config}/*.nupkg", onlyIfSuccessful: true)
+      }
+    }
+    stage ('Push changes') {
+      when {
+        anyOf {
+          not {
+            equals(actual: params.version_inc, expected: 'No')
+          }
+          expression {return params.forceVersion }
+        }
+      }
+      steps {
+       withCredentials([gitUsernamePassword(credentialsId: 'citnet_user_with_token', gitToolName: 'Default')]) {
+          sh './tools/tag_n_push.sh "$OLD_COMMIT" "$NEW_COMMIT" "$NEW_VERSION"'
+        }
       }
     }
     stage('build archive') {
