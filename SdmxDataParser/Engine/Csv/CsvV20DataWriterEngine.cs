@@ -470,24 +470,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 }
             }
 
-            // Requested Primary Measure
-            if (dataStructure?.PrimaryMeasure?.Id != null)
-            {
-                if (this._requestedComponentIds.Any(r => r.Equals(dataStructure.PrimaryMeasure.Id, StringComparison.CurrentCultureIgnoreCase)))
-                {
-                    this.columnMap[VALUE_COLUMN_ID] = new Column(VALUE_COLUMN_ID, index++, false, dataStructure.PrimaryMeasure.Representation?.TextFormat?.TextType?.IsNumericTextType ?? false);
-                    this.csvWriter.WriteField(VALUE_COLUMN_ID);
-
-                    if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)))
-                    {
-                        this.columnMap[this.GetMeasureId(dataStructure.PrimaryMeasure.Id, true)] = new Column(dataStructure.PrimaryMeasure.Id, index++, false, dataStructure.PrimaryMeasure.Representation?.TextFormat?.TextType?.IsNumericTextType ?? false);
-                        this.csvWriter.WriteField(this.GetColumn(dataStructure.PrimaryMeasure.Id, dataStructure.PrimaryMeasure, true));
-                    }
-                }
-            }
-
-
             // Requested Measures
+            // For sdmx version < 3.0 primary measure and measures are the same, please check the constructor
+            // for MeasureListCore
             if (dataStructure?.MeasureList?.Measures != null)
             {
                 foreach (var measure in dataStructure.MeasureList?.Measures)
