@@ -188,7 +188,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
                 Dictionary<string, XmlParsingConsumer<IAttributeListMutableObject>> dlMap = 
                     new Dictionary<string, XmlParsingConsumer<IAttributeListMutableObject>>();
                 dlMap.Add("Attribute", (b1, r1) => b1.AddAttribute(ParseAttribute(r1)));
-                dlMap.Add("Metadata", (b1, r1) => b1.MetadataAttributes.Add(ParseMetadataAttributeUsage(r1)));
+                dlMap.Add("MetadataAttributeUsage", (b1, r1) => b1.MetadataAttributes.Add(ParseMetadataAttributeUsage(r1)));
                 ParseAnnotableNext(reader, bean.AttributeList, dlMap);
             });
             consumerMap.Put("MeasureList", (bean, reader) => {
