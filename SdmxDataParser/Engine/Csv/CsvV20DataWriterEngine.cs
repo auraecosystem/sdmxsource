@@ -33,6 +33,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         private IDataflowObject _currentDataflow;
         private DatasetAction _currentAction;
         private string _currentDataflowName;
+        private string _lastDimension;
 
         private readonly ISdmxObjectRetrievalManager _objectRetrievalManager;
         private IMetadataStructureDefinitionObject _currentMsdObject;
@@ -172,7 +173,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 currentPosition = DataPosition.SeriesKeyAttribute;
             }
 
-            if (!this.columnMap.TryGetValue(isAttribute ? this.GetAttrId(id) : id, out var column))
+            if (!this.columnMap.TryGetValue(isAttribute ? this.GetAttrId(id) : this.GetMeasureId(id), out var column))
             {
                 throw new InvalidOperationException("Invalid Attribute: " + id);
             }
@@ -277,22 +278,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             this.currentPosition = DataPosition.Group;
         }
 
-        /// <summary>
-        /// Writes the observation.
-        /// </summary>
-        /// <param name="observationConceptId">
-        /// The observation concept id.
-        /// </param>
-        /// <param name="obsConceptValue">
-        /// The observation concept value.
-        /// </param>
-        /// <param name="obsValue">
-        /// The observation value.
-        /// </param>
-        /// <param name="annotations">
-        /// The annotations.
-        /// </param>
-        public override void WriteObservation(string observationConceptId, string obsConceptValue, string obsValue, params IAnnotation[] annotations)
+        public override void WriteObservation(string obsConceptValue, IAnnotation[] annotations)
         {
             this.CheckClosed();
             this.CheckDatasetStarted();
@@ -316,26 +302,37 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             }
 
             //Time Dimension
-            if (this._requestedComponentIds.Any(c => c.Equals(observationConceptId, StringComparison.CurrentCultureIgnoreCase)))
+            if (this._requestedComponentIds.Any(c => c.Equals(_lastDimension, StringComparison.CurrentCultureIgnoreCase)))
             {
                 Column column;
-                if (!this.columnMap.TryGetValue(this.GetDimId(observationConceptId), out column))
-                    throw new InvalidOperationException("Invalid Dimension: " + observationConceptId);
+                if (!this.columnMap.TryGetValue(this.GetDimId(_lastDimension), out column))
+                    throw new InvalidOperationException("Invalid Dimension: " + _lastDimension);
 
                 this.currentObsBuffer[column.Index] = NormalizeTimeFormat(column, obsConceptValue);
-            }
-            //Primary Measure
-            if (this._requestedComponentIds.Any(c => c.Equals(VALUE_COLUMN_ID, StringComparison.CurrentCultureIgnoreCase)))
-            {
-                var measureColumn = this.columnMap[VALUE_COLUMN_ID];
-
-                obsValue = GetCultureSpecificValue(obsValue, measureColumn);
-
-                this.currentObsBuffer[measureColumn.Index] = obsValue;
             }
 
             GenerateGroupBuffer(obsConceptValue);
             this.flushObsRequired = true;
+
+        }
+        /// <summary>
+        /// Writes the observation.
+        /// </summary>
+        /// <param name="observationConceptId">
+        /// The observation concept id.
+        /// </param>
+        /// <param name="obsConceptValue">
+        /// The observation concept value.
+        /// </param>
+        /// <param name="obsValue">
+        /// The observation value.
+        /// </param>
+        /// <param name="annotations">
+        /// The annotations.
+        /// </param>
+        public override void WriteObservation(string observationConceptId, string obsConceptValue, string obsValue, params IAnnotation[] annotations)
+        {
+            throw new SdmxSyntaxException("SDMX 2.1 method called in SDMX 3.0.0 format");
         }
 
 
@@ -461,6 +458,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                         this.columnMap[this.GetDimId(dim.Id)] = new Column(dim.Id, index++, dim.TimeDimension, false);
                         this.csvWriter.WriteField(this.GetColumn(dim.Id, dim));
 
+                        _lastDimension = dim.Id;
                         if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)))
                         {
                             this.columnMap[this.GetDimId(dim.Id, true)] = new Column(dim.Id, index++, dim.TimeDimension, false);
@@ -475,17 +473,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             // for MeasureListCore
             if (dataStructure?.MeasureList?.Measures != null)
             {
-                foreach (var measure in dataStructure.MeasureList?.Measures)
+                foreach (var measure in dataStructure.MeasureList.Measures)
                 {
                     if (this._requestedComponentIds.Any(r => r.Equals(measure.Id, StringComparison.CurrentCultureIgnoreCase)))
                     {
-                        this.columnMap[this.GetColumn(measure.Id, measure)] = new Column(this.GetColumn(measure.Id, measure), index++, false, measure.Representation?.TextFormat?.TextType?.IsNumericTextType ?? false);
+                        this.columnMap[this.GetMeasureId(measure.Id)] = new Column(measure.Id, index++, false, measure.Representation?.TextFormat?.TextType?.IsNumericTextType ?? false);
                         this.csvWriter.WriteField(this.GetColumn(measure.Id, measure));
 
                         if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)))
                         {
-                            this.columnMap[measure.Id] = new Column(measure.Id, index++, false, measure.Representation?.TextFormat?.TextType?.IsNumericTextType ?? false);
-                            this.csvWriter.WriteField(this.GetColumn(measure.Id, measure));
+                            this.columnMap[this.GetMeasureId(measure.Id, true)] = new Column(measure.Id, index++, false, measure.Representation?.TextFormat?.TextType?.IsNumericTextType ?? false);
+                            this.csvWriter.WriteField(this.GetColumn(measure.Id, measure, true));
                         }
                     }
                 }
