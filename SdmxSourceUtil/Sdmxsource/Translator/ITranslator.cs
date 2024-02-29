@@ -50,22 +50,6 @@ namespace Org.Sdmxsource.Translator
         IEnumerable<string> SelectedLanguages { get; }
 
         /// <summary>
-        /// Gets the list of preferred languages provided to the translator
-        /// </summary>
-        IReadOnlyList<CultureInfo> PreferredLanguages
-        {
-            get;
-        }
-
-        /// <summary>
-        /// Gets the list of languages actually used by the translator when matching localisations
-        /// </summary>
-        IReadOnlyList<string> UsedLanguages
-        {
-            get; 
-        }
-
-        /// <summary>
         /// Gets the default language.
         /// </summary>
         CultureInfo DefaultLanguage { get; }
@@ -107,19 +91,5 @@ namespace Org.Sdmxsource.Translator
         /// The translation.
         /// </returns>
         string GetTranslation(IDictionary<CultureInfo, string> translationDictionary);
-
-        /// <summary>
-        /// Get the Text in the seleted lang
-        /// </summary>
-        /// <param name="textTypeWrapperList"></param>
-        /// <returns></returns>
-        ITextTypeWrapper GetSelectedText(IList<ITextTypeWrapper> textTypeWrapperList);
-
-        /// <summary>
-        /// Get the Text in the seleted lang
-        /// </summary>
-        /// <param name="translationDictionary"></param>
-        /// <returns></returns>
-        KeyValuePair<string, string> GetSelectedText(IDictionary<CultureInfo, string> translationDictionary);
     }
 }
