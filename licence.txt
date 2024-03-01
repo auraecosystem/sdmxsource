@@ -11,20 +11,26 @@ SdmxSource or any parts thereof.
 
  | Reference              | Version  | Licence Type | License                                                                  |
  |-----------------------------------------------------------------------------------------------------------------------------|
- | CsvHelper              | 2.16.3.0 | Apache-2.0   | https://raw.githubusercontent.com/JoshClose/CsvHelper/master/LICENSE.txt |
- | Newtonsoft.Json        | 11.0.2   | MIT          | https://raw.github.com/JamesNK/Newtonsoft.Json/master/LICENSE.md         |
- | log4net                | 2.0.8    | Apache-2.0   | http://logging.apache.org/log4net/license.html                           |
- | System.CodeDom         | 4.5.0    | MIT          | https://github.com/dotnet/corefx/blob/master/LICENSE.TXT                 |
+ | CsvHelper              | 28.0.1   | MS-PL OR     | https://licenses.nuget.org/MS-PL%20OR%20Apache-2.0                       |
+ |						  |			 |  Apache-2.0  | https://raw.githubusercontent.com/JoshClose/CsvHelper/master/LICENSE.txt |
+ | Newtonsoft.Json        | 13.0.1   | MIT          | https://raw.github.com/JamesNK/Newtonsoft.Json/master/LICENSE.md         |
+ | log4net                | 2.0.15   | Apache-2.0   | http://logging.apache.org/log4net/license.html                           |
+ | System.CodeDom         | 6.0.0    | MIT          | https://github.com/dotnet/corefx/blob/master/LICENSE.TXT                 |
  | LINQ to XSD (XObjects) |          | MS-PL        | https://opensource.org/licenses/MS-PL                                    |
+ | Swashbuckle.AspNetCore | 6.4.0    | MIT          | https://licenses.nuget.org/MIT                                           |
+ | System.Data.SqlClient  | 4.8.6    | MIT          | https://licenses.nuget.org/MIT                                           |
+ | coverlet.collector     | 3.1.2    | MIT          | https://licenses.nuget.org/MIT                                           |
 
 Non-runtime dependencies, i.e. used for testing
 
  | Reference              | Version  | Licence Type | License                                                                  |
  |-----------------------------------------------------------------------------------------------------------------------------|
- | FluentAssertions       | 5.5.3    | Apache-2.0   | https://github.com/fluentassertions/fluentassertions/blob/master/LICENSE |
+ | FluentAssertions       | 6.8.0    | Apache-2.0   | https://github.com/fluentassertions/fluentassertions/blob/master/LICENSE |
  | Microsoft.NET.Test.Sdk | 15.9.0   | MS-EULA      | http://www.microsoft.com/web/webpi/eula/net_library_eula_enu.htm         |
- | Moq                    | 4.10.1   | BSD 3-Clause | https://raw.githubusercontent.com/moq/moq4/master/License.txt            |
- | NSubstitute            | 3.1.0    | BSD          | https://github.com/nsubstitute/NSubstitute/raw/master/LICENSE.txt        |
- | NUnit                  | 3.12.0   | NUnit License| https://github.com/nunit/docs/wiki/License                               |
- | NUnit3TestAdapter      | 3.16.1   | NUnit License| https://github.com/nunit/docs/wiki/License                               |
+ | Moq                    | 4.18.2   | BSD 3-Clause | https://raw.githubusercontent.com/moq/moq4/master/License.txt            |
+ | NSubstitute            | 4.4.0    | BSD          | https://github.com/nsubstitute/NSubstitute/raw/master/LICENSE.txt        |
+ | NUnit                  | 3.13.0   | NUnit License| https://github.com/nunit/docs/wiki/License                               |
+ | NUnit.Analyzers        | 3.3.0    |              | https://www.nuget.org/packages/NUnit.Analyzers/3.3.0/License             |
+ | NUnit3TestAdapter      | 4.2.1    | NUnit License| https://github.com/nunit/docs/wiki/License                               |
+ | XMLUnit.Core           | 2.9.1    | Apache-2.0   | https://licenses.nuget.org/Apache-2.0                                    |
 
