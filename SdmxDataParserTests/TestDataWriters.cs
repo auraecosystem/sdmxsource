@@ -1927,10 +1927,12 @@ namespace SdmxDataParserTests
                 .Where(x => reportedComponents.Contains(x))
                 .ToList();
 
+            bool reportMeasures = false;
             var obsValue = "";
             if (reportedComponents.Contains("OBS_VALUE"))
             {
                 obsValue = reportedValues[reportedComponents.IndexOf("OBS_VALUE")];
+                reportMeasures = true;
             }
 
             var lines = WriteCsvFile(filePath, DataEnumType.CsvV20, csvOptions, false, out var dataStructure, (dataWriter) =>
@@ -1961,11 +1963,20 @@ namespace SdmxDataParserTests
                 {
                     var timeDim = dimensions.FirstOrDefault(d => d.TimeDimension);
                     var i = reportedComponents.IndexOf(timeDim.Id);
-                    dataWriter.WriteObservation(timeDim.Id, reportedValues[i], obsValue);
+                    dataWriter.WriteObservation(reportedValues[i]);
+                    if (reportMeasures)
+                    {
+                        dataWriter.WriteMeasureValue("OBS_VALUE", obsValue);
+                    }
                 }
                 else
                 {
-                    dataWriter.WriteObservation(dsd.PrimaryMeasure.Id, obsValue);
+                    var i = reportedComponents.IndexOf(dsd.DimensionList.Dimensions.Last(d => reportedComponents.Contains(d.Id, StringComparer.OrdinalIgnoreCase)).Id);
+                    dataWriter.WriteObservation(reportedValues[i]);
+                    if (reportMeasures)
+                    {
+                        dataWriter.WriteMeasureValue("OBS_VALUE", obsValue);
+                    }
                 }
 
             });

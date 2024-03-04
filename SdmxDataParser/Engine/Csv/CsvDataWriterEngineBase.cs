@@ -412,7 +412,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             throw new NotImplementedException();
         }
 
-        public void WriteObservation(string obsConceptValue, params IAnnotation[] annotations)
+        public virtual void WriteObservation(string obsConceptValue, params IAnnotation[] annotations)
         {
             this.WriteObservation(obsConceptValue, null, annotations);
         }
