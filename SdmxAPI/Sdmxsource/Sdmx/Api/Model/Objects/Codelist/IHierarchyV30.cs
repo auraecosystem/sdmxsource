@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist
 {
+    using System;
     #region Using directives
 
     using System.Collections.Generic;
@@ -34,41 +35,20 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist
     /// <summary>
     ///     Represents an SDMX 3.0.0 Hierarchy artefact
     /// </summary>
-    public interface IHierarchyV30 : IMaintainableObject
+    public interface IHierarchyV30 : IMaintainableObject,IHierarchy
     {
-        /// <summary>
-        ///     Gets the hierarchical code Objects.
-        /// </summary>
-        /// <value> the child IHierarchical Codes for this hierarchy, returns an empty list if there are no children </value>
-        IList<IHierarchicalCode> HierarchicalCodeObjects { get; }
+        /**
+     * Clones this structure, removing any hierarchical codes which are not valid for the date passed in
+     * @param aDate
+     * @return
+     */
+        IHierarchyV30 CloneForDate(DateTime aDate);
 
-        /// <summary>
-        ///     Gets the level.
-        /// </summary>
-        /// <value> the level for this hierarchy, returns null if there is no level </value>
-        ILevelObject Level { get; }
-
-        /// <summary>
-        ///     Gets the ILevelObject at the position indicated, by scrolling back the ILevelObject hierarchy,
-        ///     returns null if there is no level
-        /// </summary>
-        /// <param name="levelPos">
-        ///     The level position
-        /// </param>
-        /// <returns>
-        ///     the level at the given hierarchical position (0 indexed) - returns null if there is no level at that position
-        /// </returns>
-        ILevelObject GetLevelAtPosition(int levelPos);
-
-        /// <summary>
-        ///     If true this indicates that the hierarchy has formal levels. In this case, every code should have a level
-        ///     associated with it.
-        ///     If false this does not have formal levels.  This hierarchy may still have levels, getLevel() may still return a
-        ///     value, the levels are not formal and the call to a code for its level may return null.
-        /// </summary>
-        /// <returns>
-        ///     The <see cref="bool" /> .
-        /// </returns>
-        bool HasFormalLevels();
+        /**
+         * returns the level with the given id, period separated
+         * @param levelId
+         * @return
+         */
+        ILevelObject GetLevelById(string levelId);
     }
 }

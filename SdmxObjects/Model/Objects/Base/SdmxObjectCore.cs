@@ -613,7 +613,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="property">The property.</param>
         /// <param name="diffReport">The diff report.</param>
         /// <returns>A bool.</returns>
-        protected bool SameOrder(List<ISdmxObject> list1, List<ISdmxObject> list2, string property, IDiffReport diffReport)
+        protected bool SameOrder(IList<ISdmxObject> list1, IList<ISdmxObject> list2, string property, IDiffReport diffReport)
         {
             // Iterate through each element in the lists and check if they are equal
             for (int i = 0; i < list1.Count; i++)

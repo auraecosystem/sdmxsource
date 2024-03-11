@@ -27,7 +27,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist
 
     using System;
     using System.Collections.Generic;
-
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
@@ -39,38 +39,22 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist
     /// </summary>
     public interface IHierarchyAssociation : IMaintainableObject
     {
-
-        /// <summary>
-        ///     Gets the associated hierarchy.
-        /// </summary>
-        ICrossReference LinkedHierarchy { get; }
-        /// <summary>
-        ///     Gets the aAssociated Identifiable Artefact that needs the Hierarchy.
-        /// </summary>
-        ICrossReference LinkedObject { get; }
-        /// <summary>
-        ///     Gets a representation of itself in a @object which can be modified, modifications to the mutable @object
-        ///     are not reflected in the instance of the IMaintainableObject.
-        /// </summary>
-        /// <value> </value>
-      //  new IHierarchicalCodelistMutableObject MutableInstance { get; }
-
-        /// <summary>
-        ///     Gets a stub reference of itself.
-        ///     <p />
-        ///     A stub @object only contains Maintainable and Identifiable Attributes, not the composite Objects that are
-        ///     contained within the Maintainable
-        /// </summary>
-        /// <returns>
-        ///     The <see cref="IHierarchyAssociation" /> .
-        /// </returns>
-        /// <param name="actualLocation">
-        ///     the Uri indicating where the full structure can be returned from
-        /// </param>
-        /// <param name="isServiceUrl">
-        ///     if true this Uri will be present on the serviceURL attribute, otherwise it will be treated as a structureURL
-        ///     attribute
-        /// </param>
+        ICrossReference HierarchyRef { get; }
+        ICrossReference LinkedStructureRef { get; }
+        ICrossReference ContextStructureRef { get; }
         new IHierarchyAssociation GetStub(Uri actualLocation, bool isServiceUrl);
+        
+        new IHierarchyAssociationMutableObject MutableInstance { get; }
+    }
+
+    public interface IHierarchyAssociationMutableObject:IMaintainableMutableObject
+    {
+        IStructureReference HierarchyRef { get; }
+        IStructureReference LinkedStructureRef { get; }
+        IStructureReference ContextStructureRef { get; }
+        IHierarchyAssociationMutableObject SetHierarchyRef(IStructureReference reference);
+        IHierarchyAssociationMutableObject SetLinkedStructure(IStructureReference reference);
+        IHierarchyAssociationMutableObject SetContextStructure(IStructureReference reference);
+        new IHierarchyAssociation ImmutableInstance { get; }
     }
 }
