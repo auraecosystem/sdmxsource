@@ -53,8 +53,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// <exception cref="SdmxNoResultsException">See base constructor.</exception>
         /// <exception cref="SdmxSemmanticException">See base constructor.</exception>
         /// <exception cref="ArgumentNullException">See base constructor.</exception>
-        public DataQueryV2Impl(IRestDataQueryV2 dataQuery, ISdmxObjectRetrievalManager retrievalManager, bool applyContentConstraints = false, bool? applyWildcardValues = null)
-            : base(dataQuery, retrievalManager, applyContentConstraints, applyWildcardValues)
+        public DataQueryV2Impl(IRestDataQueryV2 dataQuery, ISdmxObjectRetrievalManager retrievalManager, bool applyContentConstraints = false)
+            : base(dataQuery, retrievalManager, applyContentConstraints)
         {
             this.DataQuery = dataQuery;
         }
