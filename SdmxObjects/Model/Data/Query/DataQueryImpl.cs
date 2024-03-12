@@ -733,7 +733,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 
             if (MetadataStructure == null)
             {
-                throw new SdmxNoResultsException("MSD could not be found for query : " + this.Dataflow.DataStructureRef);
+                //throw new SdmxNoResultsException("MSD could not be found for query : " + this.Dataflow.DataStructureRef);
             }
         }
 
