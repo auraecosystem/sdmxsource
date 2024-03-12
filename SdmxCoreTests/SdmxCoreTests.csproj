@@ -40,6 +40,15 @@
     <None Update="Resources\Engine\Structure\3.0.0\CategoryScheme\TestGenerateHierarchicalScheme.xml">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <None Update="Resources\Engine\Structure\3.0.0\Codelist\TestGeographicMultipleFeature.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Engine\Structure\3.0.0\Codelist\TestGeographicSingleFeature.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Engine\Structure\3.0.0\Codelist\TestMultipleMixed.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
     <None Update="Resources\Engine\Structure\3.0.0\ContentConstraint\TestActualConstraint.xml">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

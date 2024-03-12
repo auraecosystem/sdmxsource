@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<message:Structure xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/common" xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <message:Header>
+        <message:ID>IREF036001</message:ID>
+        <message:Test>false</message:Test>
+        <message:Prepared>2021-09-02T17:26:49Z</message:Prepared>
+        <message:Sender id="ZZZ"/>
+        <message:Receiver id="not_supplied"/>
+    </message:Header>
+    <message:Structures>
+        <str:Codelists>
+            <str:Codelist agencyID="ESTAT" id="CL_ACTIVITY" isExternalReference="false" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_ACTIVITY(1.0.2)" version="1.0.2">
+                <com:Name xml:lang="en">TEST</com:Name>
+                <str:Code id="T" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_ACTIVITY(1.0.2).T">
+                    <com:Name xml:lang="en">Total</com:Name>
+                </str:Code>
+                <str:Code id="M" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_ACTIVITY(1.0.2).M">
+                    <com:Name xml:lang="en">Male</com:Name>
+                    <str:Parent>T</str:Parent>
+                </str:Code>
+                <str:Code id="F" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_ACTIVITY(1.0.2).F">
+                    <com:Name xml:lang="en">Female</com:Name>
+                    <str:Parent>T</str:Parent>
+                </str:Code>
+                <str:Code id="_O" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_ACTIVITY(1.0.2)._O">
+                    <com:Name xml:lang="en">Other</com:Name>
+                    <str:Parent>T</str:Parent>
+                </str:Code>
+            </str:Codelist>
+        </str:Codelists>
+        <str:GeographicCodelists>
+            <str:GeographicCodelist agencyID="ACY" geoType="GeographicCodelist" id="CL_GEO" isExternalReference="false" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ACY:CL_GEO(1.0)" version="1.0">
+                <com:Name xml:lang="en">TEST</com:Name>
+                <str:GeoFeatureSetCode id="UK" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ACY:CL_GEO(1.0).UK" value="asd">
+                    <com:Name xml:lang="en">UK-name</com:Name>
+                </str:GeoFeatureSetCode>
+            </str:GeographicCodelist>
+        </str:GeographicCodelists>
+    </message:Structures>
+</message:Structure>

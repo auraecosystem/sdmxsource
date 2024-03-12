@@ -292,9 +292,24 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         Code,
 
         /// <summary>
+        ///     The GeoFeatureSetCode
+        /// </summary>
+        GeoFeatureSetCode,
+
+        /// <summary>
         ///     The hierarchical codelist.
         /// </summary>
         HierarchicalCodelist,
+
+        /// <summary>
+        ///   The GeographicCodelist.
+        /// </summary>
+        GeographicCodelist,
+
+        /// <summary>
+        ///   The GeographicCode.
+        /// </summary>
+        GeographicCode,
 
         /// <summary>
         ///     The hierarchy.
@@ -758,6 +773,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         new SdmxStructureType(
                         SdmxStructureEnumType.CodeListRef,
                         "CodelistRef")
+                    },                   
+                    {
+                        SdmxStructureEnumType.GeoFeatureSetCode,
+                        new SdmxStructureType(
+                        SdmxStructureEnumType.GeoFeatureSetCode, 
+                        typeof(IGeoFeatureSetCode),
+                        "codelist",
+                        "Code",
+                        "GeoFeatureSetCode")                    
                     },
                     {
                         SdmxStructureEnumType.CodelistExtension,
@@ -1022,6 +1046,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         "codelist",
                         "Codelist",
                         "Codelist")
+                    },
+                    {
+                        SdmxStructureEnumType.GeographicCodelist,
+                        new SdmxStructureType(
+                        SdmxStructureEnumType.GeographicCodelist,
+                        typeof(IGeographicCodelistObject),
+                        "codelist",
+                        "Codelist",
+                        "codelist",
+                        "Codelist",
+                        "GeographicCodelist")
                     },
                     {
                         SdmxStructureEnumType.Code,
