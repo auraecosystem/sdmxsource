@@ -53,16 +53,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist
         /// </summary>
         /// <value> </value>
         new IGeographicCodelistMutableObject MutableInstance { get; }
-
-        /// <summary>
-        ///     Gets a value indicating whether the codelist is only reporting a subset of the codes.
-        ///     <p />
-        ///     Partial codelists are used for dissemination purposes only not for reporting updates.
-        /// </summary>
-        /// <value> </value>
-        new bool Partial { get; }
-
-
+      
         /// <summary>
         ///     Gets the item with the given id, returns null if there is no item with the id provided
         /// </summary>
