@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<message:Structure xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/common" xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<message:Header>
+		<message:ID>IREF268101</message:ID>
+		<message:Test>false</message:Test>
+		<message:Prepared>2021-07-19T20:33:35Z</message:Prepared>
+		<message:Sender id="ZZZ"/>
+		<message:Receiver id="not_supplied"/>
+	</message:Header>
+	<message:Structures>
+		<str:GeographicCodelists>
+			<str:GeographicCodelist agencyID="ACY" geoType="GeographicCodelist" id="CL_GEO" isExternalReference="false" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ACY:CL_GEO(1.0)" version="1.0">
+				<com:Name xml:lang="en">TEST</com:Name>
+				<str:GeoFeatureSetCode id="UK" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ACY:CL_GEO(1.0).UK" value="asd">
+					<com:Name xml:lang="en">UK-name</com:Name>
+				</str:GeoFeatureSetCode>
+			</str:GeographicCodelist>
+		</str:GeographicCodelists>
+	</message:Structures>
+</message:Structure>

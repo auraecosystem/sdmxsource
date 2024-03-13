@@ -82,6 +82,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         private readonly ISet<ICodelistObject> _codelists;
 
         /// <summary>
+        ///    The _geographicCodelists
+        /// </summary>
+        private readonly ISet<IGeographicCodelistObject> _geographicCodelists;
+
+        /// <summary>
         ///     The _concept schemes.
         /// </summary>
         private readonly ISet<IConceptSchemeObject> _conceptSchemes;
@@ -199,6 +204,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             this._contentConstraints = new HashSet<IContentConstraintObject>();
             this._categorySchemes = new HashSet<ICategorySchemeObject>();
             this._codelists = new HashSet<ICodelistObject>();
+            this._geographicCodelists = new HashSet<IGeographicCodelistObject>();
             this._conceptSchemes = new HashSet<IConceptSchemeObject>();
             this._dataflows = new HashSet<IDataflowObject>();
             this._hcls = new HashSet<IHierarchicalCodelistObject>();
@@ -424,6 +430,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
+        ///    Gets the GeographicCodelists
+        /// </summary>
+        public ISet<IGeographicCodelistObject> GeographicCodelists
+        {
+            get
+            {
+                return new RetrunSetCreator<IGeographicCodelistObject>().CreateReturnSet(this._geographicCodelists);
+            }
+        }
+
+        /// <summary>
         ///     Gets the concept schemes.
         /// </summary>
         public ISet<IConceptSchemeObject> ConceptSchemes
@@ -541,6 +558,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             get
             {
                 return ObjectUtil.ValidCollection(this._codelists);
+            }
+        }
+
+        /// <summary>
+        ///    Gets a value indicating whether there are codelists in this container
+        /// </summary>
+        public bool HasGeographicCodelists
+        {
+            get
+            {
+                return ObjectUtil.ValidCollection(this._geographicCodelists);
             }
         }
 
@@ -980,6 +1008,21 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
+        ///     The add geographiccodelist.
+        /// </summary>
+        /// <param name="geographiccodelist">
+        ///     The agencyScheme.
+        /// </param>
+        public void AddGeographicCodelist(IGeographicCodelistObject geographiccodelist)
+        {
+            if (geographiccodelist != null)
+            {
+                this._geographicCodelists.Remove(geographiccodelist);
+                this._geographicCodelists.Add(geographiccodelist);
+            }
+        }
+
+        /// <summary>
         ///     The add concept scheme.
         /// </summary>
         /// <param name="conceptScheme">
@@ -1146,6 +1189,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             if (codelistObject != null)
             {
                 this.AddCodelist(codelistObject);
+                return;
+            }
+
+            var geographicCodelist = identifiableObject as IGeographicCodelistObject;
+            if (geographicCodelist != null)
+            {
+                this.AddGeographicCodelist(geographicCodelist);
                 return;
             }
 
@@ -1633,7 +1683,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             return new AgencyFilter<ICodelistObject>().FilterSet(agencyId, this._codelists);
         }
-
+        
         /// <summary>
         ///     Gets the codelists.
         /// </summary>
@@ -1646,6 +1696,35 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         public ISet<ICodelistObject> GetCodelists(IMaintainableRefObject xref)
         {
             return new Filter<ICodelistObject>(SdmxStructureEnumType.CodeList).FilterSet(this._codelists, xref);
+        }
+
+        /// <summary>
+        ///     Gets the geographicCodelists.
+        /// </summary>
+        /// <param name="agencyId">
+        ///     The agency id.
+        /// </param>
+        /// <returns>
+        ///     A copy of the set of requested objects
+        /// </returns>
+        public ISet<IGeographicCodelistObject> GetGeographicCodelists(string agencyId)
+        {
+            return new AgencyFilter<IGeographicCodelistObject>().FilterSet(agencyId, this._geographicCodelists);
+        }
+
+
+        /// <summary>
+        ///     Gets the geographicCodelists.
+        /// </summary>
+        /// <param name="xref">
+        ///     The <see cref="IMaintainableRefObject" />..
+        /// </param>
+        /// <returns>
+        ///     A copy of the set of requested objects
+        /// </returns>
+        public ISet<IGeographicCodelistObject> GetGeographicCodelists(IMaintainableRefObject xref)
+        {
+            return new Filter<IGeographicCodelistObject>(SdmxStructureEnumType.GeographicCodelist).FilterSet(this._geographicCodelists, xref);
         }
 
         /// <summary>
@@ -1898,6 +1977,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             AddAgencyMaintainedStructuresToSet(returnSet, agency, this._dataConsumerSchemes);
             AddAgencyMaintainedStructuresToSet(returnSet, agency, this._categorySchemes);
             AddAgencyMaintainedStructuresToSet(returnSet, agency, this._codelists);
+            AddAgencyMaintainedStructuresToSet(returnSet, agency, this._geographicCodelists);
             AddAgencyMaintainedStructuresToSet(returnSet, agency, this._conceptSchemes);
             AddAgencyMaintainedStructuresToSet(returnSet, agency, this._dataflows);
             AddAgencyMaintainedStructuresToSet(returnSet, agency, this._hcls);
@@ -1964,6 +2044,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 case SdmxStructureEnumType.CodeList:
                     {
                         returnSet.AddAll(this._codelists);
+                        break;
+                    }
+
+                case SdmxStructureEnumType.GeographicCodelist:
+                    {
+                        returnSet.AddAll(this._geographicCodelists);
                         break;
                     }
 
@@ -2086,6 +2172,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 case SdmxStructureEnumType.OrganisationSchemeMapV30:
                 case SdmxStructureEnumType.ReportingTaxonomyMapV30:
                 case SdmxStructureEnumType.DataConstraint:
+                case SdmxStructureEnumType.GeoFeatureSetCode:
                 case SdmxStructureEnumType.MetadataConstraint:
                     {
                         //TODO: Add to returnSet when interfaces are created
@@ -2439,6 +2526,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             this._dataProviderSchemes.UnionWith(sdmxObjects.DataProviderSchemes);
             this._categorySchemes.UnionWith(sdmxObjects.CategorySchemes);
             this._codelists.UnionWith(sdmxObjects.Codelists);
+            this._geographicCodelists.UnionWith(sdmxObjects.GeographicCodelists);
             this._conceptSchemes.UnionWith(sdmxObjects.ConceptSchemes);
             this._dataflows.UnionWith(sdmxObjects.Dataflows);
             this._hcls.UnionWith(sdmxObjects.HierarchicalCodelists);
@@ -2510,6 +2598,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         public void RemoveCodelist(ICodelistObject codelistObject)
         {
             this._codelists.Remove(codelistObject);
+        }
+
+        /// <summary>
+        ///     The remove geographiccodelist.
+        /// </summary>
+        /// <param name="geographicCodelists">
+        ///     The agencyScheme.
+        /// </param>
+        public void RemoveGeographicCodelist(IGeographicCodelistObject geographicCodelists)
+        {
+            this._geographicCodelists.Remove(geographicCodelists);
         }
 
         /// <summary>

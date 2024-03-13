@@ -37,6 +37,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
     using Io.Sdmx.Format.Ml.Constant;
     using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Categorisation;
     using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.CategoryScheme;
+    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Codelist;
     using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.OrgScheme;
     using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Provision;
     using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
@@ -154,7 +155,8 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
                 SdmxStructureEnumType.DataProviderScheme,
                 SdmxStructureEnumType.AgencyScheme,              
                 SdmxStructureEnumType.ContentConstraint,
-                SdmxStructureEnumType.DataConsumerScheme
+                SdmxStructureEnumType.DataConsumerScheme,
+                SdmxStructureEnumType.GeographicCodelist
 
             }.Select(e => SdmxStructureType.GetFromEnum(e)).ToList();
 
@@ -281,23 +283,37 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
         /// </param> 
         private void WriteStructures(StaxWriter writer, ISdmxObjects objects, IDictionary<string, IExternalMaintainableLinks> additionalLinks)
         {
-            ISet<ICodelistObject> standardCodelists = new HashSet<ICodelistObject>();
-            //        ISet<IGeographicCodelistObject> geographicalCodelists = new HashSet<>();
+            ISet<ICodelistObject> standardCodelists = new HashSet<ICodelistObject>();           
             //        ISet<IGeoGridCodelistObject> geoCodelists = new HashSet<>();
             if (ObjectUtil.ValidCollection(objects.Codelists))
             {
                 foreach (ICodelistObject cl in objects.Codelists)
                 {
                     //TODO SDMXCORE GEO
-                    //                if(cl.isGeoCodelist()) {
-                    //                    if(cl is IGeographicCodelistObject) {
-                    //                        geographicalCodelists.add((IGeographicCodelistObject)cl);
-                    //                    } else if(cl is IGeoGridCodelistObject) {
-                    //                        geoCodelists.add((IGeoGridCodelistObject)cl);
-                    //                    }
-                    //                } else {
+                    //if (cl.isGeoCodelist())
+                    //{
+                    //if (cl is IGeographicCodelistObject)
+                    //{
+                    //    geographicalCodelists.Add((IGeographicCodelistObject)cl);
+                    //}
+                    //else if (cl is IGeoGridCodelistObject)
+                    //{
+                    //    geoCodelists.add((IGeoGridCodelistObject)cl);
+                    //}
+                    //}
+                    //else
+                    //{
                     standardCodelists.Add(cl);
-                    //                }
+                    //}
+                }
+            }
+
+            ISet<IGeographicCodelistObject> geographicalCodelists = new HashSet<IGeographicCodelistObject>();
+            if (ObjectUtil.ValidCollection(objects.GeographicCodelists))
+            {
+                foreach (IGeographicCodelistObject item in objects.GeographicCodelists)
+                {
+                    geographicalCodelists.Add(item);
                 }
             }
 
@@ -305,7 +321,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
             WriteStructures(writer, "Categorisations", objects.Categorisations, StaxCategorisationWriterEngineV3.Instance, additionalLinks);
             //        //CategorySchemeMaps
             WriteStructures(writer, "CategorySchemes", objects.CategorySchemes, StaxCategorySchemeWriterEngineV3.Instance, additionalLinks);
-            WriteStructures(writer, "Codelists", standardCodelists, codelistWriterEngine, additionalLinks);
+            WriteStructures(writer, "Codelists", standardCodelists, StaxCodelistWriterEngineV3.Instance, additionalLinks);
             //        //ConceptSchemeMaps
             WriteStructures(writer, "ConceptSchemes", objects.ConceptSchemes, conceptSchemeWriterEngine, additionalLinks);
             //        WriteStructures(writer, "CustomTypeSchemes", objects, SDMX_STRUCTURE_TYPE.VTL_CUSTOM_TYPE_SCHEME, additionalLinks);
@@ -314,7 +330,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
             WriteStructures(writer, "Dataflows", objects.Dataflows, dataflowWriterEngine, additionalLinks);
             WriteStructures(writer, "DataProviderSchemes", objects.DataProviderSchemes, StaxDataProviderSchemeWriterEngineV3.Instance, additionalLinks);
             WriteStructures(writer, "DataStructures", objects.DataStructures, dsdWriterEngine, additionalLinks);
-            //        WriteStructures(writer, "GeographicCodelists", geographicalCodelists, StaxGeographicCodelistWriterEngineV3.Instance, additionalLinks);
+            WriteStructures(writer, "GeographicCodelists", geographicalCodelists, StaxGeographicCodelistWriterEngineV3.Instance, additionalLinks);
             //        WriteStructures(writer, "GeoGridCodelists", geoCodelists, StaxGeoCodelistWriterEngineV3.Instance, additionalLinks);  //TODO Other writers
             //        WriteStructures(writer, "Hierarchies", objects, SDMX_STRUCTURE_TYPE.HIERARCHY, additionalLinks);
             //        WriteStructures(writer, "HierarchyAssociations", objects, SDMX_STRUCTURE_TYPE.HIERARCHY_ASSOCIATION, additionalLinks);

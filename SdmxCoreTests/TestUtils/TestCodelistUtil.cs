@@ -24,8 +24,8 @@
 
 namespace SdmxCoreTests.TestUtils
 {
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
 
@@ -52,6 +52,17 @@ namespace SdmxCoreTests.TestUtils
             foreach (string codeId in codes)
             {
                 AddCode(mutable, codeId);
+            }
+            return mutable.ImmutableInstance;
+        }
+
+        public static IGeographicCodelistObject GenerateGeographicCodelist(string agency, string id, string version, params string[] codes)
+        {
+            IGeographicCodelistMutableObject mutable = new GeographicCodelistMutableObjectCore();
+            TestMaintainableUtil.SetMaintainableProperties(mutable, agency, id, version);
+            foreach (string codeId in codes)
+            {
+                AddGeoCode(mutable, codeId);
             }
             return mutable.ImmutableInstance;
         }
@@ -139,5 +150,24 @@ namespace SdmxCoreTests.TestUtils
             mutable.AddItem(item);
             return item;
         }
+
+        private static IGeoFeatureSetCodeMutableObject AddGeoCode(IGeographicCodelistMutableObject mutable, string codeId)
+        {
+            IGeoFeatureSetCodeMutableObject item = new GeoFeatureSetCodeMutableCore();
+            codeId = codeId.Trim();
+
+            string[] splitOnDot = codeId.Split('.', 2);
+            codeId = splitOnDot[splitOnDot.Length - 1];
+            if (splitOnDot.Length > 1)
+            {
+                item.ParentCode = splitOnDot[0];
+            }
+            string[] split = codeId.Split(" ", 2);
+
+            string codeName = split.Length > 1 ? split[1] : codeId + "-name";
+            TestMaintainableUtil.SetNameableProperties(item, split[0], codeName);
+            mutable.AddItem(item);
+            return item;
+        }       
     }
 }
