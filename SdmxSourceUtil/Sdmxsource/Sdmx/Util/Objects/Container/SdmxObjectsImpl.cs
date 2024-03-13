@@ -167,6 +167,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         private readonly ISet<ISubscriptionObject> _subscriptions;
 
         /// <summary>
+        /// The _hierarchies
+        /// </summary>
+        private readonly ISet<IHierarchyV30> _hierarchies;
+        /// <summary>
+        /// The hierarchyAssociations
+        /// </summary>
+        private readonly ISet<IHierarchyAssociation> _hierarchyAssociations;
+
+        /// <summary>
         ///     The _action.
         /// </summary>
         private DatasetAction _action; // If Header is not available
@@ -203,6 +212,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             this._provisionAgreement = new HashSet<IProvisionAgreementObject>();
             this._registrations = new HashSet<IRegistrationObject>();
             this._subscriptions = new HashSet<ISubscriptionObject>();
+            this._hierarchies = new HashSet<IHierarchyV30>();
+            this._hierarchyAssociations = new HashSet<IHierarchyAssociation>();
         }
 
         /// <summary>
@@ -872,6 +883,28 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
+        ///     Gets the subscriptions.
+        /// </summary>
+        public ISet<IHierarchyV30> Hierarchies
+        {
+            get
+            {
+                return new RetrunSetCreator<IHierarchyV30>().CreateReturnSet(this._hierarchies);
+            }
+        }
+
+        /// <summary>
+        ///     Gets the subscriptions.
+        /// </summary>
+        public ISet<IHierarchyAssociation> HierarchyAssociations
+        {
+            get
+            {
+                return new RetrunSetCreator<IHierarchyAssociation>().CreateReturnSet(this._hierarchyAssociations);
+            }
+        }
+
+        /// <summary>
         ///     The add agency scheme.
         /// </summary>
         /// <param name="obj">
@@ -1137,6 +1170,20 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 return;
             }
 
+            var hierarchy = identifiableObject as IHierarchyV30;
+            if (hierarchy != null)
+            {
+                this.AddHierarchy(hierarchy);
+                return;
+            }
+
+            var hierarchyAssociation = identifiableObject as IHierarchyAssociation;
+            if (hierarchyAssociation != null)
+            {
+                this.AddHierarchyAssociation(hierarchyAssociation);
+                return;
+            }
+
             var dataStructureObject = identifiableObject as IDataStructureObject;
             if (dataStructureObject != null)
             {
@@ -1349,6 +1396,25 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             {
                 this._reportingTaxonomy.Remove(reportingTaxonomy);
                 this._reportingTaxonomy.Add(reportingTaxonomy);
+            }
+        }
+
+
+        public void AddHierarchy(IHierarchyV30 hierarchyV30)
+        {
+            if (hierarchyV30 != null)
+            {
+                this._hierarchies.Remove(hierarchyV30);
+                this._hierarchies.Add(hierarchyV30);
+            }
+        }
+
+        public void AddHierarchyAssociation(IHierarchyAssociation hierarchyAssociation)
+        {
+            if (hierarchyAssociation != null)
+            {
+                this._hierarchyAssociations.Remove(hierarchyAssociation);
+                this._hierarchyAssociations.Add(hierarchyAssociation);
             }
         }
 
@@ -1847,6 +1913,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             AddAgencyMaintainedStructuresToSet(returnSet, agency, this._contentConstraints);
             AddAgencyMaintainedStructuresToSet(returnSet, agency, this._registrations);
             AddAgencyMaintainedStructuresToSet(returnSet, agency, this._subscriptions);
+            AddAgencyMaintainedStructuresToSet(returnSet, agency, this._hierarchies);
+            AddAgencyMaintainedStructuresToSet(returnSet, agency, this._hierarchyAssociations);
             return returnSet;
         }
 
@@ -1998,7 +2066,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                     }
 
                 case SdmxStructureEnumType.HierarchyV30:
+                    {
+                        returnSet.AddAll(this._hierarchies);
+                        break;
+                    }
                 case SdmxStructureEnumType.HierarchyAssociation:
+                    {
+                        returnSet.AddAll(this._hierarchyAssociations);
+                        break;
+                    }
                 case SdmxStructureEnumType.ValueList:
                 case SdmxStructureEnumType.MetadataProviderScheme:
                 case SdmxStructureEnumType.MetadataProvider:
@@ -2377,6 +2453,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             this._provisionAgreement.UnionWith(sdmxObjects.ProvisionAgreements);
             this._registrations.UnionWith(sdmxObjects.Registrations);
             this._subscriptions.UnionWith(sdmxObjects.Subscriptions);
+            this._hierarchyAssociations.UnionWith(sdmxObjects.HierarchyAssociations);
+            this._hierarchies.UnionWith(sdmxObjects.Hierarchies);
         }
 
         /// <summary>
@@ -2765,6 +2843,23 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             this._subscriptions.Remove(subscription);
         }
 
+        /// <summary>
+        /// remove hierarchy
+        /// </summary>
+        /// <param name="hierarchyV30"></param>
+        public void RemoveHierarchy(IHierarchyV30 hierarchyV30)
+        {
+            this._hierarchies.Remove(hierarchyV30);
+        }
+
+        /// <summary>
+        /// remove hierarchy association
+        /// </summary>
+        /// <param name="hierarchyAssociation"></param>
+        public void RemoveHierarchyAssociation(IHierarchyAssociation hierarchyAssociation)
+        {
+            this._hierarchyAssociations.Remove(hierarchyAssociation);
+        }
         /// <summary>
         ///     The add agency maintained structures to set.
         /// </summary>

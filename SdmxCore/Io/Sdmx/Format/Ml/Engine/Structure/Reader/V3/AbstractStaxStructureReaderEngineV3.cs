@@ -30,6 +30,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
     using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Categorisation;
     using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.CategoryScheme;
     using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint;
+    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Hcl;
     using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.OrgScheme;
     using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Provision;
     using Io.Sdmx.Utils.Core.Xml;
@@ -40,6 +41,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+    using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Hcl;
     using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.OrgScheme;
 
 #pragma warning disable CS0308 // Warning CS0308: The non-generic type 'System.Collections.ArrayList' cannot be used with type arguments
@@ -210,6 +212,18 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
                     break;
                 case SdmxStructureEnumType.AgencyScheme:
                     foreach (IMaintainableObject maint in StaxAgencySchemeReaderEngineV3.Instance.ProcessSDMX(reader))
+                    {
+                        AddIdentifiable(objects, structureType, maint);
+                    }
+                    break;
+                case SdmxStructureEnumType.HierarchyV30:
+                    foreach (IMaintainableObject maint in StaxHierarchyReaderEngineV3.Instance.ProcessSDMX(reader))
+                    {
+                        AddIdentifiable(objects, structureType, maint);
+                    }
+                    break;
+                case SdmxStructureEnumType.HierarchyAssociation:
+                    foreach (IMaintainableObject maint in StaxHierarchyAssociationReaderEngineV3.Instance.ProcessSDMX(reader))
                     {
                         AddIdentifiable(objects, structureType, maint);
                     }

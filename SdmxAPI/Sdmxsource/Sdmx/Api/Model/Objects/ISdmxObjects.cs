@@ -281,6 +281,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         ///     Gets all the subscriptions in this container, returns an empty set if no subscriptions exist
         /// </summary>
         ISet<ISubscriptionObject> Subscriptions { get; }
+        /// <summary>
+        /// Get the hierarchies
+        /// </summary>
+        ISet<IHierarchyV30> Hierarchies    { get; }
+        /// <summary>
+        /// Get the hierarchy associations
+        /// </summary>
+        ISet<IHierarchyAssociation> HierarchyAssociations { get; }
+
+
 
         /// <summary>
         ///     Adds an agency to this container, if the agency already exists in this container then it will be overwritten.
