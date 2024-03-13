@@ -54,8 +54,8 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
             _structureTypesToNodeName.Put("DataStructures", SdmxStructureEnumType.Dsd);
             //        structureTypesToNodeName.put("GeographicCodelists", SDMX_STRUCTURE_TYPE.CODE_LIST);
             //        structureTypesToNodeName.put("GeoGridCodelists", SDMX_STRUCTURE_TYPE.CODE_LIST);
-            //        structureTypesToNodeName.put("Hierarchies", SDMX_STRUCTURE_TYPE.HIERARCHY);
-            //        structureTypesToNodeName.put("HierarchyAssociations", SDMX_STRUCTURE_TYPE.HIERARCHY_ASSOCIATION);
+            _structureTypesToNodeName.Put("Hierarchies", SdmxStructureEnumType.HierarchyV30);
+            _structureTypesToNodeName.Put("HierarchyAssociations", SdmxStructureEnumType.HierarchyAssociation);
             //        structureTypesToNodeName.put("Metadataflows", SDMX_STRUCTURE_TYPE.METADATA_FLOW);
             //        structureTypesToNodeName.put("MetadataProviderSchemes", SDMX_STRUCTURE_TYPE.METADATA_PROVIDER_SCHEME);
             //        structureTypesToNodeName.put("MetadataProvisionAgreements", SDMX_STRUCTURE_TYPE.METADATA_PROVISION);
