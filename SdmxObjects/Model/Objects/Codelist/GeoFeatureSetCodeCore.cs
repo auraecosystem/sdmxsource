@@ -115,10 +115,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }           
         }
 
-        /// <inheritdoc/>
-        public override Uri Urn => new Uri(string.Concat("urn:", base.Urn.AbsolutePath, $".{this.Id}"));
-        
-
         [JsonIgnore]
         public IList<IGeoFeatureSetCode> Items
         {
