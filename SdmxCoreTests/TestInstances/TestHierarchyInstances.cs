@@ -80,13 +80,13 @@ namespace SdmxCoreTests.TestInstances
                 Id = "M"
             };
             hierarchicalCodeM.CodeReference = new StructureReferenceImpl("SDMX", "CL_AGE", "1.0", Org.Sdmxsource.Sdmx.Api.Constants.SdmxStructureEnumType.Code,"M");
-            hierarchicalCodeM.LevelReference = "LEV1.LEV2";
+            hierarchicalCodeM.LevelReference = "LEV2";
             var hierarchicalCodeS = new CodeRefMutableCore()
             {
                 Id = "S"
             };
             hierarchicalCodeS.CodeReference = new StructureReferenceImpl("SDMX", "CL_AGE", "1.0", Org.Sdmxsource.Sdmx.Api.Constants.SdmxStructureEnumType.Code,"M");
-            hierarchicalCodeS.LevelReference = "LEV1.LEV2";
+            hierarchicalCodeS.LevelReference = "LEV2";
             hierarchicalCodeY.CodeRefs.Add(hierarchicalCodeM);
             hierarchicalCodeY.CodeRefs.Add(hierarchicalCodeS);
 

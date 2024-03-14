@@ -25,6 +25,7 @@
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util
 {
     using System.Collections.Generic;
+    using System.Xml;
     using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
     using Io.Sdmx.Format.Ml.Constant;
     using Io.Sdmx.Utils.Core.Xml;
@@ -60,6 +61,13 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util
             {
                 // TODO SDMXCORE METADATA CONSTRAINTS
                 attributes.Add("urn", ident.Urn.AbsoluteUri.Replace("ContentConstraint", "DataConstraint"));
+            }
+            else if(ident.StructureType == SdmxStructureEnumType.Level || ident.StructureType == SdmxStructureEnumType.HierarchicalCode)
+            {
+               //we need to modify the urn
+               var originalUrn = ident.Urn.AbsoluteUri;
+               var lastIndexOfVersion = originalUrn.IndexOf(")");
+               attributes.Add("urn", originalUrn.Substring(0, lastIndexOfVersion + 1) + "." + ident.Id);
             }
             else
             {

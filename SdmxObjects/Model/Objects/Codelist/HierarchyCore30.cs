@@ -395,19 +395,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <returns></returns>
         public ILevelObject GetLevelAtPosition(int levelPos)
         {
-            ILevelObject currentLevel = level;
-            for (int i = 1; i <= levelPos; i++)
-            {
-                if (currentLevel == null)
-                {
-                    return null;
-                }
-                if (i == levelPos)
-                {
-                    return currentLevel;
-                }
-                currentLevel = currentLevel.ChildLevel;
-            }
             return null;
         }
 

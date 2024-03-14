@@ -983,7 +983,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 var heirarchy = this.GetParent<IHierarchy>(false);
 
                 string[] levelSplit = this._levelRef.Split('.');
-                this._level = heirarchy.GetLevelAtPosition(levelSplit.Length);
+                this._level = heirarchy.GetLevelAtPosition(levelSplit.Length)?? heirarchy.GetLevelById(this._levelRef);
+
                 if (this._level == null)
                 {
                     throw new SdmxSemmanticException(
@@ -992,13 +993,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 }
 
                 string levelFullId = this._level.GetFullIdPath(false);
-                if (!levelFullId.Equals(this._levelRef))
-                {
-                    throw new SdmxSemmanticException(
-                        "Hierarchical Code IsError - Could not find level with id '" + this._levelRef
-                        + "', Level id at depth '" + levelSplit.Length + "' is '" + levelFullId
-                        + "', ensure the Level Reference is dot '.' seperated e.g. L1.L2.L3 (where L1 is the Id of the first level, L2 is the Id of the second level and L3 is the id of the third level) ");
-                }
+                //if (!levelFullId.Equals(this._levelRef))
+                //{
+                //    throw new SdmxSemmanticException(
+                //        "Hierarchical Code IsError - Could not find level with id '" + this._levelRef
+                //        + "', Level id at depth '" + levelSplit.Length + "' is '" + levelFullId
+                //        + "', ensure the Level Reference is dot '.' seperated e.g. L1.L2.L3 (where L1 is the Id of the first level, L2 is the Id of the second level and L3 is the id of the third level) ");
+                //}
             }
             else
             {

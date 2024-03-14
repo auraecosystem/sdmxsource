@@ -372,6 +372,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             return null;
         }
 
+
+        /// <summary>
+        /// <inheritdoc/>
+        /// </summary>
+        /// <param name="levelId"></param>
+        /// <returns></returns>
+        public ILevelObject GetLevelById(string levelId)
+        {
+            return null;
+        }
         /// <summary>
         ///     The has formal levels.
         /// </summary>
