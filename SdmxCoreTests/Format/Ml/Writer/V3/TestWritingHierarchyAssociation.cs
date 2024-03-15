@@ -32,7 +32,7 @@ using SdmxCoreTests.Format.Ml.Writer.Generic;
 
 namespace SdmxCoreTests.Format.Ml.Writer.V3
 {
-    public class TestWritingHierarchyAssociation : AbstractTestWritingHierarchyV3
+    public class TestWritingHierarchyAssociation : AbstractTestWritingHierarchyAssociation
     {
         public TestWritingHierarchyAssociation()
             : base(SdmxSchema.GetFromEnum(SdmxSchemaEnumType.VersionThree),
