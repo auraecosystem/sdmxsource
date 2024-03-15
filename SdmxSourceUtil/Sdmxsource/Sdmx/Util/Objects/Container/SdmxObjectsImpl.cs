@@ -87,6 +87,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         private readonly ISet<IGeographicCodelistObject> _geographicCodelists;
 
         /// <summary>
+        ///    The _geoGridCodelists
+        /// </summary>
+        private readonly ISet<IGeoGridCodelistObject> _geoGridCodelists;
+
+        /// <summary>
         ///     The _concept schemes.
         /// </summary>
         private readonly ISet<IConceptSchemeObject> _conceptSchemes;
@@ -205,6 +210,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             this._categorySchemes = new HashSet<ICategorySchemeObject>();
             this._codelists = new HashSet<ICodelistObject>();
             this._geographicCodelists = new HashSet<IGeographicCodelistObject>();
+            this._geoGridCodelists = new HashSet<IGeoGridCodelistObject>();
             this._conceptSchemes = new HashSet<IConceptSchemeObject>();
             this._dataflows = new HashSet<IDataflowObject>();
             this._hcls = new HashSet<IHierarchicalCodelistObject>();
@@ -437,6 +443,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             get
             {
                 return new RetrunSetCreator<IGeographicCodelistObject>().CreateReturnSet(this._geographicCodelists);
+            }
+        }
+
+        /// <summary>
+        ///    Gets the GeoGridCodelists
+        /// </summary>
+        public ISet<IGeoGridCodelistObject> GeoGridCodelists
+        {
+            get
+            {
+                return new RetrunSetCreator<IGeoGridCodelistObject>().CreateReturnSet(this._geoGridCodelists);
             }
         }
 
@@ -1023,6 +1040,21 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
+        ///     The add geoGridcodelist.
+        /// </summary>
+        /// <param name="geoGridcodelist">
+        ///     The agencyScheme.
+        /// </param>
+        public void AddGeoGridCodelist(IGeoGridCodelistObject geoGridcodelist)
+        {
+            if (geoGridcodelist != null)
+            {
+                this._geoGridCodelists.Remove(geoGridcodelist);
+                this._geoGridCodelists.Add(geoGridcodelist);
+            }
+        }
+
+        /// <summary>
         ///     The add concept scheme.
         /// </summary>
         /// <param name="conceptScheme">
@@ -1196,6 +1228,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             if (geographicCodelist != null)
             {
                 this.AddGeographicCodelist(geographicCodelist);
+                return;
+            }
+
+            var geoGridCodelist = identifiableObject as IGeoGridCodelistObject;
+            if (geoGridCodelist != null)
+            {
+                this.AddGeoGridCodelist(geoGridCodelist);
                 return;
             }
 
@@ -1978,6 +2017,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             AddAgencyMaintainedStructuresToSet(returnSet, agency, this._categorySchemes);
             AddAgencyMaintainedStructuresToSet(returnSet, agency, this._codelists);
             AddAgencyMaintainedStructuresToSet(returnSet, agency, this._geographicCodelists);
+            AddAgencyMaintainedStructuresToSet(returnSet, agency, this._geoGridCodelists);
             AddAgencyMaintainedStructuresToSet(returnSet, agency, this._conceptSchemes);
             AddAgencyMaintainedStructuresToSet(returnSet, agency, this._dataflows);
             AddAgencyMaintainedStructuresToSet(returnSet, agency, this._hcls);
@@ -2050,6 +2090,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 case SdmxStructureEnumType.GeographicCodelist:
                     {
                         returnSet.AddAll(this._geographicCodelists);
+                        break;
+                    }
+
+                case SdmxStructureEnumType.GeoGridCodelist:
+                    {
+                        returnSet.AddAll(this._geoGridCodelists);
                         break;
                     }
 
@@ -2173,6 +2219,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 case SdmxStructureEnumType.ReportingTaxonomyMapV30:
                 case SdmxStructureEnumType.DataConstraint:
                 case SdmxStructureEnumType.GeoFeatureSetCode:
+                case SdmxStructureEnumType.GeoGridCode:
                 case SdmxStructureEnumType.MetadataConstraint:
                     {
                         //TODO: Add to returnSet when interfaces are created
@@ -2527,6 +2574,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             this._categorySchemes.UnionWith(sdmxObjects.CategorySchemes);
             this._codelists.UnionWith(sdmxObjects.Codelists);
             this._geographicCodelists.UnionWith(sdmxObjects.GeographicCodelists);
+            this._geoGridCodelists.UnionWith(sdmxObjects.GeoGridCodelists);
             this._conceptSchemes.UnionWith(sdmxObjects.ConceptSchemes);
             this._dataflows.UnionWith(sdmxObjects.Dataflows);
             this._hcls.UnionWith(sdmxObjects.HierarchicalCodelists);

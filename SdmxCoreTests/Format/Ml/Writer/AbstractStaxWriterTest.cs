@@ -24,20 +24,19 @@
 
 namespace SdmxCoreTests.Format.Ml.Writer
 {
+    using System.Diagnostics;
+    using System.IO;
+    using System.Text;
+    using Io.Sdmx.Core.Sdmx.Api.Engine.Structure;
+    using Io.Sdmx.Utils.Core.Xml;
+    using NUnit.Framework;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-    using Io.Sdmx.Core.Sdmx.Api.Engine.Structure;
-    using NUnit.Framework;
-    using Io.Sdmx.Utils.Core.Xml;
     using Org.Sdmxsource.Util.Io;
-    using Org.Sdmxsource.Sdmx.Util.Xml;
     using Org.Sdmxsource.XmlHelper;
     using Sdmx.TestUtils.XmlRoundtripTests;
-    using System.IO;
-    using System.Text;
-    using System.Diagnostics;
     using SdmxCoreTests.Format.Ml;
 
     public abstract class AbstractStaxWriterTest : AbstractReadWriteTests
