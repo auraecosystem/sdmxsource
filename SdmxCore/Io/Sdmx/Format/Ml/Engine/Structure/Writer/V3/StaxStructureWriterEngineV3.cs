@@ -55,6 +55,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
     using Org.Sdmxsource.Util;
     using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Constraint;
+    using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Hcl;
 
     public class StaxStructureWriterEngineV3 : AbstractStructureWriterEngine, IStructureWriterEngine, IFusionSingleton
     {
@@ -156,7 +157,8 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
                 SdmxStructureEnumType.AgencyScheme,              
                 SdmxStructureEnumType.ContentConstraint,
                 SdmxStructureEnumType.DataConsumerScheme,
-                SdmxStructureEnumType.GeographicCodelist
+                SdmxStructureEnumType.GeographicCodelist,
+                SdmxStructureEnumType.HierarchyV30,
 
             }.Select(e => SdmxStructureType.GetFromEnum(e)).ToList();
 
@@ -332,7 +334,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
             WriteStructures(writer, "DataStructures", objects.DataStructures, dsdWriterEngine, additionalLinks);
             WriteStructures(writer, "GeographicCodelists", geographicalCodelists, StaxGeographicCodelistWriterEngineV3.Instance, additionalLinks);
             //        WriteStructures(writer, "GeoGridCodelists", geoCodelists, StaxGeoCodelistWriterEngineV3.Instance, additionalLinks);  //TODO Other writers
-            //        WriteStructures(writer, "Hierarchies", objects, SDMX_STRUCTURE_TYPE.HIERARCHY, additionalLinks);
+            WriteStructures(writer, "Hierarchies", objects.Hierarchies, StaxHclWriterEngineV3.Instance, additionalLinks);
             //        WriteStructures(writer, "HierarchyAssociations", objects, SDMX_STRUCTURE_TYPE.HIERARCHY_ASSOCIATION, additionalLinks);
             //        //MetadataConstraints
             //        WriteStructures(writer, "Metadataflows", objects, SDMX_STRUCTURE_TYPE.METADATA_FLOW, additionalLinks);

@@ -774,15 +774,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         SdmxStructureEnumType.CodeListRef,
                         "CodelistRef")
                     },                   
-                    {
-                        SdmxStructureEnumType.GeoFeatureSetCode,
-                        new SdmxStructureType(
-                        SdmxStructureEnumType.GeoFeatureSetCode, 
-                        typeof(IGeoFeatureSetCode),
-                        "codelist",
-                        "Code",
-                        "GeoFeatureSetCode")                    
-                    },
+                    
                     {
                         SdmxStructureEnumType.CodelistExtension,
                         new SdmxStructureType(
@@ -1066,6 +1058,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         "Code",
                         "Code",
                         SdmxStructureEnumType.CodeList)
+                    },
+                    {
+                        SdmxStructureEnumType.GeoFeatureSetCode,
+                        new SdmxStructureType(
+                        SdmxStructureEnumType.GeoFeatureSetCode,
+                        "codelist",
+                        "Code",
+                        "Code",
+                        SdmxStructureEnumType.GeographicCodelist)
                     },
                     {
                         SdmxStructureEnumType.HierarchicalCodelist,

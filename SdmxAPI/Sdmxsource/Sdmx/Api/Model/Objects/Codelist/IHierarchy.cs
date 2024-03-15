@@ -65,6 +65,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist
         ///     the level at the given hierarchical position (0 indexed) - returns null if there is no level at that position
         /// </returns>
         ILevelObject GetLevelAtPosition(int levelPos);
+        
+        /**
+         * returns the level with the given id, period separated
+         * @param levelId
+         * @return
+         */
+        ILevelObject GetLevelById(string levelId);
 
         /// <summary>
         ///     If true this indicates that the hierarchy has formal levels. In this case, every code should have a level

@@ -43,12 +43,5 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist
      * @return
      */
         IHierarchyV30 CloneForDate(DateTime aDate);
-
-        /**
-         * returns the level with the given id, period separated
-         * @param levelId
-         * @return
-         */
-        ILevelObject GetLevelById(string levelId);
     }
 }
