@@ -94,14 +94,12 @@ pipeline {
         dotnetBuild(project: env.PROJ, configuration: env.CONFIG, noRestore: true)
       }
     }
-    /*
     stage('Test') {
       steps {
-        // Maybe Todo produce JUNIT <PackageReference Include="JunitXml.TestLogger" Version="3.0.110" />
-        // TODO tests will fail on Linux because of hardcoded path separator \ instead of /
-        // dotnetTest(project: env.PROJ, continueOnError:true, noBuild:true, unstableIfErrors: true)
+        dotnetTest(project: env.PROJ, configuration: env.CONFIG, continueOnError:true, noBuild:true, unstableIfErrors: true, logger: "trx")
+        mstest testResultsFile:"**/*.trx", keepLongStdio: true
       }
-    }*/
+    }
     stage('Push nuget packages') {
       steps {
         dotnetNuGetPush (root: "*/bin/${params.build_config}/*.nupkg", noServiceEndpoint: true, source: env.NUGET_REPO)
