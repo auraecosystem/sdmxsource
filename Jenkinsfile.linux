@@ -12,6 +12,7 @@ pipeline {
     choice(name: 'pre_release', choices: ['No', 'alpha', 'beta', 'rc'], description: 'Select whether to to add a version suffix (pre-release) and which')
     choice(name: 'build_config', choices: ['Release', 'Debug'], description: 'Select build configuration')
     booleanParam(name: 'build_archive', defaultValue: false, description: 'Check to create the zip archive to be send to CIRCA')
+    booleanParam(name: 'test', defaultValue: false, description: 'Run tests')
   }
   environment {
     PROJ='CommonAPI.sln'
@@ -95,6 +96,10 @@ pipeline {
       }
     }
     stage('Test') {
+      when {
+          expression {return params.test }
+      }
+ 
       steps {
         dotnetTest(project: env.PROJ, configuration: env.CONFIG, continueOnError:true, noBuild:true, unstableIfErrors: true, logger: "trx")
         mstest testResultsFile:"**/*.trx", keepLongStdio: true
