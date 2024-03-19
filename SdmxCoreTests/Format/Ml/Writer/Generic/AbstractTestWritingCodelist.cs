@@ -25,7 +25,9 @@
 namespace SdmxCoreTests.Format.Ml.Writer.Generic
 {
     using Io.Sdmx.Core.Sdmx.Api.Engine.Structure;
+    using NUnit.Framework;
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using SdmxCoreTests.TestInstances;
 
     public abstract class AbstractTestWritingCodelist : AbstractStaxWriterTest
     {
@@ -34,10 +36,30 @@ namespace SdmxCoreTests.Format.Ml.Writer.Generic
         {
         }
 
-        // TODO 
-        //[Test]
-        // ....
-       
-       
+        [Test]
+        public void TestGeographicSingleFeature()
+        {
+            AssertWriter(TestGeographicCodelistInstances.GeographicCodelist);
+        }
+
+        [Test]
+        public void TestGeographicMultipleFeature()
+        {
+            AssertWriter(TestGeographicCodelistInstances.GeographicCodelists);
+        }
+
+        [Test]
+        public void TestMultipleMixed()
+        {
+            AssertWriter(TestGeographicCodelistInstances.GeographicCodelist,
+                TestCodelistInstances.GetSexWithHierarchy(),
+                 TestGeoGridCodelistInstances.GetSingleGeoCode());  //TestCodelistInstances.GetActivityWithDescriptions()
+        }
+
+        [Test]
+        public void TestGeoGridSingleCode()
+        {
+            AssertWriter(TestGeoGridCodelistInstances.GetSingleGeoCode());
+        }
     }
 }
