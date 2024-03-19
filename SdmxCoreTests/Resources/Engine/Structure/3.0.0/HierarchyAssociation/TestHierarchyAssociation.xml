@@ -1,67 +1,20 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<mes:Structure xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xml="http://www.w3.org/XML/1998/namespace" xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message" xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/common" xsi:schemaLocation="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message https://raw.githubusercontent.com/sdmx-twg/sdmx-ml/develop/schemas/SDMXMessage.xsd http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure https://raw.githubusercontent.com/sdmx-twg/sdmx-ml/develop/schemas/SDMXStructure.xsd">
-	<mes:Header>
-		<mes:ID>IREF257793</mes:ID>
-		<mes:Test>false</mes:Test>
-		<mes:Prepared>2021-03-08T17:49:35Z</mes:Prepared>
-		<mes:Sender id="Unknown" />
-		<mes:Receiver id="not_supplied" />
-	</mes:Header>
-	<mes:Structures>
-		<str:Codelists>
-			<str:Codelist structureURL="https://registry.sdmx.org/FusionRegistry/ws/rest/codelist/SDMX/CL_AGE/1.0" isExternalReference="false" agencyID="SDMX" id="CL_AGE" version="1.0">
-				<com:Name xml:lang="en">Age</com:Name>
-				<com:Description xml:lang="en">This code list provides a set of building blocks to be used for creating simple or complex code identifiers relating to the concept of "age" as defined in the Cross-Domain Concepts and the Metadata Common Vocabulary, i.e. the length of time that a person has lived or a thing has existed. This code list was formally adopted on 7 February 2014. More information about and supporting material for this code list and SDMX code lists in general (e.g. list of generic codes for expressing general concepts like "Total", "Unknown", etc.; syntaxes for the creation of further codes; general guidelines for the creation of SDMX code lists) can be found at this address: https://sdmx.org/?page_id=4345.</com:Description>
-				<str:Code id="Y">
-					<com:Name xml:lang="en">Year(s)</com:Name>
-				</str:Code>
-				<str:Code id="M">
-					<com:Name xml:lang="en">Month(s)</com:Name>
-				</str:Code>
-				<str:Code id="W">
-					<com:Name xml:lang="en">Week(s)</com:Name>
-				</str:Code>
-				<str:Code id="D">
-					<com:Name xml:lang="en">Day(s)</com:Name>
-				</str:Code>
-				<str:Code id="H">
-					<com:Name xml:lang="en">Hour(s)</com:Name>
-				</str:Code>
-			</str:Codelist>
-		</str:Codelists>
-		<str:Hierarchies>
-			<str:Hierarchy hasFormalLevels="false" agencyID="EXAMPLE" id="HCL_AGE">
-				<com:Name xml:lang="en">Example hierarchy using codes from CL_AGE</com:Name>
-				<str:Level id="LEV1">
-					<com:Name xml:lang="en">Root level</com:Name>
-					<str:Level id="LEV2">
-						<com:Name xml:lang="en">Level 2</com:Name>
-						<str:Level id="LEV3">
-							<com:Name xml:lang="en">LEV3</com:Name>
-						</str:Level>
-					</str:Level>
-				</str:Level>
-				<str:HierarchicalCode id="Y">
-					<str:Code>urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_AGE(1.0).Y</str:Code>
-					<str:HierarchicalCode id="M">
-						<str:Code>urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_AGE(1.0).M</str:Code>
-						<str:Level>LEV1.LEV2</str:Level>
-					</str:HierarchicalCode>
-					<str:HierarchicalCode id="S">
-						<str:Code>urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_AGE(1.0).M</str:Code>
-						<str:Level>LEV1.LEV2</str:Level>
-					</str:HierarchicalCode>
-					<str:Level>LEV1</str:Level>
-				</str:HierarchicalCode>
-			</str:Hierarchy>
-		</str:Hierarchies>
+<?xml version="1.0" encoding="utf-8"?>
+<message:Structure xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xml="http://www.w3.org/XML/1998/namespace" xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message" xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/common">
+	<message:Header>
+		<message:ID>IREF061501</message:ID>
+		<message:Test>false</message:Test>
+		<message:Prepared>2024-03-15T14:35:55Z</message:Prepared>
+		<message:Sender id="ZZZ" />
+		<message:Receiver id="not_supplied" />
+	</message:Header>
+	<message:Structures>
 		<str:HierarchyAssociations>
-			<str:HierarchyAssociation agencyID="EXAMPLE" id="HA_DIMENSION_EXAMPLE">
+			<str:HierarchyAssociation id="HA_DIMENSION_EXAMPLE" urn="urn:sdmx:org.sdmx.infomodel.codelist.HierarchyAssociation=EXAMPLE:HA_DIMENSION_EXAMPLE(1.0)" version="1.0" agencyID="EXAMPLE" isExternalReference="false">
 				<com:Name xml:lang="en">Example hiearchical association that links to a dimension in a dataflow</com:Name>
 				<str:LinkedHierarchy>urn:sdmx:org.sdmx.infomodel.codelist.Hierarchy=EXAMPLE:HCL_AGE(1.0)</str:LinkedHierarchy>
 				<str:LinkedObject>urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=EXAMPLE:DSD_EX(1.0).AGE</str:LinkedObject>
 				<str:ContextObject>urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=EXAMPLE:DF_EX(1.0)</str:ContextObject>
 			</str:HierarchyAssociation>
 		</str:HierarchyAssociations>
-	</mes:Structures>
-</mes:Structure>
+	</message:Structures>
+</message:Structure>
