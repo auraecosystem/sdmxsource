@@ -32,7 +32,7 @@ namespace SdmxCoreTests.Format.Ml.Writer.Generic
     public abstract class AbstractTestWritingGeographicCodelist : AbstractStaxWriterTest
     {
         public AbstractTestWritingGeographicCodelist(SdmxSchema version, IStructureWriterEngine writer) 
-            : base(SdmxStructureEnumType.GeographicCodelist, version, writer)
+            : base(SdmxStructureEnumType.CodeList, version, writer)
         {
         }
 

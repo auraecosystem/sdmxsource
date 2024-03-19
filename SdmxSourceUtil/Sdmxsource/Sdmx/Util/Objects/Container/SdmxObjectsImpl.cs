@@ -1763,7 +1763,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public ISet<IGeographicCodelistObject> GetGeographicCodelists(IMaintainableRefObject xref)
         {
-            return new Filter<IGeographicCodelistObject>(SdmxStructureEnumType.GeographicCodelist).FilterSet(this._geographicCodelists, xref);
+            return new Filter<IGeographicCodelistObject>(SdmxStructureEnumType.CodeList).FilterSet(this._geographicCodelists, xref);
         }
 
         /// <summary>
@@ -2085,14 +2085,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                     {
                         returnSet.AddAll(this._codelists);
                         returnSet.AddAll(this._geoGridCodelists);
-                        break;
-                    }
-
-                case SdmxStructureEnumType.GeographicCodelist:
-                    {
                         returnSet.AddAll(this._geographicCodelists);
                         break;
                     }
+
+                //case SdmxStructureEnumType.GeographicCodelist:
+                //    {
+                //        returnSet.AddAll(this._geographicCodelists);
+                //        break;
+                //    }
              
 
                 case SdmxStructureEnumType.ConceptScheme:
@@ -2214,7 +2215,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 case SdmxStructureEnumType.OrganisationSchemeMapV30:
                 case SdmxStructureEnumType.ReportingTaxonomyMapV30:
                 case SdmxStructureEnumType.DataConstraint:
-                case SdmxStructureEnumType.GeoFeatureSetCode:
                 case SdmxStructureEnumType.MetadataConstraint:
                     {
                         //TODO: Add to returnSet when interfaces are created

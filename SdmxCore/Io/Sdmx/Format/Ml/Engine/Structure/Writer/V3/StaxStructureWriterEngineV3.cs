@@ -156,8 +156,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
                 SdmxStructureEnumType.DataProviderScheme,
                 SdmxStructureEnumType.AgencyScheme,              
                 SdmxStructureEnumType.ContentConstraint,
-                SdmxStructureEnumType.DataConsumerScheme,
-                SdmxStructureEnumType.GeographicCodelist,
+                SdmxStructureEnumType.DataConsumerScheme,           
                 SdmxStructureEnumType.HierarchyV30,
                 SdmxStructureEnumType.HierarchyAssociation,
 
