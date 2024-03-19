@@ -50,16 +50,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         ///     Initializes a new instance of the <see cref="GeoGridCodelistMutableCore" /> class.
         /// </summary>
         public GeoGridCodelistMutableCore()
-            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.GeoGridCodelist))
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList))
         {
         }
 
         /// <summary>
         ///    Initializes a new instance of the <see cref="GeoGridCodelistMutableCore" /> class.
         /// </summary>
-        /// <param name="cl"></param>
+        /// <param name="reader"></param>
         public GeoGridCodelistMutableCore(ISdmxReader reader)
-          : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.GeoGridCodelist))
+          : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList))
         {
             if (reader == null)
             {

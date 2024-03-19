@@ -2084,6 +2084,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 case SdmxStructureEnumType.CodeList:
                     {
                         returnSet.AddAll(this._codelists);
+                        returnSet.AddAll(this._geoGridCodelists);
                         break;
                     }
 
@@ -2092,12 +2093,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                         returnSet.AddAll(this._geographicCodelists);
                         break;
                     }
-
-                case SdmxStructureEnumType.GeoGridCodelist:
-                    {
-                        returnSet.AddAll(this._geoGridCodelists);
-                        break;
-                    }
+             
 
                 case SdmxStructureEnumType.ConceptScheme:
                     {
@@ -2219,7 +2215,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 case SdmxStructureEnumType.ReportingTaxonomyMapV30:
                 case SdmxStructureEnumType.DataConstraint:
                 case SdmxStructureEnumType.GeoFeatureSetCode:
-                case SdmxStructureEnumType.GeoGridCode:
                 case SdmxStructureEnumType.MetadataConstraint:
                     {
                         //TODO: Add to returnSet when interfaces are created

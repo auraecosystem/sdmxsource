@@ -50,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <summary>
         ///     The code type.
         /// </summary>
-        private static readonly SdmxStructureType _codeType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.GeoGridCode);
+        private static readonly SdmxStructureType _codeType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Code);
 
         /// <summary>
         ///     The parent code.
@@ -183,12 +183,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 
         public bool IsHierarchyExplicit()
         {
-            return Items.Any();
+            return false;
         }
 
         public bool HasChildren()
         {
-            return false;
+            return Items.Any();
         }
     }
 }

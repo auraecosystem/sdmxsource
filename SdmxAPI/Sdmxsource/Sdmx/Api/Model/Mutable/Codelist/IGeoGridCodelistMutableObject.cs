@@ -47,14 +47,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist
         new IGeoGridCodelistObject ImmutableInstance { get; }
 
         /// <summary>
-        ///     Gets or sets a value indicating whether this instance is partial.
-        /// </summary>
-        /// <value>
-        ///     <c>true</c> if this instance is partial; otherwise, <c>false</c>.
-        /// </value>
-        new bool IsPartial { get; set; }
-
-        /// <summary>
         ///     Returns the code with the given id, returns null if no such code exists
         /// </summary>
         /// <param name="id">The identifier.</param>

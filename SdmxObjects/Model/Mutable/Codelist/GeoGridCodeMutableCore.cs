@@ -49,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         /// <summary>
         ///     The _code type.
         /// </summary>
-        private static readonly SdmxStructureType _codeType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.GeoGridCode);
+        private static readonly SdmxStructureType _codeType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Code);
 
         /// <summary>
         ///   Initializes a new instance of the <see cref="GeoGridCodeMutableCore" /> class.

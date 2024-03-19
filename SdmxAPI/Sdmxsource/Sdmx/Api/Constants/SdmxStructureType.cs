@@ -297,11 +297,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         GeoFeatureSetCode,
 
         /// <summary>
-        ///    The GeoGridCode
-        /// </summary>
-        GeoGridCode,
-
-        /// <summary>
         ///     The hierarchical codelist.
         /// </summary>
         HierarchicalCodelist,
@@ -316,10 +311,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// </summary>
         GeographicCode,
 
-        /// <summary>
-        ///   The GeoGridCodelist
-        /// </summary>
-        GeoGridCodelist,
 
         /// <summary>
         ///     The hierarchy.
@@ -1059,27 +1050,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         "codelist",
                         "Codelist",
                         "GeographicCodelist")
-                    },
-                    {
-                        SdmxStructureEnumType.GeoGridCodelist,
-                        new SdmxStructureType(
-                        SdmxStructureEnumType.GeoGridCodelist,
-                        typeof(IGeographicCodelistObject),
-                        "codelist",
-                        "Codelist",
-                        "codelist",
-                        "Codelist",
-                        "GeoGridCodelist")
-                    },
-                    {
-                        SdmxStructureEnumType.GeoGridCode,
-                        new SdmxStructureType(
-                        SdmxStructureEnumType.GeoGridCode,
-                        "codelist",
-                        "Code",
-                        "Code",
-                        SdmxStructureEnumType.GeoGridCodelist)
-                    },
+                    },                  
                     {
                         SdmxStructureEnumType.Code,
                         new SdmxStructureType(
