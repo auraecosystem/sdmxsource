@@ -201,9 +201,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 type.isPresentational = bean.Presentational.IsTrue;
             }
 
-            if (bean.MetadataAttributes != null)
+            if (bean.GetMetadataAttributes() != null)
             {
-                this.AssembleMetadataAttributes(type, bean.MetadataAttributes);
+                this.AssembleMetadataAttributes(type, bean.GetMetadataAttributes());
             }
         }
 

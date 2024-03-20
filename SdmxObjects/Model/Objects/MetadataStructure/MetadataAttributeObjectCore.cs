@@ -267,12 +267,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <summary>
         ///     Gets the metadata attributes.
         /// </summary>
-        public virtual IList<IMetadataAttributeObject> MetadataAttributes
+        public virtual IList<IMetadataAttributeObject> GetMetadataAttributes()
         {
-            get
-            {
-                return new List<IMetadataAttributeObject>(this._metadataAttributes);
-            }
+            return new List<IMetadataAttributeObject>(this._metadataAttributes);
         }
 
         /// <summary>
@@ -317,7 +314,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             if (sdmxObject != null && sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IMetadataAttributeObject)sdmxObject;
-                if (!this.Equivalent(this._metadataAttributes, that.MetadataAttributes, includeFinalProperties))
+                if (!this.Equivalent(this._metadataAttributes, that.GetMetadataAttributes(), includeFinalProperties))
                 {
                     return false;
                 }

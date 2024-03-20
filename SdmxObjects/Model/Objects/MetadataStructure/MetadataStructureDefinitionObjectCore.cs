@@ -36,6 +36,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Util;
@@ -67,6 +68,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         private readonly IList<IReportStructure> _reportStructures;
 
         /// <summary>
+        /// The metadata attributes.
+        /// </summary>
+        private readonly IList<IMetadataAttributeObject> _metadataAttributes;
+
+        /// <summary>
         ///     Initializes a new instance of the <see cref="MetadataStructureDefinitionObjectCore" /> class.
         /// </summary>
         /// <param name="itemMutableObject">
@@ -83,6 +89,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             this._reportStructures = new List<IReportStructure>();
             this._metadataTarget = new List<IMetadataTarget>();
+            this._metadataAttributes = new List<IMetadataAttributeObject>();
             Log.Debug("Building IMetadataStructureDefinitionObject from Mutable Object");
             try
             {
@@ -99,6 +106,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                     foreach (IMetadataTargetMutableObject m in itemMutableObject.MetadataTargets)
                     {
                         this._metadataTarget.Add(new MetadataTargetCore(this, m));
+                    }
+                }
+
+                if(itemMutableObject.MetadataAttributes != null)
+                {
+                    foreach (var m in itemMutableObject.MetadataAttributes)
+                    {
+                        this._metadataAttributes.Add(new MetadataAttributeObjectCore(this,m));
                     }
                 }
             }
@@ -147,6 +162,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             this._reportStructures = new List<IReportStructure>();
             this._metadataTarget = new List<IMetadataTarget>();
+            this._metadataAttributes = new List<IMetadataAttributeObject>();
             Log.Debug("Building IMetadataStructureDefinitionObject from 2.1 SDMX");
             try
             {
@@ -228,6 +244,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             this._reportStructures = new List<IReportStructure>();
             this._metadataTarget = new List<IMetadataTarget>();
+            this._metadataAttributes = new List<IMetadataAttributeObject>();
             Log.Debug("Building IMetadataStructureDefinitionObject from 2.0 SDMX");
             try
             {
@@ -383,6 +400,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                     retValue = false;
                 }
 
+                if (!this.Equivalent(this._metadataAttributes, that.GetMetadataAttributes(), includeFinalProperties, "MetadataAttributes", diffReport))
+                {
+                    retValue = false;
+                }
+
                 return this.DeepEqualsMaintainable(that, includeFinalProperties, diffReport) && retValue;
             }
 
@@ -426,6 +448,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                 }
             }
 
+            result.AddAll(this._metadataAttributes);
             return result;
         }
 
@@ -455,18 +478,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                 result.Add(metadataAttributeObject);
             }
 
-            if (metadataAttributeObject.MetadataAttributes == null)
+            if (metadataAttributeObject.GetMetadataAttributes() == null)
             {
                 return;
             }
 
-            foreach (var metadataAttribute in metadataAttributeObject.MetadataAttributes)
+            foreach (var metadataAttribute in metadataAttributeObject.GetMetadataAttributes())
             {
-                if (!metadataAttributeObject.Presentational.IsTrue)
-                {
-                    result.Add(metadataAttributeObject);
-                }
-
                 AddMetadataAttribute(result, metadataAttribute);
             }
         }
@@ -479,17 +497,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             if (!this.IsExternalReference.IsTrue)
             {
-                if (!ObjectUtil.ValidCollection(this._metadataTarget))
-                {
-                    throw new SdmxSemmanticException(
-                        "Metadata CategorisationStructure Definition requires at least one Metadata Target");
-                }
+                //if (!ObjectUtil.ValidCollection(this._metadataTarget))
+                //{
+                //    throw new SdmxSemmanticException(
+                //        "Metadata CategorisationStructure Definition requires at least one Metadata Target");
+                //}
 
-                if (!ObjectUtil.ValidCollection(this._reportStructures))
-                {
-                    throw new SdmxSemmanticException(
-                        "Metadata CategorisationStructure Definition requires at least one Report CategorisationStructure");
-                }
+                //if (!ObjectUtil.ValidCollection(this._reportStructures))
+                //{
+                //    throw new SdmxSemmanticException(
+                //        "Metadata CategorisationStructure Definition requires at least one Report CategorisationStructure");
+                //}
             }
 
             ISet<string> metadataTargetIds = new HashSet<string>();
@@ -511,6 +529,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                     }
                 }
             }
+
+
+            //this fails for older versions (2.0)
+            //HashSet<ICrossReference> conceptIds = new HashSet<ICrossReference>();
+            //foreach (var maBean in this.GetMetadataAttributes())
+            //{
+            //    var conceptRef = maBean.ConceptRef;
+            //    if (conceptIds.Contains(conceptRef))
+            //    {
+            //        throw new SdmxSemmanticException(ExceptionCode.DuplicateConcept, maBean.Urn);
+            //    }
+            //    conceptIds.Add(conceptRef);
+            //}
+
 
             // FUNC 2.1 Validation
             // Set<string> identiferComponentId = new HashSet<string>();

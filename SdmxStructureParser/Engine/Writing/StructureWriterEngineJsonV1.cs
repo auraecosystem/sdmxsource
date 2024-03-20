@@ -848,9 +848,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                     _jsonGenerator.WriteBooleanField("isPresentational", metadataAttribute.Presentational.IsTrue);
                 }
 
-                if (ObjectUtil.ValidCollection(metadataAttribute.MetadataAttributes))
+                if (ObjectUtil.ValidCollection(metadataAttribute.GetMetadataAttributes()))
                 {
-                    WriteMetadataAttributes(metadataAttribute.MetadataAttributes);
+                    WriteMetadataAttributes(metadataAttribute.GetMetadataAttributes());
                 }
 
                 _jsonGenerator.WriteEndObject();

@@ -39,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         /// <summary>
         ///     The _metadata attributes.
         /// </summary>
-        private readonly IList<IMetadataAttributeMutableObject> _metadataAttributes;
+        private IList<IMetadataAttributeMutableObject> _metadataAttributes;
 
         /// <summary>
         ///     The _max occurs.
@@ -70,9 +70,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
             this._minOccurs = objTarget.MinOccurs;
             this._maxOccurs = objTarget.MaxOccurs;
             this._presentational = objTarget.Presentational;
-            if (objTarget.MetadataAttributes != null)
+            if (objTarget.GetMetadataAttributes() != null)
             {
-                foreach (IMetadataAttributeObject currentMetadatAttribute in objTarget.MetadataAttributes)
+                foreach (IMetadataAttributeObject currentMetadatAttribute in objTarget.GetMetadataAttributes())
                 {
                     this._metadataAttributes.Add(new MetadataAttributeMutableCore(currentMetadatAttribute));
                 }
@@ -113,6 +113,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
             get
             {
                 return this._metadataAttributes;
+            }
+            set
+            {
+                this._metadataAttributes = value;
             }
         }
 

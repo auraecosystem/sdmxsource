@@ -12,4 +12,7 @@
   <ItemGroup>
     <PackageReference Include="log4net" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Org.Sdmx.Resources.SdmxMl.Schemas.V21\Org.Sdmx.Resources.SdmxMl.Schemas.V21.csproj" />
+  </ItemGroup>
 </Project>

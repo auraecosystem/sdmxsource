@@ -97,7 +97,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util
         {
             if (boolean.IsSet())
             {
-                attributes.Add(attributeName, boolean.IsTrue.ToString());
+                attributes.Add(attributeName, boolean.IsTrue.ToString().ToLowerInvariant());
             }
         }
     }

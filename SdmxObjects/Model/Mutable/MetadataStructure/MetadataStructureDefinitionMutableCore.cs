@@ -27,6 +27,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
@@ -48,6 +49,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         ///     The report structures.
         /// </summary>
         private readonly IList<IReportStructureMutableObject> _reportStructures;
+        /// <summary>
+        /// The metadata attributes
+        /// </summary>
+        private IList<IMetadataAttributeMutableObject> _metadataAttributes;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MetadataStructureDefinitionMutableCore" /> class.
@@ -60,6 +65,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         {
             this._metadataTargets = new List<IMetadataTargetMutableObject>();
             this._reportStructures = new List<IReportStructureMutableObject>();
+            this._metadataAttributes = new List<IMetadataAttributeMutableObject>();
+
+            if (objTarget.GetMetadataAttributes() != null)
+            {
+                foreach(var attr in objTarget.GetMetadataAttributes())
+                {
+                    this._metadataAttributes.Add(new MetadataAttributeMutableCore(attr));
+                }
+            }
             if (objTarget.MetadataTargets != null)
             {
                 foreach (IMetadataTarget currentMt in objTarget.MetadataTargets)
@@ -77,6 +91,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
             }
         }
 
+        
         /// <summary>
         ///     Initializes a new instance of the <see cref="MetadataStructureDefinitionMutableCore" /> class.
         /// </summary>
@@ -85,6 +100,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         {
             this._metadataTargets = new List<IMetadataTargetMutableObject>();
             this._reportStructures = new List<IReportStructureMutableObject>();
+            this._metadataAttributes = new List<IMetadataAttributeMutableObject>();
         }
 
         /// <summary>
@@ -118,6 +134,38 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
             {
                 return this._reportStructures;
             }
+        }
+
+        /// <summary>
+        /// <inheritdoc/>
+        /// </summary>
+        public virtual IList<IMetadataAttributeMutableObject> MetadataAttributes
+        {
+            get
+            {
+                return this._metadataAttributes;
+            }
+
+            set
+            {
+                this._metadataAttributes = value;
+            }
+        }
+
+
+        /// <summary>
+        /// <inheritdoc/>
+        /// </summary>
+        /// <param name="metadataAttribute"></param>
+        /// <returns></returns>
+        public IMetadataAttributeMutableObject AddMetadataAttribute(IMetadataAttributeMutableObject metadataAttribute)
+        {
+            if (this._metadataAttributes == null)
+            {
+                this._metadataAttributes = new List<IMetadataAttributeMutableObject>();
+            }
+            this._metadataAttributes.Add(metadataAttribute);
+            return metadataAttribute;
         }
     }
 }

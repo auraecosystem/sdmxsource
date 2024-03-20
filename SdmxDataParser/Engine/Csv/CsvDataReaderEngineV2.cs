@@ -331,7 +331,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 return;
             }
 
-            foreach (var metadataAttribute in metadataAttributeObject.MetadataAttributes)
+            foreach (var metadataAttribute in metadataAttributeObject.GetMetadataAttributes())
             {
                 SetMetadataAttributes(metadataAttribute, metadataAttribute.IdentifiableParent.Id + "." + metadataAttribute.Id);
             }

@@ -53,5 +53,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure
         ///     Gets the report structures.
         /// </summary>
         IList<IReportStructureMutableObject> ReportStructures { get; }
+        /// <summary>
+        /// Get the Metadata Attributes
+        /// </summary>
+        IList<IMetadataAttributeMutableObject> MetadataAttributes { get; set; }
+
+        /// <summary>
+        /// Add a metadata attribute
+        /// </summary>
+        /// <param name="metadataAttribute"></param>
+        /// <returns></returns>
+        IMetadataAttributeMutableObject AddMetadataAttribute(IMetadataAttributeMutableObject metadataAttribute);
     }
 }

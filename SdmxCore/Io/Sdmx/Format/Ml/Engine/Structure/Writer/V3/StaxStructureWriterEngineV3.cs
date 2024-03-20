@@ -56,6 +56,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
     using Org.Sdmxsource.Util;
     using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Constraint;
     using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Hcl;
+    using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Metadata;
 
     public class StaxStructureWriterEngineV3 : AbstractStructureWriterEngine, IStructureWriterEngine, IFusionSingleton
     {
@@ -160,6 +161,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
                 SdmxStructureEnumType.GeographicCodelist,
                 SdmxStructureEnumType.HierarchyV30,
                 SdmxStructureEnumType.HierarchyAssociation,
+                SdmxStructureEnumType.Msd
 
             }.Select(e => SdmxStructureType.GetFromEnum(e)).ToList();
 
@@ -341,7 +343,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
             //        WriteStructures(writer, "Metadataflows", objects, SDMX_STRUCTURE_TYPE.METADATA_FLOW, additionalLinks);
             //        WriteStructures(writer, "MetadataProviderSchemes", objects, SDMX_STRUCTURE_TYPE.METADATA_PROVIDER_SCHEME, additionalLinks);
             //        WriteStructures(writer, "MetadataProvisionAgreements", objects, SDMX_STRUCTURE_TYPE.METADATA_PROVISION, additionalLinks);
-            //        WriteStructures(writer, "MetadataStructures", objects, SDMX_STRUCTURE_TYPE.MSD, additionalLinks);
+            WriteStructures(writer, "MetadataStructures", objects.MetadataStructures, StaxMetadataStructureWriterEngineV3.Instance, additionalLinks);
             //        WriteStructures(writer, "NamePersonalisationSchemes", objects, SDMX_STRUCTURE_TYPE.VTL_NAME_PERSONALISATION_SCHEME, additionalLinks);
             //        //OrganisationSchemeMaps
             WriteStructures(writer, "OrganisationUnitSchemes", objects.OrganisationUnitSchemes, StaxOrgUnitSchemeWriterEngineV3.Instance, additionalLinks);

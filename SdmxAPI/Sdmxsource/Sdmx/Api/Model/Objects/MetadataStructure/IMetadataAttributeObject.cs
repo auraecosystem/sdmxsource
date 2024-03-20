@@ -36,20 +36,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure
     ///     A IMetadataAttributeObject is used in a <c>IReportStructure</c> and is similar to a <c>IDimension</c>
     ///     in that it contains reference to a semantic (<c>IConceptObject</c>) and representation (codelists/free text)
     /// </summary>
-    public interface IMetadataAttributeObject : IComponent
+    public interface IMetadataAttributeObject : IComponent, IMetadataAttributeContainer
     {
         /// <summary>
         ///     Gets the max occurs.
         /// </summary>
         int? MaxOccurs { get; }
-
-        /// <summary>
-        ///     Gets any child metadata attributes
-        ///     <p />
-        ///     <b>NOTE</b>The list is a copy so modifying the returned list will not
-        ///     be reflected in the IMetadataAttributeObject instance
-        /// </summary>
-        IList<IMetadataAttributeObject> MetadataAttributes { get; }
 
         /// <summary>
         ///     Gets the min occurs.
