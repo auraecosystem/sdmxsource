@@ -214,7 +214,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
                     foreach (ISdmxObject currentComposite in compositSet)
                     {
-                        returnList.AddAll(currentComposite.AllCrossReferences);
+                        foreach(var cross in currentComposite.CrossReferences)
+                        {
+                            if (!returnList.Contains(cross))
+                            {
+                                returnList.Add(cross);
+                            }
+                        }
                     }
                 }
 
