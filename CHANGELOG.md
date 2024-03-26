@@ -1,5 +1,34 @@
 # Changelog
 
+## sdmxsource.net v9.10.0 (2024-03-27)
+
+### Details v9.10.0
+
+1. Support for new SDMX 3.0.0 artefacts
+   1. Hierarchy
+   1. HierarchyAssociation
+   1. GeographicCodelist
+1. Improve support for metadata attribute usage
+1. Improve support SDMX-CSV 2.0.0 and multiple measures
+1. Disable the MSD missing exception when querying data for a data structure that references an MSD via an annotation.
+1. Remove unused methods from the Translator interface
+
+### Tickets v9.10.0
+
+The following new features added:
+
+- SDMXRI-2107: SdmxSource .NET HierarchyAssociation SDMX-ML 3.0.0 writer (HierarchyAssociation,SDMX-ML-Writer,SDMX3.0)
+- SDMXRI-2104: SdmxSource .NET Hierarchy SDMX-ML 3.0.0 writer (Hierarchy,SDMX-ML-Writer,SDMX3.0)
+- SDMXRI-2086: SdmxSource .NET GeographicCodelist SDMX-ML 3.0.0 writer (GeographicCodelist,SDMX-ML-Writer,SDMX3.0)
+- SDMXRI-2105: SdmxSource .NET Hierarchy SDMX-ML 3.0.0 reader (Hierarchy,SDMX-ML-Reader,SDMX3.0)
+- SDMXRI-2375: RE: Very impacting issue in NSI_WS/MA_WS 8.15.1 and higher (ISTAT)
+- SDMXRI-2379: SDMX-CSV 2.0.0 Fix support for Measures (.NET) (SDMX3.0,SDMXCSV2.0.0)
+- SDMXRI-2197: SDMXRI support storing/retrieving SDMX 3.0.0 DSD Metadata attribute usage info (.net) (DataStructure,SDMX3.0)
+
+The following bugs have been corrected:
+
+- SDMXRI-2365: NSI_WS 8.16.0: Bug on updating the not empty text of the annotations in the dataflows
+
 ## sdmxsource.net v9.9.0 (2024-02-09)
 
 ### Details v9.9.0
