@@ -1049,7 +1049,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
 
             if (targetStructureEnum == null)
             {
-                throw new ArgumentNullException("targetStructureEnum");
+                targetStructureEnum = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Any);
+                //throw new ArgumentNullException("targetStructureEnum");
             }
 
             //if (!ObjectUtil.ValidCollection(identfiableIds) && !targetStructureEnum.IsMaintainable
