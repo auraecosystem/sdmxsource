@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure
 {
+    using Io.Sdmx.Api.Sdmx.Model.Mutable.Metadatastructure;
     #region Using directives
 
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
@@ -34,7 +35,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure
     /// <summary>
     ///     The MetadataFlowMutableObject interface.
     /// </summary>
-    public interface IMetadataFlowMutableObject : IMaintainableMutableObject
+    public interface IMetadataFlowMutableObject : IMetadataTargetIdentifiableMutable
     {
         /// <summary>
         ///     Gets a representation of itself in a Object which can not be modified, modifications to the mutable Object
