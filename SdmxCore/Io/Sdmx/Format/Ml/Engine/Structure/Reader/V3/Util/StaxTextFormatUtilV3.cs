@@ -39,14 +39,17 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util
 
             var attributes = reader.GetAttributes();
 
+            var startTime = StaxStructureUtil.GetAttributeAsDate(attributes, "startTime", false);
+            var endTime = StaxStructureUtil.GetAttributeAsDate(attributes, "endTime", false);
+
             bean.TextType = StaxStructureUtil.GetAttributeAsTextType(attributes, "textType", false);
             bean.Sequence = StaxStructureUtil.GetAttributeAsTertiaryBoolean(attributes, "isSequence", false);
             bean.Interval = StaxStructureUtil.GetAttributeAsBigDecimal(attributes, "interval", false);
             bean.StartValue = StaxStructureUtil.GetAttributeAsBigDecimal(attributes, "startValue", false);
             bean.EndValue = StaxStructureUtil.GetAttributeAsBigDecimal(attributes, "endValue", false);
             bean.TimeInterval = StaxStructureUtil.GetAttribute(attributes, "timeInterval", false);
-            bean.StartTime = new SdmxDateCore(StaxStructureUtil.GetAttributeAsDate(attributes, "startTime", false));
-            bean.EndTime = new SdmxDateCore(StaxStructureUtil.GetAttributeAsDate(attributes, "endTime", false));
+            bean.StartTime = startTime != null ? new SdmxDateCore(startTime) : null;
+            bean.EndTime = endTime != null ? new SdmxDateCore(endTime) : null;
             bean.MinLength = StaxStructureUtil.GetAttributeAsBigInteger(attributes, "minLength", false);
             bean.MaxLength = StaxStructureUtil.GetAttributeAsBigInteger(attributes, "maxLength", false);
             bean.MinValue = StaxStructureUtil.GetAttributeAsBigDecimal(attributes, "minValue", false);

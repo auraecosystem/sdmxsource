@@ -30,6 +30,7 @@ namespace SdmxCoreTests.Format.Ml.Reader
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Util;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Diff;
     using Org.Sdmxsource.Util.Io;
     using SdmxCoreTests.Format.Ml;
 
@@ -68,7 +69,14 @@ namespace SdmxCoreTests.Format.Ml.Reader
                 IMaintainableObject mEx = expected[urn];
                 //NOTE SDMXSOURCE_SDMXCORE CHANGE diff was not used
                 //DiffReport diff = mAc.diff(mEx);
-                Assert.IsTrue(mAc.DeepEquals(mEx, true));
+                var report = new DiffReport(mAc, mEx);
+                var result = mAc.DeepEquals(mEx, true, report);
+                foreach (var diff in report.GetDifferences())
+                { 
+                    Console.WriteLine(diff.ToString()); 
+                }
+                Assert.IsTrue(result);
+
             }
         }
     }

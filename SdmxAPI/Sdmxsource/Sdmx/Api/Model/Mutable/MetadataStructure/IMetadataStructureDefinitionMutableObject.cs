@@ -35,7 +35,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure
     /// <summary>
     ///     The MetadataStructureDefinitionMutableObject interface.
     /// </summary>
-    public interface IMetadataStructureDefinitionMutableObject : IMaintainableMutableObject
+    public interface IMetadataStructureDefinitionMutableObject : IMaintainableMutableObject, IMetadataAttributeContainerMutable
     {
         /// <summary>
         ///     Gets a representation of itself in a @object which can not be modified, modifications to the mutable @object

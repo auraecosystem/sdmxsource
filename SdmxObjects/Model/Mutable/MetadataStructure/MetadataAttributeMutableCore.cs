@@ -25,7 +25,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
 {
     using System;
     using System.Collections.Generic;
-
+    using System.Linq;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
@@ -150,6 +150,38 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
             {
                 this._presentational = value;
             }
+        }
+        /// <summary>
+        /// <inheritdoc/>
+        /// </summary>
+        /// <returns></returns>
+        public List<IMetadataAttributeMutableObject> GetMetadataAttributes()
+        {
+            return this._metadataAttributes.ToList();
+        }
+
+        /// <summary>
+        /// <inheritdoc/>
+        /// </summary>
+        /// <param name="metadataAttributes"></param>
+        public void SetMetadataAttributes(List<IMetadataAttributeMutableObject> metadataAttributes)
+        {
+            this._metadataAttributes = metadataAttributes;
+        }
+
+        /// <summary>
+        /// <inheritdoc/>
+        /// </summary>
+        /// <param name="metadataAttributes"></param>
+        /// <returns></returns>
+        public IMetadataAttributeMutableObject AddMetadataAttributes(IMetadataAttributeMutableObject metadataAttributes)
+        {
+            if (this._metadataAttributes == null)
+            {
+                this._metadataAttributes = new List<IMetadataAttributeMutableObject>();
+            }
+            this._metadataAttributes.Add(metadataAttributes);
+            return metadataAttributes;
         }
     }
 }
