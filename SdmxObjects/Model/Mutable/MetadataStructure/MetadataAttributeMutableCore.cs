@@ -70,9 +70,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
             this._minOccurs = objTarget.MinOccurs;
             this._maxOccurs = objTarget.MaxOccurs;
             this._presentational = objTarget.Presentational;
-            if (objTarget.GetMetadataAttributes() != null)
+            if (objTarget.MetadataAttributes != null)
             {
-                foreach (IMetadataAttributeObject currentMetadatAttribute in objTarget.GetMetadataAttributes())
+                foreach (IMetadataAttributeObject currentMetadatAttribute in objTarget.MetadataAttributes)
                 {
                     this._metadataAttributes.Add(new MetadataAttributeMutableCore(currentMetadatAttribute));
                 }

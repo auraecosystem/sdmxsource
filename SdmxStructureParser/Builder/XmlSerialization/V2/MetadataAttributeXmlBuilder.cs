@@ -143,9 +143,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 
                 // extension: iterate metadata attributes.
                 // must be before all other elements
-                if (ObjectUtil.ValidCollection(buildFrom.GetMetadataAttributes()))
+                if (ObjectUtil.ValidCollection(buildFrom.MetadataAttributes))
                 {
-                    foreach (var metadataAttribute in buildFrom.GetMetadataAttributes())
+                    foreach (var metadataAttribute in buildFrom.MetadataAttributes)
                     {
                         var child = new MetadataAttributeType();
                         builtObj.MetadataAttribute.Add(child);

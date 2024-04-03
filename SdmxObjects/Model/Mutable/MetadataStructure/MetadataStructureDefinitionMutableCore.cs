@@ -67,9 +67,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
             this._reportStructures = new List<IReportStructureMutableObject>();
             this._metadataAttributes = new List<IMetadataAttributeMutableObject>();
 
-            if (objTarget.GetMetadataAttributes() != null)
+            if (objTarget.MetadataAttributes != null)
             {
-                foreach(var attr in objTarget.GetMetadataAttributes())
+                foreach(var attr in objTarget.MetadataAttributes)
                 {
                     this._metadataAttributes.Add(new MetadataAttributeMutableCore(attr));
                 }

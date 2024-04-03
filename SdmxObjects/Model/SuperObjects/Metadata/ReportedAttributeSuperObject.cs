@@ -104,7 +104,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
                 {
                     IMetadataAttributeObject mabean = this.GetMetadataAttributeForReportedAttribute(
                         currentRa, 
-                        correspondingMa.GetMetadataAttributes());
+                        correspondingMa.                        MetadataAttributes);
                     this._reportedAttributes.Add(new ReportedAttributeSuperObject(mabean, currentRa, retrievalManager));
                 }
             }

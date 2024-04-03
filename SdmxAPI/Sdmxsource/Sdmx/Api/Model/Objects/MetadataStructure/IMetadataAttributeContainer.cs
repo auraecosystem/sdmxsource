@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure
         /// Gets an immutable list of metadata attributes, or an empty list if none exist
         /// </summary>
         /// <returns>An immutable list of metadata attributes</returns>
-        IList<IMetadataAttributeObject> GetMetadataAttributes();
+        IList<IMetadataAttributeObject> MetadataAttributes { get; }
     }
 
 }

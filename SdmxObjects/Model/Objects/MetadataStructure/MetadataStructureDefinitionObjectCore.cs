@@ -400,7 +400,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                     retValue = false;
                 }
 
-                if (!this.Equivalent(this._metadataAttributes, that.GetMetadataAttributes(), includeFinalProperties, "MetadataAttributes", diffReport))
+                if (!this.Equivalent(this._metadataAttributes, that.MetadataAttributes, includeFinalProperties, "MetadataAttributes", diffReport))
                 {
                     retValue = false;
                 }
@@ -436,20 +436,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         ///     Gets all of the metadata attribute objects.
         /// </summary>
         /// <returns>List of metadata attributes </returns>
-        public IList<IMetadataAttributeObject> GetMetadataAttributes()
+        public IList<IMetadataAttributeObject> MetadataAttributes
         {
-            var result = new List<IMetadataAttributeObject>();
-
-            foreach (var reportStructure in ReportStructures)
+            get
             {
-                foreach (var metadataAttributeObject in reportStructure.MetadataAttributes)
-                {
-                    AddMetadataAttribute(result, metadataAttributeObject);
-                }
-            }
+                var result = new List<IMetadataAttributeObject>();
 
-            result.AddAll(this._metadataAttributes);
-            return result;
+                foreach (var reportStructure in ReportStructures)
+                {
+                    foreach (var metadataAttributeObject in reportStructure.MetadataAttributes)
+                    {
+                        AddMetadataAttribute(result, metadataAttributeObject);
+                    }
+                }
+
+                result.AddAll(this._metadataAttributes);
+                return result;
+            }
         }
 
         /// <summary>
@@ -478,12 +481,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                 result.Add(metadataAttributeObject);
             }
 
-            if (metadataAttributeObject.GetMetadataAttributes() == null)
+            if (metadataAttributeObject.MetadataAttributes == null)
             {
                 return;
             }
 
-            foreach (var metadataAttribute in metadataAttributeObject.GetMetadataAttributes())
+            foreach (var metadataAttribute in metadataAttributeObject.MetadataAttributes)
             {
                 AddMetadataAttribute(result, metadataAttribute);
             }
