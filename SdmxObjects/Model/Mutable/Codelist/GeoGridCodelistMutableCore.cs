@@ -1,0 +1,212 @@
+// -----------------------------------------------------------------------
+// <copyright file="GeoGridCodelistMutableCore.cs" company="EUROSTAT">
+//   Date Created : 2024-03-13
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxObjects.
+//     SdmxObjects is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxObjects is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
+// </copyright>
+// -----------------------------------------------------------------------
+
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
+{
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using Io.Sdmx.Im.Objects.Codelist;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
+
+
+    [Serializable]
+    public class GeoGridCodelistMutableCore :
+        ItemSchemeMutableCore<IGeoGridCodeMutableObject, IGeoGridCode, IGeoGridCodelistObject>, 
+        IGeoGridCodelistMutableObject
+    {
+        private string _gridDefinition;
+        private readonly List<ICodelistInheritanceRuleMutableObject> _codelistExtensions
+            = new List<ICodelistInheritanceRuleMutableObject>();
+
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="GeoGridCodelistMutableCore" /> class.
+        /// </summary>
+        public GeoGridCodelistMutableCore()
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList))
+        {
+        }
+
+        /// <summary>
+        ///    Initializes a new instance of the <see cref="GeoGridCodelistMutableCore" /> class.
+        /// </summary>
+        /// <param name="reader"></param>
+        public GeoGridCodelistMutableCore(ISdmxReader reader)
+          : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList))
+        {
+            if (reader == null)
+            {
+                throw new ArgumentNullException("reader");
+            }
+
+            ValidateRootElement(reader);
+            this.BuildMaintainableAttributes(reader);
+
+            reader.MoveNextElement();
+            while (this.ProcessReader(reader))
+            {
+                reader.MoveNextElement();
+            }
+        }
+
+        /// <summary>
+        ///    Initializes a new instance of the <see cref="GeoGridCodelistMutableCore" /> class.
+        /// </summary>
+        /// <param name="codelist"></param>
+        public GeoGridCodelistMutableCore(IGeoGridCodelistObject codelist)
+           : base(codelist)
+        {
+            // change Codelist beans in Mutable Codelist beans
+            if (codelist.Items != null)
+            {
+                foreach (IGeoGridCode code in codelist.Items)
+                {
+                    this.AddItem(new GeoGridCodeMutableCore(code));
+                }
+            }
+
+            if (codelist.CodelistExtensions != null)
+            {
+                this._codelistExtensions.AddRange(codelist.CodelistExtensions
+                    .Select(e => new CodelistInheritanceRuleMutableCore(e)));
+            }
+        }
+
+        /// <inheritdoc/>
+        public IList<ICodelistInheritanceRuleMutableObject> CodelistExtensions => this._codelistExtensions;
+
+        public string GridDefinition
+        {
+            set => _gridDefinition = value;
+            get => _gridDefinition;
+        }
+
+        public override IGeoGridCodelistObject ImmutableInstance => new GeoGridCodelistObjectCore(this);
+
+        protected IGeoGridCodeMutableObject BuildMutableCode(ICode code)
+        {
+            return new GeoGridCodeMutableCore((IGeoGridCode)code);
+        }
+
+        /// <summary>
+        ///     Creates an item and adds it to the scheme
+        /// </summary>
+        /// <param name="id">The id to set</param>
+        /// <param name="name">The name to set in the 'en' lang</param>
+        /// <returns>
+        ///     The created item
+        /// </returns>
+        public override IGeoGridCodeMutableObject CreateItem(string id, string name)
+        {
+            IGeoGridCodeMutableObject code = new GeoGridCodeMutableCore();
+            code.Id = id;
+            code.AddName("en", name);
+            AddItem(code);
+            return code;
+        }
+
+        /// <summary>
+        ///     Returns the code with the given id, returns null if no such code exists
+        /// </summary>
+        /// <param name="id">The identifier.</param>
+        /// <returns>
+        ///     The code mutable object
+        /// </returns>
+        public IGeoGridCodeMutableObject GetCodeById(string id)
+        {
+            return this.Items.FirstOrDefault(currentCode => currentCode.Id.Equals(id));
+        }
+
+        // <summary>
+        ///     The process reader.
+        /// </summary>
+        /// <param name="reader">
+        ///     The reader.
+        /// </param>
+        /// <returns>
+        ///     The <see cref="bool" /> .
+        /// </returns>
+        protected internal bool ProcessReader(ISdmxReader reader)
+        {
+            if (this.ProcessReaderNameable(reader))
+            {
+                return true;
+            }
+
+            if (reader.CurrentElement.Equals("Code"))
+            {
+                this.ProcessCodes(reader);
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        ///     The validate root element.
+        /// </summary>
+        /// <param name="reader">
+        ///     The reader.
+        /// </param>
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws Validate exception.
+        /// </exception>
+        private static void ValidateRootElement(ISdmxReader reader)
+        {
+            if (!reader.CurrentElement.Equals("GeoGridCodelist"))
+            {
+                throw new SdmxSemmanticException(
+                    "Can not construct GeoGridCodelist - expecting 'GeoGridCodelist' Element in SDMX, actual element:"
+                    + reader.CurrentElementValue);
+            }
+        }
+
+        /// <summary>
+        ///     The process codes.
+        /// </summary>
+        /// <param name="reader">
+        ///     The reader.
+        /// </param>
+        private void ProcessCodes(ISdmxReader reader)
+        {
+            while (reader.CurrentElement.Equals("GeoGridCode"))
+            {
+                IGeoGridCodeMutableObject newCode = new GeoGridCodeMutableCore(reader);
+
+                ////if (newCode.Name == null || newCode.Name.Count == 0 || string.IsNullOrWhiteSpace(newCode.Name[0].Value))
+                ////{
+                ////    // Remove console output
+                ////    ////Console.Out.WriteLine("HERE");
+                ////}
+                this.AddItem(newCode);
+            }
+        }
+
+    }
+}

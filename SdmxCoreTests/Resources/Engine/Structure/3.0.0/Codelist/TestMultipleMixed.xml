@@ -36,5 +36,15 @@
                 </str:GeoFeatureSetCode>
             </str:GeographicCodelist>
         </str:GeographicCodelists>
+		<str:GeoGridCodelists>
+			<str:GeoGridCodelist agencyID="ACY" geoType="GeoGridCodelist" id="CL_REF_AREA" isExternalReference="false" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ACY:CL_REF_AREA(1.0)" version="1.0">
+				<com:Name xml:lang="en">TEST</com:Name>
+				<str:GeoGridCode id="UK" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ACY:CL_REF_AREA(1.0).UK">
+					<com:Name xml:lang="en">UK-name</com:Name>
+					<str:GeoCell>0,1</str:GeoCell>
+				</str:GeoGridCode>
+				<str:GridDefinition>4326:UL;9.580078,55.103516;1000,1000:W3W</str:GridDefinition>
+			</str:GeoGridCodelist>
+		</str:GeoGridCodelists>
     </message:Structures>
 </message:Structure>

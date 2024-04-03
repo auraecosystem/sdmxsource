@@ -50,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         ///     Initializes a new instance of the <see cref="GeographicCodelistMutableObjectCore" /> class.
         /// </summary>
         public GeographicCodelistMutableObjectCore()
-            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.GeographicCodelist))
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList))
         { }
 
 
@@ -62,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         /// </param>
         /// <exception cref="ArgumentNullException"><paramref name="reader"/> is <see langword="null" />.</exception>
         public GeographicCodelistMutableObjectCore(ISdmxReader reader)
-            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.GeographicCodelist))
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList))
         {
             if (reader == null)
             {

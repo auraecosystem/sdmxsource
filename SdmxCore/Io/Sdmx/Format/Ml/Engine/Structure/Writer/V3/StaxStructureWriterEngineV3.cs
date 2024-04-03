@@ -156,8 +156,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
                 SdmxStructureEnumType.DataProviderScheme,
                 SdmxStructureEnumType.AgencyScheme,              
                 SdmxStructureEnumType.ContentConstraint,
-                SdmxStructureEnumType.DataConsumerScheme,
-                SdmxStructureEnumType.GeographicCodelist,
+                SdmxStructureEnumType.DataConsumerScheme,           
                 SdmxStructureEnumType.HierarchyV30,
                 SdmxStructureEnumType.HierarchyAssociation,
 
@@ -287,7 +286,6 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
         private void WriteStructures(StaxWriter writer, ISdmxObjects objects, IDictionary<string, IExternalMaintainableLinks> additionalLinks)
         {
             ISet<ICodelistObject> standardCodelists = new HashSet<ICodelistObject>();           
-            //        ISet<IGeoGridCodelistObject> geoCodelists = new HashSet<>();
             if (ObjectUtil.ValidCollection(objects.Codelists))
             {
                 foreach (ICodelistObject cl in objects.Codelists)
@@ -299,16 +297,18 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
                     //{
                     //    geographicalCodelists.Add((IGeographicCodelistObject)cl);
                     //}
-                    //else if (cl is IGeoGridCodelistObject)
+                    //if (cl is IGeoGridCodelistObject)
                     //{
-                    //    geoCodelists.add((IGeoGridCodelistObject)cl);
-                    //}
+                    //    geoCodelists.Add((IGeoGridCodelistObject)cl);
                     //}
                     //else
                     //{
-                    standardCodelists.Add(cl);
+                    //    standardCodelists.Add(cl);
                     //}
-                }
+
+                    standardCodelists.Add(cl);
+                }                 
+            
             }
 
             ISet<IGeographicCodelistObject> geographicalCodelists = new HashSet<IGeographicCodelistObject>();
@@ -317,6 +317,15 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
                 foreach (IGeographicCodelistObject item in objects.GeographicCodelists)
                 {
                     geographicalCodelists.Add(item);
+                }
+            }
+
+            ISet<IGeoGridCodelistObject> geoGridlCodelists = new HashSet<IGeoGridCodelistObject>();
+            if (ObjectUtil.ValidCollection(objects.GeoGridCodelists))
+            {
+                foreach (IGeoGridCodelistObject item in objects.GeoGridCodelists)
+                {
+                    geoGridlCodelists.Add(item);
                 }
             }
 
@@ -334,7 +343,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
             WriteStructures(writer, "DataProviderSchemes", objects.DataProviderSchemes, StaxDataProviderSchemeWriterEngineV3.Instance, additionalLinks);
             WriteStructures(writer, "DataStructures", objects.DataStructures, dsdWriterEngine, additionalLinks);
             WriteStructures(writer, "GeographicCodelists", geographicalCodelists, StaxGeographicCodelistWriterEngineV3.Instance, additionalLinks);
-            //        WriteStructures(writer, "GeoGridCodelists", geoCodelists, StaxGeoCodelistWriterEngineV3.Instance, additionalLinks);  //TODO Other writers
+            WriteStructures(writer, "GeoGridCodelists", geoGridlCodelists, StaxGeoCodelistWriterEngineV3.Instance, additionalLinks);  //TODO Other writers            
             WriteStructures(writer, "Hierarchies", objects.Hierarchies, StaxHclWriterEngineV3.Instance, additionalLinks);
             WriteStructures(writer, "HierarchyAssociations", objects.HierarchyAssociations, StaxHierarchyAssociationWriterEngineV3.Instance, additionalLinks);
             //        //MetadataConstraints
