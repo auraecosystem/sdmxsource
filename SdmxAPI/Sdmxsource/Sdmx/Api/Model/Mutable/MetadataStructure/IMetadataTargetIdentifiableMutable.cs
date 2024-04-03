@@ -21,7 +21,7 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Io.Sdmx.Api.Sdmx.Model.Mutable.Metadatastructure
+namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure
 {
     using System.Collections.Generic;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
