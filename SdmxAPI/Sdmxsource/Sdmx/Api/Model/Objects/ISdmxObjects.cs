@@ -91,6 +91,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         ISet<IGeographicCodelistObject> GeographicCodelists { get; }
 
         /// <summary>
+        ///     Gets all the geoGridCodelists in this container, returns an empty set if no codelists exist
+        /// </summary>
+        ISet<IGeoGridCodelistObject> GeoGridCodelists { get; }
+
+        /// <summary>
         ///     Gets all the concept schemes in this container, returns an empty set if no concept schemes exist
         /// </summary>
         ISet<IConceptSchemeObject> ConceptSchemes { get; }

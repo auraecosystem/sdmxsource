@@ -1,6 +1,6 @@
 // -----------------------------------------------------------------------
 // <copyright file="TestWritingCodelistV3.cs" company="EUROSTAT">
-//   DateTime Created : 2024-05-03
+//   DateTime Created : 2024-03-13
 //   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
@@ -26,7 +26,7 @@ namespace SdmxCoreTests.Format.Ml.Writer.V3
 {
     using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3;
     using Org.Sdmxsource.Sdmx.Api.Constants;
-    using SdmxCoreTests.Format.Ml.Writer.Generic;
+    using AbstractTestWritingCodelist = Generic.AbstractTestWritingCodelist;
 
     /// <summary> 
     /// Writes in version 3.0 format - the response files are in src/test/resources/engine/structure/3.0/Hierarchy 
