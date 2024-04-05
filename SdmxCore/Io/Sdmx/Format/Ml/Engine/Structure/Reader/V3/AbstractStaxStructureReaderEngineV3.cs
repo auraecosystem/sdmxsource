@@ -31,6 +31,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
     using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.CategoryScheme;
     using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint;
     using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Hcl;
+    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Metadata;
     using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.OrgScheme;
     using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Provision;
     using Io.Sdmx.Utils.Core.Xml;
@@ -224,6 +225,12 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
                     break;
                 case SdmxStructureEnumType.HierarchyAssociation:
                     foreach (IMaintainableObject maint in StaxHierarchyAssociationReaderEngineV3.Instance.ProcessSDMX(reader))
+                    {
+                        AddIdentifiable(objects, structureType, maint);
+                    }
+                    break;
+                case SdmxStructureEnumType.Msd:
+                    foreach (IMaintainableObject maint in StaxMSDReaderEngineV3.Instance.ProcessSDMX(reader))
                     {
                         AddIdentifiable(objects, structureType, maint);
                     }

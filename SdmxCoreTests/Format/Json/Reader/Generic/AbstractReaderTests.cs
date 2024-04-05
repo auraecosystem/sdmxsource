@@ -24,11 +24,11 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
 using System.Linq;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-using YourNamespace;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
 using SdmxCore.Io.Sdmx.Parsers;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Diff;
 
 public class AbstractReaderTests : AbstractReadWriteTests
 {

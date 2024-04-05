@@ -3,7 +3,7 @@ using Org.Sdmxsource.Sdmx.Api.Model.Diff;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 using Org.Sdmxsource.Util;
 
-namespace YourNamespace
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Diff
 {
     public class Diff : IComparable<Diff>, IDiff
     {
@@ -52,7 +52,7 @@ namespace YourNamespace
             int returnVal = Modification.CompareTo(that.Modification);
             if (returnVal == 0)
             {
-                returnVal = String.Compare(StructureReference.TargetUrn.ToString(), that.StructureReference.TargetUrn.ToString());
+                returnVal = string.Compare(StructureReference.TargetUrn.ToString(), that.StructureReference.TargetUrn.ToString());
             }
             if (returnVal == 0)
             {

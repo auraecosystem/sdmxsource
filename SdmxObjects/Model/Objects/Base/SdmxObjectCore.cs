@@ -38,7 +38,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Util.Attributes;
     using Org.Sdmxsource.Util.Extensions;
     using Org.Sdmxsource.Util.Reflect;
-    using YourNamespace;
 
     /// <summary>
     ///     The sdmx object core.

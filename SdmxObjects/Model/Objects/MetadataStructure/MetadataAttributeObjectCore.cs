@@ -276,11 +276,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             get
             {
-                if (this._minOccurs == null)
-                {
-                    return new int() /* was: null */;
-                }
-
                 return this._minOccurs;
             }
         }

@@ -70,7 +70,7 @@ namespace SdmxCoreTests.TestInstances
                 {
                     attributeIds[i] = "MA" + i;
                 }
-                return AddAttributes(mutable, 0, 1, true, null, attributeIds);
+                return AddAttributes(mutable, 0, 1, true, new TextFormatMutableCore(), attributeIds);
             }
 
             public static IMetadataStructureDefinitionObject AddAttributes(IMetadataStructureDefinitionObject msd, bool coded, params string[] attributeId)
@@ -115,7 +115,7 @@ namespace SdmxCoreTests.TestInstances
                         }
                         else
                         {
-                            attMutable.MinOccurs = minOccurs;
+                            attMutable.MinOccurs = minOccurs == 0 ? null : minOccurs;
                             attMutable.MaxOccurs = maxOccurs;
                         }
                         l.Add(attMutable);
@@ -138,7 +138,7 @@ namespace SdmxCoreTests.TestInstances
                         if (attParent != null && parentIdToAttributeMap.ContainsKey(attParent))
                         {
                             var att = parentIdToAttributeMap[attParent];
-                            att.MetadataAttributes = attMap[attParent];
+                            att.SetMetadataAttributes(attMap[attParent].ToList());
                         }
                     }
                     mutable.MetadataAttributes = attMap[string.Empty];

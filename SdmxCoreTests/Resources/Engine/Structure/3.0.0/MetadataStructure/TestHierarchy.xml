@@ -13,13 +13,13 @@
 				<com:Name xml:lang="en">TEST</com:Name>
 				<str:MetadataStructureComponents>
 					<str:MetadataAttributeList>
-						<str:MetadataAttribute id="COUNTRY" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=ACY:MSD1(1.1).COUNTRY" maxOccurs="1">
+						<str:MetadataAttribute id="COUNTRY" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=ACY:MSD1(1.1).COUNTRY" minOccurs ="1" maxOccurs="1">
 							<str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SDMX:MSD_CONCEPTS(1.0).COUNTRY</str:ConceptIdentity>
 							<str:LocalRepresentation>
 								<str:Enumeration>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=SDMX:CL_COUNTRY(1.0)</str:Enumeration>
 								<str:EnumerationFormat />
 							</str:LocalRepresentation>
-							<str:MetadataAttribute id="STATE" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=ACY:MSD1(1.1).COUNTRY.STATE" maxOccurs="1">
+							<str:MetadataAttribute id="STATE" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=ACY:MSD1(1.1).COUNTRY.STATE" minOccurs ="1" maxOccurs="1">
 								<str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SDMX:MSD_CONCEPTS(1.0).STATE</str:ConceptIdentity>
 								<str:LocalRepresentation>
 									<str:Enumeration>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=SDMX:CL_STATE(1.0)</str:Enumeration>
@@ -32,13 +32,13 @@
 							<str:LocalRepresentation>
 								<str:TextFormat />
 							</str:LocalRepresentation>
-							<str:MetadataAttribute id="FIRST_NAME" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=ACY:MSD1(1.1).CONTACT.FIRST_NAME" maxOccurs="1">
+							<str:MetadataAttribute id="FIRST_NAME" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=ACY:MSD1(1.1).CONTACT.FIRST_NAME" minOccurs ="1" maxOccurs="1">
 								<str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SDMX:MSD_CONCEPTS(1.0).FIRST_NAME</str:ConceptIdentity>
 								<str:LocalRepresentation>
 									<str:TextFormat />
 								</str:LocalRepresentation>
 							</str:MetadataAttribute>
-							<str:MetadataAttribute id="LAST_NAME" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=ACY:MSD1(1.1).CONTACT.LAST_NAME" maxOccurs="1">
+							<str:MetadataAttribute id="LAST_NAME" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=ACY:MSD1(1.1).CONTACT.LAST_NAME" minOccurs ="1" maxOccurs="1">
 								<str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SDMX:MSD_CONCEPTS(1.0).LAST_NAME</str:ConceptIdentity>
 								<str:LocalRepresentation>
 									<str:TextFormat />
