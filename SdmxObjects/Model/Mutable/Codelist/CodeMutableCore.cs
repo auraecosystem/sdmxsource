@@ -47,7 +47,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         ///     The parent code.
         /// </summary>
         private string _parentCode;
-
+      
         /// <summary>
         ///     Initializes a new instance of the <see cref="CodeMutableCore" /> class.
         /// </summary>
@@ -66,7 +66,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
             : base(objTarget)
         {
             this._parentCode = objTarget.ParentCode;
-        }
+        }      
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CodeMutableCore" /> class.

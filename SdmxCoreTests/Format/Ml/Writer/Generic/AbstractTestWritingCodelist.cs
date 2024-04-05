@@ -32,7 +32,7 @@ namespace SdmxCoreTests.Format.Ml.Writer.Generic
     public abstract class AbstractTestWritingCodelist : AbstractStaxWriterTest
     {
         public AbstractTestWritingCodelist(SdmxSchema version, IStructureWriterEngine writer) 
-            : base(SdmxStructureEnumType.GeographicCodelist, version, writer)
+            : base(SdmxStructureEnumType.CodeList, version, writer)
         {
         }
 
@@ -52,8 +52,14 @@ namespace SdmxCoreTests.Format.Ml.Writer.Generic
         public void TestMultipleMixed()
         {
             AssertWriter(TestGeographicCodelistInstances.GeographicCodelist,
-                TestCodelistInstances.GetSexWithHierarchy()
-                );  //TestCodelistInstances.GetActivityWithDescriptions()
+                TestCodelistInstances.GetSexWithHierarchy(),
+                 TestGeoGridCodelistInstances.GetSingleGeoCode());  //TestCodelistInstances.GetActivityWithDescriptions()
+        }
+
+        [Test]
+        public void TestGeoGridSingleCode()
+        {
+            AssertWriter(TestGeoGridCodelistInstances.GetSingleGeoCode());
         }
     }
 }

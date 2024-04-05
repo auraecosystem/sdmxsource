@@ -291,25 +291,18 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// </summary>
         Code,
 
-        /// <summary>
-        ///     The GeoFeatureSetCode
-        /// </summary>
-        GeoFeatureSetCode,
 
         /// <summary>
         ///     The hierarchical codelist.
         /// </summary>
         HierarchicalCodelist,
 
-        /// <summary>
-        ///   The GeographicCodelist.
-        /// </summary>
-        GeographicCodelist,
 
         /// <summary>
         ///   The GeographicCode.
         /// </summary>
         GeographicCode,
+
 
         /// <summary>
         ///     The hierarchy.
@@ -1038,18 +1031,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         "codelist",
                         "Codelist",
                         "Codelist")
-                    },
-                    {
-                        SdmxStructureEnumType.GeographicCodelist,
-                        new SdmxStructureType(
-                        SdmxStructureEnumType.GeographicCodelist,
-                        typeof(IGeographicCodelistObject),
-                        "codelist",
-                        "Codelist",
-                        "codelist",
-                        "Codelist",
-                        "GeographicCodelist")
-                    },
+                    },          
                     {
                         SdmxStructureEnumType.Code,
                         new SdmxStructureType(
@@ -1058,16 +1040,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         "Code",
                         "Code",
                         SdmxStructureEnumType.CodeList)
-                    },
-                    {
-                        SdmxStructureEnumType.GeoFeatureSetCode,
-                        new SdmxStructureType(
-                        SdmxStructureEnumType.GeoFeatureSetCode,
-                        "codelist",
-                        "Code",
-                        "Code",
-                        SdmxStructureEnumType.GeographicCodelist)
-                    },
+                    },                 
                     {
                         SdmxStructureEnumType.HierarchicalCodelist,
                         new SdmxStructureType(
