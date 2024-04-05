@@ -122,7 +122,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////BUILD FROM V2.1 SCHEMA                 //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
-
+            
         /// <summary>
         ///     Initializes a new instance of the <see cref="MetadataAttributeObjectCore" /> class.
         /// </summary>
@@ -267,13 +267,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <summary>
         ///     Gets the metadata attributes.
         /// </summary>
-        public virtual IList<IMetadataAttributeObject> MetadataAttributes
-        {
-            get
-            {
-                return new List<IMetadataAttributeObject>(this._metadataAttributes);
-            }
-        }
+        public virtual IList<IMetadataAttributeObject> MetadataAttributes => new List<IMetadataAttributeObject>(this._metadataAttributes);
 
         /// <summary>
         ///     Gets the min occurs.

@@ -39,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         /// <summary>
         ///     The _metadata attributes.
         /// </summary>
-        private readonly IList<IMetadataAttributeMutableObject> _metadataAttributes;
+        private IList<IMetadataAttributeMutableObject> _metadataAttributes;
 
         /// <summary>
         ///     The _max occurs.
@@ -113,6 +113,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
             get
             {
                 return this._metadataAttributes;
+            }
+            set
+            {
+                this._metadataAttributes = value;
             }
         }
 

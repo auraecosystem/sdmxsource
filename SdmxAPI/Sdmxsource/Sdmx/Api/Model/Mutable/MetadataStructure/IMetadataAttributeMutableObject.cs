@@ -43,9 +43,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure
         int? MaxOccurs { get; set; }
 
         /// <summary>
-        ///     Gets the metadata attributes.
+        ///     Get or sets the metadata attributes.
         /// </summary>
-        IList<IMetadataAttributeMutableObject> MetadataAttributes { get; }
+        IList<IMetadataAttributeMutableObject> MetadataAttributes { get; set; }
 
         /// <summary>
         ///     Gets or sets the min occurs.
