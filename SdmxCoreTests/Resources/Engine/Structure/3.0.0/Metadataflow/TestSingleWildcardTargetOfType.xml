@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<message:Structure xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/common" xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <message:Header>
+        <message:ID>IREF489401</message:ID>
+        <message:Test>false</message:Test>
+        <message:Prepared>2021-07-22T10:15:45Z</message:Prepared>
+        <message:Sender id="ZZZ"/>
+        <message:Receiver id="not_supplied"/>
+    </message:Header>
+    <message:Structures>
+        <str:Metadataflows>
+            <str:Metadataflow agencyID="ACY" id="MDF" isExternalReference="false" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.Metadataflow=ACY:MDF(1.0.0)" version="1.0.0">
+                <com:Name xml:lang="en">MDF</com:Name>
+                <str:Structure>urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataStructure=ACY:MDF(1.0.0)</str:Structure>
+                <str:Target>urn:sdmx:org.sdmx.infomodel.codelist.Code=*:*(*).*</str:Target>
+            </str:Metadataflow>
+        </str:Metadataflows>
+    </message:Structures>
+</message:Structure>

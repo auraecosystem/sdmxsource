@@ -619,7 +619,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// <inheritdoc/>
         public string GetTargetUrn(bool includeWildcards)
         {
-            string targetUrn = TargetUrn.AbsoluteUri;
+            string targetUrn = TargetUrn?.AbsoluteUri;
 
             if (targetUrn != null)
             {
@@ -1049,15 +1049,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
 
             if (targetStructureEnum == null)
             {
-                throw new ArgumentNullException("targetStructureEnum");
+                targetStructureEnum = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Any);
+                //throw new ArgumentNullException("targetStructureEnum");
             }
 
-            if (!ObjectUtil.ValidCollection(identfiableIds) && !targetStructureEnum.IsMaintainable
-                && targetStructureEnum.EnumType != SdmxStructureEnumType.Any)
-            {
-                throw new ArgumentException(
-                    "Can not create reference, target structure is not maintainable, and no identifiable reference parameters present");
-            }
+            //if (!ObjectUtil.ValidCollection(identfiableIds) && !targetStructureEnum.IsMaintainable
+            //    && targetStructureEnum.EnumType != SdmxStructureEnumType.Any)
+            //{
+            //    throw new ArgumentException(
+            //        "Can not create reference, target structure is not maintainable, and no identifiable reference parameters present");
+            //}
 
             this._targetStructureType = targetStructureEnum;
 

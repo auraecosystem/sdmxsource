@@ -38,6 +38,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
     using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Categorisation;
     using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.CategoryScheme;
     using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Codelist;
+    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Msd;
     using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.OrgScheme;
     using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Provision;
     using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
@@ -151,6 +152,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
                 SdmxStructureEnumType.ConceptScheme,
                 SdmxStructureEnumType.Dsd,
                 SdmxStructureEnumType.Dataflow,
+                SdmxStructureEnumType.MetadataFlow,
                 SdmxStructureEnumType.ProvisionAgreement,
                 SdmxStructureEnumType.CategoryScheme,
                 SdmxStructureEnumType.OrganisationUnitScheme,
@@ -349,7 +351,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
             WriteStructures(writer, "Hierarchies", objects.Hierarchies, StaxHclWriterEngineV3.Instance, additionalLinks);
             WriteStructures(writer, "HierarchyAssociations", objects.HierarchyAssociations, StaxHierarchyAssociationWriterEngineV3.Instance, additionalLinks);
             //        //MetadataConstraints
-            //        WriteStructures(writer, "Metadataflows", objects, SDMX_STRUCTURE_TYPE.METADATA_FLOW, additionalLinks);
+            WriteStructures(writer, "Metadataflows", objects.Metadataflows, StaxMetadataflowWriterEngineV3.Instance, additionalLinks);
             //        WriteStructures(writer, "MetadataProviderSchemes", objects, SDMX_STRUCTURE_TYPE.METADATA_PROVIDER_SCHEME, additionalLinks);
             //        WriteStructures(writer, "MetadataProvisionAgreements", objects, SDMX_STRUCTURE_TYPE.METADATA_PROVISION, additionalLinks);
             WriteStructures(writer, "MetadataStructures", objects.MetadataStructures, StaxMetadataStructureWriterEngineV3.Instance, additionalLinks);
