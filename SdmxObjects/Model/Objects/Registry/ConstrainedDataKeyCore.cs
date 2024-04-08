@@ -41,7 +41,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Util;
-    using YourNamespace;
 
     /// <summary>
     ///     The constrained data key core.

@@ -7,7 +7,7 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
-namespace YourNamespace
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Diff
 {
     public class DiffReport : IDiffReport
     {
@@ -30,17 +30,17 @@ namespace YourNamespace
 
             this.source = source;
             this.target = target;
-            this.diffMap = new Dictionary<ModificationAction, SortedSet<Diff>>();
-            this.propsToIgnore = new HashSet<string>();
+            diffMap = new Dictionary<ModificationAction, SortedSet<Diff>>();
+            propsToIgnore = new HashSet<string>();
 
             foreach (ModificationAction mod in Enum.GetValues(typeof(ModificationAction)))
             {
-                this.diffMap[mod] = new SortedSet<Diff>();
+                diffMap[mod] = new SortedSet<Diff>();
             }
 
             if (!target.AgencyId.Equals(source.AgencyId) || !target.Id.Equals(source.Id))
             {
-                this.originalTarget = target;
+                originalTarget = target;
                 var mutated = target.MutableInstance;
                 mutated.AgencyId = source.AgencyId;
                 mutated.Id = source.Id;
@@ -52,12 +52,12 @@ namespace YourNamespace
         {
             this.source = source;
             this.target = target;
-            this.diffMap = new Dictionary<ModificationAction, SortedSet<Diff>>();
-            this.propsToIgnore = ignoreProps;
+            diffMap = new Dictionary<ModificationAction, SortedSet<Diff>>();
+            propsToIgnore = ignoreProps;
 
             foreach (ModificationAction mod in Enum.GetValues(typeof(ModificationAction)))
             {
-                this.diffMap[mod] = new SortedSet<Diff>();
+                diffMap[mod] = new SortedSet<Diff>();
             }
         }
 
@@ -94,9 +94,9 @@ namespace YourNamespace
             }
             else
             {
-                diffMap.Add(diff.Modification,new SortedSet<Diff> { diff });
+                diffMap.Add(diff.Modification, new SortedSet<Diff> { diff });
             }
-            
+
         }
 
         private string ToString(object val)
@@ -135,9 +135,9 @@ namespace YourNamespace
             return returnSet;
         }
 
-        public IMaintainableObject Source => this.source;
+        public IMaintainableObject Source => source;
 
-        public IMaintainableObject Target => this.target;
-        
+        public IMaintainableObject Target => target;
+
     }
 }

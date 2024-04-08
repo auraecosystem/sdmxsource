@@ -23,10 +23,8 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure
 {
-    using Io.Sdmx.Api.Sdmx.Model.Mutable.Metadatastructure;
     #region Using directives
 
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
