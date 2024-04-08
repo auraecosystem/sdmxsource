@@ -41,7 +41,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Extensions;
-    using YourNamespace;
 
     /// <summary>
     ///     The concept core.
