@@ -26,7 +26,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
     /// <summary>
     ///     Represents an SDMX Data Provider
     /// </summary>
-    public interface IMetadataProvider : IOrganisation, IConstrainableObject
+    public interface IMetadataProvider : IOrganisation
     {
         /// <summary>
         ///     Gets the maintainable parent.

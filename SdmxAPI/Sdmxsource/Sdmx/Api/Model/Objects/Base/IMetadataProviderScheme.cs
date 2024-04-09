@@ -39,6 +39,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         ///     are not reflected in the instance of the IMaintainableObject.
         /// </summary>
         /// <value> </value>
-      //  new IDataProviderSchemeMutableObject MutableInstance { get; }
+        new IMetadataProviderSchemeMutable MutableInstance { get; }
     }
 }

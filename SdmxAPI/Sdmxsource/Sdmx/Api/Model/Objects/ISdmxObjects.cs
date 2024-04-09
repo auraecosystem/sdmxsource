@@ -231,6 +231,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         ISet<IHierarchicalCodelistObject> HierarchicalCodelists { get; }
 
         /// <summary>
+        ///     Gets all the metadataProviderSchemes in this container, returns an empty set if no codelists exist
+        /// </summary>
+        ISet<IMetadataProviderScheme> MetadataProviderSchemes { get; }
+
+        /// <summary>
         ///     Gets a new, read-only identifier for this objects container
         /// </summary>
         string Id { get; }

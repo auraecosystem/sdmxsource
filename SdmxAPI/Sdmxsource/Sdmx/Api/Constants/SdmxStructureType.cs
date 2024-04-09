@@ -1008,17 +1008,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         SdmxStructureEnumType.MetadataProviderScheme,
                         typeof(IMetadataProviderScheme),//TODO: add interface
                         "base",
-                        "MetadataProviderscheme",
+                        "MetadataProviderScheme",
                         "Metadata Provider Scheme")
                     },
                     {
                         SdmxStructureEnumType.MetadataProvider,
                         new SdmxStructureType(
                         SdmxStructureEnumType.MetadataProvider,
-                        typeof(IMetadataProvider),
                         "base",
                         "MetadataProvider",
-                        "Metadata Provider")
+                        "Metadata Provider",
+                        SdmxStructureEnumType.MetadataProviderScheme)
                     },
                     {
                         // CODELIST        

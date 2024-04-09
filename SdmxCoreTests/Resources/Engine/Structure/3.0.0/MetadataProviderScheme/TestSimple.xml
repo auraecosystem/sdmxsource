@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<message:Structure xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xml="http://www.w3.org/XML/1998/namespace" xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message" xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/common">
+  <message:Header>
+    <message:ID>IREF633701</message:ID>
+    <message:Test>false</message:Test>
+    <message:Prepared>2024-04-09T14:49:30Z</message:Prepared>
+    <message:Sender id="ZZZ" />
+    <message:Receiver id="not_supplied" />
+  </message:Header>
+  <message:Structures>
+    <str:MetadataProviderSchemes>
+      <str:MetadataProviderScheme id="METADATA_PROVIDERS" urn="urn:sdmx:org.sdmx.infomodel.base.MetadataProviderScheme=EXAMPLE:METADATA_PROVIDERS(1.0)" agencyID="EXAMPLE" isExternalReference="false">
+        <com:Name xml:lang="en">Test metadata providers</com:Name>
+        <str:MetadataProvider id="TEST1" urn="urn:sdmx:org.sdmx.infomodel.base.MetadataProvider=EXAMPLE:METADATA_PROVIDERS(1.0).TEST1">
+          <com:Name xml:lang="en">Test provider</com:Name>
+        </str:MetadataProvider>
+      </str:MetadataProviderScheme>
+    </str:MetadataProviderSchemes>
+  </message:Structures>
+</message:Structure>
