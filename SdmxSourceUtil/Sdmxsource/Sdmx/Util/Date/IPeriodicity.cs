@@ -80,6 +80,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         ///     The result of adding period to the specified <paramref name="dateTime" />
         /// </returns>
         DateTime AddPeriod(DateTime dateTime);
+        /// <summary>
+        ///     Add period to the specified <paramref name="dateTime" /> and returns the result.
+        /// </summary>
+        /// <param name="dateTime">
+        ///     The date time.
+        /// </param>
+        /// <returns>
+        ///     The result of adding period to the specified <paramref name="dateTime" />
+        /// </returns>
+        DateTimeOffset AddPeriod(DateTimeOffset dateTime);
 
         /// <summary>
         ///     Convert an SDMX Time Period type to a System.DateTime object
@@ -157,5 +167,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <param name="dateDuration">Duration of the date.</param>
         /// <returns>A <see cref="System.String" /> that represents this instance.</returns>
         string ToString(DateTimeOffsetDuration dateDuration);
+
+        /// <summary>
+        /// Returns the begining of a period according to SDMX rules
+        /// e.g. for 2006-01-15 and monthly periodicity it returns 2016-02, for annual 2007 and for quarterly 2006-Q2.
+        /// </summary>
+        /// <param name="startPeriod"></param>
+        /// <returns>The normalized start period</returns>
+        DateTimeOffset EnsureBeginingOfPeriod(DateTimeOffset startPeriod);
     }
 }

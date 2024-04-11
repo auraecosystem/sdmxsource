@@ -37,6 +37,13 @@ namespace SdmxSourceUtilTests
     [TestFixture]
     public class TestDateUtil
     {
+        private const int Q1 = 1;
+        private const int Q2 = Q1+3;
+        private const int Q3 = Q2 + 3;
+        private const int Q4 = Q3 + 3;
+        private const int S1 = 1;
+        private const int S2 = S1 + 6;
+
         /// <summary>
         /// Test the <see cref="DateUtil.GetTimeFormatOfDate"/>
         /// </summary>
@@ -780,5 +787,45 @@ namespace SdmxSourceUtilTests
             var resultDateString = DateUtil.FormatDate(givenDate.Date, frequencyToTest);
             Assert.AreEqual(expectedPeriod, resultDateString);
         }
+        [TestCase(2001, 10, 1, TimeFormatEnumType.Year, 2002, 1, 1)]
+        [TestCase(2001, 10, 1, TimeFormatEnumType.Date, 2001, 10, 1)]
+        [TestCase(2001, 10, 1, TimeFormatEnumType.Month, 2001, 10, 1)]
+        [TestCase(2001, 10, 1, TimeFormatEnumType.QuarterOfYear, 2001, Q4, 1)]
+        [TestCase(2001, 10, 5, TimeFormatEnumType.Month, 2001, 11, 1)]
+        [TestCase(2001, 10, 5, TimeFormatEnumType.ReportingMonth, 2001, 11, 1)]
+        [TestCase(2001, 1, 4, TimeFormatEnumType.HalfOfYear, 2001,S2, 1)]
+        [TestCase(2001, 1, 4, TimeFormatEnumType.QuarterOfYear, 2001, Q2, 1)]
+        [TestCase(2001, 1, 4, TimeFormatEnumType.Year, 2002, 1, 1)]
+        [TestCase(2002, 1, 1, TimeFormatEnumType.Year, 2002, 1, 1)]
+
+        public void EnsureStartTimeIsConverted(int year, int month, int dayOfMonth, TimeFormatEnumType frequencyToTest, int expectedYear, int expectedMonth, int expectedDayOfMonth)
+        {
+            var givenDate = new DateTimeOffset(year, month, dayOfMonth, 0, 0, 0, TimeSpan.Zero);
+            var actual = PeriodicityFactory.Create(frequencyToTest).EnsureBeginingOfPeriod(givenDate);
+            Assert.AreEqual(actual.Year, expectedYear);
+            Assert.AreEqual(actual.Month, expectedMonth);
+            Assert.AreEqual(actual.Day, expectedDayOfMonth);
+        }
+        [TestCase(2002, 10, 1, TimeFormatEnumType.Year, 2003, 10, 1)]
+        [TestCase(2001, 10, 1, TimeFormatEnumType.Date, 2001, 10, 2)]
+        [TestCase(2001, 10, 1, TimeFormatEnumType.Month, 2001, 11, 1)]
+        [TestCase(2001, 10, 1, TimeFormatEnumType.QuarterOfYear, 2002, Q1, 1)]
+        [TestCase(2001, 10, 5, TimeFormatEnumType.Month, 2001, 11, 5)]
+        [TestCase(2001, 10, 5, TimeFormatEnumType.ReportingMonth, 2001, 11, 5)]
+        [TestCase(2001, 1, 4, TimeFormatEnumType.HalfOfYear, 2001,S2, 4)]
+        [TestCase(2001, 1, 4, TimeFormatEnumType.QuarterOfYear, 2001, Q2, 4)]
+        [TestCase(2001, 1, 4, TimeFormatEnumType.Year, 2002, 1, 4)]
+        [TestCase(2002, 1, 1, TimeFormatEnumType.Year, 2003, 1, 1)]
+        public void ShouldAddPeriod(int year, int month, int dayOfMonth, TimeFormatEnumType frequencyToTest, int expectedYear, int expectedMonth, int expectedDayOfMonth)
+        {
+
+            var givenDate = new DateTimeOffset(year, month, dayOfMonth, 0, 0, 0, TimeSpan.Zero);
+            var actual = PeriodicityFactory.Create(frequencyToTest).AddPeriod(givenDate);
+            Assert.AreEqual(actual.Year, expectedYear);
+            Assert.AreEqual(actual.Month, expectedMonth);
+            Assert.AreEqual(actual.Day, expectedDayOfMonth);
+        }
+
+
     }
 }

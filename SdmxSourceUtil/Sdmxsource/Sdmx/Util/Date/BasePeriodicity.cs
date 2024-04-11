@@ -78,6 +78,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             }
         }
 
+        public abstract byte MonthsPerPeriod
+        {
+            get;
+        }
+
+
         /// <summary>
         ///     Convert an SDMX Time Period type to a System.DateTime object
         /// </summary>
@@ -180,6 +186,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
 
             throw new SdmxNotImplementedException("Periodicity is not a Time Range, the duration must match the time formats duration");
         }
+        /// <inheritdoc/>
+        public virtual DateTimeOffset AddPeriod(DateTimeOffset dateTime)
+        {
+            return dateTime.AddMonths(MonthsPerPeriod);
+        }
 
         /// <summary>
         /// Ensure the <paramref name="time"/> falls at the start of the (next) year
@@ -206,10 +217,33 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             if (time.Day > 1)
             {
+                time = time.AddDays(-(time.Day - 1));
                 time = time.AddMonths(month);
             }
 
             return time;
+        }
+
+        public virtual DateTimeOffset EnsureBeginingOfPeriod(DateTimeOffset startPeriod)
+        {
+            if (MonthsPerPeriod == 0)
+            {
+                return startPeriod;
+            }
+
+            var beginingOfMonth = EnsureBeginingOfMonth(startPeriod, 1);
+
+            int numberOfPeriods = 12 / MonthsPerPeriod;
+            int period = ((beginingOfMonth.Month - 1) / MonthsPerPeriod) + 1;
+            period += ((beginingOfMonth.Month - 1) % MonthsPerPeriod) > 0 ? 1 : 0;
+            
+            if (period >  numberOfPeriods)
+            {
+                return new DateTimeOffset(beginingOfMonth.Year + 1, 1, 1, 0, 0, 0, TimeSpan.Zero);
+            }
+
+            int startPeriodMonth = period * MonthsPerPeriod - (MonthsPerPeriod - 1);
+            return new DateTimeOffset(beginingOfMonth.Year, startPeriodMonth, 1, 0,0,0, TimeSpan.Zero);
         }
     }
 }

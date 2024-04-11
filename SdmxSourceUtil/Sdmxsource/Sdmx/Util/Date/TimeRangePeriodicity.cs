@@ -202,5 +202,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
 
             return string.Format(CultureInfo.InvariantCulture, "{0:" + Hourly.SdmxDateTimeFormatOffset + "}/{1}", dateDuration.Date, dateDuration.Duration);
         }
+
+        public DateTimeOffset EnsureBeginingOfPeriod(DateTimeOffset startPeriod)
+        {
+            return startPeriod;
+        }
+
+        public DateTimeOffset AddPeriod(DateTimeOffset dateTime)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
