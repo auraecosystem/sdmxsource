@@ -31,6 +31,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
     using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.CategoryScheme;
     using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint;
     using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Hcl;
+    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Metadata;
     using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.OrgScheme;
     using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Provision;
     using Io.Sdmx.Utils.Core.Xml;
@@ -148,7 +149,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
                 case SdmxStructureEnumType.Dataflow:
                 case SdmxStructureEnumType.Dsd:
                 case SdmxStructureEnumType.CodeList:
-                case SdmxStructureEnumType.ConceptScheme:
+                case SdmxStructureEnumType.ConceptScheme:               
                 //TODO SDMXCORE remove when implemented, source engine skips them              
                 case SdmxStructureEnumType.DataConstraint:
                     //Already read from StructuresParsingEngine
@@ -166,6 +167,12 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
                 //		case CONTENT_CONSTRAINT:
                 //			ProcessConstraint(reader, objects);
                 //			break;
+                case SdmxStructureEnumType.MetadataFlow:
+                    foreach (IMaintainableObject maint in StaxMetadataflowReaderEngineV3.Instance.ProcessSDMX(reader))
+                    {
+                        AddIdentifiable(objects, structureType, maint);
+                    }
+                    break;
                 case SdmxStructureEnumType.ProvisionAgreement:
                     foreach (IMaintainableObject maint in StaxProvisionReaderEngineV3.Instance.ProcessSDMX(reader))
                     {
@@ -224,6 +231,12 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
                     break;
                 case SdmxStructureEnumType.HierarchyAssociation:
                     foreach (IMaintainableObject maint in StaxHierarchyAssociationReaderEngineV3.Instance.ProcessSDMX(reader))
+                    {
+                        AddIdentifiable(objects, structureType, maint);
+                    }
+                    break;
+                case SdmxStructureEnumType.Msd:
+                    foreach (IMaintainableObject maint in StaxMSDReaderEngineV3.Instance.ProcessSDMX(reader))
                     {
                         AddIdentifiable(objects, structureType, maint);
                     }

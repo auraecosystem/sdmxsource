@@ -24,19 +24,18 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
 {
     using System;
-
+    using Io.Sdmx.Im.Mutable.Metadatastructure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure;
 
     /// <summary>
     ///     The metadataflow mutable core.
     /// </summary>
     [Serializable]
-    public class MetadataflowMutableCore : MaintainableMutableCore<IMetadataFlow>, IMetadataFlowMutableObject
+    public class MetadataflowMutableCore : MetadataTargetIdentifierMutable, IMetadataFlowMutableObject  
     {
         /// <summary>
         ///     The metadata structure ref.

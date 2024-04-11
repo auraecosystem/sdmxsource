@@ -121,13 +121,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
             SdmxStructureType targetStructureEnum = UrnUtil.GetIdentifiableType(urnvalue);
             UrnUtil.ValidateURN(urnvalue, targetStructureEnum);
             string[] components = UrnUtil.GetUrnComponents(urnvalue);
-            this._agencyId = components[0];
-            this._maintainableId = components[1];
-            this._version = UrnUtil.GetVersionFromUrn(urnvalue);
-            if (string.IsNullOrEmpty(this._version))
-            {
-                this._version = MaintainableObject.DefaultVersion;
-            }
+            this._agencyId = components[0].Length == 0 || components[0].Equals("*") ? null : components[0];         
+            this._maintainableId = components[1].Length == 0 || components[1].Equals("*") ? null : components[1];
+            var tempVersion = UrnUtil.GetVersionFromUrn(urnvalue);
+            this._version = tempVersion != null && (tempVersion.Length == 0 || tempVersion.Equals("*")) ? null : tempVersion;   
+            //if (string.IsNullOrEmpty(this._version))
+            //{
+            //    this._version = MaintainableObject.DefaultVersion;
+            //}
 
             this._targetStructureType = targetStructureEnum;
 
@@ -146,6 +147,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
                         this._structureEnumType = targetStructureEnum;
                         break;
                     }
+                }
+                if (this._childReference.Id.Length == 0 || this._childReference.Id.Equals("*"))
+                {
+                    this._childReference = null;
                 }
             }
             else
@@ -619,7 +624,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// <inheritdoc/>
         public string GetTargetUrn(bool includeWildcards)
         {
-            string targetUrn = TargetUrn.AbsoluteUri;
+            string targetUrn = TargetUrn?.AbsoluteUri;
 
             if (targetUrn != null)
             {
@@ -1049,15 +1054,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
 
             if (targetStructureEnum == null)
             {
-                throw new ArgumentNullException("targetStructureEnum");
+                targetStructureEnum = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Any);
+                //throw new ArgumentNullException("targetStructureEnum");
             }
 
-            if (!ObjectUtil.ValidCollection(identfiableIds) && !targetStructureEnum.IsMaintainable
-                && targetStructureEnum.EnumType != SdmxStructureEnumType.Any)
-            {
-                throw new ArgumentException(
-                    "Can not create reference, target structure is not maintainable, and no identifiable reference parameters present");
-            }
+            //if (!ObjectUtil.ValidCollection(identfiableIds) && !targetStructureEnum.IsMaintainable
+            //    && targetStructureEnum.EnumType != SdmxStructureEnumType.Any)
+            //{
+            //    throw new ArgumentException(
+            //        "Can not create reference, target structure is not maintainable, and no identifiable reference parameters present");
+            //}
 
             this._targetStructureType = targetStructureEnum;
 

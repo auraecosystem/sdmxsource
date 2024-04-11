@@ -24,7 +24,9 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
 {
     using System;
-
+    using System.Collections.Generic;
+    using System.Collections.ObjectModel;
+    using System.Linq;
     using log4net;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
@@ -32,6 +34,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Diff;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
@@ -60,6 +63,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// </summary>
         private readonly ICrossReference _metadataStructureRef;
 
+        private IList<IStructureReference> _targets = new List<IStructureReference>();
+
         /// <summary>
         ///     Initializes a new instance of the <see cref="MetadataflowObjectCore" /> class.
         /// </summary>
@@ -75,10 +80,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                 this._metadataStructureRef = new CrossReferenceImpl(this, itemMutableObject.MetadataStructureRef);
             }
 
+            if(itemMutableObject.Targets != null)
+            {
+                foreach (IStructureReference target in itemMutableObject.Targets) 
+                { 
+                    this._targets.Add(target);
+                }
+
+                if (_targets.Any())
+                {
+                    _targets = new ReadOnlyCollection<IStructureReference>(this._targets);
+                }
+            }
+
             if (Log.IsDebugEnabled)
             {
                 Log.Debug("IMetadataFlow Built " + this.Urn);
             }
+        
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -218,6 +237,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             }
         }
 
+        public IList<IStructureReference> Targets => _targets;
+
         /// <summary>
         ///     The deep equals.
         /// </summary>
@@ -235,7 +256,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             {
                 var that = (IMetadataFlow)sdmxObject;
                 var retValue = true;
-                if (!this.Equivalent(this._metadataStructureRef, that.MetadataStructureRef,diffReport))
+                if (!this.Equivalent(this._metadataStructureRef, that.MetadataStructureRef, diffReport))
+                {
+                    retValue = false;
+                }            
+
+                if(!EquivalentCollection(this, this.Targets, that.Targets, "Target", diffReport))
                 {
                     retValue = false;
                 }
@@ -245,7 +271,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
 
             return false;
         }
-
+   
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////GETTERS                                 //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -276,7 +302,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////DEEP EQUALS                             //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
-
+       
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////

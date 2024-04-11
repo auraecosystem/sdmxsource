@@ -1284,7 +1284,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             var conceptSchemes = new Dictionary<string, IConceptSchemeObject>();
 
-            foreach (var metadataAttribute in msd.GetMetadataAttributes())
+            foreach (var metadataAttribute in msd.MetadataAttributes)
             {
                 var metaAttributeId = metadataAttribute.GetFullIdPath(false);
 

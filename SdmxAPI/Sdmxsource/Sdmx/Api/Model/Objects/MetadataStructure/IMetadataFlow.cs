@@ -36,7 +36,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure
     /// <summary>
     ///     The MetadataFlow interface.
     /// </summary>
-    public interface IMetadataFlow : IStructureUsage
+    public interface IMetadataFlow : IStructureUsage, IMetadataTargetIdentifier
     {
         /// <summary>
         ///     Gets the metadata structure ref.

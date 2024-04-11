@@ -87,7 +87,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SdmxCoreTests", "SdmxCoreTe
 		{206D467D-2C89-4FA4-826E-CEFDE000A334} = {206D467D-2C89-4FA4-826E-CEFDE000A334}
 	EndProjectSection
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestUtils", "TestUtils\TestUtils.csproj", "{9A62AEF4-96DB-4ADA-98F2-D3A234307C8A}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TestUtils", "TestUtils\TestUtils.csproj", "{9A62AEF4-96DB-4ADA-98F2-D3A234307C8A}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

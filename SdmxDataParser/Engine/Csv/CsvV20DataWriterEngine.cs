@@ -516,7 +516,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             if (_currentMsdObject != null)
             {
                 _metadataAttributes = new List<string>();
-                foreach (var metadataAttribute in _currentMsdObject.GetMetadataAttributes())
+                foreach (var metadataAttribute in _currentMsdObject.MetadataAttributes)
                 {
                     var hierarchicalId = metadataAttribute.GetFullIdPath(false);
                     _metadataAttributes.Add(hierarchicalId);

@@ -38,7 +38,6 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-using YourNamespace;
 
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 {

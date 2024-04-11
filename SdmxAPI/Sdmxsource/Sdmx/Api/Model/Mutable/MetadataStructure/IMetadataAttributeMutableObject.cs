@@ -35,7 +35,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure
     /// <summary>
     ///     The MetadataAttributeMutableObject interface.
     /// </summary>
-    public interface IMetadataAttributeMutableObject : IComponentMutableObject
+    public interface IMetadataAttributeMutableObject : IComponentMutableObject, IMetadataAttributeContainerMutable
     {
         /// <summary>
         ///     Gets or sets the max occurs.
@@ -43,7 +43,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure
         int? MaxOccurs { get; set; }
 
         /// <summary>
-        ///     Gets the metadata attributes.
+        ///     Get or sets the metadata attributes.
         /// </summary>
         IList<IMetadataAttributeMutableObject> MetadataAttributes { get; }
 
