@@ -106,6 +106,9 @@
     <None Update="Resources\Engine\Structure\3.0.0\Hierarchy\TestHierarchy.xml">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <None Update="Resources\Engine\Structure\3.0.0\MetadataProviderScheme\TestSimple.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Resources\Engine\Structure\3.0.0\MetadataStructure\TestCodedAttributes.xml">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
@@ -241,6 +244,10 @@
     <None Include="Resources\Engine\Structure\SdmxJsonV2\DataStructure\TestSeriesAttributes.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Resources\Engine\Structure\3.0.0\MetadataProviderScheme\" />
   </ItemGroup>
 
 </Project>

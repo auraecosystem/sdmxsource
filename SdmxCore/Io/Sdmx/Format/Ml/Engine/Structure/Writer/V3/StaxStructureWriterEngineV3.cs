@@ -58,6 +58,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
     using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Constraint;
     using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Hcl;
     using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Metadata;
+    using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.OrgScheme;
 
     public class StaxStructureWriterEngineV3 : AbstractStructureWriterEngine, IStructureWriterEngine, IFusionSingleton
     {
@@ -162,7 +163,8 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
                 SdmxStructureEnumType.DataConsumerScheme,           
                 SdmxStructureEnumType.HierarchyV30,
                 SdmxStructureEnumType.HierarchyAssociation,
-                SdmxStructureEnumType.Msd
+                SdmxStructureEnumType.Msd,
+                SdmxStructureEnumType.MetadataProviderScheme
 
             }.Select(e => SdmxStructureType.GetFromEnum(e)).ToList();
 
@@ -352,7 +354,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
             WriteStructures(writer, "HierarchyAssociations", objects.HierarchyAssociations, StaxHierarchyAssociationWriterEngineV3.Instance, additionalLinks);
             //        //MetadataConstraints
             WriteStructures(writer, "Metadataflows", objects.Metadataflows, StaxMetadataflowWriterEngineV3.Instance, additionalLinks);
-            //        WriteStructures(writer, "MetadataProviderSchemes", objects, SDMX_STRUCTURE_TYPE.METADATA_PROVIDER_SCHEME, additionalLinks);
+            WriteStructures(writer, "MetadataProviderSchemes", objects.MetadataProviderSchemes, StaxMetadataProviderSchemeWriterEngineV3.Instance, additionalLinks);
             //        WriteStructures(writer, "MetadataProvisionAgreements", objects, SDMX_STRUCTURE_TYPE.METADATA_PROVISION, additionalLinks);
             WriteStructures(writer, "MetadataStructures", objects.MetadataStructures, StaxMetadataStructureWriterEngineV3.Instance, additionalLinks);
             //        WriteStructures(writer, "NamePersonalisationSchemes", objects, SDMX_STRUCTURE_TYPE.VTL_NAME_PERSONALISATION_SCHEME, additionalLinks);

@@ -186,6 +186,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         private readonly ISet<IHierarchyAssociation> _hierarchyAssociations;
 
         /// <summary>
+        /// The _metadataProviderSchemes
+        /// </summary>
+        private readonly ISet<IMetadataProviderScheme> _metadataProviderSchemes;
+
+        /// <summary>
         ///     The _action.
         /// </summary>
         private DatasetAction _action; // If Header is not available
@@ -226,6 +231,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             this._subscriptions = new HashSet<ISubscriptionObject>();
             this._hierarchies = new HashSet<IHierarchyV30>();
             this._hierarchyAssociations = new HashSet<IHierarchyAssociation>();
+            this._metadataProviderSchemes = new HashSet<IMetadataProviderScheme>();
         }
 
         /// <summary>
@@ -454,6 +460,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             get
             {
                 return new RetrunSetCreator<IGeoGridCodelistObject>().CreateReturnSet(this._geoGridCodelists);
+            }
+        }
+
+        /// <summary>
+        ///    Gets the GeoGridCodelists
+        /// </summary>
+        public ISet<IMetadataProviderScheme> MetadataProviderSchemes
+        {
+            get
+            {
+                return new RetrunSetCreator<IMetadataProviderScheme>().CreateReturnSet(this._metadataProviderSchemes);
             }
         }
 
@@ -804,6 +821,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             }
         }
 
+
+
         /// <summary>
         ///     Gets the mutable objects.
         /// </summary>
@@ -1051,6 +1070,21 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             {
                 this._geoGridCodelists.Remove(geoGridcodelist);
                 this._geoGridCodelists.Add(geoGridcodelist);
+            }
+        }
+
+        /// <summary>
+        /// Add a metadata Provider Scheme.
+        /// </summary>
+        /// <param name="metadataProviderScheme">
+        ///     The agencyScheme.
+        /// </param>
+        public void AddMetadataProviderScheme(IMetadataProviderScheme metadataProviderScheme)
+        {
+            if (metadataProviderScheme != null)
+            {
+                this._metadataProviderSchemes.Remove(metadataProviderScheme);
+                this._metadataProviderSchemes.Add(metadataProviderScheme);
             }
         }
 
@@ -1347,6 +1381,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             if (subscriptionObject != null)
             {
                 this.AddSubscription(subscriptionObject);
+                return;
+            }
+
+            var metadataProviderScheme = identifiableObject as IMetadataProviderScheme;
+            if (metadataProviderScheme != null)
+            {
+                this.AddMetadataProviderScheme(metadataProviderScheme);
                 return;
             }
 
@@ -2035,6 +2076,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             AddAgencyMaintainedStructuresToSet(returnSet, agency, this._subscriptions);
             AddAgencyMaintainedStructuresToSet(returnSet, agency, this._hierarchies);
             AddAgencyMaintainedStructuresToSet(returnSet, agency, this._hierarchyAssociations);
+            AddAgencyMaintainedStructuresToSet(returnSet, agency, this._metadataProviderSchemes);
             return returnSet;
         }
 
@@ -2204,8 +2246,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                         returnSet.AddAll(this._hierarchyAssociations);
                         break;
                     }
-                case SdmxStructureEnumType.ValueList:
+
                 case SdmxStructureEnumType.MetadataProviderScheme:
+                    {
+                        returnSet.AddAll(this._metadataProviderSchemes);
+                        break;
+                    }
+                case SdmxStructureEnumType.ValueList:
+                
                 case SdmxStructureEnumType.MetadataProvider:
                 case SdmxStructureEnumType.MetadataProvisionAgreement:
                 case SdmxStructureEnumType.StructureMapV30:
@@ -2586,6 +2634,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             this._subscriptions.UnionWith(sdmxObjects.Subscriptions);
             this._hierarchyAssociations.UnionWith(sdmxObjects.HierarchyAssociations);
             this._hierarchies.UnionWith(sdmxObjects.Hierarchies);
+            this._metadataProviderSchemes.UnionWith(sdmxObjects.MetadataProviderSchemes);
         }
 
         /// <summary>

@@ -40,6 +40,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         ///     The structure type.
         /// </summary>
         private SdmxStructureType _structureType;
+        private IMutableObject _parent;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MutableCore" /> class.
@@ -66,6 +67,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             }
 
             this._structureType = createdFrom.StructureType;
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MutableCore" /> class.
+        /// </summary>
+        /// <param name="createdFrom"></param>
+        /// <param name="parent"></param>
+        protected MutableCore(ISdmxObject createdFrom, IMutableObject parent)
+        {
+            this._structureType = createdFrom.StructureType;
+            this._parent = parent;
         }
 
         /// <summary>
