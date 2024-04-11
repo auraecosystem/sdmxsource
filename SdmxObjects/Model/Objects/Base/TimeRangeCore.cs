@@ -24,7 +24,7 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
     using System;
-
+    using System.Text;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -293,6 +293,40 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 }
             }
         }
+
+        /// <inheritdoc/>
+        public override string ToString()
+        {
+            StringBuilder result = new StringBuilder();
+            if (StartInclusive)
+            {
+                result.Append("[");
+                result.Append(this._startDate?.DateInSdmxFormat ?? "-inf");
+                result.Append("]");
+            }
+            else
+            {
+                result.Append("(");
+                result.Append(this._startDate?.DateInSdmxFormat ?? "-inf");
+                result.Append(")");
+            }
+
+            if (EndInclusive)
+            {
+                result.Append("[");
+                result.Append(this._endDate?.DateInSdmxFormat ?? "+inf");
+                result.Append("]");
+            }
+            else
+            {
+                result.Append("(");
+                result.Append(this._endDate?.DateInSdmxFormat ?? "+inf");
+                result.Append(")");
+            }
+
+            return result.ToString();
+        }
+
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////VALIDATE                 //////////////////////////////////////////////////

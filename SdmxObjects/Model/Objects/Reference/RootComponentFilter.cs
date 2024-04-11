@@ -29,7 +29,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     using System.Linq;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     /// Implements/extends the <see cref="ComponentFilter"/> to represent the root class for the filters of a component.
@@ -105,6 +110,67 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             return results;
         }
 
+        public override IList<ITimeRange> GetTimeRange()
+        {
+            // TODO temporary fix, Data Query API needs to be unified and simplified
+            if (!IsTimeRange)
+            {
+                throw new InvalidOperationException(nameof(GetTimeRangeValues) + " can only be used on a time range component");
+            }
+            var results = new List<ITimeRangeMutableObject>();
+            ITimeRangeMutableObject mutable = null;
+            foreach(var innerFilter in InnerFilters)
+            {
+                string currentValue = innerFilter.Values.SingleOrDefault();
+                if (currentValue == null) 
+                {
+                    throw new SdmxSemmanticException("Time range can only have one value for start/end period.");
+                }
+
+                RESTQueryOperatorEnumType timeOperator = innerFilter.OperatorType?.EnumType ?? RESTQueryOperatorEnumType.Equals;
+                bool isInclusive = timeOperator.IsOneOf(RESTQueryOperatorEnumType.LessThanOrEqualTo, RESTQueryOperatorEnumType.GreaterThanOrEqualTo, RESTQueryOperatorEnumType.Equals);
+                if (!innerFilter.LogicalOperator.HasValue || innerFilter.LogicalOperator.Value == 1) // First or Or
+                {
+                    mutable = new TimeRangeMutableCore();
+                    PopulateTimeRangeInfo(mutable, currentValue, timeOperator, isInclusive);
+                    results.Add(mutable);
+                }
+                else if (mutable != null && innerFilter.LogicalOperator.HasValue && innerFilter.LogicalOperator.Value == 0) // And
+                {
+                    PopulateTimeRangeInfo(mutable, currentValue, timeOperator, isInclusive);
+                    mutable = null;
+                }
+            }
+
+
+            return results.Select(t => t.CreateImmutableInstance(null)).ToArray();
+
+        }
+
+        private static void PopulateTimeRangeInfo(ITimeRangeMutableObject mutable, string currentValue, RESTQueryOperatorEnumType timeOperator, bool isInclusive)
+        {
+            switch (timeOperator)
+            {
+                case RESTQueryOperatorEnumType.LessThan:
+                case RESTQueryOperatorEnumType.LessThanOrEqualTo:
+                    mutable.EndDate = new SdmxDateCore(currentValue);
+                    mutable.IsEndInclusive = isInclusive;
+                    mutable.IsRange = true;
+                    break;
+                case RESTQueryOperatorEnumType.GreaterThan:
+                case RESTQueryOperatorEnumType.GreaterThanOrEqualTo:
+                    mutable.StartDate = new SdmxDateCore(currentValue);
+                    mutable.IsStartInclusive = isInclusive;
+                    mutable.IsRange = true;
+                    break;
+                case RESTQueryOperatorEnumType.Equals:
+                    mutable.StartDate = new SdmxDateCore(currentValue);
+                    mutable.IsStartInclusive = isInclusive;
+                    mutable.IsRange = false;
+                    break;
+            }
+        }
+
         private class InnerComponentFilter : ComponentFilter
         {
             /// <summary>
@@ -155,6 +221,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             public void SetParent(ComponentFilter rootFilter)
             {
                 Parent = rootFilter;
+            }
+
+            public override IList<ITimeRange> GetTimeRange()
+            {
+                return Parent.GetTimeRange();
             }
         }
 
