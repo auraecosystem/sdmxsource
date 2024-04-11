@@ -1,5 +1,11 @@
 # Changelog
 
+## sdmxsource.net v9.11.0 (2024-04-17)
+
+### Details v9.11.0
+
+There are no changes between previous release 9.10.0 and 9.11.0. This release was only made in order to align SdmxSource version with public release 9.11.0 version.
+
 ## sdmxsource.net v9.10.0 (2024-04-01)
 
 ### Details v9.10.0
