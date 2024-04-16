@@ -1469,7 +1469,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         SdmxStructureEnumType.MetadataProvisionAgreement,
                         new SdmxStructureType(
                         SdmxStructureEnumType.MetadataProvisionAgreement,
-                        typeof(IProvisionAgreementObject),//TODO: add interface
+                        typeof(IMetadataProvisionAgreement),//TODO: add interface
                         "registry",
                         "MetadataProvisionAgreement",
                         "Metadata Provision Agreement")

@@ -35,7 +35,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
     ///     The metadataflow mutable core.
     /// </summary>
     [Serializable]
-    public class MetadataflowMutableCore : MetadataTargetIdentifierMutable, IMetadataFlowMutableObject  
+    public class MetadataflowMutableCore : MetadataTargetIdentifierMutable<IMetadataFlow>, IMetadataFlowMutableObject  
     {
         /// <summary>
         ///     The metadata structure ref.
