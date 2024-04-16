@@ -170,7 +170,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         /// <remarks>This is needed for matching the output of <c>SdmxSource.Java</c>.</remarks>
         private static IDataStructureObject AddDefaultTimeDimensionTextFormat(IDataStructureObject buildFrom)
         {
-            if (buildFrom.TimeDimension == null)
+            if (buildFrom.TimeDimension == null || buildFrom.TimeDimension?.Representation?.TextFormat?.TextType != null)
             {
                 return buildFrom;
             }
