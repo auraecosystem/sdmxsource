@@ -55,7 +55,6 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
     using Org.Sdmxsource.Util;
-    using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Metadata;
     using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Constraint;
     using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Hcl;
     using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Metadata;
@@ -165,8 +164,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
                 SdmxStructureEnumType.HierarchyV30,
                 SdmxStructureEnumType.HierarchyAssociation,
                 SdmxStructureEnumType.Msd,
-                SdmxStructureEnumType.MetadataProviderScheme,
-                SdmxStructureEnumType.MetadataProvisionAgreement,
+                SdmxStructureEnumType.MetadataProviderScheme
 
             }.Select(e => SdmxStructureType.GetFromEnum(e)).ToList();
 
@@ -357,7 +355,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
             //        //MetadataConstraints
             WriteStructures(writer, "Metadataflows", objects.Metadataflows, StaxMetadataflowWriterEngineV3.Instance, additionalLinks);
             WriteStructures(writer, "MetadataProviderSchemes", objects.MetadataProviderSchemes, StaxMetadataProviderSchemeWriterEngineV3.Instance, additionalLinks);
-            WriteStructures(writer, "MetadataProvisionAgreements", objects.MetadataProvisionAgreements, StaxMetadataProvisionWriterEngineV3.Instance, additionalLinks);
+            //        WriteStructures(writer, "MetadataProvisionAgreements", objects, SDMX_STRUCTURE_TYPE.METADATA_PROVISION, additionalLinks);
             WriteStructures(writer, "MetadataStructures", objects.MetadataStructures, StaxMetadataStructureWriterEngineV3.Instance, additionalLinks);
             //        WriteStructures(writer, "NamePersonalisationSchemes", objects, SDMX_STRUCTURE_TYPE.VTL_NAME_PERSONALISATION_SCHEME, additionalLinks);
             //        //OrganisationSchemeMaps
