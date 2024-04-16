@@ -67,7 +67,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util
                 WriteElements(ns, contact.Telephone, "Telephone", writer);
                 WriteElements(ns, contact.Fax, "Fax", writer);
                 WriteElements(ns, contact.X400, "X400", writer);
-                WriteElements(ns, contact.Uri, "Uri", writer);
+                WriteElements(ns, contact.Uri, "URI", writer);
                 WriteElements(ns, contact.Email, "Email", writer);
                 writer.WriteEndElement(); //End Org
             }
