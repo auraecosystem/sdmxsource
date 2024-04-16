@@ -122,7 +122,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <param name="complexNodeValues"></param>
         public KeyValueImpl(string concept, string[] complexNodeValues)
         {
-            _concept = StringUtil.ManualIntern(concept);           
+            _concept = StringUtil.ManualIntern(concept);
+            _complexNodeValues = new List<IComplexNodeValue>();
             
             if(complexNodeValues != null && complexNodeValues.Length > 0 ) 
             {
