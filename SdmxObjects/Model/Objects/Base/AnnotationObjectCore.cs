@@ -25,7 +25,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
     using System;
     using System.Collections.Generic;
-    using System.Collections.ObjectModel;
     using System.Linq;
     using System.Text;
 
@@ -120,7 +119,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 foreach (IAnnotationUrlMutableObject annotationUrl in annotationMutable.Urls)
                 {
-                    this._urls.Add(new AnnotationUrlCore(annotationUrl, this));
+                    if (!string.IsNullOrWhiteSpace(annotationUrl.Uri))
+                    {
+                        this._urls.Add(new AnnotationUrlCore(annotationUrl, this));
+                    }
                 }
             }
 
