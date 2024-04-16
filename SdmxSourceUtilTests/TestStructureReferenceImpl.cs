@@ -36,6 +36,7 @@ namespace SdmxSourceUtilTests
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     ///     Test unit for <see cref="StructureReferenceImpl" />
@@ -85,6 +86,11 @@ namespace SdmxSourceUtilTests
             ICodelistObject immutableInstance = CreateSampleCodelist();
             foreach (SdmxStructureType sdmxStructureType in SdmxStructureType.Values)
             {
+                if (HasFixedMaintainableId(sdmxStructureType))
+                {
+                    continue;
+                }
+
                 if (sdmxStructureType.IsMaintainable)
                 {
                     string maintainableId = GetID(sdmxStructureType, id);
@@ -234,6 +240,10 @@ namespace SdmxSourceUtilTests
         {
             foreach (SdmxStructureType sdmxStructureType in SdmxStructureType.Values)
             {
+                if (HasFixedMaintainableId(sdmxStructureType))
+                {
+                    continue;
+                }
                 if (sdmxStructureType.IsMaintainable)
                 {
                     var cross = new StructureReferenceImpl(agency, id, version, sdmxStructureType);
@@ -253,6 +263,12 @@ namespace SdmxSourceUtilTests
                     CollectionAssert.IsNotEmpty(cross.IdentifiableIds);
                 }
             }
+        }
+
+        private static bool HasFixedMaintainableId(SdmxStructureType sdmxStructureType)
+        {
+            var structureType = sdmxStructureType.ParentStructureType ?? sdmxStructureType;
+            return structureType.EnumType.IsOneOf(SdmxStructureEnumType.AgencyScheme, SdmxStructureEnumType.DataProviderScheme, SdmxStructureEnumType.DataConsumerScheme, SdmxStructureEnumType.OrganisationUnitScheme, SdmxStructureEnumType.MetadataProviderScheme);
         }
 
         /// <summary>

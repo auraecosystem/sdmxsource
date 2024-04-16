@@ -412,6 +412,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/Structure/ESTAT+CR_STSOTHER_HOUR_Q+2.1.xml")]
         [TestCase("tests/v21/Structure/registry.sdmx.org.xml")]
         [TestCase("tests/v21/Structure/Structureset_ConceptSchemeMap_testPDC2+BE2+1.0.xml")]
+        [TestCase("tests/v21/Structure/ESTAT_EI_IS_M_VTG_1.0.xml")]
         public void TestReadWriteSdmxV21ObjectCount(string file)
         {
             IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);
