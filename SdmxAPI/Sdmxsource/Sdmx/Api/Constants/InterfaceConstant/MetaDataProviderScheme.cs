@@ -31,7 +31,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant
         /// <summary>
         ///     The fixed id.
         /// </summary>
-        public const string FixedId = "META_DATA_PROVIDERS";
+        public const string FixedId = "METADATA_PROVIDERS";
 
         /// <summary>
         ///     The fixed version.
