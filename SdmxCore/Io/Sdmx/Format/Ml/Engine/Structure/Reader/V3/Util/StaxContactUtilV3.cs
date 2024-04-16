@@ -63,7 +63,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util
                     {
                         contact.AddX400(reader.GetElementText());
                     }
-                    else if (nodeName.Equals("Uri"))
+                    else if (nodeName.Equals("URI"))
                     {
                         contact.AddUri(reader.GetElementText());
                     }
