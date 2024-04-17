@@ -68,6 +68,14 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util
             attributes.Put("isExternalReference", maint.IsExternalReference.IsTrue.ToString().ToLower());
 
             //NOTE SDMXCORE validity is sdmx-core's custom functionality, don't need it at SdmxSource
+            if (maint.StartDate != null)
+            {
+                attributes.Put("validFrom", maint.StartDate.DateInSdmxFormat);
+            }
+            if (maint.EndDate != null)
+            {
+                attributes.Put("validTo", maint.EndDate.DateInSdmxFormat);
+            }
             /*
             if(maint.HasValidityPeriod()) {
                 if(maint.ValidityPeriod.HasStartPeriod()) {
