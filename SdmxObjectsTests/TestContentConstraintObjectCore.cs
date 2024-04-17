@@ -108,7 +108,7 @@ namespace SdmxObjectsTests
         private static IList<IContentConstraintObject> GetConstraints()
         {
             IStructureParsingManager parsingManager = new StructureParsingManager();
-            DirectoryInfo testDir = new DirectoryInfo("tests/v21/structure");
+            DirectoryInfo testDir = new DirectoryInfo("tests/v21/Structure");
             if (!testDir.Exists)
             {
                 Trace.WriteLine(string.Format("Test directory '{0}' not found ", testDir.FullName));
@@ -137,7 +137,7 @@ namespace SdmxObjectsTests
         private static ISet<IContentConstraintObject> GetConstraintsDuplicates()
         {
             IStructureParsingManager parsingManager = new StructureParsingManager();
-            DirectoryInfo testDir = new DirectoryInfo("tests/v21/structure");
+            DirectoryInfo testDir = new DirectoryInfo("tests/v21/Structure");
             if (!testDir.Exists)
             {
                 Trace.WriteLine(string.Format("Test directory '{0}' not found ", testDir.FullName));

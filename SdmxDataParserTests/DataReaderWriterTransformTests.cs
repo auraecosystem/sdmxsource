@@ -102,7 +102,7 @@ namespace SdmxDataParserTests
         {
             var dsd = BuildDsd();
             var outfile = Path.GetTempFileName();
-            using (var sourceData = new ReadableDataLocationFactory().GetReadableDataLocation(new FileInfo(@"tests\Data\Generic-VersionTwoPointOne.xml")))
+            using (var sourceData = new ReadableDataLocationFactory().GetReadableDataLocation(new FileInfo(@"tests/Data/Generic-VersionTwoPointOne.xml")))
             using (Stream writer = File.Create(outfile))
             using (var dataWriter = new DataWriterManager().GetDataWriterEngine(new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Generic21)), writer))
             {
@@ -125,7 +125,7 @@ namespace SdmxDataParserTests
         {
             var dsd = BuildDsd();
             var outfile = Path.GetTempFileName();
-            using (var sourceData = new ReadableDataLocationFactory().GetReadableDataLocation(new FileInfo(@"tests\Data\Generic-VersionTwoPointOne.xml")))
+            using (var sourceData = new ReadableDataLocationFactory().GetReadableDataLocation(new FileInfo(@"tests/Data/Generic-VersionTwoPointOne.xml")))
             using (Stream writer = File.Create(outfile))
             using (var dataWriter = new DataWriterManager().GetDataWriterEngine(new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Generic21)), writer))
             {
@@ -148,7 +148,7 @@ namespace SdmxDataParserTests
         {
             var dsd = BuildDsd();
             var outfile = Path.GetTempFileName();
-            using (var sourceData = new ReadableDataLocationFactory().GetReadableDataLocation(new FileInfo(@"tests\Data\Generic-VersionTwoPointOne.xml")))
+            using (var sourceData = new ReadableDataLocationFactory().GetReadableDataLocation(new FileInfo(@"tests/Data/Generic-VersionTwoPointOne.xml")))
             using (Stream writer = File.Create(outfile))
             using (var dataWriter = new DataWriterManager().GetDataWriterEngine(new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Generic21)), writer))
             {
@@ -171,7 +171,7 @@ namespace SdmxDataParserTests
             var engine = Substitute.For<IDataWriterEngine>();
             
             var dsd = BuildDsd();
-            using (var sourceData = new ReadableDataLocationFactory().GetReadableDataLocation(new FileInfo(@"tests\Data\Generic-VersionTwoPointOne.xml")))
+            using (var sourceData = new ReadableDataLocationFactory().GetReadableDataLocation(new FileInfo(@"tests/Data/Generic-VersionTwoPointOne.xml")))
             {
                 var dataReaderEngine = new GenericDataReaderEngine(sourceData, null, dsd);
                 dataReaderEngine.MoveNextDataset();
@@ -188,7 +188,7 @@ namespace SdmxDataParserTests
             var engine = Substitute.For<IDataWriterEngine>();
             
             var dsd = BuildDsd();
-            using (var sourceData = new ReadableDataLocationFactory().GetReadableDataLocation(new FileInfo(@"tests\Data\Generic-VersionTwoPointOne.xml")))
+            using (var sourceData = new ReadableDataLocationFactory().GetReadableDataLocation(new FileInfo(@"tests/Data/Generic-VersionTwoPointOne.xml")))
             {
                 var dataReaderEngine = new GenericDataReaderEngine(sourceData, null, dsd);
                 dataReaderEngine.MoveNextDataset();
@@ -206,7 +206,7 @@ namespace SdmxDataParserTests
         {
             var dsd = BuildDsd();
             var outfile = Path.GetTempFileName();
-            using (var sourceData = new ReadableDataLocationFactory().GetReadableDataLocation(new FileInfo(@"tests\Data\Generic-VersionTwoPointOne.xml")))
+            using (var sourceData = new ReadableDataLocationFactory().GetReadableDataLocation(new FileInfo(@"tests/Data/Generic-VersionTwoPointOne.xml")))
             using (Stream writer = File.Create(outfile))
             using (var dataWriter = new DataWriterManager().GetDataWriterEngine(new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Generic21)), writer))
             {
@@ -239,7 +239,7 @@ namespace SdmxDataParserTests
         {
             var dsd = BuildDsd();
             var outfile = Path.GetTempFileName();
-            using (var sourceData = new ReadableDataLocationFactory().GetReadableDataLocation(new FileInfo(@"tests\Data\Generic-VersionTwoPointOne.xml")))
+            using (var sourceData = new ReadableDataLocationFactory().GetReadableDataLocation(new FileInfo(@"tests/Data/Generic-VersionTwoPointOne.xml")))
             using (Stream writer = File.Create(outfile))
             using (var dataWriter = new DataWriterManager().GetDataWriterEngine(new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Generic21)), writer))
             {
