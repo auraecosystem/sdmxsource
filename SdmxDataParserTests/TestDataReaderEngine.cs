@@ -213,8 +213,8 @@ namespace SdmxDataParserTests
         /// <param name="file">
         /// The file.
         /// </param>
-        [TestCase(@"tests\Data\Compact-VersionTwo.xml")]
-        [TestCase(@"tests\Data\Compact-VersionTwoPointOne.xml")]
+        [TestCase(@"tests/Data/Compact-VersionTwo.xml")]
+        [TestCase(@"tests/Data/Compact-VersionTwoPointOne.xml")]
         public void TestCompactDataReader(string file)
         {
             IDataStructureObject dsd = BuildDsd();
@@ -238,8 +238,8 @@ namespace SdmxDataParserTests
         /// <param name="file">
         /// The file.
         /// </param>
-        [TestCase(@"tests\Data\Generic-VersionTwo.xml")]
-        [TestCase(@"tests\Data\Generic-VersionTwoPointOne.xml")]
+        [TestCase(@"tests/Data/Generic-VersionTwo.xml")]
+        [TestCase(@"tests/Data/Generic-VersionTwoPointOne.xml")]
         public void TestGenericDataReader(string file)
         {
             IDataStructureObject dsd = BuildDsd();
@@ -348,13 +348,13 @@ namespace SdmxDataParserTests
         /// <param name="file">
         /// The file.
         /// </param>
-        [TestCase(@"tests\Data\Compact-VersionTwo.xml")]
-        [TestCase(@"tests\Data\Compact21-alldim.xml")]
-        [TestCase(@"tests\Data\Compact-VersionTwoPointOne-ts.xml")]
-        [TestCase(@"tests\Data\Compact-VersionTwoPointOne.xml")]
-        [TestCase(@"tests\Data\Generic-VersionTwo.xml")]
-        [TestCase(@"tests\Data\Generic-VersionTwoPointOne.xml")]
-        [TestCase(@"tests\Data\Generic-VersionTwoPointOne-ts.xml")]
+        [TestCase(@"tests/Data/Compact-VersionTwo.xml")]
+        [TestCase(@"tests/Data/Compact21-alldim.xml")]
+        [TestCase(@"tests/Data/Compact-VersionTwoPointOne-ts.xml")]
+        [TestCase(@"tests/Data/Compact-VersionTwoPointOne.xml")]
+        [TestCase(@"tests/Data/Generic-VersionTwo.xml")]
+        [TestCase(@"tests/Data/Generic-VersionTwoPointOne.xml")]
+        [TestCase(@"tests/Data/Generic-VersionTwoPointOne-ts.xml")]
         public void TestDataReaderManager(string file)
         {
             IDataStructureObject dsd = BuildDsd();
@@ -380,11 +380,11 @@ namespace SdmxDataParserTests
         /// <param name="file">
         /// The file.
         /// </param>
-        [TestCase(@"tests\Data\Compact-VersionTwo.xml")]
-        [TestCase(@"tests\Data\Compact21-alldim.xml")]
-        [TestCase(@"tests\Data\Compact-VersionTwoPointOne.xml")]
-        [TestCase(@"tests\Data\Generic-VersionTwo.xml")]
-        [TestCase(@"tests\Data\Generic-VersionTwoPointOne.xml")]
+        [TestCase(@"tests/Data/Compact-VersionTwo.xml")]
+        [TestCase(@"tests/Data/Compact21-alldim.xml")]
+        [TestCase(@"tests/Data/Compact-VersionTwoPointOne.xml")]
+        [TestCase(@"tests/Data/Generic-VersionTwo.xml")]
+        [TestCase(@"tests/Data/Generic-VersionTwoPointOne.xml")]
         public void Test(string file)
         {
             IDataStructureObject dsd = BuildDsd();
@@ -410,11 +410,11 @@ namespace SdmxDataParserTests
         /// </summary>
         /// <param name="file">The file.</param>
         /// <param name="dsd">The data structure definition.</param>
-        [TestCase(@"tests\Data\SDMX-BOP-BdE-sample-corrected.xml", @"tests\v21\Structure\DataStructure-IMF.BOP(1.0).xml")]
-        [TestCase(@"tests\Data\SDMX-BOP-BdE-sample.xml", @"tests\v21\Structure\DataStructure-IMF.BOP(1.0).xml")]
-        [TestCase(@"tests\Data\compact_demo.xml", @"tests\v20\demo_xs_dsd.xml")]
-        [TestCase(@"tests\Data\ESTAT_NA_MAIN_1_0.xml", @"tests\v21\Structure\ESTAT+NA_MAIN+1.0.xml")]
-        [TestCase(@"tests\Data\MessageGroupInput.xml", @"tests\v20\MessageGroupDSD.xml")]
+        [TestCase(@"tests/Data/SDMX-BOP-BdE-sample-corrected.xml", @"tests/v21/Structure/DataStructure-IMF.BOP(1.0).xml")]
+        [TestCase(@"tests/Data/SDMX-BOP-BdE-sample.xml", @"tests/v21/Structure/DataStructure-IMF.BOP(1.0).xml")]
+        [TestCase(@"tests/Data/compact_demo.xml", @"tests/v20/demo_xs_dsd.xml")]
+        [TestCase(@"tests/Data/ESTAT_NA_MAIN_1_0.xml", @"tests/v21/Structure/ESTAT+NA_MAIN+1.0.xml")]
+        [TestCase(@"tests/Data/MessageGroupInput.xml", @"tests/v20/MessageGroupDSD.xml")]
         public void TestBop(string file, string dsd)
         {
             var retrievalManager = new InMemoryRetrievalManager();
@@ -450,12 +450,12 @@ namespace SdmxDataParserTests
         /// </summary>
         /// <param name="file">The file.</param>
         /// <param name="dsd">The data structure definition.</param>
-        [TestCase(@"tests\Data\SDMX-BOP-BdE-sample-corrected.xml", @"tests\v21\Structure\DataStructure-IMF.BOP(1.0).xml")]
-        [TestCase(@"tests\Data\SDMX-BOP-BdE-sample.xml", @"tests\v21\Structure\DataStructure-IMF.BOP(1.0).xml")]
-        [TestCase(@"tests\Data\compact_demo.xml", @"tests\v20\demo_xs_dsd.xml")]
-        [TestCase(@"tests\Data\ESTAT_NA_MAIN_1_0.xml", @"tests\v21\Structure\ESTAT+NA_MAIN+1.0.xml")]
-        [TestCase(@"tests\Data\MessageGroupInput.xml", @"tests\v20\MessageGroupDSD.xml", Ignore = "true", IgnoreReason = "Fix pending")]
-        [TestCase(@"tests\Data\DK003037.xml", @"tests\v21\DataStructure-IMF.BOP(1.4).xml")]
+        [TestCase(@"tests/Data/SDMX-BOP-BdE-sample-corrected.xml", @"tests/v21/Structure/DataStructure-IMF.BOP(1.0).xml")]
+        [TestCase(@"tests/Data/SDMX-BOP-BdE-sample.xml", @"tests/v21/Structure/DataStructure-IMF.BOP(1.0).xml")]
+        [TestCase(@"tests/Data/compact_demo.xml", @"tests/v20/demo_xs_dsd.xml")]
+        [TestCase(@"tests/Data/ESTAT_NA_MAIN_1_0.xml", @"tests/v21/Structure/ESTAT+NA_MAIN+1.0.xml")]
+        [TestCase(@"tests/Data/MessageGroupInput.xml", @"tests/v20/MessageGroupDSD.xml", Ignore = "true", IgnoreReason = "Fix pending")]
+        [TestCase(@"tests/Data/DK003037.xml", @"tests/v21/DataStructure-IMF.BOP(1.4).xml")]
         public void TestFull(string file, string dsd)
         {
             var retrievalManager = new InMemoryRetrievalManager();
@@ -494,12 +494,12 @@ namespace SdmxDataParserTests
         /// </summary>
         /// <param name="file">The file.</param>
         /// <param name="dimAtObs">The dim at OBS.</param>
-        [TestCase(@"tests\Data\Compact21-ADJUSTMENT.xml", "ADJUSTMENT")]
-        [TestCase(@"tests\Data\Compact21-FREQ.xml", "FREQ")]
-        [TestCase(@"tests\Data\Compact21-STS_ACTIVITY.xml", "STS_ACTIVITY")]
-        [TestCase(@"tests\Data\Generic21-ADJUSTMENT.xml", "ADJUSTMENT")]
-        [TestCase(@"tests\Data\Generic21-FREQ.xml", "FREQ")]
-        [TestCase(@"tests\Data\Generic21-STS_ACTIVITY.xml", "STS_ACTIVITY")]
+        [TestCase(@"tests/Data/Compact21-ADJUSTMENT.xml", "ADJUSTMENT")]
+        [TestCase(@"tests/Data/Compact21-FREQ.xml", "FREQ")]
+        [TestCase(@"tests/Data/Compact21-STS_ACTIVITY.xml", "STS_ACTIVITY")]
+        [TestCase(@"tests/Data/Generic21-ADJUSTMENT.xml", "ADJUSTMENT")]
+        [TestCase(@"tests/Data/Generic21-FREQ.xml", "FREQ")]
+        [TestCase(@"tests/Data/Generic21-STS_ACTIVITY.xml", "STS_ACTIVITY")]
         public void TestDimAtObs(string file, string dimAtObs)
         {
             IDataStructureObject dsd = BuildDsd();
@@ -551,10 +551,10 @@ namespace SdmxDataParserTests
         /// Tests the like NSIWC.
         /// </summary>
         /// <param name="file">The file.</param>
-        [TestCase(@"tests\Data\Compact-VersionTwo.xml")]
-        [TestCase(@"tests\Data\Compact-VersionTwoPointOne.xml")]
-        [TestCase(@"tests\Data\Generic-VersionTwo.xml")]
-        [TestCase(@"tests\Data\Generic-VersionTwoPointOne.xml")]
+        [TestCase(@"tests/Data/Compact-VersionTwo.xml")]
+        [TestCase(@"tests/Data/Compact-VersionTwoPointOne.xml")]
+        [TestCase(@"tests/Data/Generic-VersionTwo.xml")]
+        [TestCase(@"tests/Data/Generic-VersionTwoPointOne.xml")]
         public void TestLikeNsiWc(string file)
         {
             IDataReaderManager manager = new DataReaderManager();
@@ -609,12 +609,12 @@ namespace SdmxDataParserTests
         /// </summary>
         /// <param name="file">The file.</param>
         /// <param name="dimensionAtObservation">The dimension at observation.</param>
-        [TestCase(@"tests\Data\Compact21-ADJUSTMENT.xml", "ADJUSTMENT")]
-        [TestCase(@"tests\Data\Compact21-FREQ.xml", "FREQ")]
-        [TestCase(@"tests\Data\Compact21-STS_ACTIVITY.xml", "STS_ACTIVITY")]
-        [TestCase(@"tests\Data\Generic21-ADJUSTMENT.xml", "ADJUSTMENT")]
-        [TestCase(@"tests\Data\Generic21-FREQ.xml", "FREQ")]
-        [TestCase(@"tests\Data\Generic21-STS_ACTIVITY.xml", "STS_ACTIVITY")]
+        [TestCase(@"tests/Data/Compact21-ADJUSTMENT.xml", "ADJUSTMENT")]
+        [TestCase(@"tests/Data/Compact21-FREQ.xml", "FREQ")]
+        [TestCase(@"tests/Data/Compact21-STS_ACTIVITY.xml", "STS_ACTIVITY")]
+        [TestCase(@"tests/Data/Generic21-ADJUSTMENT.xml", "ADJUSTMENT")]
+        [TestCase(@"tests/Data/Generic21-FREQ.xml", "FREQ")]
+        [TestCase(@"tests/Data/Generic21-STS_ACTIVITY.xml", "STS_ACTIVITY")]
         public void TestLikeNsiWcDimAtObs(string file, string dimensionAtObservation)
         {
             IDataReaderManager manager = new DataReaderManager();
@@ -671,7 +671,7 @@ namespace SdmxDataParserTests
         /// <param name="file">
         /// The file.
         /// </param>
-        [TestCase(@"tests\Data\Compact21-alldim.xml")]
+        [TestCase(@"tests/Data/Compact21-alldim.xml")]
         public void TestLikeNsiWcAll(string file)
         {
             IDataReaderManager manager = new DataReaderManager();
@@ -761,11 +761,11 @@ namespace SdmxDataParserTests
             return dsdMutableObject.ImmutableInstance;
         }
 
-        [TestCase(@"tests\Data\structure-specific-reporting-period-annual-no-yearstartend.xml", @"tests\v21\ESTAT_STS_3.1.xml")]
-        [TestCase(@"tests\Data\structure-specific-reporting-period-quarterly-no-yearstartdate.xml", @"tests\v21\ESTAT_STS_2.2.xml")]
-        [TestCase(@"tests\Data\structure-specific-reporting-period-quarterly-yearstartdate.xml", @"tests\v21\ESTAT_STS_2.2.xml")]
-        [TestCase(@"tests\Data\structure-specific-reporting-period-flat-no-yearstartend.xml", @"tests\v21\ESTAT_STS_3.1.xml")]
-        [TestCase(@"tests\Data\structure-specific-reporting-period-monthly-dimensionAtObservation-no-yearstartend.xml", @"tests\v21\ESTAT_STS_2.2.xml")]
+        [TestCase(@"tests/Data/structure-specific-reporting-period-annual-no-yearstartend.xml", @"tests/v21/ESTAT_STS_3.1.xml")]
+        [TestCase(@"tests/Data/structure-specific-reporting-period-quarterly-no-yearstartdate.xml", @"tests/v21/ESTAT_STS_2.2.xml")]
+        [TestCase(@"tests/Data/structure-specific-reporting-period-quarterly-yearstartdate.xml", @"tests/v21/ESTAT_STS_2.2.xml")]
+        [TestCase(@"tests/Data/structure-specific-reporting-period-flat-no-yearstartend.xml", @"tests/v21/ESTAT_STS_3.1.xml")]
+        [TestCase(@"tests/Data/structure-specific-reporting-period-monthly-dimensionAtObservation-no-yearstartend.xml", @"tests/v21/ESTAT_STS_2.2.xml")]
         public void TestThatReportingPeriodIsConverted(string file, string dsdFile)
         {
             var retrievalManager = new InMemoryRetrievalManager();
@@ -865,9 +865,9 @@ namespace SdmxDataParserTests
             }
         }
 
-        [TestCase(@"tests\Data\generic-data-reporting-period-monthly-dimAtObs-no-yearstartdate.xml", @"tests\v21\ESTAT_STS_2.0.xml")]
-        [TestCase(@"tests\Data\generic-data-reporting-period-monthly-no-yearstartdate.xml", @"tests\v21\ESTAT_STS_2.0.xml")]
-        [TestCase(@"tests\Data\generic-data-reporting-period-monthly-yearstartdate.xml", @"tests\v21\ESTAT_STS_2.0.xml")]
+        [TestCase(@"tests/Data/generic-data-reporting-period-monthly-dimAtObs-no-yearstartdate.xml", @"tests/v21/ESTAT_STS_2.0.xml")]
+        [TestCase(@"tests/Data/generic-data-reporting-period-monthly-no-yearstartdate.xml", @"tests/v21/ESTAT_STS_2.0.xml")]
+        [TestCase(@"tests/Data/generic-data-reporting-period-monthly-yearstartdate.xml", @"tests/v21/ESTAT_STS_2.0.xml")]
         public void TestThatReportingPeriodIsConvertedGenericData(string file, string dsdFile)
         {
             var retrievalManager = new InMemoryRetrievalManager();
@@ -967,11 +967,11 @@ namespace SdmxDataParserTests
             }
         }
 
-        [TestCase(@"tests\Data\structure-specific-reporting-period-annual-no-yearstartend.xml", @"tests\v21\ESTAT_STS_3.1.xml")]
-        [TestCase(@"tests\Data\structure-specific-reporting-period-quarterly-no-yearstartdate.xml", @"tests\v21\ESTAT_STS_2.2.xml")]
-        [TestCase(@"tests\Data\structure-specific-reporting-period-quarterly-yearstartdate.xml", @"tests\v21\ESTAT_STS_2.2.xml")]
-        [TestCase(@"tests\Data\structure-specific-reporting-period-flat-no-yearstartend.xml", @"tests\v21\ESTAT_STS_3.1.xml")]
-        [TestCase(@"tests\Data\structure-specific-reporting-period-monthly-dimensionAtObservation-no-yearstartend.xml", @"tests\v21\ESTAT_STS_2.2.xml")]
+        [TestCase(@"tests/Data/structure-specific-reporting-period-annual-no-yearstartend.xml", @"tests/v21/ESTAT_STS_3.1.xml")]
+        [TestCase(@"tests/Data/structure-specific-reporting-period-quarterly-no-yearstartdate.xml", @"tests/v21/ESTAT_STS_2.2.xml")]
+        [TestCase(@"tests/Data/structure-specific-reporting-period-quarterly-yearstartdate.xml", @"tests/v21/ESTAT_STS_2.2.xml")]
+        [TestCase(@"tests/Data/structure-specific-reporting-period-flat-no-yearstartend.xml", @"tests/v21/ESTAT_STS_3.1.xml")]
+        [TestCase(@"tests/Data/structure-specific-reporting-period-monthly-dimensionAtObservation-no-yearstartend.xml", @"tests/v21/ESTAT_STS_2.2.xml")]
         public void TestGregorianPeriodCompactDataReader(string file,string dsdFile)
         {
             var retrievalManager = new InMemoryRetrievalManager();
@@ -1021,9 +1021,9 @@ namespace SdmxDataParserTests
         }
 
 
-        [TestCase(@"tests\Data\generic-data-reporting-period-monthly-no-yearstartdate.xml", @"tests\v21\ESTAT_STS_2.0.xml")]
-        [TestCase(@"tests\Data\generic-data-reporting-period-monthly-yearstartdate.xml", @"tests\v21\ESTAT_STS_2.0.xml")]
-        [TestCase(@"tests\Data\generic-data-reporting-period-monthly-dimAtObs-no-yearstartdate.xml", @"tests\v21\ESTAT_STS_2.0.xml")]
+        [TestCase(@"tests/Data/generic-data-reporting-period-monthly-no-yearstartdate.xml", @"tests/v21/ESTAT_STS_2.0.xml")]
+        [TestCase(@"tests/Data/generic-data-reporting-period-monthly-yearstartdate.xml", @"tests/v21/ESTAT_STS_2.0.xml")]
+        [TestCase(@"tests/Data/generic-data-reporting-period-monthly-dimAtObs-no-yearstartdate.xml", @"tests/v21/ESTAT_STS_2.0.xml")]
         public void TestGregorianPeriodGenericDataReader(string file, string dsdFile)
         {
             var retrievalManager = new InMemoryRetrievalManager();

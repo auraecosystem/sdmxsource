@@ -82,8 +82,8 @@ namespace SdmxEdiDataWriterTests
         /// <param name="file">
         /// The file.
         /// </param>
-        [TestCase(@"tests\Data\gesmes-ts-data-writer-tr-False.ges")]
-        [TestCase(@"tests\Data\gesmes-ts-data-writer-tr-True.ges")]
+        [TestCase(@"tests/Data/gesmes-ts-data-writer-tr-False.ges")]
+        [TestCase(@"tests/Data/gesmes-ts-data-writer-tr-True.ges")]
         public void Test(string file)
         {
             IDataStructureObject dsd = BuildDsd();
@@ -105,8 +105,8 @@ namespace SdmxEdiDataWriterTests
             }
         }
 
-        [TestCase(@"tests\Data\gesmes-ts-data-writer-tr-False.ges")]
-        [TestCase(@"tests\Data\gesmes-ts-data-writer-tr-True.ges")]
+        [TestCase(@"tests/Data/gesmes-ts-data-writer-tr-False.ges")]
+        [TestCase(@"tests/Data/gesmes-ts-data-writer-tr-True.ges")]
         public void TestLikeNSIWC(string file)
         {
             IDataReaderManager manager = new DataReaderManager();
@@ -149,16 +149,16 @@ namespace SdmxEdiDataWriterTests
             }
         }
 
-        [TestCase(@"tests\Data\BOP_Q_Q_TEST.ges", "ECB", "EUROSTAT_BOP_01", 9)]
-        [TestCase(@"tests\Data\BOP_Q_TEST1.edi", "ECB", "EUROSTAT_BOP_01", 9)]
-        [TestCase(@"tests\Data\BOP_FATS_A_TEST1.ges", "EUROSTAT", "EUROSTAT_FATS_01", 9)]
-        [TestCase(@"tests\Data\BOP_FATS_ATEST1.ges", "EUROSTAT", "EUROSTAT_FATS_01", 9)]
-        [TestCase(@"tests\Data\TEST2.edi", "ECB", "EUROSTAT_BOP_01", 9)]
-        [TestCase(@"tests\Data\TESTT1.edi", "ECB", "EUROSTAT_BOP_01", 9)]
-        [TestCase(@"tests\Data\ESAP2DBT_2800_Q_TEST.ges", "EUROSTAT", "ESTAT_ESAIEA", 12)]
-        [TestCase(@"tests\Data\ESAP2SEC_0801_Q_TEST.ges", "EUROSTAT", "ESTAT_ESAIEA", 12)]
-        [TestCase(@"tests\Data\STSCONS_HOUR_Q_TEST.ges", "EUROSTAT", "EUROSTAT_STS", 6)]
-        [TestCase(@"tests\Data\STSRTD_EMPL_M_TEST.GES", "EUROSTAT", "EUROSTAT_STS", 6)]
+        [TestCase(@"tests/Data/BOP_Q_Q_TEST.ges", "ECB", "EUROSTAT_BOP_01", 9)]
+        [TestCase(@"tests/Data/BOP_Q_TEST1.edi", "ECB", "EUROSTAT_BOP_01", 9)]
+        [TestCase(@"tests/Data/BOP_FATS_A_TEST1.ges", "EUROSTAT", "EUROSTAT_FATS_01", 9)]
+        [TestCase(@"tests/Data/BOP_FATS_ATEST1.ges", "EUROSTAT", "EUROSTAT_FATS_01", 9)]
+        [TestCase(@"tests/Data/TEST2.edi", "ECB", "EUROSTAT_BOP_01", 9)]
+        [TestCase(@"tests/Data/TESTT1.edi", "ECB", "EUROSTAT_BOP_01", 9)]
+        [TestCase(@"tests/Data/ESAP2DBT_2800_Q_TEST.ges", "EUROSTAT", "ESTAT_ESAIEA", 12)]
+        [TestCase(@"tests/Data/ESAP2SEC_0801_Q_TEST.ges", "EUROSTAT", "ESTAT_ESAIEA", 12)]
+        [TestCase(@"tests/Data/STSCONS_HOUR_Q_TEST.ges", "EUROSTAT", "EUROSTAT_STS", 6)]
+        [TestCase(@"tests/Data/STSRTD_EMPL_M_TEST.GES", "EUROSTAT", "EUROSTAT_STS", 6)]
         public void TestLikeNSIWCVariousData(string file, string agency, string dsdId, int dimensionCount)
         {
             IDataReaderManager manager = new DataReaderManager();
@@ -203,7 +203,7 @@ namespace SdmxEdiDataWriterTests
         }
 
 
-        [TestCase(@"tests\Data\ECB_IRS1_M_CB_1000_0001_V2851.GES", @"tests\v20\ECB_IRS1.xml")]
+        [TestCase(@"tests/Data/ECB_IRS1_M_CB_1000_0001_V2851.GES", @"tests/v20/ECB_IRS1.xml")]
         public void TestLikeNSIWCVariousDataWithDsdFile(string file, string dsdFile)
         {
             IDataReaderManager manager = new DataReaderManager();
@@ -261,8 +261,8 @@ namespace SdmxEdiDataWriterTests
         /// </summary>
         /// <param name="file">The file.</param>
         /// <param name="expectedValue">if set to <c>true</c> then it is expected to be false.</param>
-        [TestCase(@"tests\Data\gesmes-ts-data-writer-tr-False.ges", true)]
-        [TestCase(@"tests\Data\gesmes-ts-data-writer-tr-False-no-test.ges", false)]
+        [TestCase(@"tests/Data/gesmes-ts-data-writer-tr-False.ges", true)]
+        [TestCase(@"tests/Data/gesmes-ts-data-writer-tr-False-no-test.ges", false)]
         public void TestHeaderIsTest(string file, bool expectedValue)
         {
             IDataStructureObject dsd = BuildDsd();
@@ -283,7 +283,7 @@ namespace SdmxEdiDataWriterTests
         /// </summary>
         /// <param name="file">The file.</param>
         /// <param name="expectedDataflow">The expected dataflow.</param>
-        [TestCase(@"tests\Data\gesmes-ts-data-writer-tr-False.ges", "TEST_DATAFLOW")]
+        [TestCase(@"tests/Data/gesmes-ts-data-writer-tr-False.ges", "TEST_DATAFLOW")]
         public void TestHeaderDataflow(string file, string expectedDataflow)
         {
             IDataStructureObject dsd = BuildDsd();
@@ -305,7 +305,7 @@ namespace SdmxEdiDataWriterTests
         /// </summary>
         /// <param name="file">The file.</param>
         /// <param name="expectedDsd">The expected DSD.</param>
-        [TestCase(@"tests\Data\gesmes-ts-data-writer-tr-False.ges", "TEST_DSD")]
+        [TestCase(@"tests/Data/gesmes-ts-data-writer-tr-False.ges", "TEST_DSD")]
         public void TestHeaderDsd(string file, string expectedDsd)
         {
             IDataStructureObject dsd = BuildDsd();
@@ -327,7 +327,7 @@ namespace SdmxEdiDataWriterTests
         /// </summary>
         /// <param name="file">The file.</param>
         /// <param name="expectedSender">The expected DSD.</param>
-        [TestCase(@"tests\Data\gesmes-ts-data-writer-tr-False.ges", "ZZ1")]
+        [TestCase(@"tests/Data/gesmes-ts-data-writer-tr-False.ges", "ZZ1")]
         public void TestHeaderSender(string file, string expectedSender)
         {
             IDataStructureObject dsd = BuildDsd();
@@ -349,7 +349,7 @@ namespace SdmxEdiDataWriterTests
         /// </summary>
         /// <param name="file">The file.</param>
         /// <param name="expectedReceiver">The expected DSD.</param>
-        [TestCase(@"tests\Data\gesmes-ts-data-writer-tr-False.ges", "ZZ9")]
+        [TestCase(@"tests/Data/gesmes-ts-data-writer-tr-False.ges", "ZZ9")]
         public void TestHeaderReceiver(string file, string expectedReceiver)
         {
             IDataStructureObject dsd = BuildDsd();

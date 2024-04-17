@@ -77,7 +77,7 @@ namespace SdmxStructureRetrievalTests
         /// </summary>
         /// <param name="structureFilePath">The structure file path.</param>
         /// <param name="restQuery">The rest query.</param>
-        [TestCase(@"tests\v21\structures.xml", "datastructure/SDMXSOURCE/WDI/ALL?references=children")]
+        [TestCase(@"tests/v21/structures.xml", "datastructure/SDMXSOURCE/WDI/ALL?references=children")]
         public void TestGetMaintainablesRest(string structureFilePath, string restQuery)
         {
             ISdmxObjects objects = new FileInfo(structureFilePath).GetSdmxObjects(this._structureParsingManager);

@@ -89,7 +89,7 @@ namespace SdmxDataParserTests
 
         #region Public Methods and Operators
 
-        [TestCase(@"tests\Data\demo-wc.xml", @"tests\v20\demo_xs_dsd.xml")]
+        [TestCase(@"tests/Data/demo-wc.xml", @"tests/v20/demo_xs_dsd.xml")]
         public void TestDemoFile(string dataFile, string dsdFIle)
         {
             IStructureParsingManager manager = new StructureParsingManager();
@@ -150,7 +150,7 @@ namespace SdmxDataParserTests
             }
         }
 
-        [TestCase(@"tests\Data\demo-wc.xml", @"tests\v20\demo_xs_dsd.xml")]
+        [TestCase(@"tests/Data/demo-wc.xml", @"tests/v20/demo_xs_dsd.xml")]
         public void EnsureThatDimensionsAreReadDemo(string dataFile, string dsdFIle)
         {
             IStructureParsingManager manager = new StructureParsingManager();
@@ -217,7 +217,7 @@ namespace SdmxDataParserTests
             }
         }
 
-        [TestCase(@"tests\Data\ESTAT+DUMMY_CENSUS_DATAFLOW1+2.0_2018_01_10_16_27_00.dataset.xml", @"tests\v20\ESTAT+DUMMY_CENSUS_DATAFLOW1+2.0_2018_01_10_16_37_35.ESTAT+CENSUSHUB+1.1_partial_structure.xml")]
+        [TestCase(@"tests/Data/ESTAT+DUMMY_CENSUS_DATAFLOW1+2.0_2018_01_10_16_27_00.dataset.xml", @"tests/v20/ESTAT+DUMMY_CENSUS_DATAFLOW1+2.0_2018_01_10_16_37_35.ESTAT+CENSUSHUB+1.1_partial_structure.xml")]
         public void EnsurThatAllDimensionsAreReadNoTimeDimension(string dataFile, string dsdFIle)
         {
             IStructureParsingManager manager = new StructureParsingManager();
