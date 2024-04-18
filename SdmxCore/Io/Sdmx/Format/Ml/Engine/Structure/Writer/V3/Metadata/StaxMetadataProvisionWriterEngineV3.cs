@@ -29,7 +29,7 @@ using Io.Sdmx.Utils.Core.Application;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
 
-namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Metadata
+namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Metadata
 {
     public class StaxMetadataProvisionWriterEngineV3 : AbstractV3Writer<IMetadataProvisionAgreement>, IFusionSingleton
     {
