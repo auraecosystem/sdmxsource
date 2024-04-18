@@ -109,6 +109,9 @@
     <None Update="Resources\Engine\Structure\3.0.0\MetadataProviderScheme\TestSimple.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="Resources\Engine\Structure\3.0.0\MetadataProvisionAgreement\TestSimple.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Resources\Engine\Structure\3.0.0\MetadataStructure\TestCodedAttributes.xml">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
