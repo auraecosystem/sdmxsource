@@ -53,7 +53,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects
         [Test]
         public void TestGetObservations()
         {
-            var structureFile = new FileInfo(@"tests\v21\demography.xml");
+            var structureFile = new FileInfo(@"tests/v21/demography.xml");
             var sdmxObjects = structureFile.GetSdmxObjects(new StructureParsingManager());
             var dataStructureObject = sdmxObjects.DataStructures.First();
             Assert.IsNotEmpty(dataStructureObject.GetObservationAttributes(null));
@@ -67,7 +67,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects
         [Test]
         public void TestGetObservationsWithDimensionAtObservation()
         {
-            var structureFile = new FileInfo(@"tests\v21\demography.xml");
+            var structureFile = new FileInfo(@"tests/v21/demography.xml");
             var sdmxObjects = structureFile.GetSdmxObjects(new StructureParsingManager());
             var dataStructureObject = sdmxObjects.DataStructures.First();
             Assert.IsNotEmpty(dataStructureObject.GetObservationAttributes("DEMO"));
@@ -116,7 +116,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects
         [Test]
         public void TestDimensionPositionWithoutPosition()
         {
-            var structureFile = new FileInfo(@"tests\v21\demography.xml");
+            var structureFile = new FileInfo(@"tests/v21/demography.xml");
             var sdmxObjects = structureFile.GetSdmxObjects(new StructureParsingManager());
             var dataStructureObject = sdmxObjects.DataStructures.First();
             Assert.AreEqual("FREQ", dataStructureObject.DimensionList.Dimensions[0].Id);
@@ -141,7 +141,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects
         {
             // See SDMXCONV-125 - test was re-writen to make sure no sorting is done
             // Test changed because of SDMXRI-1803 to reflect the expected Position value which is the expected position
-            var structureFile = new FileInfo(@"tests\v21\demography-with-position.xml");
+            var structureFile = new FileInfo(@"tests/v21/demography-with-position.xml");
             var sdmxObjects = structureFile.GetSdmxObjects(new StructureParsingManager());
             var dataStructureObject = sdmxObjects.DataStructures.First();
             Assert.AreEqual("FREQ", dataStructureObject.DimensionList.Dimensions[0].Id);

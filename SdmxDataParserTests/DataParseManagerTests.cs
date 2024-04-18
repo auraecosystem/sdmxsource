@@ -64,7 +64,7 @@ namespace SdmxDataParserTests
             _writeableDataLocationFactory = new WriteableDataLocationFactory();
             _sourceData = new FileReadableDataLocation("tests/Data/Compact-VersionTwoPointOne-ESTAT.xml");
             _dataFormat = new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Generic21));
-            using (var readable = new FileReadableDataLocation("tests/V21/Structure/test-sdmxv2.1-ESTAT+STS+2.0-for_transform.xml"))
+            using (var readable = new FileReadableDataLocation("tests/v21/Structure/test-sdmxv2.1-ESTAT+STS+2.0-for_transform.xml"))
             {
                 var structureWorkspace = _structureParsingManager.ParseStructures(readable);
                 _dsd = structureWorkspace.GetStructureObjects(false).DataStructures.First();
@@ -72,7 +72,7 @@ namespace SdmxDataParserTests
 
             using (
                 var readable =
-                    new FileReadableDataLocation("tests/V21/Structure/test-sdmxv2.1-ESTAT+SSTSCONS_PROD_M+2.0.xml"))
+                    new FileReadableDataLocation("tests/v21/Structure/test-sdmxv2.1-ESTAT+SSTSCONS_PROD_M+2.0.xml"))
             {
                 var structureWorkspace = _structureParsingManager.ParseStructures(readable);
                 _flow = structureWorkspace.GetStructureObjects(false).Dataflows.First();
@@ -109,7 +109,7 @@ namespace SdmxDataParserTests
         public void ShouldSplitAndTransformWithDsdLocation()
         {
             var dataParseManager = CreateSut();
-            IReadableDataLocation dsdLocation = new FileReadableDataLocation("tests/V21/Structure/test-sdmxv2.1-ESTAT+STS+2.0-for_transform.xml");
+            IReadableDataLocation dsdLocation = new FileReadableDataLocation("tests/v21/Structure/test-sdmxv2.1-ESTAT+STS+2.0-for_transform.xml");
             _sourceData = new FileReadableDataLocation("tests/Data/Compact-VersionTwoPointOne-ESTAT-two-datasets.xml");
             var performTransformAndSplit = dataParseManager.PerformTransformAndSplit(_sourceData, dsdLocation, _dataFormat);
 
@@ -153,7 +153,7 @@ namespace SdmxDataParserTests
         public void ShouldTransformDsdLocationAndStream()
         {
             var dataParseManager = CreateSut();
-            var fileReadableDataLocation = new FileReadableDataLocation("tests/V21/Structure/test-sdmxv2.1-ESTAT+STS+2.0-for_transform.xml");
+            var fileReadableDataLocation = new FileReadableDataLocation("tests/v21/Structure/test-sdmxv2.1-ESTAT+STS+2.0-for_transform.xml");
             dataParseManager.PerformTransform(_sourceData, fileReadableDataLocation, _stream, _dataFormat);
             var readableDataLocation = new FileReadableDataLocation(_tempFileName);
             XMLParser.ValidateXml(readableDataLocation, SdmxSchemaEnumType.VersionTwoPointOne);

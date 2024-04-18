@@ -60,7 +60,7 @@ namespace SdmxCoreTests.Format.Ml
         /// </returns> 
         protected FileInfo GetTestFile()
         {
-            string expectedXMLFile = TestContext.CurrentContext.Test.MethodName + ".Xml";
+            string expectedXMLFile = TestContext.CurrentContext.Test.MethodName + ".xml";
             FileInfo expectedFile = new FileInfo(Path.Combine(_baseLocation, expectedXMLFile));
             return expectedFile;
         }

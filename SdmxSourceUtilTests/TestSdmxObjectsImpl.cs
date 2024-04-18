@@ -28,6 +28,7 @@ namespace SdmxSourceUtilTests
     using NUnit.Framework;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
@@ -162,8 +163,8 @@ namespace SdmxSourceUtilTests
                             .Returns(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AgencyScheme));
 
             agencySchemeMock.Setup(o => o.AgencyId).Returns("TEST_AGENCY");
-            agencySchemeMock.Setup(o => o.Id).Returns("ID_AGENCYSCHEME");
-            agencySchemeMock.Setup(o => o.Version).Returns("1.2");
+            agencySchemeMock.Setup(o => o.Id).Returns(AgencyScheme.FixedId);
+            agencySchemeMock.Setup(o => o.Version).Returns(AgencyScheme.FixedVersion);
             agencySchemeMock.Setup(o => o.StructureType)
                             .Returns(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AgencyScheme));
             IAgencyScheme agencyScheme = agencySchemeMock.Object;
@@ -284,8 +285,8 @@ namespace SdmxSourceUtilTests
                                   .Returns(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataConsumerScheme));
 
             dataConsumerSchemeMock.Setup(o => o.AgencyId).Returns("TEST_AGENCY");
-            dataConsumerSchemeMock.Setup(o => o.Id).Returns("ID_DATACONSUMERSCHEME");
-            dataConsumerSchemeMock.Setup(o => o.Version).Returns("1.2");
+            dataConsumerSchemeMock.Setup(o => o.Id).Returns(DataConsumerScheme.FixedId);
+            dataConsumerSchemeMock.Setup(o => o.Version).Returns(DataConsumerScheme.FixedVersion);
             IDataConsumerScheme dataConsumerScheme = dataConsumerSchemeMock.Object;
             s.AddDataConsumerScheme(dataConsumerScheme);
             CollectionAssert.IsNotEmpty(s.DataConsumerSchemes);
@@ -301,8 +302,8 @@ namespace SdmxSourceUtilTests
                                   .Returns(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataProviderScheme));
 
             dataProviderSchemeMock.Setup(o => o.AgencyId).Returns("TEST_AGENCY");
-            dataProviderSchemeMock.Setup(o => o.Id).Returns("ID_DATAPROVIDERSCHEME");
-            dataProviderSchemeMock.Setup(o => o.Version).Returns("1.2");
+            dataProviderSchemeMock.Setup(o => o.Id).Returns(DataProviderScheme.FixedId);
+            dataProviderSchemeMock.Setup(o => o.Version).Returns(DataProviderScheme.FixedVersion);
             IDataProviderScheme dataProviderScheme = dataProviderSchemeMock.Object;
             s.AddDataProviderScheme(dataProviderScheme);
             CollectionAssert.IsNotEmpty(s.DataProviderSchemes);

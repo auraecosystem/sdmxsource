@@ -109,7 +109,7 @@ namespace GuideTests.Chapter4
 
             // Step 3 - Create a Readable Data Location from the File
             var structureFile = new FileInfo("tests/structures/chapter2/structures_full.xml");
-            var dataFile = new FileInfo("tests/data/chapter3/sample_data.xml");
+            var dataFile = new FileInfo("tests/Data/chapter3/sample_data.xml");
 
             main.ReadData(structureFile, dataFile);
             main.Transform(structureFile,dataFile);

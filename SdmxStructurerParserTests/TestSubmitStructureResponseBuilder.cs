@@ -76,7 +76,7 @@ namespace SdmxStructureParserTests
             }
         }
 
-        [TestCase(SdmxSchemaEnumType.VersionTwoPointOne, @"tests\v21\Structure\NA_PENS+ESTAT+1.0.xml")]
+        [TestCase(SdmxSchemaEnumType.VersionTwoPointOne, @"tests/v21/Structure/NA_PENS+ESTAT+1.0.xml")]
         public void TestBuildSuccessResponseFile(SdmxSchemaEnumType version, string file)
         {
             var responseBuilder = new SubmitStructureResponseBuilder();

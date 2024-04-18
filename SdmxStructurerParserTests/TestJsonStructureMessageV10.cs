@@ -164,7 +164,7 @@ namespace SdmxStructureParserTests
         public void TestWriteJsonFormatV10WithBestMatchLanguageTranslator(string file)
         {
             //0: Read from xml file source
-            var sdmxObjects = new FileInfo(TestContext.CurrentContext.TestDirectory + "\\" + file).GetSdmxObjects(this._parsingManager);
+            var sdmxObjects = new FileInfo(Path.Combine(TestContext.CurrentContext.TestDirectory, file)).GetSdmxObjects(this._parsingManager);
 
             sdmxObjects.Header.Sender = BuildSender();
 
@@ -182,7 +182,7 @@ namespace SdmxStructureParserTests
 
             SdmxStructureJsonFormat sdmxStructureJsonFormat = new SdmxStructureJsonFormat(preferredLanguageTranslator, StructureOutputFormatEnumType.JsonV10);
 
-            var outputFileName = TestContext.CurrentContext.TestDirectory + "\\" + string.Format(CultureInfo.InvariantCulture, "{0}-output-bestlangmatch.json", file);
+            var outputFileName = Path.Combine(TestContext.CurrentContext.TestDirectory, string.Format(CultureInfo.InvariantCulture, "{0}-output-bestlangmatch.json", file));
             if (File.Exists(outputFileName))
                 File.Delete(outputFileName);
 

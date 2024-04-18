@@ -1,5 +1,7 @@
 namespace SdmxDataParserTests
 {
+    using System;
+
     using System.Collections.Generic;
     using System.IO;
     using System.Linq;
@@ -235,7 +237,7 @@ namespace SdmxDataParserTests
 
                     VerifyAttributes(dataReaderEngine.CurrentObservation.Attributes, new Dictionary<string, string>() {
                         {"OBS_STATUS", "D"},
-                        {"XHTML_TYPE", "<p>This is some \"xhtml\" with a line\r\nbreak</p>"},
+                        {"XHTML_TYPE", $"<p>This is some \"xhtml\" with a line{Environment.NewLine}break</p>"},
                         {"INTEGER_TYPE", "999"},
                         {"DECIMAL_TYPE", "99.9"},
                         {"DATETIME_TYPE", "2009-11-28T23:59:59"}});

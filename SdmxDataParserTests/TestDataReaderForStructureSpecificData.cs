@@ -35,7 +35,7 @@ namespace SdmxDataParserTests
             this._factory = new ReadableDataLocationFactory();
         }
 
-        [TestCase(@"tests\v30\samples\Data - Simple Data Attributes\\ECB_EXR.xml", @"tests\v30\samples\Dataflow\dataflow.xml", @"tests\v30\samples\Data Structure Definition\EXR.xml")]
+        [TestCase(@"tests/v30/samples/Data - Simple Data Attributes/ECB_EXR.xml", @"tests/v30/samples/Dataflow/dataflow.xml", @"tests/v30/samples/Data Structure Definition/EXR.xml")]
         public void TestSimpleDataAttributes(string file,string dataflow, string dsdFile)
         {
             var retrievalManager = new InMemoryRetrievalManager();
@@ -102,7 +102,7 @@ namespace SdmxDataParserTests
         }
 
 
-        [TestCase(@"tests\v30\samples\Data - Complex Data Attributes\ECB_EXR_CA.xml", @"tests\v30\samples\Data - Complex Data Attributes\dataflow.xml", @"tests\v30\samples\Data - Complex Data Attributes\ECB_EXR_CA_DSD.xml")]
+        [TestCase(@"tests/v30/samples/Data - Complex Data Attributes/ECB_EXR_CA.xml", @"tests/v30/samples/Data - Complex Data Attributes/dataflow.xml", @"tests/v30/samples/Data - Complex Data Attributes/ECB_EXR_CA_DSD.xml")]
         public void TestComplexDataAttributes(string file, string dataflow, string dsdFile)
         {
             var retrievalManager = new InMemoryRetrievalManager();
@@ -172,7 +172,7 @@ namespace SdmxDataParserTests
             }
         }
 
-        [TestCase(@"tests\v30\samples\Data - Simple Data Attributes\\ECB_EXR.xml", @"tests\v30\samples\Dataflow\dataflow.xml", @"tests\v30\samples\Data Structure Definition\EXR.xml")]
+        [TestCase(@"tests/v30/samples/Data - Simple Data Attributes/ECB_EXR.xml", @"tests/v30/samples/Dataflow/dataflow.xml", @"tests/v30/samples/Data Structure Definition/EXR.xml")]
         public void TestDataReaderFactory(string file, string dataflow, string dsdFile)
         {
             var retrievalManager = new InMemoryRetrievalManager();
@@ -236,7 +236,7 @@ namespace SdmxDataParserTests
             }
         }
 
-        [TestCase(@"tests\v30\samples\Confluence\DATA_DSD_NEW_FEATURE.xml", @"tests\v30\samples\Confluence\datastructure.xml")]
+        [TestCase(@"tests/v30/samples/Confluence/DATA_DSD_NEW_FEATURE.xml", @"tests/v30/samples/Confluence/datastructure.xml")]
         public void TestMultipleMeasuresDataAttributes(string file, string structuresFile)
         {
             var retrievalManager = new InMemoryRetrievalManager();

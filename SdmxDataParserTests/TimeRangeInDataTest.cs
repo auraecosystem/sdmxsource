@@ -65,8 +65,8 @@ namespace SdmxDataParserTests
             SdmxException.SetMessageResolver(new MessageDecoder());
         }
 
-        [TestCase(@"tests\Data\ESTAT_NA_MAIN_1_0-Range.xml", @"tests\v21\Structure\ESTAT+NA_MAIN+1.0.xml", DataEnumType.Compact21)]
-        [TestCase(@"tests\Data\ESTAT_NA_MAIN_1_0-Range.xml", @"tests\v21\Structure\ESTAT+NA_MAIN+1.0.xml", DataEnumType.Generic21)]
+        [TestCase(@"tests/Data/ESTAT_NA_MAIN_1_0-Range.xml", @"tests/v21/Structure/ESTAT+NA_MAIN+1.0.xml", DataEnumType.Compact21)]
+        [TestCase(@"tests/Data/ESTAT_NA_MAIN_1_0-Range.xml", @"tests/v21/Structure/ESTAT+NA_MAIN+1.0.xml", DataEnumType.Generic21)]
         public void ShouldWriteSdmx21DataWithTimeRange(string file, string dsd, DataEnumType dataEnumType)
         {
             var retrievalManager = new InMemoryRetrievalManager();
@@ -107,7 +107,7 @@ namespace SdmxDataParserTests
             Assert.That(obsCount, Is.GreaterThan(0));
         }
 
-        [TestCase(@"tests\Data\ESTAT_NA_MAIN_1_0-Range.xml", @"tests\v21\Structure\ESTAT+NA_MAIN+1.0.xml")]
+        [TestCase(@"tests/Data/ESTAT_NA_MAIN_1_0-Range.xml", @"tests/v21/Structure/ESTAT+NA_MAIN+1.0.xml")]
         public void ShouldReadSdmx21DataWithTimeRange(string file, string dsd)
         {
             var retrievalManager = new InMemoryRetrievalManager();
