@@ -122,7 +122,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <summary>
         ///     Gets the number of months in a period e.g. 1 for Monthly, 3 for quarterly (For SDMX TIme Period)
         /// </summary>
-        public byte MonthsPerPeriod
+        public override byte MonthsPerPeriod
         {
             get
             {
@@ -172,6 +172,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             var date = PeriodicityHelper.ConvertGregorianToDateTime(sdmxPeriod, SdmxDateTimeFormat, SdmxDateTimeFormatWithOffset);
             return start ? date : date.AddMonths(1).AddDays(-1);
         }
+
+        public override DateTimeOffset EnsureBeginingOfPeriod(DateTimeOffset startPeriod)
+        {
+            return EnsureBeginingOfMonth(startPeriod, 1);
+        }
+
 
         /// <inheritdoc />
         public bool IsValidPeriod(string sdmxPeriod)

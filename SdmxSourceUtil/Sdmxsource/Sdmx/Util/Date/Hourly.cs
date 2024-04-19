@@ -138,7 +138,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <summary>
         ///     Gets the number of months in a period e.g. 1 for Monthly, 3 for quarterly (For SDMX TIme Period)
         /// </summary>
-        public byte MonthsPerPeriod
+        public override byte MonthsPerPeriod
         {
             get
             {
@@ -180,6 +180,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         public DateTime AddPeriod(DateTime dateTime)
         {
             return Calendar.AddHours(dateTime, 1);
+        }
+        /// <inheritdoc/>
+        public override DateTimeOffset AddPeriod(DateTimeOffset dateTime)
+        {
+            return dateTime.AddHours(1);
         }
 
         /// <inheritdoc />

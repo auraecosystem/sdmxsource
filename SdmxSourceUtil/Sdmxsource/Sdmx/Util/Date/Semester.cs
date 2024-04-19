@@ -116,7 +116,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <summary>
         ///     Gets the number of months in a period e.g. 1 for Monthly, 3 for quarterly (For SDMX TIme Period)
         /// </summary>
-        public byte MonthsPerPeriod
+        public override byte MonthsPerPeriod
         {
             get
             {

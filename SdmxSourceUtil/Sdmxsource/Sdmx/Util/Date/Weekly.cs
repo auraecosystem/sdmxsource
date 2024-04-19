@@ -141,7 +141,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <summary>
         ///     Gets the number of months in a period e.g. 1 for Monthly, 3 for quarterly (For SDMX TIme Period)
         /// </summary>
-        public byte MonthsPerPeriod
+        public override byte MonthsPerPeriod
         {
             get
             {
@@ -183,6 +183,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         public DateTime AddPeriod(DateTime dateTime)
         {
             return Calendar.AddWeeks(dateTime, 1);
+        }
+        /// <inheritdoc/>
+        public override DateTimeOffset AddPeriod(DateTimeOffset dateTime)
+        {
+            return Calendar.AddWeeks(dateTime.UtcDateTime, 1);
         }
 
         // https://www.epochconverter.com/weeks/2004
@@ -419,6 +424,20 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             }
 
             return ShortYearWeeks;
+        }
+
+        /// <inheritdoc/>
+        public override DateTimeOffset EnsureBeginingOfPeriod(DateTimeOffset startPeriod)
+        {
+            // TODO use ISOWeek but needs .NET Standard 2.1 or .NET 3.1 or later
+            var firstMonday = SetDateToStartOfNextWeek(startPeriod);
+            var normTime = SetDateToStartOfTheWeek(firstMonday);
+            var weekOfYear = this._calendar.GetWeekOfYear(normTime.Date, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
+            int year = GetWeekYear(weekOfYear, normTime);
+
+            var ret = new DateTimeOffset(year, 1, 4, 0, 0, 0, startPeriod.Offset).AddDays((weekOfYear - 1) * 7);
+            int normalizeDayOfWeek = ((int)this._calendar.GetDayOfWeek(ret.DateTime) + 6) % 7;
+            return ret.AddDays(-normalizeDayOfWeek);
         }
     }
 }

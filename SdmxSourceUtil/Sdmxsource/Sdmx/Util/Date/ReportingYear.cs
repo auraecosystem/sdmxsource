@@ -122,7 +122,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <summary>
         ///     Gets the number of months in a period e.g. 1 for Monthly, 3 for quarterly (For SDMX TIme Period)
         /// </summary>
-        public byte MonthsPerPeriod
+        public override byte MonthsPerPeriod
         {
             get
             {
@@ -165,7 +165,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             return Calendar.AddYears(dateTime, 1);
         }
-
+        /// <inheritdoc/>
+        public override DateTimeOffset AddPeriod(DateTimeOffset dateTime)
+        {
+            return dateTime.AddYears(1);
+        }
         /// <summary>
         ///     Convert an SDMX Time Period type to a System.DateTime object
         /// </summary>
@@ -249,6 +253,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             time = EnsureIncludesWholeYear(time);
             string format = time.Offset == TimeSpan.Zero ? SdmxDateTimeFormat : SdmxDateTimeFormatWithOffSet;
             return time.ToString(format, fmt);
+        }
+
+        public override DateTimeOffset EnsureBeginingOfPeriod(DateTimeOffset startPeriod)
+        {
+            return base.EnsureIncludesWholeYear(startPeriod);
         }
     }
 }

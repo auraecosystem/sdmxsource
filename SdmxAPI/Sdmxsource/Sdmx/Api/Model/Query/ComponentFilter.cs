@@ -28,6 +28,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
     using System.Collections.Generic;
     using System.Linq;
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
     /// <summary>
     /// Represents a filter for a component in DDB
@@ -89,6 +90,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         /// </summary>
         /// <returns>a list of one or two values for the time range.</returns>
         public abstract List<string> GetTimeRangeValues();
+        /// <summary>
+        /// Gets the ITimeRange set values linked with OR.
+        /// </summary>
+        /// <returns>The time range sets , e.g. (time equals X or (time gt start and time lt end) or .. ) </returns>
+        public abstract IList<ITimeRange> GetTimeRange();
 
         /// <summary>
         /// Returns the next Filter in the stack.

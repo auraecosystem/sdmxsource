@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mes:Structure xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:structure="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure" xmlns:common="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">
+  <mes:Header>
+    <mes:ID>CNS_PR</mes:ID>
+    <mes:Test>false</mes:Test>
+    <mes:Prepared>2014-05-07T09:36:31.298Z</mes:Prepared>
+    <mes:Sender id="DSW"/>
+    <mes:Receiver id="unknown"/>
+  </mes:Header>
+  <mes:Structures>
+    <structure:Constraints>
+
+      <structure:ContentConstraint id="CC_IND_TURN" agencyID="IT1" version="1.0" type="Actual">
+
+        <common:Annotations>
+
+          <common:Annotation id="DDB_CONTENT_CONSTRAINT">
+
+            <common:AnnotationType>DDB_CONTENT_CONSTRAINT</common:AnnotationType>
+
+          </common:Annotation>
+
+        </common:Annotations>
+
+        <common:Name xml:lang="en">CC Indutrial Turnover index</common:Name>
+
+        <structure:ConstraintAttachment>
+
+          <structure:Dataflow>
+
+            <Ref id="DF_IND_TURN" version="1.0" agencyID="IT1" package="datastructure" class="Dataflow" />
+
+          </structure:Dataflow>
+
+        </structure:ConstraintAttachment>
+
+        <structure:CubeRegion include="true">
+
+          <common:KeyValue id="FREQ">
+
+            <common:Value>M</common:Value>
+
+          </common:KeyValue>
+
+          <common:KeyValue id="REF_AREA">
+
+            <common:Value>IT</common:Value>
+
+          </common:KeyValue>
+
+          <common:KeyValue id="SEASONAL_ADJUST">
+
+            <common:Value>S</common:Value>
+
+          </common:KeyValue>
+
+          <common:KeyValue id="INDICATOR">
+
+            <common:Value>TOVD</common:Value>
+
+            <common:Value>TOVE</common:Value>
+
+            <common:Value>TOVT</common:Value>
+
+          </common:KeyValue>
+
+          <common:KeyValue id="ACTIVITY">
+
+            <common:Value>C</common:Value>
+
+            <common:Value>D</common:Value>
+
+            <common:Value>MIG_ING</common:Value>
+
+          </common:KeyValue>
+
+          <common:KeyValue id="BASE_PER">
+
+            <common:Value>2015</common:Value>
+
+          </common:KeyValue>
+
+          <common:KeyValue id="TIME_PERIOD">
+
+            <common:TimeRange>
+
+              <common:StartPeriod isInclusive="true">1990-01-01</common:StartPeriod>
+
+              <common:EndPeriod isInclusive="true">2007-04-30</common:EndPeriod>
+
+            </common:TimeRange>
+          </common:KeyValue>
+        </structure:CubeRegion>
+      </structure:ContentConstraint>
+    </structure:Constraints>
+  </mes:Structures>
+</mes:Structure>
