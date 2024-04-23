@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<message:Structure xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/common" xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <message:Header>
+        <message:ID>IREF718901</message:ID>
+        <message:Test>false</message:Test>
+        <message:Prepared>2021-09-02T08:38:17Z</message:Prepared>
+        <message:Sender id="ZZZ"/>
+        <message:Receiver id="not_supplied"/>
+    </message:Header>
+    <message:Structures>
+        <str:ValueLists>
+            <str:ValueList agencyID="ACY" id="VL_SYMBOLS" isExternalReference="false" urn="urn:sdmx:org.sdmx.infomodel.codelist.ValueList=ACY:VL_SYMBOLS(1.0.0)" version="1.0.0">
+                <com:Name xml:lang="en">TEST</com:Name>
+                <str:ValueItem id="£">
+                    <com:Name xml:lang="en">Pound</com:Name>
+                </str:ValueItem>
+                <str:ValueItem id="$">
+                    <com:Name xml:lang="en">Dollar</com:Name>
+                </str:ValueItem>
+                <str:ValueItem id="%">
+                    <com:Name xml:lang="en">Percent</com:Name>
+                </str:ValueItem>
+                <str:ValueItem id="&amp;">
+                    <com:Name xml:lang="en">Ampersand</com:Name>
+                </str:ValueItem>
+            </str:ValueList>
+        </str:ValueLists>
+    </message:Structures>
+</message:Structure>

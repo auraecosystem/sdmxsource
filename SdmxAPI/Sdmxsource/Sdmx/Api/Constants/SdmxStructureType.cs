@@ -41,6 +41,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Valuelist;
 
     #endregion
 
@@ -333,6 +334,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         ///     The value list.
         /// </summary>
         ValueList,
+
+        /// <summary>
+        ///    The Value Item
+        /// </summary>
+        ValueItem,
 
         // CATEGORY SCHEME
 
@@ -766,8 +772,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         new SdmxStructureType(
                         SdmxStructureEnumType.CodeListRef,
                         "CodelistRef")
-                    },                   
-                    
+                    },
+
                     {
                         SdmxStructureEnumType.CodelistExtension,
                         new SdmxStructureType(
@@ -1031,7 +1037,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         "codelist",
                         "Codelist",
                         "Codelist")
-                    },          
+                    },
                     {
                         SdmxStructureEnumType.Code,
                         new SdmxStructureType(
@@ -1040,7 +1046,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         "Code",
                         "Code",
                         SdmxStructureEnumType.CodeList)
-                    },                 
+                    },
                     {
                         SdmxStructureEnumType.HierarchicalCodelist,
                         new SdmxStructureType(
@@ -1101,11 +1107,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         SdmxStructureEnumType.ValueList,
                         new SdmxStructureType(
                         SdmxStructureEnumType.ValueList,
-                        typeof(IValueList),//TODO: add interface
+                        typeof(IValueListObject),//TODO: add interface
                         "codelist",
                         "ValueList",
                         "Value List")
-                    },
+                    },                  
                     {
                         // CATEGORY SCHEME        
                         SdmxStructureEnumType.Categorisation,
@@ -2418,7 +2424,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 // %%% Hardcoded the 1.0  as we cannot have const on interfaces 
                 // %%% version = IMaintainableObject.DEFAULT_VERSION;
                 version = DefaultVersion;
-            }          
+            }
 
             switch (this.EnumType)
             {
@@ -2427,7 +2433,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 case SdmxStructureEnumType.DataProviderScheme:
                 case SdmxStructureEnumType.DataProvider:
                 case SdmxStructureEnumType.DataConsumerScheme:
-                case SdmxStructureEnumType.DataConsumer:                
+                case SdmxStructureEnumType.DataConsumer:
                 case SdmxStructureEnumType.MetadataProviderScheme:
                 case SdmxStructureEnumType.MetadataProvider:
                     version = "1.0";  //Versionless structure
