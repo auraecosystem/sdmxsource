@@ -40,6 +40,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Valuelist;
 
     #endregion
 
@@ -124,6 +125,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         ///     Gets all the key families in this container, returns an empty set if no key families exist
         /// </summary>
         ISet<IDataStructureObject> DataStructures { get; }
+
+        /// <summary>
+        ///    all the value lists in this container, returns an empty set if no validation schemes exist
+        /// </summary>
+        ISet<IValueListObject> ValueLists { get; }
 
         /// <summary>
         ///     Gets a value indicating whether there are agency schemes in this container
