@@ -6,9 +6,9 @@
 
 1. Support for empty Annotation URL.
 1. Bugfixes related to SDMX-ML 3.0.0
-  1. Fix parsing SDMX-ML 3.0.0 data files in some cases
-  1. Valid to/from not written in SDMX-ML 3.0.0 files
-  1. Organisation schemes, Contact URI not parsed/written correctly
+   1. Fix parsing SDMX-ML 3.0.0 data files in some cases
+   1. Valid to/from not written in SDMX-ML 3.0.0 files
+   1. Organisation schemes, Contact URI not parsed/written correctly
 
 ### Tickets v9.11.0
 
