@@ -58,7 +58,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
             _structureTypesToNodeName.Put("HierarchyAssociations", SdmxStructureEnumType.HierarchyAssociation);
             _structureTypesToNodeName.Put("Metadataflows", SdmxStructureEnumType.MetadataFlow);
             _structureTypesToNodeName.Put("MetadataProviderSchemes", SdmxStructureEnumType.MetadataProviderScheme);
-            //        structureTypesToNodeName.put("MetadataProvisionAgreements", SDMX_STRUCTURE_TYPE.METADATA_PROVISION);
+            _structureTypesToNodeName.Put("MetadataProvisionAgreements", SdmxStructureEnumType.MetadataProvisionAgreement);
             _structureTypesToNodeName.Put("MetadataStructures", SdmxStructureEnumType.Msd);
             //        structureTypesToNodeName.put("NamePersonalisationSchemes", SDMX_STRUCTURE_TYPE.VTL_NAME_PERSONALISATION_SCHEME);
             _structureTypesToNodeName.Put("OrganisationUnitSchemes", SdmxStructureEnumType.OrganisationUnitScheme);

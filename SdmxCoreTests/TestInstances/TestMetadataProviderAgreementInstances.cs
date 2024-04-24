@@ -37,7 +37,7 @@ namespace SdmxCoreTests.TestInstances
             TestMaintainableUtil.SetMaintainableProperties(mutable, "ACY", "MDP", "1.0.0");
             mutable.SetMetadataflowRef(new StructureReferenceImpl("ACY", "FLOW", "1.0.0", SdmxStructureEnumType.MetadataFlow));
             mutable.SetMetadataProviderRef(new StructureReferenceImpl("MDP", "METADATA_PROVIDERS", "1.0", SdmxStructureEnumType.MetadataProvider, "MDP1"));
-            mutable.AddTarget(new StructureReferenceImpl("*", "*", "*", SdmxStructureEnumType.Dataflow));
+            mutable.AddTarget(new StructureReferenceImpl(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow)));
             return mutable.ImmutableInstance;
         }
     }
