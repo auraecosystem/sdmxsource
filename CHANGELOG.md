@@ -1,10 +1,24 @@
 # Changelog
 
-## sdmxsource.net v9.11.0 (2024-04-17)
+## sdmxsource.net v9.11.0 (2024-04-25)
 
 ### Details v9.11.0
 
-There are no changes between previous release 9.10.0 and 9.11.0. This release was only made in order to align SdmxSource version with public release 9.11.0 version.
+1. Support for empty Annotation URL.
+1. Bugfixes related to SDMX-ML 3.0.0
+  1. Fix parsing SDMX-ML 3.0.0 data files in some cases
+  1. Valid to/from not written in SDMX-ML 3.0.0 files
+  1. Organisation schemes, Contact URI not parsed/written correctly
+
+### Tickets v9.11.0
+
+The following new features added:
+
+- SDMXRI-2396: SRI Issues (1) (ISTAT)
+
+The following bugs have been corrected:
+
+- SDMXRI-2397: SDMXRI minor issues found in v9.10.0-(2024-01-04)
 
 ## sdmxsource.net v9.10.0 (2024-04-01)
 
