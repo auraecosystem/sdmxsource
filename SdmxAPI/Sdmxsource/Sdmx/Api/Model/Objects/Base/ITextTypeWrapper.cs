@@ -45,5 +45,18 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         /// </summary>
         /// <value> </value>
         string Value { get; }
+
+        /// <summary>
+        /// Documented from the java.util.Locale
+        /// Returns the language code of this Locale. 
+        /// Note: ISO 639 is not a stable standard— some languages' codes have changed. Locale's constructor recognizes both the new and the old codes for the languages whose codes have changed, but this function always returns the old code. If you want to check for a specific language whose code has changed, don't do 
+        /// 
+        /// To fix this, the comparison between a Local language should be done on this method, not the getLocaleMethod
+        /// if (locale.getLanguage().equals(textType.getLocale())) // BAD!
+        ///    
+        /// Instead, do 
+        ///  if (locale.getLanguage().equals(textType.getISO639Language()))
+        /// </summary>
+        string ISO639Language { get; }
     }
 }
