@@ -311,7 +311,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         ISet<IHierarchyAssociation> HierarchyAssociations { get; }
 
 
-
+        /// <summary>
+        ///     Gets all the provision agreements in this container, returns an empty set if no provision agreements exist
+        /// </summary>
+        ISet<IStructureMapV3Object> StructureMapsV30 { get; }
         /// <summary>
         ///     Adds an agency to this container, if the agency already exists in this container then it will be overwritten.
         /// </summary>

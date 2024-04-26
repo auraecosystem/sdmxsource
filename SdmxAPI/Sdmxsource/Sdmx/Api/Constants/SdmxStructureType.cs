@@ -689,6 +689,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         ///     The reporting taxonomy map for SDMX v3.0.
         /// </summary>
         ReportingTaxonomyMapV30,
+
+        /// <summary>
+        /// Time Component Map
+        /// </summary>
+        TimeComponentMap
     }
 
     /// <summary>
@@ -1529,6 +1534,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         "Structure Map",
                         SdmxStructureEnumType.StructureSet)
                     },
+
                     {
                         SdmxStructureEnumType.ReportingTaxonomyMap,
                         new SdmxStructureType(
