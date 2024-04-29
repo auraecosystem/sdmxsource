@@ -44,6 +44,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Valuelist;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Util.Sort;
     using Org.Sdmxsource.Util;
@@ -90,6 +91,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         ///    The _geoGridCodelists
         /// </summary>
         private readonly ISet<IGeoGridCodelistObject> _geoGridCodelists;
+
+        /// <summary>
+        ///   The _valueLists
+        /// </summary>
+        private readonly ISet<IValueListObject> _valueLists;
 
         /// <summary>
         ///     The _concept schemes.
@@ -224,6 +230,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             this._contentConstraints = new HashSet<IContentConstraintObject>();
             this._categorySchemes = new HashSet<ICategorySchemeObject>();
             this._codelists = new HashSet<ICodelistObject>();
+            this._valueLists = new HashSet<IValueListObject>();
             this._geographicCodelists = new HashSet<IGeographicCodelistObject>();
             this._geoGridCodelists = new HashSet<IGeoGridCodelistObject>();
             this._conceptSchemes = new HashSet<IConceptSchemeObject>();
@@ -472,6 +479,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             get
             {
                 return new RetrunSetCreator<IGeoGridCodelistObject>().CreateReturnSet(this._geoGridCodelists);
+            }
+        }
+
+        /// <summary>
+        ///   Gets the ValueLists
+        /// </summary>
+        public ISet<IValueListObject> ValueLists
+        {
+            get
+            {
+                return new RetrunSetCreator<IValueListObject>().CreateReturnSet(this._valueLists);
             }
         }
 
@@ -1094,6 +1112,19 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
+        ///    The add valuelist.
+        /// </summary>
+        /// <param name="valuelist"></param>
+        public void AddValuelist(IValueListObject valuelist)
+        {
+            if (valuelist != null)
+            {
+                this._valueLists.Remove(valuelist);
+                this._valueLists.Add(valuelist);
+            }
+        }
+
+        /// <summary>
         ///     The add geographiccodelist.
         /// </summary>
         /// <param name="geographiccodelist">
@@ -1334,6 +1365,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             if (geoGridCodelist != null)
             {
                 this.AddGeoGridCodelist(geoGridCodelist);
+                return;
+            }
+
+            var valueList = identifiableObject as IValueListObject;
+            if(valueList != null)
+            {
+                this.AddValuelist(valueList);
                 return;
             }
 
@@ -2139,6 +2177,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             AddAgencyMaintainedStructuresToSet(returnSet, agency, this._codelists);
             AddAgencyMaintainedStructuresToSet(returnSet, agency, this._geographicCodelists);
             AddAgencyMaintainedStructuresToSet(returnSet, agency, this._geoGridCodelists);
+            AddAgencyMaintainedStructuresToSet(returnSet, agency, this._valueLists);
             AddAgencyMaintainedStructuresToSet(returnSet, agency, this._conceptSchemes);
             AddAgencyMaintainedStructuresToSet(returnSet, agency, this._dataflows);
             AddAgencyMaintainedStructuresToSet(returnSet, agency, this._hcls);
@@ -2346,10 +2385,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
 
                 case SdmxStructureEnumType.ValueList:
                     {
-                        returnSet.AddAll(this._structureMaps);
+                        returnSet.AddAll(this._valueLists);
                         break;
                     }
-
                 
                 case SdmxStructureEnumType.MetadataProvider:
                 
@@ -2714,6 +2752,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             this._codelists.UnionWith(sdmxObjects.Codelists);
             this._geographicCodelists.UnionWith(sdmxObjects.GeographicCodelists);
             this._geoGridCodelists.UnionWith(sdmxObjects.GeoGridCodelists);
+            this._valueLists.UnionWith(sdmxObjects.ValueLists);
             this._conceptSchemes.UnionWith(sdmxObjects.ConceptSchemes);
             this._dataflows.UnionWith(sdmxObjects.Dataflows);
             this._hcls.UnionWith(sdmxObjects.HierarchicalCodelists);

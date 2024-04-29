@@ -55,7 +55,6 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
     using Org.Sdmxsource.Util;
-    using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Metadata;
     using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Constraint;
     using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Hcl;
     using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Metadata;
@@ -152,6 +151,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
             {
                 SdmxStructureEnumType.Categorisation,
                 SdmxStructureEnumType.CodeList,
+                SdmxStructureEnumType.ValueList,
                 SdmxStructureEnumType.ConceptScheme,
                 SdmxStructureEnumType.Dsd,
                 SdmxStructureEnumType.Dataflow,
@@ -374,7 +374,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
             //        WriteStructures(writer, "TransformationSchemes", objects, SDMX_STRUCTURE_TYPE.VTL_TRANSFORMATION_SCHEME, additionalLinks);
             //        WriteStructures(writer, "UserDefinedOperatorSchemes", objects, SDMX_STRUCTURE_TYPE.VTL_USER_DEFINED_OPERATOR_SCHEME, additionalLinks);
             //
-            //        WriteStructures(writer, "ValueLists", objects, SDMX_STRUCTURE_TYPE.VALUE_LIST, additionalLinks);
+            WriteStructures(writer, "ValueLists", objects.ValueLists, StaxValuelistWriterEngineV3.Instance, additionalLinks);
             //        WriteStructures(writer, "VtlMappingSchemes", objects, SDMX_STRUCTURE_TYPE.VTL_MAPPING_SCHEME, additionalLinks);
         }
 

@@ -1,6 +1,6 @@
 // -----------------------------------------------------------------------
 // <copyright file="TextTypeUtil.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
+//   Date Created : 2024-04-23
 //   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
@@ -33,7 +33,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Util;
-
+    using Org.Sdmxsource.Util.Io;
     using TextType = Org.Sdmxsource.Sdmx.Api.Constants.TextType;
 
     /// <summary>
@@ -41,6 +41,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
     /// </summary>
     public static class TextTypeUtil
     {
+        public static readonly string _localeFilter = "restrict-locale";
+
+        /// <summary>
+        ///  Gets the locale on the ThreadLocal for the user, this locale will be used as a way to filter out other locales when writing structures
+        /// </summary>
+        public static ITextTypeWrapper LocaleFilter => (ITextTypeWrapper)ThreadLocalUtil.RetrieveFromThread(_localeFilter);
+
+        /// <summary>
+        ///  Returns true if there is a locale filter set
+        /// </summary>
+        public static bool HasLocaleFilter => ThreadLocalUtil.Contains(_localeFilter);
+
         /// <summary>
         ///     The get default locale.
         /// </summary>
@@ -74,6 +86,37 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
             }
 
             return null;
+        }
+
+        /// <summary>
+        ///    Returns the same input list unless the ThreadLocal contains a restriction on the locale, in which case the list is filtered
+        ///    to return only the text with the given locale, or if no text with the specified locale exists, then the list will use whatever
+        ///    the next best default is, based on the method getDefaultLocale.
+        /// </summary>
+        /// <param name="tt"></param>
+        /// <returns></returns>
+        public static List<ITextTypeWrapper> OptionalFilterOnTextType(List<ITextTypeWrapper> tt)
+        {
+            if (HasLocaleFilter)
+            {
+                string langFilter = LocaleFilter.Locale;
+                List<ITextTypeWrapper> returnList = new List<ITextTypeWrapper>();
+                foreach (var currentTT in tt)
+                {
+                    if (!string.IsNullOrEmpty(langFilter) && langFilter.Equals(currentTT.ISO639Language))
+                    {
+                        returnList.Add(currentTT);
+                        return returnList;
+                    }
+                }
+                ITextTypeWrapper defaultTT = GetDefaultLocale(tt);
+                if (defaultTT != null)
+                {
+                    returnList.Add(defaultTT);
+                }
+                return returnList;
+            }
+            return tt;
         }
 
         /// <summary>

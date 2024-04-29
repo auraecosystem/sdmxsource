@@ -281,6 +281,7 @@
 
   <ItemGroup>
     <Folder Include="Resources\Engine\Structure\3.0.0\MetadataProviderScheme\" />
+    <Folder Include="Resources\Engine\Structure\3.0.0\ValueList\" />
   </ItemGroup>
 
 </Project>

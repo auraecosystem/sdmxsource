@@ -57,6 +57,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </summary>
         private string _valueren;
 
+        [NonSerialized]
+        private string _iso639Language = null;
+
         /// <summary>
         ///     Initializes a new instance of the <see cref="TextTypeWrapperImpl" /> class.
         /// </summary>
@@ -306,6 +309,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 }
             }
         }
+
+        /// <summary>
+        ///  Gets the ISO639Language
+        /// </summary>
+        public string ISO639Language => string.IsNullOrEmpty(_iso639Language) ? new CultureInfo(_locale).TwoLetterISOLanguageName : null;       
 
         /// <summary>
         ///     The deep equals.
