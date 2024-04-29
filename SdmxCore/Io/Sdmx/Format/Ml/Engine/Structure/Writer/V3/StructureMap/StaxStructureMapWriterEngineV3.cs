@@ -108,13 +108,13 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.StructureMap
                 string periodResolution = null;
                 switch (map.PeriodResolution)
                 {
-                    case PERIOD_POSITION.END_PERIOD:
+                    case PERIOD_POSITION.ENDOFPERIOD:
                         periodResolution = "endOfPeriod";
                         break;
-                    case PERIOD_POSITION.MID_PERIOD:
+                    case PERIOD_POSITION.MIDPERIOD:
                         periodResolution = "midPeriod";
                         break;
-                    case PERIOD_POSITION.START_PERIOD:
+                    case PERIOD_POSITION.STARTOFPERIOD:
                         periodResolution = "startOfPeriod";
                         break;
                 }

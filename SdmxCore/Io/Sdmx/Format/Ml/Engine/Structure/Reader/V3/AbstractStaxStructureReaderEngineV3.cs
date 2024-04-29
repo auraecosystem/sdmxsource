@@ -45,6 +45,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
     using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Hcl;
     using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Metadata;
     using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.OrgScheme;
+    using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.StructureMap;
 
 #pragma warning disable CS0308 // Warning CS0308: The non-generic type 'System.Collections.ArrayList' cannot be used with type arguments
     public abstract class AbstractStaxStructureReaderEngineV3 : IStaxStructureReaderEngine
@@ -250,6 +251,12 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
                     break;
                 case SdmxStructureEnumType.MetadataProvisionAgreement:
                     foreach (IMaintainableObject maint in StaxMetadataProvisionReaderEngineV3.Instance.ProcessSDMX(reader))
+                    {
+                        AddIdentifiable(objects, structureType, maint);
+                    }
+                    break;
+                case SdmxStructureEnumType.StructureMapV30:
+                    foreach (IMaintainableObject maint in StaxStructureMapReaderEngineV3.Instance.ProcessSDMX(reader))
                     {
                         AddIdentifiable(objects, structureType, maint);
                     }

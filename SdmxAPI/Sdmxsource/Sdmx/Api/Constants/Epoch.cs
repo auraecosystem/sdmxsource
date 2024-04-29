@@ -34,14 +34,4 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         MICROSECOND,
         NANOSECOND
     }
-
-    public static class EpochExtensions
-    {
-        public static EPOCH FromString(string str)
-        {
-            return Enum.GetValues(typeof(EPOCH))
-                       .Cast<EPOCH>()
-                       .FirstOrDefault(e => e.ToString().Equals(str, StringComparison.OrdinalIgnoreCase));
-        }
-    }
 }

@@ -29,9 +29,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
     /// </summary>
     public enum PERIOD_POSITION
     {
-        START_PERIOD,
-        MID_PERIOD,
-        END_PERIOD
+        STARTOFPERIOD,
+        MIDPERIOD,
+        ENDOFPERIOD
     }
 
     /// <summary>
@@ -48,34 +48,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             switch (periodPosition)
             {
-                case PERIOD_POSITION.START_PERIOD:
+                case PERIOD_POSITION.STARTOFPERIOD:
                     return "start";
-                case PERIOD_POSITION.MID_PERIOD:
+                case PERIOD_POSITION.MIDPERIOD:
                     return "mid";
-                case PERIOD_POSITION.END_PERIOD:
+                case PERIOD_POSITION.ENDOFPERIOD:
                     return "end";
                 default:
                     throw new ArgumentException("Invalid PERIOD_POSITION value");
-            }
-        }
-
-        /// <summary>
-        /// Gets the PERIOD_POSITION enum value from its string representation.
-        /// </summary>
-        /// <param name="str">The string representation</param>
-        /// <returns>The PERIOD_POSITION enum value</returns>
-        public static PERIOD_POSITION FromStringValue(string str)
-        {
-            switch (str)
-            {
-                case "start":
-                    return PERIOD_POSITION.START_PERIOD;
-                case "mid":
-                    return PERIOD_POSITION.MID_PERIOD;
-                case "end":
-                    return PERIOD_POSITION.END_PERIOD;
-                default:
-                    throw new ArgumentException("Invalid string value for PERIOD_POSITION");
             }
         }
     }

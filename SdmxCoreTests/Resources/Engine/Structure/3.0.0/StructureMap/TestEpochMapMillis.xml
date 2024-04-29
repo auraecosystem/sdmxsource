@@ -13,7 +13,7 @@
 				<com:Name xml:lang="en">Test</com:Name>
 				<str:Source>urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=SOURCE_ACY:SOURCE_DSD(1.0)</str:Source>
 				<str:Target>urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=TARGET_ACY:TARGET_DSD(1.0)</str:Target>
-				<str:EpochMap basePeriod="1970" epochPeriod="millisecond" resolvePeriod="midPeriod">
+				<str:EpochMap basePeriod="1970" epochPeriod="millisecond" resolvePeriod="startOfPeriod">
 					<str:Source>TIME_IN</str:Source>
 					<str:Target>TIME_OUT</str:Target>
 					<str:TargetFrequencyID>FREQ</str:TargetFrequencyID>
