@@ -312,9 +312,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
 
 
         /// <summary>
-        ///     Gets all the provision agreements in this container, returns an empty set if no provision agreements exist
+        ///     Gets all the structure maps in this container, returns an empty set if no structure map exist
         /// </summary>
-        ISet<IStructureMapV3Object> StructureMapsV30 { get; }
+        ISet<IStructureMapV3Object> StructureMaps { get; }
         /// <summary>
         ///     Adds an agency to this container, if the agency already exists in this container then it will be overwritten.
         /// </summary>

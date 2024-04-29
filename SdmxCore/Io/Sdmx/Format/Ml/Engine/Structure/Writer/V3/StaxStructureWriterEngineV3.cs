@@ -370,7 +370,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
             //        //ReportingTaxonomyMaps
             //        WriteStructures(writer, "RepresentationMaps", objects, SDMX_STRUCTURE_TYPE.REPRESENTATION_MAP, additionalLinks);
             //        WriteStructures(writer, "RulesetSchemes", objects, SDMX_STRUCTURE_TYPE.VTL_RULESET_SCHEME, additionalLinks);
-             WriteStructures(writer, "StructureMaps", objects.StructureMapsV30, StaxStructureMapWriterEngineV3.Instance, additionalLinks);
+             WriteStructures(writer, "StructureMaps", objects.StructureMaps, StaxStructureMapWriterEngineV3.Instance, additionalLinks);
             //        WriteStructures(writer, "TransformationSchemes", objects, SDMX_STRUCTURE_TYPE.VTL_TRANSFORMATION_SCHEME, additionalLinks);
             //        WriteStructures(writer, "UserDefinedOperatorSchemes", objects, SDMX_STRUCTURE_TYPE.VTL_USER_DEFINED_OPERATOR_SCHEME, additionalLinks);
             //

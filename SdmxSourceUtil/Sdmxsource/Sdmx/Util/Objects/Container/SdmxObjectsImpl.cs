@@ -198,7 +198,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <summary>
         /// The _structureMaps
         /// </summary>
-        private readonly ISet<IStructureMapV3Object> _structureMaps30;
+        private readonly ISet<IStructureMapV3Object> _structureMaps;
 
         /// <summary>
         ///     The _action.
@@ -243,7 +243,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             this._hierarchyAssociations = new HashSet<IHierarchyAssociation>();
             this._metadataProviderSchemes = new HashSet<IMetadataProviderScheme>();
             this._metadataProvisionAgreements = new HashSet<IMetadataProvisionAgreement>(); 
-            this._structureMaps30 = new HashSet<IStructureMapV3Object>();
+            this._structureMaps = new HashSet<IStructureMapV3Object>();
         }
 
         /// <summary>
@@ -568,11 +568,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <summary>
         ///     Gets the structure maps v30
         /// </summary>
-        public ISet<IStructureMapV3Object> StructureMapsV30
+        public ISet<IStructureMapV3Object> StructureMaps
         {
             get
             {
-                return new RetrunSetCreator<IStructureMapV3Object>().CreateReturnSet(this._structureMaps30);
+                return new RetrunSetCreator<IStructureMapV3Object>().CreateReturnSet(this._structureMaps);
             }
         }
         /// <summary>
@@ -1025,12 +1025,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <param name="obj">
         ///     The obj.
         /// </param>
-        public void AddStructureMapV3(IStructureMapV3Object obj)
+        public void AddStructureMap(IStructureMapV3Object obj)
         {
             if (obj != null)
             {
-                this._structureMaps30.Remove(obj);
-                this._structureMaps30.Add(obj);
+                this._structureMaps.Remove(obj);
+                this._structureMaps.Add(obj);
             }
         }
         /// <summary>
@@ -1467,7 +1467,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             var structureMapV3 = identifiableObject as IStructureMapV3Object;
             if (structureMapV3 != null)
             {
-                this.AddStructureMapV3(structureMapV3);
+                this.AddStructureMap(structureMapV3);
                 return;
             }
 
@@ -2340,11 +2340,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                     }
                 case SdmxStructureEnumType.StructureMapV30:
                     {
-                        returnSet.AddAll(this._structureMaps30);
+                        returnSet.AddAll(this._structureMaps);
                         break;
                     }
 
                 case SdmxStructureEnumType.ValueList:
+                    {
+                        returnSet.AddAll(this._structureMaps);
+                        break;
+                    }
+
                 
                 case SdmxStructureEnumType.MetadataProvider:
                 
