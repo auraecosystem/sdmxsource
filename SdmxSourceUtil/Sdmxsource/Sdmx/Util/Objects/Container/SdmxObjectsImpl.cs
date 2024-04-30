@@ -202,6 +202,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         private readonly ISet<IMetadataProvisionAgreement> _metadataProvisionAgreements;
 
         /// <summary>
+        /// The _structureMaps
+        /// </summary>
+        private readonly ISet<IStructureMapV3Object> _structureMaps;
+
+        /// <summary>
         ///     The _action.
         /// </summary>
         private DatasetAction _action; // If Header is not available
@@ -245,6 +250,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             this._hierarchyAssociations = new HashSet<IHierarchyAssociation>();
             this._metadataProviderSchemes = new HashSet<IMetadataProviderScheme>();
             this._metadataProvisionAgreements = new HashSet<IMetadataProvisionAgreement>(); 
+            this._structureMaps = new HashSet<IStructureMapV3Object>();
         }
 
         /// <summary>
@@ -576,6 +582,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             }
         }
 
+
+        /// <summary>
+        ///     Gets the structure maps v30
+        /// </summary>
+        public ISet<IStructureMapV3Object> StructureMaps
+        {
+            get
+            {
+                return new RetrunSetCreator<IStructureMapV3Object>().CreateReturnSet(this._structureMaps);
+            }
+        }
         /// <summary>
         ///     Gets a value indicating whether there are agency schemes in this container
         /// </summary>
@@ -1019,6 +1036,21 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             }
         }
 
+
+        /// <summary>
+        ///     The structure map v30.
+        /// </summary>
+        /// <param name="obj">
+        ///     The obj.
+        /// </param>
+        public void AddStructureMap(IStructureMapV3Object obj)
+        {
+            if (obj != null)
+            {
+                this._structureMaps.Remove(obj);
+                this._structureMaps.Add(obj);
+            }
+        }
         /// <summary>
         ///     The add attachment constraint.
         /// </summary>
@@ -1467,6 +1499,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             if (metadataProvisionAgreement != null)
             {
                 this.AddMetadataProvisionAgreement(metadataProvisionAgreement);
+                return;
+            }
+
+            var structureMapV3 = identifiableObject as IStructureMapV3Object;
+            if (structureMapV3 != null)
+            {
+                this.AddStructureMap(structureMapV3);
                 return;
             }
 
@@ -2338,6 +2377,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                         returnSet.AddAll(this._metadataProvisionAgreements);
                         break;
                     }
+                case SdmxStructureEnumType.StructureMapV30:
+                    {
+                        returnSet.AddAll(this._structureMaps);
+                        break;
+                    }
+
                 case SdmxStructureEnumType.ValueList:
                     {
                         returnSet.AddAll(this._valueLists);
@@ -2345,7 +2390,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                     }
                 
                 case SdmxStructureEnumType.MetadataProvider:
-                case SdmxStructureEnumType.StructureMapV30:
+                
                 case SdmxStructureEnumType.RepresentationMapV30:
                 case SdmxStructureEnumType.ConceptSchemeMapV30:
                 case SdmxStructureEnumType.CategorySchemeMapV30:
