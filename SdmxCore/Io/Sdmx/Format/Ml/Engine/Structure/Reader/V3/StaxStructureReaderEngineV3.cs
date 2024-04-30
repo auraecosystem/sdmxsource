@@ -70,7 +70,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
             //        structureTypesToNodeName.put("StructureMaps", SDMX_STRUCTURE_TYPE.STRUCTURE_MAP);
             //        structureTypesToNodeName.put("TransformationSchemes", SDMX_STRUCTURE_TYPE.VTL_TRANSFORMATION_SCHEME);
             //        structureTypesToNodeName.put("UserDefinedOperatorSchemes", SDMX_STRUCTURE_TYPE.VTL_USER_DEFINED_OPERATOR_SCHEME);
-            //        structureTypesToNodeName.put("ValueLists", SDMX_STRUCTURE_TYPE.VALUE_LIST);
+            _structureTypesToNodeName.Put("ValueLists", SdmxStructureEnumType.ValueList);
             //        structureTypesToNodeName.put("VtlMappingSchemes", SDMX_STRUCTURE_TYPE.VTL_MAPPING_SCHEME);
         }
 
