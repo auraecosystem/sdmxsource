@@ -175,6 +175,9 @@
     <None Update="Resources\Engine\Structure\3.0.0\StructureMap\TestTimePatternMapPeriodResolution.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="Resources\Engine\Structure\3.0.0\ValueList\TestSymbols.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Resources\Engine\Structure\SdmxJsonV2\Categorisation\TestCodeCategorisation.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

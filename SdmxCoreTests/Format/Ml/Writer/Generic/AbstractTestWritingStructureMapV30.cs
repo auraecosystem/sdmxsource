@@ -105,7 +105,7 @@ namespace SdmxCoreTests.Format.Ml.Writer.Generic
             pattern.OutputFrequencyId = "FREQ";
             pattern.SourceComponent = "TIME_IN";
             pattern.TargetComponent = "TIME_OUT";
-            pattern.PeriodResolution = PERIOD_POSITION.MID_PERIOD;
+            pattern.PeriodResolution = PERIOD_POSITION.MIDPERIOD;
             AssertWriter(mutableMap.ImmutableInstance);
         }
 
@@ -119,7 +119,7 @@ namespace SdmxCoreTests.Format.Ml.Writer.Generic
             epoch.OutputFrequencyId = "FREQ";
             epoch.SourceComponent = "TIME_IN";
             epoch.TargetComponent = "TIME_OUT";
-            epoch.PeriodResolution = PERIOD_POSITION.MID_PERIOD;
+            epoch.PeriodResolution = PERIOD_POSITION.STARTOFPERIOD;
             AssertWriter(mutableMap.ImmutableInstance);
         }
 
