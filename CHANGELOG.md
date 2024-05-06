@@ -1,5 +1,17 @@
 # Changelog
 
+## sdmxsource.net-dotstat v8.19.0 (2024-05-06)
+
+### Details v8.19.0
+
+1. Fixed a bug causing the allowed content constraint being not applied when there are multiple versions of a dataflow, and a data query is targeting any non-latest version of the dataflow.
+
+### Tickets v8.19.0
+
+The following bug have been corrected:
+
+- SDMXRI-2401 Fix constraint usage on data queries for not the latest version dataflow
+
 ## sdmxsource.net-dotstat v8.18.8 (2024-02-09)
 
 ### Details v8.18.8
