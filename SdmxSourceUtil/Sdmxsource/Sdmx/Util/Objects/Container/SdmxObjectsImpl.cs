@@ -40,6 +40,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
@@ -201,6 +202,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </summary>
         private readonly ISet<IMetadataProvisionAgreement> _metadataProvisionAgreements;
 
+        private readonly ISet<IRepresentationMapObject> _representationMaps;
+
         /// <summary>
         ///     The _action.
         /// </summary>
@@ -245,6 +248,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             this._hierarchyAssociations = new HashSet<IHierarchyAssociation>();
             this._metadataProviderSchemes = new HashSet<IMetadataProviderScheme>();
             this._metadataProvisionAgreements = new HashSet<IMetadataProvisionAgreement>(); 
+            this._representationMaps = new HashSet<IRepresentationMapObject>();
         }
 
         /// <summary>
@@ -933,6 +937,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
+        ///    Gets the representations maps
+        /// </summary>
+        public ISet<IRepresentationMapObject> RepresentationMaps
+        {
+            get
+            {
+                return new RetrunSetCreator<IRepresentationMapObject>().CreateReturnSet(this._representationMaps);
+            }
+        }
+
+        /// <summary>
         ///     Gets the sdmx objects info.
         /// </summary>
         public ISdmxObjectsInfo SdmxObjectsInfo
@@ -1258,6 +1273,19 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
+        ///     The add representation map.
+        /// </summary>
+        /// <param name="representationMap"></param>
+        public void AddRepresentationMap(IRepresentationMapObject representationMap)
+        {
+            if (representationMap != null)
+            {
+                this._representationMaps.Remove(representationMap);
+                this._representationMaps.Add(representationMap);
+            }
+        }
+
+        /// <summary>
         ///     The add identifiable.
         /// </summary>
         /// <param name="identifiableObject">
@@ -1470,6 +1498,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 return;
             }
 
+            var representationMap = identifiableObject as IRepresentationMapObject; 
+            if (representationMap != null)
+            {
+                this.AddRepresentationMap(representationMap);
+                return;
+            }
+
             if (identifiableObject.IdentifiableParent != null)
             {
                 this.AddIdentifiable(identifiableObject.IdentifiableParent);
@@ -1478,6 +1513,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             {
                 throw new ArgumentException("Could not add obj " + identifiableObject.Urn + " to SdmxObjects Container");
             }
+
         }
 
         /// <summary>
@@ -2343,10 +2379,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                         returnSet.AddAll(this._valueLists);
                         break;
                     }
+                case SdmxStructureEnumType.RepresentationMapV30:
+                    {
+                        returnSet.AddAll(this._representationMaps);
+                        break;
+                    }
                 
                 case SdmxStructureEnumType.MetadataProvider:
                 case SdmxStructureEnumType.StructureMapV30:
-                case SdmxStructureEnumType.RepresentationMapV30:
                 case SdmxStructureEnumType.ConceptSchemeMapV30:
                 case SdmxStructureEnumType.CategorySchemeMapV30:
                 case SdmxStructureEnumType.OrganisationSchemeMapV30:

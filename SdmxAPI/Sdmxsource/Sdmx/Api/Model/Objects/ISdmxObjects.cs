@@ -36,6 +36,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
@@ -316,6 +317,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// </summary>
         ISet<IHierarchyAssociation> HierarchyAssociations { get; }
 
+        /// <summary>
+        ///  Get the representation maps
+        /// </summary>
+        ISet<IRepresentationMapObject> RepresentationMaps { get; }
+
 
 
         /// <summary>
@@ -529,6 +535,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         ///     The subscription.
         /// </param>
         void AddSubscription(ISubscriptionObject subscription);
+
+        /// <summary>
+        ///     Adds a representationMap set object to this container, if the representationMap set already exists in this container then it will
+        ///     be overwritten.
+        /// </summary>
+        /// <param name="representationMap"></param>
+        void AddRepresentationMap(IRepresentationMapObject representationMap);
 
         /// <summary>
         ///     Gets all the agencies that exist in the sdmxObjects collection

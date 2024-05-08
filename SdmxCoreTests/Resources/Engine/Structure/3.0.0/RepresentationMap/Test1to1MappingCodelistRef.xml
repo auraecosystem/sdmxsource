@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<message:Structure xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/common" xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <message:Header>
+        <message:ID>IREF065401</message:ID>
+        <message:Test>false</message:Test>
+        <message:Prepared>2021-09-02T18:15:45Z</message:Prepared>
+        <message:Sender id="ZZZ"/>
+        <message:Receiver id="not_supplied"/>
+    </message:Header>
+    <message:Structures>
+        <str:RepresentationMaps>
+            <str:RepresentationMap agencyID="ACY" id="ONE2ONE_REPMAP" isExternalReference="false" urn="urn:sdmx:org.sdmx.infomodel.structuremapping.RepresentationMap=ACY:ONE2ONE_REPMAP(1.0)" version="1.0">
+                <com:Name xml:lang="en">Test: ONE2ONE_REPMAP</com:Name>
+                <str:SourceCodelist>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ACY:S0(1.0)</str:SourceCodelist>
+                <str:TargetCodelist>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ACY:T0(1.0)</str:TargetCodelist>
+                <str:RepresentationMapping>
+                    <str:SourceValue>GB</str:SourceValue>
+                    <str:TargetValue>GBR</str:TargetValue>
+                </str:RepresentationMapping>
+                <str:RepresentationMapping>
+                    <str:SourceValue>US</str:SourceValue>
+                    <str:TargetValue>USA</str:TargetValue>
+                </str:RepresentationMapping>
+                <str:RepresentationMapping>
+                    <str:SourceValue>FR</str:SourceValue>
+                    <str:TargetValue>FRA</str:TargetValue>
+                </str:RepresentationMapping>
+            </str:RepresentationMap>
+        </str:RepresentationMaps>
+    </message:Structures>
+</message:Structure>
+

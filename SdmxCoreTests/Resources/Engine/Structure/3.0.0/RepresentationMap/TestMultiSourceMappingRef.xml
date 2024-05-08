@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<message:Structure xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/common" xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <message:Header>
+        <message:ID>IREF584901</message:ID>
+        <message:Test>false</message:Test>
+        <message:Prepared>2021-07-21T09:08:16Z</message:Prepared>
+        <message:Sender id="ZZZ"/>
+        <message:Receiver id="not_supplied"/>
+    </message:Header>
+    <message:Structures>
+        <str:RepresentationMaps>
+            <str:RepresentationMap agencyID="ACY" id="ONE2MANY_REPMAP" isExternalReference="false" urn="urn:sdmx:org.sdmx.infomodel.structuremapping.RepresentationMap=ACY:ONE2MANY_REPMAP(1.0)" version="1.0">
+                <com:Name xml:lang="en">Test: ONE2MANY_REPMAP</com:Name>
+                <str:SourceDataType>String</str:SourceDataType>
+                <str:SourceDataType>String</str:SourceDataType>
+                <str:SourceDataType>String</str:SourceDataType>
+                <str:SourceDataType>String</str:SourceDataType>
+                <str:TargetDataType>String</str:TargetDataType>
+                <str:RepresentationMapping>
+                    <str:SourceValue>A</str:SourceValue>
+                    <str:SourceValue>UK</str:SourceValue>
+                    <str:SourceValue>EMP</str:SourceValue>
+                    <str:SourceValue>EMPL</str:SourceValue>
+                    <str:TargetValue>A</str:TargetValue>
+                </str:RepresentationMapping>
+                <str:RepresentationMapping>
+                    <str:SourceValue>A</str:SourceValue>
+                    <str:SourceValue>UK</str:SourceValue>
+                    <str:SourceValue>UEMP</str:SourceValue>
+                    <str:SourceValue>EMPL</str:SourceValue>
+                    <str:TargetValue>B</str:TargetValue>
+                </str:RepresentationMapping>
+                <str:RepresentationMapping>
+                    <str:SourceValue>M</str:SourceValue>
+                    <str:SourceValue>UK</str:SourceValue>
+                    <str:SourceValue>EMP</str:SourceValue>
+                    <str:SourceValue>EMPL</str:SourceValue>
+                    <str:TargetValue>C</str:TargetValue>
+                </str:RepresentationMapping>
+                <str:RepresentationMapping>
+                    <str:SourceValue>M</str:SourceValue>
+                    <str:SourceValue>UK</str:SourceValue>
+                    <str:SourceValue>UEMP</str:SourceValue>
+                    <str:SourceValue>EMPL</str:SourceValue>
+                    <str:TargetValue>D</str:TargetValue>
+                </str:RepresentationMapping>
+                <str:RepresentationMapping>
+                    <str:SourceValue>A</str:SourceValue>
+                    <str:SourceValue>FR</str:SourceValue>
+                    <str:SourceValue>EMP</str:SourceValue>
+                    <str:SourceValue>EMPL</str:SourceValue>
+                    <str:TargetValue>E</str:TargetValue>
+                </str:RepresentationMapping>
+                <str:RepresentationMapping>
+                    <str:SourceValue>A</str:SourceValue>
+                    <str:SourceValue>FR</str:SourceValue>
+                    <str:SourceValue>UEMP</str:SourceValue>
+                    <str:SourceValue>EMPL</str:SourceValue>
+                    <str:TargetValue>F</str:TargetValue>
+                </str:RepresentationMapping>
+                <str:RepresentationMapping>
+                    <str:SourceValue>A</str:SourceValue>
+                    <str:SourceValue>UK</str:SourceValue>
+                    <str:SourceValue>HOL</str:SourceValue>
+                    <str:SourceValue>LES</str:SourceValue>
+                    <str:TargetValue>G</str:TargetValue>
+                </str:RepresentationMapping>
+                <str:RepresentationMapping>
+                    <str:SourceValue>A</str:SourceValue>
+                    <str:SourceValue>FR</str:SourceValue>
+                    <str:SourceValue>HOL</str:SourceValue>
+                    <str:SourceValue>LES</str:SourceValue>
+                    <str:TargetValue>H</str:TargetValue>
+                </str:RepresentationMapping>
+                <str:RepresentationMapping>
+                    <str:SourceValue>A</str:SourceValue>
+                    <str:SourceValue>DE</str:SourceValue>
+                    <str:SourceValue>HOL</str:SourceValue>
+                    <str:SourceValue>LES</str:SourceValue>
+                    <str:TargetValue>I</str:TargetValue>
+                </str:RepresentationMapping>
+            </str:RepresentationMap>
+        </str:RepresentationMaps>
+    </message:Structures>
+</message:Structure>
