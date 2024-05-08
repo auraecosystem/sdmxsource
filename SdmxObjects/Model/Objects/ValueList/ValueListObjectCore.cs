@@ -30,6 +30,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Valuelist
     using System.Linq;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Valuelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Valuelist;
@@ -154,7 +155,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Valuelist
 
         public override IValueListMutableObject MutableInstance => new ValueListMutableCore(this);
         
-        public bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties, DiffReport diff)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties, IDiffReport diff)
         {
             if (sdmxObject == null)
             {

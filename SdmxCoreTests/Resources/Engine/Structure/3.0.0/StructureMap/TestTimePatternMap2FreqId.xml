@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<message:Structure xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xml="http://www.w3.org/XML/1998/namespace" xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message" xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/common">
+	<message:Header>
+		<message:ID>IREF153801</message:ID>
+		<message:Test>false</message:Test>
+		<message:Prepared>2024-04-26T10:09:41Z</message:Prepared>
+		<message:Sender id="ZZZ" />
+		<message:Receiver id="not_supplied" />
+	</message:Header>
+	<message:Structures>
+		<str:StructureMaps>
+			<str:StructureMap id="ID" urn="urn:sdmx:org.sdmx.infomodel.structuremapping.StructureMap=ACY:ID(1.0)" version="1.0" agencyID="ACY" isExternalReference="false">
+				<com:Name xml:lang="en">Test</com:Name>
+				<str:Source>urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=SOURCE_ACY:SOURCE_DSD(1.0)</str:Source>
+				<str:Target>urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=TARGET_ACY:TARGET_DSD(1.0)</str:Target>
+				<str:DatePatternMap sourcePattern="MM-YYYY" locale="en">
+					<str:Source>D2</str:Source>
+					<str:Target>D2</str:Target>
+					<str:TargetFrequencyID>A</str:TargetFrequencyID>
+				</str:DatePatternMap>
+			</str:StructureMap>
+		</str:StructureMaps>
+	</message:Structures>
+</message:Structure>

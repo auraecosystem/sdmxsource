@@ -205,6 +205,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         private readonly ISet<IRepresentationMapObject> _representationMaps;
 
         /// <summary>
+        /// The _structureMaps
+        /// </summary>
+        private readonly ISet<IStructureMapV3Object> _structureMaps;
+
+        /// <summary>
         ///     The _action.
         /// </summary>
         private DatasetAction _action; // If Header is not available
@@ -247,7 +252,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             this._hierarchies = new HashSet<IHierarchyV30>();
             this._hierarchyAssociations = new HashSet<IHierarchyAssociation>();
             this._metadataProviderSchemes = new HashSet<IMetadataProviderScheme>();
-            this._metadataProvisionAgreements = new HashSet<IMetadataProvisionAgreement>(); 
+            this._metadataProvisionAgreements = new HashSet<IMetadataProvisionAgreement>();
+            this._structureMaps = new HashSet<IStructureMapV3Object>();
             this._representationMaps = new HashSet<IRepresentationMapObject>();
         }
 
@@ -580,6 +586,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             }
         }
 
+
+        /// <summary>
+        ///     Gets the structure maps v30
+        /// </summary>
+        public ISet<IStructureMapV3Object> StructureMaps
+        {
+            get
+            {
+                return new RetrunSetCreator<IStructureMapV3Object>().CreateReturnSet(this._structureMaps);
+            }
+        }
         /// <summary>
         ///     Gets a value indicating whether there are agency schemes in this container
         /// </summary>
@@ -1034,6 +1051,21 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             }
         }
 
+
+        /// <summary>
+        ///     The structure map v30.
+        /// </summary>
+        /// <param name="obj">
+        ///     The obj.
+        /// </param>
+        public void AddStructureMap(IStructureMapV3Object obj)
+        {
+            if (obj != null)
+            {
+                this._structureMaps.Remove(obj);
+                this._structureMaps.Add(obj);
+            }
+        }
         /// <summary>
         ///     The add attachment constraint.
         /// </summary>
@@ -1365,7 +1397,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             }
 
             var valueList = identifiableObject as IValueListObject;
-            if(valueList != null)
+            if (valueList != null)
             {
                 this.AddValuelist(valueList);
                 return;
@@ -1498,7 +1530,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 return;
             }
 
-            var representationMap = identifiableObject as IRepresentationMapObject; 
+            var structureMapV3 = identifiableObject as IStructureMapV3Object;
+            if (structureMapV3 != null)
+            {
+                this.AddStructureMap(structureMapV3);
+                return;
+            }
+
+            var representationMap = identifiableObject as IRepresentationMapObject;
             if (representationMap != null)
             {
                 this.AddRepresentationMap(representationMap);
@@ -1799,7 +1838,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             return
                 new Filter<IAttachmentConstraintObject>(SdmxStructureEnumType.AttachmentConstraint).FilterSet(
-                    this._attachmentConstraints, 
+                    this._attachmentConstraints,
                     xref);
         }
 
@@ -1830,7 +1869,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             return
                 new Filter<ICategorisationObject>(SdmxStructureEnumType.Categorisation).FilterSet(
-                    this._categorisation, 
+                    this._categorisation,
                     xref);
         }
 
@@ -1861,7 +1900,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             return
                 new Filter<ICategorySchemeObject>(SdmxStructureEnumType.CategoryScheme).FilterSet(
-                    this._categorySchemes, 
+                    this._categorySchemes,
                     xref);
         }
 
@@ -1878,7 +1917,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             return new AgencyFilter<ICodelistObject>().FilterSet(agencyId, this._codelists);
         }
-        
+
         /// <summary>
         ///     Gets the codelists.
         /// </summary>
@@ -1948,7 +1987,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         public ISet<IConceptSchemeObject> GetConceptSchemes(IMaintainableRefObject xref)
         {
             return new Filter<IConceptSchemeObject>(SdmxStructureEnumType.ConceptScheme).FilterSet(
-                this._conceptSchemes, 
+                this._conceptSchemes,
                 xref);
         }
 
@@ -1979,7 +2018,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             return
                 new Filter<IContentConstraintObject>(SdmxStructureEnumType.ContentConstraint).FilterSet(
-                    this._contentConstraints, 
+                    this._contentConstraints,
                     maintainableRefObject);
         }
 
@@ -2019,7 +2058,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             return
                 new Filter<IDataConsumerScheme>(SdmxStructureEnumType.DataConsumerScheme).FilterSet(
-                    this._dataConsumerSchemes, 
+                    this._dataConsumerSchemes,
                     maintainableRefObject);
         }
 
@@ -2049,7 +2088,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         public ISet<IDataflowObject> GetDataflows(IMaintainableRefObject maintainableRefObject)
         {
             return new Filter<IDataflowObject>(SdmxStructureEnumType.Dataflow).FilterSet(
-                this._dataflows, 
+                this._dataflows,
                 maintainableRefObject);
         }
 
@@ -2089,7 +2128,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             return
                 new Filter<IDataProviderScheme>(SdmxStructureEnumType.DataProviderScheme).FilterSet(
-                    this._dataProviderSchemes, 
+                    this._dataProviderSchemes,
                     maintainableRefObject);
         }
 
@@ -2119,7 +2158,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         public ISet<IDataStructureObject> GetDataStructures(IMaintainableRefObject maintainableRefObject)
         {
             return new Filter<IDataStructureObject>(SdmxStructureEnumType.Dsd).FilterSet(
-                this._dataStructures, 
+                this._dataStructures,
                 maintainableRefObject);
         }
 
@@ -2150,7 +2189,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             return
                 new Filter<IHierarchicalCodelistObject>(SdmxStructureEnumType.HierarchicalCodelist).FilterSet(
-                    this._hcls, 
+                    this._hcls,
                     xref);
         }
 
@@ -2253,7 +2292,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 //        returnSet.AddAll(this._geographicCodelists);
                 //        break;
                 //    }
-             
+
 
                 case SdmxStructureEnumType.ConceptScheme:
                     {
@@ -2374,6 +2413,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                         returnSet.AddAll(this._metadataProvisionAgreements);
                         break;
                     }
+                case SdmxStructureEnumType.StructureMapV30:
+                    {
+                        returnSet.AddAll(this._structureMaps);
+                        break;
+                    }
+
                 case SdmxStructureEnumType.ValueList:
                     {
                         returnSet.AddAll(this._valueLists);
@@ -2384,9 +2429,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                         returnSet.AddAll(this._representationMaps);
                         break;
                     }
-                
-                case SdmxStructureEnumType.MetadataProvider:
-                case SdmxStructureEnumType.StructureMapV30:
+
+                case SdmxStructureEnumType.MetadataProvider:             
                 case SdmxStructureEnumType.ConceptSchemeMapV30:
                 case SdmxStructureEnumType.CategorySchemeMapV30:
                 case SdmxStructureEnumType.OrganisationSchemeMapV30:
@@ -2400,7 +2444,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
 
                 default:
                     throw new SdmxNotImplementedException(
-                        ExceptionCode.ReferenceErrorUnsupportedQueryForStructure, 
+                        ExceptionCode.ReferenceErrorUnsupportedQueryForStructure,
                         structureType);
             }
 
@@ -2463,7 +2507,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             return
                 new Filter<IMetadataStructureDefinitionObject>(SdmxStructureEnumType.Msd).FilterSet(
-                    this._metadataStructures, 
+                    this._metadataStructures,
                     maintainableRefObject);
         }
 
@@ -2494,7 +2538,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             return
                 new Filter<IOrganisationUnitSchemeObject>(SdmxStructureEnumType.OrganisationUnitScheme).FilterSet(
-                    this._organisationUnitSchemes, 
+                    this._organisationUnitSchemes,
                     xref);
         }
 
@@ -2553,7 +2597,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             return
                 new Filter<IProvisionAgreementObject>(SdmxStructureEnumType.ProvisionAgreement).FilterSet(
-                    this._provisionAgreement, 
+                    this._provisionAgreement,
                     xref);
         }
 
@@ -2583,7 +2627,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         public ISet<IRegistrationObject> GetRegistrations(IMaintainableRefObject xref)
         {
             return new Filter<IRegistrationObject>(SdmxStructureEnumType.Registration).FilterSet(
-                this._registrations, 
+                this._registrations,
                 xref);
         }
 
@@ -2614,7 +2658,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             return
                 new Filter<IReportingTaxonomyObject>(SdmxStructureEnumType.ReportingTaxonomy).FilterSet(
-                    this._reportingTaxonomy, 
+                    this._reportingTaxonomy,
                     xref);
         }
 
@@ -2644,7 +2688,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         public ISet<IStructureSetObject> GetStructureSets(IMaintainableRefObject xref)
         {
             return new Filter<IStructureSetObject>(SdmxStructureEnumType.StructureSet).FilterSet(
-                this._structureSet, 
+                this._structureSet,
                 xref);
         }
 
@@ -2674,7 +2718,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         public ISet<ISubscriptionObject> GetSubscriptions(IMaintainableRefObject xref)
         {
             return new Filter<ISubscriptionObject>(SdmxStructureEnumType.Subscription).FilterSet(
-                this._subscriptions, 
+                this._subscriptions,
                 xref);
         }
 
@@ -3198,8 +3242,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         ///     Generic type param
         /// </typeparam>
         private static void AddAgencyMaintainedStructuresToSet<T>(
-            ISet<IMaintainableObject> toAdd, 
-            IAgency agency, 
+            ISet<IMaintainableObject> toAdd,
+            IAgency agency,
             IEnumerable<T> walkSet) where T : IMaintainableObject
         {
             string agencyId = agency.Id;
@@ -3297,7 +3341,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 }
 
                 IStructureReference structureReference = new StructureReferenceImpl(
-                    maintainableRefObject, 
+                    maintainableRefObject,
                     this._structureType);
 
                 foreach (T currentInput in input)

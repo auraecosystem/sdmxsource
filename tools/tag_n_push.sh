@@ -19,11 +19,11 @@ if [[ "x$OLD_COMMIT" != "x$NEW_COMMIT" ]]; then
     if [[ $NEW_VERSION != *-* ]]; then
       git checkout -b "$NEW_VERSION"
       git push -u origin "$NEW_VERSION"
-      if [[ $NEW_VERSION == *.*.0 ]]; then
-        git checkout master
-        git pull
-        git merge "$NEW_VERSION"
-        git push
-      fi
+#      if [[ $NEW_VERSION == *.*.0 ]]; then
+#        git checkout master
+#        git pull
+#        git merge "$NEW_VERSION"
+#        git push
+#      fi
     fi
 fi
