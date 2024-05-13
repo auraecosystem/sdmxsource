@@ -1,6 +1,6 @@
 // -----------------------------------------------------------------------
 // <copyright file="IRepresentationMapMutableObject.cs" company="EUROSTAT">
-//   Date Created : 2013-05-09
+//   Date Created : 2024-05-09
 //   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
@@ -68,8 +68,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping.V3
         /// <returns>
         ///  a Cross Reference to either a Codelist or Valuelist, a null response indicates that the source is free text
         /// </returns> 
-        IList<IRepresentationMapRefMutableObject> SourceRef { get; }
-        IRepresentationMapMutableObject SetSourceRef(IList<IRepresentationMapRefMutableObject> reference);
+        IList<IRepresentationMapRefMutableObject> SourceRef { get; set; }
+        
         IRepresentationMapMutableObject AddSourceRef(IStructureReference reference);
         IRepresentationMapMutableObject AddSourceRef(TextType reference);
 
@@ -78,8 +78,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping.V3
         /// <returns>
         ///  a Cross Reference to either a Codelist or Valuelist, a null response indicates that the target is free text
         /// </returns> 
-        IList<IRepresentationMapRefMutableObject> TargetRef { get; }
-        IRepresentationMapMutableObject SetTargetRef(IList<IRepresentationMapRefMutableObject> reference);
+        IList<IRepresentationMapRefMutableObject> TargetRef { get; set; }
+      
         IRepresentationMapMutableObject AddTargetRef(IStructureReference reference);
         IRepresentationMapMutableObject AddTargetRef(TextType reference);
 
@@ -88,10 +88,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping.V3
         /// <returns>
         ///  immutable list of mapped values, or an empty list if no mapped values exist
         /// </returns> 
-        IList<IMappedRelationshipMutableObject> MappedValues { get; }
-
-        IRepresentationMapMutableObject SetMappedValues(IList<IMappedRelationshipMutableObject> values);
-
+        IList<IMappedRelationshipMutableObject> MappedValues { get; set; }
+      
         /// <summary>
         ///  Creates, adds, and returns a new IMappedRelationshipMutableObject
         /// </summary>

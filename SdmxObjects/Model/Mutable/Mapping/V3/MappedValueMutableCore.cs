@@ -1,6 +1,6 @@
 // -----------------------------------------------------------------------
 // <copyright file="MappedValueMutableCore.cs" company="EUROSTAT">
-//   Date Created : 2013-05-09
+//   Date Created : 2024-05-09
 //   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
@@ -35,12 +35,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping.V3
     ///  the first three letters should be GBP.  The value may also be a regular expression used to pattern match.
     /// </summary> 
     public class MappedValueMutableCore : MutableCore, IMappedValueMutableObject
-    {
-        private static readonly long serialVersionUID = 1l;
-        private string value;
-        private bool isRegEx;
-        private int startIndex = 0;
-        private int endIndex = 0;
+    {       
+        private string _value;
+        private bool _isRegEx;
+        private int _startIndex = 0;
+        private int _endIndex = 0;
 
         public MappedValueMutableCore()
                 : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MappedValue))
@@ -50,46 +49,36 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping.V3
         public MappedValueMutableCore(IMappedValueObject createdFrom)
                 : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MappedValue))
         {
-            this.value = createdFrom.Value;
-            this.isRegEx = createdFrom.IsRegEx();
-            this.startIndex = createdFrom.StartIndex;
-            this.endIndex = createdFrom.EndIndex;
+            this._value = createdFrom.Value;
+            this._isRegEx = createdFrom.IsRegEx;
+            this._startIndex = createdFrom.StartIndex;
+            this._endIndex = createdFrom.EndIndex;
         }
 
-        public string Value => value;
-       
-        public IMappedValueMutableObject SetValue(string value)
+        public string Value 
         {
-            this.value = value;
-            return this;
+            get => _value;
+            set => _value = value;
         }
+            
+        public bool RegEx
+        {
+            get => _isRegEx;
+            set => _isRegEx = value;
+        }     
 
-        public bool IsRegEx()
+        public int StartIndex
         {
-            return isRegEx;
-        }
-
-        public IMappedValueMutableObject SetRegEx(bool isRegEx)
+            get => _startIndex;
+            set => _startIndex = value;
+        } 
+             
+        public int EndIndex
         {
-            this.isRegEx = isRegEx;
-            return this;
+            get => _endIndex; 
+            set => _endIndex = value;
         }
-
-        public int StartIndex => startIndex;
-        
-        public IMappedValueMutableObject SetStartIndex(int startIndex)
-        {
-            this.startIndex = startIndex;
-            return this;
-        }
-
-        public int EndIndex => endIndex;
-       
-        public IMappedValueMutableObject SetEndIndex(int endIndex)
-        {
-            this.endIndex = endIndex;
-            return this;
-        }
+            
     }
 
 }

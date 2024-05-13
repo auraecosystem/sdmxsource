@@ -1,6 +1,6 @@
 // -----------------------------------------------------------------------
 // <copyright file="IMappedRelationshipMutableObject.cs" company="EUROSTAT">
-//   Date Created : 2013-05-09
+//   Date Created : 2024-05-09
 //   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
@@ -32,7 +32,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping.V3
     /// </summary> 
     public interface IMappedRelationshipMutableObject : IAnnotableMutableObject
     {
-
         /// <summary>
         ///  Reverses the source and target references and mapped codes
         ///  <br/>
@@ -45,25 +44,30 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping.V3
         /// <param name=" validSources"> - optional and only required for mappings whose source code defines a substring or regular expression match.</param>  
         void ReverseMapping(ISet<string> validSources);
 
-        /// <summary></summary>
+        /// <summary>
+        ///  Sets or Gets the ValidFrom
+        /// </summary>
         /// <returns>
         ///  when this mapping is valid from or null if not defined
         /// </returns> 
-        string ValidFrom { get; }
-        IMappedRelationshipMutableObject SetValidFrom(string period);
+        string ValidFrom { get; set; }
 
-        /// <summary></summary>
+        /// <summary>
+        ///   Sets or Gets the ValidFrom
+        /// </summary>
         /// <returns>
-        /// when this mapping is valid to or null if not defined   /// </returns> 
-        string ValidTo { get; }
-        IMappedRelationshipMutableObject SetValidTo(string period);
-
-        /// <summary></summary>
-        /// <returns>
-        ///  one or more source values which map to the target, as a matched value can contain rules these are captured in the {@link IMappedValueMutableObject}
+        ///  when this mapping is valid to or null if not defined 
         /// </returns> 
-        IList<IMappedValueMutableObject> SourceValue { get; }
-        IMappedRelationshipMutableObject SetSourceValue(IList<IMappedValueMutableObject> values);
+        string ValidTo { get; set; }
+
+        /// <summary>
+        ///  Sets or Gets the SourceValue
+        /// </summary>
+        /// <returns>
+        ///  one or more source values which map to the target, 
+        ///  as a matched value can contain rules these are captured in the {@link IMappedValueMutableObject}
+        /// </returns> 
+        IList<IMappedValueMutableObject> SourceValue { get; set; }   
 
         /// <summary>
         ///  Creates, adds, and returns a new IMappedValueMutableObject
@@ -72,14 +76,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping.V3
         /// </returns> 
         IMappedValueMutableObject AddSourceValue();
 
-        /// <summary></summary>
+        /// <summary>
+        ///   Sets or Gets the TargetValue
+        /// </summary>
         /// <returns>
         ///  one or more output target values mapped from the source, target values are absolute values 
         /// </returns> 
-        IList<string> TargetValue { get; }
-
-        IMappedRelationshipMutableObject SetTargetValue(IList<string> values);
-
+        IList<string> TargetValue { get; set; }
+    
         IMappedRelationshipMutableObject AddTargetValue(string value);
     }
 

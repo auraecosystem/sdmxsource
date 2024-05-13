@@ -1,6 +1,6 @@
 // -----------------------------------------------------------------------
 // <copyright file="StaxRepresentationMapWriterEngineV3.cs" company="EUROSTAT">
-//   Date Created : 2013-05-09
+//   Date Created : 2024-05-09
 //   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
@@ -134,9 +134,9 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Mapping
 
         private void WriteSourceValue(IMappedValueObject sourceValue, StaxWriter writer)
         {
-            if (sourceValue.IsRegEx())
+            if (sourceValue.IsRegEx)
             {
-                writer.WriteAttribute("isRegEx", sourceValue.IsRegEx().ToString().ToLower());
+                writer.WriteAttribute("isRegEx", sourceValue.IsRegEx.ToString().ToLower());
             }
             if (sourceValue.StartIndex > 0)
             {

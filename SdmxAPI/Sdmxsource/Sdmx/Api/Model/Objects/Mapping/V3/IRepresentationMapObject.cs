@@ -1,6 +1,6 @@
 // -----------------------------------------------------------------------
 // <copyright file="IRepresentationMapObject.cs" company="EUROSTAT">
-//   Date Created : 2013-05-09
+//   Date Created : 2024-05-09
 //   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
@@ -24,23 +24,7 @@
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3
 {
     using System.Collections.Generic;
-    using System.ComponentModel;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
-    /// <summary> 
-    ///  Properties as reported in the Diff
-    /// </summary>
-    public enum RepresentationMapProperties
-    {
-        [Description("Source References")]
-        SourceReferences,
-
-        [Description("Target References")]
-        TargetReferences,
-
-        [Description("Mapped Values")]
-        MappedValues,
-    }
 
     /// <summary> 
     ///  Represents a SDMX v3.0 representation map, where source and target can be one of the following:  
@@ -74,15 +58,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3
         /// <returns>
         ///  immutable list of mapped values, or an empty list if no mapped values exist 
         /// </returns> 
-        IList<IMappedRelationshipObject> MappedValues { get; }
-
-        /// <summary>
-        ///  Returns a representation of itself in a sdmxObject which can be modified, modifications to the mutable sdmxObject
-        ///  are not reflected in the instance of the IMaintainableObject.
-        ///  </summary>
-        /// <returns>
-        /// </returns> 
-        //IRepresentationMapMutableObject MutableInstance { get; }
+        IList<IMappedRelationshipObject> MappedValues { get; }       
 
     }
 

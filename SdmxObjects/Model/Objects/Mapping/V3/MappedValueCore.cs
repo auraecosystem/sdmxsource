@@ -1,6 +1,6 @@
 // -----------------------------------------------------------------------
 // <copyright file="MappedValueCore.cs" company="EUROSTAT">
-//   Date Created : 2013-05-09
+//   Date Created : 2024-05-09
 //   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
@@ -27,6 +27,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
     using System.Collections.Generic;
     using System.Linq;
     using System.Text.RegularExpressions;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Diff;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping.V3;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -39,11 +40,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
     ///   start with GBP can be applied using value as GBP and an end index of 2 (0 indexed) which is interpreted as
     ///   the first three letters should be GBP.  The value may also be a regular expression used to _pattern match.
     ///  </summary> 
-    ///  
-    [Serializable]
+    ///    
     public class MappedValueCore : SdmxObjectCore, IMappedValueObject
-    {
-        private static readonly long serialVersionUID = 1L;
+    {      
         private string _value;
         private bool _isRegEx;
         private int _startIndex;
@@ -54,7 +53,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
         public MappedValueCore(IMappedValueMutableObject createdFrom, IMappedRelationshipObject parent) : base(createdFrom, parent)
         {
             this._value = createdFrom.Value;
-            this._isRegEx = createdFrom.IsRegEx();
+            this._isRegEx = createdFrom.RegEx;
             if (createdFrom.StartIndex > 0)
             {
                 this._startIndex = createdFrom.StartIndex;
@@ -83,11 +82,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
 
         public int EndIndex => _endIndex;       
        
-        public bool IsRegEx()
-        {
-            return _isRegEx;
-        }
-
+        public bool IsRegEx => _isRegEx;
+       
         public string GetKey()
         {
             return ToString();
@@ -133,19 +129,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
             if (obj is IMappedValueObject)
             {
                 IMappedValueObject mappedValue = (IMappedValueObject)obj;
-                if (!base.Equivalent(IsRegEx(), mappedValue.IsRegEx(), Properties.IsRegEx.ToString(), diffReport))
+                if (!base.Equivalent(IsRegEx, mappedValue.IsRegEx, MappedValueProperties.IsRegEx.ToString(), diffReport))
                 {
                     returnVal = false;
                 }
-                if (!base.Equivalent(StartIndex, mappedValue.StartIndex, Properties.SubstringStartIndex.ToString(), diffReport))
+                if (!base.Equivalent(StartIndex, mappedValue.StartIndex, MappedValueProperties.SubstringStartIndex.ToString(), diffReport))
                 {
                     returnVal = false;
                 }
-                if (!base.Equivalent(EndIndex, mappedValue.EndIndex, Properties.SubstringEndIndex.ToString(), diffReport))
+                if (!base.Equivalent(EndIndex, mappedValue.EndIndex, MappedValueProperties.SubstringEndIndex.ToString(), diffReport))
                 {
                     returnVal = false;
                 }
-                if (!base.Equivalent(Value, mappedValue.Value, Properties.MappedValue.ToString(), diffReport))
+                if (!base.Equivalent(Value, mappedValue.Value, MappedValueProperties.MappedValue.ToString(), diffReport))
                 {
                     returnVal = false;
                 }

@@ -1,6 +1,6 @@
 // -----------------------------------------------------------------------
 // <copyright file="RepresentationMapMutableCore.cs" company="EUROSTAT">
-//   Date Created : 2013-05-09
+//   Date Created : 2024-05-09
 //   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
@@ -44,8 +44,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping.V3
     ///  SDMX v2.1 and lower only supports Codelist to Codelist mapping (via a structure called the CodelistMap) 
     ///  </summary> 
     public class RepresentationMapMutableCore : MaintainableMutableCore<IRepresentationMapObject>, IRepresentationMapMutableObject
-    {
-        private static readonly long serialVersionUID = 1L;
+    {        
         private IList<IRepresentationMapRefMutableObject> sourceRef = new List<IRepresentationMapRefMutableObject>();
         private IList<IRepresentationMapRefMutableObject> targetRef = new List<IRepresentationMapRefMutableObject>();
         private IList<IMappedRelationshipMutableObject> mappedValues = new List<IMappedRelationshipMutableObject>();
@@ -109,14 +108,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping.V3
 
         public override IRepresentationMapObject ImmutableInstance => new RepresentationMapCore(this);
 
-        public IList<IRepresentationMapRefMutableObject> SourceRef => this.sourceRef;
-
-        public IRepresentationMapMutableObject SetSourceRef(IList<IRepresentationMapRefMutableObject> reference)
+        public IList<IRepresentationMapRefMutableObject> SourceRef
         {
-            this.sourceRef = reference;
-            return this;
+            get => this.sourceRef;
+            set => this.sourceRef = value;
         }
-
+     
         public IRepresentationMapMutableObject AddSourceRef(IStructureReference reference)
         {
             if (this.sourceRef == null)
@@ -179,14 +176,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping.V3
             return this;
         }
 
-        public IList<IRepresentationMapRefMutableObject> TargetRef => targetRef;
-
-        public IRepresentationMapMutableObject SetTargetRef(IList<IRepresentationMapRefMutableObject> reference)
+        public IList<IRepresentationMapRefMutableObject> TargetRef
         {
-            this.targetRef = reference;
-            return this;
+            get => targetRef;
+            set => targetRef = value;
         }
-
+   
         public IMappedRelationshipMutableObject AddMappedRelationship()
         {
             IMappedRelationshipMutableObject newRelationship = new MappedRelationshipMutableCore();
@@ -198,13 +193,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping.V3
             return newRelationship;
         }
 
-        public IList<IMappedRelationshipMutableObject> MappedValues => mappedValues;
-
-        public IRepresentationMapMutableObject SetMappedValues(IList<IMappedRelationshipMutableObject> values)
+        public IList<IMappedRelationshipMutableObject> MappedValues
         {
-            this.mappedValues = values;
-            return this;
-        }
+            get => mappedValues;
+            set => mappedValues = value;
+        }     
     }
 
 }

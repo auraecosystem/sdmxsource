@@ -1,6 +1,6 @@
 // -----------------------------------------------------------------------
 // <copyright file="IMappedValueMutableObject.cs" company="EUROSTAT">
-//   Date Created : 2013-05-09
+//   Date Created : 2024-05-09
 //   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
@@ -33,38 +33,31 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping.V3
     /// </summary> 
     public interface IMappedValueMutableObject : IMutableObject
     {
-        /// <summary>  
-        /// </summary>
-        /// <returns>
-        ///  the value to match 
-        /// </returns> 
-        string Value { get; }
+        /// <summary>
+        ///  Sets or Gets the Value
+        /// </summary>       
+        string Value { get; set; }
 
-        IMappedValueMutableObject SetValue(string value);
-
-        /// <summary>  
+        /// <summary>
+        ///    Sets or Gets the Regex
         /// </summary>
-        /// <returns>
-        ///  true if the value should be processed as a regular expression
-        /// </returns> 
-        bool IsRegEx();
-        IMappedValueMutableObject SetRegEx(bool isRegEx);
+        bool RegEx { get; set; }
 
         /// <summary> 
+        ///  Sets or Gets the StartIndex
         /// </summary>
         /// <returns>
         ///  the start index of the string to match, zero indexed, -1 to indicate N/A
         /// </returns> 
-        int StartIndex { get; }
-        IMappedValueMutableObject SetStartIndex(int startIndex);
+        int StartIndex { get; set; }
 
         /// <summary>  
+        ///  Sets or Gets the EndIndex
         /// </summary>
         /// <returns>
         ///  the end index of the string to match, zero indexed, -1 to indicate N/A
         /// </returns> 
-        int EndIndex { get; }
-        IMappedValueMutableObject SetEndIndex(int endIndex);
+        int EndIndex { get; set; }
 
     }
 

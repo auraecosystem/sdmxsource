@@ -1,6 +1,6 @@
 // -----------------------------------------------------------------------
 // <copyright file="IMappedValueObject.cs" company="EUROSTAT">
-//   Date Created : 2013-05-09
+//   Date Created : 2024-05-09
 //   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
@@ -24,27 +24,8 @@
 
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3
 {
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using System.ComponentModel;
     using System.Text.RegularExpressions;
-
-    public enum Properties
-    {
-        [Description("Is RegEx")]
-        IsRegEx,
-
-        [Description("Substring Start Index")]
-        SubstringStartIndex,
-
-        [Description("Substring End Index")]
-        SubstringEndIndex,
-
-        [Description("Source Value")]
-        SourceValue,
-
-        [Description("Mapped Value")]
-        MappedValue
-    }
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
     /// <summary>
     ///  Defines the rule for a mapping from a single source value for example
@@ -54,40 +35,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3
     /// </summary> 
     public interface IMappedValueObject : ISdmxObject
     {
-
         /// <summary>
-        ///  Properties as reported in the Diff 
-        /// </summary> 
-        //enum Properties {
-        //	RegEx("Is RegEx"),
-        //	SubstringStartIdx("Substring Start Index"),
-        //	SubstringEndIdx("Substring End Index"),
-        //	SourceValue("Source Value"),
-        //	MappedValue("Mapped Value");
-
-        //	private string property;
-
-        //	private Properties(string property) {
-        //		this.property = property;
-        //	}
-
-        //	public string GetProperty() {
-        //		return property;
-        //	}
-        //}
-
-        /// <summary>
-        /// </summary>
-        /// <returns>
-        /// IsRegEx() is true, returns the compiled pattern, otherwise returns null
-        /// </returns> 
+        ///   if RegEx is true, returns the compiled pattern, otherwise returns null
+        /// </summary>      
         Regex Pattern { get; }
 
         /// <summary> 
-        /// </summary>
-        /// <returns>
-        ///  the value to match
-        /// </returns> 
+        ///  The value to match
+        /// </summary>       
         string Value { get; }
 
         /// <summary>  
@@ -95,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3
         /// <returns>
         ///  true if the value should be processed as a regular expression
         /// </returns> 
-        bool IsRegEx();
+        bool IsRegEx { get; }
 
         /// <summary>  
         /// </summary>

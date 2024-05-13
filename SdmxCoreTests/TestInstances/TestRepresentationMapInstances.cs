@@ -1,6 +1,6 @@
 // -----------------------------------------------------------------------
 // <copyright file="TestRepresentationMapInstances.cs" company="EUROSTAT">
-//   Date Created : 2013-05-09
+//   Date Created : 2024-05-09
 //   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
@@ -83,25 +83,44 @@ namespace SdmxCoreTests.TestInstances
         public static IRepresentationMapObject GetRegEx()
         {
             IRepresentationMapMutableObject map = TestRepresentationMapUtil.GenerateMap(new MaintainableRefObjectImpl("ACY", "ID", "1.0"), 1, 1);
-            TestRepresentationMapUtil.MapValues(map, "GB", "GBR").SourceValue[0].SetRegEx(true);
+            TestRepresentationMapUtil.MapValues(map, "GB", "GBR").SourceValue[0].RegEx = true ;
             TestRepresentationMapUtil.MapValues(map, "US", "USA");
             return map.ImmutableInstance;
         }
 
         public static IRepresentationMapObject GetSubstringWithRegex()
         {
-            IRepresentationMapMutableObject map = TestRepresentationMapUtil.GenerateMap(new MaintainableRefObjectImpl("ACY", "ID", "1.0"), 1, 1);
-            TestRepresentationMapUtil.MapValues(map, "GB", "GBR").SourceValue[0].SetStartIndex(1).SetRegEx(true);
-            TestRepresentationMapUtil.MapValues(map, "US", "USA").SourceValue[0].SetEndIndex(3).SetRegEx(true);
-            TestRepresentationMapUtil.MapValues(map, "FR", "FRA").SourceValue[0].SetStartIndex(1).SetEndIndex(3).SetRegEx(true);
+            IRepresentationMapMutableObject map = TestRepresentationMapUtil.GenerateMap(new MaintainableRefObjectImpl("ACY", "ID", "1.0"), 1, 1);          
+            var test1 = TestRepresentationMapUtil.MapValues(map, "GB", "GBR").SourceValue[0];
+            test1.StartIndex = 1;
+            test1.RegEx = true;
+
+
+            var test2 = TestRepresentationMapUtil.MapValues(map, "US", "USA").SourceValue[0];
+            test2.EndIndex = 3;
+            test2.RegEx = true;
+
+            var test3 = TestRepresentationMapUtil.MapValues(map, "FR", "FRA").SourceValue[0];
+            test3.StartIndex = 1;
+            test3.RegEx = true;
+            test3.EndIndex = 3;
+            
             return map.ImmutableInstance;
         }
 
         public static IRepresentationMapObject GetMappingWithValidity()
         {
             IRepresentationMapMutableObject repMap = TestRepresentationMapUtil.GenerateMap(new MaintainableRefObjectImpl("ACY", "ONE2MANY_REPMAP", "1.0"), 1, 1);
-            repMap.AddMappedRelationship().SetValidTo("2008-S2").AddTargetValue("Cx").AddSourceValue().SetValue("C");
-            repMap.AddMappedRelationship().SetValidFrom("2009").AddTargetValue("Cxx").AddSourceValue().SetValue("C");
+            var map1 = repMap.AddMappedRelationship();
+            map1.ValidTo = "2008-S2";
+            map1.AddSourceValue().Value = "C";
+            map1.AddTargetValue("Cx");
+
+            var map2 = repMap.AddMappedRelationship();
+            map2.ValidFrom = "2009";
+            map2.AddTargetValue("Cxx");
+            map2.AddSourceValue().Value = "C";
+           
             return repMap.ImmutableInstance;
         }
 
