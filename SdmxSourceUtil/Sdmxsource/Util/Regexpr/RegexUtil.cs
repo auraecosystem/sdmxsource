@@ -28,16 +28,16 @@ namespace Org.Sdmxsource.Util.Regexpr
         /// <returns>
         /// </returns> 
         public static Regex WildcardToRegEx(string str, string wildcard)
-        {
+        {           
             if (!wildcard.Equals("."))
             {
-                str = str.Replace("\\.", "[.]");
+                str = Regex.Replace(str, @"\.", "[.]");
             }
             if (!wildcard.Equals("*"))
             {
-                str = str.Replace("\\*", "[*]");
+                str = Regex.Replace(str, @"\*", "[*]");
             }
-            str = str.Replace("\\" + wildcard, ".*");
+            str = Regex.Replace(str, Regex.Escape(wildcard), ".*");
             return new Regex(str); 
         }
 
