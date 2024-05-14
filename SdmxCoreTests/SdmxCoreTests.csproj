@@ -175,6 +175,33 @@
     <None Update="Resources\Engine\Structure\3.0.0\StructureMap\TestTimePatternMapPeriodResolution.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="Resources\Engine\Structure\3.0.0\RepresentationMap\Test1to1MappingCodelistRef.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Engine\Structure\3.0.0\RepresentationMap\Test1to1MappingNoEnumerationRef.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Engine\Structure\3.0.0\RepresentationMap\Test1to1MappingValuelistRef.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Engine\Structure\3.0.0\RepresentationMap\TestMappingWithAnnotations.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Engine\Structure\3.0.0\RepresentationMap\TestMappingWithValidity.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Engine\Structure\3.0.0\RepresentationMap\TestMultiSourceMappingRef.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Engine\Structure\3.0.0\RepresentationMap\TestMultiTargetMapping.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Engine\Structure\3.0.0\RepresentationMap\TestRegEx.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Engine\Structure\3.0.0\RepresentationMap\TestSubstringWithRegex.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
     <None Update="Resources\Engine\Structure\3.0.0\ValueList\TestSymbols.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

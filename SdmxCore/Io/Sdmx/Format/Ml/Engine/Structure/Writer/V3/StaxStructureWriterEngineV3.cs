@@ -38,6 +38,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
     using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Categorisation;
     using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.CategoryScheme;
     using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Codelist;
+    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Mapping;
     using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Msd;
     using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.OrgScheme;
     using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Provision;
@@ -55,6 +56,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
     using Org.Sdmxsource.Util;
+    using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
     using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Constraint;
     using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Hcl;
     using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Metadata;
@@ -168,7 +170,8 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
                 SdmxStructureEnumType.Msd,
                 SdmxStructureEnumType.MetadataProviderScheme,
                 SdmxStructureEnumType.MetadataProvisionAgreement,
-                SdmxStructureEnumType.StructureMapV30,
+                SdmxStructureEnumType.RepresentationMapV30,
+                SdmxStructureEnumType.StructureMapV30
 
             }.Select(e => SdmxStructureType.GetFromEnum(e)).ToList();
 
@@ -368,7 +371,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
             WriteStructures(writer, "ProvisionAgreements", objects.ProvisionAgreements, StaxProvisionWriterEngineV3.Instance, additionalLinks);
             //        WriteStructures(writer, "ReportingTaxonomies", objects, SDMX_STRUCTURE_TYPE.REPORTING_TAXONOMY, additionalLinks);
             //        //ReportingTaxonomyMaps
-            //        WriteStructures(writer, "RepresentationMaps", objects, SDMX_STRUCTURE_TYPE.REPRESENTATION_MAP, additionalLinks);
+            WriteStructures(writer, "RepresentationMaps", objects.RepresentationMaps, StaxRepresentationMapWriterEngineV3.Instance, additionalLinks);
             //        WriteStructures(writer, "RulesetSchemes", objects, SDMX_STRUCTURE_TYPE.VTL_RULESET_SCHEME, additionalLinks);
              WriteStructures(writer, "StructureMaps", objects.StructureMaps, StaxStructureMapWriterEngineV3.Instance, additionalLinks);
             //        WriteStructures(writer, "TransformationSchemes", objects, SDMX_STRUCTURE_TYPE.VTL_TRANSFORMATION_SCHEME, additionalLinks);

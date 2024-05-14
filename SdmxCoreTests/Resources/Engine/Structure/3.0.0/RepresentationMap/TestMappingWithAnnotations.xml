@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<message:Structure xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/common" xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<message:Header>
+		<message:ID>IREF583901</message:ID>
+		<message:Test>false</message:Test>
+		<message:Prepared>2021-07-21T09:06:38Z</message:Prepared>
+		<message:Sender id="ZZZ"/>
+		<message:Receiver id="not_supplied"/>
+	</message:Header>
+	<message:Structures>
+		<str:RepresentationMaps>
+			<str:RepresentationMap agencyID="ACY" id="ONE2ONE_REPMAP" isExternalReference="false" urn="urn:sdmx:org.sdmx.infomodel.structuremapping.RepresentationMap=ACY:ONE2ONE_REPMAP(1.0)" version="1.0">
+				<com:Annotations>
+					<com:Annotation>
+						<com:AnnotationTitle>Anno-Title</com:AnnotationTitle>
+						<com:AnnotationText xml:lang="en">Annotation on the Representation Map</com:AnnotationText>
+					</com:Annotation>
+				</com:Annotations>
+				<com:Name xml:lang="en">Test: ONE2ONE_REPMAP</com:Name>
+				<str:SourceDataType>String</str:SourceDataType>
+				<str:TargetDataType>String</str:TargetDataType>
+				<str:RepresentationMapping>
+					<com:Annotations>
+						<com:Annotation>
+							<com:AnnotationTitle>FR_MAPPING_NOTE</com:AnnotationTitle>
+							<com:AnnotationText xml:lang="en">Test of a note on a mapping</com:AnnotationText>
+						</com:Annotation>
+					</com:Annotations>
+					<str:SourceValue>GB</str:SourceValue>
+					<str:TargetValue>GBR</str:TargetValue>
+				</str:RepresentationMapping>
+				<str:RepresentationMapping>
+					<str:SourceValue>US</str:SourceValue>
+					<str:TargetValue>USA</str:TargetValue>
+				</str:RepresentationMapping>
+				<str:RepresentationMapping>
+					<str:SourceValue>FR</str:SourceValue>
+					<str:TargetValue>FRA</str:TargetValue>
+				</str:RepresentationMapping>
+			</str:RepresentationMap>
+		</str:RepresentationMaps>
+	</message:Structures>
+</message:Structure>

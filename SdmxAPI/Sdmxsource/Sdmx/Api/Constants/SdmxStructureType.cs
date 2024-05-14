@@ -38,6 +38,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
@@ -628,6 +629,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         ///     The hybrid codelist map.
         /// </summary>
         HybridCodelistMap,
+
+        /// <summary>
+        ///     The Relationship map.
+        /// </summary>
+        RelationshipMap,
+
+        /// <summary>
+        ///     The Mapped value
+        /// </summary>
+        MappedValue,
 
         /// <summary>
         ///     The hybrid code.
@@ -1699,7 +1710,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         SdmxStructureEnumType.RepresentationMapV30,
                         new SdmxStructureType(
                             SdmxStructureEnumType.RepresentationMapV30,
-                            typeof(IStructureSetObject),//TODO: Temporary add interface
+                            typeof(IRepresentationMapObject),//TODO: Temporary add interface
                             "structuremapping",
                             "RepresentationMap",
                             "Representation Map")
