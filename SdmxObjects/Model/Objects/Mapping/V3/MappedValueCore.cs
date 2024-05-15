@@ -92,8 +92,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////DEEP EQUALS							 //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
-        //@Override
-        public bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties, IDiffReport diffReport)
+       
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties, IDiffReport diffReport)
         {
             if (sdmxObject == null)
             {
@@ -105,15 +105,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
             }
             return this.Equals(sdmxObject, diffReport);
         }
-
-
-        //@Override
+       
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             return (ISet<ISdmxObject>)Enumerable.Empty<ISdmxObject>();
         }
 
-        //@Override
         public bool Equals(object obj)
         {
             if (obj == this)
@@ -122,7 +119,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
             }
             return Equals(this, null);
         }
-
         private bool Equals(object obj, IDiffReport diffReport)
         {
             bool returnVal = true;
@@ -150,7 +146,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
             return false;
         }
        
-        public int HashCode()
+         public int HashCode()
         {
             return ToString().GetHashCode();
         }

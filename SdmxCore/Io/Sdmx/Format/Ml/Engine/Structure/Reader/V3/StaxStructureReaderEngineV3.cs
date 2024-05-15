@@ -65,7 +65,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
             //        structureTypesToNodeName.put("Processes", SDMX_STRUCTURE_TYPE.PROCESS);
             _structureTypesToNodeName.Put("ProvisionAgreements", SdmxStructureEnumType.ProvisionAgreement);
             //        structureTypesToNodeName.put("ReportingTaxonomies", SDMX_STRUCTURE_TYPE.REPORTING_TAXONOMY);
-            //        structureTypesToNodeName.put("RepresentationMaps", SDMX_STRUCTURE_TYPE.REPRESENTATION_MAP);
+            _structureTypesToNodeName.Put("RepresentationMaps", SdmxStructureEnumType.RepresentationMapV30);
             //        structureTypesToNodeName.put("RulesetSchemes", SDMX_STRUCTURE_TYPE.VTL_RULESET_SCHEME);
             _structureTypesToNodeName.Put("StructureMaps", SdmxStructureEnumType.StructureMapV30);
             //        structureTypesToNodeName.put("TransformationSchemes", SDMX_STRUCTURE_TYPE.VTL_TRANSFORMATION_SCHEME);

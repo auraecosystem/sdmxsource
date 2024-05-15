@@ -24,8 +24,10 @@
 
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
 {
+    using System.Collections;
     using System.Collections.Generic;
     using System.Collections.ObjectModel;
+    using System.Linq;
     using System.Text;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -35,6 +37,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Diff;
     using Org.Sdmxsource.Util;
 
     /// <summary>
@@ -42,8 +45,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
     ///  target values (in combination)
     /// </summary> 
     public class MappedRelationshipCore : AnnotableCore, IMappedRelationshipObject
-    {
-        private static readonly long serialVersionUID = 3L;
+    {        
         private ISdmxPeriod validityPeriod = SdmxPeriodCore.ALL_PERIODS;
         private IList<IMappedValueObject> sourceValue = new List<IMappedValueObject>();
         private IList<string> targetValue = new List<string>();
@@ -96,7 +98,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////DEEP EQUALS							 //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////    
-        public bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties, IDiffReport diff)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties, IDiffReport diff)
         {
             if (sdmxObject == null)
             {
@@ -106,7 +108,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
             {
                 IMappedRelationshipObject that = (IMappedRelationshipObject)sdmxObject;
                 bool returnVal = true;
-                if (!base.Equivalent(validityPeriod, that.ValidityPeriod, MappedRelationshipProperties.ValidityPeriod.ToString(), diff))
+                if (!base.Equivalent(validityPeriod.ToString(), that.ValidityPeriod.ToString(), MappedRelationshipProperties.ValidityPeriod.ToString(), diff))
                 {
                     returnVal = false;
                 }
@@ -114,7 +116,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
                 {
                     returnVal = false;
                 }
-                if (!base.Equivalent(targetValue, that.TargetValue, MappedRelationshipProperties.TargetValue.ToString(), diff))
+                if (!Equivalent(targetValue, that.TargetValue, MappedRelationshipProperties.TargetValue.ToString(), diff))
                 {
                     returnVal = false;
                 }
@@ -125,6 +127,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
                 return base.DeepEqualsInternal(that, includeFinalProperties, diff) && returnVal;
             }
             return false;
+        }
+
+        private bool Equivalent(IList<string> sv1, IList<string> sv2, string property, IDiffReport diffReport)
+        {
+            if(!Enumerable.SequenceEqual(sv1, sv2))
+            {
+                if (diffReport != null)
+                {
+                    diffReport.AddDiff(this, property, sv1, sv2);
+                }
+                return false;
+            }
+            return true;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
