@@ -1,5 +1,13 @@
 # Changelog
 
+## sdmxsource.net v8.19.1 (2024-05-17)
+
+### Tickets v8.19.1
+
+The following new features added:
+
+- SDMXRI-2412: Fix vulnerabilities of NSI WS docker image revealed by docker scout (OECD,PULL_REQUEST)
+
 ## sdmxsource.net-dotstat v8.19.0 (2024-05-06)
 
 ### Details v8.19.0
