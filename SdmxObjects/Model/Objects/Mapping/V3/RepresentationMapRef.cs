@@ -83,7 +83,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////DEEP EQUALS							 //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////      
-        public bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties, IDiffReport diff)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties, IDiffReport diff)
         {
             if (sdmxObject == null)
             {

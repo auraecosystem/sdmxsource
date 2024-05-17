@@ -35,6 +35,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
     using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Metadata;
     using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.OrgScheme;
     using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Provision;
+    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.RepresentationMap;
     using Io.Sdmx.Utils.Core.Xml;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -264,6 +265,12 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
                     break;
                 case SdmxStructureEnumType.StructureMapV30:
                     foreach (IMaintainableObject maint in StaxStructureMapReaderEngineV3.Instance.ProcessSDMX(reader))
+                    {
+                        AddIdentifiable(objects, structureType, maint);
+                    }
+                    break;
+                case SdmxStructureEnumType.RepresentationMapV30:
+                    foreach (IMaintainableObject maint in StaxRepresentationMapReaderEngineV3.Instance.ProcessSDMX(reader))
                     {
                         AddIdentifiable(objects, structureType, maint);
                     }
