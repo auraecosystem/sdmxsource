@@ -499,6 +499,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// </summary>
         public void SetStructureReferences()
         {
+            // FIXME the following will request the same DSD and Dataflow everytime we call MoveNext()
             // a constructor is using this method for the initial dataQuery.FlowRef,
             // so avoid rebuilding during iterations.
             if (this._structureAlreadySet)
@@ -515,19 +516,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 
             RetrieveDataProviders(this._dataQuery, this._retrievalManager);
 
-            this.BuildSelections(this._dataQuery);
-
-            if (this._applyContentConstraints)
+            // REST v2 selections should apply to dataflows
+            // and we should not add again the same selections
+            if (this._dataQuerySelectionGroups.Count == 0)
             {
-                this.ApplyContentConstraints(this._dataQuery, this._retrievalManager);
-                
-            }
+                this.BuildSelections(this._dataQuery);
 
-            if (this._applyWildcardValues)
-            {
-                this.ApplyWildCardValues();
-            }
+                if (this._applyContentConstraints)
+                {
+                    this.ApplyContentConstraints(this._dataQuery, this._retrievalManager);
 
+                }
+
+                if (this._applyWildcardValues)
+                {
+                    this.ApplyWildCardValues();
+                }
+            }
             this.ValidateQuery();
         }
 
