@@ -243,7 +243,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 }
             }
 
-            if (!this.columnMap.TryGetValue(isAttribute ? this.GetAttrId(keyValue.Concept) : keyValue.Concept, out var column))
+            if (!this.columnMap.TryGetValue(isAttribute ? this.GetAttrId(keyValue.Concept) : this.GetMeasureId(keyValue.Concept), out var column))
             {
                 throw new InvalidOperationException("Invalid Attribute: " + keyValue.Code);
             }
