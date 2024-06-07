@@ -113,6 +113,57 @@ namespace GuideTests.Workshop2024
         }
 
         [Test]
+        public void WriteSubFieldSeparator()
+        {
+            string mode = "writeSubFieldSeparator.csv";
+            var structureObjects = GetSdmxObjects(V30_MULTI_MEASURE_COMPLEX_XL);
+            var dataStructure = structureObjects.DataStructures.FirstOrDefault();
+            var dataflow = structureObjects.Dataflows.FirstOrDefault();
+            var datasetHeaderBean = new DatasetHeaderCore("SOME_DATASET_ID", DatasetAction.GetFromEnum(DatasetActionEnumType.Information), new DatasetStructureReferenceCore(dataStructure.AsReference)); var startTime = new DateTime(2005, 1, 1);
+
+
+            List<IComplexNodeValue> complexNodes1 = new List<IComplexNodeValue>();
+
+            ComplexNodeValue node1 = new ComplexNodeValue(typeof(string), "2.3", null);
+            ComplexNodeValue node11 = new ComplexNodeValue(typeof(string), "NaN", null);
+            complexNodes1.Add(node1);
+            complexNodes1.Add(node11);
+            var obsKeyValue1 = new KeyValueImpl("MEASURE_1", complexNodes1);
+
+            using (Stream writer = File.Create(mode))
+            using (IDataWriterEngine dataWriter = GetCsvWriter(structureObjects, writer))
+            {
+                var header = GetHeader(dataStructure);
+                dataWriter.WriteHeader(header);
+                dataWriter.StartDataset(dataflow, dataStructure, datasetHeaderBean);
+
+                dataWriter.StartSeries();
+                dataWriter.WriteSeriesKeyValue("FREQ", "M");
+                dataWriter.WriteSeriesKeyValue("REF_AREA", "GR");
+                dataWriter.WriteSeriesKeyValue("ADJUSTMENT", "N");
+                dataWriter.WriteSeriesKeyValue("STS_INDICATOR", "PROD");
+                dataWriter.WriteSeriesKeyValue("STS_ACTIVITY", "NS0030");
+                dataWriter.WriteSeriesKeyValue("STS_INSTITUTION", "1");
+                dataWriter.WriteSeriesKeyValue("STS_BASE_YEAR", "2000");
+                dataWriter.WriteAttributeValue("TIME_FORMAT", "P1Y");
+                dataWriter.WriteComplexAttributeValue(KeyValueImpl.BuildComplex("AVAILABILITY", "A", "B", "C"));
+
+                dataWriter.WriteObservation("1999-M01");
+                dataWriter.WriteMeasureValue("MEASURE_2", "123.456");
+                dataWriter.WriteComplexMeasureValue(obsKeyValue1);
+                writer.Flush();
+            }
+
+            var lines = File.ReadLines(mode).ToArray();
+            Assert.AreEqual(2, lines.Length);
+            Assert.That(lines[0].StartsWith("STRUCTURE[|];"), lines[0]);
+            Assert.That(lines[0].Contains(";AVAILABILITY[];"), lines[0]);
+            Assert.That(lines[0].Contains(";MEASURE_1[];"), lines[0]);
+            Assert.That(lines[1].Contains(";A|B|C;"), lines[1]);
+            Assert.That(lines[1].Contains(";2.3|NaN;"), lines[1]);
+
+        }
+        [Test]
         public void WriteMultipleMeasures()
         {
 
