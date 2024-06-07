@@ -37,7 +37,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
         private readonly ISdmxObjectRetrievalManager _objectRetrievalManager;
         private IMetadataStructureDefinitionObject _currentMsdObject;
-        private readonly string _structureColumnId;
+        private const string STRUCTURE_COLUMN_ID = "STRUCTURE";
         private const string STRUCTURE_ID_COLUMN_ID = "STRUCTURE_ID";
         private const string STRUCTURE_NAME_COLUMN_ID = "STRUCTURE_NAME";
         private const string STRUCTURE_COLUMN_VALUE = "DATAFLOW";
@@ -54,7 +54,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         public CsvV20DataWriterEngine(Stream outStream, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, SdmxCsvOptions options, ITranslator translator, ISdmxObjectRetrievalManager objectRetrievalManager)
         :base(outStream, superObjectRetrievalManager, options, translator)
         {
-            this._structureColumnId = $"STRUCTURE{(options.MultipleValueDelimiter != null ? $"[{options.MultipleValueDelimiter}]" : "")}";
             this._requestedComponentIds = options.RequestedComponentIds ?? new List<string>();
             this._objectRetrievalManager = objectRetrievalManager;
             _metadataAttributes = new List<string>();
@@ -173,11 +172,24 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 currentPosition = DataPosition.SeriesKeyAttribute;
             }
 
+            Column column = Validate(id, isAttribute);
+
+            var arr = GetPositionalArray();
+            arr[column.Index] = this.GetValue(valueRen, column);
+        }
+
+        private Column Validate(string id, bool isAttribute)
+        {
             if (!this.columnMap.TryGetValue(isAttribute ? this.GetAttrId(id) : this.GetMeasureId(id), out var column))
             {
                 throw new InvalidOperationException("Invalid Attribute: " + id);
             }
 
+            return column;
+        }
+
+        private string[] GetPositionalArray()
+        {
             var arr = this.seriesBuffer;
 
             if (this.currentPosition == DataPosition.Observation)
@@ -189,8 +201,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 arr = this.datasetBuffer;
             }
 
-            arr[column.Index] = this.GetValue(valueRen, column);
+            return arr;
         }
+
+
         public override void WriteComplexAttributeValue(IKeyValue keyValue)
         {
             WriteArrayValues(keyValue, true);
@@ -213,7 +227,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                         if (countNodes > 0)
                         {
                             //the value used in java is csvOutputConfig.getSubFieldSeparationChar() that defaults to ;
-                            sb.Append(";");
+                            sb.Append(GetSubFieldDelimiter());
                         }
 
                         //in java csvOutputConfig.isInternalSdmxCsv() || csvOutputConfig.getEscapeValues() == EscapeCsvValues.ESCAPE_ALL ? "\"" + node.getCode() + "\"" : node.getCode()
@@ -243,12 +257,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 }
             }
 
-            if (!this.columnMap.TryGetValue(isAttribute ? this.GetAttrId(keyValue.Concept) : this.GetMeasureId(keyValue.Concept), out var column))
-            {
-                throw new InvalidOperationException("Invalid Attribute: " + keyValue.Code);
-            }
+            Column column = Validate(keyValue.Concept, isAttribute);
 
-            this.currentObsBuffer[column.Index] = sb.ToString();
+            var arr = GetPositionalArray();
+            arr[column.Index] = sb.ToString();
         }
         public override void WriteComplexMeasureValue(IKeyValue keyValue)
         {
@@ -428,7 +440,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             var index = 0;
 
             // STRUCTURE
-            base.csvWriter.WriteField(this._structureColumnId);
+            // Add the subfield separator if the DSD has at least
+            // one attribute/measure with complex representation
+            if (HasComplexComponents(dataStructure))
+            {
+                base.csvWriter.WriteField($"{STRUCTURE_COLUMN_ID}[{GetSubFieldDelimiter()}]");
+            }
+            else
+            {
+                base.csvWriter.WriteField(STRUCTURE_COLUMN_ID);
+            }
             index++;
 
             // STRUCTURE ID
@@ -478,7 +499,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                     if (this._requestedComponentIds.Any(r => r.Equals(measure.Id, StringComparison.CurrentCultureIgnoreCase)))
                     {
                         this.columnMap[this.GetMeasureId(measure.Id)] = new Column(measure.Id, index++, false, measure.Representation?.TextFormat?.TextType?.IsNumericTextType ?? false);
-                        this.csvWriter.WriteField(this.GetColumn(measure.Id, measure));
+                        if (IsComplex(measure))
+                        {
+                            this.csvWriter.WriteField($"{this.GetColumn(measure.Id, measure)}[]");
+                        }
+                        else
+                        {
+                            this.csvWriter.WriteField(this.GetColumn(measure.Id, measure));
+                        }
 
                         if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)))
                         {
@@ -499,7 +527,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                     if (this._requestedComponentIds.Any(r => r.Equals(attr.Id, StringComparison.CurrentCultureIgnoreCase)))
                     {
                         this.columnMap[this.GetAttrId(attr.Id)] = new Column(attr.Id, index++, false, attr.Representation?.TextFormat?.TextType?.IsNumericTextType ?? false);
-                        this.csvWriter.WriteField(this.GetColumn(attr.Id, attr));
+                        if (IsComplex(attr))
+                        {
+                            this.csvWriter.WriteField($"{this.GetColumn(attr.Id, attr)}[]");
+                        }
+                        else
+                        {
+                            this.csvWriter.WriteField(this.GetColumn(attr.Id, attr));
+                        }
 
                         if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)))
                         {
@@ -552,6 +587,65 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             this.currentObsBuffer = new string[index];
             this.groupBuffer = new string[index];
             this.csvWriter.NextRecord();
+        }
+
+        private bool HasComplexComponents(IDataStructureObject dataStructure)
+        {
+            if (dataStructure.AttributeList != null)
+            {
+                if (dataStructure.Attributes.Any(a => this._requestedComponentIds.Contains(a.Id) && IsComplex(a)))
+                {
+                    return true;
+                }
+            }
+            
+            if (dataStructure.Measures != null)
+            {
+                if (dataStructure.Measures.Any(a => this._requestedComponentIds.Contains(a.Id) && IsComplex(a))) { return true; }
+            }
+
+            return false;
+        }
+
+        private bool IsComplex(IComponent attribute)
+        {
+            if (attribute.IsMultilingual)
+            {
+                return true;
+            }
+
+            if (attribute.Representation != null)
+            {
+                if (attribute.Representation.MaxOccurs!= null && 
+                    ( attribute.RepresentationMaxOccurs.IsUnbounded  
+                    || attribute.RepresentationMaxOccurs?.Occurrences > 0 ))
+                {
+                    return true;
+                }
+
+                if (attribute.RepresentationMinOccurs != 1)
+                {
+                    return true;
+                }
+
+                if (attribute.Representation.TextFormat.TextType.EnumType == TextEnumType.Xhtml)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private string GetSubFieldDelimiter()
+        {
+            switch(this.csvWriter.Configuration.Delimiter)
+            {
+                case ";":
+                    return "|";
+                default:
+                    return ";";
+            }
         }
 
         private void SetCurrentMsd(IDataStructureObject dsd)
