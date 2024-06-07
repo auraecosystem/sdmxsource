@@ -31,7 +31,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
-    using Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
 
     /// <summary>
@@ -63,29 +62,30 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
                  dataFormat.SdmxDataFormat.BaseDataFormat.EnumType == BaseDataFormatEnumType.CsvV20))
             {
                 var sdmxCsvDataFormat = dataFormat as SdmxCsvDataFormat;
+
+                if (sdmxCsvDataFormat == null)
+                {
+                    return null;
+                }
                 
                 if (sdmxCsvDataFormat.SdmxDataFormat.EnumType == DataEnumType.Csv)
                 {
-                    return sdmxCsvDataFormat != null
-                        ? new CsvDataWriterEngine(
+                    return new CsvDataWriterEngine(
                             outStream,
                             sdmxCsvDataFormat.SdmxSuperObjectRetrievalManager,
                             sdmxCsvDataFormat.Options,
                             sdmxCsvDataFormat.Translator
-                        )
-                        : null;
+                        );
                 }
                 else if (sdmxCsvDataFormat.SdmxDataFormat.EnumType == DataEnumType.CsvV20)
                 {
-                    return sdmxCsvDataFormat != null
-                        ? new CsvV20DataWriterEngine(
+                    return new CsvV20DataWriterEngine(
                             outStream,
                             sdmxCsvDataFormat.SdmxSuperObjectRetrievalManager,
                             sdmxCsvDataFormat.Options,
                             sdmxCsvDataFormat.Translator,
                             sdmxCsvDataFormat.SdmxObjectRetrievalManager
-                        )
-                        : null;
+                        );
                 }
             }
 
