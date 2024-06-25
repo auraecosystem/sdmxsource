@@ -273,5 +273,45 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
 
             return fullPaths;
         }
+
+        /// <summary>
+        /// Get the calls required for a Descendants call when only Children is available
+        /// This is for calls to SOAP 2.0
+        /// </summary>
+        /// <param name="structureString"></param>
+        public static List<string> GetChildrenCallsForDescendants(string structureString)
+        {
+            Stack<string> requestTypes = new Stack<string>();
+            List<string> requiredCalls = new List<string>();
+            List<string> ignoreTypes = new List<string>();
+            requestTypes.Push(structureString);
+            while (requestTypes.Any())
+            {
+                var structureTypeString = requestTypes.Pop();
+                var structureType = SdmxStructureType.ParseClass(structureTypeString);
+                var children = GetChildReferences(structureType);
+                if (children != null && children.Any())
+                {
+                    foreach (var item in children)
+                    {
+                        requestTypes.Push(item.UrnClass);
+                        if (!requiredCalls.Contains(item.UrnClass))
+                        {
+                            requiredCalls.Add(item.UrnClass);
+                        }
+                    }
+                }
+                else
+                {
+                    if (!ignoreTypes.Contains(structureTypeString))
+                    {
+                        ignoreTypes.Add(structureTypeString);
+                    }
+                }
+            }
+
+            requiredCalls.RemoveAll(item => ignoreTypes.Contains(item));
+            return requiredCalls;
+        }
     }
 }

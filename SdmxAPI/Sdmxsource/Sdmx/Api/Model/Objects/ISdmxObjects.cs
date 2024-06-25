@@ -1241,5 +1241,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         ///     The subscription.
         /// </param>
         void RemoveSubscription(ISubscriptionObject subscription);
+        /// <summary>
+        /// Returns a list of Cross References that are not yet in the bucket
+        /// </summary>
+        List<IStructureReference> UnresolvedCrossReferences { get; }
+
+        /// <summary>
+        /// Returns a list of Cross References that are not yet in the bucket
+        /// </summary>
+        List<IStructureReference> ParentsWithUnresolvedCrossReferences { get; }
     }
 }
