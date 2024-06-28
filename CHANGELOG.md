@@ -1,5 +1,18 @@
 # Changelog
 
+## sdmxsource.net v9.12.0 (2024-06-28)
+
+### Details v9.12.0
+
+The following new features added:
+
+- SDMXRI-2441: MAWEB: Dataflow import from registry
+- SDMXRI-2422: SDMX-CSV .NET improve support for array values for measures
+
+The following bugs have been corrected:
+
+- SDMXRI-2411: SDMXRI minor issues found in v9.11.0-(2024-04-25)
+  
 ## sdmxsource.net v9.11.0 (2024-04-25)
 
 ### Details v9.11.0
