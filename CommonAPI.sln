@@ -43,8 +43,6 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SdmxMlConstants", "SdmxMlCo
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TabularWriters", "TabularWriters\TabularWriters.csproj", "{6C1D24FB-085C-4D6E-A9DF-FAFF24C241D2}"
 EndProject
-Project("{7CF6DF6D-3B04-46F8-A40B-537D21BCA0B4}") = "ApiDocumentation", "ApiDocumentation\ApiDocumentation.shfbproj", "{9AC39CB7-95B1-48CE-A942-1FD20A822C40}"
-EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SdmxQueryBuilder", "SdmxQueryBuilder\SdmxQueryBuilder.csproj", "{F9407FC3-4D8E-4490-BEE7-0F055383624A}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SdmxObjectsTests", "SdmxObjectsTests\SdmxObjectsTests.csproj", "{3AB57B0F-5650-4144-8561-634DD06848F7}"
@@ -192,9 +190,6 @@ Global
 		{6C1D24FB-085C-4D6E-A9DF-FAFF24C241D2}.DebugTest|Any CPU.Build.0 = Debug|Any CPU
 		{6C1D24FB-085C-4D6E-A9DF-FAFF24C241D2}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6C1D24FB-085C-4D6E-A9DF-FAFF24C241D2}.Release|Any CPU.Build.0 = Release|Any CPU
-		{9AC39CB7-95B1-48CE-A942-1FD20A822C40}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{9AC39CB7-95B1-48CE-A942-1FD20A822C40}.DebugTest|Any CPU.ActiveCfg = Debug|Any CPU
-		{9AC39CB7-95B1-48CE-A942-1FD20A822C40}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F9407FC3-4D8E-4490-BEE7-0F055383624A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{F9407FC3-4D8E-4490-BEE7-0F055383624A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F9407FC3-4D8E-4490-BEE7-0F055383624A}.DebugTest|Any CPU.ActiveCfg = Debug|Any CPU
