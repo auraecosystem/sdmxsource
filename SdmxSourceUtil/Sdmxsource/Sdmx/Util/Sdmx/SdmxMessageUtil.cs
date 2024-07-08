@@ -31,9 +31,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
     using System.IO;
     using System.Linq;
     using System.Security;
+    using System.Text.RegularExpressions;
     using System.Xml;
     using System.Xml.Linq;
-
+    using Newtonsoft.Json;
+    using Newtonsoft.Json.Linq;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Util;
@@ -497,10 +499,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
             {
                 return SdmxSchemaEnumType.Ecv;
             }
-
-            if (IsJson(sourceData))
+            var schema = GetSchemaVersionIfJson(sourceData);
+            if (!string.IsNullOrEmpty(schema))
             {
-                return SdmxSchemaEnumType.Json;
+                if (schema == "1.0")
+                { 
+                    return SdmxSchemaEnumType.Json; 
+                }
+                else if (schema == "2.0.0")
+                {
+                    return SdmxSchemaEnumType.JsonV20;
+                }
             }
 
             using (Stream stream = sourceData.InputStream)
@@ -774,21 +783,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
             return ReadFirstPortion(sourceData).StartsWith("STRUCTURE", StringComparison.OrdinalIgnoreCase);
         }
 
-        /// <summary>
-        /// The is json.
-        /// </summary>
-        /// <param name="sourceData">
-        /// The source data.
-        /// </param>
-        /// <returns>
-        /// The <see cref="bool"/>.
-        /// </returns>
-        private static bool IsJson(IReadableDataLocation sourceData)
-        {
-            var firstPortion = ReadFirstPortion(sourceData);
-
-            return firstPortion.StartsWith("{", StringComparison.Ordinal) || firstPortion.StartsWith("[", StringComparison.Ordinal);
-        }
 
         /// <summary>
         /// Reads the first portion.
@@ -810,6 +804,71 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
             }
 
             return new string(firstPortion);
+        }
+
+        static string GetSchemaVersionIfJson(IReadableDataLocation sourceData)
+        {
+            try
+            {
+                using (StreamReader reader = new StreamReader(sourceData.InputStream))
+                {
+                    string jsonString = reader.ReadToEnd();
+                    if (IsJson(jsonString))
+                    {
+                        JObject jsonObj = JObject.Parse(jsonString);
+                        string schemaUrl = jsonObj["meta"]["schema"].ToString();
+                        return ExtractVersionFromUrl(schemaUrl);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error processing the stream: {ex.Message}");
+            }
+
+            return null;
+        }
+
+        static bool IsJson(string input)
+        {
+            if (string.IsNullOrWhiteSpace(input))
+            {
+                return false;
+            }
+
+            input = input.Trim();
+
+            if ((input.StartsWith("{") && input.EndsWith("}")) || // Object
+                (input.StartsWith("[") && input.EndsWith("]")))   // Array
+            {
+                try
+                {
+                    var obj = JToken.Parse(input);
+                    return true;
+                }
+                catch (Exception e) 
+                {
+                    throw e;
+                }
+            }
+
+            return false;
+        }
+
+        static string ExtractVersionFromUrl(string url)
+        {
+            // Regex to match the version number
+            Regex regex = new Regex(@"/schemas/(\d+\.\d+(\.\d+)?)/");
+            Match match = regex.Match(url);
+
+            if (match.Success)
+            {
+                return match.Groups[1].Value;
+            }
+            else
+            {
+                throw new Exception("Version number not found in the URL");
+            }
         }
     }
 }

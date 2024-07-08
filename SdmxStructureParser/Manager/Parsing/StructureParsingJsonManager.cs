@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// <summary>
         /// Initializes a new instance of the <see cref="StructureParsingJsonManager" /> class.
         /// </summary>
-        /// <param name="sdmxStructureJsonFormat">The SDMX schema.</param>
+        /// <param name="sdmxStructureJsonFormat">The structure format.</param>
         public StructureParsingJsonManager(SdmxStructureJsonFormat sdmxStructureJsonFormat)
         {
             this._structureParserFactories = new List<IStructureParserFactory>();
@@ -81,6 +81,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                     sdmxStructureJsonFormat));
             }
         }
+
+
 
         /// <summary>
         /// Parses a Json structure document.
