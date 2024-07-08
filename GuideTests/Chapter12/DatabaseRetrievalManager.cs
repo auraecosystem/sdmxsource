@@ -35,14 +35,12 @@ namespace SkeletonApplication
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
@@ -52,254 +50,10 @@ namespace SkeletonApplication
     /// The database retrieval manager.
     /// </summary>
     ///// Step 1. Creating an implementation of  the ISdmxObjectRetrievalManager interface
-    public class DatabaseRetrievalManager :  ISdmxObjectRetrievalManager
+    public class DatabaseRetrievalManager :  ICommonSdmxObjectRetrievalManager
     {
         #region Public Methods and Operators
 
-
-        /// <summary>
-        /// Returns the agency with the given Id, if the Agency is a child of another Agency (other then SDMX), then it should be a dot separated id, for 
-        /// example DEMO.SUBDEMO
-        /// </summary>
-        /// <param name="id">The unique identifier.</param>
-        /// <returns>agency, or null if none could be found with the supplied id</returns>
-        public IAgency GetAgency(string id)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// Gets the identifiable objects.
-        /// </summary>
-        /// <typeparam name="T">The type of the identifiable objects to return.</typeparam>
-        /// <param name="structureReference">The structure reference.</param>
-        /// <returns>Returns a set of identifiable objects that match the structure reference, which may be a full or partial reference to a maintainable or identifiable</returns>
-        public ISet<T> GetIdentifiableObjects<T>(IStructureReference structureReference) where T : IIdentifiableObject
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// Resolves an identifiable reference
-        /// </summary>
-        /// <param name="crossReference"> Cross-reference object
-        /// </param>
-        /// <returns>
-        /// The <see cref="IIdentifiableObject"/> .
-        /// </returns>
-        /// <exception cref="CrossReferenceException">
-        /// if the ICrossReference could not resolve to an IIdentifiableObject
-        /// </exception>
-        public IIdentifiableObject GetIdentifiableObject(ICrossReference crossReference)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// Resolves an reference to a Object of type T, this will return the Object of the given type, throwing an exception if either the
-        ///     Object can not be resolved or if it is not of type T
-        /// </summary>
-        /// <typeparam name="T"> Generic type parameter. </typeparam>
-        /// <param name="crossReference">
-        ///     Cross-reference object
-        /// </param>
-        /// <returns>
-        /// The <see cref="T"/> .
-        /// </returns>
-        /// <exception cref="CrossReferenceException">
-        /// if the ICrossReference could not resolve to an IIdentifiableObject
-        /// </exception>
-        public T GetIdentifiableObject<T>(ICrossReference crossReference)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// Resolves an reference to a Object of type T, this will return the Object of the given type, throwing an exception if e
-        ///     Object is not of type T
-        /// </summary>
-        /// <typeparam name="T">Generic type parameter.
-        /// </typeparam>
-        /// <param name="crossReference">Structure-reference object
-        /// </param>
-        /// <returns>
-        /// The <see cref="T"/> .
-        /// </returns>
-        /// <exception cref="SdmxReferenceException">
-        /// if the ICrossReference could not resolve to an IIdentifiableObject
-        /// </exception>
-        public T GetIdentifiableObject<T>(IStructureReference crossReference)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// Get all the maintainable that match the <paramref name="restquery"/>
-        /// </summary>
-        /// <param name="restquery">The REST structure query.</param>
-        /// <returns>the maintainable that match the <paramref name="restquery"/></returns>
-        public ISdmxObjects GetMaintainables(IRestStructureQuery restquery)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// Gets the SDMX objects.
-        /// </summary>
-        /// <param name="structureReference">The <see cref="IStructureReference"/> which must not be null.</param>
-        /// <param name="resolveCrossReferences">either 'do not resolve', 'resolve all' or 'resolve all excluding agencies'. If not set to 'do not resolve' then all the structures that are referenced by the resulting structures are also returned (and also their children).  This will be equivalent to descendants for a <c>RESTful</c> query..</param>
-        /// <returns>Returns a <see cref="ISdmxObjects"/> container containing all the Maintainable Objects that match the query parameters as defined by the <paramref name="structureReference"/>.</returns>
-        public ISdmxObjects GetSdmxObjects(IStructureReference structureReference, ResolveCrossReferences resolveCrossReferences)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// Gets a maintainable defined by the StructureQueryObject parameter.
-        ///     <p/>
-        ///     Expects only ONE maintainable to be returned from this query
-        /// </summary>
-        /// <param name="structureReference">
-        /// The reference object defining the search parameters, this is expected to uniquely identify one MaintainableObject
-        /// </param>
-        /// <returns>
-        /// The <see cref="IMaintainableObject"/> .
-        /// </returns>
-        public IMaintainableObject GetMaintainableObject(IStructureReference structureReference)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// Gets a maintainable defined by the StructureQueryObject parameter.
-        ///     <p/>
-        ///     Expects only ONE maintainable to be returned from this query
-        /// </summary>
-        /// <param name="structureReference">
-        /// The reference object defining the search parameters, this is expected to uniquely identify one MaintainableObject
-        /// </param>
-        /// <param name="returnStub">
-        /// If true then a stub object will be returned
-        /// </param>
-        /// <returns>
-        /// The <see cref="IMaintainableObject"/> .
-        /// </returns>
-        public IMaintainableObject GetMaintainableObject(IStructureReference structureReference, bool returnStub, bool returnLatest)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// Gets a maintainable that is of the given type, determined by T, and matches the reference parameters in the IMaintainableRefObject.
-        ///     <p/>
-        ///     Expects only ONE maintainable to be returned from this query
-        /// </summary>
-        /// <param name="maintainableReference">
-        /// The reference object that must match on the returned structure. If version information is missing, then latest version is assumed
-        /// </param>
-        /// <returns>
-        /// The <see cref="IMaintainableObject"/> .
-        /// </returns>
-        public T GetMaintainableObject<T>(IMaintainableRefObject maintainableReference) where T : IMaintainableObject
-        {
-            SdmxStructureType structureType = SdmxStructureType.ParseClass(typeof(T));
-            switch (structureType.EnumType)
-            {
-                case SdmxStructureEnumType.CodeList:
-                    return (T)this.GetCodelist(maintainableReference);
-                default:
-                    throw new SdmxNotImplementedException(structureType.StructureType);
-            } 
-        }
-
-        /// <summary>
-        /// Gets a maintainable that is of the given type, determined by T, and matches the reference parameters in the IMaintainableRefObject.
-        ///     <p/>
-        ///     Expects only ONE maintainable to be returned from this query
-        /// </summary>
-        /// <param name="maintainableReference">
-        /// The reference object that must match on the returned structure. If version information is missing, then latest version is assumed
-        /// </param>
-        /// <param name="returnStub">
-        /// If true then a stub object will be returned
-        /// </param>
-        /// /// <param name="returnLatest">
-        /// If true then the latest version is returned, regardless of whether version information is supplied
-        /// </param>
-        /// <returns>
-        /// The <see cref="IMaintainableObject"/> .
-        /// </returns>
-        public T GetMaintainableObject<T>(IMaintainableRefObject maintainableReference, bool returnStub, bool returnLatest) where T : IMaintainableObject
-        {
-            SdmxStructureType structureType = SdmxStructureType.ParseClass(typeof(T));
-            switch (structureType.EnumType)
-            {
-                case SdmxStructureEnumType.CodeList:
-                    return (T)this.GetCodelistObjects(maintainableReference, returnLatest, returnStub).FirstOrDefault();
-                default:
-                    throw new SdmxNotImplementedException(structureType.StructureType);
-            } 
-        }
-
-        /// <summary>
-        /// Gets a maintainable that is of the given type, determined by T, and matches the reference parameters in the IMaintainableRefObject.
-        /// Expects only ONE maintainable to be returned from this query
-        /// </summary>
-        /// <param name="maintainableReference">
-        /// The reference object that must match on the returned structure. If version information is missing, then latest version is assumed
-        /// </param>
-        /// <param name="metadata">The metadata</param>
-        /// <returns>
-        /// The <see cref="IMaintainableObject"/> .
-        /// </returns>
-        public T GetMaintainableObject<T>(IMaintainableRefObject maintainableReference, IObjectQueryMetadata metadata) where T : IMaintainableObject
-        {
-            SdmxStructureType structureType = SdmxStructureType.ParseClass(typeof(T));
-            switch (structureType.EnumType)
-            {
-                case SdmxStructureEnumType.CodeList:
-                    return (T)this.GetCodelistObjects(maintainableReference, metadata.IsReturnLatest, metadata.IsReturnStub).FirstOrDefault();
-                default:
-                    throw new SdmxNotImplementedException(structureType.StructureType);
-            }
-        }
-
-        /// <summary>
-        /// Gets a set of all MaintainableObjects of type T
-        ///     <p/>
-        ///     An empty Set will be returned if there are no matches to the query
-        /// </summary>
-        /// <returns>
-        /// The set of <see cref="IMaintainableObject"/> .
-        /// </returns>
-        public ISet<T> GetMaintainableObjects<T>() where T : IMaintainableObject
-        {
-            return new HashSet<T>(this.GetCodelistObjects(new MaintainableRefObjectImpl()).Cast<T>());
-        }
-
-        /// <summary>
-        /// Gets a set of all MaintainableObjects of type T that match the reference parameters in the IMaintainableRefObject argument.
-        // <p/>
-        ///     An empty Set will be returned if there are no matches to the query
-        /// </summary>
-        /// <param name="maintainableReference">
-        /// Contains the identifiers of the structures to returns, can include widcarded values (null indicates a wildcard). 
-        /// </param>
-        /// <returns>
-        /// The set of <see cref="IMaintainableObject"/> .
-        /// </returns>
-        public ISet<T> GetMaintainableObjects<T>(IMaintainableRefObject maintainableReference) where T : IMaintainableObject
-        {
-            SdmxStructureType structureType = SdmxStructureType.ParseClass(typeof(T));
-            switch (structureType.EnumType)
-            {
-                   case SdmxStructureEnumType.CodeList:
-                    return new HashSet<T>(this.GetCodelistObjects(maintainableReference).Cast<T>());
-                default:
-                    throw new SdmxNotImplementedException(structureType.StructureType);
-            }
-        }
-
         /// <summary>
         /// Gets a set of all MaintainableObjects of type T that match the reference parameters in the IMaintainableRefObject argument.
         // <p/>
@@ -317,55 +71,37 @@ namespace SkeletonApplication
         /// <returns>
         /// The set of <see cref="IMaintainableObject"/> .
         /// </returns>
-        public ISet<T> GetMaintainableObjects<T>(IMaintainableRefObject maintainableReference, bool returnStub, bool returnLatest) where T : IMaintainableObject
+        public ISdmxObjects GetMaintainables(ICommonStructureQuery structureQuery)
         {
-            SdmxStructureType structureType = SdmxStructureType.ParseClass(typeof(T));
+            SdmxStructureType structureType = structureQuery.MaintainableTarget;
+
+            IVersionRequest version = structureQuery.VersionRequests.FirstOrDefault();
+            string versionAsString = null;
+            if (version != null)
+            {
+                // The example doesn't support SDMX 3.0.0/REST 2.1 versioning 
+                // for simplicity
+                if (version.SpecifiesVersion && version.WildCard == null)
+                {
+                    versionAsString = version.ToString();
+                }
+            }
+            string agencyId = structureQuery.AgencyIds.FirstOrDefault();
+            string id = structureQuery.MaintainableIds.FirstOrDefault();
+            IMaintainableRefObject maintainableRefObject = new MaintainableRefObjectImpl(agencyId, id, versionAsString);
+            ISdmxObjects objects = new SdmxObjectsImpl();
             switch (structureType.EnumType)
             {
                 case SdmxStructureEnumType.CodeList:
-                    return new HashSet<T>(this.GetCodelistObjects(maintainableReference, returnLatest, returnStub).Cast<T>());
+                    bool returnLatest = maintainableRefObject.HasVersion();
+                    bool returnStub = structureQuery.RequestedDetail.EnumType == ComplexStructureQueryDetailEnumType.Stub;
+                    objects.AddIdentifiables(this.GetCodelistObjects(maintainableRefObject, returnLatest, returnStub));
+                    break;
                 default:
                     throw new SdmxNotImplementedException(structureType.StructureType);
             }
-        }
 
-        /// <summary>
-        /// Gets a set of all MaintainableObjects of type T that match the reference parameters in the IMaintainableRefObject argument.
-        /// An empty Set will be returned if there are no matches to the query
-        /// </summary>
-        /// <param name="maintainableReference">
-        /// Contains the identifiers of the structures to returns, can include widcarded values (null indicates a wildcard). 
-        /// </param>
-        /// <param name="metadata">The metadata</param>
-        /// <returns>
-        /// The set of <see cref="IMaintainableObject"/> .
-        /// </returns>
-        public ISet<T> GetMaintainableObjects<T>(IMaintainableRefObject maintainableReference, IObjectQueryMetadata metadata) where T : IMaintainableObject
-        {
-            SdmxStructureType structureType = SdmxStructureType.ParseClass(typeof(T));
-            switch (structureType.EnumType)
-            {
-                case SdmxStructureEnumType.CodeList:
-                    return new HashSet<T>(this.GetCodelistObjects(maintainableReference, metadata.IsReturnLatest, metadata.IsReturnStub).Cast<T>());
-                default:
-                    throw new SdmxNotImplementedException(structureType.StructureType);
-            }
-        }
-
-        /// <summary>
-        /// Gets a set of all MaintainableObjects of type T that match the reference parameters in the IMaintainableRefObject argument.
-        /// An empty Set will be returned if there are no matches to the query
-        /// </summary>
-        /// <typeparam name="T">The type of the maintainable. It is constraint  </typeparam>
-        /// <param name="maintainableInterface">The maintainable interface.</param>
-        /// <param name="maintainableReference">Contains the identifiers of the structures to returns, can include wild-carded values (null indicates a wild-card).</param>
-        /// <returns>
-        /// The set of <see cref="IMaintainableObject" /> .
-        /// </returns>
-        /// <remarks>This method exists only for compatibility reasons with Java implementation of this interface which uses raw types and unchecked generics.</remarks>
-        public ISet<T> GetMaintainableObjects<T>(Type maintainableInterface, IMaintainableRefObject maintainableReference) where T : ISdmxObject
-        {
-            throw new NotImplementedException();
+            return objects;
         }
 
         // DatabaseRetrievalManager: Step 2. Implementing ISdmxObjectRetrievalManager GetCodelist* methods.

@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="Program.cs" company="EUROSTAT">
 //   Date Created : 2015-04-08
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -31,13 +31,12 @@ namespace SkeletonApplication
     using Org.Sdmxsource.Sdmx.Api.Model.Format;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
     /// <summary>
     ///     The use case 1.
@@ -60,23 +59,30 @@ namespace SkeletonApplication
             // DatabaseRetrievalManager: Step 3. Retrieving codelists from database. 
             // DatabaseRetrievalManager: Step 4. Retrieving Codes from the database.
 
-            // Step 5. Create a ISdmxObjectRetrievalManager instance
-            ISdmxObjectRetrievalManager retrievalManager = new DatabaseRetrievalManager();
+            // Step 5. Create a ICommonSdmxObjectRetrievalManager instance
+            ICommonSdmxObjectRetrievalManager retrievalManager = new DatabaseRetrievalManager();
 
             // Step 6. Create an IHeader  instance.
             // Create a new HeaderImpl instance with ID “IDREF0001”, Sender ID “ZZ9” 
             IHeader header = new HeaderImpl("IDREF001", "ZZ9"); // can be an instance or even a static field.
 
             // Step 7. Create the query
-            IMaintainableRefObject query = new MaintainableRefObjectImpl("TEST_AGENCY", "TEST", "1.2");
+            ICommonStructureQuery query = CommonStructureQueryCore
+                .Builder
+                .NewQuery(CommonStructureQueryType.Other, StructureOutputFormatEnumType.SdmxV21StructureDocument)
+                .SetAgencyIds("TEST_AGENCY")
+                .SetMaintainableIds("TEST")
+                .SetVersionRequests(new VersionRequestCore("1.2"))
+                .Build();
 
-            // Step 8. Get the codelist objects
-            var codelistObjects = retrievalManager.GetMaintainableObjects<ICodelistObject>(query);
+            // Step 8. Get the codelist objects inside an immutable container
+            ISdmxObjects codelistObjects = retrievalManager.GetMaintainables(query);
 
             // Step 9. Build the immutable object container.
             // Create an immutable container with the header and the codelist objects.
             // Note that immutable container can be modified.
-            ISdmxObjects immutableObjects = new SdmxObjectsImpl(header, codelistObjects);
+            ISdmxObjects immutableObjects = new SdmxObjectsImpl(header);
+            immutableObjects.Merge(codelistObjects);
 
             // Step 10. Create an instance of the IStructureWriterManager.
             IStructureWriterManager structureWriterManager = new StructureWriterManager(); // can be an instance or even static field.
@@ -91,7 +97,7 @@ namespace SkeletonApplication
 
 
             // Step 13. Write to  the SDMX v2.1 structure file.
-            using (Stream fileStream = File.Create(@"..\..\Exercise Output\outputv21.xml"))
+            using (Stream fileStream = File.Create("../../Exercise Output/outputv21.xml"))
             {
                 // Write the objects in SDMX v2.1 format. Then flush the output.
                 structureWriterManager.WriteStructures(immutableObjects, formatV21, fileStream);
@@ -99,7 +105,7 @@ namespace SkeletonApplication
             }
 
             // Step 14. Write to  the SDMX v2.0 structure file. 
-            using (Stream fileStream = File.Create(@"..\..\Exercise Output\outputv20.xml"))
+            using (Stream fileStream = File.Create("../../Exercise Output/outputv20.xml"))
             {
                 // Write the objects in SDMX v2.0 format. Then flush the output.
                 structureWriterManager.WriteStructures(immutableObjects, formatV20, fileStream);

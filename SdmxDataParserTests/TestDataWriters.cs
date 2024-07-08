@@ -228,6 +228,7 @@ namespace SdmxDataParserTests
         /// </param>
         [TestCase(DataEnumType.Compact20)]
         [TestCase(DataEnumType.Compact21)]
+        [TestCase(DataEnumType.Compact30)]
         [TestCase(DataEnumType.Generic20)]
         [TestCase(DataEnumType.Generic21)]
         [TestCase(DataEnumType.EdiTs)]
@@ -1674,21 +1675,57 @@ namespace SdmxDataParserTests
                 dataWriter.WriteSeriesKeyValue("GRADO_ISTRUZ", "1");
                 dataWriter.WriteSeriesKeyValue("CATEG_PROF", "1");
 
-                dataWriter.WriteObservation("TIME_PERIOD", "2015", "101");
-                dataWriter.WriteObservation("TIME_PERIOD", "2015-S1", "102");
-                dataWriter.WriteObservation("TIME_PERIOD", "2016-S2", "103");
-                dataWriter.WriteObservation("TIME_PERIOD", "2015-Q1", "104");
-                dataWriter.WriteObservation("TIME_PERIOD", "2015-Q2", "105");
-                dataWriter.WriteObservation("TIME_PERIOD", "2015-Q3", "106");
-                dataWriter.WriteObservation("TIME_PERIOD", "2015-Q4", "107");
-                dataWriter.WriteObservation("TIME_PERIOD", "2015-02", "108");
-                dataWriter.WriteObservation("TIME_PERIOD", "2015-10", "109");
-                dataWriter.WriteObservation("TIME_PERIOD", "2016-02", "110");
-                dataWriter.WriteObservation("TIME_PERIOD", "2016-12", "111");
-                dataWriter.WriteObservation("TIME_PERIOD", "2004-W01", "112");
-                dataWriter.WriteObservation("TIME_PERIOD", "2017-W01", "113");
-                dataWriter.WriteObservation("TIME_PERIOD", "2019-W01", "114");
-                dataWriter.WriteObservation("TIME_PERIOD", "2015-01-04", "115");
+                if (dataEnumType == DataEnumType.Csv)
+                {
+                    dataWriter.WriteObservation("TIME_PERIOD", "2015", "101");
+                    dataWriter.WriteObservation("TIME_PERIOD", "2015-S1", "102");
+                    dataWriter.WriteObservation("TIME_PERIOD", "2016-S2", "103");
+                    dataWriter.WriteObservation("TIME_PERIOD", "2015-Q1", "104");
+                    dataWriter.WriteObservation("TIME_PERIOD", "2015-Q2", "105");
+                    dataWriter.WriteObservation("TIME_PERIOD", "2015-Q3", "106");
+                    dataWriter.WriteObservation("TIME_PERIOD", "2015-Q4", "107");
+                    dataWriter.WriteObservation("TIME_PERIOD", "2015-02", "108");
+                    dataWriter.WriteObservation("TIME_PERIOD", "2015-10", "109");
+                    dataWriter.WriteObservation("TIME_PERIOD", "2016-02", "110");
+                    dataWriter.WriteObservation("TIME_PERIOD", "2016-12", "111");
+                    dataWriter.WriteObservation("TIME_PERIOD", "2004-W01", "112");
+                    dataWriter.WriteObservation("TIME_PERIOD", "2017-W01", "113");
+                    dataWriter.WriteObservation("TIME_PERIOD", "2019-W01", "114");
+                    dataWriter.WriteObservation("TIME_PERIOD", "2015-01-04", "115");
+                }
+                else
+                {
+                    dataWriter.WriteObservation("2015");
+                    dataWriter.WriteMeasureValue("OBS_VALUE","101");
+                    dataWriter.WriteObservation("2015-S1");
+                    dataWriter.WriteMeasureValue("OBS_VALUE","102");
+                    dataWriter.WriteObservation("2016-S2");
+                    dataWriter.WriteMeasureValue("OBS_VALUE","103");
+                    dataWriter.WriteObservation("2015-Q1");
+                    dataWriter.WriteMeasureValue("OBS_VALUE","104");
+                    dataWriter.WriteObservation("2015-Q2");
+                    dataWriter.WriteMeasureValue("OBS_VALUE","105");
+                    dataWriter.WriteObservation("2015-Q3");
+                    dataWriter.WriteMeasureValue("OBS_VALUE","106");
+                    dataWriter.WriteObservation("2015-Q4");
+                    dataWriter.WriteMeasureValue("OBS_VALUE","107");
+                    dataWriter.WriteObservation("2015-02");
+                    dataWriter.WriteMeasureValue("OBS_VALUE","108");
+                    dataWriter.WriteObservation("2015-10");
+                    dataWriter.WriteMeasureValue("OBS_VALUE","109");
+                    dataWriter.WriteObservation("2016-02");
+                    dataWriter.WriteMeasureValue("OBS_VALUE","110");
+                    dataWriter.WriteObservation("2016-12");
+                    dataWriter.WriteMeasureValue("OBS_VALUE","111");
+                    dataWriter.WriteObservation("2004-W01");
+                    dataWriter.WriteMeasureValue("OBS_VALUE","112");
+                    dataWriter.WriteObservation("2017-W01");
+                    dataWriter.WriteMeasureValue("OBS_VALUE","113");
+                    dataWriter.WriteObservation("2019-W01");
+                    dataWriter.WriteMeasureValue("OBS_VALUE","114");
+                    dataWriter.WriteObservation("2015-01-04");
+                    dataWriter.WriteMeasureValue("OBS_VALUE","115");
+                }
 
                 dataWriter.Close();
             });
@@ -1740,11 +1777,24 @@ namespace SdmxDataParserTests
                 dataWriter.WriteSeriesKeyValue("GRADO_ISTRUZ", "1");
                 dataWriter.WriteSeriesKeyValue("CATEG_PROF", "1");
 
-
-                dataWriter.WriteObservation("TIME_PERIOD", "2012", "3656.221957");
-                dataWriter.WriteObservation("TIME_PERIOD", "2013", "4807.252229");
-                dataWriter.WriteObservation("TIME_PERIOD", "2014", "5669.606888");
-                dataWriter.WriteObservation("TIME_PERIOD", "2015", "9472.412453");
+                if (dataEnumType == DataEnumType.Csv)
+                {
+                    dataWriter.WriteObservation("TIME_PERIOD", "2012", "3656.221957");
+                    dataWriter.WriteObservation("TIME_PERIOD", "2013", "4807.252229");
+                    dataWriter.WriteObservation("TIME_PERIOD", "2014", "5669.606888");
+                    dataWriter.WriteObservation("TIME_PERIOD", "2015", "9472.412453");
+                }
+                else
+                {
+                    dataWriter.WriteObservation("2012");
+                    dataWriter.WriteMeasureValue("OBS_VALUE", "3656.221957");
+                    dataWriter.WriteObservation("2013");
+                    dataWriter.WriteMeasureValue("OBS_VALUE", "4807.252229");
+                    dataWriter.WriteObservation("2014");
+                    dataWriter.WriteMeasureValue("OBS_VALUE", "5669.606888");
+                    dataWriter.WriteObservation("2015");
+                    dataWriter.WriteMeasureValue("OBS_VALUE", "9472.412453");
+                }
 
                 dataWriter.StartSeries();
                 dataWriter.WriteSeriesKeyValue("FREQ", "A");
@@ -1757,10 +1807,24 @@ namespace SdmxDataParserTests
                 dataWriter.WriteSeriesKeyValue("GRADO_ISTRUZ", "1");
                 dataWriter.WriteSeriesKeyValue("CATEG_PROF", "1");
 
-                dataWriter.WriteObservation("TIME_PERIOD", "2012", "3656.221957");
-                dataWriter.WriteObservation("TIME_PERIOD", "2013", "4807.252229");
-                dataWriter.WriteObservation("TIME_PERIOD", "2014", "5669.606888");
-                dataWriter.WriteObservation("TIME_PERIOD", "2015", "9472.412453");
+                if (dataEnumType == DataEnumType.Csv)
+                {
+                    dataWriter.WriteObservation("TIME_PERIOD", "2012", "3656.221957");
+                    dataWriter.WriteObservation("TIME_PERIOD", "2013", "4807.252229");
+                    dataWriter.WriteObservation("TIME_PERIOD", "2014", "5669.606888");
+                    dataWriter.WriteObservation("TIME_PERIOD", "2015", "9472.412453");
+                }
+                else
+                {
+                    dataWriter.WriteObservation("2012");
+                    dataWriter.WriteMeasureValue("OBS_VALUE", "3656.221957");
+                    dataWriter.WriteObservation("2013");
+                    dataWriter.WriteMeasureValue("OBS_VALUE", "4807.252229");
+                    dataWriter.WriteObservation("2014");
+                    dataWriter.WriteMeasureValue("OBS_VALUE", "5669.606888");
+                    dataWriter.WriteObservation("2015");
+                    dataWriter.WriteMeasureValue("OBS_VALUE", "9472.412453");
+                }
 
                 dataWriter.Close();
             });
