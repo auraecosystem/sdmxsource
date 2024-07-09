@@ -46,20 +46,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
 
     using Newtonsoft.Json;
     using Newtonsoft.Json.Linq;
-
+    using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
+    using SdmxCore.Io.Sdmx.Parsers;
     using Util.Sdmx;
 
     /// <inheritdoc />
     /// <summary>
     /// </summary>
     /// <seealso cref="T:Org.Sdmxsource.Sdmx.Api.Factory.IStructureParserFactory" />
-    internal class SdmxJsonStructureParserFactoryV1WS : IStructureParserFactory
+    internal class SdmxJsonStructureParserFactoryV1V2 : IStructureParserFactory
 
     {
         /// <summary>
         ///     The log.
         /// </summary>
-        private static readonly ILog _log = LogManager.GetLogger(typeof(SdmxJsonStructureParserFactoryV1WS));
+        private static readonly ILog _log = LogManager.GetLogger(typeof(SdmxJsonStructureParserFactoryV1V2));
 
         /// <summary>
         ///     The sdmx objects builder.
@@ -83,9 +84,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         /// <summary>
         ///     Initializes a new instance of the <see cref="T:Org.Sdmxsource.Sdmx.Structureparser.Factory.SdmxJsonStructureParserFactory`1" /> class.
         /// </summary>
-        public SdmxJsonStructureParserFactoryV1WS()
+        public SdmxJsonStructureParserFactoryV1V2()
         {
-            this._sdmxSchema = SdmxSchemaEnumType.Json;
             this._sdmxBeansJsonBuilder = new SdmxObjectsJsonV1Builder();
         }
 
@@ -113,11 +113,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                 throw new ArgumentNullException("dataLocation");
             }
 
-            var schemaVersion =
-                SdmxSchema.GetFromEnum(
-                    this._sdmxSchema == SdmxSchemaEnumType.Null
-                        ? SdmxMessageUtil.GetSchemaVersion(dataLocation)
-                        : this._sdmxSchema);
+            var schemaVersion = SdmxSchema.GetFromEnum(SdmxMessageUtil.GetSchemaVersion(dataLocation));
 
             _log.Debug("Schema Version : " + schemaVersion.EnumType);
 
@@ -133,8 +129,24 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                     using (var sr = new StreamReader(dataLocation.InputStream))
                     using (var reader = new JsonTextReader(sr))
                     {
-                        return this.ParseSdmxJsonStructureMessage((JObject)JToken.ReadFrom(reader));
+                        return this._sdmxBeansJsonBuilder.Build((JObject)JToken.ReadFrom(reader));
                     }
+                }
+                catch (JsonException e)
+                {
+                    throw new SdmxException("Error while attempting to process SDMX-Json Structure file", e);
+                }
+                catch (IOException e)
+                {
+                    throw new SdmxException("Error while attempting to process SDMX-Json Structure file", e);
+                }
+            }
+
+            if (schemaVersion.EnumType == SdmxSchemaEnumType.JsonV20)
+            {
+                try
+                {
+                   return SdmxJsonStructureReaderManagerV2.Instance.ReadJson(dataLocation, new InMemoryRetrievalManager());
                 }
                 catch (JsonException e)
                 {
