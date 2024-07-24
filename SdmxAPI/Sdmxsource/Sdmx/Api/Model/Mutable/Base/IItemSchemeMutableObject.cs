@@ -26,6 +26,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
     #region Using directives
 
     using System.Collections.Generic;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
 
     #endregion
 
@@ -35,7 +36,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
     /// <typeparam name="T">
     ///     Generic type parameter.
     /// </typeparam>
-    public interface IItemSchemeMutableObject<T> : IMaintainableMutableObject
+    public interface IItemSchemeMutableObject<out T> : IMaintainableMutableObject
         where T : IItemMutableObject
     {
         /// <summary>
@@ -46,13 +47,19 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         /// <summary>
         ///     Gets the list of items, this can be null.
         /// </summary>
-        IList<T> Items { get; }
+        IEnumerable<T> Items { get; }
+
+
+        /// <summary>
+        /// Validity type
+        /// </summary>
+        ValidityType ValidityType { get; set; }
 
         /// <summary>
         ///     Adds the item to the list of items, creates a list if it does not already exist.
         /// </summary>
         /// <param name="item">The item.</param>
-        void AddItem(T item);
+        void AddItem(IItemMutableObject item);
 
         /// <summary>
         ///     Creates an item and adds it to the scheme
@@ -75,5 +82,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         /// <param name="id">The code id</param>
         /// <returns>The item with the given <paramref name="id"/>; else <c>null</c> </returns>
         T GetItemById(string id);
+
+        void ClearItems();
     }
 }

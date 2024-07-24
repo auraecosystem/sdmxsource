@@ -225,7 +225,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <returns> The <see cref="IAgencyScheme" /> . </returns>
         public static IAgencyScheme CreateDefaultScheme()
         {
-            IAgencySchemeMutableObject mutable = new AgencySchemeMutableCore();
+            var mutable = new AgencySchemeMutableCore();
 
             mutable.AgencyId = AgencyScheme.DefaultScheme;
             mutable.Id = AgencyScheme.FixedId;

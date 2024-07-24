@@ -32,6 +32,9 @@ namespace SdmxCoreTests.TestInstances
     using Org.Sdmxsource.Util.Extensions;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using SdmxCoreTests.TestUtils;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using System;
+    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
     public class TestCodelistInstances
     {
@@ -175,6 +178,31 @@ namespace SdmxCoreTests.TestInstances
             ICodelistObject clEx = TestCodelistUtil.GenerateCodelist("SDMX", "CL_AREA", "1.0", "X", "Y");
 
             return TestCodelistUtil.ExtendCodelists(clEx, cl1, cl2);
+        }
+
+        internal static ICodelistObject[] GetTestCodelistExtended()
+        {
+            ICodelistObject cl1 = TestCodelistUtil.GenerateCodelist("SDMX", "CL_AGE", "1.0", "Y", "M", "W","D","H");
+            ICodelistObject clex = TestCodelistUtil.GenerateCodelist("EXAMPLE", "CL_EXTENDED_AGE", "1.0", "I", "S");
+
+            return new[] {cl1,TestCodelistUtil.ExtendCodelists(clex, cl1)};
+        }
+
+        internal static ICodelistObject GetTestDiscriminatedUnion()
+        {
+            ICodelistObject cl1 = TestCodelistUtil.GenerateCodelist("EXAMPLE", "CL_ACTIVITY", "1.0");
+            var mutable = cl1.MutableInstance;
+            ICodelistInheritanceRuleMutableObject rule1 = new CodelistInheritanceRuleMutableCore();
+            rule1.CodelistRef = new StructureReferenceImpl("SDMX", "CL_ACTIVITY_NACE2","1.0", SdmxStructureEnumType.CodeList);
+            rule1.Prefix = "NACE2_";
+            mutable.CodelistExtensions.Add(rule1);
+
+            ICodelistInheritanceRuleMutableObject rule2 = new CodelistInheritanceRuleMutableCore();
+            rule2.CodelistRef = new StructureReferenceImpl("SDMX", "CL_ACTIVITY_ISIC4", "1.0", SdmxStructureEnumType.CodeList);
+            rule2.Prefix = "ISIC4_";
+            mutable.CodelistExtensions.Add(rule2);
+
+            return mutable.ImmutableInstance;
         }
     }
 }

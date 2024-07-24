@@ -44,6 +44,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+    using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist;
     using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Hcl;
     using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Metadata;
     using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.OrgScheme;
@@ -152,7 +153,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
                 //NOTE SDMXSOURCE_SDMXCORE CHANGE implemented in different engine
                 case SdmxStructureEnumType.Dataflow:
                 case SdmxStructureEnumType.Dsd:
-                case SdmxStructureEnumType.CodeList:
+                //case SdmxStructureEnumType.CodeList:
                 case SdmxStructureEnumType.ConceptScheme:               
                 //TODO SDMXCORE remove when implemented, source engine skips them              
                 case SdmxStructureEnumType.DataConstraint:
@@ -271,6 +272,12 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
                     break;
                 case SdmxStructureEnumType.RepresentationMapV30:
                     foreach (IMaintainableObject maint in StaxRepresentationMapReaderEngineV3.Instance.ProcessSDMX(reader))
+                    {
+                        AddIdentifiable(objects, structureType, maint);
+                    }
+                    break;
+                case SdmxStructureEnumType.CodeList:
+                    foreach (IMaintainableObject maint in StaxCodelistReaderEngineV3.Instance.ProcessSDMX(reader))
                     {
                         AddIdentifiable(objects, structureType, maint);
                     }

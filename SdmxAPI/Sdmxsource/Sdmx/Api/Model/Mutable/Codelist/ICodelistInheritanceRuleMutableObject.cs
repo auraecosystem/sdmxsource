@@ -26,6 +26,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist
 {
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+    using System.Collections.Generic;
+    using System;
+    using Xml.Schema.Linq;
 
     /// <summary>
     /// CodelistExtension allows for the extension of codelists by referencing the codelists to be extended and providing
@@ -54,5 +57,23 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist
         /// Returns The code selection if defined; else <c>null</c>
         /// </summary>
         ICodeSelectionMutableObject CodeSelection { get; set; }
+
+
+        List<String> GetInclusiveInheritenceIds();
+        ICodelistInheritanceRuleMutableObject SetInclusiveInheritenceIds(List<String> ids);
+        ICodelistInheritanceRuleMutableObject AddInclusiveInheritenceId(String id);
+
+        Set<String> GetInclusiveInheritenceCascades();
+        ICodelistInheritanceRuleMutableObject AddInclusiveInheritenceCascades(String codeId);
+        ICodelistInheritanceRuleMutableObject SetInclusiveInheritenceCascades(Set<String> codes);
+
+        List<String> GetExclusiveInheritenceIds();
+        ICodelistInheritanceRuleMutableObject SetExclusiveInheritenceIds(List<String> ids);
+        ICodelistInheritanceRuleMutableObject AddExclusiveInheritenceId(String id);
+
+        Set<String> GetExclusiveInheritenceCascades();
+        ICodelistInheritanceRuleMutableObject AddExclusiveInheritenceCascades(String codeId);
+        ICodelistInheritanceRuleMutableObject SetExclusiveInheritenceCascades(Set<String> codes);
+
     }
 }

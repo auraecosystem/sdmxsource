@@ -14,6 +14,7 @@ using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
 using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
 using Org.Sdmxsource.Util.Extensions;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Diff;
+using Org.Sdmxsource.Sdmx.Api.Model.Diff;
 
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 {
@@ -132,7 +133,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
         }   
 
-        public bool DeepEquals(ISdmxObject obj, bool includeFinalProperties, DiffReport diff)
+        public override bool DeepEquals(ISdmxObject obj, bool includeFinalProperties, IDiffReport diff)
         {
             if (obj == null)
             {
@@ -148,7 +149,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                     returnVal = false;
                 }
 
-                return base.DeepEquals(obj, includeFinalProperties, diff) && returnVal;
+                return this.DeepEqualsNameable(that, includeFinalProperties) && returnVal;
             }
 
             return false;

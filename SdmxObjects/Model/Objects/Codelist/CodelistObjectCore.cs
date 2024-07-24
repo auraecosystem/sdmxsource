@@ -29,6 +29,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
     using System.Linq;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -278,7 +279,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         {
             try
             {
-                foreach (Code currentCode in codelist.Item)
+                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.Code currentCode in codelist.Item)
                 {
                     this.AddInternalItem(new CodeCore(this, currentCode.Content));
                 }
@@ -369,6 +370,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             bool returnVal = true;
             if (sdmxObject.StructureType == this.StructureType)
             {
+                if (!this.Equivalent((sdmxObject as ICodelistObject).CodelistExtensions, this.CodelistExtensions, includeFinalProperties, "CodelistExtension", diff))
+                {
+                    returnVal = false;
+                }
+
                 return this.DeepEqualsInternal((ICodelistObject)sdmxObject, includeFinalProperties,"Code", diff) && returnVal;
             }
 

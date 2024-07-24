@@ -786,6 +786,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     }
                 }
             }
+            else if(c1 == null && c2 == null)
+            {
+                return equivalent;
+            }
             else
             {
                 // this assumes that T impl implements IEquivelant
