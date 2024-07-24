@@ -4,8 +4,25 @@
 
 The following new features added:
 
-SDMXRI-2403: SdmxSource.NET update Programmers Guide
-SDMXRI-2415: NSIWS/MAWS.NET support import of SDMX-JSON 2.0.0 structures
+- SDMXRI-2415: NSIWS/MAWS.NET support import of SDMX-JSON 2.0.0 structures (SDMX-JSON-2,SDMX-REST-2)
+- SDMXRI-2403: SdmxSource.NET update Programmers Guide
+- SDMXRI-2129: SdmxSource .NET RepresentationMap SDMX-ML 3.0.0 reader (RepresentationMap,SDMX-ML-Reader,SDMX3.0)
+- SDMXRI-2128: SdmxSource .NET RepresentationMap SDMX-ML 3.0.0 writer (RepresentationMap,SDMX-ML-Writer,SDMX3.0)
+- SDMXRI-2132: SdmxSource .NET StructureMap SDMX-ML 3.0.0 reader (SDMX-ML-Reader,SDMX3.0,StructureMap)
+- SDMXRI-2135: SdmxSource .NET ValueList SDMX-ML 3.0.0 reader (SDMX-ML-Reader,SDMX3.0,ValueList)
+- SDMXRI-2134: SdmxSource .NET ValueList SDMX-ML 3.0.0 writer (SDMX-ML-Writer,SDMX3.0,ValueList)
+- SDMXRI-2131: SdmxSource .NET StructureMap SDMX-ML 3.0.0 writer (SDMX-ML-Writer,SDMX3.0,StructureMap)
+- SDMXRI-2117: SdmxSource .NET MetadataProvisionAgreement SDMX-ML 3.0.0 reader (MetadataProvisionAgreement,SDMX-ML-Reader,SDMX3.0)
+- SDMXRI-2384: SQL resource governor and limit requests that produce a lot of records (.NET) (ISTAT)
+- SDMXRI-2116: SdmxSource .NET MetadataProvisionAgreement SDMX-ML 3.0.0 writer (MetadataProvisionAgreement,SDMX-ML-Writer,SDMX3.0)
+- SDMXRI-2114: SdmxSource .NET MetadataProviderScheme SDMX-ML 3.0.0 reader (MetadataProviderScheme,SDMX-ML-Reader,SDMX3.0)
+- SDMXRI-2113: SdmxSource .NET MetadataProviderScheme SDMX-ML 3.0.0 writer (MetadataProviderScheme,SDMX-ML-Writer,SDMX3.0)
+- SDMXRI-2111: SdmxSource .NET Metadataflow SDMX-ML 3.0.0 reader (Metadataflow,SDMX-ML-Reader,SDMX3.0)
+- SDMXRI-2110: SdmxSource .NET Metadataflow SDMX-ML 3.0.0 writer (Metadataflow,SDMX-ML-Writer,SDMX3.0)
+- SDMXRI-2120: SdmxSource .NET MetadataStructureDefinition SDMX-ML 3.0.0 reader (MetadataStructureDefinition,SDMX-ML-Reader,SDMX3.0)
+- SDMXRI-2119: SdmxSource .NET MetadataStructureDefinition SDMX-ML 3.0.0 writer (MetadataStructureDefinition,SDMX-ML-Writer,SDMX3.0)
+- SDMXRI-2089: SdmxSource .NET GeoGridCodelist SDMX-ML 3.0.0 writer (GeoGridCodelist,SDMX-ML-Writer,SDMX3.0)
+
 
 ### Details v9.12.0
 
