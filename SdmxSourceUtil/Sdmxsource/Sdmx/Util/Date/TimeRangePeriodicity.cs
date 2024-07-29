@@ -145,8 +145,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// Converts the specified period to a Date Time with duration.
         /// </summary>
         /// <param name="sdmxPeriod">The SDMX period.</param>
+        /// <param name="isStart"></param>
         /// <returns>The <see cref="DateTimeOffsetDuration" />.</returns>
-        public DateTimeOffsetDuration ToDateTimeOffsetDuration(string sdmxPeriod)
+        public DateTimeOffsetDuration ToDateTimeOffsetDuration(string sdmxPeriod, bool isStart = true)
         {
             if (sdmxPeriod == null)
             {
@@ -203,6 +204,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return string.Format(CultureInfo.InvariantCulture, "{0:" + Hourly.SdmxDateTimeFormatOffset + "}/{1}", dateDuration.Date, dateDuration.Duration);
         }
 
+        public string ToString(DateTimeOffset time, bool isStartPeriod)
+        {
+            return this.ToString(time);
+        }
+
         public DateTimeOffset EnsureBeginingOfPeriod(DateTimeOffset startPeriod)
         {
             return startPeriod;
@@ -212,5 +218,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             throw new NotImplementedException();
         }
+
+        /// <inheritdoc/>
+        public string AddPeriod(DateTimeOffset dateTimeOffset, int numberOfPeriods)
+        {
+            throw new NotImplementedException();
+        }
+      
     }
 }

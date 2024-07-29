@@ -24,7 +24,6 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
     using System;
-
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
@@ -56,10 +55,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         private readonly DateTimeOffset _dateWithOffset;
 
         /// <summary>
+        ///      The _isStartPeriod
+        /// </summary>
+        private readonly bool _isStartPeriod;
+
+        /// <summary>
+        ///   The Range Type
+        /// </summary>
+        private readonly RangeType _rangeType;
+
+        /// <summary>
         /// The _duration.
         /// </summary>
         private TimeDuration _duration;
 
+        /// <summary>
+        ///  The _normalizedDateInSdmx
+        /// </summary>
+        private string _normalizedDateInSdmx;
+
+        /// <summary>
+        ///  The _periodEndDate
+        /// </summary>
         private DateTime _periodEndDate;
 
         /// <summary>
@@ -76,23 +93,49 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///     Throws ArgumentNullException.
         /// </exception>
         public SdmxDateCore(DateTimeOffset date, TimeFormat timeFormat)
-        {
-            if (date == null)
-            {
-                throw new ArgumentNullException("date");
-            }
+            : this(date, timeFormat, true, RangeType.Inclusive)
+        {          
+        }
 
+        /// <summary>
+        ///    Initializes a new instance of the <see cref="SdmxDateCore" /> class.
+        /// </summary>
+        /// <param name="dateWithOffset"></param>
+        /// <param name="timeFormat"></param>
+        /// <param name="isStartPeriod"></param>
+        /// <param name="rangeType"></param>
+        /// <exception cref="ArgumentNullException"></exception>
+        /// <exception cref="SdmxNotImplementedException"></exception>
+        protected SdmxDateCore(DateTimeOffset dateWithOffset, TimeFormat timeFormat, bool isStartPeriod, RangeType rangeType)
+        {
+            if(dateWithOffset == null)
+            {
+                throw new ArgumentNullException(nameof(dateWithOffset));
+            }
+            if (timeFormat == null)
+            {
+                throw new ArgumentNullException(nameof(timeFormat));
+            }
+           
+            this._isStartPeriod = isStartPeriod;
+            this._rangeType = rangeType;
+            this._dateWithOffset = dateWithOffset;
             this._timeFormat = timeFormat;
-            if (this._timeFormat == TimeFormat.TimeRange)
+
+            if (this._timeFormat.Equals(TimeFormat.TimeRange))
             {
                 throw new SdmxNotImplementedException("Use a different constructor for Time Range");
             }
 
-            this._dateInSdmx = DateUtil.FormatDate(date, timeFormat);
-            this._dateWithOffset = date;
-            this._date = date.UtcDateTime;
-        }
+            this._dateInSdmx = DateUtil.FormatDate(dateWithOffset, timeFormat, isStartPeriod);
+            this._date = dateWithOffset.Date;
 
+            if (timeFormat.IsoDuration != null)
+            {
+                this._duration = TimeDuration.Parse(this._timeFormat.IsoDuration);
+            }
+        }
+      
         /// <summary>
         ///     Initializes a new instance of the <see cref="SdmxDateCore" /> class.
         /// </summary>
@@ -107,12 +150,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///     Throws ArgumentNullException.
         /// </exception>
         public SdmxDateCore(DateTime? date, TimeFormatEnumType timeFormat)
+            :this(date, timeFormat, true, RangeType.Inclusive)
         {
-            if (date == null)
+            
+        }
+
+        /// <summary>
+        ///    Initializes a new instance of the <see cref="SdmxDateCore" /> class.
+        /// </summary>
+        /// <param name="date"></param>
+        /// <param name="timeFormat"></param>
+        /// <param name="isStartPeriod"></param>
+        /// <param name="rangeType"></param>
+        /// <exception cref="ArgumentNullException"></exception>
+        /// <exception cref="SdmxNotImplementedException"></exception>
+        protected SdmxDateCore(DateTime? date, TimeFormatEnumType timeFormat, bool isStartPeriod, RangeType rangeType)
+        {
+            if (!date.HasValue)
             {
                 throw new ArgumentNullException("date");
             }
 
+            this._isStartPeriod = isStartPeriod;
+            this._rangeType = rangeType;
             this._date = date.Value;
             this._timeFormat = TimeFormat.GetFromEnum(timeFormat);
             if (this._timeFormat == TimeFormat.TimeRange)
@@ -121,7 +181,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
 
             this._dateInSdmx = DateUtil.FormatDate(date.Value, timeFormat);
-            this._dateWithOffset = new DateTimeOffset(this._date);
+            //this._dateWithOffset = new DateTimeOffset(this._date);
+            this._dateWithOffset = new DateTimeOffset(DateTime.SpecifyKind(this._date.ToUniversalTime(), DateTimeKind.Utc));
+
+            if (_timeFormat.IsoDuration != null)
+            {
+                this._duration = TimeDuration.Parse(_timeFormat.IsoDuration);
+            }
         }
 
         /// <summary>
@@ -130,30 +196,69 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="dateInSdmx">
         ///     The sdmxDate in sdmx.
         /// </param>
-        public SdmxDateCore(string dateInSdmx)
-        {
-            this._timeFormat = DateUtil.GetTimeFormatOfDate(dateInSdmx);
-            this._dateInSdmx = dateInSdmx;
-            var duration = DateUtil.FormatDateOffSetDuration(dateInSdmx);
-            this._dateWithOffset = duration.Date;
-            this._date = duration.Date.UtcDateTime;
-            this._duration = duration.Duration;
+        public SdmxDateCore(string dateInSdmx) 
+            : this(dateInSdmx, true, RangeType.Inclusive)
+        {           
         }
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="SdmxDateCore" /> class.
         /// </summary>
-        /// <param name="dateInSdmx">
-        ///     The sdmxDate in sdmx.
-        /// </param>
-        public SdmxDateCore(object dateInSdmx)
+        /// <param name="dateInSdmx"></param>
+        /// <param name="isStartPeriod"></param>
+        /// <param name="rangeType"></param>
+        /// <exception cref="ArgumentNullException"></exception>
+        public SdmxDateCore(string dateInSdmx, bool isStartPeriod, RangeType rangeType = RangeType.Inclusive)
         {
             if (dateInSdmx == null)
             {
                 throw new ArgumentNullException("dateInSdmx");
             }
 
-            this._dateWithOffset = DateUtil.FormatDateWithOffSet(dateInSdmx, true);
+            this._timeFormat = DateUtil.GetTimeFormatOfDate(dateInSdmx);
+            this._dateInSdmx = dateInSdmx;
+            this._isStartPeriod = isStartPeriod;
+            this._rangeType = rangeType;
+            bool isStartOfPeriod = NeedsFirstMomentOfPeriod(this._rangeType, this._isStartPeriod);
+            DateTimeOffsetDuration dateTimeOffsetDuration = DateUtil.FormatDateOffSetDuration(dateInSdmx, isStartOfPeriod);
+            this._dateWithOffset = dateTimeOffsetDuration.Date;
+            this._date = _dateWithOffset.DateTime;
+            this._duration = dateTimeOffsetDuration.Duration;
+        
+        }
+
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="SdmxDateCore" /> class.
+        /// </summary>
+        /// <param name="dateInSdmx">
+        ///     The sdmxDate in sdmx.
+        /// </param>
+        public SdmxDateCore(object dateInSdmx) 
+            :this(dateInSdmx, true, RangeType.Inclusive)
+        {
+            
+        }
+
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="SdmxDateCore" /> class.
+        /// </summary>
+        /// <param name="dateInSdmx">
+        ///     The sdmxDate in sdmx.
+        /// </param>
+        /// <param name="isStartPeriod"></param>
+        /// <param name="rangeType"></param>
+        protected SdmxDateCore(object dateInSdmx, bool isStartPeriod, RangeType rangeType)
+        {
+            if (dateInSdmx == null)
+            {
+                throw new ArgumentNullException("dateInSdmx");
+            }
+
+            _isStartPeriod = isStartPeriod;
+            _rangeType = rangeType;
+            bool startPeriod = NeedsFirstMomentOfPeriod(this._rangeType, this._isStartPeriod);
+
+            this._dateWithOffset = DateUtil.FormatDateWithOffSet(dateInSdmx, startPeriod);
             this._date = this._dateWithOffset.UtcDateTime;
 
             var dateStr = dateInSdmx as string;
@@ -172,6 +277,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 this._timeFormat = TimeFormat.GetFromEnum(TimeFormatEnumType.DateTime);
                 this._dateInSdmx = DateUtil.FormatDate((DateTime)dateInSdmx, TimeFormatEnumType.DateTime);
+            }
+
+            if(_timeFormat.IsoDuration != null)
+            {
+                this._duration = TimeDuration.Parse(this._timeFormat.IsoDuration);
             }
         }
 
@@ -205,6 +315,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             get
             {
                 return this._timeFormat;
+            }
+        }
+
+        /// <summary>
+        ///    Get the Is Start Period
+        /// </summary>
+        public bool IsStartPeriod 
+        {
+            get
+            {
+                return _isStartPeriod;
             }
         }
 
@@ -290,6 +411,62 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
+        ///  Convert time format to SdmxDate
+        /// </summary>
+        /// <param name="format"></param>
+        /// <returns></returns>
+        public ISdmxDate Convert(TimeFormat format)
+        {
+            if (this._timeFormat == format)
+            {
+                return this;
+            }
+
+            DateTimeOffset currentDate = this._dateWithOffset;
+            return new SdmxDateCore(currentDate, format, IsStartPeriod, _rangeType);
+        }
+
+        /// <summary>
+        ///  Gets First moment of period
+        /// </summary>
+        public DateTimeOffset FirstMomentOfPeriod => DateUtil.FormatDateOffSetDuration(_dateInSdmx).Date;
+
+        /// <summary>
+        ///  Gets the NormalizedDateInSdmxFormat
+        /// </summary>
+        public string NormalizedDateInSdmxFormat
+        {
+            get
+            {
+               
+                if (_normalizedDateInSdmx == null)
+                {
+                    if (this._rangeType == RangeType.Exclusive)
+                    {
+                        var numberOfPeriods = _isStartPeriod ? 1 : -1;
+                        _normalizedDateInSdmx = PeriodicityFactory.Create(_timeFormat).AddPeriod(FirstMomentOfPeriod, numberOfPeriods);
+                    }
+                    else
+                    {
+                        _normalizedDateInSdmx = _dateInSdmx;
+                    }
+                }
+
+                return _normalizedDateInSdmx;
+            }
+        }
+
+        /// <summary>
+        ///  Gets the Range Type
+        /// </summary>
+        public RangeType RangeType => this._rangeType;
+
+        /// <summary>
+        ///  Gets the Last moment of period
+        /// </summary>
+        public DateTimeOffset LastMomentOfPeriod => DateUtil.FormatDateOffSetDuration(_dateInSdmx, false).Date;
+
+        /// <summary>
         /// Returns date + duration - 1 second
         /// </summary>
         public DateTime PeriodEndDate =>
@@ -300,5 +477,130 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 .AddHours(Duration.Hours)
                 .AddMinutes(Duration.Minutes)
                 .AddSeconds(Duration.Seconds - 1);
+       
+        /// <summary>
+        /// A SDMX Date for any period which falls on or after the first moment of the period and before or
+        /// on the last moment of the period e.g. "Between 2005-01-01 and 2005-01-31"
+        /// </summary>
+        /// <param name="dateInSdmx">A valid SDMX Period which will be used as it is. The GetDate()
+        /// and GetDateWithOffset() will point to the start of the period</param>
+        /// <returns>The SdmxDate</returns>
+        public static ISdmxDate AsExactPeriod(string dateInSdmx)
+        {
+            // Any data which falls on or after the first moment of the period and before or on the last moment of the period
+            return new SdmxDateCore(dateInSdmx, true, RangeType.Exact);
+        }
+
+
+        /// <summary>
+        /// A SDMX Date for any period on or after the first moment of the period e.g. "Greater than or equals to 2005-01-01".
+        /// </summary>
+        /// <param name="dateInSdmx">A valid SDMX Period which will be used as it is. The <see cref="ISdmxDate.Date"/> 
+        /// and <see cref="ISdmxDate.DateWithOffset"/> will point to the start of the period.</param>
+        /// <returns>The <see cref="ISdmxDate"/>.</returns>
+        public static ISdmxDate AsInclusiveStartPeriod(string dateInSdmx)
+        {
+            // Any data on or after the first moment of the period
+            return new SdmxDateCore(dateInSdmx, true, RangeType.Inclusive);
+        }
+
+        /// <summary>
+        ///  A SDMX Date for any period on or before the last moment of the period e.g. "Less than or equals to 2005-01-31"
+        /// </summary>
+        /// <param name="dateInSdmx"> a valid SDMX Period which will be used as it is. The <see cref="ISdmxDate.Date"/>
+        ///  and the <see cref="ISdmxDate.DateWithOffset"/> will point to the of the period
+        /// </param>
+        /// <returns> The <see cref="ISdmxDate"/></returns>
+        public static ISdmxDate AsInclusiveEndPeriod(string dateInSdmx)
+        {
+            // Any data on or before the last moment of the period
+            return new SdmxDateCore(dateInSdmx, false, RangeType.Inclusive);
+        }
+
+        /// <summary>
+        /// Represents a SDMX Date for any period on or before the last moment of the period, e.g., 
+        /// "Less than or equal to 2005-01-31".
+        /// </summary>
+        /// <param name="dateWithOffset">The period as date time with timezone offset.</param>
+        /// <param name="timeFormat">The target time format / frequency, e.g., Annual, Monthly.</param>
+        /// <returns>The SDMX Date.</returns>
+
+        public static ISdmxDate AsInclusiveEndPeriod(DateTimeOffset dateWithOffset, TimeFormat timeFormat)
+        {
+            if (timeFormat.IsoDuration != null)
+            {
+                DateTimeOffset offsetDateTime = GetEndPeriodOffSet(dateWithOffset.Millisecond, timeFormat);
+                return new SdmxDateCore(offsetDateTime, timeFormat, false, RangeType.Inclusive);
+            }
+            return new SdmxDateCore(dateWithOffset, timeFormat, false, RangeType.Inclusive);
+        }
+
+        private static DateTimeOffset GetEndPeriodOffSet(long epochMilli, TimeFormat timeFormat)
+        {
+            DateTimeOffset dateTimeOffset = DateTimeOffset.FromUnixTimeMilliseconds(epochMilli);
+            TimeDuration duration = TimeDuration.Parse(timeFormat.IsoDuration);
+
+            return dateTimeOffset
+                .AddYears(duration.Years)
+                .AddMonths(duration.Months)
+                .AddDays(duration.Days)
+                .AddHours(duration.Hours)
+                .AddMinutes(duration.Minutes)
+                .AddSeconds(duration.Seconds - 1);
+        }
+      
+        /// <summary>
+        ///  A SDMX Date for any period before the first moment of the period e.g. "Less than 2005-01-01".
+        /// </summary>
+        /// <param name="dateInSdmx">A valid SDMX Period which will be used as it is. The <see cref="ISdmxDate.Date"/> 
+        ///  and <see cref="ISdmxDate.DateWithOffset"/> will point to the start of the period.</param>
+        /// <returns>The <see cref="ISdmxDate"/>.</returns>
+        public static ISdmxDate AsExclusiveEndPeriod(string dateInSdmx)
+        {
+            // Any data before the first moment of the period
+            return new SdmxDateCore(dateInSdmx, false, RangeType.Exclusive);
+        }
+
+        /// <summary>
+        ///  A SDMX Date for any period after the last moment of the period e.g. "Greater than 2005-01-31"
+        /// </summary>
+        /// <param name="dateInSdmx">A valid SDMX Period which will be used as it is. The <see cref="ISdmxDate.Date"/> 
+        ///  and <see cref="ISdmxDate.DateWithOffset"/> will point to the start of the period.</param>
+        /// <returns>The <see cref="ISdmxDate"/>.</returns>
+        public static ISdmxDate AsExclusiveStartPeriod(string dateInSdmx)
+        {
+            // Any data after the last moment of the period
+            return new SdmxDateCore(dateInSdmx, true, RangeType.Exclusive);
+        }
+
+        /// <summary>
+        /// Gets a value indicating whether we need to have the first or last moment of a period.
+        /// </summary>
+        /// <param name="rangeType">The range type.</param>
+        /// <param name="isStartPeriod">A value indicating if this is a start period.</param>
+        /// <returns>true if we need the first moment, else false.</returns>
+        private bool NeedsFirstMomentOfPeriod(RangeType rangeType, bool isStartPeriod)
+        {
+            switch (rangeType)
+            {
+                case RangeType.Inclusive:
+                    // isStartPeriod: true -> Greater Than or Equal To -> Any data on or after the first moment of the period
+                    // isStartPeriod: false -> Less Than or Equal To -> Any data on or before the last moment of the period
+                    return isStartPeriod;
+                case RangeType.Exclusive:
+                    // isStartPeriod: true -> Greater Than -> Any data after the first moment of the period
+                    // isStartPeriod: false -> Less Than -> Any data before the last moment of the period
+                    return !isStartPeriod;
+                case RangeType.Exact:
+                    if (!isStartPeriod)
+                    {
+                        throw new SdmxSemmanticException("Exact support only in start period");
+                    }
+                    return true;
+                default:
+                    return true;
+            }
+        }
+       
     }
 }

@@ -23,7 +23,6 @@
 // -----------------------------------------------------------------------
 
 using System.Linq;
-using NUnit.Framework.Constraints;
 
 namespace SdmxQueryBuilderTests
 {

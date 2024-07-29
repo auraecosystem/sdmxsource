@@ -1,9 +1,4 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using NUnit.Framework;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common;
@@ -29,7 +24,7 @@ namespace SdmxQueryBuilderTests
            StringBuilder builder = new StringBuilder();
            RestStructureQueryWriterV2 queryWriterRestV2 = new RestStructureQueryWriterV2(builder);
            queryWriterRestV2.WriteStructureQuery(restQuery);
-           Assert.AreEqual(expected, builder.ToString());
+           Assert.AreEqual(expected, builder.ToString());         
        }
     }
 }

@@ -172,6 +172,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return dateTime.AddDays(1);
         }
 
+        /// <inheritdoc/>
+        public override string AddPeriod(DateTimeOffset sdmxOffsetDateTime, int numberOfPeriods)
+        {
+            DateTimeOffset dateTimeOffset = DateTimeOffset
+                .FromUnixTimeMilliseconds(sdmxOffsetDateTime.ToUnixTimeMilliseconds())
+                .ToUniversalTime()
+                .AddDays(numberOfPeriods);
+            return ToString(dateTimeOffset);
+        }
+
         /// <inheritdoc />
         public override DateTimeOffset ToDateTimeOffSet(string sdmxPeriod, bool start)
         {
@@ -213,6 +223,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             }
 
             return time.ToString(SdmxDateTimeFormatWithOffset, CultureInfo.InvariantCulture);
+        }
+
+        public string ToString(DateTimeOffset time, bool isStartPeriod)
+        {
+            return this.ToString(time);
         }
     }
 }

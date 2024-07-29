@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IRestAvailabilityQuery.cs" company="EUROSTAT">
 //   Date Created : 2021-09-08
 //   Copyright (c) 2012, 2021 by the European Union.
@@ -32,8 +32,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
 {
     using System.Collections.Generic;
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    
+
     /// <summary>
     /// REST query interface for dynamic constraints (SDMX REST 2.0)
     /// </summary>
@@ -58,5 +59,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         /// The context of the query
         /// </summary>
         SdmxStructureType Context { get; }
+
+        /// <summary>
+        ///  Returns a list of time dimension filters, i.e. values of {@code c[TIME_PERIOD]} in REST v2
+        /// </summary>
+        IList<ICommonTimePeriodFilter> TimeFilters { get; }
     }
 }

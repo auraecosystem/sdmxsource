@@ -33,6 +33,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
+    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
@@ -119,6 +120,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             LastNObservations = query.LastNObservations;
 
             DimensionAtObservation = query.DimensionAtObservation;
+            TimeFilters = query.TimeFilters;
 
             LastUpdatedDate = query.LastUpdatedDate;
             DataProvider = query.DataProvider;
@@ -131,7 +133,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// Gets the Dataflow that the query is returning data for.
         /// </summary>
         /// <value>The dataflow.</value>
-        public IDataflowObject Dataflow   {  get; protected set;  }
+        public IDataflowObject Dataflow { get; protected set; }
 
         /// <summary>
         /// Gets the data provider(s) that the query is for, an empty list represents ALL
@@ -217,6 +219,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         ///     The dimension at observation.
         /// </value>
         public string DimensionAtObservation { get; protected set; }
+
+        /// <inheritdoc/>
+        public IList<ICommonTimePeriodFilter> TimeFilters { get; protected set; }
 
         /// <summary>
         /// Gets the selection(s) for the given dimension id, returns null if no selection exist for the dimension id
@@ -354,8 +359,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 var component = dataStructure.GetComponent(query.ComponentIds[i]);
                 if (component == null)
                 {
-                    throw new SdmxSemmanticException(string.Format(CultureInfo.InvariantCulture, 
-                        "Requested component at position {0} not found. Available component id are the following [{1}]", i, 
+                    throw new SdmxSemmanticException(string.Format(CultureInfo.InvariantCulture,
+                        "Requested component at position {0} not found. Available component id are the following [{1}]", i,
                         string.Join(", ", dataStructure.Components.Select(x => x.Id))));
                 }
 

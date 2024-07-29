@@ -28,6 +28,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
 
     #endregion
 
@@ -83,5 +84,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
         /// Gets or sets, whether the metadata availability information is needed.
         /// </summary>
         bool IsMetadataAvailabilityNeeded { get; set; }
+
+        /// <summary>
+        /// Returns a list of time dimension filters.
+        /// </summary>
+        /// <returns>The list of CommonTimePeriodFilter.</returns>
+        IList<ICommonTimePeriodFilter> TimeFilters { get; } 
     }
 }

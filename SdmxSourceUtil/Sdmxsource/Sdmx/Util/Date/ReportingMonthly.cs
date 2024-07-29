@@ -215,5 +215,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
 
             return time.ToString(SdmxDateTimeFormatWithOffset, CultureInfo.InvariantCulture);
         }
+
+        public string ToString(DateTimeOffset time, bool isStartPeriod)
+        {
+            return this.ToString(time);
+        }
     }
 }

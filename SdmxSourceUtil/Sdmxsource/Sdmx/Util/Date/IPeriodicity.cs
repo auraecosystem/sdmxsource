@@ -91,6 +91,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// </returns>
         DateTimeOffset AddPeriod(DateTimeOffset dateTime);
 
+        /// <summary>        
+        /// </summary>
+        /// <param name="dateTimeOffset"></param>
+        /// <param name="numberOfPeriods"></param>
+        /// <returns></returns>
+        string AddPeriod(DateTimeOffset dateTimeOffset, int numberOfPeriods);
+
         /// <summary>
         ///     Convert an SDMX Time Period type to a System.DateTime object
         /// </summary>
@@ -144,22 +151,25 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         string ToString(DateTime time);
 
         /// <summary>
-        ///     Convert the specified <paramref name="time" /> to SDMX Time Period type representation
+        ///     Convert the specified <paramref name="time" /> to SDMX Time Period type representation,
+        ///     checking if it is the start period and converting according to the start of the period
         /// </summary>
         /// <param name="time">
         ///     The <see cref="DateTime" /> object to convert
         /// </param>
+        /// <param name="isStartPeriod"></param>
         /// <returns>
         ///     A string with the SDMX Time Period
         /// </returns>
-        string ToString(DateTimeOffset time);
+        string ToString(DateTimeOffset time, bool isStartPeriod = true);
 
         /// <summary>
         /// Converts the specified period to a Date Time with duration.
         /// </summary>
         /// <param name="sdmxPeriod">The SDMX period.</param>
+        /// <param name="isStart"></param>
         /// <returns>The <see cref="DateTimeOffsetDuration"/>.</returns>
-        DateTimeOffsetDuration ToDateTimeOffsetDuration(string sdmxPeriod);
+        DateTimeOffsetDuration ToDateTimeOffsetDuration(string sdmxPeriod, bool isStart = true);
 
         /// <summary>
         /// Returns a <see cref="System.String" /> that represents this instance.
@@ -167,7 +177,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <param name="dateDuration">Duration of the date.</param>
         /// <returns>A <see cref="System.String" /> that represents this instance.</returns>
         string ToString(DateTimeOffsetDuration dateDuration);
-
+      
         /// <summary>
         /// Returns the begining of a period according to SDMX rules
         /// e.g. for 2006-01-15 and monthly periodicity it returns 2016-02, for annual 2007 and for quarterly 2006-Q2.

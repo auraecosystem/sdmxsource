@@ -176,6 +176,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return dateTime.AddYears(1);
         }
 
+        /// <inheritdoc/>
+        public override string AddPeriod(DateTimeOffset dateTimeOffset, int numberOfPeriods)
+        {
+            DateTimeOffset offsetDateTime = DateTimeOffset
+                .FromUnixTimeMilliseconds(dateTimeOffset.ToUnixTimeMilliseconds())
+                .ToUniversalTime()
+                .AddYears(numberOfPeriods);
+
+            return ToString(offsetDateTime); //offsetDateTime.ToString("yyyy-MM-ddTHH:mm:sszzz");
+        }
+
         /// <summary>
         ///     Convert an SDMX Time Period type to a System.DateTime object
         /// </summary>
@@ -267,6 +278,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             time = EnsureIncludesWholeYear(time);
             string format = time.Offset == TimeSpan.Zero ? SdmxDateTimeFormat : SdmxDateTimeFormatWithOffSet;
             return time.ToString(format, fmt);
+        }
+
+        public string ToString(DateTimeOffset time, bool isStrart)
+        {
+            return this.ToString(time);
         }
     }
 }
