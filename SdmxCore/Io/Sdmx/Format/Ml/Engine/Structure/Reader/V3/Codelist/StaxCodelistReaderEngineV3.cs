@@ -132,7 +132,6 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist
                     StaxStructureUtil.ThrowUnexpectedNodeException(reader);
                 }
             }
-            ValidityPeriodUtil.ProcessValidityAnnotations(maint);
 
             return maint.ImmutableInstance;
         }
@@ -253,7 +252,6 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist
                 }
                 reader.MoveNextNode();
             }
-            ValidityPeriodUtil.ProcessValidityAnnotations(maint);
             return maint.ImmutableInstance;
         }
 
@@ -300,7 +298,6 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist
                 }
                 reader.MoveNextNode();
             }
-            ValidityPeriodUtil.ProcessValidityAnnotations(maint);
             return maint.ImmutableInstance;
         }
 

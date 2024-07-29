@@ -74,9 +74,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist
         IList<ICodelistInheritanceRuleMutableObject> CodelistExtensions { get; }
 
 
-        ValidityType ValidityType { get; set; }
-
-
         List<ICodelistInheritanceRuleMutableObject> GetInheritenceRules();
         ICodelistMutableObject SetInheritenceRules(List<ICodelistInheritanceRuleMutableObject> rules);
         ICodelistMutableObject AddInheritenceRules(ICodelistInheritanceRuleMutableObject rule);

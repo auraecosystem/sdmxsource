@@ -41,12 +41,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <summary>
         ///     The _description.
         /// </summary>
-        private IList<ITextTypeWrapperMutableObject> _descriptions = new List<ITextTypeWrapperMutableObject>();
+        private readonly IList<ITextTypeWrapperMutableObject> _descriptions = new List<ITextTypeWrapperMutableObject>();
 
         /// <summary>
         ///     The _name.
         /// </summary>
-        private IList<ITextTypeWrapperMutableObject> _names = new List<ITextTypeWrapperMutableObject>();
+        private readonly IList<ITextTypeWrapperMutableObject> _names = new List<ITextTypeWrapperMutableObject>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="NameableMutableCore" /> class.
@@ -182,35 +182,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             string localeStr = locale != null ? locale.Trim() : null;
             return streamValue => !streamValue.Locale.Equals(localeStr);
-        }
-
-
-        /// <summary>
-        /// <inheritdoc/>
-        /// </summary>
-        /// <param name="locale"></param>
-        public void RemoveDescription(string locale)
-        {
-            if (_descriptions == null)
-            {
-                return;
-            }
-            var predicate = GetLocaleFromStream(locale);
-            this._descriptions = _descriptions.Where(predicate).ToList();
-        }
-
-        /// <summary>
-        /// <inheritdoc/>
-        /// </summary>
-        /// <param name="locale"></param>
-        public void RemoveName(string locale)
-        {
-            if (_names == null)
-            {
-                return;
-            }
-            var predicate = GetLocaleFromStream(locale);
-            this._names = _names.Where(predicate).ToList();
         }
 
         /// <summary>

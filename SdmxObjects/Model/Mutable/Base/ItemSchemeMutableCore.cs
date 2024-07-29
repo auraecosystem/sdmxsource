@@ -53,10 +53,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         private bool _isPartial;
 
         /// <summary>
-        /// Validity Type
-        /// </summary>
-        private ValidityType _validityType = ValidityType.STANDARD;
-        /// <summary>
         ///     The _items.
         /// </summary>
         private IList<TItemMutable> _items;
@@ -101,11 +97,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                 this._isPartial = value;
             }
         }
-
-        /// <summary>
-        /// <inheritdoc/>
-        /// </summary>
-        public ValidityType ValidityType { get => _validityType; set => _validityType = value; }
 
         /// <summary>
         ///     Gets the items.

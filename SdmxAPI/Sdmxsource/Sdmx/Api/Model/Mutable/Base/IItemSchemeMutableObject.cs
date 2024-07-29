@@ -51,11 +51,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
 
 
         /// <summary>
-        /// Validity type
-        /// </summary>
-        ValidityType ValidityType { get; set; }
-
-        /// <summary>
         ///     Adds the item to the list of items, creates a list if it does not already exist.
         /// </summary>
         /// <param name="item">The item.</param>

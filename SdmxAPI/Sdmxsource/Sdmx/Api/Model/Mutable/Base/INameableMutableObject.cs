@@ -77,15 +77,5 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         ///     The <see cref="string" /> .
         /// </returns>
         string GetName(bool defaultIfNull);
-        /// <summary>
-        /// Remove Description
-        /// </summary>
-        /// <param name="locale"></param>
-        void RemoveDescription(String locale);
-        /// <summary>
-        /// Remove Name
-        /// </summary>
-        /// <param name="locale"></param>
-        void RemoveName(String locale);
     }
 }
