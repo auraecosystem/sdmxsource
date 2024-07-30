@@ -277,11 +277,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return time.ToString(format, fmt);
         }
 
-        public string ToString(DateTimeOffset time, bool isStrart = true)
+        public string ToString(DateTimeOffset time, bool isStrart)
         {
             if (isStrart)
             {
-               return ToString(time);
+               return this.ToString(time);
             }
 
             IFormatProvider fmt = CultureInfo.InvariantCulture;          

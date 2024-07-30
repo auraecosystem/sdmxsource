@@ -227,7 +227,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <inheritdoc/>
-        public string ToString(DateTimeOffset time, bool isStrart = true)
+        public string ToString(DateTimeOffset time, bool isStrart)
         {          
             if(isStrart)
             {
