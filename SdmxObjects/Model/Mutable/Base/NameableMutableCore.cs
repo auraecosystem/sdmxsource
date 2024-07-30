@@ -25,7 +25,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 {
     using System;
     using System.Collections.Generic;
-
+    using System.Linq;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
@@ -177,6 +177,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             }
 
             return null;
+        }
+        private Func<ITextTypeWrapperMutableObject, bool> GetLocaleFromStream(string locale)
+        {
+            string localeStr = locale != null ? locale.Trim() : null;
+            return streamValue => !streamValue.Locale.Equals(localeStr);
         }
 
         /// <summary>

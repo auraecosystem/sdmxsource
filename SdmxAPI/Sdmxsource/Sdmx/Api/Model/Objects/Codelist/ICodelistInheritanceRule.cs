@@ -26,6 +26,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist
 {
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using System.Collections.Generic;
 
     /// <summary>
     /// CodelistExtension allows for the extension of codelists by referencing the codelists to be extended and providing
@@ -54,5 +55,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist
         /// Returns The code selection if defined; else <c>null</c>
         /// </summary>
         ICodeSelection CodeSelection { get; }
+        ICollection<string> InclusiveInheritanceIds { get; }
+        ICollection<string> InclusiveInheritanceCascades { get; }
+
+        ICollection<string> ExclusiveInheritanceIds { get; }
+        ICollection<string> ExclusiveInheritanceCascades { get; }
     }
 }

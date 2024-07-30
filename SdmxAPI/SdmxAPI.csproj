@@ -15,4 +15,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Org.Sdmx.Resources.SdmxMl.Schemas.V21\Org.Sdmx.Resources.SdmxMl.Schemas.V21.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Sdmxsource\Sdmx\Api\Model\Mutable\ValidityPeriod\" />
+  </ItemGroup>
 </Project>

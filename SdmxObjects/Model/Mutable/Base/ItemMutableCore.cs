@@ -27,13 +27,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ValidityPeriod;
     using Org.Sdmxsource.Util.Attributes;
 
     /// <summary>
     ///     The item mutable core.
     /// </summary>
     [Serializable]
-    public abstract class ItemMutableCore : NameableMutableCore
+    public abstract class ItemMutableCore : ValidityPeriodMutableCore
     {
         /// <summary>
         ///     Initializes a new instance of the <see cref="ItemMutableCore" /> class.

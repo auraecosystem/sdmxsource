@@ -74,7 +74,7 @@ namespace SdmxCoreTests.TestUtils
             {
                 string parentId = catId.Substring(0, catId.LastIndexOf('.'));
 
-                IList<ICategoryMutableObject> cats = mutable.Items;
+                var cats = mutable.Items;
                 ICategoryMutableObject? parent = null;
                 foreach (string currentParentId in parentId.Split('.'))
                 {

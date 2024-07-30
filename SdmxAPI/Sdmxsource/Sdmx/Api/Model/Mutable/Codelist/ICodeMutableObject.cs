@@ -26,17 +26,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist
     #region Using directives
 
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ValidityPeriod;
 
     #endregion
 
     /// <summary>
     ///     The CodeMutableObject interface.
     /// </summary>
-    public interface ICodeMutableObject : IItemMutableObject
+    public interface ICodeMutableObject : IItemMutableObject,IValidityPeriodMutableObject
     {
-        /// <summary>
-        ///     Gets or sets the parent code.
-        /// </summary>
         string ParentCode { get; set; }
     }
 }
