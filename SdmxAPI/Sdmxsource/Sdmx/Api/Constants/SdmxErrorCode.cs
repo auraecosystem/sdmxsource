@@ -117,7 +117,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         SdmxErrorCodeEnumType.NoResultsFound, 
                         100, 
                         "No Results Found", 
-                        404)
+                        204)
                     }, 
                     {
                         SdmxErrorCodeEnumType.Unauthorised, 
