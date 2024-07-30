@@ -182,7 +182,7 @@ namespace Io.Sdmx.Im.Objects.Codelist
                 {
                     returnVal = false;
                 }
-                return base.DeepEquals(sdmxObject, includeFinalProperties, diff) && returnVal;
+                return this.DeepEqualsNameable(that, includeFinalProperties) && returnVal;
             }
             return false;
         }

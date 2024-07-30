@@ -88,6 +88,7 @@ namespace SdmxCoreTests.TestUtils
             {
                 ICodelistInheritanceRuleMutableObject rule1 = new CodelistInheritanceRuleMutableCore();
                 rule1.CodelistRef = cl.AsReference;
+                rule1.AddExclusiveInheritenceId("Y");
                 mutable.CodelistExtensions.Add(rule1);
             }
             return mutable.ImmutableInstance;

@@ -43,8 +43,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
     public class CodelistMutableCore : ItemSchemeMutableCore<ICodeMutableObject, ICode, ICodelistObject>, 
                                        ICodelistMutableObject
     {
-        private readonly List<ICodelistInheritanceRuleMutableObject> _codelistExtensions 
+        private List<ICodelistInheritanceRuleMutableObject> _codelistExtensions 
             = new List<ICodelistInheritanceRuleMutableObject>();
+        
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CodelistMutableCore" /> class.
@@ -220,6 +221,41 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
                 ////}
                 this.AddItem(newCode);
             }
+        }
+
+        /// <summary>
+        /// <inheritdoc/>
+        /// </summary>
+        /// <returns></returns>
+        public List<ICodelistInheritanceRuleMutableObject> GetInheritenceRules()
+        {
+            return _codelistExtensions;
+        }
+
+        /// <summary>
+        /// <inheritdoc/>
+        /// </summary>
+        /// <param name="rules"></param>
+        /// <returns></returns>
+        public ICodelistMutableObject SetInheritenceRules(List<ICodelistInheritanceRuleMutableObject> rules)
+        {
+            _codelistExtensions = rules;
+            return this;
+        }
+
+        /// <summary>
+        /// <inheritdoc/>
+        /// </summary>
+        /// <param name="rule"></param>
+        /// <returns></returns>
+        public ICodelistMutableObject AddInheritenceRules(ICodelistInheritanceRuleMutableObject rule)
+        {
+            if (this._codelistExtensions == null)
+            {
+                this._codelistExtensions = new List<ICodelistInheritanceRuleMutableObject>();
+            }
+            this._codelistExtensions.Add(rule);
+            return this;
         }
     }
 }

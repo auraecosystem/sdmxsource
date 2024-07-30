@@ -25,6 +25,7 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 {
     using System;
+    using System.Collections.Generic;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
@@ -32,6 +33,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
+    using Xml.Schema.Linq;
 
     /// <summary>
     /// The base implementation of the <see cref="ICodelistInheritanceRuleMutableObject"/> interface
@@ -41,6 +43,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         private IStructureReference _codelist;
         private ICodeSelectionMutableObject _codeSelection;
         private string _prefix;
+        private List<string> _inclusiveInheritenceIds;
+        private Set<string> _inclusiveInheritenceCascades;
+        private List<string> _exclusiveInheritenceIds;
+        private Set<string> _exclusiveInheritenceCascades;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="CodelistInheritanceRuleMutableCore"/> class,
@@ -106,5 +112,83 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             get => this._codeSelection;
             set => this._codeSelection = value;
         }
+
+        public ICodelistInheritanceRuleMutableObject AddExclusiveInheritenceCascades(string codeId)
+        {
+            if (_exclusiveInheritenceCascades == null)
+                _exclusiveInheritenceCascades = new Set<string>();
+            _exclusiveInheritenceCascades.Add(codeId);
+            return this;
+        }
+
+        public ICodelistInheritanceRuleMutableObject AddExclusiveInheritenceId(string id)
+        {
+            if (_exclusiveInheritenceIds == null)
+                _exclusiveInheritenceIds = new List<string>();
+            _exclusiveInheritenceIds.Add(id);
+            return this;
+        }
+
+        public ICodelistInheritanceRuleMutableObject AddInclusiveInheritenceCascades(string codeId)
+        {
+            if (_inclusiveInheritenceCascades == null)
+                _inclusiveInheritenceCascades = new Set<string>();
+            _inclusiveInheritenceCascades.Add(codeId);
+            return this;
+        }
+
+        public ICodelistInheritanceRuleMutableObject AddInclusiveInheritenceId(string id)
+        {
+            if (_inclusiveInheritenceIds == null)
+                _inclusiveInheritenceIds = new List<string>();
+            _inclusiveInheritenceIds.Add(id);
+            return this;
+        }
+
+        public Set<string> GetExclusiveInheritenceCascades()
+        {
+            return _exclusiveInheritenceCascades;
+        }
+
+        public List<string> GetExclusiveInheritenceIds()
+        {
+            return _exclusiveInheritenceIds;
+        }
+
+        public Set<string> GetInclusiveInheritenceCascades()
+        {
+            return this._inclusiveInheritenceCascades;
+        }
+
+        public List<string> GetInclusiveInheritenceIds()
+        {
+            return _inclusiveInheritenceIds;
+        }
+
+        public ICodelistInheritanceRuleMutableObject SetExclusiveInheritenceCascades(Set<string> codes)
+        {
+            _exclusiveInheritenceCascades = codes;
+            return this;
+        }
+
+        public ICodelistInheritanceRuleMutableObject SetExclusiveInheritenceIds(List<string> ids)
+        {
+            _exclusiveInheritenceIds = ids;
+            return this;
+        }
+
+        public ICodelistInheritanceRuleMutableObject SetInclusiveInheritenceCascades(Set<string> codes)
+        {
+            this._inclusiveInheritenceCascades = codes;
+            return this;
+        }
+
+        public ICodelistInheritanceRuleMutableObject SetInclusiveInheritenceIds(List<string> ids)
+        {
+            this._inclusiveInheritenceIds = ids;
+            return this;
+        }
+
+
     }
 }

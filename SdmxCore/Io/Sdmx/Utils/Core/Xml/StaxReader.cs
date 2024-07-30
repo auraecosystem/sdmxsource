@@ -248,7 +248,12 @@ namespace Io.Sdmx.Utils.Core.Xml
             {
                 GetAttributes();
             }
-            return _attributes[attrId];
+
+            if (_attributes.ContainsKey(attrId))
+            {
+                return _attributes[attrId];
+            }
+            return null;
         }
 
 

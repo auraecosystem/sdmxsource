@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mes:Structure xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xml="http://www.w3.org/XML/1998/namespace" xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message" xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/common" xsi:schemaLocation="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message ../../schemas/SDMXMessage.xsd">
+	<mes:Header>
+		<mes:ID>IREF257793</mes:ID>
+		<mes:Test>false</mes:Test>
+		<mes:Prepared>2021-03-08T17:49:35Z</mes:Prepared>
+		<mes:Sender id="Unknown"/>
+		<mes:Receiver id="not_supplied"/>
+	</mes:Header>
+	<mes:Structures>
+		<str:Codelists>
+			<str:Codelist urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=SDMX:CL_AGE(1.0)" agencyID="SDMX" id="CL_AGE" version="1.0">
+				<com:Name xml:lang="en">TEST</com:Name>
+				<str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_AGE(1.0).Y" id="Y">
+					<com:Name xml:lang="en">Y-name</com:Name>
+				</str:Code>
+				<str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_AGE(1.0).M" id="M">
+					<com:Name xml:lang="en">M-name</com:Name>
+				</str:Code>
+				<str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_AGE(1.0).W" id="W">
+					<com:Name xml:lang="en">W-name</com:Name>
+				</str:Code>
+				<str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_AGE(1.0).D" id="D">
+					<com:Name xml:lang="en">D-name</com:Name>
+				</str:Code>
+				<str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_AGE(1.0).H" id="H">
+					<com:Name xml:lang="en">H-name</com:Name>
+				</str:Code>
+			</str:Codelist>
+			<str:Codelist urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=EXAMPLE:CL_EXTENDED_AGE(1.0)" agencyID="EXAMPLE" id="CL_EXTENDED_AGE" version="1.0">
+				<com:Name xml:lang="en">TEST</com:Name>
+				<str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=EXAMPLE:CL_EXTENDED_AGE(1.0).I" id="I">
+					<com:Name xml:lang="en">I-name</com:Name>
+				</str:Code>
+				<str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=EXAMPLE:CL_EXTENDED_AGE(1.0).S" id="S">
+					<com:Name xml:lang="en">S-name</com:Name>
+				</str:Code>
+				<str:CodelistExtension>
+					<str:Codelist>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=SDMX:CL_AGE(1.0)</str:Codelist>
+                    <str:ExclusiveCodeSelection>
+                        <str:MemberValue>Y</str:MemberValue>
+                    </str:ExclusiveCodeSelection>
+				</str:CodelistExtension>
+			</str:Codelist>
+		</str:Codelists>
+	</mes:Structures>
+</mes:Structure>

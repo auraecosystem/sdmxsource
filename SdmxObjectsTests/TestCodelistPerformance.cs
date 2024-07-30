@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="TestCodelistPerformance.cs" company="EUROSTAT">
 //   Date Created : 2014-06-13
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -69,7 +69,7 @@ namespace SdmxObjectsTests
         public void TestDuplicateCode()
         {
             ICodelistMutableObject mutable = BuildMutable(10);
-            var codeMutableObject = mutable.Items[0];
+            var codeMutableObject = mutable.Items.ElementAt(0);
             mutable.AddItem(codeMutableObject);
             TestDelegate testDelegate = () => { var codelist = new CodelistObjectCore(mutable); };
             Assert.Throws<SdmxSemmanticException>(testDelegate, "Error");
@@ -105,7 +105,7 @@ namespace SdmxObjectsTests
 
             // create a cycle at the first item with parent
             var firstCodeWithParent = codelistMutableObject.Items.First(o => o.ParentCode != null);
-            var parent = codelistMutableObject.Items[dictionary.GetOrDefault(firstCodeWithParent.ParentCode)];
+            var parent = codelistMutableObject.Items.ToList()[dictionary.GetOrDefault(firstCodeWithParent.ParentCode)];
             parent.ParentCode = firstCodeWithParent.Id;
 
             TestDelegate testDelegate = () => { var codelist = new CodelistObjectCore(codelistMutableObject); };
@@ -124,7 +124,7 @@ namespace SdmxObjectsTests
 
             // create a cycle at the first item with parent
             var lastCodeWithParent = codelistMutableObject.Items.Last(o => o.ParentCode != null);
-            var parent = codelistMutableObject.Items[dictionary.GetOrDefault(lastCodeWithParent.ParentCode)];
+            var parent = codelistMutableObject.Items.ToList()[dictionary.GetOrDefault(lastCodeWithParent.ParentCode)];
             parent.ParentCode = lastCodeWithParent.Id;
 
             TestDelegate testDelegate = () => { var codelist = new CodelistObjectCore(codelistMutableObject); };
@@ -142,7 +142,7 @@ namespace SdmxObjectsTests
             // create a cycle at the first item with parent
             var firstCodeWithParent = codelistMutableObject.Items.First(o => o.ParentCode != null);
             var lastCodeWithParent = codelistMutableObject.Items.Last(o => o.ParentCode != null);
-            var middleCode = codelistMutableObject.Items[5];
+            var middleCode = codelistMutableObject.Items.ElementAt(5);
             firstCodeWithParent.ParentCode = middleCode.Id;
             middleCode.ParentCode = lastCodeWithParent.Id;
             lastCodeWithParent.ParentCode = firstCodeWithParent.Id;
@@ -162,7 +162,7 @@ namespace SdmxObjectsTests
             // create a cycle at the first item with parent
             var firstCodeWithParent = codelistMutableObject.Items.First(o => o.ParentCode != null);
             var lastCodeWithParent = codelistMutableObject.Items.Last(o => o.ParentCode != null);
-            var middleCode = codelistMutableObject.Items[5];
+            var middleCode = codelistMutableObject.Items.ElementAt(5);
             firstCodeWithParent.ParentCode = lastCodeWithParent.Id;
             middleCode.ParentCode = firstCodeWithParent.Id;
             lastCodeWithParent.ParentCode = middleCode.Id;
@@ -179,9 +179,9 @@ namespace SdmxObjectsTests
         private static Dictionary<string, int> BuildDictionary(ICodelistMutableObject codelistMutableObject)
         {
             var dictionary = new Dictionary<string, int>(StringComparer.Ordinal);
-            for (int index = 0; index < codelistMutableObject.Items.Count; index++)
+            for (int index = 0; index < codelistMutableObject.Items.Count(); index++)
             {
-                var codeMutableObject = codelistMutableObject.Items[index];
+                var codeMutableObject = codelistMutableObject.Items.ElementAt(index);
                 dictionary.Add(codeMutableObject.Id, index);
             }
 

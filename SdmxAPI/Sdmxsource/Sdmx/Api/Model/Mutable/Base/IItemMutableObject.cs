@@ -21,12 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ValidityPeriod;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
 {
     /// <summary>
     ///     The ItemMutableObject interface.
     /// </summary>
-    public interface IItemMutableObject : INameableMutableObject
+    public interface IItemMutableObject : INameableMutableObject,IValidityPeriodMutableObject
     {
+       
     }
 }

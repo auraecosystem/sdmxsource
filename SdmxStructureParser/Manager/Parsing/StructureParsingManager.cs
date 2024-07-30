@@ -117,7 +117,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         {
             if (!ObjectUtil.ValidCollection<IStructureParserFactory>(structureParserFactory))
             {
-                this._structureParserFactories = new List<IStructureParserFactory> { new SdmxStructureParserFactory(),new SdmxJsonStructureParserFactoryV1WS() };
+                this._structureParserFactories = new List<IStructureParserFactory> { new SdmxStructureParserFactory(),new SdmxJsonStructureParserFactoryV1V2() };
             }
             else
             {

@@ -55,6 +55,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
     using Sdmx.SdmxObjects.Model.Objects.Codelist;
     using Sdmx.SdmxObjects.Model.Objects.ConceptScheme;
     using System;
+    using System.Collections;
     using System.Collections.Generic;
     using System.Globalization;
     using System.Linq;
@@ -764,7 +765,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <param name="items"></param>
         /// <param name="type"></param>
         /// <param name="itemScheme"></param>
-        private void ProcessItems<T, V>(JArray items, string type, IList<T> itemScheme) where T : class, IItemMutableObject where V : T, new()
+        private void ProcessItems<T, V>(JArray items, string type, IEnumerable<T> itemScheme) where T : class, IItemMutableObject where V : T, new()
         {
             if (items != null && itemScheme != null)
             {
@@ -801,7 +802,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                             ProcessItems<T, V>((JArray)item[type], type, hierarchicalItemMutable.Items);
                         }
 
-                        itemScheme.Add(itemMutable);
+                        if(itemScheme is ICollection)
+                        {
+                            (itemScheme as IList).Add(itemMutable);
+                        }
+                        
                     }
                 }
             }
@@ -1298,6 +1303,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
 
                 Links.Add(link);
                 return this;
+            }
+
+            public ISet<IAnnotationMutableObject> GetAnnotationsByType(string type)
+            {
+                throw new NotImplementedException();
+            }
+
+            public void RemoveAnnotationsByType(string annotationType)
+            {
+                throw new NotImplementedException();
             }
         }
 

@@ -28,6 +28,9 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using NUnit.Framework;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Util.Sdmx;
@@ -46,6 +49,23 @@ namespace SdmxSourceUtilTests
             var fullPaths = SdmxMaintainableReferenceTree.GetSpecificPath(SdmxStructureType.GetFromEnum(source), SdmxStructureType.GetFromEnum(target));
             Assert.That(fullPaths.ParentsAndSiblings.Count, Is.EqualTo(expectedParentAndSiblingPathCount));
             Assert.That(fullPaths.Descendants.Count, Is.EqualTo(expectedDescendantPathCount));
+        }
+
+        //CategoryScheme->dataflow,metadataflow->
+        //ProvisionAgreement->
+        //Datadflow->Datastructure->Codelist,ConceptScheme->Codelist
+        [TestCase("Dataflow", "DataStructure,ConceptScheme")]
+        [TestCase("ConceptScheme", "")]
+        [TestCase("ProvisionAgreement", "Dataflow,Metadataflow,MetadataStructure,ConceptScheme,DataStructure")]
+        [TestCase("StructureSet", "ConceptScheme,Dataflow,DataStructure,HierarchicalCodelist,Metadataflow,MetadataStructure,ReportingTaxonomy")]
+        public void ShouldGetDescendatsAsChildren(string structureString,string expectedCalls)
+        {
+            var requiredCalls = SdmxMaintainableReferenceTree.GetChildrenCallsForDescendants(structureString);
+            
+            var stringCalls = requiredCalls.Any()?requiredCalls.Aggregate((i,j)=>i + "," +j).TrimEnd(','):string.Empty;
+            Console.WriteLine(stringCalls);
+            Assert.AreEqual(stringCalls, expectedCalls);
+            
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ReportingTaxonomyBeanCrossReferenceUpdaterEngine.cs" company="EUROSTAT">
 //   Date Created : 2013-03-20
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -102,7 +102,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
         ///     The update references.
         /// </param>
         private void UpdateReportingCategories(
-            IList<IReportingCategoryMutableObject> reportingCategories, 
+            IEnumerable<IReportingCategoryMutableObject> reportingCategories, 
             IDictionary<IStructureReference, IStructureReference> updateReferences)
         {
             if (reportingCategories != null)

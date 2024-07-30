@@ -95,7 +95,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.CategoryScheme
 
         private ICategorySchemeObject ProcessCategoryScheme(IStaxReader reader)
         {
-            ICategorySchemeMutableObject categoryScheme = new CategorySchemeMutableCore();
+            var categoryScheme = new CategorySchemeMutableCore();
             StaxItemSchemeUtilV3.ProcessObject(categoryScheme, reader);
 
             while (reader.IsStartElement)

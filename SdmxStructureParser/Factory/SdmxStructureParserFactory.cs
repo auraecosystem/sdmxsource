@@ -191,7 +191,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                 return null;
             }
 
-            if (schemaVersion.EnumType == SdmxSchemaEnumType.Json)
+            if (schemaVersion.EnumType == SdmxSchemaEnumType.Json || schemaVersion.EnumType == SdmxSchemaEnumType.JsonV20)
             {
                 return null;
             }

@@ -101,7 +101,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <summary>
         ///     Gets the items.
         /// </summary>
-        public virtual IList<TItemMutable> Items
+        public virtual IEnumerable<TItemMutable> Items
         {
             get
             {
@@ -123,6 +123,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             }
 
             this._items.Add(item);
+        }
+
+        /// <summary>
+        /// Add ItemMutable 
+        /// </summary>
+        /// <param name="item"></param>
+        public void AddItem(IItemMutableObject item)
+        {
+            if (this._items == null)
+            {
+                this._items = new List<TItemMutable>();
+            }
+
+            this._items.Add((TItemMutable)item);
+        }
+
+        public void ClearItems()
+        {
+            if (this._items != null)
+            {
+                this._items.Clear();
+            }
         }
 
         /// <summary>

@@ -116,7 +116,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <returns>
         ///     The annotation mutable object
         /// </returns>
-        public IAnnotationMutableObject AddAnnotation(string title, string type, string url)
+        public virtual IAnnotationMutableObject AddAnnotation(string title, string type, string url)
         {
             IAnnotationMutableObject mutable = new AnnotationMutableCore();
             mutable.Title = title;
@@ -153,6 +153,47 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             }
 
             return false;
+        }
+
+        /// <summary>
+        /// <inheritdoc/>
+        /// </summary>
+        /// <param name="type"></param>
+        /// <returns></returns>
+        public ISet<IAnnotationMutableObject> GetAnnotationsByType(string type)
+        {
+            ISet<IAnnotationMutableObject> returnSet = new HashSet<IAnnotationMutableObject>();
+            foreach (IAnnotationMutableObject currentAnnotation in this._annotations)
+            {
+                if (currentAnnotation.Type != null && currentAnnotation.Type.Equals(type))
+                {
+                    returnSet.Add(currentAnnotation);
+                }
+            }
+
+            return returnSet;
+        }
+
+        /// <summary>
+        /// <inheritdoc/>
+        /// </summary>
+        /// <param name="annotationType"></param>
+        public void RemoveAnnotationsByType(string annotationType)
+        {
+            if (annotationType == null)
+            {
+                return;
+            }
+
+            var copy = new List<IAnnotationMutableObject>();
+            foreach (var currentAnnotation in _annotations)
+            {
+                if (!annotationType.Equals(currentAnnotation.Type))
+                {
+                    copy.Add(currentAnnotation);
+                }
+            }
+            _annotations = copy;
         }
     }
 }

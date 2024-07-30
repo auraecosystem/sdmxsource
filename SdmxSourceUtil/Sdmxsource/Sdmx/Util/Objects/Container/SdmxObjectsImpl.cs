@@ -3354,6 +3354,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
 
                 return returnSet;
             }
+
+
         }
 
         /// <summary>
@@ -3380,6 +3382,75 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 returnSet.AddAll(immutableSet);
                 return returnSet;
             }
+        }
+
+        /// <summary>
+        /// <inheritdoc/>
+        /// </summary>
+        public List<IStructureReference> UnresolvedCrossReferences { 
+            get
+            {
+                //get all cross references needed
+                var crossReferences = new List<IStructureReference>();
+                var unresolvedCrossReferences = new List<IStructureReference>();
+                foreach (var sdmxObject in this.GetAllMaintainables())
+                {
+                   foreach(var crossReference in sdmxObject.CrossReferences)
+                    {
+                        var crossRef = new StructureReferenceImpl(crossReference.MaintainableReference, crossReference.MaintainableStructureEnumType);
+                        if (!crossReferences.Contains(crossRef))
+                        {
+                            crossReferences.Add(crossRef);
+                        }
+                    }
+                }
+
+                if (crossReferences.Any())
+                {
+                    foreach (var crossReference in crossReferences)
+                    {
+                        var found = false;
+                        foreach (var maintanable in this.GetMaintainables(crossReference.MaintainableStructureEnumType))
+                        {
+                            if (maintanable.AsReference.Equals(crossReference))
+                            {
+                                found = true;
+                                break;
+                            }
+                        }
+                        if (!found)
+                        {
+                            unresolvedCrossReferences.Add(crossReference);
+                        }
+                    }
+                }
+
+                return unresolvedCrossReferences;
+            }
+        }
+
+        /// <summary>
+        /// Returns a list of Parents with missing cross references
+        /// </summary>
+        public List<IStructureReference> ParentsWithUnresolvedCrossReferences {  get
+            {
+                //get all cross references needed
+                var crossReferences = new List<IStructureReference>();
+                var parents = new List<IStructureReference>();
+                foreach (var sdmxObject in this.GetAllMaintainables())
+                {
+                   foreach(var crossReference in sdmxObject.CrossReferences)
+                    {
+                        var crossRef = new StructureReferenceImpl(crossReference.MaintainableReference, crossReference.MaintainableStructureEnumType);
+                        if (!parents.Contains(sdmxObject.AsReference) && !GetAllMaintainables().Any(x => x.AsReference.Equals(crossRef)))
+                        {
+                            parents.Add(sdmxObject.AsReference);
+                        }
+                    }
+                }
+
+                return parents;
+            } 
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////

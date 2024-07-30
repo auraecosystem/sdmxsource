@@ -26,6 +26,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
     #region Using directives
 
     using System.Collections.Generic;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
     #endregion
 
@@ -55,5 +56,19 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         /// <param name="url">The URL</param>
         /// <returns>The annotation mutable object</returns>
         IAnnotationMutableObject AddAnnotation(string title, string type, string url);
+        
+        /// <summary>
+        /// Gets Annotations by type
+        /// </summary>
+        /// <param name="type"></param>
+        /// <returns></returns>
+        ISet<IAnnotationMutableObject> GetAnnotationsByType(string type);
+
+        /// <summary>
+        /// Remove Annotations by type
+        /// </summary>
+        /// <param name="annotationType"></param>
+        void RemoveAnnotationsByType(string annotationType);
+
     }
 }

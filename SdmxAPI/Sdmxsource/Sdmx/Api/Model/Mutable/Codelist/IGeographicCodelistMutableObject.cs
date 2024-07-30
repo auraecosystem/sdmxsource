@@ -27,6 +27,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist
 
     using System.Collections.Generic;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ValidityPeriod;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 
     #endregion

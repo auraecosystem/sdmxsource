@@ -29,16 +29,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.ValidityPeriod
 {
     public interface IValidityPeriodMutableObject : IMutableObject
     {
-        IValidityPeriodMutableObject SetStartDate(DateTime startDate);
-        IValidityPeriodMutableObject SetEndDate(DateTime endDate);
+        IValidityPeriodMutableObject SetStartDate(DateTime? startDate);
+        IValidityPeriodMutableObject SetEndDate(DateTime? endDate);
 
-        DateTime StartDate { get; }
-        DateTime EndDate { get; }
+        DateTime? StartDate { get; }
+        DateTime? EndDate { get; }
 
         /// <summary>
         ///  Convenience  method to parse this ValidityPeriodBean's start and end date into an  Sdmx Period
         /// </summary>
-        ISdmxPeriod SdmxPeriod { get; }
+        ISdmxPeriod GetSdmxPeriod();
 
         bool HasValidityPeriod { get; }
     }

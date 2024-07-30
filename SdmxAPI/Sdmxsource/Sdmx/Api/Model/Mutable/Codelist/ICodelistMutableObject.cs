@@ -26,6 +26,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist
     #region Using directives
 
     using System.Collections.Generic;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 
@@ -71,5 +72,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist
         /// Introduced in SDMX 3.0.0
         /// </summary>
         IList<ICodelistInheritanceRuleMutableObject> CodelistExtensions { get; }
+
+
+        List<ICodelistInheritanceRuleMutableObject> GetInheritenceRules();
+        ICodelistMutableObject SetInheritenceRules(List<ICodelistInheritanceRuleMutableObject> rules);
+        ICodelistMutableObject AddInheritenceRules(ICodelistInheritanceRuleMutableObject rule);
     }
 }

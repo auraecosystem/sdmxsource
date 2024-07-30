@@ -27,12 +27,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
     using System;
     using System.Collections.Generic;
     using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Diff;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+    using Xml.Schema.Linq;
 
     /// <summary>
     /// The base implementation of the <see cref="ICodelistInheritanceRule"/> interface
@@ -42,6 +45,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         private readonly ICrossReference _codelist;
         private readonly ICodeSelection _codeSelection;
         private readonly string _prefix;
+        private readonly List<string> _inclusiveInheritenceIds;
+        private readonly Set<string> _inclusiveInheritenceCascades;
+        private readonly List<string> _exclusiveInheritenceIds;
+        private readonly Set<string> _exclusiveInheritenceCascades;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="CodelistInheritanceRuleCore"/> class,
@@ -77,6 +84,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 this._codeSelection = null;
             }
             this._prefix = mutableObject.Prefix;
+
+            if (mutableObject.GetInclusiveInheritenceIds() != null)
+            {
+                this._inclusiveInheritenceIds = mutableObject.GetInclusiveInheritenceIds();
+            }
+            if (mutableObject.GetInclusiveInheritenceCascades() != null)
+            {
+                this._inclusiveInheritenceCascades = mutableObject.GetInclusiveInheritenceCascades();
+            }
+            if (mutableObject.GetExclusiveInheritenceIds() != null)
+            {
+                this._exclusiveInheritenceIds = mutableObject.GetExclusiveInheritenceIds();
+            }
+            if (mutableObject.GetExclusiveInheritenceCascades() != null)
+            {
+                this._exclusiveInheritenceCascades = mutableObject.GetExclusiveInheritenceCascades();
+            }
         }
 
         /// <inheritdoc/>
@@ -88,6 +112,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <inheritdoc/>
         public ICodeSelection CodeSelection => this._codeSelection;
 
+        public ICollection<string> InclusiveInheritanceIds => _inclusiveInheritenceIds;
+
+        public ICollection<string> InclusiveInheritanceCascades => _inclusiveInheritenceCascades;
+
+        public ICollection<string> ExclusiveInheritanceIds => _exclusiveInheritenceIds;
+
+        public ICollection<string> ExclusiveInheritanceCascades => _exclusiveInheritenceCascades;
+
         /// <summary>
         /// Returns an empty set.
         /// </summary>
@@ -96,5 +128,49 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         {
             return new HashSet<ISdmxObject>();
         }
+
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties, IDiffReport diffReport)
+        {
+            if (sdmxObject == null)
+            {
+                return false;
+            }
+
+            if (sdmxObject.StructureType != this.StructureType)
+            {
+                return false;
+            }
+
+            bool returnVal = true;
+            ICodelistInheritanceRule that = sdmxObject as ICodelistInheritanceRule;
+
+            if (!EquivalentCollection(this, _inclusiveInheritenceIds, that.InclusiveInheritanceIds, "Inclusive Inheritance Ids", diffReport))
+            {
+                returnVal = false;
+            }
+            if (!EquivalentCollection(this, _inclusiveInheritenceCascades, that.InclusiveInheritanceCascades, "Inclusive Inheritance Cascades", diffReport))
+            {
+                returnVal = false;
+            }
+            if (!EquivalentCollection(this, _exclusiveInheritenceIds, that.ExclusiveInheritanceIds, "Exclusive Inheritance Ids", diffReport))
+            {
+                returnVal = false;
+            }
+            if (!EquivalentCollection(this, _exclusiveInheritenceCascades, that.ExclusiveInheritanceCascades, "Exclusive Inheritance Cascades", diffReport))
+            {
+                returnVal = false;
+            }
+            if (!base.Equivalent(_codelist, that.CodelistRef, diffReport))
+            {
+                returnVal = false;
+            }
+            if (!base.Equivalent(this._prefix, that.Prefix, "Codelist Inheritance Prefix", diffReport))
+            {
+                returnVal = false;
+            }
+
+            return returnVal;
+        }
+
     }
 }
