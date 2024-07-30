@@ -128,7 +128,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         ///     A string with the SDMX Time Period
         /// </returns>
         public abstract string ToString(DateTimeOffset time);
-     
+
         /// <summary>
         /// Converts the specified period to a Date Time with duration.
         /// </summary>
@@ -195,22 +195,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
 
         /// <inheritdoc/>
         public virtual string AddPeriod(DateTimeOffset sdmxOffsetDateTime, int numberOfPeriods)
-        {
-            DateTimeOffset sdmxDateTimeOffset = new DateTimeOffset(sdmxOffsetDateTime.DateTime, TimeSpan.Zero);
-
+        {         
             if (MonthsPerPeriod > 0)
             {
-                DateTimeOffset offsetDateTime = DateTimeOffset
-                    .FromUnixTimeMilliseconds(sdmxDateTimeOffset.ToUnixTimeMilliseconds())
-                    .ToUniversalTime()
-                    .AddMonths(numberOfPeriods * MonthsPerPeriod);
+                DateTimeOffset offsetDateTime = sdmxOffsetDateTime.AddMonths(numberOfPeriods * MonthsPerPeriod);
 
                 return ToString(offsetDateTime);
             }
 
             throw new SdmxNotImplementedException("Base class method supports only periodicity that have at least one month");
         }
-
+      
         /// <summary>
         /// Ensure the <paramref name="time"/> falls at the start of the (next) year
         /// </summary>

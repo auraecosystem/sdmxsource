@@ -179,10 +179,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <inheritdoc/>
         public override string AddPeriod(DateTimeOffset dateTimeOffset, int numberOfPeriods)
         {
-            DateTimeOffset offsetDateTime = DateTimeOffset
-                .FromUnixTimeMilliseconds(dateTimeOffset.ToUnixTimeMilliseconds())
-                .ToUniversalTime()
-                .AddYears(numberOfPeriods);
+            DateTimeOffset offsetDateTime = dateTimeOffset.AddYears(numberOfPeriods);
 
             return ToString(offsetDateTime); //offsetDateTime.ToString("yyyy-MM-ddTHH:mm:sszzz");
         }
@@ -280,9 +277,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return time.ToString(format, fmt);
         }
 
-        public string ToString(DateTimeOffset time, bool isStrart)
+        public string ToString(DateTimeOffset time, bool isStrart = true)
         {
-            return this.ToString(time);
+            if (isStrart)
+            {
+               return ToString(time);
+            }
+
+            IFormatProvider fmt = CultureInfo.InvariantCulture;          
+            string format = time.Offset == TimeSpan.Zero ? SdmxDateTimeFormat : SdmxDateTimeFormatWithOffSet;
+            return time.ToString(format, fmt);
         }
     }
 }

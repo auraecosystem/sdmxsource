@@ -480,6 +480,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <param name="format">
         ///     The format.
         /// </param>
+        /// <param name="startOfPeriod"></param>
         /// <returns>
         ///     The date in SDMX-ML <c>TimePeriodType</c> format.
         /// </returns>

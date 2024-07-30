@@ -227,11 +227,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <inheritdoc/>
-        public string ToString(DateTimeOffset time, bool isStrart)
+        public string ToString(DateTimeOffset time, bool isStrart = true)
         {          
             if(isStrart)
             {
-                this.ToString(time);
+               return this.ToString(time);
             }
 
             // Try to maintain compatibility, do not add 'Z'
