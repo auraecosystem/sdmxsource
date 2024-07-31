@@ -96,7 +96,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
 
             if (LOG.IsDebugEnabled)
             {
-                LOG.Debug("IReportingTaxonomyObject Built " + this);
+                LOG.DebugFormat("IReportingTaxonomyObject Built {0}", this);
             }
         }
 
@@ -146,7 +146,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
 
             if (LOG.IsDebugEnabled)
             {
-                LOG.Debug("IReportingTaxonomyObject Built " + this);
+                LOG.DebugFormat("IReportingTaxonomyObject Built {0}", this);
             }
         }
 
@@ -210,7 +210,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
 
             if (LOG.IsDebugEnabled)
             {
-                LOG.Debug("IReportingTaxonomyObject Built " + this);
+                LOG.DebugFormat("IReportingTaxonomyObject Built {0}", this);
             }
         }
 

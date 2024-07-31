@@ -125,7 +125,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                 else
                 {
                     assembleInto.timeInterval = null;
-                    this._log.Warn("SDMX 2.1 - Unable to set TimeInterval on " + assembleFrom.Parent);
+                    this._log.InfoFormat("SDMX 2.1 - Unable to set TimeInterval on {0}", assembleFrom.Parent);
                 }
             }
 

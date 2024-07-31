@@ -765,7 +765,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 if (this._minLength == 0)
                 {
-                    _log.Warn("Text format of 0 converted to 1");
+                    _log.Debug("Text format of 0 converted to 1");
                     this._minLength = 1;
                 }
                 else if (this._minLength < 0)

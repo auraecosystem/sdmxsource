@@ -184,7 +184,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                         ? SdmxMessageUtil.GetSchemaVersion(dataLocation)
                         : this._sdmxSchema);
 
-            _log.Debug("Schema Version : " + schemaVersion.EnumType);
+            _log.DebugFormat("Schema Version : {0}", schemaVersion.EnumType);
 
             if (schemaVersion.EnumType == SdmxSchemaEnumType.Edi)
             {
@@ -199,7 +199,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
             MessageEnumType messageType = this._messageType == MessageEnumType.Null
                                               ? SdmxMessageUtil.GetMessageType(dataLocation)
                                               : this._messageType;
-            _log.Debug("Message type: " + messageType);
+            _log.DebugFormat("Message type: {0}", messageType);
 
             if (messageType == MessageEnumType.RegistryInterface)
             {

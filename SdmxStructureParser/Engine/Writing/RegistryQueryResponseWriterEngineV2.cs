@@ -96,7 +96,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// </returns>
         public override XNode Build(ISdmxObjects beans)
         {
-            _log.Info("Write structures as a SDMX 2.0 Registry response message");
+            _log.Debug("Write structures as a SDMX 2.0 Registry response message");
             return this._queryStructureResponseBuilderV2.BuildSuccessResponse(beans).Untyped;
         }
     }

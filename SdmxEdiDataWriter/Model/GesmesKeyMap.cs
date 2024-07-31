@@ -82,7 +82,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
                                     "Two TimeDimensions {0} {1}", 
                                     x, 
                                     y);
-                                _log.Error(errorMessage);
+                                _log.Debug(errorMessage);
                                 throw new SdmxSemmanticException(errorMessage);
                             }
 
@@ -104,7 +104,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
                                     "Two Frequencies {0} {1}", 
                                     x, 
                                     y);
-                                _log.Error(errorMessage);
+                                _log.Debug(errorMessage);
                                 throw new SdmxSemmanticException(errorMessage);
                             }
 

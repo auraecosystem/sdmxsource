@@ -95,7 +95,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
 
             if (Log.IsDebugEnabled)
             {
-                Log.Debug("IMetadataFlow Built " + this.Urn);
+                Log.DebugFormat("IMetadataFlow Built {0}", this.Urn);
             }
         
         }
@@ -125,7 +125,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
 
             if (Log.IsDebugEnabled)
             {
-                Log.Debug("IMetadataFlow Built " + this.Urn);
+                Log.DebugFormat("IMetadataFlow Built {0}", this.Urn);
             }
         }
 
@@ -182,7 +182,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
 
             if (Log.IsDebugEnabled)
             {
-                Log.Debug("IMetadataFlow Built " + this.Urn);
+                Log.DebugFormat("IMetadataFlow Built {0}", this.Urn);
             }
         }
 

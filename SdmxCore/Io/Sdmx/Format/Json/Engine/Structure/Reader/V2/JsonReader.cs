@@ -10,7 +10,6 @@
  * Copyright © 2022, Bank for International Settlements
  ******************************************************************************/
 using log4net;
-using Newtonsoft.Json.Linq;
 using Newtonsoft.Json;
 using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Sdmx.Api.Util;
@@ -18,9 +17,6 @@ using Org.Sdmxsource.Sdmx.Util.Date;
 using System.Collections.Generic;
 using System.IO;
 using System;
-using Xml.Schema.Linq;
-using System.Linq;
-using System.Text;
 
 namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
 {
@@ -384,13 +380,11 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
                     {
                         case JsonToken.StartArray:
                             // Root Item
-                            // Console.WriteLine("Start Array: " + jParser.Path);
                             newStackItem = new JsonStackItem(currentStackItem, null, STACK_TYPE.ARRAY);
                             stack.Push(newStackItem);
                             break;
                         case JsonToken.StartObject:
                             // Root Item
-                            // Console.WriteLine("Start Object: " + jParser.Path);
                             newStackItem = new JsonStackItem(currentStackItem, null, STACK_TYPE.OBJECT);
                             stack.Push(newStackItem);
                             break;
@@ -401,14 +395,12 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
                             switch (jReader.TokenType)
                             {
                                 case JsonToken.StartArray:
-                                    // Console.WriteLine("Start Array: " + jParser.Path);
-                                    _logger.Debug("Start Array: " + jReader.Path);
+                                    _logger.DebugFormat("Start Array: {0}", jReader.Path);
                                     newStackItem = new JsonStackItem(currentStackItem, fieldName, STACK_TYPE.ARRAY);
                                     stack.Push(newStackItem);
                                     break;
                                 case JsonToken.StartObject:
-                                    // Console.WriteLine("Start Object: " + jParser.Path);
-                                    _logger.Debug("Start Object: " + jReader.Path);
+                                    _logger.DebugFormat("Start Object: {0}", jReader.Path);
                                     newStackItem = new JsonStackItem(currentStackItem, fieldName, STACK_TYPE.OBJECT);
                                     stack.Push(newStackItem);
                                     break;
@@ -427,8 +419,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
                             }
                             if (currentStackItem != null)
                             {
-                                // Console.WriteLine("End Object|Array: " + currentStackItem.FieldName);
-                                _logger.Debug("End Object|Array: " + currentStackItem.FieldName);
+                                _logger.DebugFormat("End Object|Array: {0}", currentStackItem.FieldName);
                             }
                             break;
                     }

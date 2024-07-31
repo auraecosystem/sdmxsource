@@ -61,7 +61,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query.Common
             IReadableDataLocation requestLocation = readLocFactory.GetReadableDataLocation(queryParams.Request());
 
             IQueryWorkspace queryWorkspace = _queryParsingManager.ParseQueries(requestLocation);
-            _log.Info("`-- Structure query parsed successfully!");
+            _log.Debug("`-- Structure query parsed successfully!");
 
             //TODO returnStub should not be hardcoded false but calculated from params
             return BuildCommonStructureQuery(queryWorkspace.SimpleStructureQueries, queryWorkspace.ResolveReferences, false);

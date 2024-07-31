@@ -70,7 +70,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             if (Log.IsDebugEnabled)
             {
-                Log.Debug("IOrganisationUnitSchemeObject Built " + base.Urn);
+                Log.DebugFormat("IOrganisationUnitSchemeObject Built {0}", base.Urn);
             }
 
             try
@@ -107,7 +107,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             if (Log.IsDebugEnabled)
             {
-                Log.Debug("IOrganisationUnitSchemeObject Built " + this.Urn);
+                Log.DebugFormat("IOrganisationUnitSchemeObject Built {0}", this.Urn);
             }
 
             try

@@ -188,55 +188,55 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
             // Else when build a Dataflow before a DSD , the code below will try to retrieve everything twice
             foreach (var categoryScheme in buildFrom.CategorySchemes)
             {
-                _log.Debug("Build SuperBean: " + categoryScheme.Urn);
+                _log.DebugFormat("Build SuperBean: {0}", categoryScheme.Urn);
                 existingObjects.AddCategoryScheme(this._categorySchemeSuperBeanBuilder.Build(categoryScheme));
             }
 
             foreach (var codelistObject in buildFrom.Codelists)
             {
-                _log.Debug("Build SuperBean: " + codelistObject.Urn);
+                _log.DebugFormat("Build SuperBean: {0}", codelistObject.Urn);
                 existingObjects.AddCodelist(this._codelistSuperBeanBuilder.Build(codelistObject));
             }
 
             foreach (var conceptSchemeObject in buildFrom.ConceptSchemes)
             {
-                _log.Debug("Build SuperBean: " + conceptSchemeObject.Urn);
+                _log.DebugFormat("Build SuperBean: {0}", conceptSchemeObject.Urn);
                 existingObjects.AddConceptScheme(this._conceptSchemeSuperObjectBuilder.Build(conceptSchemeObject, retrievalManager, existingObjects));
             }
 
             foreach (var dataStructureObject in buildFrom.DataStructures)
             {
-                _log.Debug("Build SuperBean: " + dataStructureObject.Urn);
+                _log.DebugFormat("Build SuperBean: {0}", dataStructureObject.Urn);
                 existingObjects.AddDataStructure(this._dataStructureSuperObjectBuilder.Build(dataStructureObject, retrievalManager, existingObjects));
             }
 
             foreach (var dataflowObject in buildFrom.Dataflows)
             {
-                _log.Debug("Build SuperBean: " + dataflowObject.Urn);
+                _log.DebugFormat("Build SuperBean: {0}", dataflowObject.Urn);
                 existingObjects.AddDataflow(this._dataflowSuperObjectBuilder.Build(dataflowObject, retrievalManager, existingObjects));
             }
 
             foreach (var hierarchicalCodelistObject in buildFrom.HierarchicalCodelists)
             {
-                _log.Debug("Build SuperBean: " + hierarchicalCodelistObject.Urn);
+                _log.DebugFormat("Build SuperBean: {0}", hierarchicalCodelistObject.Urn);
                 existingObjects.AddHierarchicalCodelist(this._hierarchicalCodelistSuperObjectBuilder.Build(hierarchicalCodelistObject, retrievalManager));
             }
 
             foreach (var provisionAgreementObject in buildFrom.ProvisionAgreements)
             {
-                _log.Debug("Build SuperBean: " + provisionAgreementObject.Urn);
+                _log.DebugFormat("Build SuperBean: {0}", provisionAgreementObject.Urn);
                 existingObjects.AddProvision(this._provisionSuperObjectBuilder.Build(provisionAgreementObject, retrievalManager, existingObjects));
             }
 
             foreach (var processObject in buildFrom.Processes)
             {
-                _log.Debug("Build SuperBean: " + processObject.Urn);
+                _log.DebugFormat("Build SuperBean: {0}", processObject.Urn);
                 existingObjects.AddProcess(this._processSuperObjectBuilder.Build(processObject, retrievalManager));
             }
 
             foreach (var registration in buildFrom.Registrations)
             {
-                _log.Debug("Build SuperBean: " + registration.Urn);
+                _log.DebugFormat("Build SuperBean: {0}", registration.Urn);
                 existingObjects.AddRegistration(this._registrationSuperObjectBuilder.Build(registration, retrievalManager, existingObjects));
             }
 

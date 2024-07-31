@@ -113,7 +113,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
 
             if (Log.IsDebugEnabled)
             {
-                Log.Debug("IConceptSchemeObject Built " + this);
+                Log.DebugFormat("IConceptSchemeObject Built {0}", this);
             }
         }
 
@@ -168,7 +168,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
 
             if (Log.IsDebugEnabled)
             {
-                Log.Debug("IConceptSchemeObject Built " + this);
+                Log.DebugFormat("IConceptSchemeObject Built {0}", this);
             }
         }
 
@@ -236,7 +236,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
 
             if (Log.IsDebugEnabled)
             {
-                Log.Debug("IConceptSchemeObject Built " + this);
+                Log.DebugFormat("IConceptSchemeObject Built {0}", this);
             }
         }
 
@@ -316,7 +316,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
 
             if (Log.IsDebugEnabled)
             {
-                Log.Debug("IConceptSchemeObject Built " + this);
+                Log.DebugFormat("IConceptSchemeObject Built {0}", this);
             }
         }
 
@@ -402,7 +402,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
 
             if (Log.IsDebugEnabled)
             {
-                Log.Debug("IConceptSchemeObject Built " + this);
+                Log.DebugFormat("IConceptSchemeObject Built {0}", this);
             }
         }
 

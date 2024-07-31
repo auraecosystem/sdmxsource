@@ -86,7 +86,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
             if (Log.IsDebugEnabled)
             {
-                Log.Debug("IDataflowObject Built " + base.Urn);
+                Log.DebugFormat("IDataflowObject Built {0}", base.Urn);
             }
         }
 
@@ -124,7 +124,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
             if (Log.IsDebugEnabled)
             {
-                Log.Debug("IDataflowObject Built " + base.Urn);
+                Log.DebugFormat("IDataflowObject Built {0}", base.Urn);
             }
         }
 
@@ -189,7 +189,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
             if (Log.IsDebugEnabled)
             {
-                Log.Debug("IDataflowObject Built " + this.Urn);
+                Log.DebugFormat("IDataflowObject Built {0}", this.Urn);
             }
         }
 

@@ -101,12 +101,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
             {
                 var codelistRef = buildFrom.CoreRepresentation.Representation;
 
-                _log.Debug("get codelist super bean : " + codelistRef);
+                _log.DebugFormat("get codelist super bean : {0}", codelistRef);
 
                 codelistSuperBean = superBeanRetrievalManager.GetCodelistSuperObject(codelistRef);
                 if (codelistSuperBean == null)
                 {
-                    _log.Debug("no existing super bean found build new : " + codelistRef);
+                    _log.DebugFormat("no existing super bean found build new : {0}", codelistRef);
                     ICodelistObject codelist = null;
                     if (retrievalManager != null)
                     {

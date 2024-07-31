@@ -115,7 +115,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             if (LOG.IsDebugEnabled)
             {
-                LOG.Debug("IProvisionAgreementObject Built " + this.SafeGenerateUrn());
+                LOG.DebugFormat("IProvisionAgreementObject Built {0}", this.SafeGenerateUrn());
             }
         }
 
@@ -169,7 +169,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             if (LOG.IsDebugEnabled)
             {
-                LOG.Debug("IProvisionAgreementObject Built " + this.SafeGenerateUrn());
+                LOG.DebugFormat("IProvisionAgreementObject Built {0}", this.SafeGenerateUrn());
             }
         }
 
@@ -292,7 +292,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             if (LOG.IsDebugEnabled)
             {
-                LOG.Debug("IProvisionAgreementObject Built " + this.SafeGenerateUrn());
+                LOG.DebugFormat("IProvisionAgreementObject Built {0}", this.SafeGenerateUrn());
             }
         }
 

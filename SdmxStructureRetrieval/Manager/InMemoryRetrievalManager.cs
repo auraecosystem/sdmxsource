@@ -289,7 +289,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                 throw new ArgumentNullException("maintainable");
             }
 
-            _log.Info("deleteStructure:" + maintainable.Urn);
+            _log.DebugFormat("deleteStructure:{0}", maintainable.Urn);
             this._sdmxObjects.RemoveMaintainable(maintainable);
         }
 
@@ -307,7 +307,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                 throw new ArgumentNullException("beans0");
             }
 
-            _log.Info("deleteStructure:" + beans0);
+            _log.DebugFormat("deleteStructure:{0}", beans0);
 
             foreach (IMaintainableObject currentMaint in beans0.GetAllMaintainables())
             {
@@ -2049,7 +2049,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                 throw new ArgumentNullException("maintainable");
             }
 
-            _log.Info("saveStructure:" + maintainable.Urn);
+            _log.DebugFormat("saveStructure:{0}", maintainable.Urn);
             this._sdmxObjects.AddIdentifiable(maintainable);
         }
 
@@ -2061,7 +2061,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </param>
         public virtual void SaveStructures(ISdmxObjects beans0)
         {
-            _log.Info("saveStructure:" + beans0);
+            _log.DebugFormat("saveStructure:{0}", beans0);
             this._sdmxObjects.Merge(beans0);
         }
 

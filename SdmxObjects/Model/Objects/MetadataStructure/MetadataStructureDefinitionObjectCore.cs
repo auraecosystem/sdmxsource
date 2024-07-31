@@ -137,7 +137,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
 
             if (Log.IsDebugEnabled)
             {
-                Log.Debug("IMetadataStructureDefinitionObject Built " + this.Urn);
+                Log.DebugFormat("IMetadataStructureDefinitionObject Built {0}", this.Urn);
             }
         }
 
@@ -207,7 +207,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
 
             if (Log.IsDebugEnabled)
             {
-                Log.Debug("IMetadataStructureDefinitionObject Built " + this.Urn);
+                Log.DebugFormat("IMetadataStructureDefinitionObject Built {0}", this.Urn);
             }
         }
 
@@ -302,7 +302,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
 
             if (Log.IsDebugEnabled)
             {
-                Log.Debug("IMetadataStructureDefinitionObject Built " + this.Urn);
+                Log.DebugFormat("IMetadataStructureDefinitionObject Built {0}", this.Urn);
             }
         }
 

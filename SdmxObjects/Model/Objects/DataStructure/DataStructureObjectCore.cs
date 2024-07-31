@@ -190,7 +190,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
             if (_log.IsDebugEnabled)
             {
-                _log.Debug("DataStructureObject Built " + this.Urn);
+                _log.DebugFormat("DataStructureObject Built {0}", this.Urn);
             }
         }
 
@@ -270,7 +270,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
             if (_log.IsDebugEnabled)
             {
-                _log.Debug("DataStructureObject Built " + this.Urn);
+                _log.DebugFormat("DataStructureObject Built {0}", this.Urn);
             }
         }
 
@@ -386,7 +386,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
             if (_log.IsDebugEnabled)
             {
-                _log.Debug("DataStructureObject Built " + this.Urn);
+                _log.DebugFormat("DataStructureObject Built {0}", this.Urn);
             }
         }
 
@@ -459,7 +459,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
             if (_log.IsDebugEnabled)
             {
-                _log.Debug("DataStructureObject Built " + this);
+                _log.DebugFormat("DataStructureObject Built {0}", this);
             }
         }
 

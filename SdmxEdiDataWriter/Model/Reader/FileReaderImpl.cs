@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="FileReaderImpl.cs" company="EUROSTAT">
 //   Date Created : 2014-07-28
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -380,7 +380,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
             {
                 this._filePosition++;
                 this._currentLine = this._scanner.Next();
-                _log.Debug("Move Next : " + this._currentLine);
+                _log.DebugFormat("Move Next : {0}", this._currentLine);
             }
             else
             {

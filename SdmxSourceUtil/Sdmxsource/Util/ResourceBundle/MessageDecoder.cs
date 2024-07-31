@@ -164,23 +164,23 @@ namespace Org.Sdmxsource.Util.ResourceBundle
             }
             catch (FormatException th)
             {
-                _log.ErrorFormat(CultureInfo.InvariantCulture, "{0} - {1} - {2} - {3}", messageCode, format, locale, args);
-                _log.Error("While ResolveMessage", th);
+                _log.DebugFormat(CultureInfo.InvariantCulture, "{0} - {1} - {2} - {3}", messageCode, format, locale, args);
+                _log.Debug("While ResolveMessage", th);
                 return string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0} - {1}", messageCode, format ?? string.Empty);
             }
             catch (CultureNotFoundException th)
             {
-                _log.ErrorFormat("Unable to find culture {0}", th.InvalidCultureName);
+                _log.InfoFormat("Unable to find culture {0}", th.InvalidCultureName);
                 return HandleException(messageCode, locale, args, format, th);
             }
             catch (MissingManifestResourceException th)
             {
-                _log.Error("Missing Manifest. Please consult https://msdn.microsoft.com/query/dev12.query?appId=Dev12IDEF1&l=EN-US&k=k%28System.Resources.ResourceManager%29;k%28TargetFrameworkMoniker-.NETFramework#exception");
+                _log.Info("Missing Manifest. Please consult https://msdn.microsoft.com/query/dev12.query?appId=Dev12IDEF1&l=EN-US&k=k%28System.Resources.ResourceManager%29;k%28TargetFrameworkMoniker-.NETFramework#exception", th);
                 return HandleException(messageCode, locale, args, format, th);
             }
             catch (MissingSatelliteAssemblyException th)
             {
-                _log.Error("Missing Manifest. Please consult https://msdn.microsoft.com/query/dev12.query?appId=Dev12IDEF1&l=EN-US&k=k%28System.Resources.ResourceManager%29;k%28TargetFrameworkMoniker-.NETFramework#exception");
+                _log.Info("Missing Manifest. Please consult https://msdn.microsoft.com/query/dev12.query?appId=Dev12IDEF1&l=EN-US&k=k%28System.Resources.ResourceManager%29;k%28TargetFrameworkMoniker-.NETFramework#exception", th);
                 return HandleException(messageCode, locale, args, format, th);
             }
         }
@@ -196,8 +196,8 @@ namespace Org.Sdmxsource.Util.ResourceBundle
         /// <returns>The <see cref="System.String"/>.</returns>
         private static string HandleException(string messageCode, CultureInfo locale, object[] args, string format, Exception th)
         {
-            _log.ErrorFormat(CultureInfo.InvariantCulture, "{0} - {1} - {2} - {3}", messageCode, format, locale, args);
-            _log.Error("While ResolveMessage", th);
+            _log.InfoFormat(CultureInfo.InvariantCulture, "{0} - {1} - {2} - {3}", messageCode, format, locale, args);
+            _log.Info("While ResolveMessage", th);
             return messageCode;
         }
 

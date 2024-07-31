@@ -74,7 +74,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
             if (Log.IsDebugEnabled)
             {
-                Log.Debug("MetadataProviderSchemeMutableBean Built " + this.Urn);
+                Log.DebugFormat("MetadataProviderSchemeMutableBean Built {0}", this.Urn);
             }
         }
 

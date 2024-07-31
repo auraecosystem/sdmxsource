@@ -267,13 +267,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
             if (bracketFirst > 0 && bracketLast >= bracketFirst)
             {
                 int length = bracketLast - bracketFirst;
-                _log.Warn("URN using pre 2.1 syntax [#version] upgrading to (#version) : " + urn);
+                _log.DebugFormat("URN using pre 2.1 syntax [#version] upgrading to (#version) : {0}", urn);
                 return urn.Substring(bracketFirst, length);
             }
 
             ////if (urn.Contains("[") || urn.Contains("]"))
             ////{
-            ////    _log.Warn("URN using pre 2.1 syntax [#version] upgrading to (#version) : " + urn);
+            ////    _log.InfoFormat("URN using pre 2.1 syntax [#version] upgrading to (#version) : {0}", urn);
             ////    urn = urn.Replace("[", "(");
             ////    urn = urn.Replace("]", ")");
             ////}
@@ -410,7 +410,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
                 int i = bracketLast - bracketFirst;
                 if (bracketFirst + i < urn.Length)
                 {
-                    _log.Warn("URN using pre 2.1 syntax [#version] upgrading to (#version) : " + urn);
+                    _log.DebugFormat("URN using pre 2.1 syntax [#version] upgrading to (#version) : {0}", urn);
                     return urn.Remove(bracketFirst, i);
                 }
             }

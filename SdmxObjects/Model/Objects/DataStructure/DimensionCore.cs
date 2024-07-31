@@ -699,7 +699,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     // This is part of QTM-4/2014. 
                     // based on the above. DO NOT UNCOMMENT the following line when sync with SdmxSource.Java:
                     // throw new SdmxSemmanticException("Time Dimensions can not have coded representation");
-                    _log.Warn("Time Dimensions can not have coded representation.");
+                    _log.Debug("Time Dimensions can not have coded representation.");
                 }
                 else if (this.LocalRepresentation == null || this.LocalRepresentation.TextFormat == null)
                 {
@@ -714,9 +714,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     if (!this.LocalRepresentation.TextFormat.TextType.IsValidTimeDimensionTextType)
                     {
                         // STRIP THE INVALID TEXT FORMAT
-                        _log.Warn(
-                            "Invalid Text Format found on Time Dimensions, removing Text Format : "
-                            + this.LocalRepresentation.TextFormat.TextType);
+                        _log.InfoFormat("Invalid Text Format found on Time Dimensions, removing Text Format : {0}", this.LocalRepresentation.TextFormat.TextType);
                         IRepresentationMutableObject representationMutableCore = new RepresentationMutableCore();
                         representationMutableCore.TextFormat = new TextFormatMutableCore();
                         this.LocalRepresentation = new RepresentationCore(representationMutableCore, this);

@@ -112,7 +112,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
             {
                 var codelistRef = componentBean.Representation.Representation;
 
-                _log.Debug("get codelist super bean : " + codelistRef);
+                _log.DebugFormat("get codelist super bean : {0}", codelistRef);
 
                 var codelistSuperBean = superBeanRetrievalManager.GetCodelistSuperObject(codelistRef);
                 if (codelistSuperBean == null)
@@ -124,7 +124,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
                         throw new CrossReferenceException(componentBean.Representation.Representation);
                     }
 
-                    _log.Debug("no existing super bean found build new : " + codelistBean.Urn);
+                    _log.DebugFormat("no existing super bean found build new : {0}", codelistBean.Urn);
                     codelistSuperBean = this._codelistSuperBeanBuilder.Build(codelistBean);
 
                     existingBeans.AddCodelist(codelistSuperBean);
@@ -170,7 +170,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 
             var conceptRef = componentBean.ConceptRef;
 
-            _log.Debug("get concept super bean : " + conceptRef);
+            _log.DebugFormat("get concept super bean : {0}", conceptRef);
 
             var conceptId = conceptRef.ChildReference.Id;
 
@@ -199,7 +199,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
             // Check if we have it already
             if (superBean != null)
             {
-                _log.Debug("check existing concept scheme super bean : " + superBean.Urn);
+                _log.DebugFormat("check existing concept scheme super bean : {0}", superBean.Urn);
                 foreach (var conceptSuperObject in superBean.Concepts)
                 {
                     if (conceptSuperObject.Id.Equals(conceptId))
@@ -210,7 +210,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
                 }
             }
 
-            _log.Error("Could not find concept bean to build concept super bean from : " + conceptRef);
+            _log.DebugFormat("Could not find concept bean to build concept super bean from : {0}", conceptRef);
             throw new CrossReferenceException(conceptRef);
 
         }

@@ -104,13 +104,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 
             var dataflowRef = buildFrom.StructureUseage;
 
-            _log.Debug("Build provision, resolve dataflow ref: " + dataflowRef);
+            _log.DebugFormat("Build provision, resolve dataflow ref: {0}", dataflowRef);
 
             var dataflowSuperBean = superBeanRetrievalManager.GetDataflowSuperObject(dataflowRef);
 
             if (dataflowSuperBean == null)
             {
-                _log.Debug("Dataflow ref super bean not found, build new: " + dataflowRef);
+                _log.DebugFormat("Dataflow ref super bean not found, build new: {0}", dataflowRef);
 
                 var dataflow = retrievalManager.GetIdentifiableObject<IDataflowObject>(dataflowRef);
 

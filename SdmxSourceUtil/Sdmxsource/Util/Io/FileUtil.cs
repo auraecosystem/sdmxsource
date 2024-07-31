@@ -843,7 +843,7 @@ namespace Org.Sdmxsource.Util.Io
                 {
                     return file.OpenRead();
                 }
-                catch (FileNotFoundException)
+                catch (FileNotFoundException e)
                 {
                     // On Windows OS attempting to access a file being written to throws this exception.
                     // Pause and retry.
@@ -856,7 +856,7 @@ namespace Org.Sdmxsource.Util.Io
                         return null;
                     }
 
-                    _log.Warn("Unable to access the file - it appears to be locked!");
+                    _log.Debug("Unable to access the file - it appears to be locked!", e);
                     try
                     {
                         Thread.Sleep(1000);
