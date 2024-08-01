@@ -162,6 +162,9 @@ namespace SdmxDataParserTests
             dataReaderEngine.MoveNextDataset();
             Assert.AreEqual("FIRST_COMMENT", dataReaderEngine.DatasetAttributes.First().Code);
 
+            Assert.IsTrue(dataReaderEngine.CurrentDatasetHeader.ValidFrom > DateTime.MinValue);
+            Assert.IsTrue(dataReaderEngine.CurrentDatasetHeader.ValidTo > DateTime.MinValue);
+
             dataReaderEngine.MoveNextKeyable();
 
             dataReaderEngine.MoveNextObservation();

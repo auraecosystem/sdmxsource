@@ -1,3 +1,5 @@
+using Org.Sdmxsource.Sdmx.Util.Date;
+
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 {
     using System;
@@ -49,6 +51,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         private string _currentStructure;
         private const string DATAFLOW_TYPE = "DATAFLOW";
         private const string DSD_TYPE = "DATASTRUCTURE";
+
+        private const string VALID_FROM = "VALID_FROM";
+        private const string VALID_TO = "VALID_TO";
+        private int _validFromIndex = -1;
+        private int _validToIndex = -1;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CsvDataReaderEngine" /> class.
@@ -186,7 +193,22 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                     _currentStructure = _csvReader[1];
                     _seriesKey = null;
 
-                    DatasetHeader = GetHeader(_csvReader[0], _csvReader[1], _containsActionColumn ? _csvReader[2] : null);
+                    var validFrom = _validFromIndex > 0 
+                        ? DateUtil.FormatDate(_csvReader[_validFromIndex], true)
+                        : default;
+
+                    var validTo = _validToIndex > 0
+                        ? DateUtil.FormatDate(_csvReader[_validToIndex], true)
+                        : default;
+
+                    DatasetHeader = GetHeader(
+                        _csvReader[0], 
+                        _csvReader[1], 
+                        _containsActionColumn ? _csvReader[2] : null,
+                        validFrom,
+                        validTo
+                    );
+
                     return true;
                 }
             } 
@@ -431,6 +453,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                     continue;
                 }
 
+                if (input[i].Equals(VALID_FROM))
+                {
+                    _validFromIndex = i;
+                    continue;
+                }
+
+                if (input[i].Equals(VALID_TO))
+                {
+                    _validToIndex = i;
+                    continue;
+                }
+
                 var header = SanitizeValue(input[i]);
 
                 if (header.Contains('['))
@@ -458,7 +492,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 : str.Split(new[] {IdLabelSeparator}, StringSplitOptions.RemoveEmptyEntries)[0].Trim();
         }
 
-        private IDatasetHeader GetHeader(string structureType, string urn, string action)
+        private IDatasetHeader GetHeader(string structureType, string urn, string action, DateTime validFrom, DateTime validTo)
         {
             urn = SanitizeValue(urn);
             var match = urnRegex.Match(urn);
@@ -494,7 +528,19 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 ? DatasetAction.GetFromEnum(DatasetActionEnumType.Information) 
                 : DatasetAction.GetAction(action);
 
-            return new DatasetHeaderCore(null, datasetAction, new DatasetStructureReferenceCore(dataflowRef));
+            return new DatasetHeaderCore(
+                null, 
+                datasetAction, 
+                new DatasetStructureReferenceCore(dataflowRef),
+                null,
+                default,
+                default,
+                validFrom,
+                validTo,
+                default,
+                null,
+                null
+            );
         }
 
         private bool IsNewStructure()
