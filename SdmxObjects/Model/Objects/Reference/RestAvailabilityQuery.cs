@@ -30,6 +30,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     using System.Linq;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
@@ -107,6 +108,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// Possible values: *, datastructure, dataflow, provisionagreement
         /// </summary>
         public SdmxStructureType Context => _contextHolder ?? _structureReferences.FirstOrDefault()?.MaintainableStructureEnumType;
+
+        public IList<ICommonTimePeriodFilter> TimeFilters => this._dataQuery?.TimeFilters;
 
         #endregion properties
 

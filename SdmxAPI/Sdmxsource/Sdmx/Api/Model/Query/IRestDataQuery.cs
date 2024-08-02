@@ -27,6 +27,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
     /// <summary>
@@ -86,6 +87,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         ///     </example>
         /// </summary>
         string RestQuery { get; }
+
+        /// <summary>
+        ///  A collection of time filters
+        /// </summary>
+        IList<ICommonTimePeriodFilter> TimeFilters { get; }
 
         /// <summary>
         ///     Gets the start date to  the data from, or null if undefined

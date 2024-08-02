@@ -180,10 +180,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return false;
         }
 
+        /// <inheritdoc/>
+        public string ToString(DateTimeOffset time, bool isStartPeriod)
+        {
+            return this.ToString(time);
+        }
+
         /// <inheritdoc />
         public override string ToString(DateTimeOffset time)
         {
             return PeriodicityHelper.ConvertToString(time, this.MonthsPerPeriod, this.PeriodPrefix);
-        }
+        }     
     }
 }

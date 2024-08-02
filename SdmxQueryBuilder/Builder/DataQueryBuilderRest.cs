@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="DataQueryBuilderRest.cs" company="EUROSTAT">
 //   Date Created : 2013-05-17
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -32,8 +32,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
     using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
+    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common;
     using Org.Sdmxsource.Sdmx.Util.Date;
 
     #endregion
@@ -258,6 +260,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
             {
                 this.AppendParam(firstAppend, "dimensionAtObservation", dataQuery.DimensionAtObservation, sb);
             }
+
+            if(dateFrom != null || dateTo != null)
+            {
+                CommonTimePeriodFilter timePeriodFilter = CommonTimePeriodFilter
+               .Create(LogicalOperator.Or)
+               .StartsAt(DateUtil.FormatDate(dateFrom.Value, TimeFormatEnumType.Date))
+               .WithStartPeriodOperator(RESTQueryOperator.GetFromEnum(RESTQueryOperatorEnumType.GreaterThanOrEqualTo))
+               .EndsAt(DateUtil.FormatDate(dateTo.Value, TimeFormatEnumType.Date))
+               .WithEndPeriodOperator(RESTQueryOperator.GetFromEnum(RESTQueryOperatorEnumType.LessThanOrEqualTo))
+               .Build();
+
+                dataQuery.TimeFilters.Add(timePeriodFilter);
+
+                if (dataQuery.TimeFilters != null)
+                {
+                    this.AppendParam(firstAppend, "", dataQuery.TimeFilters, sb);
+
+                }
+            }
+
+           
         }
 
         /// <summary>

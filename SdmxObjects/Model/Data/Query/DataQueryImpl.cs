@@ -33,6 +33,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
+    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
@@ -62,6 +63,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         private readonly IList<IDataQuerySelectionGroup> _dataQuerySelectionGroups =
             new List<IDataQuerySelectionGroup>();
 
+        /// <summary>
+        ///    The _timeFilters
+        /// </summary>
+        private readonly IList<ICommonTimePeriodFilter> _timeFilters = new List<ICommonTimePeriodFilter>();
         /// <summary>
         ///     The _last updated.
         /// </summary>
@@ -127,8 +132,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             this._retrievalManager = retrievalManager;
             this._applyContentConstraints = applyContentConstraints;
             this._applyWildcardValues = applyWildcardValues ?? applyContentConstraints;
-
+           
             this._lastUpdated = dataQuery.UpdatedAfter;
+            this._timeFilters = dataQuery.TimeFilters;
             SetDataQueryDetail(dataQuery.QueryDetail);
 
             if (dataQuery is IRestDataQueryV2 dataQueryV2)
@@ -493,6 +499,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                 return new List<IDataQuerySelectionGroup>(this._dataQuerySelectionGroups);
             }
         }
+
+        /// <summary>
+        ///    Gets the time filters
+        /// </summary>
+        public virtual IList<ICommonTimePeriodFilter> TimeFilters => this._timeFilters;
 
         /// <summary>
         /// Builds the query info based on a different <see cref="IRestDataQuery.FlowRef"/>.

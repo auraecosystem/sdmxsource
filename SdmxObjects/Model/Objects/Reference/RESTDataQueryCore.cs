@@ -30,11 +30,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     using System.Collections.Generic;
     using System.Globalization;
     using System.Text;
-
+    using System.Text.RegularExpressions;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
@@ -59,6 +60,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// Overridable field for <see cref="All"/>.
         /// </summary>
         protected virtual string AllKeyword => All;
+
+        /// <summary>
+        /// Regex to take the attribute name in a c-parameter
+        /// </summary>
+        private readonly Regex _cParamRegex = new Regex(@"(?<=c\[)\w+(?=\])");
+
+        private const string TIME_RANGE_ATTRIBUTE = "TIME_PERIOD";
 
         /// <summary>
         ///     The query list
@@ -116,6 +124,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         private ISdmxDate _updatedAfter;
 
         private bool _includeHistory;
+
+        /// <summary>
+        ///  Field for <see cref="ICommonTimePeriodFilter"/>
+        /// </summary>
+        private IList<ICommonTimePeriodFilter> _timeFilters = new List<ICommonTimePeriodFilter>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="RESTDataQueryCore" /> class.
@@ -322,6 +335,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 return this._updatedAfter;
             }
         }
+
+        /// <summary>
+        ///  A collection of time filters
+        /// </summary>
+        public IList<ICommonTimePeriodFilter> TimeFilters => this._timeFilters;      
 
         /// <summary>
         ///     Sets the end period.
@@ -677,6 +695,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     {
                         this.SetAsOfDate(value);
                     }
+                    else if (_cParamRegex.IsMatch(key))
+                    {
+                        string component = _cParamRegex.Match(key).Value;
+                        this.SetComponentValue(component, value);
+                    }
                     else
                     {
                         throw new SdmxSemmanticException(
@@ -686,6 +709,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 }
 
                 
+            }
+        }
+
+        private void SetComponentValue(string component, string value)
+        {          
+            bool isTimeRange = component.Equals(TIME_RANGE_ATTRIBUTE, StringComparison.OrdinalIgnoreCase);
+         
+            // do special cases
+            if (isTimeRange)
+            {             
+                _timeFilters = new ComponentFilterParserUtils().ParseTime(value);
             }
         }
 

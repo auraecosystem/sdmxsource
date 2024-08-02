@@ -480,24 +480,26 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <param name="format">
         ///     The format.
         /// </param>
+        /// <param name="startOfPeriod"></param>
         /// <returns>
         ///     The date in SDMX-ML <c>TimePeriodType</c> format.
         /// </returns>
-        public static string FormatDate(DateTimeOffset date, TimeFormatEnumType format)
+        public static string FormatDate(DateTimeOffset date, TimeFormatEnumType format, bool startOfPeriod = true)
         {
             IPeriodicity periodicity = PeriodicityFactory.Create(format);
-            return periodicity.ToString(date);
+            return periodicity.ToString(date, startOfPeriod);
         }
 
         /// <summary>
         /// Formats a SDMX Period as <see cref="DateTimeOffsetDuration" />.
         /// </summary>
         /// <param name="sdmxPeriod">The SDMX period.</param>
+        /// <param name="isStart"></param>
         /// <returns>The <see cref="DateTimeOffsetDuration" />.</returns>
-        public static DateTimeOffsetDuration FormatDateOffSetDuration(string sdmxPeriod)
+        public static DateTimeOffsetDuration FormatDateOffSetDuration(string sdmxPeriod, bool isStart = true)
         {
             TimeFormat timeFormat = GetTimeFormatOfDate(sdmxPeriod);
-            return PeriodicityFactory.Create(timeFormat.EnumType).ToDateTimeOffsetDuration(sdmxPeriod);
+            return PeriodicityFactory.Create(timeFormat.EnumType).ToDateTimeOffsetDuration(sdmxPeriod, isStart);
         }
 
         /// <summary>

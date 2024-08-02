@@ -175,6 +175,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             return dateTime.AddDays(1);
         }
+
+        /// <inheritdoc/>
+        public override string AddPeriod(DateTimeOffset sdmxOffsetDateTime, int numberOfPeriods)
+        {
+            DateTimeOffset dateTimeOffset = DateTimeOffset
+                .FromUnixTimeMilliseconds(sdmxOffsetDateTime.ToUnixTimeMilliseconds())
+                .ToUniversalTime()
+                .AddDays(numberOfPeriods);
+            return ToString(dateTimeOffset);
+        }
         /// <summary>
         ///     Convert an SDMX Time Period type to a System.DateTime object
         /// </summary>
@@ -280,6 +290,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             }
 
             return string.Format(fmt, SdmxDateTimeFormatWithOffset, time, time.DayOfYear);
+        }
+
+        public string ToString(DateTimeOffset time, bool isStartPeriod)
+        {
+            return this.ToString(time);
         }
     }
 }

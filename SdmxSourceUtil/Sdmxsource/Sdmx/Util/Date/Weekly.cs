@@ -190,6 +190,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return Calendar.AddWeeks(dateTime.UtcDateTime, 1);
         }
 
+        /// <inheritdoc/>
+        public override string AddPeriod(DateTimeOffset sdmxOffsetDateTime, int numberOfPeriods)
+        {
+            DateTimeOffset dateTimeOffset = DateTimeOffset
+                .FromUnixTimeMilliseconds(sdmxOffsetDateTime.ToUnixTimeMilliseconds())
+                .ToUniversalTime()
+                .AddDays(numberOfPeriods * 7);
+            return ToString(dateTimeOffset);
+        }
+
         // https://www.epochconverter.com/weeks/2004
         /// <summary>
         ///     Convert an SDMX Time Period type to a System.DateTime object
@@ -323,6 +333,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                     weekOfYear);
         }
 
+        public string ToString(DateTimeOffset time, bool isStartPeriod)
+        {
+            return this.ToString(time);
+        }
+
         private static int GetWeekYear(int weekOfYear, DateTimeOffset normTime)
         {
             if (weekOfYear >= 52 && normTime.Month == 1)
@@ -438,6 +453,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             var ret = new DateTimeOffset(year, 1, 4, 0, 0, 0, startPeriod.Offset).AddDays((weekOfYear - 1) * 7);
             int normalizeDayOfWeek = ((int)this._calendar.GetDayOfWeek(ret.DateTime) + 6) % 7;
             return ret.AddDays(-normalizeDayOfWeek);
-        }
+        }      
     }
 }

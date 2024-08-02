@@ -225,5 +225,22 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
 
             return time.ToString(SdmxDateTimeFormatWithOffset, CultureInfo.InvariantCulture);
         }
+
+        /// <inheritdoc/>
+        public string ToString(DateTimeOffset time, bool isStrart)
+        {          
+            if(isStrart)
+            {
+               return this.ToString(time);
+            }
+
+            // Try to maintain compatibility, do not add 'Z'
+            if (time.Offset == TimeSpan.Zero)
+            {
+                return time.ToString(SdmxDateTimeFormat, CultureInfo.InvariantCulture);
+            }
+
+            return time.ToString(SdmxDateTimeFormatWithOffset, CultureInfo.InvariantCulture);          
+        }
     }
 }

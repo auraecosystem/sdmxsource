@@ -44,6 +44,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Base
         DateTime Date { get; }
 
         /// <summary>
+        ///  return true if the returned Date resolved to the timestamp at the start of the period  
+        ///  i.e. if date is 2001-Q2, the date object would resolve to April 1st 2001
+        /// </summary>
+        bool IsStartPeriod { get; }
+
+        /// <summary>
         ///     Gets the Date in SDMX format
         /// </summary>
         string DateInSdmxFormat { get; }
@@ -86,5 +92,49 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Base
         /// Returns date + duration - 1 second
         /// </summary>
         DateTime PeriodEndDate { get; }
+
+        /// <summary>
+        ///  Returns the normalized date in SDMX format.
+        ///  For example, if <see cref="IsStartPeriod"/> is true and 
+        ///  <see cref="RangeType"/> is <see cref="RangeType.Exclusive"/>,
+        ///  it will return the next period. 
+        ///  For instance, if <see cref="DateInSdmxFormat"/> is "2005-01", this method will return "2005-02".
+        ///  In case <see cref="IsStartPeriod"/> is false and <see cref="RangeType"/> is <see cref="RangeType.Exclusive"/>,
+        ///  it will return the previous period. For example, if <see cref="DateInSdmxFormat"/> is "2005-01", 
+        ///  this method will return "2004-12".
+        ///  Otherwise, it will return the same value as <see cref="DateInSdmxFormat"/>
+        /// </summary>
+        /// <returns>
+        ///  The normalized date in SDMX format, or the same value as <see cref="DateInSdmxFormat"/> if conditions are not met.
+        /// </returns>
+        string NormalizedDateInSdmxFormat { get; }
+
+        /// <summary>
+        /// Gets a value indicating whether the current date is inclusive or not.
+        /// The direction is determined by <see cref="IsStartPeriod"/>.
+        /// </summary>
+        RangeType RangeType { get; }
+
+        /// <summary>
+        /// Convert the current <see cref="ISdmxDate"/> instance to another <see cref="TimeFormat"/>.
+        /// Note that converting to less granular, e.g., Annual to Monthly, periodicity will result in loss of information.
+        /// </summary>
+        /// <param name="format">The target periodicity.</param>
+        /// <returns>A new <see cref="ISdmxDate"/> instance that uses the target periodicity.</returns>
+        ISdmxDate Convert(TimeFormat format);
+
+        /// <summary>
+        /// Gets the first moment of the period.
+        /// For example, for monthly period 2024-03 will return 2024-03-01.
+        /// </summary>
+        /// <returns>The date with timezone if set.</returns>
+        DateTimeOffset FirstMomentOfPeriod { get; }
+
+        /// <summary>
+        /// Gets the last moment of the period.
+        /// For example, for a monthly period "2024-03", this will return "2024-03-31".
+        /// </summary>
+        /// <returns>The date with timezone if set.</returns>
+        DateTimeOffset LastMomentOfPeriod { get; }
     }
 }

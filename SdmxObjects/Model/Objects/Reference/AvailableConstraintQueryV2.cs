@@ -30,6 +30,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
@@ -56,6 +57,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </summary>
         private readonly StructureReferenceIteratorWithAction _structureReferenceIterator;
 
+        //private readonly IList<ICommonTimePeriodFilter> _timeFilters;
+
         /// <inheritdoc/>
         public IList<ComponentFilter> ComponentFilters { get; private set; }
 
@@ -71,14 +74,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </summary>
         /// <param name="query">The availability query for SDMX REST v2.0</param>
         /// <param name="retrievalManger"></param>
-        public AvailableConstraintQueryV2(IRestAvailabilityQuery query, ISdmxObjectRetrievalManager retrievalManger) 
+        public AvailableConstraintQueryV2(IRestAvailabilityQuery query, ISdmxObjectRetrievalManager retrievalManger)
             : base(query, retrievalManger)
         {
             // _structureReferences are set in the RetrieveArtefactInfo called by base constructor
             ComponentFilters = query.ComponentFilters;
-            _structureReferenceIterator = new StructureReferenceIteratorWithAction(_structureReferences, 
+           /// _timeFilters = query.TimeFilters;
+            _structureReferenceIterator = new StructureReferenceIteratorWithAction(_structureReferences,
                 (structureRef) => IteratorAction(structureRef, query));
         }
+
+        /// <summary>
+        ///  Get Timefilters
+        /// </summary>
+        //public IList<ICommonTimePeriodFilter> TimeFilters => _timeFilters;
 
         /// <summary>
         /// Retrieves the artefacts related to this availability request.
@@ -95,7 +104,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             if (!(queryBase is IRestAvailabilityQuery query))
             {
                 throw new ArgumentException($"expecting query of type {nameof(IRestAvailabilityQuery)}");
-            } 
+            }
 
             IStructureReference queryReference = query.FlowRef.ChangeStarsToNull();
             var queryMetadata = query.QueryMetadata;

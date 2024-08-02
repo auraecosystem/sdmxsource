@@ -22,21 +22,22 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+#region Using directives
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.RegularExpressions;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Query;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 {
-    #region Using directives
-
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Text.RegularExpressions;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util;
-
     #endregion
 
     /// <summary>
@@ -77,7 +78,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// Field for <see cref="ComponentFilter"/>s.
         /// </summary>
         private readonly List<ComponentFilter> _componentFilters = new List<ComponentFilter>();
-        
+
+        /// <summary>
+        ///  Field for <see cref="ICommonTimePeriodFilter"/>
+        /// </summary>
+        private IList<ICommonTimePeriodFilter> _timeFilters = new List<ICommonTimePeriodFilter>();
+
         /// <summary>
         /// Get the context of the query. Possible values: *, datastructure, dataflow, provisionagreement
         /// </summary>
@@ -117,6 +123,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// Gets the measures.
         /// </summary>
         public Measures Measures { get; private set; } = Measures.GetFromEnum(MeasuresEnumType.All);
+
+        /// <summary>
+        ///  Gets the time filters
+        /// </summary>
+        public IList<ICommonTimePeriodFilter> TimeFilters => _timeFilters;
 
         /// <inheritdoc />
         public virtual IStructureReferenceIterator StartFlowRefIterator()
@@ -313,6 +324,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 {
                     this.SetEndPeriod(values[1]);
                 }
+
+                _timeFilters = new ComponentFilterParserUtils().ParseTime(value);
             }
         }
 

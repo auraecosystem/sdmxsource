@@ -28,6 +28,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
@@ -123,6 +124,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         ///     Gets the specific structure reference if reference is specified
         /// </summary>
         SdmxStructureType SpecificStructureReference { get; }
+
+        /// <summary>
+        /// Returns a list of time dimension filters.
+        /// </summary>
+        /// <returns>The list of CommonTimePeriodFilter.</returns>
+        IList<ICommonTimePeriodFilter> TimeFilters { get; }
 
         /// <summary>
         ///     Gets the selection(s) for the given dimension id, returns null if no selection exist for the dimension id

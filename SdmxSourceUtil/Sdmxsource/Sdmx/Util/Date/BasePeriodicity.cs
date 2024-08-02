@@ -133,8 +133,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// Converts the specified period to a Date Time with duration.
         /// </summary>
         /// <param name="sdmxPeriod">The SDMX period.</param>
+        /// <param name="isStart"></param>
         /// <returns>The <see cref="DateTimeOffsetDuration" />.</returns>
-        public DateTimeOffsetDuration ToDateTimeOffsetDuration(string sdmxPeriod)
+        public DateTimeOffsetDuration ToDateTimeOffsetDuration(string sdmxPeriod, bool isStart)
         {
             if (string.IsNullOrEmpty(this._timeFormat.IsoDuration))
             {
@@ -142,7 +143,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             }
 
             var duration = TimeDuration.Parse(this._timeFormat.IsoDuration);
-            var date = this.ToDateTimeOffSet(sdmxPeriod, true);
+            var date = this.ToDateTimeOffSet(sdmxPeriod, isStart);
             return new DateTimeOffsetDuration(date, duration);
         }
         
@@ -192,6 +193,19 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return dateTime.AddMonths(MonthsPerPeriod);
         }
 
+        /// <inheritdoc/>
+        public virtual string AddPeriod(DateTimeOffset sdmxOffsetDateTime, int numberOfPeriods)
+        {         
+            if (MonthsPerPeriod > 0)
+            {
+                DateTimeOffset offsetDateTime = sdmxOffsetDateTime.AddMonths(numberOfPeriods * MonthsPerPeriod);
+
+                return ToString(offsetDateTime);
+            }
+
+            throw new SdmxNotImplementedException("Base class method supports only periodicity that have at least one month");
+        }
+      
         /// <summary>
         /// Ensure the <paramref name="time"/> falls at the start of the (next) year
         /// </summary>
