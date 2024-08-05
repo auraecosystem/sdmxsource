@@ -326,6 +326,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             this._reportStructures = new List<IReportStructure>();
             this._metadataTarget = new List<IMetadataTarget>();
+            this._metadataAttributes = new List<IMetadataAttributeObject>();
             Log.Debug("Stub IMetadataStructureDefinitionObject Built");
         }
 
