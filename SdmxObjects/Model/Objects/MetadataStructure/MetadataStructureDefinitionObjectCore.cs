@@ -93,24 +93,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             Log.Debug("Building IMetadataStructureDefinitionObject from Mutable Object");
             try
             {
-                if (itemMutableObject.ReportStructures != null)
+                if (itemMutableObject.ReportStructures?.Count > 0)
                 {
+                    // SDMX 2.x
                     foreach (IReportStructureMutableObject current in itemMutableObject.ReportStructures)
                     {
                         this._reportStructures.Add(new ReportStructureCore(this, current));
                     }
-                }
 
-                if (itemMutableObject.MetadataTargets != null)
-                {
-                    foreach (IMetadataTargetMutableObject m in itemMutableObject.MetadataTargets)
+                    if (itemMutableObject.MetadataTargets != null)
                     {
-                        this._metadataTarget.Add(new MetadataTargetCore(this, m));
+                        foreach (IMetadataTargetMutableObject m in itemMutableObject.MetadataTargets)
+                        {
+                            this._metadataTarget.Add(new MetadataTargetCore(this, m));
+                        }
                     }
                 }
-
-                if(itemMutableObject.MetadataAttributes != null)
+                else if(itemMutableObject.MetadataAttributes != null)
                 {
+                    // SDMX 3.0.0
                     foreach (var m in itemMutableObject.MetadataAttributes)
                     {
                         this._metadataAttributes.Add(new MetadataAttributeObjectCore(this,m));
@@ -401,7 +402,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                     retValue = false;
                 }
 
-                if (!this.Equivalent(this._metadataAttributes, that.MetadataAttributes, includeFinalProperties, "MetadataAttributes", diffReport))
+                if (!this.Equivalent(this.MetadataAttributes, that.MetadataAttributes, includeFinalProperties, "MetadataAttributes", diffReport))
                 {
                     retValue = false;
                 }
