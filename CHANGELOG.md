@@ -1,5 +1,13 @@
 # Changelog
 
+## sdmxsource.net v8.19.4 (2024-08-06)
+
+### Tickets v8.19.4
+
+The following new features added:
+
+- SDMXRI-2449: Extend csv reader to read Dataset's valid from & valid to dates (same way as xml does)  (OECD)
+
 ## sdmxsource.net v8.19.1 (2024-05-17)
 
 ### Tickets v8.19.1
