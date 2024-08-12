@@ -43,6 +43,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         /// Allow multiple <see cref="IStructureReference"/>s
         /// </summary>
         IStructureReferenceIterator StartFlowRefIterator();
+        
+        /// <summary>
+        /// Add structure references
+        /// </summary>
+        /// <param name="structureReferences"></param>
+        void ResetReferencesTo(List<IStructureReference> structureReferences);
+
+        /// <summary>
+        /// Get the structure references
+        /// </summary>
+        IList<IStructureReference> StructureReferences { get; }
 
         /// <summary>
         /// The query metadata
@@ -63,5 +74,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         /// The measures
         /// </summary>
         Measures Measures { get; }
+        /// <summary>
+        /// Checks if the query has generic values ('*' or null)
+        /// </summary>
+        bool HasGenericElement { get; }
     }
 }

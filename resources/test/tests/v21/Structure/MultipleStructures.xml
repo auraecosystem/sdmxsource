@@ -1,0 +1,2076 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--NSI Web Service v7.10.3.0-->
+<message:Structure xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:structure="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure" xmlns:common="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">
+    <message:Header>
+        <message:ID>IDREF67</message:ID>
+        <message:Test>false</message:Test>
+        <message:Prepared>2019-11-25T15:11:24.4419159+00:00</message:Prepared>
+        <message:Sender id="Unknown" />
+        <message:Receiver id="Unknown" />
+    </message:Header>
+    <message:Structures>
+        <structure:Dataflows>
+            <structure:Dataflow id="OBS_TYPE_DF_STRING" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">STRING test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_STRING" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_ALPHA" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">ALPHA test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_ALPHA" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_ALPHANUMERIC" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">ALPHANUMERIC test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_ALPHANUMERIC" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_NUMERIC" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">NUMERIC test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_NUMERIC" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_BIGINTEGER" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">BIGINTEGER test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_BIGINTEGER" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_INTEGER" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">INTEGER test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_INTEGER" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_LONG" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">LONG test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_LONG" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_SHORT" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">SHORT test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_SHORT" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_DECIMAL" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">DECIMAL test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_DECIMAL" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_FLOAT" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">FLOAT test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_FLOAT" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_DOUBLE" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">Double test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_DOUBLE" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_BOOLEAN" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">BOOLEAN test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_BOOLEAN" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_URI" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">URI test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_URI" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_COUNT" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">COUNT test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_COUNT" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_INCLUSIVEVALUERANGE" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">INCLUSIVEVALUERANGE test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_INCLUSIVEVALUERANGE" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_EXCLUSIVEVALUERANGE" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">EXCLUSIVEVALUERANGE test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_EXCLUSIVEVALUERANGE" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_INCREMENTAL" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">INCREMENTAL test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_INCREMENTAL" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_OBSERVATIONALTIMEPERIOD" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBSERVATIONALTIMEPERIOD test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_OBSERVATIONALTIMEPERIOD" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_STANDARDTIMEPERIOD" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">STANDARDTIMEPERIOD test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_STANDARDTIMEPERIOD" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_BASICTIMEPERIOD" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">BASICTIMEPERIOD test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_BASICTIMEPERIOD" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_GREGORIANTIMEPERIOD" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">GREGORIANTIMEPERIOD test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_GREGORIANTIMEPERIOD" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_GREGORIANYEAR" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">GREGORIANYEAR test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_GREGORIANYEAR" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_GREGORIANYEARMONTH" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">GREGORIANYEARMONTH test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_GREGORIANYEARMONTH" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_GREGORIANDAY" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">GREGORIANDAY test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_GREGORIANDAY" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_REPORTINGTIMEPERIOD" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">REPORTINGTIMEPERIOD test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_REPORTINGTIMEPERIOD" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_REPORTINGYEAR" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">REPORTINGYEAR test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_REPORTINGYEAR" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_REPORTINGSEMESTER" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">REPORTINGSEMESTER test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_REPORTINGSEMESTER" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_REPORTINGTRIMESTER" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">REPORTINGTRIMESTER test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_REPORTINGTRIMESTER" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_REPORTINGQUARTER" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">REPORTINGQUARTER test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_REPORTINGQUARTER" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_REPORTINGMONTH" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">REPORTINGMONTH test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_REPORTINGMONTH" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_REPORTINGWEEK" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">REPORTINGWEEK test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_REPORTINGWEEK" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_REPORTINGDAY" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">REPORTINGDAY test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_REPORTINGDAY" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_DATETIME" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">DATETIME test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_DATETIME" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_TIMERANGE" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">TIMERANGE test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_TIMERANGE" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_MONTH" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">MONTH test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_MONTH" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_MONTHDAY" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">MONTHDAY test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_MONTHDAY" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_DAY" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">DAY test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_DAY" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_TIME" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">TIME test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_TIME" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_DURATION" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">DURATION test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_DURATION" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+            <structure:Dataflow id="OBS_TYPE_DF_CODED" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">CODED test</common:Name>
+                <structure:Structure>
+                    <Ref id="OBS_TYPE_DSD_CODED" version="11.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+        </structure:Dataflows>
+        <structure:Codelists>
+            <structure:Codelist id="CL_FREQ" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="it">Periodicità</common:Name>
+                <common:Name xml:lang="en">Frequency</common:Name>
+                <structure:Code id="A">
+                    <common:Name xml:lang="it">annuale</common:Name>
+                    <common:Name xml:lang="en">annual</common:Name>
+                </structure:Code>
+                <structure:Code id="B">
+                    <common:Name xml:lang="it">business (non supportato)</common:Name>
+                    <common:Name xml:lang="en">business (not supported)</common:Name>
+                </structure:Code>
+                <structure:Code id="D">
+                    <common:Name xml:lang="it">giornaliero</common:Name>
+                    <common:Name xml:lang="en">daily</common:Name>
+                </structure:Code>
+                <structure:Code id="E">
+                    <common:Name xml:lang="it">event (non supportato)</common:Name>
+                    <common:Name xml:lang="en">event (not supported)</common:Name>
+                </structure:Code>
+                <structure:Code id="H">
+                    <common:Name xml:lang="it">semestrale</common:Name>
+                    <common:Name xml:lang="en">half-yearly</common:Name>
+                </structure:Code>
+                <structure:Code id="M">
+                    <common:Name xml:lang="it">mensile</common:Name>
+                    <common:Name xml:lang="en">monthly</common:Name>
+                </structure:Code>
+                <structure:Code id="Q">
+                    <common:Name xml:lang="it">trimestrale</common:Name>
+                    <common:Name xml:lang="en">quarterly</common:Name>
+                </structure:Code>
+                <structure:Code id="W">
+                    <common:Name xml:lang="it">settimanale</common:Name>
+                    <common:Name xml:lang="en">weekly</common:Name>
+                </structure:Code>
+            </structure:Codelist>
+            <structure:Codelist id="CL_MEASURE" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="it">Misure statistiche di diffusione dei dati</common:Name>
+                <common:Name xml:lang="en">Statistical measures for data dissemination</common:Name>
+                <structure:Code id="1A">
+                    <common:Name xml:lang="it">valori percentuali</common:Name>
+                    <common:Name xml:lang="en">percentage values</common:Name>
+                </structure:Code>
+                <structure:Code id="2B">
+                    <common:Name xml:lang="it">differenze congiunturali in punti percentuali</common:Name>
+                    <common:Name xml:lang="en">absolute change on the previous period</common:Name>
+                </structure:Code>
+                <structure:Code id="3C">
+                    <common:Name xml:lang="it">differenze tendenziali in punti percentuali</common:Name>
+                    <common:Name xml:lang="en">absolute change on the same period of the previous year</common:Name>
+                </structure:Code>
+                <structure:Code id="4D">
+                    <common:Name xml:lang="it">numero indice</common:Name>
+                    <common:Name xml:lang="en">index number</common:Name>
+                </structure:Code>
+                <structure:Code id="5E">
+                    <common:Name xml:lang="it">indici concatenati</common:Name>
+                    <common:Name xml:lang="en">chain index</common:Name>
+                </structure:Code>
+            </structure:Codelist>
+        </structure:Codelists>
+        <structure:Concepts>
+            <structure:ConceptScheme id="CROSS_DOMAIN" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="it">Concetti generali</common:Name>
+                <common:Name xml:lang="en">Cross domain concepts</common:Name>
+                <structure:Concept id="ADJUSTMENT">
+                    <common:Name xml:lang="it">Correzione</common:Name>
+                    <common:Name xml:lang="en">Adjustment</common:Name>
+                </structure:Concept>
+                <structure:Concept id="BASE_PER">
+                    <common:Name xml:lang="it">Periodo base</common:Name>
+                    <common:Name xml:lang="en">Base period</common:Name>
+                </structure:Concept>
+                <structure:Concept id="COMMENT">
+                    <common:Name xml:lang="it">Commento</common:Name>
+                    <common:Name xml:lang="en">Comment</common:Name>
+                </structure:Concept>
+                <structure:Concept id="CONF_STATUS">
+                    <common:Name xml:lang="it">Posizione relativa alla riservatezza</common:Name>
+                    <common:Name xml:lang="en">Confidentiality status</common:Name>
+                </structure:Concept>
+                <structure:Concept id="CONTACT">
+                    <common:Name xml:lang="it">Contatti</common:Name>
+                    <common:Name xml:lang="en">Contact</common:Name>
+                </structure:Concept>
+                <structure:Concept id="DATA_PROVIDER">
+                    <common:Name xml:lang="it">Fornitore dei dati</common:Name>
+                    <common:Name xml:lang="en">Data provider</common:Name>
+                </structure:Concept>
+                <structure:Concept id="DATA_REV">
+                    <common:Name xml:lang="it">Revisione dati</common:Name>
+                    <common:Name xml:lang="en">Data revision</common:Name>
+                </structure:Concept>
+                <structure:Concept id="DECIMALS">
+                    <common:Name xml:lang="it">Decimali</common:Name>
+                    <common:Name xml:lang="en">Decimals</common:Name>
+                </structure:Concept>
+                <structure:Concept id="FREQ">
+                    <common:Name xml:lang="it">Periodicità</common:Name>
+                    <common:Name xml:lang="en">Frequency</common:Name>
+                </structure:Concept>
+                <structure:Concept id="GROSS_NET">
+                    <common:Name xml:lang="it">Lordo/Netto</common:Name>
+                    <common:Name xml:lang="en">Grossing/Netting</common:Name>
+                </structure:Concept>
+                <structure:Concept id="IND_TYPE">
+                    <common:Name xml:lang="it">Tipo di indice</common:Name>
+                    <common:Name xml:lang="en">Index type</common:Name>
+                </structure:Concept>
+                <structure:Concept id="OBS_VALUE">
+                    <common:Name xml:lang="it">Valore osservato</common:Name>
+                    <common:Name xml:lang="en">Observation value</common:Name>
+                </structure:Concept>
+                <structure:Concept id="OBS_PRE_BREAK">
+                    <common:Name xml:lang="it">Valore osservato pre-break</common:Name>
+                    <common:Name xml:lang="en">Observation pre-break value</common:Name>
+                </structure:Concept>
+                <structure:Concept id="OBS_STATUS">
+                    <common:Name xml:lang="it">Stato dell'osservazione</common:Name>
+                    <common:Name xml:lang="en">Observation status</common:Name>
+                </structure:Concept>
+                <structure:Concept id="REF_PERIOD">
+                    <common:Name xml:lang="it">Periodo di riferimento</common:Name>
+                    <common:Name xml:lang="en">Reference period</common:Name>
+                </structure:Concept>
+                <structure:Concept id="STAT_POP">
+                    <common:Name xml:lang="it">Popolazione statistica</common:Name>
+                    <common:Name xml:lang="en">Statistical population</common:Name>
+                </structure:Concept>
+                <structure:Concept id="STAT_UNIT">
+                    <common:Name xml:lang="it">Unità statistica</common:Name>
+                    <common:Name xml:lang="en">Statistical unit</common:Name>
+                </structure:Concept>
+                <structure:Concept id="TIME_FORMAT">
+                    <common:Name xml:lang="it">Formato tempo</common:Name>
+                    <common:Name xml:lang="en">Time format</common:Name>
+                </structure:Concept>
+                <structure:Concept id="TIME_PERIOD">
+                    <common:Name xml:lang="it">Periodo di tempo</common:Name>
+                    <common:Name xml:lang="en">Time period</common:Name>
+                </structure:Concept>
+                <structure:Concept id="TITLE">
+                    <common:Name xml:lang="it">Titolo</common:Name>
+                    <common:Name xml:lang="en">Title</common:Name>
+                </structure:Concept>
+                <structure:Concept id="UNIT_MULT">
+                    <common:Name xml:lang="it">Fattore di scala</common:Name>
+                    <common:Name xml:lang="en">Unit multiplier</common:Name>
+                </structure:Concept>
+                <structure:Concept id="UNIT">
+                    <common:Name xml:lang="it">Unità</common:Name>
+                    <common:Name xml:lang="en">Unit</common:Name>
+                </structure:Concept>
+                <structure:Concept id="UNIT_MEAS">
+                    <common:Name xml:lang="it">Unità di misura</common:Name>
+                    <common:Name xml:lang="en">Unit of measurement</common:Name>
+                </structure:Concept>
+                <structure:Concept id="COLLECTION">
+                    <common:Name xml:lang="it">Collection</common:Name>
+                    <common:Name xml:lang="en">Collection</common:Name>
+                </structure:Concept>
+                <structure:Concept id="BREAK">
+                    <common:Name xml:lang="it">Break</common:Name>
+                    <common:Name xml:lang="en">Break</common:Name>
+                </structure:Concept>
+                <structure:Concept id="AGGR">
+                    <common:Name xml:lang="it">Tipo aggregato</common:Name>
+                    <common:Name xml:lang="en">Aggregate</common:Name>
+                </structure:Concept>
+                <structure:Concept id="MEASURE">
+                    <common:Name xml:lang="it">Operatore statistico</common:Name>
+                    <common:Name xml:lang="en">Statistical operator</common:Name>
+                </structure:Concept>
+                <structure:Concept id="VAL">
+                    <common:Name xml:lang="it">Valutazione</common:Name>
+                    <common:Name xml:lang="en">Valuation</common:Name>
+                </structure:Concept>
+                <structure:Concept id="EDI">
+                    <common:Name xml:lang="it">Edizione</common:Name>
+                    <common:Name xml:lang="en">Edition</common:Name>
+                </structure:Concept>
+                <structure:Concept id="RACNAMUNF">
+                    <common:Name xml:lang="it">Raccordo tra totali</common:Name>
+                    <common:Name xml:lang="en">Bridging items between totals</common:Name>
+                </structure:Concept>
+                <structure:Concept id="NOTA_IT">
+                    <common:Name xml:lang="it">Nota non codificata a livello osservazionale o raggruppato (in italiano)</common:Name>
+                    <common:Name xml:lang="en">Non-coded note at observational or grouped level (in Italian)</common:Name>
+                </structure:Concept>
+                <structure:Concept id="NOTA_EN">
+                    <common:Name xml:lang="it">Nota non codificata a livello osservazionale o raggruppato (in inglese)</common:Name>
+                    <common:Name xml:lang="en">Non-coded note at observational or grouped level (in English)</common:Name>
+                </structure:Concept>
+                <structure:Concept id="METADATA_EN">
+                    <common:Name xml:lang="it">Metadati referenziali a livello data flow (in inglese)</common:Name>
+                    <common:Name xml:lang="en">Reference metadata at dataflow level (in English)</common:Name>
+                </structure:Concept>
+                <structure:Concept id="METADATA_IT">
+                    <common:Name xml:lang="it">Metadati referenziali a livello data flow (in italiano)</common:Name>
+                    <common:Name xml:lang="en">Reference metadata at dataflow level (in Italian)</common:Name>
+                </structure:Concept>
+                <structure:Concept id="TAV">
+                    <common:Name xml:lang="it">Titolo della sottotavola</common:Name>
+                    <common:Name xml:lang="en">Title of the table query</common:Name>
+                </structure:Concept>
+                <structure:Concept id="TIPO_INDDEM">
+                    <common:Name xml:lang="it">Tipo di indicatore demografico</common:Name>
+                    <common:Name xml:lang="en">Demographic data type</common:Name>
+                </structure:Concept>
+                <structure:Concept id="SCEN">
+                    <common:Name xml:lang="it">Scenario</common:Name>
+                    <common:Name xml:lang="en">Scenario</common:Name>
+                </structure:Concept>
+                <structure:Concept id="CURR">
+                    <common:Name xml:lang="it">Valuta</common:Name>
+                    <common:Name xml:lang="en">Currency</common:Name>
+                </structure:Concept>
+                <structure:Concept id="ARGO">
+                    <common:Name xml:lang="it">Argomento</common:Name>
+                    <common:Name xml:lang="en">Theme</common:Name>
+                </structure:Concept>
+                <structure:Concept id="IND_CAPACITA">
+                    <common:Name xml:lang="it">Indicatori di capacità</common:Name>
+                    <common:Name xml:lang="en">Indicators</common:Name>
+                </structure:Concept>
+                <structure:Concept id="USE_BED">
+                    <common:Name xml:lang="it">Indici di utilizzazione</common:Name>
+                    <common:Name xml:lang="en">Use of bedplaces</common:Name>
+                </structure:Concept>
+                <structure:Concept id="OCC_NLCIG">
+                    <common:Name xml:lang="it">Occupazione al netto/lordo CIG</common:Name>
+                    <common:Name xml:lang="en">Employment gross/net of short time working allowances</common:Name>
+                </structure:Concept>
+                <structure:Concept id="TIPO_RETR">
+                    <common:Name xml:lang="it">Tipo di retribuzione</common:Name>
+                    <common:Name xml:lang="en">Type of wages</common:Name>
+                </structure:Concept>
+                <structure:Concept id="IND_RETR">
+                    <common:Name xml:lang="it">Indicatore di retribuzione</common:Name>
+                    <common:Name xml:lang="en">Indicator of earning</common:Name>
+                </structure:Concept>
+                <structure:Concept id="IND_TENS">
+                    <common:Name xml:lang="it">Indicatore di tensione</common:Name>
+                    <common:Name xml:lang="en">Bargaining tension</common:Name>
+                </structure:Concept>
+                <structure:Concept id="TIPO_ORE">
+                    <common:Name xml:lang="it">Tipo di ore</common:Name>
+                    <common:Name xml:lang="en">Type of hours</common:Name>
+                </structure:Concept>
+                <structure:Concept id="TIPO_TASSO">
+                    <common:Name xml:lang="it">Tipo di tasso</common:Name>
+                    <common:Name xml:lang="en">Type of rate</common:Name>
+                </structure:Concept>
+                <structure:Concept id="IND_COSTO">
+                    <common:Name xml:lang="it">Indicatore di costo</common:Name>
+                    <common:Name xml:lang="en">Indicator of cost</common:Name>
+                </structure:Concept>
+                <structure:Concept id="Y_CLOS_SCH">
+                    <common:Name xml:lang="it">Anno di chiusura del periodo scolastico</common:Name>
+                    <common:Name xml:lang="en">Year of closure of scholastic term</common:Name>
+                </structure:Concept>
+            </structure:ConceptScheme>
+            <structure:ConceptScheme id="SEP_CONDFAM" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="it">Condizioni economiche delle famiglie e disuguaglianze</common:Name>
+                <common:Name xml:lang="en">Households Economic Conditions and Disparities</common:Name>
+                <structure:Concept id="ABITAZ_TITGOD">
+                    <common:Name xml:lang="it">Titolo di godimento della abitazione</common:Name>
+                    <common:Name xml:lang="en">Tenure status</common:Name>
+                </structure:Concept>
+                <structure:Concept id="CLAREDDITO_MIN">
+                    <common:Name xml:lang="it">Classe di reddito minimo</common:Name>
+                    <common:Name xml:lang="en">Minimum income class</common:Name>
+                </structure:Concept>
+                <structure:Concept id="ETA">
+                    <common:Name xml:lang="it">Età</common:Name>
+                    <common:Name xml:lang="en">Age</common:Name>
+                </structure:Concept>
+                <structure:Concept id="CLASSE_ETA_PPERC">
+                    <common:Name xml:lang="it">Classe di età del principale percettore</common:Name>
+                    <common:Name xml:lang="en">Age class of main income earner</common:Name>
+                </structure:Concept>
+                <structure:Concept id="CLASSE_ETA_PERS_RIF">
+                    <common:Name xml:lang="it">Classe di età della persona di riferimento</common:Name>
+                    <common:Name xml:lang="en">Age of the reference person</common:Name>
+                </structure:Concept>
+                <structure:Concept id="VOCI_SPESA">
+                    <common:Name xml:lang="it">Voci di spesa</common:Name>
+                    <common:Name xml:lang="en">Expenditures</common:Name>
+                </structure:Concept>
+                <structure:Concept id="GRUPPO_SPESA">
+                    <common:Name xml:lang="it">Gruppo di spesa</common:Name>
+                    <common:Name xml:lang="en">Expenditure category</common:Name>
+                </structure:Concept>
+                <structure:Concept id="TIPO_SPESA">
+                    <common:Name xml:lang="it">Tipo di spesa</common:Name>
+                    <common:Name xml:lang="en">Type of expenditures</common:Name>
+                </structure:Concept>
+                <structure:Concept id="COMPORT_SPESA">
+                    <common:Name xml:lang="it">Comportamento di spesa</common:Name>
+                    <common:Name xml:lang="en">Purchasing behaviour</common:Name>
+                </structure:Concept>
+                <structure:Concept id="COND_PROF_PREV_PPERC">
+                    <common:Name xml:lang="it">Condizione professionale prevalente nell'anno del principale percettore</common:Name>
+                    <common:Name xml:lang="en">Professional status of main income earner</common:Name>
+                </structure:Concept>
+                <structure:Concept id="COND_PROF_PERS_RIF">
+                    <common:Name xml:lang="it">Occupazione della persona di riferimento</common:Name>
+                    <common:Name xml:lang="en">Professional status of the reference person</common:Name>
+                </structure:Concept>
+                <structure:Concept id="COND_PROF">
+                    <common:Name xml:lang="it">Condizione professionale</common:Name>
+                    <common:Name xml:lang="en">Professional condition</common:Name>
+                </structure:Concept>
+                <structure:Concept id="CATEG_PROF">
+                    <common:Name xml:lang="it">Categoria professionale</common:Name>
+                    <common:Name xml:lang="en">Occupation</common:Name>
+                </structure:Concept>
+                <structure:Concept id="GIUD_COND_PERC">
+                    <common:Name xml:lang="it">Giudizio sulla condizione economica percepita</common:Name>
+                    <common:Name xml:lang="en">Economic situation perceived</common:Name>
+                </structure:Concept>
+                <structure:Concept id="GIUD_RISEC">
+                    <common:Name xml:lang="it">Giudizio sulle risorse economiche</common:Name>
+                    <common:Name xml:lang="en">Assessment of economic resources</common:Name>
+                </structure:Concept>
+                <structure:Concept id="GIUD_SITECO">
+                    <common:Name xml:lang="it">Giudizio sulla situazione economica</common:Name>
+                    <common:Name xml:lang="en">Assessment of economic situation</common:Name>
+                </structure:Concept>
+                <structure:Concept id="GIUD_SPESA">
+                    <common:Name xml:lang="it">Comportamento di spesa</common:Name>
+                    <common:Name xml:lang="en">Purchasing behaviour</common:Name>
+                </structure:Concept>
+                <structure:Concept id="AMPIEZZA_COMUNE">
+                    <common:Name xml:lang="it">Ampiezza del comune</common:Name>
+                    <common:Name xml:lang="en">Municipality size</common:Name>
+                </structure:Concept>
+                <structure:Concept id="NUM_COMPONENTI">
+                    <common:Name xml:lang="it">Numero di componenti</common:Name>
+                    <common:Name xml:lang="en">Number of components</common:Name>
+                </structure:Concept>
+                <structure:Concept id="PRESAFFITTI">
+                    <common:Name xml:lang="it">Presenza dei fitti imputati</common:Name>
+                    <common:Name xml:lang="en">Including or not including imputed rents</common:Name>
+                </structure:Concept>
+                <structure:Concept id="QUINTO_SPESA">
+                    <common:Name xml:lang="it">Quinto di spesa</common:Name>
+                    <common:Name xml:lang="en">Expenditure quintile</common:Name>
+                </structure:Concept>
+                <structure:Concept id="QUINTO_REDD_EQUI">
+                    <common:Name xml:lang="it">Quinto di reddito equivalente</common:Name>
+                    <common:Name xml:lang="en">Fifth of equivalent household income</common:Name>
+                </structure:Concept>
+                <structure:Concept id="REDDITO_PRINC">
+                    <common:Name xml:lang="it">Reddito principale</common:Name>
+                    <common:Name xml:lang="en">Income source</common:Name>
+                </structure:Concept>
+                <structure:Concept id="FONTE_REDD">
+                    <common:Name xml:lang="it">Fonte di reddito</common:Name>
+                    <common:Name xml:lang="en">Income source</common:Name>
+                </structure:Concept>
+                <structure:Concept id="SESSO">
+                    <common:Name xml:lang="it">Sesso</common:Name>
+                    <common:Name xml:lang="en">Gender</common:Name>
+                </structure:Concept>
+                <structure:Concept id="SESSO_PPERC">
+                    <common:Name xml:lang="it">Sesso del principale percettore</common:Name>
+                    <common:Name xml:lang="en">Gender of main income earner</common:Name>
+                </structure:Concept>
+                <structure:Concept id="REF_AREA">
+                    <common:Name xml:lang="it">Territorio</common:Name>
+                    <common:Name xml:lang="en">Territory</common:Name>
+                </structure:Concept>
+                <structure:Concept id="FAM_ANZIANI">
+                    <common:Name xml:lang="it">Numero di anziani in famiglia</common:Name>
+                    <common:Name xml:lang="en">Number of elderly</common:Name>
+                </structure:Concept>
+                <structure:Concept id="FAM_MINORI">
+                    <common:Name xml:lang="it">Numero di minori in famiglia</common:Name>
+                    <common:Name xml:lang="en">Number of children</common:Name>
+                </structure:Concept>
+                <structure:Concept id="TIPOLOGIA_FAM">
+                    <common:Name xml:lang="it">Tipologia familiare</common:Name>
+                    <common:Name xml:lang="en">Household typology</common:Name>
+                </structure:Concept>
+                <structure:Concept id="TITOLO_STUDIO">
+                    <common:Name xml:lang="it">Titolo di studio</common:Name>
+                    <common:Name xml:lang="en">Educational level</common:Name>
+                </structure:Concept>
+                <structure:Concept id="TITOLO_STUDIO_PPERC">
+                    <common:Name xml:lang="it">Titolo di studio del principale percettore</common:Name>
+                    <common:Name xml:lang="en">Educational level of main income earner</common:Name>
+                </structure:Concept>
+                <structure:Concept id="TITOLO_STUDIO_PERS_RIF">
+                    <common:Name xml:lang="it">Titolo di studio della persona di riferimento</common:Name>
+                    <common:Name xml:lang="en">Educational level of reference person</common:Name>
+                </structure:Concept>
+                <structure:Concept id="GRADO_ISTRUZ">
+                    <common:Name xml:lang="it">Grado di istruzione</common:Name>
+                    <common:Name xml:lang="en">Education</common:Name>
+                </structure:Concept>
+                <structure:Concept id="TIPOLOGIA_BENE">
+                    <common:Name xml:lang="it">Tipologia di bene</common:Name>
+                    <common:Name xml:lang="en">Durable goods</common:Name>
+                </structure:Concept>
+            </structure:ConceptScheme>
+        </structure:Concepts>
+        <structure:DataStructures>
+            <structure:DataStructure id="OBS_TYPE_DSD_STRING" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_STRING</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="String" minLength="2" maxLength="5" pattern="^[A-Z][a-zA-Z0-0]*$" />
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_ALPHA" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_ALPHA</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="Alpha" />
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_ALPHANUMERIC" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_ALPHANUMERIC</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="AlphaNumeric" />
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_NUMERIC" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_NUMERIC</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="Numeric" />
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_BIGINTEGER" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_BIGINTEGER</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="BigInteger" />
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_INTEGER" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_INTEGER</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="Integer" minValue="-100" maxValue="100"/>
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_LONG" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_LONG</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="Long" />
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_SHORT" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_SHORT</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="Short" />
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_DECIMAL" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_DECIMAL</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="Decimal" />
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_FLOAT" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_FLOAT</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="Float" />
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_DOUBLE" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_DOUBLE</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="Double" />
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_BOOLEAN" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_BOOLEAN</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="Boolean" />
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_URI" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_URI</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="URI" />
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_COUNT" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_COUNT</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="Count" isSequence="true" interval="1" startValue="1"/>
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_INCLUSIVEVALUERANGE" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_INCLUSIVEVALUERANGE</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="InclusiveValueRange" />
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_EXCLUSIVEVALUERANGE" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_EXCLUSIVEVALUERANGE</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ExclusiveValueRange" />
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_INCREMENTAL" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_INCREMENTAL</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="Incremental" />
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_OBSERVATIONALTIMEPERIOD" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_OBSERVATIONALTIMEPERIOD</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_STANDARDTIMEPERIOD" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_STANDARDTIMEPERIOD</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="StandardTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_BASICTIMEPERIOD" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_BASICTIMEPERIOD</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="BasicTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_GREGORIANTIMEPERIOD" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_GREGORIANTIMEPERIOD</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="GregorianTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_GREGORIANYEAR" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_GREGORIANYEAR</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="GregorianYear" />
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_GREGORIANYEARMONTH" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_GREGORIANYEARMONTH</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="GregorianYearMonth" />
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_GREGORIANDAY" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_GREGORIANDAY</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="GregorianDay" />
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_REPORTINGTIMEPERIOD" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_REPORTINGTIMEPERIOD</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ReportingTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_REPORTINGYEAR" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_REPORTINGYEAR</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ReportingYear" />
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_REPORTINGSEMESTER" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_REPORTINGSEMESTER</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ReportingSemester" />
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_REPORTINGTRIMESTER" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_REPORTINGTRIMESTER</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ReportingTrimester" />
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_REPORTINGQUARTER" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_REPORTINGQUARTER</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ReportingQuarter" />
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_REPORTINGMONTH" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_REPORTINGMONTH</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ReportingMonth" />
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_REPORTINGWEEK" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_REPORTINGWEEK</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ReportingWeek" />
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_REPORTINGDAY" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_REPORTINGDAY</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ReportingDay" />
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_DATETIME" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_DATETIME</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="DateTime" />
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_TIMERANGE" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_TIMERANGE</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="TimeRange" />
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_MONTH" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_MONTH</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="Month" />
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_MONTHDAY" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_MONTHDAY</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="MonthDay" />
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_DAY" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_DAY</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="Day" />
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_TIME" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_TIME</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="Time" />
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_DURATION" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_DURATION</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="Duration" />
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+            <structure:DataStructure id="OBS_TYPE_DSD_CODED" agencyID="OECD" version="11.0" isFinal="true">
+                <common:Name xml:lang="en">OBS_TYPE_DSD_CODED</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="FREQ" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="11.0" agencyID="OECD" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:TimeDimension id="TIME_PERIOD" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="TIME_PERIOD" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:TextFormat textType="ObservationalTimePeriod" />
+                            </structure:LocalRepresentation>
+                        </structure:TimeDimension>
+                    </structure:DimensionList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="11.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration><URN>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=OECD:CL_MEASURE(11.0)</URN></structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+        </structure:DataStructures>
+		  <ProvisionAgreements xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+      <ProvisionAgreement id="TEST_PA" urn="urn:sdmx:org.sdmx.infomodel.registry.ProvisionAgreement=TEST:TEST_PA(1.0)" agencyID="TEST" version="1.0">
+        <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">This is a test PA</Name>
+        <StructureUsage>
+          <Ref id="DATAFLOW_TEST" version="1.2" agencyID="TEST" package="datastructure" class="Dataflow" xmlns="" />
+        </StructureUsage>
+        <DataProvider>
+          <Ref id="DP_TEST" maintainableParentID="DATA_PROVIDERS" maintainableParentVersion="1.0" agencyID="TEST" package="base" class="DataProvider" xmlns="" />
+        </DataProvider>
+      </ProvisionAgreement>
+    </ProvisionAgreements>
+    </message:Structures>
+</message:Structure>
