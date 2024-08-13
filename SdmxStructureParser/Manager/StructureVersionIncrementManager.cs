@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="StructureVersionIncrementManager.cs" company="EUROSTAT">
 //   Date Created : 2013-03-20
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -104,7 +104,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
                 throw new ArgumentNullException("sdmxObjects");
             }
 
-            _log.Info("Update Versions of Structures if existing structures found");
+            _log.Debug("Update Versions of Structures if existing structures found");
 
             // Store a map of old versions vs the new version
             IDictionary<IStructureReference, IStructureReference> oldVsNew =
@@ -116,7 +116,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
 
             foreach (IMaintainableObject currentMaint in sdmxObjects.GetAllMaintainables())
             {
-                _log.Debug("Auto Version - check latest version for maintainable: " + currentMaint);
+                _log.DebugFormat("Auto Version - check latest version for maintainable: {0}", currentMaint);
 
                 IMaintainableObject persistedMaintainable =
                     this._structureVersionRetrievalManager.GetLatest(currentMaint);
@@ -141,7 +141,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
 
                     if (persistedMaintainable.Version.Equals(currentMaint.Version))
                     {
-                        _log.Debug("Latest version is '" + persistedMaintainable.Version + "' perform update checks");
+                        _log.DebugFormat("Latest version is '{0}", persistedMaintainable.Version + "' perform update checks");
                         if (!currentMaint.DeepEquals(persistedMaintainable, true))
                         {
                             ISet<IIdentifiableObject> allIdentifiables1 = currentMaint.IdentifiableComposites;
@@ -149,11 +149,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
 
                             bool containsAll = allIdentifiables1.ContainsAll(allIdentifiables2)
                                                && allIdentifiables2.ContainsAll(allIdentifiables1);
-                            if (_log.IsInfoEnabled)
+                            if (_log.IsDebugEnabled)
                             {
                                 string increment = containsAll ? "Minor" : "Major";
-                                _log.Info(
-                                    "Perform " + increment + " Version Increment for structure:" + currentMaint.Urn);
+                                _log.DebugFormat("Perform {0} Version Increment for structure: {1}", increment, currentMaint.Urn);
                             }
 
                             // Increment the version number
@@ -192,7 +191,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
 
             foreach (IMaintainableObject currentReferencingStructure in referencingStructures)
             {
-                _log.Info("Perform Minor Version Increment on referencing structure:" + currentReferencingStructure);
+                _log.DebugFormat("Perform Minor Version Increment on referencing structure:{0}", currentReferencingStructure);
                 string newVersionNumber;
                 if (oldMaintVsNew.ContainsKey(currentReferencingStructure))
                 {

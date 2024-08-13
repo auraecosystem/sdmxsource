@@ -30,8 +30,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
     using System.Runtime.Serialization;
     using System.Text;
 
-    using log4net;
-
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Util;
 
@@ -479,17 +477,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         {
             string nestedMessage = nestedException != null ? nestedException.Message : base.Message;
 
-            // if(th != null) {
-            // nestedMessage = "Nested Message : " + th.getMessage();
-            // }
             if (code == null)
             {
                 return nestedMessage;
             }
 
-            // if(ObjectUtil.validString(nestedMessage)) {
-            // return resolveMessage(code, args) + "\n\n" + nestedMessage;
-            // }
             return this.ResolveMessage(code, args, _defaultLocale);
         }
 

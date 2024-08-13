@@ -103,7 +103,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             bool isSubstitute, 
             bool isLienient)
         {
-            _log.Debug("Check for External References, Substititue=" + isSubstitute + " Lienient=" + isLienient);
+            _log.DebugFormat("Check for External References, Substititue={0} Lienient={1}", isSubstitute, isLienient);
             ISdmxObjects returnBeans = new SdmxObjectsImpl();
             if (structures == null)
             {
@@ -111,13 +111,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             }
 
             this.ResolveBeans(structures.GetAllMaintainables(), returnBeans, isLienient);
-            _log.Info("Number of External References=" + returnBeans.GetAllMaintainables().Count);
+            _log.DebugFormat("Number of External References={0}", returnBeans.GetAllMaintainables().Count);
             if (isSubstitute)
             {
                 if (_log.IsDebugEnabled)
                 {
-                    _log.Debug(
-                        "substititing " + returnBeans.GetAllMaintainables().Count + " externally resolved sdmxObjects");
+                    _log.DebugFormat(
+                        "substititing {0} externally resolved sdmxObjects", returnBeans.GetAllMaintainables().Count);
                 }
 
                 structures.Merge(returnBeans);
@@ -178,7 +178,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// </param>
         private static void AddException(string message)
         {
-            LoggingUtil.Error(_log, message);
+            LoggingUtil.Info(_log, message);
         }
 
         /// <summary>

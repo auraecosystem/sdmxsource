@@ -59,7 +59,7 @@ namespace Org.Sdmxsource.Util.Io
         /// </returns>
         public static Stream GetInputStream(Uri surl)
         {
-            _log.Debug("Get Input Stream from URL: " + surl);
+            _log.DebugFormat("Get Input Stream from URL: {0}", surl);
             WebResponse connection = GetConnection(surl);
             return GetInputStream(connection, null);
         }
@@ -118,31 +118,31 @@ namespace Org.Sdmxsource.Util.Io
                     return true;
                 }
 
-                _log.Warn("URL " + surl + " returns status code: " + resp.StatusCode);
+                _log.InfoFormat("URL {0} returns status code: {1}", surl,  resp.StatusCode);
             }
             catch (SecurityException securityException)
             {
-                _log.Error("Security exception for URL" + surl, securityException);
+                _log.InfoFormat("Security exception for URL{0}", surl, securityException);
             }
             catch (NotSupportedException notSupportedException)
             {
-                _log.Error("Not supported URL" + surl, notSupportedException);
+                _log.InfoFormat("Not supported URL{0}", surl, notSupportedException);
             }
             catch (UriFormatException uriFormatException)
             {
-                _log.Error("Format URL" + surl, uriFormatException);
+                _log.InfoFormat("Format URL{0}", surl, uriFormatException);
             }
             catch (WebException webException)
             {
-                _log.Error("Cannot retrieve URL" + surl, webException);
+                _log.InfoFormat("Cannot retrieve URL{0}", surl, webException);
             }
             catch (ProtocolViolationException protocolViolationException)
             {
-                _log.Error("Protocol violation for URL" + surl, protocolViolationException);
+                _log.InfoFormat("Protocol violation for URL{0}", surl, protocolViolationException);
             }
             catch (InvalidOperationException invalidOperationException)
             {
-                _log.Error("Invalid operation for URL" + surl, invalidOperationException);
+                _log.InfoFormat("Invalid operation for URL{0}", surl, invalidOperationException);
             }
 
             return false;
@@ -164,7 +164,7 @@ namespace Org.Sdmxsource.Util.Io
             {
                 throw new SdmxServiceUnavailableException(ExceptionCode.WebServiceBadConnection, url);
             }
-            _log.Debug("Get URLConnection: " + url);
+            _log.DebugFormat("Get URLConnection: {0}", url);
             HttpClient client = new HttpClient();
             // Make connection, use post mode, and send query   
             WebRequest req = WebRequest.Create(url);

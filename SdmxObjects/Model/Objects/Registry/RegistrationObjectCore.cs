@@ -164,7 +164,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             this.Validate();
             if (Log.IsDebugEnabled)
             {
-                Log.Debug("IRegistrationObject Built " + this.Urn);
+                Log.DebugFormat("IRegistrationObject Built {0}", this.Urn);
             }
         }
 
@@ -262,7 +262,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             this.Validate();
             if (Log.IsDebugEnabled)
             {
-                Log.Debug("IRegistrationObject Built " + this.Urn);
+                Log.DebugFormat("IRegistrationObject Built {0}", this.Urn);
             }
         }
 
@@ -346,7 +346,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             this.Validate();
             if (Log.IsDebugEnabled)
             {
-                Log.Debug("IRegistrationObject Built " + this.Urn);
+                Log.DebugFormat("IRegistrationObject Built {0}", this.Urn);
             }
         }
 
@@ -393,7 +393,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             this.Validate();
             if (Log.IsDebugEnabled)
             {
-                Log.Debug("IRegistrationObject Built " + this.Urn);
+                Log.DebugFormat("IRegistrationObject Built {0}", this.Urn);
             }
         }
 

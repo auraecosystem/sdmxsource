@@ -98,7 +98,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
 
             if (Log.IsDebugEnabled)
             {
-                Log.Debug("IProcessObject Built " + this.Urn);
+                Log.DebugFormat("IProcessObject Built {0}", this.Urn);
             }
         }
 
@@ -149,7 +149,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
 
             if (Log.IsDebugEnabled)
             {
-                Log.Debug("IProcessObject Built " + this.Urn);
+                Log.DebugFormat("IProcessObject Built {0}", this.Urn);
             }
         }
 
@@ -223,7 +223,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
 
             if (Log.IsDebugEnabled)
             {
-                Log.Debug("IProcessObject Built " + this.Urn);
+                Log.DebugFormat("IProcessObject Built {0}", this.Urn);
             }
         }
 

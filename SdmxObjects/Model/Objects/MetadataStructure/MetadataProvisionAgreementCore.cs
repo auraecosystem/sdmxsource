@@ -89,7 +89,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
 
             if (_log.IsDebugEnabled)
             {
-                _log.Debug("ProvisionAgreementBean Built " + Urn);
+                _log.DebugFormat("ProvisionAgreementBean Built {0}", Urn);
             }
         }
 

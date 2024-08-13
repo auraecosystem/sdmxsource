@@ -587,7 +587,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                                 + "'/'+currentValue)+' twice, once with cascade values set to true, and once false");
                         }
 
-                        LOG.Warn("Duplicate definition of KeyValue in 2 different Cube Regions");
+                        LOG.Debug("Duplicate definition of KeyValue in 2 different Cube Regions");
                     }
                     else
                     {

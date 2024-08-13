@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="StructureMutableParsingManager.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -338,14 +338,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
                 throw new ArgumentNullException("args");
             }
 
-            _log.Warn(args.Message);
+            _log.Debug(args.Message);
             if (args.Exception == null)
             {
                 return;
             }
 
-            _log.Warn(args.Exception);
-            _log.WarnFormat(
+            _log.Debug(args.Exception);
+            _log.DebugFormat(
                 CultureInfo.InvariantCulture, 
                 "{3}:{0} Column: {1}. Error:\n {2}", 
                 args.Exception.SourceUri, 

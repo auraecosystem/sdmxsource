@@ -131,13 +131,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 
             foreach (var dimension in buildFrom.GetDimensions())
             {
-                _log.Debug("Build Dimension: " + dimension.Urn);
+                _log.DebugFormat("Build Dimension: {0}", dimension.Urn);
                 dimensions.Add(this._dimensionSuperObjectBuilder.Build(dimension, retrievalManager, existingBeans));
             }
 
             foreach (var attribute in buildFrom.Attributes)
             {
-                _log.Debug("Build Attribute: " + attribute.Urn);
+                _log.DebugFormat("Build Attribute: {0}", attribute.Urn);
                 attributes.Add(this._attributeSuperObjectBuilder.Build(attribute, retrievalManager, existingBeans));
             }
 
@@ -145,7 +145,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
             List<IMeasureSuperObject> measures = new List<IMeasureSuperObject>();
             foreach (IMeasure currentMeasure in buildFrom.Measures)
             {
-                _log.Debug("Build Measure: " + currentMeasure.Urn);
+                _log.DebugFormat("Build Measure: {0}", currentMeasure.Urn);
                 measures.Add(_measureSuperObjectBuilder.Build(currentMeasure, retrievalManager, existingBeans));
             }
             return new DataStructureSuperObject(buildFrom, dimensions, attributes, measures);

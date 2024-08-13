@@ -67,26 +67,34 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
             this._reportStructures = new List<IReportStructureMutableObject>();
             this._metadataAttributes = new List<IMetadataAttributeMutableObject>();
 
-            if (objTarget.MetadataAttributes != null)
+            if (objTarget.ReportStructures == null || objTarget.ReportStructures.Count == 0)
             {
-                foreach(var attr in objTarget.MetadataAttributes)
+                // SDMX 3.x
+                if (objTarget.MetadataAttributes != null)
                 {
-                    this._metadataAttributes.Add(new MetadataAttributeMutableCore(attr));
+                    foreach (var attr in objTarget.MetadataAttributes)
+                    {
+                        this._metadataAttributes.Add(new MetadataAttributeMutableCore(attr));
+                    }
                 }
             }
-            if (objTarget.MetadataTargets != null)
+            else
             {
-                foreach (IMetadataTarget currentMt in objTarget.MetadataTargets)
+                // SDMX 2.x
+                if (objTarget.MetadataTargets != null)
                 {
-                    this._metadataTargets.Add(new MetadataTargetMutableCore(currentMt));
+                    foreach (IMetadataTarget currentMt in objTarget.MetadataTargets)
+                    {
+                        this._metadataTargets.Add(new MetadataTargetMutableCore(currentMt));
+                    }
                 }
-            }
 
-            if (objTarget.ReportStructures != null)
-            {
-                foreach (IReportStructure currentReportStructure in objTarget.ReportStructures)
+                if (objTarget.ReportStructures != null)
                 {
-                    this._reportStructures.Add(new ReportStructureMutableCore(currentReportStructure));
+                    foreach (IReportStructure currentReportStructure in objTarget.ReportStructures)
+                    {
+                        this._reportStructures.Add(new ReportStructureMutableCore(currentReportStructure));
+                    }
                 }
             }
         }

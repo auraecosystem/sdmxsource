@@ -253,12 +253,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
 
             if (process.Input != null)
             {
-                LOG.Warn("Input items not supported for SDMX V2.0. These items will be discarded");
+                LOG.Debug("Input items not supported for SDMX V2.0. These items will be discarded");
             }
 
             if (process.Output != null)
             {
-                LOG.Warn("Input items not supported for SDMX V2.0. These items will be discarded");
+                LOG.Debug("Input items not supported for SDMX V2.0. These items will be discarded");
             }
 
             if (process.Computation != null)

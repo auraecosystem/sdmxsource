@@ -61,7 +61,7 @@ namespace SdmxCore.Io.Sdmx.Parsers
                     var reader = GetReader(fieldName);
                     if (reader == null)
                     {
-                        _log.Warn("Fusion JSON structure reader, skipping unsupported structure: " + fieldName);
+                        _log.InfoFormat("Fusion JSON structure reader, skipping unsupported structure: {0}", fieldName);
                         jReader.MoveToEndArray();
                         continue;
                     }
@@ -159,7 +159,7 @@ namespace SdmxCore.Io.Sdmx.Parsers
             catch (ArgumentException e)
             {
                 // Unknown class type
-                _log.Warn("Fusion JSON structure reader, unknown structure: " + fieldName);
+                _log.InfoFormat("Fusion JSON structure reader, unknown structure: {0}", fieldName);
             }
 
             return sdmxStructure == null ? null : readers[sdmxStructure];

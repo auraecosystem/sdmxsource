@@ -999,7 +999,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                 throw new ArgumentNullException("restquery");
             }
 
-            _log.Info("Query for maintainables: " + restquery);
+            _log.DebugFormat("Query for maintainables: {0}", restquery);
 
             bool isAllStubs = restquery.StructureQueryMetadata.StructureQueryDetail == StructureQueryDetailEnumType.AllStubs;
             bool isRefStubs = isAllStubs || restquery.StructureQueryMetadata.StructureQueryDetail == StructureQueryDetailEnumType.ReferencedStubs;
@@ -1036,7 +1036,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             }
 
             queryResultMaintainables = resolvedStubs;
-            _log.Info("Returned " + queryResultMaintainables.Count + " results");
+            _log.DebugFormat("Returned {0}", queryResultMaintainables.Count + " results");
 
             IHeader header = null;
             if (this.HeaderRetrievalManager != null)
@@ -1050,34 +1050,34 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             switch (restquery.StructureQueryMetadata.StructureReferenceDetail.EnumType)
             {
                 case StructureReferenceDetailEnumType.None:
-                    _log.Info("Reference detail NONE");
+                    _log.Debug("Reference detail NONE");
                     break;
                 case StructureReferenceDetailEnumType.Parents:
-                    _log.Info("Reference detail PARENTS");
+                    _log.Debug("Reference detail PARENTS");
                     this.ResolveParents(queryResultMaintainables, referencedBeans, isRefStubs);
                     break;
                 case StructureReferenceDetailEnumType.ParentsSiblings:
-                    _log.Info("Reference detail PARENTS_SIBLINGS");
+                    _log.Debug("Reference detail PARENTS_SIBLINGS");
                     this.ResolveParents(queryResultMaintainables, referencedBeans, isRefStubs);
                     this.ResolveChildren(referencedBeans.GetAllMaintainables(), referenceMerge, isRefStubs);
                     referencedBeans.Merge(referenceMerge);
                     break;
                 case StructureReferenceDetailEnumType.Children:
-                    _log.Info("Reference detail CHILDREN");
+                    _log.Debug("Reference detail CHILDREN");
                     this.ResolveChildren(queryResultMaintainables, referencedBeans, isRefStubs);
                     break;
                 case StructureReferenceDetailEnumType.Descendants:
-                    _log.Info("Reference detail DESCENDANTS");
+                    _log.Debug("Reference detail DESCENDANTS");
                     this.ResolveDescendants(queryResultMaintainables, referencedBeans, isRefStubs);
                     break;
                 case StructureReferenceDetailEnumType.All:
-                    _log.Info("Reference detail ALL");
+                    _log.Debug("Reference detail ALL");
                     this.ResolveParents(queryResultMaintainables, referencedBeans, isRefStubs);
                     this.ResolveDescendants(queryResultMaintainables, referenceMerge, isRefStubs);
                     referencedBeans.Merge(referenceMerge);
                     break;
                 case StructureReferenceDetailEnumType.Specific:
-                    _log.Info("Reference detail Children");
+                    _log.Debug("Reference detail Children");
                     this.ResolveSpecific(queryResultMaintainables, referencedBeans, restquery.StructureQueryMetadata.SpecificStructureReference, isRefStubs);
                     break;
             }
@@ -1104,7 +1104,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                 referencedBeans.AddIdentifiables(stubSet);
             }
 
-            _log.Info("Result Size : " + referencedBeans.GetAllMaintainables().Count);
+            _log.DebugFormat("Result Size : {0}", referencedBeans.GetAllMaintainables().Count);
             return referencedBeans;
         }
 
@@ -1600,7 +1600,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <exception cref="SdmxNotImplementedException">Cannot resolve children because CrossReferenceRetrievalManager is not set</exception>
         private void ResolveChildren(IEnumerable<IMaintainableObject> resolveFor, ISdmxObjects referencedBeans, bool returnStub)
         {
-            _log.Info("Resolving Child Structures");
+            _log.Debug("Resolving Child Structures");
             if (this._crossReferenceRetrievalManager == null)
             {
                 throw new SdmxNotImplementedException("Cannot resolve children because CrossReferenceRetrievalManager is not set");
@@ -1608,11 +1608,11 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
 
             foreach (var currentMaintainable in resolveFor)
             {
-                _log.Debug("Resolving Children of " + currentMaintainable.Urn);
+                _log.DebugFormat("Resolving Children of {0}", currentMaintainable.Urn);
                 referencedBeans.AddIdentifiables(this._crossReferenceRetrievalManager.GetCrossReferencedStructures(currentMaintainable, returnStub));
             }
 
-            _log.Info(referencedBeans.GetAllMaintainables().Count + " children found");
+            _log.DebugFormat("{0} children found", referencedBeans.GetAllMaintainables().Count);
         }
 
         /// <summary>
@@ -1641,7 +1641,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                 }
             }
 
-            _log.Info(referencedBeans.GetAllMaintainables().Count + " descendants found");
+            _log.DebugFormat("{0}  descendants found", referencedBeans.GetAllMaintainables().Count );
         }
 
         /// <summary>
@@ -1654,10 +1654,10 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <exception cref="SdmxNotImplementedException">Resolve parents not supported</exception>
         private void ResolveParents<T>(IEnumerable<T> resolveFor, ISdmxObjects referencedBeans, bool returnStub) where T : IMaintainableObject
         {
-            _log.Info("Resolving Parents Structures");
+            _log.Debug("Resolving Parents Structures");
             foreach (T currentMaintainable in resolveFor)
             {
-                _log.Debug("Resolving Parents of " + currentMaintainable.Urn);
+                _log.DebugFormat("Resolving Parents of {0}", currentMaintainable.Urn);
                 if (this._crossReferencingRetrievalManager == null)
                 {
                     throw new SdmxNotImplementedException("Resolve parents not supported");
@@ -1666,7 +1666,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                 referencedBeans.AddIdentifiables(this._crossReferencingRetrievalManager.GetCrossReferencingStructures(currentMaintainable, returnStub));
             }
 
-            _log.Info(referencedBeans.GetAllMaintainables().Count + " parents found");
+            _log.DebugFormat("{0}  parents found", referencedBeans.GetAllMaintainables().Count );
         }
 
         /// <summary>
@@ -1707,10 +1707,10 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <param name="returnStub">If true then a stub object will be returned</param>
         private void ResolveSpecific<T>(ISet<T> resolveFor, ISdmxObjects referencedBeans, SdmxStructureType specificType, bool returnStub) where T : IMaintainableObject
         {
-            _log.Info("Resolving Child Structures");
+            _log.Debug("Resolving Child Structures");
             foreach (T currentMaintainable in resolveFor)
             {
-                _log.Debug("Resolving Children of " + currentMaintainable.Urn);
+                _log.DebugFormat("Resolving Children of {0}", currentMaintainable.Urn);
                 referencedBeans.AddIdentifiables(this._crossReferenceRetrievalManager.GetCrossReferencedStructures(currentMaintainable, returnStub, specificType));
                 if (this._crossReferencingRetrievalManager != null)
                 {
@@ -1718,7 +1718,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                 }
             }
 
-            _log.Info(referencedBeans.GetAllMaintainables().Count + " children found");
+            _log.DebugFormat("{0} children found", referencedBeans.GetAllMaintainables().Count);
         }
     }
 }

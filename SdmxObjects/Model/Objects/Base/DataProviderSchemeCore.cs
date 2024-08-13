@@ -75,7 +75,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             if (LOG.IsDebugEnabled)
             {
-                LOG.Debug("IDataProviderScheme Built " + base.Urn);
+                LOG.DebugFormat("IDataProviderScheme Built {0}", base.Urn);
             }
         }
 
@@ -103,7 +103,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             if (LOG.IsDebugEnabled)
             {
-                LOG.Debug("IDataProviderScheme Built " + this.Urn);
+                LOG.DebugFormat("IDataProviderScheme Built {0}", this.Urn);
             }
         }
 
@@ -161,7 +161,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             if (LOG.IsDebugEnabled)
             {
-                LOG.Debug("IDataProviderScheme Built " + this.Urn);
+                LOG.DebugFormat("IDataProviderScheme Built {0}", this.Urn);
             }
         }
 

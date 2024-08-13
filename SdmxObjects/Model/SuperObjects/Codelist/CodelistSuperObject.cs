@@ -89,9 +89,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
                 {
                     if (!ObjectUtil.ValidString(currentCode.ParentCode))
                     {
-                        _log.Debug("Create Top Level Code Super Bean: " + currentCode.Id);
+                        _log.DebugFormat("Create Top Level Code Super Bean: {0}", currentCode.Id);
                         var code = new CodeSuperObject(this, currentCode, codeChildMap, null);
-                        _log.Debug("Create Top Level Code Super Bean Created: " + currentCode.Id);
+                        _log.DebugFormat("Create Top Level Code Super Bean Created: {0}", currentCode.Id);
                         this.Codes.Add(code);
                     }
                 }

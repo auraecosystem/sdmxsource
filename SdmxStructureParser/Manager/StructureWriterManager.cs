@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="StructureWriterManager.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -96,7 +96,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             IStructureFormat outputFormat, 
             Stream outputStream)
         {
-            _log.Debug("Write Structure '" + sdmxObject + "' as " + outputFormat);
+            _log.DebugFormat("Write Structure '{0}' as {1}", sdmxObject, outputFormat);
             using (var structureWritingEngine = this.GetStructureWritingEngine(outputFormat, outputStream))
             {
                 structureWritingEngine.WriteStructure(sdmxObject);
@@ -121,7 +121,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// </param>
         public void WriteStructures(ISdmxObjects sdmxObjects, IStructureFormat outputFormat, Stream outputStream)
         {
-            _log.Debug("Write Structures as " + outputFormat);
+            _log.DebugFormat("Write Structures as {0}", outputFormat);
             this.GetStructureWritingEngine(outputFormat, outputStream).WriteStructures(sdmxObjects);
         }
 

@@ -160,7 +160,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                         }
                         catch (SdmxReferenceException th)
                         {
-                            this._log.Error(th.Message, th);
+                            this._log.Debug(th.Message, th);
                         }
                     }
 
@@ -239,7 +239,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
 
             if (structRetrievalManager != null)
             {
-                this._log.Info("IdentifiableBean '" + crossReference + "' not found locally, check IdentifiableRetrievalManager");
+                this._log.DebugFormat("IdentifiableBean '{0}' not found locally, check IdentifiableRetrievalManager",  crossReference );
                 identifiableBean = structRetrievalManager.GetIdentifiableObject(crossReference);
             }
 
@@ -621,7 +621,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
             IIdentifiableRetrievalManager retrievalManager, 
             IDictionary<IIdentifiableObject, ISet<ICrossReference>> populateMap)
         {
-            this._log.Info("Resolve References, bean retrieval manager: " + retrievalManager);
+            this._log.DebugFormat("Resolve References, bean retrieval manager: {0}", retrievalManager);
 
             this.ResetMaps();
             this._resolveAgencies = resolveAgencies;
@@ -637,8 +637,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
             int currentLevel = 1;
             do
             {
-                this._log.Debug("numberBeansLast= " + numberBeansLast);
-                this._log.Debug("numberReferencesLast= " + numberReferencesLast);
+                this._log.DebugFormat("numberBeansLast= {0}", numberBeansLast);
+                this._log.DebugFormat("numberReferencesLast= {0}", numberReferencesLast);
 
                 numberBeansLast = numberBeansCurrent;
                 numberReferencesLast = numberReferencesCurrent;
@@ -656,12 +656,12 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                     }
                 }
 
-                this._log.Debug("numberBeansLast= " + numberBeansLast);
-                this._log.Debug("numberReferencesLast= " + numberReferencesLast);
-                this._log.Debug("numberBeansCurrent= " + numberBeansCurrent);
-                this._log.Debug("numberReferencesCurrent= " + numberReferencesCurrent);
-                this._log.Debug("currentLevel= " + currentLevel);
-                this._log.Debug("numberLevelsDeep= " + numberLevelsDeep);
+                this._log.DebugFormat("numberBeansLast= {0}", numberBeansLast);
+                this._log.DebugFormat("numberReferencesLast= {0}", numberReferencesLast);
+                this._log.DebugFormat("numberBeansCurrent= {0}", numberBeansCurrent);
+                this._log.DebugFormat("numberReferencesCurrent= {0}", numberReferencesCurrent);
+                this._log.DebugFormat("currentLevel= {0}", currentLevel);
+                this._log.DebugFormat("numberLevelsDeep= {0}", numberLevelsDeep);
 
                 if (currentLevel == numberLevelsDeep)
                 {
@@ -688,7 +688,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
             IIdentifiableRetrievalManager retrievalManager, 
             IDictionary<IIdentifiableObject, ISet<ICrossReference>> populateMissingMap)
         {
-            this._log.Info("Resolve References, bean retrieval manager: " + retrievalManager);
+            this._log.DebugFormat("Resolve References, bean retrieval manager: {0}", retrievalManager);
 
             /* foreach */
             foreach (IAgency currentAgency in sdmxObjects.Agencies)
@@ -723,7 +723,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
             /* foreach */
             foreach (IMaintainableObject currentMaintainable in loopSet)
             {
-                this._log.Debug("Resolving References For : " + currentMaintainable.Urn);
+                this._log.DebugFormat("Resolving References For : {0}", currentMaintainable.Urn);
                 ISet<ICrossReference> crossReferences0;
                 if (this._maintainableCrossReferenceRetrieverEngine != null)
                 {
@@ -734,7 +734,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                     crossReferences0 = currentMaintainable.CrossReferences;
                 }
 
-                this._log.Debug("Number of References : " + crossReferences0.Count);
+                this._log.DebugFormat("Number of References : {0}", crossReferences0.Count);
                 int i = 0;
 
                 /* foreach */
@@ -743,7 +743,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                     i++;
                     if (this._log.IsDebugEnabled)
                     {
-                        this._log.Debug("Resolving Reference " + i + ": " + crossReference + " - referenced from -" + crossReference.ReferencedFrom.StructureType);
+                        this._log.DebugFormat("Resolving Reference {0}", i + ": " + crossReference + " - referenced from -" + crossReference.ReferencedFrom.StructureType);
                     }
 
                     try

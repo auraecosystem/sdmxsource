@@ -98,7 +98,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             header.ID = "IDREF" + refNumber;
             refNumber++;
             header.Test = false;
-            log.Debug("Value for the datetime : " + DateTime.Now);
+            log.DebugFormat("Value for the datetime : {0}", DateTime.Now);
             header.Prepared = DateTime.Now;
             var sender = new SenderType();
             header.Sender = sender;

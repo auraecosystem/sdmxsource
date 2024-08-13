@@ -124,7 +124,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
 
             if (_log.IsDebugEnabled)
             {
-                _log.Debug("IStructureSetObject Built " + this.Urn);
+                _log.DebugFormat("IStructureSetObject Built {0}", this.Urn);
             }
         }
 
@@ -173,7 +173,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
 
             if (_log.IsDebugEnabled)
             {
-                _log.Debug("IStructureSetObject Built " + this.Urn);
+                _log.DebugFormat("IStructureSetObject Built {0}", this.Urn);
             }
         }
 
@@ -268,7 +268,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
 
             if (_log.IsDebugEnabled)
             {
-                _log.Debug("IStructureSetObject Built " + this.Urn);
+                _log.DebugFormat("IStructureSetObject Built {0}", this.Urn);
             }
         }
 
