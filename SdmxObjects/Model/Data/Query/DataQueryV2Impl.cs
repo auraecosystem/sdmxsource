@@ -32,12 +32,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 {
     using System;
     using System.Collections.Generic;
+    using System.Linq;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
+    using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Util.Extension;
     using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
@@ -84,5 +90,36 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         protected override void HandleQueryDimensionNotFound(int dimsFound)
         {
         }
+
+        /// <summary>
+        /// <inheritdoc/>
+        /// </summary>
+        public override void SetStructureReferences()
+        {
+            var dataQueryV2 = _dataQuery as IRestDataQueryV2;
+            if (dataQueryV2 != null)
+            {
+                if (!dataQueryV2.HasGenericElement)
+                {
+                    base.SetStructureReferences();
+                }
+                else
+                {
+                    ISet<IDataflowObject> dataflows = new HashSet<IDataflowObject>();
+                    foreach (var structRef in dataQueryV2.StructureReferences)
+                    {
+                        IStructureReference queryReferenceBean = structRef.ChangeStarsToNull();
+                        dataflows.AddAll(_retrievalManager.GetMaintainableObjects<IDataflowObject>(queryReferenceBean, dataQueryV2.QueryMetadata));
+                    }
+
+                    dataQueryV2.ResetReferencesTo(dataflows.Select(x => x.AsReference).ToList());
+                }
+            }
+        }
+
+        /// <summary>
+        /// <inheritdoc/>
+        /// </summary>
+        public override List<IStructureReference> StructureReferences => DataQuery.StructureReferences.ToList();
     }
 }

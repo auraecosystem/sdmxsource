@@ -818,6 +818,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
+        /// <inheritdoc/>
+        /// </summary>
+        public List<IStructureReference> StructureReferences => new List<IStructureReference> { this.Dataflow.AsReference};
+
+        /// <summary>
         ///     Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
         /// </summary>
         public void Dispose()

@@ -75,12 +75,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// <summary>
         /// The rest data query.
         /// </summary>
-        private readonly IRestDataQuery _dataQuery;
+        protected readonly IRestDataQuery _dataQuery;
 
         /// <summary>
         /// The retrieval manager.
         /// </summary>
-        private readonly ISdmxObjectRetrievalManager _retrievalManager;
+        protected readonly ISdmxObjectRetrievalManager _retrievalManager;
 
         /// <summary>
         /// The apply contentConstraints flag.
@@ -91,11 +91,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// The apply wildcard flag.
         /// </summary>
         private readonly bool _applyWildcardValues;
-
-        /// <summary>
-        /// A flag to use in <see cref="SetStructureReferences"/>
-        /// </summary>
-        private bool _structureAlreadySet;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="DataQueryImpl" /> class.
@@ -154,7 +149,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             }
 
             SetStructureReferences();
-            this._structureAlreadySet = true;
+
         }
 
         /// <summary>Gets or sets a value indicating whether [include history].</summary>
@@ -506,16 +501,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         public virtual IList<ICommonTimePeriodFilter> TimeFilters => this._timeFilters;
 
         /// <summary>
+        /// <inheritdoc/>
+        /// </summary>
+        public virtual List<IStructureReference> StructureReferences => new List<IStructureReference> { this.Dataflow.AsReference};
+
+        /// <summary>
         /// Builds the query info based on a different <see cref="IRestDataQuery.FlowRef"/>.
         /// </summary>
-        public void SetStructureReferences()
+        public virtual void SetStructureReferences()
         {
-            // FIXME the following will request the same DSD and Dataflow everytime we call MoveNext()
-            // a constructor is using this method for the initial dataQuery.FlowRef,
-            // so avoid rebuilding during iterations.
-            if (this._structureAlreadySet)
+            if(this.Dataflow != null && this.Dataflow.AsReference.Equals(this._dataQuery.FlowRef))
             {
-                this._structureAlreadySet = false;
+                //the objects have already been resolved
                 return;
             }
 

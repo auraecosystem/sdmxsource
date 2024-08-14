@@ -33,6 +33,8 @@ using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 using Org.Sdmxsource.Sdmx.Api.Model.Query;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.Util.Extension;
 using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 using Org.Sdmxsource.Util;
 
@@ -383,5 +385,33 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 Measures = Measures.ParseString(value);
             }
         }
+
+        /// <summary>
+        /// <inheritdoc/>
+        /// </summary>
+        /// <param name="structureReferences"></param>
+
+        public void ResetReferencesTo(List<IStructureReference> structureReferences)
+        {
+            //we need to clear first for the generic request using '*'
+            this._structureReferences.Clear();
+            this._structureReferences.AddAll(structureReferences);
+        }
+
+        /// <summary>
+        /// <inheritdoc/>
+        /// </summary>
+        public bool HasGenericElement
+        {
+            get
+            {
+                return this._structureReferences.First().IsGeneric();
+            }
+        }
+
+        /// <summary>
+        /// <inheritdoc/>
+        /// </summary>
+        public IList<IStructureReference> StructureReferences => this._structureReferences;
     }
 }

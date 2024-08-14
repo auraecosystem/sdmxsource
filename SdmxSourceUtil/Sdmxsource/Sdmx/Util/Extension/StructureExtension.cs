@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="StructureExtension.cs" company="EUROSTAT">
 //   Date Created : 2013-07-22
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -72,6 +72,29 @@ namespace Org.Sdmxsource.Sdmx.Util.Extension
             }
 
             return reference;
+        }
+
+
+        /// <summary>
+        /// Checks if structure has '*' or null as identifiers
+        /// </summary>
+        /// <param name="reference"></param>
+        /// <returns></returns>
+        public static bool IsGeneric(this IStructureReference reference)
+        {
+            if (SdmxConstants.RestWildcard.Equals(reference.AgencyId)
+                || SdmxConstants.RestWildcard.Equals(reference.MaintainableId)
+                || SdmxConstants.RestWildcard.Equals(reference.Version)
+                //might have been already nullified by the above method
+                || reference.AgencyId == null
+                || reference.MaintainableId == null
+                || reference.Version == null
+                )
+            {
+                return true;
+            }
+
+            return false;
         }
 
         /// <summary>
