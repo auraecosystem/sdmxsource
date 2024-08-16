@@ -53,6 +53,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist
         new bool Partial { get; }
 
         /// <summary>
+        ///  return true if this codelist contains geographical information
+        ///  <see cref="IGeoGridCodelistObject"/> <seealso cref="IGeographicCodelistObject"/>
+        /// </summary>
+        bool IsGeoCodelist { get; }
+
+        /// <summary>
         ///     Gets the code with the given id, returns null if there is no code with the id provided
         /// </summary>
         /// <param name="id">

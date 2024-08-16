@@ -129,6 +129,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 
         public string GeoCell => _geoCell;
         public string ParentCode => _parentCode;
+        
+        /// <inheritdoc/>
+        public string ItemValue => _geoCell;
 
         [JsonIgnore]
         public IList<IGeoGridCode> Items

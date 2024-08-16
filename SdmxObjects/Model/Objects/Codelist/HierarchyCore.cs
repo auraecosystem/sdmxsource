@@ -301,6 +301,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
         }
 
+        /// <inheritdoc/>
+        public string ItemValue => null;
+
         /// <summary>
         ///     The deep equals.
         /// </summary>

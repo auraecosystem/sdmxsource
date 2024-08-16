@@ -102,6 +102,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
         }
+
+        /// <inheritdoc/>
+        public string ItemValue => null;
+
         /// <summary>
         /// Deep Equals
         /// </summary>
