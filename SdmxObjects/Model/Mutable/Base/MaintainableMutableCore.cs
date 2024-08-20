@@ -293,7 +293,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                     value = "1.0";
                 }
 
-                if (!VersionableUtil.ValidVersion(value))
+                if (!VersionableUtil.ValidVersion(value) || WildcardHelper.ContainsWildcards(value))
                 {
                     throw new ArgumentException("Version invalid : " + value);
                 }

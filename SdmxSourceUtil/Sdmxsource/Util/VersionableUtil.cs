@@ -41,7 +41,8 @@ namespace Org.Sdmxsource.Util
     {
         //semantic version taken from https://sdmx.org/wp-content/uploads/SDMX_3-0-0_SECTION_6_FINAL-1_0.pdf "ANNEX Semantic Versioning" section. Also is the same at https://semver.org/
         //note that json schema regex is different however https://github.com/sdmx-twg/sdmx-json/blob/master/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json#L1837
-        private static readonly Regex _semanticVersionRegex = new Regex("^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$");
+        //private static readonly Regex _semanticVersionRegex = new Regex("^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$");
+        private static readonly Regex _semanticVersionRegex = new Regex(@"^(\+|~(\.0){0,2}|\*(\.0){0,2}|(0|[1-9]\d*)(\.(0|[1-9]\d*))?|(0|[1-9]\d*)(\.(0|[1-9]\d*)){2}(-(([A-Za-z-][A-Za-z0-9-]*)|([A-Za-z0-9-]+[A-Za-z-][A-Za-z0-9-]*)|(0|[1-9][0-9]*))(\.(([A-Za-z-][A-Za-z0-9-]*)|([A-Za-z0-9-]+[A-Za-z-][A-Za-z0-9-]*)|(0|[1-9][0-9]*)))*)?|\+\.0\.0|[1-9]\d*(\.\+\.0|\+(\.(0|[1-9]\d*)){2}|\.(0|[1-9]\d*)(\.\+|\+\.(0|[1-9]\d*)|\.(0|[1-9]\d*)\+))|(0|[1-9]\d*)((\*|~)(\.(0|[1-9]\d*)){1,2}|\.(\*|~)(\.0)?|\.(0|[1-9]\d*)((\*|~)(\.(0|[1-9]\d*))?|\.(0|[1-9]\d*)?(\*|~))))$");
 
         /// <summary>
         ///     The version regex matching.
@@ -56,8 +57,11 @@ namespace Org.Sdmxsource.Util
         /// <summary>
         ///     The version regex matching for wildcards.
         /// </summary>
-        private static readonly Regex _wildcardVersionRegex = new Regex("(^(0|[1-9]\\d*)\\+\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$)|(^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\+\\.(0|[1-9]\\d*)$)|(^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\+$)", RegexOptions.Compiled);
-
+        private static readonly Regex _wildcardVersion = new Regex(
+                                        "(^(0|[1-9]\\d*)[+~*]\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$)|" +
+                                        "(^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)[+~*]\\.(0|[1-9]\\d*)$)|" +
+                                        "(^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)[+~*]$)",
+                                        RegexOptions.Compiled);
 
         private static readonly string _draftVersionFormat = "{0}-draft";
 
@@ -154,11 +158,11 @@ namespace Org.Sdmxsource.Util
 
         public static bool IsMatch(string firstVersion, string secondVersion)
         {
-            if(_wildcardVersionRegex.IsMatch(firstVersion))
+            if(_wildcardVersion.IsMatch(firstVersion))
             {
                 return HandleWildcardVersion(firstVersion,secondVersion);
             }
-            else if (_wildcardVersionRegex.IsMatch(secondVersion))
+            else if (_wildcardVersion.IsMatch(secondVersion))
             {
                 return HandleWildcardVersion(secondVersion, firstVersion);
             }
@@ -170,7 +174,7 @@ namespace Org.Sdmxsource.Util
 
         private static bool HandleWildcardVersion(string wildcardVersion, string versionToMatchString)
         {
-            var lowerVersion = new Version(wildcardVersion.Replace("+",string.Empty));
+            var lowerVersion = new Version(WildcardHelper.ReplaceWildcards(wildcardVersion));
             var upperVersion = new Version(9,9,9);
             var versionElements = wildcardVersion.Split('.');
             var majorVersion = versionElements[0];
@@ -180,17 +184,17 @@ namespace Org.Sdmxsource.Util
             {
                 patchVersion = versionElements[2];
             }
-            if (patchVersion.Contains("+"))
+            if (WildcardHelper.ContainsWildcards(patchVersion))
             {
                 patchVersion = "0";
                 minorVersion = (int.Parse(minorVersion) + 1).ToString();
             }
-            if (minorVersion.Contains("+"))
+            if (WildcardHelper.ContainsWildcards(minorVersion))
             {
                 minorVersion = "0";
                 majorVersion = (int.Parse(majorVersion) + 1).ToString();
             }
-            if (!majorVersion.Contains("+"))
+            if (!WildcardHelper.ContainsWildcards(majorVersion))
             {
                 upperVersion = new Version(int.Parse(majorVersion), int.Parse(minorVersion), int.Parse(patchVersion));
             }
@@ -199,14 +203,25 @@ namespace Org.Sdmxsource.Util
                 upperVersion = new Version(9, 9, 9);
             }
             var versionToMatch = new Version(0, 0, 0);
-            if (string.IsNullOrEmpty(versionToMatchString)) 
+            if (string.IsNullOrEmpty(versionToMatchString))
             {
-                 versionToMatch = new Version(0, 0, 0);
+                versionToMatch = new Version(0, 0, 0);
             }
             else if (_semanticVersionRegex.IsMatch(versionToMatchString))
             {
-                var matches = _semanticVersionRegex.Match(versionToMatchString);
-                versionToMatch = new Version(int.Parse(matches.Groups[1].Value), int.Parse(matches.Groups[2].Value), int.Parse(matches.Groups[3].Value));
+                var versionUnstableElements = versionToMatchString.Split('-');
+                // + should remove unstable versions
+                if (versionUnstableElements.Length > 1 && WildcardHelper.ContainsPlus(wildcardVersion))
+                {
+                    return false;
+                }
+                else
+                {
+                    var stableVersion = versionUnstableElements[0];
+                    var matches = _semanticVersionRegex.Match(stableVersion);
+                    versionToMatch = new Version(matches.Value);
+                    //versionToMatch = new Version(int.Parse(matches.Groups[1].Value), int.Parse(matches.Groups[2].Value), int.Parse(matches.Groups[3].Value));
+                }
             }
             else
             {
@@ -342,7 +357,7 @@ namespace Org.Sdmxsource.Util
             }
 
             
-            if (_wildcardVersionRegex.IsMatch(version))
+            if (_wildcardVersion.IsMatch(version))
             {
                 return true;
             }
