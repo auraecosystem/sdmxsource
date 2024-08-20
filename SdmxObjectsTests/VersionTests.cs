@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using NUnit.Framework;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -24,10 +25,25 @@ using Org.Sdmxsource.Util;
 
 namespace SdmxObjectsTests
 {
+    //you can find more details about the documentation at https://github.com/sdmx-twg/sdmx-rest/blob/v2.1.0/doc/querying_versions.md
     [TestFixture]
     public class VersionTests
     {
-        [TestCase("1.0.0-beta+exp.sha.5114f85")]
+
+        [TestCase("1.0.0-alpha.1")]
+        [TestCase("1~.2.0")]
+        [TestCase("1.2.1*")]
+        [TestCase("1.2~")]
+        [TestCase("1.2.1~")]
+        public void TestVersion(string input)
+        {
+            string regexPattern = @"^(\+|~(\.0){0,2}|\*(\.0){0,2}|(0|[1-9]\d*)(\.(0|[1-9]\d*))?|(0|[1-9]\d*)(\.(0|[1-9]\d*)){2}(-(([A-Za-z-][A-Za-z0-9-]*)|([A-Za-z0-9-]+[A-Za-z-][A-Za-z0-9-]*)|(0|[1-9][0-9]*))(\.(([A-Za-z-][A-Za-z0-9-]*)|([A-Za-z0-9-]+[A-Za-z-][A-Za-z0-9-]*)|(0|[1-9][0-9]*)))*)?|\+\.0\.0|[1-9]\d*(\.\+\.0|\+(\.(0|[1-9]\d*)){2}|\.(0|[1-9]\d*)(\.\+|\+\.(0|[1-9]\d*)|\.(0|[1-9]\d*)\+))|(0|[1-9]\d*)((\*|~)(\.(0|[1-9]\d*)){1,2}|\.(\*|~)(\.0)?|\.(0|[1-9]\d*)((\*|~)(\.(0|[1-9]\d*))?|\.(0|[1-9]\d*)?(\*|~))))$";
+
+            bool isMatch = Regex.IsMatch(input, regexPattern);
+
+            Assert.IsTrue(isMatch);
+        }
+        [TestCase("1.0.0-beta")]
         public void CheckSettingSemanticVersioning(string version)
         {
             IMaintainableObject[] maintainables = GetSdmxObjects().ToArray();
@@ -68,7 +84,7 @@ namespace SdmxObjectsTests
 
         [Test]
         [TestCase("2.4.0-draft", TertiaryBoolEnumType.True)]
-        [TestCase("1.0.0-beta+exp.sha.5114f85", TertiaryBoolEnumType.True)]
+        [TestCase("1.0.0-alpha.1", TertiaryBoolEnumType.True)]
         public void CreateObjectWithInvalidSetFinalFlag(string version, TertiaryBoolEnumType configuredFinalFlag)
         {
             IDataStructureMutableObject dsd = SampleObjectsBuilder.BuildDataStructureMutableObject();
@@ -78,7 +94,7 @@ namespace SdmxObjectsTests
             Assert.Throws<SdmxSemmanticException>(() => { var immutable = dsd.ImmutableInstance; });
         }
 
-        [TestCase("1.0.0-beta+exp.sha.5114f85")]
+        [TestCase("1.0.0-alpha.1")]
         [TestCase("2.4.0")]
         public void CreateObjectWithSemanticVersioning(string version)
         {
@@ -88,7 +104,7 @@ namespace SdmxObjectsTests
             Assert.That(dsd.Version, Is.EqualTo(version));
         }
 
-        [TestCase("1.0.0-beta+exp.sha.5114f85")]
+        [TestCase("1.0.0-alpha.1")]
         [TestCase("2+.4.0")]
         public void CreateStructureRefereceWithSemanticVersion(string version)
         {
@@ -99,6 +115,8 @@ namespace SdmxObjectsTests
         [TestCase("2+.4.0")]
         [TestCase("2.4+.0")]
         [TestCase("2.4.0+")]
+        [TestCase("2~.4.0")]
+        [TestCase("2*.4.0")]
         public void TestWildcardVersions(string version)
         {
             var structureReference = new StructureReferenceImpl("test", "id", version, SdmxStructureEnumType.ActualConstraint);
@@ -112,7 +130,7 @@ namespace SdmxObjectsTests
         [TestCase("1.0.0","1.0.0",true)]
         [TestCase("1.0.0", "1.1.0", false)]
         //>=2.4.0 and <3.0.0 or >=2.4.0-draft and <3.0.0-draft
-        [TestCase("2.4+.0", "2.6.0-draft",true)]
+        [TestCase("2.4+.0", "2.6.0-draft",false)]
         [TestCase("2.4+.0", "3.1.0-draft", false)]
         //>=2.4.0 and <3.0.0
         [TestCase("2.4+.0","2.7.3",true)]
@@ -125,7 +143,7 @@ namespace SdmxObjectsTests
         [TestCase("2+.4.0", "1.1.1", false)]
         
         //test more complex semantic version
-        [TestCase("1.0.0+","1.0.0-beta+exp.sha.5114f85",true)]
+        [TestCase("1.0.0+","1.0.0-alpha.1",false)]
         public void TestMatchVersions(string wildcardVersion,string matchingVersion,bool isMatch)
         {
             Assert.AreEqual(VersionableUtil.IsMatch(wildcardVersion, matchingVersion), isMatch);
@@ -135,7 +153,7 @@ namespace SdmxObjectsTests
         [TestCase("1.0.0", "1.0.0", true)]
         [TestCase("1.0.0", "1.1.0", false)]
         //>=2.4.0 and <3.0.0 or >=2.4.0-draft and <3.0.0-draft
-        [TestCase("2.4+.0", "2.6.0-draft", true)]
+        [TestCase("2.4+.0", "2.6.0-draft", false)]
         [TestCase("2.4+.0", "3.1.0-draft", false)]
         //>=2.4.0 and <3.0.0
         [TestCase("2.4+.0", "2.7.3", true)]
@@ -143,12 +161,29 @@ namespace SdmxObjectsTests
         //>=2.4.0 and <2.5.0
         [TestCase("2.4.0+", "2.4.1", true)]
         [TestCase("2.4.0+", "2.5.1", false)]
-        //>=2.4.0
+
+        //>=2.4.0 latest stable (semantic) version
         [TestCase("2+.4.0", "3.1.1", true)]
         [TestCase("2+.4.0", "1.1.1", false)]
+        [TestCase("2+.4.0", "3.1.1-ext", false)]
+
+        //>=2.4.0 latest possibly unstable version
+        [TestCase("2~.4.0", "3.1.1", true)]
+        [TestCase("2~.4.0", "3.1.1-ext", true)]
+        [TestCase("2~.4.0", "1.1.1", false)]
+
+        //>=2.4.0 all versions
+        [TestCase("2*.4.0", "3.1.1", true)]
+        [TestCase("2*.4.0", "3.1.1-ext", true)]
+        [TestCase("2*.4.0", "1.1.1", false)]
+
+        //test all versions
+        [TestCase("~", "3.1", true)]
+        [TestCase("*", "1.1.1-ext", true)]
+        [TestCase("+", "1", true)]
 
         //test more complex semantic version
-        [TestCase("1.0.0+", "1.0.0-beta+exp.sha.5114f85", true)]
+        [TestCase("1.0.0+", "1.0.0-alpha.1", false)]
         public void TestStructureReferenceUsesMatchVersions(string wildcardVersion, string matchingVersion, bool isMatch)
         {
             IDataStructureMutableObject dsd = SampleObjectsBuilder.BuildDataStructureMutableObject();
@@ -239,16 +274,6 @@ namespace SdmxObjectsTests
                         WildCard = new VersionWildcardCore(VersionQueryTypeEnum.All, VersionPosition.Patch)
                     }
                 },
-                new object[]{"+~", // this should not be accepted
-                    new DummyVersionRequest()
-                    {
-                        Major = null, Minor = null, Patch = null,
-                        SpecifiesVersion = false,
-                        VersionQueryType = VersionQueryTypeEnum.Latest,
-                        Extension = null,
-                        WildCard = null
-                    }
-                },
                 new object[]{"+.4.1-ext", // is that valid?
                     new DummyVersionRequest()
                     {
@@ -268,7 +293,64 @@ namespace SdmxObjectsTests
                         Extension = "ext",
                         WildCard = new VersionWildcardCore(VersionQueryTypeEnum.LatestStable, VersionPosition.Minor)
                     }
-                }
+                },
+                new object[]{"4.5.6+",
+                    new DummyVersionRequest()
+                    {
+                        Major =4, Minor = 5, Patch = 6,
+                        SpecifiesVersion = true,
+                        VersionQueryType = VersionQueryTypeEnum.LatestStable,
+                        Extension = null,
+                        WildCard = new VersionWildcardCore(VersionQueryTypeEnum.LatestStable,VersionPosition.Patch)
+                    }
+                },
+                //X.~.0 This matches the latest available version of an artefact in form of X.y.z or X.y.z-ext. It is equivalent to querying for:X.0~.0
+                new object[]{"3.~.0",
+                    new DummyVersionRequest()
+                    {
+                        Major =3, Minor = null, Patch = 0,
+                        SpecifiesVersion = true,
+                        VersionQueryType = VersionQueryTypeEnum.Latest,
+                        Extension = null,
+                        WildCard = new VersionWildcardCore(VersionQueryTypeEnum.Latest,VersionPosition.Minor)
+                    }
+                },
+                //X~.Y.Z This matches the latest available version of an artefact in form of x.y.z or x.y.z-ext where x.y.z >= X.Y.Z.
+                new object[]{"1~.2.3",
+                    new DummyVersionRequest()
+                    {
+                        Major =1, Minor = 2, Patch = 3,
+                        SpecifiesVersion = true,
+                        VersionQueryType = VersionQueryTypeEnum.Latest,
+                        Extension = null,
+                        WildCard = new VersionWildcardCore(VersionQueryTypeEnum.Latest,VersionPosition.Major)
+                    }
+                },
+
+                //X*.Y.Z This matches all versions of an artefact in form of x.y.z or x.y.z-ext where x.y.z >= X.Y.Z.
+                new object[]{"1*.2.3",
+                    new DummyVersionRequest()
+                    {
+                        Major =1, Minor = 2, Patch = 3,
+                        SpecifiesVersion = true,
+                        VersionQueryType = VersionQueryTypeEnum.All,
+                        Extension = null,
+                        WildCard = new VersionWildcardCore(VersionQueryTypeEnum.All,VersionPosition.Major)
+                    }
+                },
+
+                //X.*.0 This matches all versions of an artefact in form of X.y.z or X.y.z-ext. It is equivalent to querying for
+                new object[]{"1.*.0",
+                    new DummyVersionRequest()
+                    {
+                        Major =1, Minor = null, Patch = 0,
+                        SpecifiesVersion = true,
+                        VersionQueryType = VersionQueryTypeEnum.All,
+                        Extension = null,
+                        WildCard = new VersionWildcardCore(VersionQueryTypeEnum.All,VersionPosition.Minor)
+                    }
+                },
+
             };
         }
 
