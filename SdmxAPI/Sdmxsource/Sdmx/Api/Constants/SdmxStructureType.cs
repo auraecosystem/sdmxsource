@@ -710,7 +710,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         /// Time Component Map
         /// </summary>
-        TimeComponentMap
+        TimeComponentMap,
+
+        /// <summary>
+        ///    The geo grid code list
+        /// </summary>
+        GeoGridCodeList,
+
+        /// <summary>
+        ///   The geographic code list
+        /// </summary>
+        GeographicCodeList
     }
 
     /// <summary>
@@ -1053,7 +1063,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         "codelist",
                         "Codelist",
                         "Codelist")
-                    },
+                    },                    
                     {
                         SdmxStructureEnumType.Code,
                         new SdmxStructureType(
@@ -1750,7 +1760,26 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                             "structuremapping",
                             "ReportingTaxonomyMap",
                             "ReportingTaxonomy Map")
-                    }
+                    },
+                    {
+                        SdmxStructureEnumType.GeoGridCodeList,
+                        new SdmxStructureType(
+                        SdmxStructureEnumType.GeoGridCodeList,
+                        typeof(IGeoGridCodelistObject),
+                        "codelist",
+                        "Codelist",
+                        "GeoGridCodeList")
+                    },
+                    {
+                        SdmxStructureEnumType.GeographicCodeList,
+                        new SdmxStructureType(
+                        SdmxStructureEnumType.GeographicCodeList,
+                        typeof(IGeographicCodelistObject),
+                        "codelist",
+                        "Codelist",
+                        "GeographicCodeList")
+                    },
+
             };
 
         /// <summary>

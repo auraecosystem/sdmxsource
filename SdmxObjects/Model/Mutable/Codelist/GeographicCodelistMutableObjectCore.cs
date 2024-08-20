@@ -119,12 +119,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
                 return new GeographicCodelistObjectCore(this);
             }
         }
-
-        protected IGeoFeatureSetCodeMutableObject BuildMutableCode(IGeoFeatureSetCode code)
-        {
-            return new GeoFeatureSetCodeMutableCore(code);
-        }
-
+      
         /// <inheritdoc/>
         public IList<ICodelistInheritanceRuleMutableObject> CodelistExtensions => this._codelistExtensions;
 

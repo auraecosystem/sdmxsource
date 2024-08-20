@@ -29,5 +29,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
     /// </summary>
     public interface IItemObject : INameableObject
     {
+        /// <summary>
+        ///   Used to get the geo info of a <c>GeoFeatureSetCode</c> or <c>GeoCode</c>.
+        /// </summary>
+        /// <returns>
+        ///   For geocodes, it returns the geoFeatureSet/geoCell. For other items, null is returned.
+        /// </returns>
+
+        string ItemValue { get; }
     }
 }

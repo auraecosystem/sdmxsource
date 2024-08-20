@@ -27,7 +27,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
 
     using System;
     using System.Collections.Generic;
-
+    using System.Linq;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
@@ -70,6 +70,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         ///     The _codelists.
         /// </summary>
         private readonly ISet<ICodelistMutableObject> _codelists;
+
+        /// <summary>
+        ///    The _geoGridCodelist
+        /// </summary>
+        private readonly ISet<IGeoGridCodelistMutableObject> _geoGridCodelist;
+
+        /// <summary>
+        ///   The _geographicCodelist
+        /// </summary>
+        private readonly ISet<IGeographicCodelistMutableObject> _geographicCodelist;
 
         /// <summary>
         ///     The _concept schemes.
@@ -163,6 +173,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             this._categorisations = new HashSet<ICategorisationMutableObject>();
             this._categorySchemes = new HashSet<ICategorySchemeMutableObject>();
             this._codelists = new HashSet<ICodelistMutableObject>();
+            this._geoGridCodelist = new HashSet<IGeoGridCodelistMutableObject>();
+            this._geographicCodelist = new HashSet<IGeographicCodelistMutableObject>();
             this._conceptSchemes = new HashSet<IConceptSchemeMutableObject>();
             this._contentConstraint = new HashSet<IContentConstraintMutableObject>();
             this._dataflows = new HashSet<IDataflowMutableObject>();
@@ -193,6 +205,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             this._categorisations = new HashSet<ICategorisationMutableObject>();
             this._categorySchemes = new HashSet<ICategorySchemeMutableObject>();
             this._codelists = new HashSet<ICodelistMutableObject>();
+            this._geoGridCodelist = new HashSet<IGeoGridCodelistMutableObject>();
+            this._geographicCodelist = new HashSet<IGeographicCodelistMutableObject>();
             this._conceptSchemes = new HashSet<IConceptSchemeMutableObject>();
             this._contentConstraint = new HashSet<IContentConstraintMutableObject>();
             this._dataflows = new HashSet<IDataflowMutableObject>();
@@ -246,6 +260,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 returnSet.UnionWith(this._categorisations);
                 returnSet.UnionWith(this._categorySchemes);
                 returnSet.UnionWith(this._codelists);
+                returnSet.UnionWith(this._geoGridCodelist);
+                returnSet.UnionWith(this._geographicCodelist);
                 returnSet.UnionWith(this._conceptSchemes);
                 returnSet.UnionWith(this._contentConstraint);
                 returnSet.UnionWith(this._dataflows);
@@ -295,6 +311,29 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 return this._codelists;
             }
         }
+
+        /// <summary>
+        ///     Gets the geoGridcodelists.
+        /// </summary>
+        public ISet<IGeoGridCodelistMutableObject> GeoGridCodelist
+        {
+            get
+            {
+                return this._geoGridCodelist;
+            }
+        }
+
+        /// <summary>
+        ///    Gets the geographicCodelists.
+        /// </summary>
+        public ISet<IGeographicCodelistMutableObject> GeographicCodelist
+        {
+            get
+            {
+                return this._geographicCodelist;
+            }
+        }
+
 
         /// <summary>
         ///     Gets the concept schemes.
@@ -560,6 +599,36 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
+        ///     The add codelist.
+        /// </summary>
+        /// <param name="codelistMutableObject">
+        ///     The agencySchemeMutableObject.
+        /// </param>
+        public void AddGeoGridCodelist(IGeoGridCodelistMutableObject codelistMutableObject)
+        {
+            if (codelistMutableObject != null)
+            {
+                this._geoGridCodelist.Remove(codelistMutableObject);
+                this._geoGridCodelist.Add(codelistMutableObject);
+            }
+        }
+
+        /// <summary>
+        ///     The add codelist.
+        /// </summary>
+        /// <param name="codelistMutableObject">
+        ///     The agencySchemeMutableObject.
+        /// </param>
+        public void AddGeographicCodelist(IGeographicCodelistMutableObject codelistMutableObject)
+        {
+            if (codelistMutableObject != null)
+            {
+                this._geographicCodelist.Remove(codelistMutableObject);
+                this._geographicCodelist.Add(codelistMutableObject);
+            }
+        }
+
+        /// <summary>
         ///     The add concept scheme.
         /// </summary>
         /// <param name="conceptSchemeMutableObject">
@@ -723,6 +792,20 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             if (codelistMutableObject != null)
             {
                 this.AddCodelist(codelistMutableObject);
+                return;
+            }
+
+            var geoGridCodelistMutableObject = identifiableMutableObject as IGeoGridCodelistMutableObject;
+            if (geoGridCodelistMutableObject != null)
+            {
+                this.AddGeoGridCodelist(geoGridCodelistMutableObject);
+                return;
+            }
+
+            var geographicCodelistMutableObject = identifiableMutableObject as IGeographicCodelistMutableObject;
+            if (geographicCodelistMutableObject != null)
+            {
+                this.AddGeographicCodelist(geographicCodelistMutableObject);
                 return;
             }
 
@@ -1010,8 +1093,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                     return new HashSet<IMaintainableMutableObject>(this._categorySchemes);
                 case SdmxStructureEnumType.CodeList:
                     return new HashSet<IMaintainableMutableObject>(this._codelists);
+                case SdmxStructureEnumType.GeographicCodeList:
+                    return new HashSet<IMaintainableMutableObject>(this._geographicCodelist);
+                case SdmxStructureEnumType.GeoGridCodeList:
+                    return new HashSet<IMaintainableMutableObject>(this._geoGridCodelist);
                 case SdmxStructureEnumType.ConceptScheme:
-                    return new HashSet<IMaintainableMutableObject>(this._conceptSchemes);
+                    return new HashSet<IMaintainableMutableObject>(this._conceptSchemes);             
                 case SdmxStructureEnumType.ContentConstraint:
                     return new HashSet<IMaintainableMutableObject>(this._contentConstraint);
                 case SdmxStructureEnumType.Dataflow:

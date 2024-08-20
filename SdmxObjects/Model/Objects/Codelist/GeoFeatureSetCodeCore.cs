@@ -20,8 +20,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 {
     public class GeoFeatureSetCodeCore : ItemCore, IGeoFeatureSetCode
     {
-        private string _geoFeatureSet;
-        private string _urn;
+        private readonly string _geoFeatureSet;       
 
         /// <summary>
         ///     The _code type.
@@ -104,6 +103,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         }
 
         public string GeoFeatureSet => _geoFeatureSet;
+
+        /// <inheritdoc/>
+        public string ItemValue => _geoFeatureSet;
 
         /// <summary>
         ///     Gets the parent code.

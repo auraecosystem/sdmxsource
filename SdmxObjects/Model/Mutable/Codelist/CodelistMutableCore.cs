@@ -105,7 +105,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
             {
                 foreach (ICode code in codelist.Items)
                 {
-                    this.AddItem(new CodeMutableCore(code));
+                    this.AddItem(BuildMutableCode(code));
                 }
             }
 
@@ -182,6 +182,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
 
             return false;
         }
+
+        /// <summary>
+        ///  Build a <see cref="CodeMutableCore"/>
+        /// </summary>
+        /// <param name="code"></param>
+        /// <returns></returns>
+        protected virtual ICodeMutableObject BuildMutableCode(ICode code) => new CodeMutableCore(code);
 
         /// <summary>
         ///     The validate root element.

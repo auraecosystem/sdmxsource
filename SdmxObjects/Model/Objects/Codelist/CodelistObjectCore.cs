@@ -29,7 +29,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
     using System.Linq;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -345,6 +344,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 return base.Urn;
             }
         }
+
+        /// <inheritdoc/> 
+        public bool IsGeoCodelist => false;
 
         /// <inheritdoc/>
         public IList<ICodelistInheritanceRule> CodelistExtensions => new ReadOnlyCollection<ICodelistInheritanceRule>(this._codelistExtensions);

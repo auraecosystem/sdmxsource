@@ -2287,13 +2287,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                         break;
                     }
 
-                //case SdmxStructureEnumType.GeographicCodelist:
-                //    {
-                //        returnSet.AddAll(this._geographicCodelists);
-                //        break;
-                //    }
+                case SdmxStructureEnumType.GeoGridCodeList:
+                    {
+                        returnSet.AddAll(this._geoGridCodelists);
+                        break;
+                    }
 
-
+                case SdmxStructureEnumType.GeographicCodeList:
+                    {
+                        returnSet.AddAll(this._geographicCodelists);
+                        break;
+                    }
                 case SdmxStructureEnumType.ConceptScheme:
                     {
                         returnSet.AddAll(this._conceptSchemes);

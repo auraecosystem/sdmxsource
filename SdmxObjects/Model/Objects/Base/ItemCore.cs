@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     ///     The item core.
     /// </summary>
     [Serializable]
-    public abstract class ItemCore : NameableCore
+    public abstract class ItemCore : NameableCore, IItemObject
     {
         /// <summary>
         ///     Initializes a new instance of the <see cref="ItemCore" /> class.
@@ -196,8 +196,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ////////////BUILD FROM MUTABLE OBJECT                 //////////////////////////////////////////////////
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
-        
 
+        public string ItemValue => null;
 
     }
 }
