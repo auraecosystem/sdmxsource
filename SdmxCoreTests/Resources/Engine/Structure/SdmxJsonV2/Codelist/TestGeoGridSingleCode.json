@@ -1,0 +1,56 @@
+{
+    "meta": {
+        "id": "IREF279301",
+        "test": false,
+        "schema": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+        "prepared": "2024-08-28T09:52:12Z",
+        "contentLanguages": [
+            "en"
+        ],
+        "sender": {
+            "id": "FusionRegistry"
+        }
+    },
+    "data": {
+        "codelists": [
+            {
+                "links": [
+                    {
+                        "rel": "self",
+                        "type": "codelist",
+                        "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                        "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ACY:CL_REF_AREA(1.0)"
+                    }
+                ],
+                "id": "CL_REF_AREA",
+                "name": "TEST",
+                "names": {
+                    "en": "TEST"
+                },
+                "version": "1.0",
+                "agencyID": "ACY",
+                "isExternalReference": false,
+                "gridDefinition": "4326:UL;9.580078,55.103516;1000,1000:W3W",
+                "isPartial": false,
+                "items": [
+                    {
+                        "links": [
+                            {
+                                "rel": "self",
+                                "type": "code",
+                                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                                "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Code=ACY:CL_REF_AREA(1.0).UK"
+                            }
+                        ],
+                        "id": "UK",
+                        "name": "UK-name",
+                        "names": {
+                            "en": "UK-name"
+                        },
+                        "geoCell": "0,1"
+                    }
+                ]
+            }
+        ]
+    }
+}

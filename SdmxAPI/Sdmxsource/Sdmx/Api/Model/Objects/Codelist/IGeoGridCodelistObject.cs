@@ -29,7 +29,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
-    public interface IGeoGridCodelistObject : IItemSchemeObject<IGeoGridCode>
+    public interface IGeoGridCodelistObject : IItemSchemeObject<IGeoGridCode>, ICodelistExtensions
     {
 
         /// <summary>
@@ -68,17 +68,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist
         /// <param name="isKeepSet"></param>
         /// <returns></returns>
         IGeoGridCodelistObject FilterItems(IList<string> filterIds, bool isKeepSet);
-
-        /// <summary>
-        /// Gets the codelist extensions if any.
-        /// allows for the extension of codelists by referencing the codelists to be extended and providing
-        /// inclusion/exclusion rules for selecting the codes to extend.
-        /// The order of these is important as it is indicates the order of precedence of the extended codelists for conflict
-        /// resolution of codes.However, the prefix property can be used to ensure uniqueness of inherited codes in the
-        /// extending codelist, in case conflicting codes must be included.
-        /// Introduced in SDMX 3.0.0
-        /// </summary>
-        IList<ICodelistInheritanceRule> CodelistExtensions { get; }
 
         /// <summary>
         ///  The GridDefinition is a string expression with a defined syntax:
