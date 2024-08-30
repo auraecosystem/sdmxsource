@@ -35,7 +35,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2.Util
     public class SdmxJsonCodelistWriterUtilV2
     {
         //NOTE SDMXSOURCE_SDMXCORE CHANGE: USING EXISTING ICodelistInheritanceRuleObject instead of sdmxcore's ICodelistInheritanceRuleObject
-        public static void WriteInheritence(JsonGenerator jsonGenerator, ICodelistObject cl)
+        public static void WriteInheritence(JsonGenerator jsonGenerator, ICodelistExtensions cl)
         {
             if (ObjectUtil.ValidCollection(cl.CodelistExtensions))
             {

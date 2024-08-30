@@ -50,6 +50,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
     using Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2;
     using log4net;
+    using SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2;
 
     public abstract class AbstractJsonStructureWriterEngine : AbstractStructureWriterEngine, IStructureWriterEngine
     {
@@ -93,21 +94,22 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer
                                 {
                                     ISet<ICodelistObject> standardCodelists = 
                                         new SortedSet<ICodelistObject>(MaintainableSortByIdentifiers<ICodelistObject>.Instance);
+                                    ISet<IGeographicCodelistObject> geographicalCodelists =
+                                        new SortedSet<IGeographicCodelistObject>(MaintainableSortByIdentifiers<IGeographicCodelistObject>.Instance);
+                                    ISet<IGeoGridCodelistObject> geoCodelists =
+                                        new SortedSet<IGeoGridCodelistObject>(MaintainableSortByIdentifiers<IGeoGridCodelistObject>.Instance);
                                     //TODO SDMXCORE GEO
                                     //ISet<IGeographicCodelistObject> geographicalCodelists = new TreeSet<>(MaintainableSortByIdentifiers.INSTANCE);
                                     //ISet<IGeoGridCodelistObject> geoCodelists = new TreeSet<>(MaintainableSortByIdentifiers.INSTANCE);
 
                                     foreach (ICodelistObject cl in objects.Codelists)
                                     {
-                                        /*if(cl.IsGeoCodelist()) {
-                                            if(cl is IGeographicCodelistObject) {
-                                                geographicalCodelists.Add((IGeographicCodelistObject)cl);
-                                            } else if(cl is IGeoGridCodelistObject) {
-                                                geoCodelists.Add((IGeoGridCodelistObject)cl);
-                                            }
-                                        } else {*/
-                                        standardCodelists.Add(cl);
-                                        //}
+                                       standardCodelists.Add(cl);
+                                    }
+
+                                    foreach (var cl in objects.GeoGridCodelists)
+                                    {
+                                        geoCodelists.Add(cl);
                                     }
                                     //WriteStructuresOfType(jsonGenerator, geographicalCodelists, additionalLinks, GeographicCodelistJSONKey, GeographicalCodelistWriter);
                                     //WriteStructuresOfType(jsonGenerator, geoCodelists, additionalLinks, GeoGridCodelistJSONKey, GeoGridCodelistWriter);
