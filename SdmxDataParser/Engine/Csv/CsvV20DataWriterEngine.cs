@@ -47,6 +47,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         private List<string> _metadataAttributes;
         private readonly Dictionary<string, IConceptSchemeObject> _metaConceptSchemes;
         private readonly bool _includeHistory;
+        private readonly bool _isLabelOutput;
         private string _currentValidFrom;
         private string _currentValidTo;
 
@@ -62,6 +63,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             this._metadataAttributes = new List<string>();
             this._metaConceptSchemes = new Dictionary<string, IConceptSchemeObject>();
             this._includeHistory = options.IncludeHistory;
+            this._isLabelOutput = options.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name));
         }
 
         /// <summary>
@@ -192,7 +194,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
             arr[column.Index] = this.GetValue(valueRen, column);
 
-            if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)))
+            if (this._isLabelOutput)
             {
                 if (!this.columnMap.TryGetValue(this.GetAttrId(id, true), out column))
                 {
@@ -253,7 +255,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             this.currentObsBuffer[0] = STRUCTURE_COLUMN_VALUE;
             this.currentObsBuffer[1] = UrnUtil.GetUrnPostfix(_currentDataflow.AgencyId, _currentDataflow.Id, _currentDataflow.Version);
 
-            if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)))
+            if (this._isLabelOutput)
             {
                 // STRUCTURE NAME
                 this.currentObsBuffer[2] = _currentDataflowName;
@@ -264,7 +266,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 this.currentObsBuffer[2] = _currentAction.ShortFormat;
             }
 
-            //Time Dimension
+            //Time Dimension or Dimension at observation (if time dimension is missing)
             if (this._requestedComponentIds.Any(c => c.Equals(observationConceptId, StringComparison.CurrentCultureIgnoreCase)))
             {
                 Column column;
@@ -272,6 +274,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                     throw new InvalidOperationException("Invalid Dimension: " + observationConceptId);
 
                 this.currentObsBuffer[column.Index] = NormalizeTimeFormat(column, obsConceptValue);
+
+                if (!column.IsTimeDimension && !string.IsNullOrEmpty(obsConceptValue) && this._isLabelOutput)
+                {
+                    if (!this.columnMap.TryGetValue(this.GetDimId(observationConceptId, true), out column))
+                    {
+                        throw new InvalidOperationException("Invalid Dimension: " + observationConceptId);
+                    }
+
+                    this.currentObsBuffer[column.Index] = this.GetValue(obsConceptValue, column, true);
+                }
             }
             //Primary Measure
             if (this._requestedComponentIds.Any(c => c.Equals(VALUE_COLUMN_ID, StringComparison.CurrentCultureIgnoreCase)))
@@ -308,7 +320,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             this.groupBuffer[0] = STRUCTURE_COLUMN_VALUE;
             this.groupBuffer[1] = UrnUtil.GetUrnPostfix(_currentDataflow.AgencyId, _currentDataflow.Id, _currentDataflow.Version);
 
-            if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)))
+            if (this._isLabelOutput)
             {
                 // STRUCTURE NAME
                 this.groupBuffer[2] = _currentDataflowName;
@@ -328,7 +340,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
                 this.groupBuffer[column.Index] = this.GetValue(groupKeyVal.Value, column);
 
-                if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)))
+                if (this._isLabelOutput)
                 {
                     if (!this.columnMap.TryGetValue(this.GetDimId(groupKeyVal.Key, true), out column))
                     {
@@ -348,7 +360,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
                 this.groupBuffer[column.Index] = this.GetValue(value.Value, column);
 
-                if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)))
+                if (this._isLabelOutput)
                 {
                     if (!this.columnMap.TryGetValue(this.GetAttrId(value.Key, true), out column))
                     {
@@ -414,7 +426,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             this.csvWriter.WriteField(STRUCTURE_ID_COLUMN_ID);
             index++;
 
-            if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)))
+            if (this._isLabelOutput)
             {
                 // STRUCTURE NAME
                 this.csvWriter.WriteField(STRUCTURE_NAME_COLUMN_ID);
@@ -437,7 +449,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                         this.columnMap[this.GetDimId(dim.Id)] = new Column(dim.Id, index++, dim.TimeDimension, false);
                         this.csvWriter.WriteField(this.GetColumn(dim.Id, dim));
 
-                        if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)))
+                        if (this._isLabelOutput)
                         {
                             this.columnMap[this.GetDimId(dim.Id, true)] = new Column(dim.Id, index++, dim.TimeDimension, false);
                             this.csvWriter.WriteField(this.GetColumn(dim.Id, dim, true));
@@ -454,7 +466,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                     this.columnMap[VALUE_COLUMN_ID] = new Column(VALUE_COLUMN_ID, index++, false, dataStructure.PrimaryMeasure.Representation?.TextFormat?.TextType?.IsNumericTextType ?? false);
                     this.csvWriter.WriteField(VALUE_COLUMN_ID);
 
-                    if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)))
+                    if (this._isLabelOutput)
                     {
                         this.columnMap[this.GetMeasureId(dataStructure.PrimaryMeasure.Id, true)] = new Column(dataStructure.PrimaryMeasure.Id, index++, false, dataStructure.PrimaryMeasure.Representation?.TextFormat?.TextType?.IsNumericTextType ?? false);
                         this.csvWriter.WriteField(this.GetColumn(dataStructure.PrimaryMeasure.Id, dataStructure.PrimaryMeasure, true));
@@ -474,7 +486,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                         this.columnMap[this.GetAttrId(attr.Id)] = new Column(attr.Id, index++, false, attr.Representation?.TextFormat?.TextType?.IsNumericTextType ?? false);
                         this.csvWriter.WriteField(this.GetColumn(attr.Id, attr));
 
-                        if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)))
+                        if (this._isLabelOutput)
                         {
                             this.columnMap[this.GetAttrId(attr.Id, true)] = new Column(attr.Id, index++, false, attr.Representation?.TextFormat?.TextType?.IsNumericTextType ?? false);
                             this.csvWriter.WriteField(this.GetColumn(attr.Id, attr, true));
@@ -508,7 +520,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
                         this.csvWriter.WriteField(this.GetColumn(hierarchicalId, metadataAttribute));
 
-                        if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)))
+                        if (this._isLabelOutput)
                         { 
                             this.columnMap[this.GetAttrId(hierarchicalId, true)] = new Column(hierarchicalId, index++, false, metadataAttribute.Representation?.TextFormat?.TextType?.IsNumericTextType ?? false)
                             {
@@ -563,7 +575,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         private string GetColumn(string id, IComponent component, bool isName = false)
         {
             if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Id)) ||
-                (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)) && !isName))
+                (this._isLabelOutput && !isName))
             {
                 return id;
             }
