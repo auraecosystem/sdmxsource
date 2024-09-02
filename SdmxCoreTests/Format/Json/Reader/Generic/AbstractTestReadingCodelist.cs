@@ -38,28 +38,28 @@ namespace SdmxCoreTests.Format.Json.Reader.Generic
         }
 
         // TODO SDMXCORE GEO
-        /*
-        [TestMethod]
-        public void TestGeographicSingleFeature()
-        {
-            AssertReader(TestGeographicCodelistInstances.CreateSingleGeoFeature());
-        }
 
-        [TestMethod]
+        //[TestMethod]
+        //public void TestGeographicSingleFeature()
+        //{
+        //    AssertReader(TestGeographicCodelistInstances.CreateSingleGeoFeature());
+        //}
+
+        [Test]
         public void TestGeoGridSingleCode()
         {
             AssertReader(TestGeoGridCodelistInstances.GetSingleGeoCode());
         }
 
-        [TestMethod]
-        public void TestMultipleMixed()
-        {
-            AssertReader(
-                TestCodelistInstances.GetActivityWithDescriptions(),
-                TestCodelistInstances.GetSexWithHierarchy(),
-                TestGeographicCodelistInstances.CreateSingleGeoFeature(),
-                TestGeoGridCodelistInstances.GetSingleGeoCode());
-        }
-        */
+        //[TestMethod]
+        //public void TestMultipleMixed()
+        //{
+        //    AssertReader(
+        //        TestCodelistInstances.GetActivityWithDescriptions(),
+        //        TestCodelistInstances.GetSexWithHierarchy(),
+        //        TestGeographicCodelistInstances.CreateSingleGeoFeature(),
+        //        TestGeoGridCodelistInstances.GetSingleGeoCode());
+        //}
+
     }
 }

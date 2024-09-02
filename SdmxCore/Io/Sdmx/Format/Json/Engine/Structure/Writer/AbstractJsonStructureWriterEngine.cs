@@ -115,7 +115,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer
                                     //WriteStructuresOfType(jsonGenerator, geoCodelists, additionalLinks, GeoGridCodelistJSONKey, GeoGridCodelistWriter);
                                     WriteStructuresOfType(jsonGenerator, standardCodelists, additionalLinks, arrayName, 
                                         SdmxJsonCodelistWriterEngineV2.Instance);
-                                    WriteStructuresOfType(jsonGenerator, geoCodelists, additionalLinks, arrayName,
+                                    WriteStructuresOfType(jsonGenerator, geoCodelists, additionalLinks, "GeoGridCodelists",
                                         SdmxJsonGeoGridCodelistWriterEngine.Instance);
                                 }
                                 break;
