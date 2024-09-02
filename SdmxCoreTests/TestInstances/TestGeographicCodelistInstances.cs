@@ -41,6 +41,15 @@ namespace SdmxCoreTests.TestInstances
            TestGeographicCodelistUtil.GenerateCodelist("ESTAT", "CL_GEO", "1.0", "US:bsd"),
         };
 
+        public static IGeographicCodelistObject CreateSingleGeoFeature()
+        {
+            String geoCodeId = "UK";
+            String geoFeatureSet = "asd";
+
+            var geoCl = TestGeographicCodelistUtil.GenerateCodelist("ACY", "CL_GEO", "1.0", geoCodeId + ":" + geoFeatureSet);
+            return geoCl;
+        }
+
         internal static IGeographicCodelistObject GetGeospatialGeographicCodelist()
         {
             IGeographicCodelistMutableObject mutable = new GeographicCodelistMutableObjectCore();
