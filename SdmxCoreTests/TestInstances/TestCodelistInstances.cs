@@ -152,7 +152,7 @@ namespace SdmxCoreTests.TestInstances
         /// </returns> 
         public static ICodelistObject GetSexWithHierarchy()
         {
-            ICodelistObject cl = TestCodelistUtil.GenerateCodelist("ESTAT", "CL_ACTIVITY", "1.0.2",
+            ICodelistObject cl = TestCodelistUtil.GenerateCodelist("ESTAT", "CL_ACTIVITY", "1.0.3",
                 "T Total",
                 "M Male",
                 "F Female",

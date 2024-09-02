@@ -1,9 +1,9 @@
 {
     "meta": {
-        "id": "IREF710501",
+        "id": "IREF772001",
         "test": false,
         "schema": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
-        "prepared": "2024-09-02T12:57:30Z",
+        "prepared": "2024-09-02T14:40:09Z",
         "contentLanguages": [
             "en"
         ],
@@ -38,7 +38,111 @@
                                 "rel": "self",
                                 "type": "code",
                                 "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
-                                "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_ACTIVITY(1.0.2).T"
+                                "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_ACTIVITY(1.0.2)._T"
+                            }
+                        ],
+                        "id": "_T",
+                        "name": "Total - All activities",
+                        "names": {
+                            "en": "Total - All activities"
+                        },
+                        "description": "This aggregate includes all activities",
+                        "descriptions": {
+                            "en": "This aggregate includes all activities"
+                        }
+                    },
+                    {
+                        "links": [
+                            {
+                                "rel": "self",
+                                "type": "code",
+                                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                                "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_ACTIVITY(1.0.2)._X"
+                            }
+                        ],
+                        "id": "_X",
+                        "name": "Unspecified",
+                        "names": {
+                            "en": "Unspecified"
+                        }
+                    },
+                    {
+                        "links": [
+                            {
+                                "rel": "self",
+                                "type": "code",
+                                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                                "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_ACTIVITY(1.0.2)._Z"
+                            }
+                        ],
+                        "id": "_Z",
+                        "name": "Not appliable",
+                        "names": {
+                            "en": "Not appliable"
+                        }
+                    },
+                    {
+                        "links": [
+                            {
+                                "rel": "self",
+                                "type": "code",
+                                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                                "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_ACTIVITY(1.0.2).A"
+                            }
+                        ],
+                        "id": "A",
+                        "name": "Agriculture, forestry and fishing",
+                        "names": {
+                            "en": "Agriculture, forestry and fishing"
+                        }
+                    },
+                    {
+                        "links": [
+                            {
+                                "rel": "self",
+                                "type": "code",
+                                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                                "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_ACTIVITY(1.0.2).A_B"
+                            }
+                        ],
+                        "id": "A_B",
+                        "name": "Total Primary sector",
+                        "names": {
+                            "en": "Total Primary sector"
+                        },
+                        "description": "A+B",
+                        "descriptions": {
+                            "en": "A+B"
+                        }
+                    }
+                ]
+            },
+            {
+                "links": [
+                    {
+                        "rel": "self",
+                        "type": "codelist",
+                        "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                        "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_ACTIVITY(1.0.3)"
+                    }
+                ],
+                "id": "CL_ACTIVITY",
+                "name": "TEST",
+                "names": {
+                    "en": "TEST"
+                },
+                "version": "1.0.3",
+                "agencyID": "ESTAT",
+                "isExternalReference": false,
+                "isPartial": false,
+                "codes": [
+                    {
+                        "links": [
+                            {
+                                "rel": "self",
+                                "type": "code",
+                                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                                "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_ACTIVITY(1.0.3).T"
                             }
                         ],
                         "id": "T",
@@ -53,7 +157,7 @@
                                 "rel": "self",
                                 "type": "code",
                                 "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
-                                "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_ACTIVITY(1.0.2).M"
+                                "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_ACTIVITY(1.0.3).M"
                             }
                         ],
                         "id": "M",
@@ -69,7 +173,7 @@
                                 "rel": "self",
                                 "type": "code",
                                 "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
-                                "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_ACTIVITY(1.0.2).F"
+                                "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_ACTIVITY(1.0.3).F"
                             }
                         ],
                         "id": "F",
@@ -85,7 +189,7 @@
                                 "rel": "self",
                                 "type": "code",
                                 "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
-                                "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_ACTIVITY(1.0.2)._O"
+                                "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_ACTIVITY(1.0.3)._O"
                             }
                         ],
                         "id": "_O",
