@@ -82,6 +82,8 @@ namespace Io.Sdmx.Im.Objects.Codelist
                 {
                     _codelistExtensions.AddRange(codelist.CodelistExtensions.Select(e => new CodelistInheritanceRuleCore(e, this)));
                 }
+
+                _gridDefinition = codelist.GridDefinition;
             }
             catch (SdmxSemmanticException ex)
             {

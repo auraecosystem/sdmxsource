@@ -97,6 +97,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
                 this._codelistExtensions.AddRange(codelist.CodelistExtensions
                     .Select(e => new CodelistInheritanceRuleMutableCore(e)));
             }
+
+            GridDefinition = codelist.GridDefinition;
         }
 
         /// <inheritdoc/>
