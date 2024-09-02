@@ -2325,6 +2325,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     {
                         return currentType;
                     }
+
+                    if (currentType.StructureType != null
+                       && currentType.StructureType.Equals(structureClass, StringComparison.OrdinalIgnoreCase))
+                    {
+                        return currentType;
+                    }
                 }
             }
 
