@@ -37,13 +37,12 @@ namespace SdmxCoreTests.Format.Json.Reader.Generic
             AssertReader(TestCodelistInstances.GetSexWithHierarchy());
         }
 
-        // TODO SDMXCORE GEO
 
-        //[TestMethod]
-        //public void TestGeographicSingleFeature()
-        //{
-        //    AssertReader(TestGeographicCodelistInstances.CreateSingleGeoFeature());
-        //}
+        [Test]
+        public void TestGeographicSingleFeature()
+        {
+            AssertReader(TestGeographicCodelistInstances.CreateSingleGeoFeature());
+        }
 
         [Test]
         public void TestGeoGridSingleCode()
@@ -51,15 +50,15 @@ namespace SdmxCoreTests.Format.Json.Reader.Generic
             AssertReader(TestGeoGridCodelistInstances.GetSingleGeoCode());
         }
 
-        //[TestMethod]
-        //public void TestMultipleMixed()
-        //{
-        //    AssertReader(
-        //        TestCodelistInstances.GetActivityWithDescriptions(),
-        //        TestCodelistInstances.GetSexWithHierarchy(),
-        //        TestGeographicCodelistInstances.CreateSingleGeoFeature(),
-        //        TestGeoGridCodelistInstances.GetSingleGeoCode());
-        //}
-
+        [Test]
+        public void TestMultipleMixed()
+        {
+            AssertReader(
+                TestCodelistInstances.GetActivityWithDescriptions(),
+                TestCodelistInstances.GetSexWithHierarchy(),
+                TestGeographicCodelistInstances.CreateSingleGeoFeature(),
+                TestGeoGridCodelistInstances.GetSingleGeoCode());
+        }
+        
     }
 }
