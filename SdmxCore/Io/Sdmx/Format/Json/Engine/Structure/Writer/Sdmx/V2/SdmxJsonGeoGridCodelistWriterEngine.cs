@@ -86,7 +86,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
         }
 
         private SdmxJsonGeoGridCodelistWriterEngine()
-           : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList))
+           : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.GeoGridCodeList))
         {
 
         }
