@@ -229,7 +229,13 @@
     <None Update="Resources\Engine\Structure\3.0.0\Categorisation\TestMultipleCategorisation.xml">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <None Update="Resources\Engine\Structure\SdmxJsonV2\Codelist\TestGeographicSingleFeature.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Resources\Engine\Structure\SdmxJsonV2\Codelist\TestGeoGridSingleCode.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Engine\Structure\SdmxJsonV2\Codelist\TestMultipleMixed.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Update="Resources\Engine\Structure\SdmxJsonV2\DataStructure\TestSentinelValues.json">

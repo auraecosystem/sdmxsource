@@ -51,6 +51,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer
     using Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2;
     using log4net;
     using SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2;
+    using io.sdmx.format.json.engine.structure.writer.sdmx.v2;
 
     public abstract class AbstractJsonStructureWriterEngine : AbstractStructureWriterEngine, IStructureWriterEngine
     {
@@ -111,12 +112,19 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer
                                     {
                                         geoCodelists.Add(cl);
                                     }
+
+                                    foreach (var cl in objects.GeographicCodelists)
+                                    {
+                                        geographicalCodelists.Add(cl);
+                                    }
                                     //WriteStructuresOfType(jsonGenerator, geographicalCodelists, additionalLinks, GeographicCodelistJSONKey, GeographicalCodelistWriter);
                                     //WriteStructuresOfType(jsonGenerator, geoCodelists, additionalLinks, GeoGridCodelistJSONKey, GeoGridCodelistWriter);
                                     WriteStructuresOfType(jsonGenerator, standardCodelists, additionalLinks, arrayName, 
                                         SdmxJsonCodelistWriterEngineV2.Instance);
-                                    WriteStructuresOfType(jsonGenerator, geoCodelists, additionalLinks, arrayName,
+                                    WriteStructuresOfType(jsonGenerator, geoCodelists, additionalLinks, "geoGridCodelists",
                                         SdmxJsonGeoGridCodelistWriterEngine.Instance);
+                                    WriteStructuresOfType(jsonGenerator, geographicalCodelists, additionalLinks, "geographicCodelists",
+                                        SdmxJsonGeographicCodelistWriterEngineV2.Instance);
                                 }
                                 break;
                             case SdmxStructureEnumType.Categorisation:
