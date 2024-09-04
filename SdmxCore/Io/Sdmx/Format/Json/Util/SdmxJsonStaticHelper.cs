@@ -276,7 +276,7 @@ namespace Io.Sdmx.Format.Json.Util
             }
             jsonGenerator.WriteObjectFieldStart(fieldName);
             string textFormatNode = isV2 ? representation.Representation != null ? "enumerationFormat" : "format" : "textFormat";
-            SdmxJsonStaticHelper.WriteTexFormat(jsonGenerator, representation.TextFormat, textFormatNode);
+            SdmxJsonStaticHelper.WriteTextFormat(jsonGenerator, representation.TextFormat, textFormatNode);
             if (representation.Representation != null)
             {
                 jsonGenerator.WriteStringField("enumeration", representation.Representation.MaintainableUrn.AbsoluteUri);
@@ -303,9 +303,9 @@ namespace Io.Sdmx.Format.Json.Util
             jsonGenerator.WriteEndObject();
         }
 
-        public static void WriteTexFormat(JsonGenerator jsonGenerator, ITextFormat tf, string field)
+        public static void WriteTextFormat(JsonGenerator jsonGenerator, ITextFormat tf, string field)
         {
-            if (tf != null && (tf.TextType != null || tf.HasRestrictions()))
+            if (tf != null)
             {
                 if (!ObjectUtil.ValidString(field))
                 {
