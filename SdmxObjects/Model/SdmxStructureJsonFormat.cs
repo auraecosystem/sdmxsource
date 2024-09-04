@@ -89,9 +89,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         public SdmxStructureJsonFormat(SdmxStructureEnumType requestedStructureType, ITranslator translator, StructureOutputFormatEnumType structureOutputFormatType)
             : base(StructureOutputFormat.GetFromEnum(structureOutputFormatType))
         {
-            if (!(structureOutputFormatType == StructureOutputFormatEnumType.Json || structureOutputFormatType == StructureOutputFormatEnumType.JsonV10))
+            if (!(structureOutputFormatType == StructureOutputFormatEnumType.Json || structureOutputFormatType == StructureOutputFormatEnumType.JsonV10
+                 || structureOutputFormatType == StructureOutputFormatEnumType.JsonV20))
             {
-                throw new ArgumentException("Output format type must be Json or JsonV10");
+                throw new ArgumentException("Output format type must be Json or JsonV10 or JsonV20");
             }
 
             if (translator == null)
