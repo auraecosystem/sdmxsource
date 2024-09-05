@@ -107,7 +107,7 @@ namespace SdmxSourceUtilTests
         [TestCase("3.0.2-tag", "3.0.1", true)]
         [TestCase("3.0.2-tag", "3.0.2", false)]
         [TestCase("3.0.2-tag", "3.2.0", false)]
-        [TestCase("3.6", "1.0.0-beta+exp.sha.5114f85", true)]
+        [TestCase("3.6", "1.0.0-beta.exp.sha.5114f85", true)]
         [TestCase("3.6", "3.6.1", false)]
         public void TestIsHigherVersion(string versionA, string versionB, bool expectedResult)
         {
