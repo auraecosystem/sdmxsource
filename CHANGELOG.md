@@ -1,5 +1,17 @@
 # Changelog
 
+## sdmxsource.net v8.19.5 (2024-09-05)
+
+### Details v8.19.5
+
+1. Fixed bug of CSV download not showing label for last dimension when DSD doesn't have the TIME_PERIOD dimension
+
+### Tickets v8.19.5
+
+The following bug have been corrected:
+
+- SDMXRI-2477: Fixed bug of CSV writer 2.0 with labels not writing the last dimension label in case of a DSD without TIME dimension
+
 ## sdmxsource.net v8.19.4 (2024-08-06)
 
 ### Tickets v8.19.4
