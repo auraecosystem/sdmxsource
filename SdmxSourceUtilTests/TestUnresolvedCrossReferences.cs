@@ -36,7 +36,7 @@ namespace SdmxSourceUtilTests
                 Assert.NotNull(structureWorkspace);
                 structures = structureWorkspace.GetStructureObjects(false);
                 var unresolved = structures.UnresolvedCrossReferences;
-                Assert.AreEqual(unresolved, expectedUnresolved);
+                Assert.AreEqual(unresolved.Count, expectedUnresolved);
             }
         }
 
