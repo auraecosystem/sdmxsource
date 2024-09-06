@@ -111,7 +111,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Mapping
                 if (period.HasEndPeriod())
                 {
                     //NOTE SDMX Schema for 3.0 expects a full date, 2008 is invalid, 2008-12-31 is okay                    
-                    writer.WriteAttribute("validTo", DateUtil.FormatDate(DateUtil.FormatDateWithOffSet(period.GetEndPeriod().PeriodEndDate, false), TimeFormatEnumType.Date));               
+                    writer.WriteAttribute("validTo", DateUtil.FormatDate(period.GetEndPeriod().PeriodEndDate, TimeFormat.Date));               
                 }
             }
             StaxAnnotableWriterUtilV3.WriteObject(map, writer);
