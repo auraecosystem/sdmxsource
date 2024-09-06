@@ -346,7 +346,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
             WriteStructures(writer, "Categorisations", objects.Categorisations, StaxCategorisationWriterEngineV3.Instance, additionalLinks);
             //        //CategorySchemeMaps
             WriteStructures(writer, "CategorySchemes", objects.CategorySchemes, StaxCategorySchemeWriterEngineV3.Instance, additionalLinks);
-            WriteStructures(writer, "Codelists", standardCodelists, StaxCodelistWriterEngineV3.Instance, additionalLinks);
+            WriteStructures(writer, "Codelists", standardCodelists, _prettyInstance.codelistWriterEngine, additionalLinks);
             //        //ConceptSchemeMaps
             WriteStructures(writer, "ConceptSchemes", objects.ConceptSchemes, conceptSchemeWriterEngine, additionalLinks);
             //        WriteStructures(writer, "CustomTypeSchemes", objects, SDMX_STRUCTURE_TYPE.VTL_CUSTOM_TYPE_SCHEME, additionalLinks);
