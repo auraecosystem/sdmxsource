@@ -799,8 +799,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new SdmxSemmanticException(ExceptionCode.StructureInvalidVersion, this._version);
             }
 
-            // check if version is valid for SDMX 3.0 and set/reset the flag.
-            if (_isFinal.IsUnset() && VersionableUtil.IsSdmxV30Valid(_version))
+            // for 3.0.0 we determine the isFinal from the version.
+            if (_isFinal.IsUnset())
             {
                 _isFinal = TertiaryBool.ParseBoolean(VersionableUtil.IsFinal(_version));
             }
