@@ -99,7 +99,7 @@ namespace SdmxObjectsTests
             Assert.That(refSector[0].Values.Count, Is.EqualTo(1));
             var cubeRegionCore = immutableConstraint.IncludedCubeRegion as CubeRegionCore;
             Assert.That(cubeRegionCore.Warnings.Count, Is.EqualTo(3));
-            Assert.That(cubeRegionCore.Warnings[0], Is.EqualTo("Duplicate cube value PPP_B1GQ for component id MEASURE"));
+            Assert.That(cubeRegionCore.Warnings[0], Is.EqualTo("Duplicate cube value EXC_E for component id MEASURE"));
             Assert.That(cubeRegionCore.Warnings[1], Is.EqualTo("Duplicate entry for component REF_SECTOR"));
             Assert.That(cubeRegionCore.Warnings[2], Is.EqualTo("Duplicate entry for component COUNTERPART_SECTOR"));
         }
