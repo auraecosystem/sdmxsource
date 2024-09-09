@@ -2310,8 +2310,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 case SdmxStructureEnumType.CodeList:
                     {
                         returnSet.AddAll(this._codelists);
-                        //returnSet.AddAll(this._geoGridCodelists);
-                        //returnSet.AddAll(this._geographicCodelists);
+                        returnSet.AddAll(this._geoGridCodelists);
+                        returnSet.AddAll(this._geographicCodelists);
                         break;
                     }
 
