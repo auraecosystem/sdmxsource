@@ -84,7 +84,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
             structureMap.Add("ValueLists", SkipNode);
             structureMap.Add("VtlMappingSchemes", SkipNode);
             structureMap.Add("Dataflows", (b, r) => Parse(b, r, _dataflowParsingEngine));
-            structureMap.Add("Codelists", SkipNode);
+            structureMap.Add("Codelists", (b, r) => Parse(b, r, _codelistParsingEngine));
             structureMap.Add("ConceptSchemes", (b, r) => Parse(b, r, _conceptSchemeParsingEngine));
             structureMap.Add("DataStructures", (b, r) => Parse(b, r, _dataStructureParsingEngine));
             return structureMap;
