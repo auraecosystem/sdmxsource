@@ -1,5 +1,21 @@
 # Changelog
 
+
+## sdmxsource.net v10.1.0 (2024-09-13)
+
+The following new features added:
+
+- SDMXRI-2427 Versioning regular expression .NET
+- SDMXRI-2337 Data support wildcards in agency/id/version
+- SDMXRI-2250 SDMXRI.NET retrieve/persist GeoGridCodelist
+- SDMXRI-2249 SDMXRI.NET retrieve/persist GeographicCodelist
+- SDMXRI-2090 SdmxSource .NET GeoGridCodelist SDMX-ML 3.0.0 reader
+- SDMXRI-2087 SdmxSource .NET GeographicCodelist SDMX-ML 3.0.0 reader
+- SDMXRI-2466 SdmxSource .NET GeoGridCodelist JSON writers
+- SDMXRI-2467 SdmxSource .NET GeoGridCodelist JSON readers
+- SDMXRI-2468 SdmxSource .NET GeographicCodelist JSON readers
+- SDMXRI-2469 SdmxSource .NET GeographicCodelist JSON writers
+
 ## sdmxsource.net v10.0.0 (2024-07-24)
 
 The following new features added:
