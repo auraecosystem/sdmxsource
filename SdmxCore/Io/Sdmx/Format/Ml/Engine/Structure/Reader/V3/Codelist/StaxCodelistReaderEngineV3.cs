@@ -1,28 +1,19 @@
-using System;
-using System.Collections.Generic;
-using System.Text;
-
 namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist
 {
     using System;
     using System.Collections.Generic;
-    using System.Xml;
     using global::Io.Sdmx.Api.Singleton;
     using global::Io.Sdmx.Api.Xml;
-    using global::Io.Sdmx.Format.Ml.Api.Engine;
-    using global::Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist;
     using global::Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
     using global::Io.Sdmx.Format.Ml.Util;
     using global::Io.Sdmx.Utils.Core.Application;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
-    using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
     using SdmxCore.IO.Sdmx.Format.Ml.Api.Engine;
 
     public class StaxCodelistReaderEngineV3 : AbstractStaxMaintainableReaderEngine<IMaintainableObject>, IFusionSingleton
@@ -179,10 +170,23 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist
                 var nodeName = reader.ElementName;
                 if (reader.IsStartElement)
                 {
+                    if (rule.CodeSelection is null)
+                    {
+                        rule.CodeSelection = new CodeSelectionMutableCore();
+                    }
+                   
                     if (nodeName.Equals("MemberValue"))
                     {
-                        var isCascade = "true".Equals(reader.GetAttributeValue("cascadeValues"));
-                        var id = reader.GetElementText();
+                        var cascadeValue = reader.GetAttributeValue("cascadeValues");
+                        var isCascade = "true".Equals(cascadeValue);
+                        var id = reader.GetElementText();                     
+
+                        var memberValue = new MemberValueMutableCore()
+                        {
+                            Cascade = GetCascadeValue(cascadeValue),
+                            Value = id
+                        };
+
                         if (isIncluded)
                         {
                             rule.AddInclusiveInheritenceId(id);
@@ -199,6 +203,9 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist
                                 rule.AddExclusiveInheritenceCascades(id);
                             }
                         }
+
+                        rule.CodeSelection.IsInclusive = isIncluded;
+                        rule.CodeSelection.MemberValues.Add(memberValue);
                     }
                     else
                     {
@@ -210,6 +217,22 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist
                     break;
                 }
             }
+        }
+
+        private CascadeSelection GetCascadeValue(string attrValue)
+        {           
+            switch (attrValue)
+            {
+                case "true":
+                    return CascadeSelection.True;
+                case "false":
+                    return CascadeSelection.False;
+                case "excludeRoot":
+                    return CascadeSelection.ExcludeRoot;
+                default:
+                    return CascadeSelection.False;
+            }
+         
         }
 
         private ICodeMutableObject ProcessCode(IStaxReader reader)

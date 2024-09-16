@@ -94,6 +94,14 @@ namespace SdmxSourceUtilTests
             CollectionAssert.IsEmpty(s.Codelists);
             Assert.AreNotSame(s.Codelists, s.Codelists);
 
+            Assert.IsNotNull(s.GeoGridCodelists);
+            CollectionAssert.IsEmpty(s.GeoGridCodelists);
+            Assert.AreNotSame(s.GeoGridCodelists, s.GeoGridCodelists);
+
+            Assert.IsNotNull(s.GeographicCodelists);
+            CollectionAssert.IsEmpty(s.GeographicCodelists);
+            Assert.AreNotSame(s.GeographicCodelists, s.GeographicCodelists);
+
             Assert.IsNotNull(s.ConceptSchemes);
             CollectionAssert.IsEmpty(s.ConceptSchemes);
             Assert.AreNotSame(s.ConceptSchemes, s.ConceptSchemes);
@@ -245,6 +253,38 @@ namespace SdmxSourceUtilTests
             CollectionAssert.IsNotEmpty(s.Codelists);
             s2.Merge(s);
             CollectionAssert.IsNotEmpty(s2.Codelists);
+
+            var geoGridCodelistObjectMock = new Mock<IGeoGridCodelistObject>();
+            geoGridCodelistObjectMock.Setup(o => o.StructureType)
+                             .Returns(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.GeoGridCodeList));
+            geoGridCodelistObjectMock.Setup(o => o.AgencyId).Returns("TEST_AGENCY");
+            geoGridCodelistObjectMock.Setup(o => o.Id).Returns("ID_GEOGRIDCODELISTOBJECT");
+            geoGridCodelistObjectMock.Setup(o => o.Version).Returns("1.2");
+            IGeoGridCodelistObject geoGridCodelistObject = geoGridCodelistObjectMock.Object;
+            s.AddGeoGridCodelist(geoGridCodelistObject);
+            CollectionAssert.IsNotEmpty(s.GeoGridCodelists);
+            s.RemoveGeoGridCodelist(geoGridCodelistObject);
+            CollectionAssert.IsEmpty(s.GeoGridCodelists);
+            s.AddIdentifiable(geoGridCodelistObject);
+            CollectionAssert.IsNotEmpty(s.GeoGridCodelists);
+            s2.Merge(s);
+            CollectionAssert.IsNotEmpty(s2.GeoGridCodelists);
+
+            var geographicCodelistObjectMock = new Mock<IGeographicCodelistObject>();
+            geographicCodelistObjectMock.Setup(o => o.StructureType)
+                             .Returns(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.GeographicCodeList));
+            geographicCodelistObjectMock.Setup(o => o.AgencyId).Returns("TEST_AGENCY");
+            geographicCodelistObjectMock.Setup(o => o.Id).Returns("ID_GEOGRAPHICCODELISTOBJECT");
+            geographicCodelistObjectMock.Setup(o => o.Version).Returns("1.2");
+            IGeographicCodelistObject geographicCodelistObject = geographicCodelistObjectMock.Object;
+            s.AddGeographicCodelist(geographicCodelistObject);
+            CollectionAssert.IsNotEmpty(s.GeographicCodelists);
+            s.RemoveGeographicCodelist(geographicCodelistObject);
+            CollectionAssert.IsEmpty(s.GeographicCodelists);
+            s.AddIdentifiable(geographicCodelistObject);
+            CollectionAssert.IsNotEmpty(s.GeographicCodelists);
+            s2.Merge(s);
+            CollectionAssert.IsNotEmpty(s2.GeographicCodelists);
 
             var conceptSchemeObjectMock = new Mock<IConceptSchemeObject>();
             conceptSchemeObjectMock.Setup(o => o.StructureType)
@@ -574,6 +614,22 @@ namespace SdmxSourceUtilTests
                     new MaintainableRefObjectImpl(codelistObject.AgencyId, codelistObject.Id, codelistObject.Version)));
             CollectionAssert.IsNotEmpty(s2.GetCodelists(wildCard));
             CollectionAssert.IsEmpty(s2.GetCodelists(nothing));
+
+            CollectionAssert.IsNotEmpty(s2.GetGeoGridCodelists("TEST_AGENCY"));
+            CollectionAssert.IsEmpty(s2.GetGeoGridCodelists("NOTHING"));
+            CollectionAssert.IsNotEmpty(
+                s2.GetGeoGridCodelists(
+                    new MaintainableRefObjectImpl(geoGridCodelistObject.AgencyId, geoGridCodelistObject.Id, geoGridCodelistObject.Version)));
+            CollectionAssert.IsNotEmpty(s2.GetGeoGridCodelists(wildCard));
+            CollectionAssert.IsEmpty(s2.GetGeoGridCodelists(nothing));
+
+            CollectionAssert.IsNotEmpty(s2.GetGeographicCodelists("TEST_AGENCY"));
+            CollectionAssert.IsEmpty(s2.GetGeographicCodelists("NOTHING"));
+            CollectionAssert.IsNotEmpty(
+                s2.GetGeographicCodelists(
+                    new MaintainableRefObjectImpl(geographicCodelistObject.AgencyId, geographicCodelistObject.Id, geographicCodelistObject.Version)));
+            CollectionAssert.IsNotEmpty(s2.GetGeographicCodelists(wildCard));
+            CollectionAssert.IsEmpty(s2.GetGeographicCodelists(nothing));
 
             CollectionAssert.IsNotEmpty(s2.GetConceptSchemes("TEST_AGENCY"));
             CollectionAssert.IsEmpty(s2.GetConceptSchemes("NOTHING"));

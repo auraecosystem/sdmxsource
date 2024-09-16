@@ -1957,7 +1957,7 @@ namespace SdmxDataParserTests
             "A,G,SI_POV_DAY1,1,F,2012,3656.221957,A,0,CON_USD,C", 
             true,
             "STRUCTURE;STRUCTURE_ID;STRUCTURE_NAME;ACTION;FREQ;Frequency of observation;REPORTING_TYPE;Reporting type;SERIES;SDG Series;REF_AREA;Reference area;SEX;Sex;TIME_PERIOD;Time period;OBS_VALUE;Observation value;OBS_STATUS;Observation status;UNIT_MULT;Unit multiplier;UNIT_MEASURE;Unit of measure;NATURE;Nature of data points",
-            "DATAFLOW;UNSD:DF_JENS_DAILY(1.0);Jens Daily;I;A;Annual;G;Global;SI_POV_DAY1;Proportion of population below international poverty line;1;World;F;Female;2012;;3656,221957;;A;Normal value;0;Units;CON_USD;Constant USD;C;Country Data")]
+            "DATAFLOW;UNSD:DF_JENS_DAILY(1.0);Jens Daily;I;A;Annual;G;Global;SI_POV_DAY1;Proportion of population below international poverty line;1;World;F;Female;2012;;3656,221957;;A;;0;;CON_USD;;C;")]
         [TestCase("FREQ,REPORTING_TYPE,SERIES,REF_AREA,SEX,TIME_PERIOD,STRING_TYPE,STRING_MULTILANG_TYPE", 
             "A,G,SI_POV_DAY1,1,F,2012,String,Alphanumeric", 
             true,
@@ -1967,7 +1967,7 @@ namespace SdmxDataParserTests
             "A,G,SI_POV_DAY1,1,F,2012,0,CON_USD,1,CON_USD,C", 
             true,
             "STRUCTURE;STRUCTURE_ID;STRUCTURE_NAME;ACTION;FREQ;Frequency of observation;REPORTING_TYPE;Reporting type;SERIES;SDG Series;REF_AREA;Reference area;SEX;Sex;OBS_STATUS;Observation status;UNIT_MULT;Unit multiplier;UNIT_MEASURE;Unit of measure;NATURE;Nature of data points",
-            "DATAFLOW;UNSD:DF_JENS_DAILY(1.0);Jens Daily;I;A;Annual;G;Global;SI_POV_DAY1;Proportion of population below international poverty line;1;World;F;Female;2012;2012;0;Units;CON_USD;Constant USD;1;1")]
+            "DATAFLOW;UNSD:DF_JENS_DAILY(1.0);Jens Daily;I;A;Annual;G;Global;SI_POV_DAY1;Proportion of population below international poverty line;1;World;F;Female;2012;;0;;CON_USD;;1;")]
         public void TestCsvV20DataWriterEngine(string componentsToReport, string valuesToWrite, bool isName = false, string expectedHeaderRow = null, string expectedRow = null)
         {
             var reportedComponents = componentsToReport.Split(",").ToList();

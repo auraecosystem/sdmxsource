@@ -1933,6 +1933,34 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
+        ///     Gets the geoGridCodelists.
+        /// </summary>
+        /// <param name="agencyId">
+        ///     The agency id.
+        /// </param>
+        /// <returns>
+        ///     A copy of the set of requested objects
+        /// </returns>
+        public ISet<IGeoGridCodelistObject> GetGeoGridCodelists(string agencyId)
+        {
+            return new AgencyFilter<IGeoGridCodelistObject>().FilterSet(agencyId, this._geoGridCodelists);
+        }
+
+        /// <summary>
+        ///     Gets the geoGridCodelists.
+        /// </summary>
+        /// <param name="xref">
+        ///     The <see cref="IMaintainableRefObject" />..
+        /// </param>
+        /// <returns>
+        ///     A copy of the set of requested objects
+        /// </returns>
+        public ISet<IGeoGridCodelistObject> GetGeoGridCodelists(IMaintainableRefObject xref)
+        {
+            return new Filter<IGeoGridCodelistObject>(SdmxStructureEnumType.GeoGridCodeList).FilterSet(this._geoGridCodelists, xref);
+        }
+
+        /// <summary>
         ///     Gets the geographicCodelists.
         /// </summary>
         /// <param name="agencyId">
@@ -1958,7 +1986,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public ISet<IGeographicCodelistObject> GetGeographicCodelists(IMaintainableRefObject xref)
         {
-            return new Filter<IGeographicCodelistObject>(SdmxStructureEnumType.CodeList).FilterSet(this._geographicCodelists, xref);
+            return new Filter<IGeographicCodelistObject>(SdmxStructureEnumType.GeographicCodeList).FilterSet(this._geographicCodelists, xref);
         }
 
         /// <summary>
@@ -2880,6 +2908,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         public void RemoveGeographicCodelist(IGeographicCodelistObject geographicCodelists)
         {
             this._geographicCodelists.Remove(geographicCodelists);
+        }
+
+        /// <summary>
+        ///     The remove geogridCodelists.
+        /// </summary>
+        /// <param name="geogridCodelists">
+        ///     The agencyScheme.
+        /// </param>
+        public void RemoveGeoGridCodelist(IGeoGridCodelistObject geogridCodelists)
+        {
+            this._geoGridCodelists.Remove(geogridCodelists);
         }
 
         /// <summary>

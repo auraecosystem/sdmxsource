@@ -9,20 +9,20 @@
     </message:Header>
     <message:Structures>
         <str:Codelists>
-            <str:Codelist agencyID="ESTAT" id="CL_ACTIVITY" isExternalReference="false" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_ACTIVITY(1.0.2)" version="1.0.2">
+            <str:Codelist agencyID="ESTAT" id="CL_ACTIVITY" isExternalReference="false" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_ACTIVITY(1.0.3)" version="1.0.3">
                 <com:Name xml:lang="en">TEST</com:Name>
-                <str:Code id="T" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_ACTIVITY(1.0.2).T">
+                <str:Code id="T" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_ACTIVITY(1.0.3).T">
                     <com:Name xml:lang="en">Total</com:Name>
                 </str:Code>
-                <str:Code id="M" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_ACTIVITY(1.0.2).M">
+                <str:Code id="M" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_ACTIVITY(1.0.3).M">
                     <com:Name xml:lang="en">Male</com:Name>
                     <str:Parent>T</str:Parent>
                 </str:Code>
-                <str:Code id="F" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_ACTIVITY(1.0.2).F">
+                <str:Code id="F" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_ACTIVITY(1.0.3).F">
                     <com:Name xml:lang="en">Female</com:Name>
                     <str:Parent>T</str:Parent>
                 </str:Code>
-                <str:Code id="_O" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_ACTIVITY(1.0.2)._O">
+                <str:Code id="_O" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_ACTIVITY(1.0.3)._O">
                     <com:Name xml:lang="en">Other</com:Name>
                     <str:Parent>T</str:Parent>
                 </str:Code>
