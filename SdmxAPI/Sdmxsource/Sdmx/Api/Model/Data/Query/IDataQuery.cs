@@ -83,5 +83,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
         /// Gets or sets, whether the metadata availability information is needed.
         /// </summary>
         bool IsMetadataAvailabilityNeeded { get; set; }
+
+        /// <summary>
+        /// Gets or set the maximum observation limit.
+        /// </summary>
+        long MaxObservationLimit { get; set; }
     }
 }
