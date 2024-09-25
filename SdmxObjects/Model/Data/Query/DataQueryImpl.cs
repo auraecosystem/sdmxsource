@@ -158,6 +158,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         public bool IsMetadataAvailabilityNeeded { get; set; }
 
         /// <summary>
+        /// Gets or set the maximum observation limit.
+        /// </summary>
+        public long MaxObservationLimit { get; set; }
+
+        /// <summary>
         ///     Initializes a new instance of the <see cref="DataQueryImpl" /> class.
         /// </summary>
         /// <param name="dataStructure">
