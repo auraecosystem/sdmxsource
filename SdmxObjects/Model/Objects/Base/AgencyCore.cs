@@ -27,8 +27,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Diff;
     using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Extensions;
 
@@ -180,6 +182,30 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 var that = (IAgency)sdmxObject;
                 if (!ObjectUtil.Equivalent(this.FullId, that.FullId))
                 {
+                    return false;
+                }
+
+                return this.DeepEqualsInternal(that, includeFinalProperties);
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// <inheritdoc/>
+        /// </summary>
+        /// <param name="sdmxObject"></param>
+        /// <param name="includeFinalProperties"></param>
+        /// <param name="diff"></param>
+        /// <returns></returns>
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties,IDiffReport diff)
+        {
+            if (sdmxObject != null && sdmxObject.StructureType.EnumType == SdmxStructureEnumType.Agency)
+            {
+                var that = (IAgency)sdmxObject;
+                if (!ObjectUtil.Equivalent(this.FullId, that.FullId))
+                {
+                    diff.AddDiff(sdmxObject, "FullId", this.FullId, that.FullId);
                     return false;
                 }
 
