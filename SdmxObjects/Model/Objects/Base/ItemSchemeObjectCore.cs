@@ -393,4 +393,4 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             return composites;
         }
     }
-}
+}   

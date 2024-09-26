@@ -30,6 +30,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
@@ -205,6 +206,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 var that = (ICode)sdmxObject;
                 if (!ObjectUtil.Equivalent(this._parentCode, that.ParentCode))
                 {
+                    return false;
+                }
+
+                return this.DeepEqualsNameable(that, includeFinalProperties);
+            }
+
+            return false;
+        }
+
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties, IDiffReport diffReport)
+        {
+            if (sdmxObject == null)
+            {
+                return false;
+            }
+
+            if (sdmxObject.StructureType == this.StructureType)
+            {
+                var that = (ICode)sdmxObject;
+                if (!ObjectUtil.Equivalent(this._parentCode, that.ParentCode))
+                {
+                    diffReport.AddDiff(sdmxObject, "Parent Code", this._parentCode, that.ParentCode);
                     return false;
                 }
 

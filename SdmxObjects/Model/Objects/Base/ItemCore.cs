@@ -199,5 +199,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
         public string ItemValue => null;
 
+        public override string BeanKey => this.Id;
+
     }
 }

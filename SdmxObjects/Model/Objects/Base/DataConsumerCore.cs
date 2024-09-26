@@ -27,6 +27,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Util.Extensions;
@@ -121,6 +122,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
+        {
+            if (sdmxObject != null && sdmxObject.StructureType == this.StructureType)
+            {
+                return this.DeepEqualsNameable((IDataConsumer)sdmxObject, includeFinalProperties);
+            }
+
+            return false;
+        }
+
+
+        /// <summary>
+        ///     The deep equals.
+        /// </summary>
+        /// <param name="sdmxObject">The sdmxObject.</param>
+        /// <param name="includeFinalProperties">the include final properties flag.</param>
+        /// <param name="diffReport"></param>
+        /// <returns>
+        ///     The <see cref="bool" /> .
+        /// </returns>
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties,IDiffReport diffReport)
         {
             if (sdmxObject != null && sdmxObject.StructureType == this.StructureType)
             {
