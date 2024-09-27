@@ -1,5 +1,13 @@
 # Changelog
 
+## sdmxsource.net v8.19.2.1 (2024-09-26) (MSDB 6.20)
+
+### Tickets v8.19.2.1
+
+The following new features added:
+
+- SDMXRI-2498: Don't sort data above a configured size of data selection
+
 ## sdmxsource.net v8.19.1 (2024-05-17)
 
 ### Tickets v8.19.1
