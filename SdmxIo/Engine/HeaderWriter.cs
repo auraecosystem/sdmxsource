@@ -26,6 +26,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
     using System;
     using System.Collections.Generic;
     using System.Globalization;
+    using System.Linq;
     using System.Xml;
 
     using Estat.Sri.SdmxParseBase.Model;
@@ -150,6 +151,10 @@ namespace Estat.Sri.SdmxParseBase.Engine
             {
                 WriteHeader20(header, dataStructureObjects);
             }
+            if (this.TargetSchema == SdmxSchemaEnumType.VersionThree)
+            {
+                WriteHeader30(header, SdmxStructureEnumType.Dsd);
+            }
             else
             {
                 WriteHeader21(header, dimensionAtObservation, datasetStructureReference, dataStructureObjects);
@@ -171,10 +176,123 @@ namespace Estat.Sri.SdmxParseBase.Engine
             {
                 WriteHeader20(header, dataflows);
             }
+            else if(this.TargetSchema == SdmxSchemaEnumType.VersionThree)
+            {
+                WriteHeader30(header,SdmxStructureEnumType.Dataflow);
+            }
             else
             {
                 WriteHeader21(header, dimensionAtObservation, datasetStructureReference, dataflows);
             }
+        }
+
+        private void WriteHeader30(IHeader header, SdmxStructureEnumType structureEnumType)
+        {
+            IHeader providedHeader = header;
+            SdmxSchemaEnumType sdmxSchema = this.TargetSchema.EnumType;
+
+            if (header == null)
+            {
+                header = this._retrievalManager != null
+                             ? this._retrievalManager.Header
+                             : new HeaderImpl(
+                                   string.Format(System.Globalization.CultureInfo.InvariantCulture, "IDREF{0}", DateTime.Now.Ticks.ToString(CultureInfo.InvariantCulture)),
+                                   DefaultSenderId);
+            }
+
+            // start header
+            this.WriteStartElement(this.Namespaces.Message, ElementNameTable.Header);
+
+            // id
+            this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.ID, header.Id);
+
+            // test
+            this.WriteElement(this.Namespaces.Message, ElementNameTable.Test, header.Test);
+
+            // prepared
+            DateTime prepared = header.Prepared.HasValue ? header.Prepared.Value : DateTime.Now;
+            this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.Prepared, DateUtil.FormatDate(prepared));
+
+            // sender TODO ensure/check that Sender cannot be null
+            this.WritePartyType(header.Sender, ElementNameTable.Sender);
+
+            // receiver TODO ensure/check that Receiver cannot be null
+            foreach (IParty text in header.Receiver)
+            {
+                this.WritePartyType(text, ElementNameTable.Receiver);
+            }
+
+            this.WriteTextType(this.Namespaces.Common, header.Name, ElementNameTable.Name);
+            Action<NamespacePrefixPair, ElementNameTable, IStructureReference> writeRef;
+            writeRef = WriteRef30;
+
+            var relevantStructuers = header.Structures.Where(x => x.StructureReference.TargetReference == structureEnumType);
+            if (relevantStructuers.Count() > 0)
+            {
+                ElementNameTable structureElement = GetStructureElement(structureEnumType);
+
+
+                // structures (2.1)
+                foreach (var structure in relevantStructuers)
+                {
+                    // start structure  (message ns)
+                    this.WriteStartElement(this.Namespaces.Message, ElementNameTable.Structure);
+
+                    // write structureId attribute
+                    this.WriteAttributeString(AttributeNameTable.structureID, GetRef(structure.StructureReference));
+
+                    // structure specific namespace attribute
+                    if (this.Namespaces.DataSetStructureSpecific != null)
+                    {
+                        this.WriteAttributeString(
+                            AttributeNameTable.@namespace,
+                            this.Namespaces.DataSetStructureSpecific.NS);
+                    }
+
+                    // end structure (message ns)
+                    this.WriteEndElement();
+                }
+            }
+
+            if (providedHeader != null)
+            {
+                if (header.DataProviderReference != null)
+                {
+                    writeRef(this.Namespaces.Message, ElementNameTable.DataProvider, header.DataProviderReference);
+                }
+
+                if (header.Action != null)
+                {
+                    // datasetaction (2.0) - NOTE in java 0.9.4 because they use buffering, if null they retrieve this info from dataset header. We can't
+                    // TODO check also DataSetHeader 
+                    this.TryToWriteElement(
+                        this.Namespaces.Message,
+                        ElementNameTable.DataSetAction,
+                        header.Action.Action);
+                }
+
+                // datasetId (2.1) - NOTE in java 0.9.4 because they use buffering, if null they retrieve this info from dataset header. We can't
+                // TODO check also DataSetHeader 
+                this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.DataSetID, header.DatasetId);
+
+
+                // extracted
+                this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.Extracted, header.Extracted);
+
+                // report begin
+                this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.ReportingBegin, header.ReportingBegin);
+
+                // report end
+                this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.ReportingEnd, header.ReportingEnd);
+
+                // embargo date (2.1)
+                this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.EmbargoDate, header.EmbargoDate);
+
+                // source
+                this.WriteTextType(this.Namespaces.Message, header.Source, ElementNameTable.Source);
+            }
+
+            this.WriteEndElement();
         }
 
         /// <summary>
@@ -338,7 +456,6 @@ namespace Estat.Sri.SdmxParseBase.Engine
             {
                 throw new ArgumentNullException("dataStructureObjects");
             }
-
             // start header
             this.WriteStartElement(this.Namespaces.Message, ElementNameTable.Header);
 
@@ -371,6 +488,8 @@ namespace Estat.Sri.SdmxParseBase.Engine
             {
                 writeRef = WriteRef21;
             }
+            
+
 
             if (dataStructureObjects.Count > 0)
             {
