@@ -932,7 +932,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                         StructureReferenceDetail.GetFromEnum(StructureReferenceDetailEnumType.Parents),
                         SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ContentConstraint),
                         dataQuery.FlowRef,
-                        true));
+                        false));
 
                 if (sdmxObjects?.ContentConstraintObjects != null && sdmxObjects.ContentConstraintObjects.Any(x => !x.IsDefiningActualDataPresent))
                 {
