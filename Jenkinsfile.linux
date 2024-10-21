@@ -19,7 +19,7 @@ pipeline {
     CONFIG="${params.build_config}"
   }
   tools {
-    dotnetsdk 'dotnet6'
+    dotnetsdk 'dotnet8'
     nodejs "Latest"
   }
   stages {
