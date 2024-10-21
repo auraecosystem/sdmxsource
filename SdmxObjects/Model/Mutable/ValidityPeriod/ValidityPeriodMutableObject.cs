@@ -155,7 +155,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ValidityPeriod
         /// <returns></returns>
         public DateTime? StartDate=> startDate;
 
-        public bool HasValidityPeriod => throw new NotImplementedException();
+        /// <summary>
+        /// <inheritdoc/>
+        /// </summary>
+        public bool HasValidityPeriod { get; set; }
 
         /// <summary>
         /// <inheritdoc/>

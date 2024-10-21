@@ -26,7 +26,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using System;
     using System.Collections.Generic;
     using System.Linq;
-
+    using Newtonsoft.Json;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Diff;
@@ -140,6 +140,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     Gets the composites.
         /// </summary>
+        [JsonIgnore]
         public virtual ISet<ISdmxObject> Composites
         {
             get
@@ -156,6 +157,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     Gets the cross references.
         /// </summary>
+        [JsonIgnore]
         public virtual ISet<ICrossReference> CrossReferences
         {
             get
@@ -193,6 +195,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         /// Gets all the cross references.
         /// </summary>
+        [JsonIgnore]
         public virtual IList<ICrossReference> AllCrossReferences
         {
             get
@@ -231,6 +234,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     Gets the parent.
         /// </summary>
+        [JsonIgnore]
         public virtual ISdmxObject Parent
         {
             get
