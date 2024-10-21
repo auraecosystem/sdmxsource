@@ -2,7 +2,10 @@
 
 pipeline {
   agent { 
-    docker { image 'mcr.microsoft.com/dotnet/sdk:8.0' }
+    docker { 
+      image 'mcr.microsoft.com/dotnet/sdk:8.0' 
+      args '-v $NUGET_REPO/:$NUGET_REPO/'
+    }
   } 
   options {
      buildDiscarder(logRotator(artifactDaysToKeepStr: '10', artifactNumToKeepStr: '5', daysToKeepStr: '10', numToKeepStr: '5'))
@@ -19,9 +22,10 @@ pipeline {
   environment {
     PROJ='CommonAPI.sln'
     CONFIG="${params.build_config}"
+    DOTNET_CLI_HOME = "/tmp/DOTNET_CLI_HOME"
   }
   tools {
-    dotnetsdk 'dotnet8'
+ //   dotnetsdk 'dotnet8'
     nodejs "Latest"
   }
   stages {
