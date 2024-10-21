@@ -36,6 +36,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Attributes;
@@ -207,6 +208,31 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 "{0}_{1}_{2}", 
                 dataStructureObject.AgencyId, 
                 dataStructureObject.Id, 
+                dataStructureObject.Version)
+                .Replace('.', '_')
+                .Replace("@", "_at_")
+                .Replace("$", "_dollar_sign_");
+        }
+
+        /// <summary>
+        ///  Gets the reference from the specified <paramref name="dataStructureObject" />
+        /// </summary>
+        /// <param name="dataStructureObject"></param>
+        /// <returns></returns>
+        /// <exception cref="ArgumentNullException"></exception>
+        protected static string GetRef(IStructureReference dataStructureObject)
+        {
+            if (dataStructureObject == null)
+            {
+                throw new ArgumentNullException("dataStructureObject");
+            }
+
+            // TODO this also used in StartDataSet 
+            return string.Format(
+                CultureInfo.InvariantCulture,
+                "{0}_{1}_{2}",
+                dataStructureObject.AgencyId,
+                dataStructureObject.MaintainableId,
                 dataStructureObject.Version)
                 .Replace('.', '_')
                 .Replace("@", "_at_")

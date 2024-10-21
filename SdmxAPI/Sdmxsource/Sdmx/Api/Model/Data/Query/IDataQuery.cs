@@ -90,5 +90,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
         /// </summary>
         /// <returns>The list of CommonTimePeriodFilter.</returns>
         IList<ICommonTimePeriodFilter> TimeFilters { get; } 
+
+        /// <summary>
+        /// Gets or set the maximum observation limit.
+        /// </summary>
+        long MaxObservationLimit { get; set; }
     }
 }
