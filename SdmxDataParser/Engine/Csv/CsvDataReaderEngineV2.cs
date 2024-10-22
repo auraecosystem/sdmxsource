@@ -1,3 +1,5 @@
+using Org.Sdmxsource.Sdmx.Util.Date;
+
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 {
     using System;
@@ -40,12 +42,20 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         private List<IKeyValue> _datasetAttributes;
         private List<KeyValuePair<string, Item>> _metadataAttributes;
 
-        private string[] _buffer;
         private string _seriesKey;
         private static readonly Regex urnRegex = new Regex(@"(.+):(.+)\(((\d+\.){1,2}\d+)\)", RegexOptions.Compiled);
         private const string IdLabelSeparator = ": ";
         private bool _containsIdsAndLabels;
         private bool _containsActionColumn;
+
+        private string _currentStructure;
+        private const string DATAFLOW_TYPE = "DATAFLOW";
+        private const string DSD_TYPE = "DATASTRUCTURE";
+
+        private const string VALID_FROM = "VALID_FROM";
+        private const string VALID_TO = "VALID_TO";
+        private int _validFromIndex = -1;
+        private int _validToIndex = -1;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CsvDataReaderEngine" /> class.
@@ -103,7 +113,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         ///     Gets the current action if defined on the row.
         /// </summary>
         /// <value> </value>
-        public override DatasetAction CurrentAction => _containsActionColumn ? DatasetAction.GetAction(_buffer[2]) : CurrentDatasetHeader?.Action;
+        public override DatasetAction CurrentAction => _containsActionColumn ? DatasetAction.GetAction(_csvReader[2]) : CurrentDatasetHeader?.Action;
 
         /// <summary>
         ///     The lazy load key.
@@ -133,8 +143,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 attributes.AddRange(BuildKey(_metadataAttributes));
             }
 
-            var obsValue = _valueIndex != -1 ? _buffer[_valueIndex] : null;
-            var obsTime = _timeIndex != -1 ? _buffer[_timeIndex] : null;
+            var obsValue = _valueIndex != -1 ? _csvReader[_valueIndex] : null;
+            var obsTime = _timeIndex != -1 ? _csvReader[_timeIndex] : null;
 
             return new ObservationImpl(
                 CurrentKeyValue, 
@@ -153,38 +163,58 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         /// </returns>
         protected override bool MoveNextDatasetInternal()
         {
-            if (DatasetPosition > -1)
+            if (DatasetPosition == -1)
             {
-                return false;
-            }
-
-            // read header row
-            if (!Read())
-            {
-                return false;
-            }
-
-            if (_csvReader.Context.Parser.Record != null)
-            {
-                if (_csvReader.Context.Parser.Record.Any(x => x.Contains(IdLabelSeparator)))
+                // read header row
+                if (!Read())
                 {
-                    _containsIdsAndLabels = true;
-
+                    return false;
                 }
 
-                _containsActionColumn = _csvReader.Context.Parser.Record[2].Equals("ACTION", StringComparison.OrdinalIgnoreCase);
-                _csvHeaders = ReadHeaders(_csvReader.Context.Parser.Record, _containsActionColumn);
+                if (_csvReader.Context.Parser.Record != null)
+                {
+                    if (_csvReader.Context.Parser.Record.Any(x => x.Contains(IdLabelSeparator)))
+                    {
+                        _containsIdsAndLabels = true;
+
+                    }
+
+                    _containsActionColumn = _csvReader.Context.Parser.Record[2].Equals("ACTION", StringComparison.OrdinalIgnoreCase);
+                    _csvHeaders = ReadHeaders(_csvReader.Context.Parser.Record, _containsActionColumn);
+                }
+
+                HasNext = false;
             }
 
-            // read 1-st data row to obtain dataflow ID
-            if (!Read())
+            do
             {
-                return false;
-            }
+                if (HasNext && IsNewStructure())
+                {
+                    _currentStructure = _csvReader[1];
+                    _seriesKey = null;
 
-            DatasetHeader = GetHeader(_csvReader[1], _containsActionColumn ? _csvReader[2] : null);
+                    var validFrom = _validFromIndex > 0 
+                        ? DateUtil.FormatDate(_csvReader[_validFromIndex], true)
+                        : default;
 
-            return true;
+                    var validTo = _validToIndex > 0
+                        ? DateUtil.FormatDate(_csvReader[_validToIndex], true)
+                        : default;
+
+                    DatasetHeader = GetHeader(
+                        _csvReader[0], 
+                        _csvReader[1], 
+                        _containsActionColumn ? _csvReader[2] : null,
+                        validFrom,
+                        validTo
+                    );
+
+                    return true;
+                }
+            } 
+            while (Read());
+
+            return false;
         }
 
         /// <summary>
@@ -197,8 +227,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         {
             do
             {
-                _buffer = _csvReader.Context.Parser.Record;
-
                 if (IsNewSeriesKey())
                 {
                     _readNextObservation = false;
@@ -206,7 +234,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                     return true;
                 }
             }
-            while (Read());
+            while (!IsNewStructure() && Read());
 
             return false;
         }
@@ -224,8 +252,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 return false;
             }
 
-            _buffer = _csvReader.Context.Parser.Record;
-
             var datasetAttributes = new List<KeyValuePair<string, Item>>();
 
             foreach (var attr in DataStructure.Attributes.Where(x => x.AttachmentLevel == AttributeAttachmentLevel.DataSet && _csvHeaders.ContainsKey(x.Id)))
@@ -235,7 +261,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
             _datasetAttributes = BuildKey(datasetAttributes);
 
-            return _readNextObservation = !IsNewSeriesKey();
+            return _readNextObservation = !IsNewSeriesKey() && !IsNewStructure();
         }
 
 
@@ -252,7 +278,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         {
             base.SetCurrentDsd(currentDsd);
 
-            _buffer = _csvReader.Context.Parser.Record;
             _dimensions = new List<KeyValuePair<string, Item>>();
             _obsAttributes = new List<KeyValuePair<string, Item>>();
 
@@ -307,7 +332,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         {
             base.SetCurrentMsd(currentMsd);
 
-            _buffer = _csvReader.Context.Parser.Record;
             _metadataAttributes = new List<KeyValuePair<string, Item>>();
 
             foreach (var reportStructure in currentMsd.ReportStructures)
@@ -429,6 +453,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                     continue;
                 }
 
+                if (input[i].Equals(VALID_FROM))
+                {
+                    _validFromIndex = i;
+                    continue;
+                }
+
+                if (input[i].Equals(VALID_TO))
+                {
+                    _validToIndex = i;
+                    continue;
+                }
+
                 var header = SanitizeValue(input[i]);
 
                 if (header.Contains('['))
@@ -456,26 +492,60 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 : str.Split(new[] {IdLabelSeparator}, StringSplitOptions.RemoveEmptyEntries)[0].Trim();
         }
 
-        private IDatasetHeader GetHeader(string urn, string action)
+        private IDatasetHeader GetHeader(string structureType, string urn, string action, DateTime validFrom, DateTime validTo)
         {
             urn = SanitizeValue(urn);
             var match = urnRegex.Match(urn);
 
             if(!match.Success)
             {
-                throw new InvalidOperationException(string.Format("Dataflow id is in a wrong format: [{0}], it should be 'AgencyId:DataflowId(Version)'", urn));
+                throw new InvalidOperationException(string.Format("Structure id is in a wrong format: [{0}], it should be 'AgencyId:StructureId(Version)'", urn));
             }
 
-            var dataflowRef = new StructureReferenceImpl(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow))
+            var structureEnumType = SdmxStructureEnumType.Null;
+
+            if (DATAFLOW_TYPE.Equals(structureType, StringComparison.OrdinalIgnoreCase))
+            {
+                structureEnumType = SdmxStructureEnumType.Dataflow;
+            }
+            else if (DSD_TYPE.Equals(structureType, StringComparison.OrdinalIgnoreCase))
+            {
+                structureEnumType = SdmxStructureEnumType.Dsd;
+            }
+            else
+            {
+                throw new InvalidOperationException($"Unknown structure type [{structureType}]");
+            }
+
+            var dataflowRef = new StructureReferenceImpl(SdmxStructureType.GetFromEnum(structureEnumType))
             {
                 MaintainableId = match.Groups[2].Value,
                 AgencyId = match.Groups[1].Value,
                 Version = match.Groups[3].Value
             };
 
-            var datasetAction = string.IsNullOrEmpty(action) ? DatasetAction.GetFromEnum(DatasetActionEnumType.Information) : DatasetAction.GetAction(action);
+            var datasetAction = string.IsNullOrEmpty(action) 
+                ? DatasetAction.GetFromEnum(DatasetActionEnumType.Information) 
+                : DatasetAction.GetAction(action);
 
-            return new DatasetHeaderCore(null, datasetAction, new DatasetStructureReferenceCore(dataflowRef));
+            return new DatasetHeaderCore(
+                null, 
+                datasetAction, 
+                new DatasetStructureReferenceCore(dataflowRef),
+                null,
+                default,
+                default,
+                validFrom,
+                validTo,
+                default,
+                null,
+                null
+            );
+        }
+
+        private bool IsNewStructure()
+        {
+            return _currentStructure != _csvReader[1];
         }
 
         private bool IsNewSeriesKey()
@@ -485,7 +555,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
         private string GetKey()
         {
-            return string.Join("_", _dimensions.Select(kvp => _buffer[kvp.Value.Index]));
+            return string.Join("_", _dimensions.Select(kvp => _csvReader[kvp.Value.Index]));
         }
 
         private bool Read()
@@ -497,7 +567,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         {
             return new List<IKeyValue>(
                 map.Select(kvp => new KeyValueImpl(
-                    kvp.Value.Sanitize ? SanitizeValue(_buffer[kvp.Value.Index]) : _buffer[kvp.Value.Index],
+                    kvp.Value.Sanitize ? SanitizeValue(_csvReader[kvp.Value.Index]) : _csvReader[kvp.Value.Index],
                     kvp.Key)));
         }
     }
