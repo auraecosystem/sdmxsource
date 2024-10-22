@@ -4,7 +4,7 @@ pipeline {
   agent { 
     docker { 
       image 'mcr.microsoft.com/dotnet/sdk:8.0' 
-      args '-v $NUGET_REPO/:$NUGET_REPO/'
+      args '-v $NUGET_REPO/:$NUGET_REPO/ -v $NODEJS_INST:$NODEJS_INST -v $HOME/docker-config/gitconfig-docker:/.gitconfig -v $HOME/docker-config/dotnet-profile.sh:/.profile'
     }
   } 
   options {
@@ -23,6 +23,7 @@ pipeline {
     PROJ='CommonAPI.sln'
     CONFIG="${params.build_config}"
     DOTNET_CLI_HOME = "/tmp/DOTNET_CLI_HOME"
+    BASH_ENV='/.profile'
   }
   tools {
  //   dotnetsdk 'dotnet8'
@@ -38,6 +39,7 @@ pipeline {
       steps {
         dir ('tools') {
           sh 'chmod +x *.sh'
+          sh 'env'
         }
       }
     }
