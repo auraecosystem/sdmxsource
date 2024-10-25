@@ -88,5 +88,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         ///     Gets or sets the version.
         /// </summary>
         string Version { get; set; }
+
+        /// <summary>
+        ///  Gets or set the last modified
+        /// </summary>
+        DateTime? LastModified { get; set; }
     }
 }
