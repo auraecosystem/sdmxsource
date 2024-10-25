@@ -1,5 +1,18 @@
 # Changelog
 
+## sdmxsource.net v10.2.0 (2024-10-25)
+
+The following new features added:
+
+- SDMXRI-2399: If-Modified-Since HTTP support in NSI for external caches of structure & data query responses to reduce NSI/SQL work load
+
+The following bugs have been corrected:
+
+- SDMXRI-2307: Fix unnecessary json error 409 Could not find code in codelist (OECD,PULL_REQUEST)
+- SDMXRI-2498: Don't sort data above a configured size of data selection (OECD,PULL_REQUEST)
+- SDMXRI-2401: Dataflow is returning more data than allowed with the constraints
+- SDMXRI-2344: Target .NET 8
+
 
 ## sdmxsource.net v10.1.0 (2024-09-13)
 
