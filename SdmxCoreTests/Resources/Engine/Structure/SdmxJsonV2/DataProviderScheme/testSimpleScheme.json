@@ -1,0 +1,70 @@
+{
+	"meta": {
+		"id": "IREF921602",
+		"test": false,
+		"schema": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+		"prepared": "2022-02-18T13:49:21Z",
+		"contentLanguages": [
+			"en"
+		],
+		"sender": {
+			"id": "FusionRegistry"
+		}
+	},
+	"data": {
+		"dataProviderSchemes": [
+			{
+				"id": "DATA_PROVIDERS",
+				"name": "TEST",
+				"names": {
+					"en": "TEST"
+				},
+				"version": "1.0",
+				"agencyID": "SDMX",
+				"isExternalReference": false,
+				"isFinal": false,
+				"isPartial": false,
+				"dataProviders": [
+					{
+						"id": "BIS",
+						"name": "Bank for International Settlements",
+						"names": {
+							"en": "Bank for International Settlements"
+						},
+						"links": [
+							{
+								"rel": "self",
+								"urn": "urn:sdmx:org.sdmx.infomodel.base.DataProvider=SDMX:DATA_PROVIDERS(1.0).BIS",
+								"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+								"type": "dataprovider"
+							}
+						]
+					},
+					{
+						"id": "ECB",
+						"name": "European Central Bank",
+						"names": {
+							"en": "European Central Bank"
+						},
+						"links": [
+							{
+								"rel": "self",
+								"urn": "urn:sdmx:org.sdmx.infomodel.base.DataProvider=SDMX:DATA_PROVIDERS(1.0).ECB",
+								"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+								"type": "dataprovider"
+							}
+						]
+					}
+				],
+				"links": [
+					{
+						"rel": "self",
+						"urn": "urn:sdmx:org.sdmx.infomodel.base.DataProviderScheme=SDMX:DATA_PROVIDERS(1.0)",
+						"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+						"type": "dataproviderscheme"
+					}
+				]
+			}
+		]
+	}
+}

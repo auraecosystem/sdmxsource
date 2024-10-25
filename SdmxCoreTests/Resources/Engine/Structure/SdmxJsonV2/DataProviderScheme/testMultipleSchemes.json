@@ -1,0 +1,246 @@
+{
+	"meta": {
+		"id": "IREF921601",
+		"test": false,
+		"schema": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+		"prepared": "2022-02-18T13:49:21Z",
+		"contentLanguages": [
+			"en"
+		],
+		"sender": {
+			"id": "FusionRegistry"
+		}
+	},
+	"data": {
+		"dataProviderSchemes": [
+			{
+				"id": "DATA_PROVIDERS",
+				"name": "TEST",
+				"names": {
+					"en": "TEST"
+				},
+				"version": "1.0",
+				"agencyID": "IMF",
+				"isExternalReference": false,
+				"isFinal": false,
+				"isPartial": false,
+				"dataProviders": [
+					{
+						"id": "HR",
+						"name": "HR",
+						"names": {
+							"en": "HR"
+						},
+						"links": [
+							{
+								"rel": "self",
+								"urn": "urn:sdmx:org.sdmx.infomodel.base.DataProvider=IMF:DATA_PROVIDERS(1.0).HR",
+								"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+								"type": "dataprovider"
+							}
+						],
+						"contacts": [
+							{
+								"name": "Alexie Plexie",
+								"names": {
+									"en": "Alexie Plexie"
+								},
+								"department": "HR",
+								"departments": {
+									"en": "HR",
+									"fr": "Le HR"
+								},
+								"role": "Human Reources",
+								"roles": {
+									"en": "Human Reources",
+									"fr": "Reources Le Human"
+								},
+								"telephones": [
+									"+44 1234 888777",
+									"01234 412345"
+								],
+								"faxes": [
+									"+44 123 333444"
+								],
+								"emails": [
+									"hr@gmail.com"
+								]
+							}
+						]
+					},
+					{
+						"id": "IT",
+						"name": "IT",
+						"names": {
+							"en": "IT"
+						},
+						"description": "In the basement",
+						"descriptions": {
+							"en": "In the basement"
+						},
+						"links": [
+							{
+								"rel": "self",
+								"urn": "urn:sdmx:org.sdmx.infomodel.base.DataProvider=IMF:DATA_PROVIDERS(1.0).IT",
+								"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+								"type": "dataprovider"
+							}
+						]
+					},
+					{
+						"id": "STATISTICS",
+						"name": "STATISTICS",
+						"names": {
+							"en": "STATISTICS"
+						},
+						"links": [
+							{
+								"rel": "self",
+								"urn": "urn:sdmx:org.sdmx.infomodel.base.DataProvider=IMF:DATA_PROVIDERS(1.0).STATISTICS",
+								"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+								"type": "dataprovider"
+							}
+						]
+					},
+					{
+						"id": "MANAGEMENT",
+						"name": "MANAGEMENT",
+						"names": {
+							"en": "MANAGEMENT"
+						},
+						"links": [
+							{
+								"rel": "self",
+								"urn": "urn:sdmx:org.sdmx.infomodel.base.DataProvider=IMF:DATA_PROVIDERS(1.0).MANAGEMENT",
+								"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+								"type": "dataprovider"
+							}
+						]
+					}
+				],
+				"links": [
+					{
+						"rel": "self",
+						"urn": "urn:sdmx:org.sdmx.infomodel.base.DataProviderScheme=IMF:DATA_PROVIDERS(1.0)",
+						"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+						"type": "dataproviderscheme"
+					}
+				]
+			},
+			{
+				"id": "DATA_PROVIDERS",
+				"name": "TEST",
+				"names": {
+					"en": "TEST"
+				},
+				"version": "1.0",
+				"agencyID": "IMF.SUB",
+				"isExternalReference": false,
+				"isFinal": false,
+				"isPartial": false,
+				"dataProviders": [
+					{
+						"id": "HR",
+						"name": "HR",
+						"names": {
+							"en": "HR"
+						},
+						"links": [
+							{
+								"rel": "self",
+								"urn": "urn:sdmx:org.sdmx.infomodel.base.DataProvider=IMF.SUB:DATA_PROVIDERS(1.0).HR",
+								"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+								"type": "dataprovider"
+							}
+						],
+						"contacts": [
+							{
+								"name": "Alexie Plexie",
+								"names": {
+									"en": "Alexie Plexie"
+								},
+								"department": "HR",
+								"departments": {
+									"en": "HR",
+									"fr": "Le HR"
+								},
+								"role": "Human Reources",
+								"roles": {
+									"en": "Human Reources",
+									"fr": "Reources Le Human"
+								},
+								"telephones": [
+									"+44 1234 888777",
+									"01234 412345"
+								],
+								"faxes": [
+									"+44 123 333444"
+								],
+								"emails": [
+									"hr@gmail.com"
+								]
+							}
+						]
+					},
+					{
+						"id": "IT",
+						"name": "IT",
+						"names": {
+							"en": "IT"
+						},
+						"description": "In the basement",
+						"descriptions": {
+							"en": "In the basement"
+						},
+						"links": [
+							{
+								"rel": "self",
+								"urn": "urn:sdmx:org.sdmx.infomodel.base.DataProvider=IMF.SUB:DATA_PROVIDERS(1.0).IT",
+								"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+								"type": "dataprovider"
+							}
+						]
+					},
+					{
+						"id": "STATISTICS",
+						"name": "STATISTICS",
+						"names": {
+							"en": "STATISTICS"
+						},
+						"links": [
+							{
+								"rel": "self",
+								"urn": "urn:sdmx:org.sdmx.infomodel.base.DataProvider=IMF.SUB:DATA_PROVIDERS(1.0).STATISTICS",
+								"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+								"type": "dataprovider"
+							}
+						]
+					},
+					{
+						"id": "MANAGEMENT",
+						"name": "MANAGEMENT",
+						"names": {
+							"en": "MANAGEMENT"
+						},
+						"links": [
+							{
+								"rel": "self",
+								"urn": "urn:sdmx:org.sdmx.infomodel.base.DataProvider=IMF.SUB:DATA_PROVIDERS(1.0).MANAGEMENT",
+								"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+								"type": "dataprovider"
+							}
+						]
+					}
+				],
+				"links": [
+					{
+						"rel": "self",
+						"urn": "urn:sdmx:org.sdmx.infomodel.base.DataProviderScheme=IMF.SUB:DATA_PROVIDERS(1.0)",
+						"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+						"type": "dataproviderscheme"
+					}
+				]
+			}
+		]
+	}
+}
