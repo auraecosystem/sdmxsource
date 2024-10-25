@@ -56,6 +56,8 @@ namespace Org.Sdmxsource.Util
 
         private static AsyncLocal<CancellationToken> _requestAborted = new AsyncLocal<CancellationToken>();
 
+        private static AsyncLocal<DateTime?> _ifModifiedSince = new AsyncLocal<DateTime?>();
+
         private static AsyncLocal<MetadataLevel> _metadataLevel = new AsyncLocal<MetadataLevel>() { Value = MetadataLevel.GetFromEnum(MetadataLevelEnumType.All) };
 
         /// <summary>
@@ -79,6 +81,11 @@ namespace Org.Sdmxsource.Util
             if (!string.IsNullOrEmpty(levelHeader))
             {
                 _metadataLevel.Value = MetadataLevel.ParseString(levelHeader);
+            }
+
+            if (!string.IsNullOrEmpty(headerCollection["If-Modified-Since"]))
+            {
+                _ifModifiedSince.Value = DateTime.Parse(headerCollection["If-Modified-Since"], CultureInfo.InvariantCulture);
             }
 
             _writeUrn.Value = writeUrn;
@@ -145,6 +152,11 @@ namespace Org.Sdmxsource.Util
             set { _dataLastUpdate.Value = value; }
         }
 
+        /// <summary>
+        ///   Gets or sets the last modified.
+        /// </summary>
+        public static DateTime? IfModifiedSince => _ifModifiedSince.Value ?? default(DateTime?);
+          
         /// <summary>
         /// Gets the unit.
         /// </summary>

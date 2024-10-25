@@ -302,6 +302,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             }
         }
 
+        /// <inheritdoc/>
+        public virtual DateTime? LastModified { get; set; } = null;
+
         /// <summary>
         ///     Gets the immutable instance.
         /// </summary>
