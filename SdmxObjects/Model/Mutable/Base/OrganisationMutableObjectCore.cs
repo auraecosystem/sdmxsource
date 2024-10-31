@@ -42,7 +42,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <summary>
         ///     The _contacts
         /// </summary>
-        private readonly IList<IContactMutableObject> _contacts = new List<IContactMutableObject>();
+        private IList<IContactMutableObject> _contacts = new List<IContactMutableObject>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="OrganisationMutableObjectCore" /> class.
@@ -74,6 +74,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             get
             {
                 return this._contacts;
+            }
+            set
+            {
+                this._contacts = value;
             }
         }
 

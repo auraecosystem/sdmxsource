@@ -1,13 +1,8 @@
-using System;
-using System.Collections.Generic;
 using Io.Sdmx.Api.Singleton;
-using Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2;
 using Io.Sdmx.Utils.Core.Application;
 using Io.Sdmx.Utils.Core.Object;
-using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 using SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader;
 using SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2;
 
@@ -47,7 +42,7 @@ namespace SdmxCore.Io.Sdmx.Parsers
             RegisterReader(SdmxJsonGeographicCodelistReaderEngineV2.Instance);
             // RegisterReader(SdmxJsonContentConstraintReaderEngineV2.GetInstance());
             // RegisterReader(SdmxJsonDataConsumerSchemeReaderEngineV2.GetInstance());
-            // RegisterReader(SdmxJsonDataProviderSchemeReaderEngineV2.GetInstance());
+            RegisterReader(SdmxJsonDataProviderSchemeReaderEngineV2.Instance);
             RegisterReader(SdmxJsonDataStructureReaderEngineV2.Instance);
             RegisterReader(SdmxJsonDataflowReaderEngineV2.Instance);
             // RegisterReader(SdmxJsonHierarchicalCodelistReaderEngineV2.GetInstance());

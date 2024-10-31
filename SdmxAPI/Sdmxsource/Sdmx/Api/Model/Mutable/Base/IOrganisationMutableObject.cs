@@ -33,7 +33,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         /// <summary>
         ///     Gets all the contacts for this organisation, this might return empty collection.
         /// </summary>
-        IList<IContactMutableObject> Contacts { get; }
+        IList<IContactMutableObject> Contacts { get; set; }
 
         /// <summary>
         ///     Add a new contact to the list
