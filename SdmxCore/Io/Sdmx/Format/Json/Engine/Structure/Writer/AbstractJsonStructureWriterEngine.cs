@@ -162,6 +162,14 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer
                                 WriteStructuresOfType(jsonGenerator, dsds, additionalLinks, arrayName,
                                     SdmxJsonDataStructureWriterEngineV2.Instance);
                                 break;
+                            case SdmxStructureEnumType.DataProviderScheme:
+                                ISet<IDataProviderScheme> dataProviderSchemes =
+                                    new SortedSet<IDataProviderScheme>(MaintainableSortByIdentifiers<IDataProviderScheme>.Instance);
+                                dataProviderSchemes.AddAll(objects.GetMaintainables(maintainableType).Cast<IDataProviderScheme>());
+                                WriteStructuresOfType(jsonGenerator, dataProviderSchemes, additionalLinks, arrayName,
+                                    SdmxJsonDataProviderSchemeWriterEngineV2.Instance);
+                                break;
+
                                 //TODO SDMXCORE other types too
                             default: continue;
                         }

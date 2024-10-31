@@ -21,8 +21,7 @@
 				},
 				"version": "1.0",
 				"agencyID": "IMF",
-				"isExternalReference": false,
-				"isFinal": false,
+				"isExternalReference": false,				
 				"isPartial": false,
 				"dataProviders": [
 					{
