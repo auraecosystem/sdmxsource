@@ -151,7 +151,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             {
                 WriteHeader20(header, dataStructureObjects);
             }
-            if (this.TargetSchema == SdmxSchemaEnumType.VersionThree)
+            else if (this.TargetSchema == SdmxSchemaEnumType.VersionThree)
             {
                 WriteHeader30(header, SdmxStructureEnumType.Dsd);
             }
@@ -248,6 +248,8 @@ namespace Estat.Sri.SdmxParseBase.Engine
                             AttributeNameTable.@namespace,
                             this.Namespaces.DataSetStructureSpecific.NS);
                     }
+
+                    writeRef(this.Namespaces.Common, structureElement, structure.StructureReference);
 
                     // end structure (message ns)
                     this.WriteEndElement();
