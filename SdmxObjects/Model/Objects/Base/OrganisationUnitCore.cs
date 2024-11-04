@@ -28,6 +28,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Util;
@@ -139,5 +140,31 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ////////////DEEP VALIDATION                         //////////////////////////////////////////////////
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        /// <summary>
+        ///   The deep equals.
+        /// </summary>
+        /// <param name="sdmxObject"></param>
+        /// <param name="includeFinalProperties"></param>
+        /// <param name="diff"></param>
+        /// <returns></returns>
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties, IDiffReport diff)
+        {
+            if (sdmxObject == null)
+            {
+                return false;
+            }
+            if (sdmxObject.StructureType == this.StructureType)
+            {
+                bool returnVal = true;
+                OrganisationUnitCore that = (OrganisationUnitCore)sdmxObject;
+                if (!base.Equivalent(_parentId, that.ParentUnit, "Parent Id", diff))
+                {
+                    returnVal = false;
+                }
+                return base.DeepEqualsInternal((OrganisationUnitCore)sdmxObject, includeFinalProperties, diff) && returnVal;
+            }
+            return false;
+        }
     }
 }
