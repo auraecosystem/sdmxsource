@@ -290,7 +290,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             this.currentPosition = DataPosition.Group;
         }
 
-        public override void WriteObservation(string obsConceptValue, IAnnotation[] annotations)
+        public override void WriteObservation(string obsConceptValue, params IAnnotation[] annotations)
         {
             this.CheckClosed();
             this.CheckDatasetStarted();
@@ -344,7 +344,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         /// </param>
         public override void WriteObservation(string observationConceptId, string obsConceptValue, string obsValue, params IAnnotation[] annotations)
         {
-            throw new SdmxSyntaxException("SDMX 2.1 method called in SDMX 3.0.0 format");
+            if (currentDsdSuperObject.Measures.Count != 1 || !currentDsdSuperObject.Measures.Any(m => m.Id.Equals(PrimaryMeasure.FixedId, StringComparison.Ordinal)))
+            {
+                throw new SdmxSyntaxException("SDMX 2.1 method called with a datastructure with multiple measures in a SDMX 3.0.0 compliant format");
+            }
+
+            // we cannot change the observation concept id
+            WriteObservation(obsConceptValue, annotations);
+            WriteMeasureValue(PrimaryMeasure.FixedId, obsValue);
         }
 
 
