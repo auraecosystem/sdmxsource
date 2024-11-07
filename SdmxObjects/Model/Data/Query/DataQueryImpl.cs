@@ -87,10 +87,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// </summary>
         private readonly bool _applyContentConstraints;
 
-        /// <summary>
-        /// The apply wildcard flag.
-        /// </summary>
-        private readonly bool _applyWildcardValues;
+        private int? _flowRefHash;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="DataQueryImpl" /> class.
@@ -98,7 +95,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// <param name="dataQuery">The data query.</param>
         /// <param name="retrievalManager">The retrieval manager.</param>
         /// <param name="applyContentConstraints">The apply contentConstraints flag.</param>
-        /// <param name="applyWildcardValues">The apply wildcard flag.</param>
         /// <exception cref="SdmxNoResultsException">
         ///     Data Flow could not be found for query :  + dataQuery.FlowRef
         ///     or
@@ -111,7 +107,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         ///     SdmxStructureEnumType.MeasureDimension).Count +  got  + dataQuery.QueryList.Count
         /// </exception>
         /// <exception cref="ArgumentNullException"><paramref name="retrievalManager"/> is <see langword="null" />.</exception>
-        public DataQueryImpl(IRestDataQuery dataQuery, ISdmxObjectRetrievalManager retrievalManager, bool applyContentConstraints = false, bool? applyWildcardValues = null)
+        public DataQueryImpl(IRestDataQuery dataQuery, ISdmxObjectRetrievalManager retrievalManager, bool applyContentConstraints = false)
         {
             if (dataQuery == null)
             {
@@ -126,7 +122,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             this._dataQuery = dataQuery;
             this._retrievalManager = retrievalManager;
             this._applyContentConstraints = applyContentConstraints;
-            this._applyWildcardValues = applyWildcardValues ?? applyContentConstraints;
            
             this._lastUpdated = dataQuery.UpdatedAfter;
             this._timeFilters = dataQuery.TimeFilters;
@@ -149,7 +144,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             }
 
             SetStructureReferences();
-
         }
 
         /// <summary>Gets or sets a value indicating whether [include history].</summary>
@@ -540,11 +534,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                     this.ApplyContentConstraints(this._dataQuery, this._retrievalManager);
 
                 }
-
-                if (this._applyWildcardValues)
-                {
-                    this.ApplyWildCardValues();
-                }
             }
             this.ValidateQuery();
         }
@@ -673,6 +662,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// <exception cref="SdmxSemmanticException">Not enough key values in query, expecting the number of Dimensions got dataQuery.QueryList.Count</exception>
         private void BuildSelections(IRestDataQuery dataQuery)
         {
+            this._dataQuerySelectionGroups.Clear();
+
             ISet<IDataQuerySelection> selections = new HashSet<IDataQuerySelection>();
             if (dataQuery.QueryList.Count > 0)
             {
@@ -794,23 +785,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                 throw new SdmxNoResultsException("Data Flow could not be found for query : " + dataQuery.FlowRef);
             }
         }
-
-
-        private void ApplyWildCardValues()
-        {
-            if (!_dataQuerySelectionGroups.Any())
-            {
-                return;
-            }
-
-            var dataQuerySelectionGroup = _dataQuerySelectionGroups.First();
-
-            foreach (var sel in dataQuerySelectionGroup.SelectionsSet)
-            {
-                sel.Values.AddAll(SpecialDimensionValue.Values.Select(x => x.DimensionValue));
-            }
-        }
-
 
         /// <summary>
         /// Applies the allowed contentConstraints
