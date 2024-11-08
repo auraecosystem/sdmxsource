@@ -18,6 +18,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.DataParser.Model;
+    using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
     using SdmxObjects.Model.Data;
@@ -43,11 +44,19 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         private const string STRUCTURE_COLUMN_VALUE = "DATAFLOW";
         private const string VALUE_COLUMN_ID = "OBS_VALUE";
         private const string ACTION_COLUMN_ID = "ACTION";
-        
+
+        private const string VALID_FROM = "VALID_FROM";
+        private const string VALID_TO = "VALID_TO";
+
 
         private readonly List<string> _requestedComponentIds;
         private List<string> _metadataAttributes;
         private readonly Dictionary<string, IConceptSchemeObject> _metaConceptSchemes;
+        private readonly bool _includeHistory;
+        private readonly bool _isLabelOutput;
+        private string _currentValidFrom;
+        private string _currentValidTo;
+
         /// <summary>
         /// 
         /// </summary>
@@ -56,8 +65,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         {
             this._requestedComponentIds = options.RequestedComponentIds ?? new List<string>();
             this._objectRetrievalManager = objectRetrievalManager;
-            _metadataAttributes = new List<string>();
+            this._metadataAttributes = new List<string>();
             this._metaConceptSchemes = new Dictionary<string, IConceptSchemeObject>();
+            this._includeHistory = options.IncludeHistory;
+            this._isLabelOutput = options.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name));
         }
 
         /// <summary>
@@ -98,6 +109,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 this.currentPosition = DataPosition.Dataset;
                 _currentAction = header?.Action ?? DatasetAction.GetFromEnum(DatasetActionEnumType.Information);
 
+                this.SetCurrentIncludeHistoryValues(header);
+
                 // The same dataflow, different action (updated-after case)
                 return;
             }
@@ -119,6 +132,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
             this.SetCurrentMsd(dataStructure);
 
+            this.SetCurrentIncludeHistoryValues(header);
             this.WriteCsvHeader(dataflow, dataStructure);
             this.datasetStarted = true;
         }
@@ -172,17 +186,24 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 currentPosition = DataPosition.SeriesKeyAttribute;
             }
 
-            Column column = Validate(id, isAttribute);
-
             var arr = GetPositionalArray();
+            var column = Validate(id, isAttribute);
+            
             arr[column.Index] = this.GetValue(valueRen, column);
+
+            if (this._isLabelOutput)
+            {
+                column = Validate(id, isAttribute, true);
+                arr[column.Index] = this.GetValue(valueRen, column, true);
+            }
+
         }
 
-        private Column Validate(string id, bool isAttribute)
+        private Column Validate(string id, bool isAttribute, bool isName = false)
         {
-            if (!this.columnMap.TryGetValue(isAttribute ? this.GetAttrId(id) : this.GetMeasureId(id), out var column))
+            if (!this.columnMap.TryGetValue(isAttribute ? this.GetAttrId(id, isName) : this.GetMeasureId(id, isName), out var column))
             {
-                throw new InvalidOperationException("Invalid Attribute: " + id);
+                throw new InvalidOperationException($"Invalid {(isAttribute ? "Attribute" : "Measure")}: " + id);
             }
 
             return column;
@@ -257,10 +278,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 }
             }
 
-            Column column = Validate(keyValue.Concept, isAttribute);
-
             var arr = GetPositionalArray();
+            var column = Validate(keyValue.Concept, isAttribute);
+            
             arr[column.Index] = sb.ToString();
+
+            if (this._isLabelOutput)
+            {
+                column = Validate(keyValue.Concept, isAttribute, true);
+                arr[column.Index] = sb.ToString();
+            }
         }
         public override void WriteComplexMeasureValue(IKeyValue keyValue)
         {
@@ -302,7 +329,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             this.currentObsBuffer[0] = STRUCTURE_COLUMN_VALUE;
             this.currentObsBuffer[1] = UrnUtil.GetUrnPostfix(_currentDataflow.AgencyId, _currentDataflow.Id, _currentDataflow.Version);
 
-            if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)))
+            if (this._isLabelOutput)
             {
                 // STRUCTURE NAME
                 this.currentObsBuffer[2] = _currentDataflowName;
@@ -313,7 +340,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 this.currentObsBuffer[2] = _currentAction.ShortFormat;
             }
 
-            //Time Dimension
+            //Time Dimension or Dimension at observation (if time dimension is missing)
             if (this._requestedComponentIds.Any(c => c.Equals(_lastDimension, StringComparison.CurrentCultureIgnoreCase)))
             {
                 Column column;
@@ -321,6 +348,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                     throw new InvalidOperationException("Invalid Dimension: " + _lastDimension);
 
                 this.currentObsBuffer[column.Index] = NormalizeTimeFormat(column, obsConceptValue);
+
+                if (!column.IsTimeDimension && !string.IsNullOrEmpty(obsConceptValue) && this._isLabelOutput)
+                {
+                    if (!this.columnMap.TryGetValue(this.GetDimId(_lastDimension, true), out column))
+                    {
+                        throw new InvalidOperationException("Invalid Dimension: " + _lastDimension);
+                    }
+
+                    this.currentObsBuffer[column.Index] = this.GetValue(obsConceptValue, column, true);
+                }
             }
 
             GenerateGroupBuffer(obsConceptValue);
@@ -374,7 +411,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
             this.groupBuffer[0] = STRUCTURE_COLUMN_VALUE;
             this.groupBuffer[1] = UrnUtil.GetUrnPostfix(_currentDataflow.AgencyId, _currentDataflow.Id, _currentDataflow.Version);
-            this.groupBuffer[2] = _currentAction.ShortFormat;
+
+            if (this._isLabelOutput)
+            {
+                // STRUCTURE NAME
+                this.groupBuffer[2] = _currentDataflowName;
+                this.groupBuffer[3] = _currentAction.ShortFormat;
+            }
+            else
+            {
+                this.groupBuffer[2] = _currentAction.ShortFormat;
+            }
 
             foreach (var groupKeyVal in _currentGroupKey)
             {
@@ -385,7 +432,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
                 this.groupBuffer[column.Index] = this.GetValue(groupKeyVal.Value, column);
 
-                if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)))
+                if (this._isLabelOutput)
                 {
                     if (!this.columnMap.TryGetValue(this.GetDimId(groupKeyVal.Key, true), out column))
                     {
@@ -405,7 +452,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
                 this.groupBuffer[column.Index] = this.GetValue(value.Value, column);
 
-                if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)))
+                if (this._isLabelOutput)
                 {
                     if (!this.columnMap.TryGetValue(this.GetAttrId(value.Key, true), out column))
                     {
@@ -414,6 +461,23 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
                     this.groupBuffer[column.Index] = this.GetValue(value.Value, column, true);
                 }
+            }
+
+            if (this._includeHistory)
+            {
+                if (!this.columnMap.TryGetValue(VALID_FROM, out var columnValidFrom))
+                {
+                    throw new InvalidOperationException("Invalid column: " + VALID_FROM);
+                }
+
+                this.groupBuffer[columnValidFrom.Index] = _currentValidFrom;
+
+                if (!this.columnMap.TryGetValue(VALID_TO, out var columnValidTo))
+                {
+                    throw new InvalidOperationException("Invalid column: " + VALID_TO);
+                }
+
+                this.groupBuffer[columnValidTo.Index] = _currentValidTo;
             }
         }
 
@@ -463,7 +527,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             this.csvWriter.WriteField(STRUCTURE_ID_COLUMN_ID);
             index++;
 
-            if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)))
+            if (this._isLabelOutput)
             {
                 // STRUCTURE NAME
                 this.csvWriter.WriteField(STRUCTURE_NAME_COLUMN_ID);
@@ -487,7 +551,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                         this.csvWriter.WriteField(this.GetColumn(dim.Id, dim));
 
                         _lastDimension = dim.Id;
-                        if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)))
+
+                        if (this._isLabelOutput)
                         {
                             this.columnMap[this.GetDimId(dim.Id, true)] = new Column(dim.Id, index++, dim.TimeDimension, false);
                             this.csvWriter.WriteField(this.GetColumn(dim.Id, dim, true));
@@ -506,6 +571,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                     if (this._requestedComponentIds.Any(r => r.Equals(measure.Id, StringComparison.CurrentCultureIgnoreCase)))
                     {
                         this.columnMap[this.GetMeasureId(measure.Id)] = new Column(measure.Id, index++, false, measure.Representation?.TextFormat?.TextType?.IsNumericTextType ?? false);
+                        
                         if (IsComplex(measure))
                         {
                             this.csvWriter.WriteField($"{this.GetColumn(measure.Id, measure)}[]");
@@ -515,7 +581,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                             this.csvWriter.WriteField(this.GetColumn(measure.Id, measure));
                         }
 
-                        if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)))
+                        if (this._isLabelOutput)
                         {
                             this.columnMap[this.GetMeasureId(measure.Id, true)] = new Column(measure.Id, index++, false, measure.Representation?.TextFormat?.TextType?.IsNumericTextType ?? false);
                             this.csvWriter.WriteField(this.GetColumn(measure.Id, measure, true));
@@ -543,7 +609,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                             this.csvWriter.WriteField(this.GetColumn(attr.Id, attr));
                         }
 
-                        if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)))
+                        if (this._isLabelOutput)
                         {
                             this.columnMap[this.GetAttrId(attr.Id, true)] = new Column(attr.Id, index++, false, attr.Representation?.TextFormat?.TextType?.IsNumericTextType ?? false);
                             this.csvWriter.WriteField(this.GetColumn(attr.Id, attr, true));
@@ -577,7 +643,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
                         this.csvWriter.WriteField(this.GetColumn(hierarchicalId, metadataAttribute));
 
-                        if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)))
+                        if (this._isLabelOutput)
                         { 
                             this.columnMap[this.GetAttrId(hierarchicalId, true)] = new Column(hierarchicalId, index++, false, metadataAttribute.Representation?.TextFormat?.TextType?.IsNumericTextType ?? false)
                             {
@@ -587,6 +653,15 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                         }
                     }
                 }
+            }
+
+            if (_includeHistory)
+            {
+                this.columnMap[VALID_FROM] = new Column(VALID_FROM, index++, false, false);
+                this.csvWriter.WriteField(VALID_FROM);
+
+                this.columnMap[VALID_TO] = new Column(VALID_TO, index++, false, false);
+                this.csvWriter.WriteField(VALID_TO);
             }
 
             this.datasetBuffer = new string[index];
@@ -682,7 +757,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         private string GetColumn(string id, IComponent component, bool isName = false)
         {
             if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Id)) ||
-                (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)) && !isName))
+                (this._isLabelOutput && !isName))
             {
                 return id;
             }
@@ -715,6 +790,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
             return conceptScheme;
         }
+
+        private void SetCurrentIncludeHistoryValues(IDatasetHeader header)
+        {
+            if (!this._includeHistory || header == null)
+            {
+                return;
+            }
+
+            _currentValidFrom = header.ValidFrom != default ? DateUtil.FormatDate(header.ValidFrom) : null;
+            _currentValidTo = header.ValidTo != default ? DateUtil.FormatDate(header.ValidTo) : null;
+        }
+
         #endregion
     }
 }
