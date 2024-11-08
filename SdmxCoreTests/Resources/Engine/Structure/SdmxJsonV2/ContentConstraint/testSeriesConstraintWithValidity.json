@@ -1,0 +1,165 @@
+{
+	"meta": {
+		"id": "IREF310303",
+		"test": false,
+		"schema": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+		"prepared": "2023-08-22T19:03:51Z",
+		"contentLanguages": [
+			"en"
+		],
+		"sender": {
+			"id": "FusionRegistry"
+		}
+	},
+	"data": {
+		"dataConstraints": [
+			{
+				"links": [
+					{
+						"rel": "self",
+						"type": "dataconstraint",
+						"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+						"urn": "urn:sdmx:org.sdmx.infomodel.registry.DataConstraint=ACY:CONS4(1.0)"
+					}
+				],
+				"id": "CONS4",
+				"name": "CONS4 Name",
+				"names": {
+					"en": "CONS4 Name"
+				},
+				"version": "1.0",
+				"agencyID": "ACY",
+				"isExternalReference": false,
+				"role": "Allowed",
+				"constraintAttachment": {
+					"dataflows": [
+						"urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=ACY:EXR(1.0)"
+					]
+				},
+				"dataKeySets": [
+					{
+						"isIncluded": true,
+						"keys": [
+							{
+								"keyValues": [
+									{
+										"id": "FREQ",
+										"value": "A"
+									},
+									{
+										"id": "REF_AREA",
+										"value": "UK"
+									},
+									{
+										"id": "INDICATOR",
+										"value": "ABC"
+									}
+								]
+							},
+							{
+								"keyValues": [
+									{
+										"id": "FREQ",
+										"value": "A"
+									},
+									{
+										"id": "REF_AREA",
+										"value": "FR"
+									},
+									{
+										"id": "INDICATOR",
+										"value": "ABC"
+									}
+								]
+							},
+							{
+								"validFrom": "2008",
+								"keyValues": [
+									{
+										"id": "FREQ",
+										"value": "A"
+									},
+									{
+										"id": "REF_AREA",
+										"value": "DE"
+									},
+									{
+										"id": "INDICATOR",
+										"value": "ABC"
+									}
+								]
+							},
+							{
+								"keyValues": [
+									{
+										"id": "FREQ",
+										"value": "M"
+									},
+									{
+										"id": "REF_AREA",
+										"value": "UK"
+									},
+									{
+										"id": "INDICATOR",
+										"value": "ABC"
+									}
+								]
+							},
+							{
+								"validTo": "2010",
+								"keyValues": [
+									{
+										"id": "FREQ",
+										"value": "Q"
+									},
+									{
+										"id": "REF_AREA",
+										"value": "UK"
+									},
+									{
+										"id": "INDICATOR",
+										"value": "ABC"
+									}
+								]
+							},
+							{
+								"keyValues": [
+									{
+										"id": "FREQ",
+										"value": "Q"
+									},
+									{
+										"id": "REF_AREA",
+										"value": "FR"
+									},
+									{
+										"id": "INDICATOR",
+										"value": "ABC"
+									}
+								]
+							},
+							{
+								"validFrom": "2008",
+								"validTo": "2009",
+								"keyValues": [
+									{
+										"id": "FREQ",
+										"value": "Q"
+									},
+									{
+										"id": "REF_AREA",
+										"value": "DE"
+									},
+									{
+										"id": "INDICATOR",
+										"value": "ABC"
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	}
+}

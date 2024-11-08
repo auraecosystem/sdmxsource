@@ -179,6 +179,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             return new KeyValueImpl(componentId, complexValues);
         }
 
+        public List<string> Values => new List<string>();
+
+        public bool HasMultipleValues => false;
+
         /// <summary>
         ///     The compare to.
         /// </summary>

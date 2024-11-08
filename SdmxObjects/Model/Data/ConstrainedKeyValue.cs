@@ -40,6 +40,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
 
         public string Concept => kv.Concept;
 
+        public List<string> Values => kv.Values;
+        
+        public bool HasMultipleValues => kv.HasMultipleValues;
+
         public List<IComplexNodeValue> ComplexNodeValues => kv.ComplexNodeValues;
 
         private ConstrainedKeyValue(string concept, bool removePrefix, params string[] code)

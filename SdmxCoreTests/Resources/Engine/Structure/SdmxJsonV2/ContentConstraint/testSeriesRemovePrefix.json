@@ -1,0 +1,66 @@
+{
+	"meta": {
+		"id": "IREF310306",
+		"test": false,
+		"schema": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+		"prepared": "2023-08-22T19:03:51Z",
+		"contentLanguages": [
+			"en"
+		],
+		"sender": {
+			"id": "FusionRegistry"
+		}
+	},
+	"data": {
+		"dataConstraints": [
+			{
+				"links": [
+					{
+						"rel": "self",
+						"type": "dataconstraint",
+						"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+						"urn": "urn:sdmx:org.sdmx.infomodel.registry.DataConstraint=ACY:CONS2(1.0)"
+					}
+				],
+				"id": "CONS2",
+				"name": "CONS2 Name",
+				"names": {
+					"en": "CONS2 Name"
+				},
+				"version": "1.0",
+				"agencyID": "ACY",
+				"isExternalReference": false,
+				"role": "Allowed",
+				"constraintAttachment": {
+					"dataStructures": [
+						"urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ACY:EXR(1.0)"
+					]
+				},
+				"dataKeySets": [
+					{
+						"isIncluded": true,
+						"keys": [
+							{
+								"keyValues": [
+									{
+										"id": "FREQ",
+										"value": "A"
+									},
+									{
+										"id": "REF_AREA",
+										"value": "UK"
+									},
+									{
+										"id": "INDICATOR",
+										"value": "ABC",
+										"removePrefix": true
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	}
+}
