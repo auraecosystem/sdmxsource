@@ -244,6 +244,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
+        /// <inheritdoc/>
+        public IList<string> CascadeExcludeRoot
+        {
+            get
+            {
+                List<string> cascade = new(_caseCadeList);
+                cascade.RemoveAll(this._values.Contains);
+                return cascade;
+            }
+        }
+
         /// <summary>
         ///     Gets the id.
         /// </summary>

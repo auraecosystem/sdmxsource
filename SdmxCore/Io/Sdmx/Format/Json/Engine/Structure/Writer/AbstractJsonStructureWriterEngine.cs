@@ -52,6 +52,8 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer
     using log4net;
     using SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2;
     using io.sdmx.format.json.engine.structure.writer.sdmx.v2;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+    using Org.Sdmxsource.Sdmx.Api.Util;
 
     public abstract class AbstractJsonStructureWriterEngine : AbstractStructureWriterEngine, IStructureWriterEngine
     {
@@ -168,6 +170,14 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer
                                 dataProviderSchemes.AddAll(objects.GetMaintainables(maintainableType).Cast<IDataProviderScheme>());
                                 WriteStructuresOfType(jsonGenerator, dataProviderSchemes, additionalLinks, arrayName,
                                     SdmxJsonDataProviderSchemeWriterEngineV2.Instance);
+                                break;
+
+                            case SdmxStructureEnumType.ContentConstraint:
+                                ISet<IContentConstraintObject> contentConstraints =
+                                    new SortedSet<IContentConstraintObject>(MaintainableSortByIdentifiers<IContentConstraintObject>.Instance);
+                                contentConstraints.AddAll(objects.GetMaintainables(maintainableType).Cast<IContentConstraintObject>());
+                                WriteStructuresOfType(jsonGenerator, contentConstraints, additionalLinks, arrayName,
+                                    SdmxJsonContentConstraintWriterEngineV2.Instance);
                                 break;
 
                                 //TODO SDMXCORE other types too

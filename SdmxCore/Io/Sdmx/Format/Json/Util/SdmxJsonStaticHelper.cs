@@ -69,6 +69,10 @@ namespace Io.Sdmx.Format.Json.Util
             {
                 type = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.PrimaryMeasure);
             }
+            else if (schema.EnumType == JsonSchemaEnumType.StructureV2 && type == SdmxStructureEnumType.ContentConstraint)
+            {
+                type = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataConstraint);
+            }
             string selfLinkType = type.UrnClass.ToLower();
 
             IMaintainableObject maint = ident.StructureType.IsMaintainable ? ident.MaintainableParent : null;
@@ -139,7 +143,15 @@ namespace Io.Sdmx.Format.Json.Util
             }
             if (link.Urn != null)
             {
-                writer.WriteStringField("urn", link.Urn.ToString());
+                if (link.Type == "dataconstraint")
+                {
+                    writer.WriteStringField("urn", link.Urn.ToString().Replace("ContentConstraint", "DataConstraint"));
+                }
+                else
+                {
+                    writer.WriteStringField("urn", link.Urn.ToString());
+                }
+               
             }
             if (ObjectUtil.ValidCollection(link.GetTitles(false)))
             {

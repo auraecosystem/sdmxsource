@@ -51,5 +51,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data
         /// Get the complex node values 
         /// </summary>
         List<IComplexNodeValue> ComplexNodeValues { get; }
+
+        /// <summary>
+        ///  Get a list of values or null if only one value exists
+        /// </summary>
+        List<string> Values { get; }
+
+        /// <summary>
+        ///  true if there are multiple values
+        /// </summary>
+        bool HasMultipleValues { get; }
     }
 }
