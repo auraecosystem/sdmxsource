@@ -90,7 +90,7 @@ namespace SdmxCoreTests.Format.Json.Reader.Generic
             AssertReader(TestContentConstraintInstances.GetSeriesConstraintWithMultiValues());
         }
 
-        [Ignore("Need first to clarify the way Dates are created in SdmxCore")]
+        [Ignore("Need to check further ValidityPeriod. In spite of the fact the comparing objects are identical the Equals method return false")]
         [Test]
         public void TestSeriesConstraintWithValidity()
         {           
