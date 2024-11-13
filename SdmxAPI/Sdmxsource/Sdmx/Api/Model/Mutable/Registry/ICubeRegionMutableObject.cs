@@ -39,12 +39,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry
         /// <summary>
         ///     Gets the attribute values.
         /// </summary>
-        IList<IKeyValuesMutable> AttributeValues { get; }
+        IList<IKeyValuesMutable> AttributeValues { get; set; }
 
         /// <summary>
         ///     Gets the key values.
         /// </summary>
-        IList<IKeyValuesMutable> KeyValues { get; }
+        IList<IKeyValuesMutable> KeyValues { get; set; }
 
         /// <summary>
         ///     The add attribute value.

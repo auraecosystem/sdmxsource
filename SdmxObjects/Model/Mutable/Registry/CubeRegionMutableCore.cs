@@ -25,7 +25,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
 {
     using System;
     using System.Collections.Generic;
-    using System.Linq;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
@@ -43,12 +42,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <summary>
         ///     The _attribute values.
         /// </summary>
-        private readonly IList<IKeyValuesMutable> _attributeValues;
+        private IList<IKeyValuesMutable> _attributeValues;
 
         /// <summary>
         ///     The _key values.
         /// </summary>
-        private readonly IList<IKeyValuesMutable> _keyValues;
+        private IList<IKeyValuesMutable> _keyValues;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CubeRegionMutableCore" /> class.
@@ -101,6 +100,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
             {
                 return this._attributeValues;
             }
+            set
+            {
+                if (value != null)
+                {
+                    this._attributeValues = value;
+                }
+                
+            }
         }
 
         /// <summary>
@@ -111,6 +118,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
             get
             {
                 return this._keyValues;
+            }
+            set 
+            {
+                this._keyValues = value;
             }
         }
 
