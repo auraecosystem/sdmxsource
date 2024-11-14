@@ -229,9 +229,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 {
                     return false;
                 }
-                if (!this.Equivalent(ValidityPeriod, that.ValidityPeriod, "Validity Period", diffReport))
+                if (!this.Equivalent(_validityPeriod, that.ValidityPeriod, "Validity Period", diffReport))
                 {
-                    return false;
+                     return false;
                 }
                 return true;
             }
