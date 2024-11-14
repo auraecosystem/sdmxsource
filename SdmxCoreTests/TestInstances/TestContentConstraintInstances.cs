@@ -234,11 +234,11 @@ namespace SdmxCoreTests.TestInstances
             IKeyValuesMutable keyValues2 = new KeyValuesMutableImpl();
 
             keyValues2.Id = "UNIT_MULT";
-                                
-            keyValues2.AddValue("15");
-            keyValues2.AddValue("12");
-            keyValues2.AddValue("9");
+                                                            
             keyValues2.AddValue("8");
+            keyValues2.AddValue("9");
+            keyValues2.AddValue("12");
+            keyValues2.AddValue("15");
 
             cubeRegionExc.AddAttributeValue(keyValues2);
             tCons.ExcludedCubeRegion = cubeRegionExc;
