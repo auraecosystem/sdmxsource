@@ -29,6 +29,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
@@ -181,7 +182,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             return false;
         }
-
+       
         /// <summary>
         ///     The get composites internal.
         /// </summary>

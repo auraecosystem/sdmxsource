@@ -10,32 +10,23 @@
  * Copyright © 2022, Bank for International Settlements
  ******************************************************************************/
 using Io.Sdmx.Utils.Core.Application;
-using Io.Sdmx.Utils.Sdmx.Xs;
 using NUnit.Framework;
 using Org.Sdmxsource.Sdmx.Api.Constants;
-using Org.Sdmxsource.Sdmx.Api.Util;
-using Org.Sdmxsource.Sdmx.Util.Date;
-using Org.Sdmxsource.Util.Io;
-using Org.Sdmxsource.Util;
-using System.Drawing;
-using SdmxCoreTests.Format.Json.Engine.Structure.Reader.Generic;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
-using System.Linq;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-using SdmxCore.Io.Sdmx.Parsers;
+using Org.Sdmxsource.Sdmx.Api.Util;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Diff;
+using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
+using Org.Sdmxsource.Util.Io;
+using SdmxCore.Io.Sdmx.Parsers;
+using SdmxCoreTests.Format.Json.Engine.Structure.Reader.Generic;
 
 public class AbstractReaderTests : AbstractReadWriteTests
 {
     private IJsonStructureReaderManager readerEngine;
     private SdmxStructureEnumType structureType;
 
-    public AbstractReaderTests(SdmxStructureEnumType structureType, String format, IJsonStructureReaderManager readerEngine): base(structureType, format)
+    public AbstractReaderTests(SdmxStructureEnumType structureType, String format, IJsonStructureReaderManager readerEngine) : base(structureType, format)
     {
         this.readerEngine = readerEngine;
         this.structureType = structureType;

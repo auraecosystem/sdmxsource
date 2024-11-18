@@ -1,0 +1,293 @@
+// -----------------------------------------------------------------------
+// <copyright file="SdmxJsonContentConstraintReaderEngineV2.cs" company="EUROSTAT">
+//   Date Created : 2024-11-11
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxAPI.
+//     SdmxAPI is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxAPI is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
+// </copyright>
+// -----------------------------------------------------------------------
+namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
+{
+    using System;
+    using System.Collections.Generic;
+    using global::Io.Sdmx.Api.Singleton;
+    using global::Io.Sdmx.Utils.Core.Application;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
+    using Org.Sdmxsource.Util;
+
+    public class SdmxJsonContentConstraintReaderEngineV2 :
+        SdmxJsonAbstractConstraintReaderEngineV2, IFusionSingleton
+    {
+
+        private static SdmxJsonContentConstraintReaderEngineV2 _instance;
+
+        public static SdmxJsonContentConstraintReaderEngineV2 Instance
+        {
+            get
+            {
+                if (_instance == null)
+                {
+                    _instance = new SdmxJsonContentConstraintReaderEngineV2();
+                    IFusionObjectStore.RegisterInstance(_instance);
+                }
+                return _instance;
+
+            }
+        }
+
+        public void DestroyInstance()
+        {
+            _instance = null;
+        }
+
+        private SdmxJsonContentConstraintReaderEngineV2()
+            : base(SdmxStructureEnumType.DataConstraint)
+        {
+        }
+
+        protected override IContentConstraintObject Build(JsonReader jReader, ISdmxObjectRetrievalManager objectRetrievalManager)
+        {
+            IContentConstraintMutableObject ret = new ContentConstraintMutableCore();
+            while (jReader.MoveNext())
+            {
+                if (jReader.IsEndObject())
+                {
+                    break;
+                }
+                if (base.ReadConstraint(ret, jReader))
+                {
+                    continue;
+                }
+                string fieldName = jReader.GetCurrentFieldName();
+                string value = jReader.GetValueAsString();
+
+                switch (fieldName)
+                {
+                    case "role":
+                        ret.IsDefiningActualDataPresent = value.Equals("Actual");
+                        break;
+                    case "cubeRegions":
+                        IList<DescribedCube> cubes = ReadCubeReg(jReader);
+                        foreach (DescribedCube describedSube in cubes)
+                        {
+                            if (describedSube.IsIncluded)
+                            {
+                                ret.IncludedCubeRegion = describedSube.Cube;
+                            }
+                            else
+                            {
+                                ret.ExcludedCubeRegion = describedSube.Cube;
+                            }
+                        }
+                        break;
+                    case "releaseCalendar":
+                        IDictionary<string, string> relCalObj = jReader.ReadStringMap();
+                        IReleaseCalendarMutableObject relCalMut = new ReleaseCalendarMutableCore();
+                        string offset = relCalObj["offset"];
+                        string periodicity = relCalObj["periodicity"];
+                        string tolerance = relCalObj["tolerance"];
+                        if (ObjectUtil.ValidString(offset))
+                        {
+                            relCalMut.Offset = offset;
+                        }
+                        if (ObjectUtil.ValidString(periodicity))
+                        {
+                            relCalMut.Periodicity = periodicity;
+                        }
+                        if (ObjectUtil.ValidString(tolerance))
+                        {
+                            relCalMut.Tolerance = tolerance;
+                        }
+                        ret.ReleaseCalendar = relCalMut;
+                        break;
+                }
+            }
+            return ret.ImmutableInstance;
+        }
+
+        private IList<IKeyValuesMutable> ReadKeyValues(JsonReader jReader)
+        {
+            IList<IKeyValuesMutable> ret = new List<IKeyValuesMutable>();
+            while (jReader.MoveNext())
+            {
+                if (jReader.IsEndArray())
+                {
+                    break;
+                }
+                IKeyValuesMutable kv = new KeyValuesMutableImpl();
+                while (jReader.MoveNext())
+                {
+                    if (jReader.IsEndObject())
+                    {
+                        break;
+                    }
+                    string currentFieldName = jReader.GetCurrentFieldName();
+                    switch (currentFieldName)
+                    {
+                        case "id":
+                            kv.Id = jReader.GetValueAsString();
+                            break;
+                        case "values":
+                            ReadValues(kv, jReader);
+                            break;
+                        case "removePrefix":
+                            kv.IsRemovePrefix = jReader.GetValueAsBoolean() ?? false;
+                            break;
+                        default:
+                            continue;
+                    }
+                }
+                ret.Add(kv);
+            }
+            return ret;
+        }
+
+        private void ReadValues(IKeyValuesMutable kv, JsonReader jReader)
+        {
+            while (jReader.MoveNext())
+            {
+                if (jReader.IsEndArray())
+                {
+                    break;
+                }
+                if (jReader.IsStartObject())
+                {
+                    ReadValue(kv, jReader);
+                }
+            }
+        }
+
+        private void ReadValue(IKeyValuesMutable kv, JsonReader jReader)
+        {
+            string constrainedValue = null;
+            bool excludeRoot = false;
+            bool cascade = false;
+            string validFrom = null;
+            string validTo = null;
+            while (jReader.MoveNext())
+            {
+                if (jReader.IsEndObject())
+                {
+                    break;
+                }
+                string value = jReader.GetValueAsString();
+                switch (jReader.GetCurrentFieldName())
+                {
+                    case "value":
+                        constrainedValue = value;
+                        break;
+                    case "validFrom":
+                        validFrom = value;
+                        break;
+                    case "validTo":
+                        validTo = value;
+                        break;
+                    case "cascadeValues":
+                        if (value.Equals("excluderoot"))
+                        {
+                            excludeRoot = true;
+                        }
+                        else if (value.Equals("true", StringComparison.OrdinalIgnoreCase))
+                        {
+                            cascade = true;
+                        }
+                        break;
+                }
+            }
+            if (!excludeRoot)
+            {
+                kv.AddValue(constrainedValue);
+                if (cascade)
+                {
+                    kv.AddCascade(constrainedValue);
+                }
+            }
+            else
+            {
+                kv.AddCascade(constrainedValue);
+            }
+            if (ObjectUtil.ValidOneString(validFrom, validTo))
+            {
+                kv.SetValidity(constrainedValue, validFrom, validTo);
+            }
+        }
+
+        private IList<DescribedCube> ReadCubeReg(JsonReader jReader)
+        {
+            IList<DescribedCube> ret = new List<DescribedCube>();
+            while (jReader.MoveNext())
+            {
+                if (jReader.IsEndArray())
+                {
+                    break;
+                }
+                if (!jReader.IsStartObject())
+                {
+                    continue;
+                }
+                DescribedCube cubeWrapper = new DescribedCube(new CubeRegionMutableCore());
+                while (jReader.MoveNext())
+                {
+                    if (jReader.IsEndObject())
+                    {
+                        break;
+                    }
+                    string fieldName = jReader.GetCurrentFieldName();
+                    switch (fieldName)
+                    {
+                        case "include":
+                            cubeWrapper.IsIncluded = jReader.GetValueAsBoolean() ?? false;
+                            break;
+                        case "components":
+                            IList<IKeyValuesMutable> attras = ReadKeyValues(jReader);
+                            cubeWrapper.Cube.AttributeValues = attras;
+                            break;
+                        case "keyValues":
+                            IList<IKeyValuesMutable> kvs = ReadKeyValues(jReader);
+                            cubeWrapper.Cube.KeyValues = kvs;
+                            break;
+                    }
+                }
+                ret.Add(cubeWrapper);
+            }
+            return ret;
+        }
+
+        /// <summary> 
+        /// 
+        /// Describes if this Cube region is "included" or not 
+        /// </summary> 
+        private class DescribedCube
+        {
+            private readonly ICubeRegionMutableObject _cube;
+
+            public DescribedCube(ICubeRegionMutableObject cube)
+            {
+                this._cube = cube;
+            }
+
+            public bool IsIncluded { get; set; }
+            public ICubeRegionMutableObject Cube => _cube;
+        }
+    }
+
+}

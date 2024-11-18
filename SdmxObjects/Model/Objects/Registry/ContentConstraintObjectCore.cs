@@ -375,8 +375,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 {
                     retValue = false;
                 }
-
-                return this.DeepEqualsConstraint(that, includeFinalProperties,diffReport) && retValue;
+                
+                return base.DeepEqualsIdentifiable(that, includeFinalProperties) && retValue;
             }
 
             return false;

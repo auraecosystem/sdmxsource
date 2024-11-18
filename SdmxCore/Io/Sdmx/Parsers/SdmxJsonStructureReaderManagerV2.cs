@@ -40,7 +40,7 @@ namespace SdmxCore.Io.Sdmx.Parsers
             RegisterReader(SdmxJsonGeoGridCodelistReaderEngineV2.Instance);
             RegisterReader(SdmxJsonConceptSchemeReaderEngineV2.Instance);
             RegisterReader(SdmxJsonGeographicCodelistReaderEngineV2.Instance);
-            // RegisterReader(SdmxJsonContentConstraintReaderEngineV2.GetInstance());
+            RegisterReader(SdmxJsonContentConstraintReaderEngineV2.Instance);
             // RegisterReader(SdmxJsonDataConsumerSchemeReaderEngineV2.GetInstance());
             RegisterReader(SdmxJsonDataProviderSchemeReaderEngineV2.Instance);
             RegisterReader(SdmxJsonDataStructureReaderEngineV2.Instance);
