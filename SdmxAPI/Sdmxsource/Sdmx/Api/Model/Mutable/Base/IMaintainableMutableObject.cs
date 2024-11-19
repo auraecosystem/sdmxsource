@@ -93,5 +93,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         ///  Gets or set the last modified
         /// </summary>
         DateTime? LastModified { get; set; }
+
+        /// <summary>
+        /// Gets or sets the string representation for the object
+        /// </summary>
+        string RawString { get; set; }
     }
 }

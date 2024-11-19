@@ -17,6 +17,9 @@ using Org.Sdmxsource.Sdmx.Util.Date;
 using System.Collections.Generic;
 using System.IO;
 using System;
+using System.Linq;
+using Newtonsoft.Json.Bson;
+using Newtonsoft.Json.Linq;
 
 namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
 {
@@ -33,8 +36,14 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
         private Stack<Iterator> iteratorStack;
         private bool iterating;
         private JsonStackItem currentStackItem;
-        private string fieldName;
+        private string _fieldName;
         private TextReader streamReader;
+        private StringWriter _stringWriter;
+        private JsonTextWriter _jsonWriter;
+        private bool _writingIsStarted;
+        private string[] _notReadProperties = {"urn","uri"};
+        private object _lastWrittenValue;
+        private JsonToken _previousToken;
 
         public interface Iterator
         {
@@ -132,7 +141,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
                 }
                 else
                 {
-                    it.Next(fieldName);
+                    it.Next(_fieldName);
                 }
             }
         }
@@ -218,19 +227,43 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
 
         public bool IsEndArray() => token == JsonToken.EndArray;
 
-        public string GetCurrentFieldName() => fieldName;
+        public string GetCurrentFieldName() => _fieldName;
 
-        public int GetValueAsInt() => token == JsonToken.Integer ? Convert.ToInt32(jReader.Value) : 0;
+        public int GetValueAsInt()
+        {
+            if (ShouldWrite() && jReader.Value != null && _lastWrittenValue != jReader.Value)
+            {
+                _jsonWriter.WriteValue(jReader.Value);
+                _lastWrittenValue = jReader.Value;
+            }
+            return token == JsonToken.Integer ? Convert.ToInt32(jReader.Value) : 0;
+        }
 
-        public string GetValueAsString() => jReader.Value?.ToString();
+        public string GetValueAsString()
+        {
+            if (ShouldWrite() && jReader.Value != null && _lastWrittenValue != jReader.Value )
+            {
+                _jsonWriter.WriteValue(jReader.Value);
+                _lastWrittenValue = jReader.Value;
+            }
+            return jReader.Value?.ToString();
+        }
 
         public DateTime? GetValueAsDate()
         {
-            var dateStr = GetValueAsString();
-            return DateUtil.FormatDate(dateStr, true);
+           var dateStr = GetValueAsString();
+           return DateUtil.FormatDate(dateStr, true);
         }
 
-        public bool? GetValueAsBoolean() => jReader.Value as bool?;
+        public bool? GetValueAsBoolean()
+        {
+            if (ShouldWrite() && jReader.Value != null && _lastWrittenValue != jReader.Value)
+            {
+                _jsonWriter.WriteValue(jReader.Value);
+                _lastWrittenValue = jReader.Value;
+            }
+            return jReader.Value as bool?;
+        }
 
         public JsonToken GetToken() => token;
 
@@ -257,6 +290,11 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             var list = new List<string>();
             while (MoveNext() && token != JsonToken.EndArray)
             {
+                if (ShouldWrite() && jReader.Value != null && _lastWrittenValue != jReader.Value)
+                {
+                    _jsonWriter.WriteValue(jReader.Value);
+                    _lastWrittenValue = jReader.Value;
+                }
                 list.Add(jReader.Value as string);
             }
             return list;
@@ -367,6 +405,21 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
         //    return token != JsonToken.None;
         //}
 
+        public void StartRecording()
+        {
+            _stringWriter = new StringWriter();
+            _jsonWriter = new JsonTextWriter(_stringWriter);
+            _jsonWriter.Formatting = Formatting.Indented;
+            _writingIsStarted = true;
+        }
+
+        public string RawString()
+        {
+            _writingIsStarted = false;
+            _jsonWriter.Close();
+            return "{data:{\"dataConstraints\": [{" + _stringWriter.ToString() + "}]}}";
+            
+        }
         public bool MoveNext()
         {
             JsonStackItem newStackItem = null;
@@ -378,35 +431,91 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
                 {
                     switch (token)
                     {
+
                         case JsonToken.StartArray:
                             // Root Item
                             newStackItem = new JsonStackItem(currentStackItem, null, STACK_TYPE.ARRAY);
                             stack.Push(newStackItem);
+                            if (ShouldWrite())
+                            {
+                                _jsonWriter.WriteStartArray();
+                            }
                             break;
                         case JsonToken.StartObject:
                             // Root Item
                             newStackItem = new JsonStackItem(currentStackItem, null, STACK_TYPE.OBJECT);
                             stack.Push(newStackItem);
+                            if (ShouldWrite())
+                            {
+                                _jsonWriter.WriteStartObject();
+                            }
                             break;
                         case JsonToken.PropertyName:
-                            fieldName = (string)jReader.Value;
+                            _fieldName = (string)jReader.Value;
+                            if (!string.IsNullOrEmpty(_fieldName) && ShouldWrite())
+                            {
+                                //// WritePropertyName in JsonTextWriter determines whether to insert a comma based on the context of the previous token. Specifically:
+                                //// If the previous token is a property, JsonTextWriter adds a comma.
+                                //// If the previous token is an object or array, it doesn't, as it assumes the object or array is self-contained.
+                                //string currentOutput = _stringWriter.ToString();
+                                //if (currentOutput.Length > 0)
+                                //{
+                                //    char lastChar = currentOutput[currentOutput.Length -1]; 
+                                //    if ((lastChar == '}' || lastChar == ']'))
+                                //    {
+                                //        _jsonWriter.WriteRaw(","); 
+                                //    }
+                                //}
+                                if ((_previousToken == JsonToken.EndArray || _previousToken == JsonToken.EndObject) &&
+                                _jsonWriter.WriteState != WriteState.Object)
+                                {
+                                    _jsonWriter.WriteRaw(",");
+                                }
+                                _jsonWriter.WritePropertyName(_fieldName);
+                            }
                             jReader.Read();
                             token = jReader.TokenType;
                             switch (jReader.TokenType)
                             {
                                 case JsonToken.StartArray:
                                     _logger.DebugFormat("Start Array: {0}", jReader.Path);
-                                    newStackItem = new JsonStackItem(currentStackItem, fieldName, STACK_TYPE.ARRAY);
+                                    newStackItem = new JsonStackItem(currentStackItem, _fieldName, STACK_TYPE.ARRAY);
                                     stack.Push(newStackItem);
+                                    if (ShouldWrite())
+                                    {
+                                        _jsonWriter.WriteStartArray();
+                                    }
                                     break;
                                 case JsonToken.StartObject:
                                     _logger.DebugFormat("Start Object: {0}", jReader.Path);
-                                    newStackItem = new JsonStackItem(currentStackItem, fieldName, STACK_TYPE.OBJECT);
+                                    newStackItem = new JsonStackItem(currentStackItem, _fieldName, STACK_TYPE.OBJECT);
                                     stack.Push(newStackItem);
+                                    if (ShouldWrite())
+                                    {
+                                        _jsonWriter.WriteStartObject();
+                                    }
                                     break;
                             }
                             break;
                         case JsonToken.EndArray:
+                            stack.Pop();
+                            if (stack.Count > 0)
+                            {
+                                currentStackItem = stack.Peek();
+                            }
+                            else
+                            {
+                                currentStackItem = null;
+                            }
+                            if (currentStackItem != null)
+                            {
+                                _logger.DebugFormat("End Object|Array: {0}", currentStackItem.FieldName);
+                            }
+                            if (_writingIsStarted)
+                            {
+                                _jsonWriter.WriteEndArray();
+                            }
+                            break;
                         case JsonToken.EndObject:
                             stack.Pop();
                             if (stack.Count > 0)
@@ -421,8 +530,14 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
                             {
                                 _logger.DebugFormat("End Object|Array: {0}", currentStackItem.FieldName);
                             }
+                            if (_writingIsStarted && _jsonWriter.WriteState != WriteState.Start)
+                            {
+                                _jsonWriter.WriteEndObject();
+                            }
                             break;
                     }
+
+                    _previousToken = token;
                 }
                 if (newStackItem != null)
                 {
@@ -438,6 +553,14 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             {
                 throw new SdmxException("Error Reading JSON", e);
             }
+        }
+
+        private bool ShouldWrite()
+        {
+            //first condition insures that we write only what is necessary i.e. Dataconstraints
+            //second condition is for fields that are in the json but are not read
+            //third condition is for multiple requests to read the same value
+            return _writingIsStarted && !_notReadProperties.Contains(_fieldName);
         }
 
         public enum STACK_TYPE

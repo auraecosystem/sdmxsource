@@ -226,6 +226,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 this.StructureUrl = itemMutableObject.StructureURL;
             }
 
+            this.RawString = itemMutableObject.RawString;
             this._version = itemMutableObject.Version;
             this.ValidateMaintainableAttributes();
         }
@@ -635,6 +636,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return this.MutableInstance;
             }
         }
+
+
+        /// <summary>
+        /// <inheritdoc/>
+        /// </summary>
+        public string RawString { get; set; }
 
         /// <summary>
         ///     The compare to.

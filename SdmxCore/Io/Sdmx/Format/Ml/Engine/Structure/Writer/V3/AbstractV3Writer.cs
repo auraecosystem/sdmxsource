@@ -32,6 +32,16 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
     using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
     using Io.Sdmx.Utils.Core.Xml;
     using System.Collections.Generic;
+    using Org.Sdmxsource.Sdmx.Util.Sdmx;
+    using Org.Sdmxsource.Util.Io;
+    using System.Text;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+    using SdmxCore.Io.Sdmx.Parsers;
+    using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
+    using System.Linq;
+    using System.IO;
+    using System.Xml;
+    using System.Xml.Linq;
 
     public abstract class AbstractV3Writer<T> : IStaxMaintainableWriterEngine<T> 
         where T : IMaintainableObject
@@ -44,6 +54,25 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
         }
 
         public virtual void WriteMaintainable(T maint, IExternalMaintainableLinks externalLinks, StaxWriter writer)
+        {
+            if (!string.IsNullOrEmpty(maint.RawString))
+            {
+                if (SdmxMessageUtil.IsJson(maint.RawString))
+                {
+                    var readableLocation = new MemoryReadableLocation(Encoding.UTF8.GetBytes(maint.RawString));
+                    ISdmxObjects sdmxBeans = SdmxJsonStructureReaderManagerV2.Instance.ReadJson(readableLocation, new InMemoryRetrievalManager());
+                    WriteOriginalOrTransformed((T)sdmxBeans.GetAllMaintainables().FirstOrDefault(),externalLinks, writer);
+                }
+                else
+                {
+                    writer.GetWriter().WriteRaw(maint.RawString);
+                }
+                return;
+            }
+            WriteOriginalOrTransformed(maint, externalLinks, writer);
+        }
+
+        private void WriteOriginalOrTransformed(T maint, IExternalMaintainableLinks externalLinks, StaxWriter writer)
         {
             StaxMaintainableWriterUtilV3.WriteObject(maint, RootNodeName, externalLinks, writer, GetAdditionalMaintainableAttributes(maint));
 

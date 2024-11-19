@@ -122,28 +122,28 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
                                 }
                                 IDataSourceMutableObject IdsObject = new DataSourceMutableCore();
                                 IDictionary<string, string> readStringMap = jReader.ReadStringMap();
-                                string isRESTDatasource = readStringMap["isRESTDatasource"];
+                                readStringMap.TryGetValue("isRESTDatasource",out var isRESTDatasource);
                                 if (ObjectUtil.ValidString(isRESTDatasource))
                                 {
                                     IdsObject.RESTDatasource = bool.Parse(isRESTDatasource);
 
                                 }
-                                string isWebServiceDatasource = readStringMap["isWebServiceDatasource"];
+                                readStringMap.TryGetValue("isWebServiceDatasource", out var isWebServiceDatasource);
                                 if (ObjectUtil.ValidString(isWebServiceDatasource))
                                 {
                                     IdsObject.WebServiceDatasource = bool.Parse(isWebServiceDatasource);
                                 }
-                                string dataURL = readStringMap["dataURL"];
+                                readStringMap.TryGetValue("dataURL", out var dataURL);
                                 if (ObjectUtil.ValidString(dataURL))
                                 {
                                     IdsObject.DataUrl = new Uri(dataURL);
                                 }
-                                string wadlURL = readStringMap["wadlURL"];
+                                readStringMap.TryGetValue("wadlURL", out var wadlURL);
                                 if (ObjectUtil.ValidString(wadlURL))
                                 {
                                     IdsObject.WADLUrl = new Uri(wadlURL);
                                 }
-                                string wsdlURL = readStringMap["wsdlURL"];
+                                readStringMap.TryGetValue("wsdlURL", out var wsdlURL);
                                 if (ObjectUtil.ValidString(wsdlURL))
                                 {
                                     IdsObject.WSDLUrl = new Uri(wsdlURL);

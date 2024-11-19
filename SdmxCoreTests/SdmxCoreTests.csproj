@@ -283,6 +283,9 @@
     <None Update="Resources\Engine\Structure\SdmxJsonV2\DataStructure\TestSentinelValues.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <None Update="Resources\Engine\Structure\TestFileForRawString.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
     <None Include="Resources\Engine\Structure\SdmxJsonV2\Categorisation\TestDimensionCategorisation.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

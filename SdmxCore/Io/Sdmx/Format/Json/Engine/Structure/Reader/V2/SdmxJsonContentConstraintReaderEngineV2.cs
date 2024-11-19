@@ -30,6 +30,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
     using Org.Sdmxsource.Util;
@@ -64,9 +65,10 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
         {
         }
 
-        protected override IContentConstraintObject Build(JsonReader jReader, ISdmxObjectRetrievalManager objectRetrievalManager)
+        protected override IMaintainableObject Build(JsonReader jReader, ISdmxObjectRetrievalManager objectRetrievalManager)
         {
             IContentConstraintMutableObject ret = new ContentConstraintMutableCore();
+            jReader.StartRecording();
             while (jReader.MoveNext())
             {
                 if (jReader.IsEndObject())
@@ -121,6 +123,8 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
                         break;
                 }
             }
+
+            ret.RawString = jReader.RawString();
             return ret.ImmutableInstance;
         }
 

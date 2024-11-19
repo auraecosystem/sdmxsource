@@ -1,0 +1,154 @@
+{
+    "meta": {
+        "id": "IREF201801",
+        "test": false,
+        "schema": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+        "prepared": "2024-11-18T10:56:28Z",
+        "contentLanguages": [
+            "en"
+        ],
+        "sender": {
+            "id": "FusionRegistry"
+        }
+    },
+    "data": {
+        "dataConstraints": [
+            {
+                "links": [
+                    {
+                        "rel": "self",
+                        "type": "dataconstraint",
+                        "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                        "urn": "urn:sdmx:org.sdmx.infomodel.registry.DataConstraint=EXAMPLE:CN_DATA2(1.4.2)"
+                    }
+                ],
+                "id": "CN_DATA4",
+                "name": "Test data constraint",
+                "names": {
+                    "en": "Test data constraint"
+                },
+                "version": "1.4.2",
+                "agencyID": "EXAMPLE",
+                "isExternalReference": false,
+                "role": "Allowed",
+                "constraintAttachment": {
+                    "dataflows": [
+                        "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=EXAMPLE:DF_EXAMPLE(2.0.0-draft)"
+                    ],
+                    "queryableDataSources": [
+                        {
+                            "isRESTDatasource": true,
+                            "isWebServiceDatasource": false,
+                            "dataURL": "https://nsiws/rest/v2"
+                        }
+                    ]
+                },
+                "dataKeySets": [
+                    {
+                        "isIncluded": true,
+                        "keys": [
+                            {
+                                "keyValues": [
+                                    {
+                                        "id": "FREQ",
+                                        "value": "A"
+                                    },
+                                    {
+                                        "id": "CURRENCY",
+                                        "value": "C%"
+                                    }
+                                ],
+                                "components": [
+                                    {
+                                        "id": "OBS_COM",
+                                        "values": [
+                                            {
+                                                "value": "%"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "id": "OBS_STATUS",
+                                        "values": [
+                                            {
+                                                "value": "A"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "links": [
+                    {
+                        "rel": "self",
+                        "type": "dataconstraint",
+                        "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                        "urn": "urn:sdmx:org.sdmx.infomodel.registry.DataConstraint=EXAMPLE:CN_DATA2(1.4.2)"
+                    }
+                ],
+                "id": "CN_DATA45",
+                "name": "Test data constraint",
+                "names": {
+                    "en": "Test data constraint"
+                },
+                "version": "1.4.2",
+                "agencyID": "EXAMPLE",
+                "isExternalReference": false,
+                "role": "Allowed",
+                "constraintAttachment": {
+                    "dataflows": [
+                        "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=EXAMPLE:DF_EXAMPLE(2.0.0-draft)"
+                    ],
+                    "queryableDataSources": [
+                        {
+                            "isRESTDatasource": true,
+                            "isWebServiceDatasource": false,
+                            "dataURL": "https://nsiws/rest/v2"
+                        }
+                    ]
+                },
+                "dataKeySets": [
+                    {
+                        "isIncluded": true,
+                        "keys": [
+                            {
+                                "keyValues": [
+                                    {
+                                        "id": "FREQ",
+                                        "value": "A"
+                                    },
+                                    {
+                                        "id": "CURRENCY",
+                                        "value": "C%"
+                                    }
+                                ],
+                                "components": [
+                                    {
+                                        "id": "OBS_COM",
+                                        "values": [
+                                            {
+                                                "value": "%"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "id": "OBS_STATUS",
+                                        "values": [
+                                            {
+                                                "value": "A"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

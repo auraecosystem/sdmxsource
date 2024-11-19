@@ -829,7 +829,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
             return null;
         }
 
-        static bool IsJson(string input)
+        public static bool IsJson(string input)
         {
             if (string.IsNullOrWhiteSpace(input))
             {

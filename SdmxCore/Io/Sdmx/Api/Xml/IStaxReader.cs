@@ -98,6 +98,8 @@ namespace Io.Sdmx.Api.Xml
 
         string GetAttributePrefix(int i);
 
+        string ReadElementContentAsString();
+
         void Close();
     }
 }

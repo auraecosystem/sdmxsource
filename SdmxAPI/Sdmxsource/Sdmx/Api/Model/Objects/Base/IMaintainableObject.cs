@@ -131,5 +131,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         /// returns true if the version for this structure type is fixed to 1.0
         /// </summary>
         bool IsFixedVersion { get; }
+
+        /// <summary>
+        /// Gets or sets the string representation for the object
+        /// </summary>
+        string RawString { get; set; }
     }
 }

@@ -139,6 +139,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             this._isFinalStructure = objTarget.IsFinal;
             this._version = objTarget.Version;
             this._isExternalReference = objTarget.IsExternalReference;
+            this.RawString = objTarget.RawString;
         }
 
         /// <summary>
@@ -315,6 +316,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                 return this.ImmutableInstance;
             }
         }
+
+        /// <summary>
+        /// <inheritdoc/>
+        /// </summary>
+        public string RawString { get; set; }
 
         /// <summary>
         ///     The compare to.

@@ -29,11 +29,29 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
     using Org.Sdmxsource.Json;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+    using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
+    using Org.Sdmxsource.Sdmx.Util.Sdmx;
+    using Org.Sdmxsource.Util.Io;
+    using SdmxCore.Io.Sdmx.Parsers;
+    using System.Drawing;
+    using System.Text;
+    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3;
+    using System.Linq;
+    using Org.Sdmxsource.Util.Xml;
 
     public abstract class SdmxJsonMaintainableStructureWriterEngineV2<T> : SdmxJsonNameableStructureWriterEngineV2<T>, ISdmxJsonMaintainableStructureWriterEngine<T>
         where T : IMaintainableObject
     {
         private readonly SdmxStructureType _supportedType;
+        private string template = @"<?xml version='1.0' encoding='UTF-8'?>
+<mes:Structure xmlns:xsi=""http://www.w3.org/2001/XMLSchema-instance"" xmlns:xml=""http://www.w3.org/XML/1998/namespace"" 
+xmlns:mes=""http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message"" xmlns:str=""http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure"" 
+xmlns:com=""http://www.sdmx.org/resources/sdmxml/schemas/v3_0/common"" xsi:schemaLocation=""http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message 
+../../schemas/SDMXMessage.xsd"">
+<mes:Header></mes:Header>
+<mes:Structures><mes:DataConstraints>maintanable</mes:DataConstraints></mes:Structures>
+</mes:Structure>";
 
         protected SdmxJsonMaintainableStructureWriterEngineV2(SdmxStructureType sypportedType)
         {
@@ -41,6 +59,27 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
         }
 
         public void WriteStructure(JsonGenerator jsonGenerator, IExternalMaintainableLinks externalLinks, T maintainable)
+        {
+            if (!string.IsNullOrEmpty(maintainable.RawString))
+            {
+                if (SdmxMessageUtil.IsJson(maintainable.RawString))
+                {
+                    jsonGenerator.WriteRaw(maintainable.RawString);
+                }
+                else
+                {
+
+                    var rawStringWithNamespaces = template.Replace("maintanable",maintainable.RawString);
+                    var readableLocation = new MemoryReadableLocation(Encoding.UTF8.GetBytes(XmlUtil.FormatXml(rawStringWithNamespaces)));
+                    var t =(T)StaxStructureReaderEngineV3.Instance.GetSdmxObjects(readableLocation).GetAllMaintainables().First();
+                    WriteOriginalOrTransformed(jsonGenerator, externalLinks, t);
+                }
+                return;
+            }
+            WriteOriginalOrTransformed(jsonGenerator, externalLinks, maintainable);
+        }
+
+        private void WriteOriginalOrTransformed(JsonGenerator jsonGenerator, IExternalMaintainableLinks externalLinks, T maintainable)
         {
             jsonGenerator.WriteStartObject();
             base.WriteNameable(jsonGenerator, maintainable, externalLinks);

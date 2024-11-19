@@ -145,6 +145,8 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
                 }
                 reader.MoveNextNode();
             }
+
+            constraint.RawString = reader.ReadElementContentAsString();
             return constraint.ImmutableInstance; 
         }
 

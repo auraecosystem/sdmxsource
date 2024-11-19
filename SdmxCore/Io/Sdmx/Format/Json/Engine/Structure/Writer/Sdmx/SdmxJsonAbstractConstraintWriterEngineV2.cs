@@ -256,7 +256,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
                 }
 
             }
-            if (constraintAttachment.DataSources != null && !constraintAttachment.DataSources.Any())
+            if (constraintAttachment.DataSources != null && constraintAttachment.DataSources.Any())
             {
                 IDataSource simpleDs = constraintAttachment.DataSources
                     .Where(dataSource => dataSource.SimpleDatasource)
@@ -305,7 +305,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
 
         private static ISet<ICrossReference> FilterCrossRef(SdmxStructureEnumType strucType, ISet<ICrossReference> set)
         {
-            return set.Where(xsRef => xsRef.TargetReference == strucType).ToHashSet();
+            return new HashSet<ICrossReference>(set.Where(xsRef => xsRef.TargetReference == strucType));
         }
     }
 

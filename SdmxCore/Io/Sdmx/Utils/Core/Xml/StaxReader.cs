@@ -33,19 +33,24 @@ namespace Io.Sdmx.Utils.Core.Xml
     using Org.Sdmxsource.Util.Io;
     using Org.Sdmxsource.Util.Extensions;
     using System.Reflection;
+    using System;
+    using System.Linq;
 
     public class StaxReader : IStaxReader
     {
         private Stack<string> _stack = new Stack<string>();
         private readonly IReadableDataLocation _rdl;
+        private readonly string[] _rawStringTypes = { "DataConstraint" };
         private Stream _stream;
         private XmlReader _streamReader;
 
         private IDictionary<string, string> _attributes;
         private string _elementName;
+        private string _name;
         private bool _isStartElement;
         private bool _pop;
         private bool _hasDocType = false;
+        private StringBuilder _currentNodeContent = new StringBuilder();
 
         public StaxReader(IReadableDataLocation rdl)
         {
@@ -83,7 +88,7 @@ namespace Io.Sdmx.Utils.Core.Xml
 
             if (_pop)
             {
-                // Pop as there was a call to get text from the node which moved onto the end node
+                // Pop the stack as there was a call to get text from the node
                 _stack.Pop();
                 _pop = false;
             }
@@ -93,32 +98,83 @@ namespace Io.Sdmx.Utils.Core.Xml
                 while (_streamReader.Read())
                 {
                     XmlNodeType eventType = _streamReader.NodeType;
+
                     if (eventType == XmlNodeType.Element)
                     {
                         _isStartElement = true;
                         _elementName = _streamReader.LocalName;
+                        _name = _streamReader.Name;
                         _stack.Push(_elementName);
+
+                        if (ShouldStartRecording())
+                        {
+                            _currentNodeContent.Clear();
+                        }
+
+                        // Append the start element tag to the current node content
+                        _currentNodeContent.Append($"<{_streamReader.Name}");
+
+                        // Append attributes if present
+                        if (_streamReader.HasAttributes)
+                        {
+                            while (_streamReader.MoveToNextAttribute())
+                            {
+                                _currentNodeContent.Append($" {_streamReader.Name}=\"{_streamReader.Value}\"");
+                            }
+                            _streamReader.MoveToElement(); // Move back to the element
+                        }
+
+                        _currentNodeContent.Append(">");
+
+                        // Check if the element is empty
+                        if (_streamReader.IsEmptyElement)
+                        {
+                            _currentNodeContent.Append($"</{_streamReader.Name}>");
+                        }
+
                         return true;
                     }
+
+                    if (eventType == XmlNodeType.Text || eventType == XmlNodeType.CDATA)
+                    {
+                        // Append text content
+                        _currentNodeContent.Append(_streamReader.Value);
+                    }
+
                     if (eventType == XmlNodeType.EndElement)
                     {
                         _elementName = _streamReader.LocalName;
+
+                        // Append the end element tag to the current node content
+                        _currentNodeContent.Append($"</{_streamReader.Name}>");
+
                         if (_stack.Count == 0)
                         {
-                            return false;
+                            return false; // End of document
                         }
                         else
                         {
                             _stack.Pop();
                         }
+
                         _isStartElement = false;
+
+                        // If the stack is empty, the current node has ended
+                        if (_stack.Count == 0)
+                        {
+                            Console.WriteLine("Node Content:");
+                            Console.WriteLine(_currentNodeContent.ToString());
+                        }
+
                         return true;
                     }
+
                     if (eventType == XmlNodeType.DocumentType)
                     {
                         _hasDocType = true;
                     }
                 }
+
                 return false;
             }
             catch (XmlException e)
@@ -126,6 +182,11 @@ namespace Io.Sdmx.Utils.Core.Xml
                 Close();
                 throw new StaxException(e);
             }
+        }
+
+        private bool ShouldStartRecording()
+        {
+            return _rawStringTypes.Contains(_elementName);
         }
 
         public bool MoveNextStartNode()
@@ -284,8 +345,12 @@ namespace Io.Sdmx.Utils.Core.Xml
                 if (_streamReader.NodeType != XmlNodeType.Element)
                 {
                     _streamReader.MoveToContent();
+
                 }
-                return _streamReader.ReadElementContentAsString();
+                var text = _streamReader.ReadElementContentAsString();
+                _currentNodeContent.Append(text);
+                _currentNodeContent.Append($"</{_name}>");
+                return text;
             }
             catch (XmlException e)
             {
@@ -340,6 +405,11 @@ namespace Io.Sdmx.Utils.Core.Xml
         public void Close()
         {
             StreamUtil.CloseStream(_stream);
+        }
+
+        public string ReadElementContentAsString()
+        {
+           return _currentNodeContent.ToString();
         }
     }
 }
