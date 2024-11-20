@@ -305,8 +305,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
 
         private static ISet<ICrossReference> FilterCrossRef(SdmxStructureEnumType strucType, ISet<ICrossReference> set)
         {
-            return set.Where(xsRef => xsRef.TargetReference == strucType).ToHashSet();
+            return new HashSet<ICrossReference>(set.Where(xsRef => xsRef.TargetReference == strucType));
         }
     }
-
 }
