@@ -202,6 +202,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             this._publicationPeriod = publicationPeriod;
         }
 
+        public DatasetHeaderCore(
+            string datasetId,
+            DatasetAction action,
+            IDatasetStructureReference datasetStructureReference,
+            SdmxStructureEnumType structureUsage,
+            IMaintainableRefObject dataProviderRef,
+            DateTime reportingBeginDate,
+            DateTime reportingEndDate,
+            DateTime validFrom,
+            DateTime validTo,
+            int publicationYear,
+            string publicationPeriod,
+            string reportingYearStartDate) : this(datasetId, action, datasetStructureReference, dataProviderRef, reportingBeginDate, reportingEndDate, validFrom, validTo, publicationYear, publicationPeriod, reportingYearStartDate)
+        {
+            this._structureUsage = structureUsage;
+        }
+
         /// <summary>
         ///     Initializes a new instance of the <see cref="DatasetHeaderCore" /> class.
         ///     Create an instance from a parser reading the dataset XML Node and the header
