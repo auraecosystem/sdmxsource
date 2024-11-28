@@ -48,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry
         /// <summary>
         ///  Get the values which are cascade values but not included in the getValues set (subset of getCascadeValues)
         /// </summary>
-        public IList<string> CascadeExcludeRoot { get; }
+        IList<string> CascadeExcludeRoot { get; }
 
         /// <summary>
         ///     Gets the identifier of the component that the values are for

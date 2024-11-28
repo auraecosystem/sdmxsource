@@ -137,7 +137,8 @@ namespace Io.Sdmx.Im.Util.Model
                 dimId = dimId.Substring(1);
                 removePrefix = true;
             }
-            return ConstrainedKeyValue.GetInstance(dimId, removePrefix, kv[1]);
+            var values = kv[1].Split('/');
+            return ConstrainedKeyValue.GetInstance(dimId, removePrefix, values);
         }
     }
 }

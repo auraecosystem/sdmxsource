@@ -164,12 +164,20 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
                     bool removePrefix = StaxStructureUtil.GetAttributeAsBoolean(attributes, "removePrefix", false, false);
                     string id = StaxStructureUtil.GetAttribute(attributes, "id", true);
                     id = StringUtil.CleanString(id);
-                    reader.MoveNextNode();
-                    StaxStructureUtil.CheckStartNode(reader, "Value");
-                    string value = reader.GetElementText();
-                    value = StringUtil.CleanString(value);
-                    list.Add(ConstrainedKeyValue.GetInstance(id, removePrefix, value));
-                    reader.SkipToEndNode(nodeName);
+                    var values = new List<string>();
+                    while (reader.MoveNextNode())
+                    {
+                        if (reader.IsStartElement && reader.ElementName.Equals("Value"))
+                        {
+                            string value = reader.GetElementText();
+                            values.Add(StringUtil.CleanString(value));
+                        }
+                        else
+                        {
+                            break;
+                        }
+                    }
+                    list.Add(ConstrainedKeyValue.GetInstance(id, removePrefix, values.ToArray()));
                 }
                 else if (nodeName.Equals(exitElement))
                 {
