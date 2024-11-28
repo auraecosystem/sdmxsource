@@ -465,11 +465,21 @@ public static class RegistryJsonOrganisationWriter
         {
             public LinkObject(IIdentifiableObject ident, Uri hRef, SdmxJsonSchema schema, string selfLinkType)
             {
+                Rel = LinkRel.GetFromEnum(LinkRelEnumType.Self)?.ToString();
                 Urn = URN.GetInstance(ident.Urn);
                 HRef = hRef;
                 Uri = schema.Uri;
                 Type = selfLinkType;
             }
+            public LinkObject(string rel, Uri hRef, Uri uri, IURN urn, string selfLinkType)
+            {
+                Rel = rel;
+                Urn = urn;
+                HRef = hRef;
+                Uri = uri;
+                Type = selfLinkType;
+            }
+
 
             //@Override
             public IURN Urn { get; }
@@ -499,7 +509,7 @@ public static class RegistryJsonOrganisationWriter
             public string Title => null;
 
             //@Override
-            public string Rel => LinkRel.GetFromEnum(LinkRelEnumType.Self)?.ToString();
+            public string Rel { get; }
         }
     }
 
