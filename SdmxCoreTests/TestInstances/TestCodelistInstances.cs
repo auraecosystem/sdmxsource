@@ -144,6 +144,15 @@ namespace SdmxCoreTests.TestInstances
         {
             return TestCodelistUtil.GenerateCodelist(agecyId, "CL_FREQ", version, "A Annual", "S Semi-Annual", "T Tri-Annual", "Q Quarterly", "M Monthly", "W Weekly", "D Daily", "H Hourly", "I Date Time");
         }
+        public static ICodelistObject GetStubADJUSTMENT()
+        {
+            return TestCodelistUtil.GenerateStubCodelist("ECB", "CL_ADJUSTMENT", "1.1", "http://example.com/rest/codelist/ECB/CL_ADJUSTMENT/1.1");
+        }
+
+        public static ICodelistObject GetStubAreas()
+        {
+            return TestCodelistUtil.GenerateStubCodelist("ECB", "CL_AREAS", "1.0", "http://example.com/rest/codelist/ECB/CL_AREAS/1.0");
+        }
 
         /// <summary> 
         /// </summary>

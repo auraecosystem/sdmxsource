@@ -5,6 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
 
+    <IsTestProject>true</IsTestProject>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
 
@@ -59,6 +60,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="Resources\Engine\Structure\3.0.0\Codelist\TestMultipleMixed.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Engine\Structure\3.0.0\Codelist\TestStubCodelists.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="Resources\Engine\Structure\3.0.0\ContentConstraint\TestActualConstraint.xml">
@@ -237,6 +241,9 @@
     </None>
     <None Update="Resources\Engine\Structure\SdmxJsonV2\Codelist\TestMultipleMixed.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Engine\Structure\SdmxJsonV2\Codelist\TestStubCodelists.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="Resources\Engine\Structure\SdmxJsonV2\ContentConstraint\testActualConstraint.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

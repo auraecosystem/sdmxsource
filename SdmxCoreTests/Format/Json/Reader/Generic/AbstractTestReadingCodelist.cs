@@ -59,6 +59,14 @@ namespace SdmxCoreTests.Format.Json.Reader.Generic
                 TestGeographicCodelistInstances.CreateSingleGeoFeature(),
                 TestGeoGridCodelistInstances.GetSingleGeoCode());
         }
-        
+
+        [Test]
+        public void TestStubCodelists()
+        {
+            AssertReader(
+                TestCodelistInstances.GetStubADJUSTMENT(),
+                TestCodelistInstances.GetStubAreas()
+                );
+        }
     }
 }

@@ -24,6 +24,7 @@
 
 namespace SdmxCoreTests.TestUtils
 {
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
@@ -53,6 +54,14 @@ namespace SdmxCoreTests.TestUtils
             {
                 AddCode(mutable, codeId);
             }
+            return mutable.ImmutableInstance;
+        }
+        public static ICodelistObject GenerateStubCodelist(string agency, string id, string version, string structureUrl )
+        {
+            ICodelistMutableObject mutable = new CodelistMutableCore();
+            TestMaintainableUtil.SetMaintainableProperties(mutable, agency, id, version);
+            mutable.ExternalReference = TertiaryBool.ParseBoolean(true);
+            mutable.StructureURL = new Uri(structureUrl);
             return mutable.ImmutableInstance;
         }
 
