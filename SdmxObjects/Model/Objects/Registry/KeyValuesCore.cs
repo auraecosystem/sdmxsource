@@ -25,6 +25,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 {
     using System;
     using System.Collections.Generic;
+    using System.Linq;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -249,7 +250,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                List<string> cascade = new(_caseCadeList);
+                List<string> cascade = new List<string>(_caseCadeList);
                 cascade.RemoveAll(this._values.Contains);
                 return cascade;
             }
@@ -329,7 +330,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IKeyValues)sdmxObject;
-                if (!ObjectUtil.EquivalentCollection(this._values, that.Values))
+                this._values.Sort();
+                var toSort = this.Values.ToList();
+                toSort.Sort();
+                if (!ObjectUtil.EquivalentCollection(this._values, toSort))
                 {
                     return false;
                 }

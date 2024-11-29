@@ -1,0 +1,40 @@
+<message:Structure xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message" xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/common">
+    <message:Header>
+        <message:ID>IREF279303</message:ID>
+        <message:Test>false</message:Test>
+        <message:Prepared>2024-11-19T16:52:17Z</message:Prepared>
+        <message:Sender id="ZZZ"/>
+        <message:Receiver id="not_supplied"/>
+    </message:Header>
+    <message:Structures>
+        <str:DataConstraints>
+            <str:DataConstraint id="CN_DATA" agencyID="EXAMPLE" role="Allowed" version="1.4.220-draft">
+                <com:Name xml:lang="en">Test data constraint</com:Name>
+                <str:ConstraintAttachment>
+                    <str:Dataflow>urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=EXAMPLE:DF_EXAMPLE(2.0.0-draft)</str:Dataflow>
+                    <str:QueryableDataSource isRESTDatasource="true" isWebServiceDatasource="false">
+                        <com:DataURL>https://nsiws/rest/v2</com:DataURL>
+                    </str:QueryableDataSource>
+                </str:ConstraintAttachment>
+                <str:DataKeySet isIncluded="true">
+                    <str:Key>
+                        <str:KeyValue id="FREQ">
+                            <str:Value>A</str:Value>
+                        </str:KeyValue>
+                        <str:KeyValue id="CURRENCY">
+                            <str:Value>C%</str:Value>
+                        </str:KeyValue>
+                        <str:Component id="OBS_COM">
+                            <str:Value xml:lang="en">%</str:Value>
+                        </str:Component>
+                        <str:Component id="OBS_STATUS">
+                            <str:Value>A</str:Value>
+                            <str:Value>N</str:Value>
+                            <str:Value>C</str:Value>
+                        </str:Component>
+                    </str:Key>
+                </str:DataKeySet>
+            </str:DataConstraint>
+        </str:DataConstraints>
+    </message:Structures>
+</message:Structure>

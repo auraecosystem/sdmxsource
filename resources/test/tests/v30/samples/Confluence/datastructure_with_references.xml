@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ns0:Structure xmlns:ns0="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message" xmlns:ns2="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure" xmlns:ns3="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/common" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message https://raw.githubusercontent.com/sdmx-twg/sdmx-ml/develop/schemas/SDMXMessage.xsd http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure https://raw.githubusercontent.com/sdmx-twg/sdmx-ml/develop/schemas/SDMXStructure.xsd">
+    <ns0:Header>
+        <ns0:ID>IREF262603</ns0:ID>
+        <ns0:Test>false</ns0:Test>
+        <ns0:Prepared>2021-03-08T17:57:45Z</ns0:Prepared>
+        <ns0:Sender id="Unknown" />
+        <ns0:Receiver id="not_supplied" /></ns0:Header>
+    <ns0:Structures>
+        <ns2:Dataflows>
+            <ns2:Dataflow id="DF_EXAMPLE" agencyID="EXAMPLE" version="2.0.0-draft">
+                <ns3:Name xml:lang="en">Example Dataflow</ns3:Name>
+                <ns2:Structure>urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=EXAMPLE:DSD_NEW_FEATURE(1.0.3-draft)</ns2:Structure>
+            </ns2:Dataflow>
+        </ns2:Dataflows>
+        <ns2:DataStructures>
+            <ns2:DataStructure agencyID="EXAMPLE" id="DSD_NEW_FEATURE" version="1.0.3-draft">
+                <ns3:Name xml:lang="en">Example</ns3:Name>
+                <ns2:DataStructureComponents>
+                    <ns2:DimensionList>
+                        <ns2:Dimension id="FREQ" position="1">
+                            <ns2:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=EXAMPLE:EXAMPLE_CONCEPTS(1.0.0).FREQ</ns2:ConceptIdentity>
+                            <ns2:LocalRepresentation>
+                                <ns2:Enumeration>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=EXAMPLE:CL_FREQ(1.0.0)</ns2:Enumeration>
+                            </ns2:LocalRepresentation></ns2:Dimension>
+                        <ns2:Dimension id="CURRENCY" position="2">
+                            <ns2:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=EXAMPLE:EXAMPLE_CONCEPTS(1.0.0).CURRENCY</ns2:ConceptIdentity>
+                            <ns2:LocalRepresentation>
+                                <ns2:Enumeration>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=EXAMPLE:CL_CURRENCY(1.0.0)</ns2:Enumeration>
+                            </ns2:LocalRepresentation></ns2:Dimension>
+                        <ns2:TimeDimension>
+                            <ns2:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=EXAMPLE:EXAMPLE_CONCEPTS(1.0.0).TIME_PERIOD</ns2:ConceptIdentity>
+                            <ns2:LocalRepresentation>
+                                <ns2:TextFormat textType="ObservationalTimePeriod" /></ns2:LocalRepresentation>
+                        </ns2:TimeDimension></ns2:DimensionList>
+                    <ns2:AttributeList>
+                        <ns2:Attribute id="TIME_FORMAT">
+                            <ns2:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=EXAMPLE:EXAMPLE_CONCEPTS(1.0.0).TIME_FORMAT</ns2:ConceptIdentity>
+                            <ns2:LocalRepresentation>
+                                <ns2:TextFormat minLength="3" maxLength="3" /></ns2:LocalRepresentation>
+                            <ns2:AttributeRelationship>
+                                <ns2:Dimension>FREQ</ns2:Dimension>
+                                <ns2:Dimension>CURRENCY</ns2:Dimension>
+                            </ns2:AttributeRelationship>
+                        </ns2:Attribute>
+                        <ns2:Attribute id="OBS_STATUS">
+                            <ns2:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=EXAMPLE:EXAMPLE_CONCEPTS(1.0.0).OBS_STATUS</ns2:ConceptIdentity>
+                            <ns2:LocalRepresentation maxOccurs="4">
+                                <ns2:Enumeration>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=EXAMPLE:CL_OBS_STATUS(1.0.0)</ns2:Enumeration>
+                            </ns2:LocalRepresentation>
+                            <ns2:AttributeRelationship>
+                                <ns2:Observation />
+                            </ns2:AttributeRelationship>
+                            <ns2:MeasureRelationship>
+                                <ns2:Measure>OBS_VALUE</ns2:Measure>
+                            </ns2:MeasureRelationship>
+                        </ns2:Attribute>
+                        <ns2:Attribute id="OBS_CONF">
+                            <ns2:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=EXAMPLE:EXAMPLE_CONCEPTS(1.0.0).OBS_CONF</ns2:ConceptIdentity>
+                            <ns2:LocalRepresentation minOccurs="0">
+                                <ns2:Enumeration>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=EXAMPLE:CL_OBS_CONF(1.0.0)</ns2:Enumeration>
+                            </ns2:LocalRepresentation>
+                            <ns2:AttributeRelationship>
+                                <ns2:Observation />
+                            </ns2:AttributeRelationship>
+                        </ns2:Attribute>
+                        <ns2:Attribute id="OBS_PRE_BREAK">
+                            <ns2:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=EXAMPLE:EXAMPLE_CONCEPTS(1.0.0).OBS_PRE_BREAK</ns2:ConceptIdentity>
+                            <ns2:LocalRepresentation minOccurs="0">
+                                <ns2:TextFormat maxLength="15">
+                                    <ns2:SentinelValue value="-1">
+                                        <ns3:Name xml:lang="en">Non applicable value</ns3:Name>
+                                    </ns2:SentinelValue>
+                                </ns2:TextFormat></ns2:LocalRepresentation>
+                            <ns2:AttributeRelationship>
+								<ns2:Observation />
+                            </ns2:AttributeRelationship>
+                        </ns2:Attribute>
+                        <ns2:Attribute id="OBS_COM">
+                            <ns2:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=EXAMPLE:EXAMPLE_CONCEPTS(1.0.0).OBS_COM</ns2:ConceptIdentity>
+                            <ns2:LocalRepresentation minOccurs="0">
+                                <ns2:TextFormat /></ns2:LocalRepresentation>
+                            <ns2:AttributeRelationship>
+								<ns2:Observation />
+                            </ns2:AttributeRelationship>
+                        </ns2:Attribute>
+                    </ns2:AttributeList>
+                    <ns2:MeasureList>
+    					<ns2:Measure id="OBS_VALUE">
+							<ns2:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=EXAMPLE:EXAMPLE_CONCEPTS(1.0.0).OBS_VALUE</ns2:ConceptIdentity>
+                        </ns2:Measure>
+                        <ns2:Measure id="MEASURE1">
+							<ns2:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=EXAMPLE:EXAMPLE_CONCEPTS(1.0.0).MEASURE1</ns2:ConceptIdentity>
+                            <ns2:LocalRepresentation>
+                                <ns2:TextFormat textType="Double" />
+                            </ns2:LocalRepresentation>
+                        </ns2:Measure>
+     					<ns2:Measure id="MEASURE2">
+							<ns2:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=EXAMPLE:EXAMPLE_CONCEPTS(1.0.0).MEASURE2</ns2:ConceptIdentity>
+                            <ns2:LocalRepresentation minOccurs="2" maxOccurs="2">
+                                <ns2:TextFormat textType="Double" />
+                            </ns2:LocalRepresentation>
+                        </ns2:Measure>
+                    </ns2:MeasureList>
+                </ns2:DataStructureComponents>
+            </ns2:DataStructure>
+        </ns2:DataStructures>
+    <ns2:ConceptSchemes><ns2:ConceptScheme id="EXAMPLE_CONCEPTS" version="1.0.0" agencyID="EXAMPLE"><ns3:Name xml:lang="en">Example Concept Scheme</ns3:Name><ns2:Concept id="FREQ"><ns3:Name xml:lang="en">Frequency</ns3:Name><ns2:CoreRepresentation><ns2:Enumeration>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=EXAMPLE:CL_FREQ(1.0.0)</ns2:Enumeration></ns2:CoreRepresentation></ns2:Concept><ns2:Concept id="CURRENCY"><ns3:Name xml:lang="en">Currency</ns3:Name><ns2:CoreRepresentation><ns2:Enumeration>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=EXAMPLE:CL_CURRENCY(1.0.0)</ns2:Enumeration></ns2:CoreRepresentation></ns2:Concept><ns2:Concept id="TIME_PERIOD"><ns3:Name xml:lang="en">Time Period</ns3:Name></ns2:Concept><ns2:Concept id="TIME_FORMAT"><ns3:Name xml:lang="en">Time Format</ns3:Name></ns2:Concept><ns2:Concept id="OBS_STATUS"><ns3:Name xml:lang="en">Observation Status</ns3:Name><ns2:CoreRepresentation><ns2:Enumeration>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=EXAMPLE:CL_OBS_STATUS(1.0.0)</ns2:Enumeration></ns2:CoreRepresentation></ns2:Concept><ns2:Concept id="OBS_CONF"><ns3:Name xml:lang="en">Observation Confidence</ns3:Name><ns2:CoreRepresentation><ns2:Enumeration>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=EXAMPLE:CL_OBS_CONF(1.0.0)</ns2:Enumeration></ns2:CoreRepresentation></ns2:Concept><ns2:Concept id="OBS_PRE_BREAK"><ns3:Name xml:lang="en">Observation Pre-Break</ns3:Name></ns2:Concept><ns2:Concept id="OBS_COM"><ns3:Name xml:lang="en">Observation Comment</ns3:Name></ns2:Concept><ns2:Concept id="OBS_VALUE"><ns3:Name xml:lang="en">Observation Value</ns3:Name></ns2:Concept><ns2:Concept id="MEASURE1"><ns3:Name xml:lang="en">Measure 1</ns3:Name></ns2:Concept><ns2:Concept id="MEASURE2"><ns3:Name xml:lang="en">Measure 2</ns3:Name></ns2:Concept></ns2:ConceptScheme></ns2:ConceptSchemes><ns2:Codelists><ns2:Codelist id="CL_FREQ" agencyID="EXAMPLE" version="1.0.0"><ns3:Name xml:lang="en">Frequency</ns3:Name><ns2:Code id="A"><ns3:Name xml:lang="en">Annual</ns3:Name></ns2:Code><ns2:Code id="Q"><ns3:Name xml:lang="en">Quarterly</ns3:Name></ns2:Code></ns2:Codelist><ns2:Codelist id="CL_CURRENCY" agencyID="EXAMPLE" version="1.0.0"><ns3:Name xml:lang="en">Currency</ns3:Name><ns2:Code id="USD"><ns3:Name xml:lang="en">US Dollar</ns3:Name></ns2:Code><ns2:Code id="EUR"><ns3:Name xml:lang="en">Euro</ns3:Name></ns2:Code></ns2:Codelist><ns2:Codelist id="CL_OBS_STATUS" agencyID="EXAMPLE" version="1.0.0"><ns3:Name xml:lang="en">Observation Status</ns3:Name><ns2:Code id="F"><ns3:Name xml:lang="en">Final</ns3:Name></ns2:Code><ns2:Code id="P"><ns3:Name xml:lang="en">Provisional</ns3:Name></ns2:Code></ns2:Codelist><ns2:Codelist id="CL_OBS_CONF" agencyID="EXAMPLE" version="1.0.0"><ns3:Name xml:lang="en">Observation Confidence</ns3:Name><ns2:Code id="H"><ns3:Name xml:lang="en">High</ns3:Name></ns2:Code><ns2:Code id="L"><ns3:Name xml:lang="en">Low</ns3:Name></ns2:Code></ns2:Codelist></ns2:Codelists></ns0:Structures>
+</ns0:Structure>
