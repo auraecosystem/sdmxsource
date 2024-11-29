@@ -64,7 +64,42 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Constraint
                         writer.WriteEndElement(); // End DataSet
                     }
 
-                    if (constraintAttachment.DataSources != null)
+                foreach (var xsRef in constraintAttachment.StructureReference)
+                {
+                    string nodeName;
+                    switch (xsRef.TargetReference.EnumType)
+                    {
+                        case SdmxStructureEnumType.DataProvider:
+                            nodeName = "DataProvider";
+                            break;
+                        case SdmxStructureEnumType.Dsd:
+                            nodeName = "DataStructure";
+                            break;
+                        case SdmxStructureEnumType.Msd:
+                            nodeName = "MetadataStructure";
+                            break;
+                        case SdmxStructureEnumType.MetadataFlow:
+                            nodeName = "Metadataflow";
+                            break;
+                        case SdmxStructureEnumType.Dataflow:
+                            nodeName = "Dataflow";
+                            break;
+                        case SdmxStructureEnumType.ProvisionAgreement:
+                            nodeName = "ProvisionAgreement";
+                            break;
+                        case SdmxStructureEnumType.Registration:
+                            // ContentConstraints can be applied to Registrations but this is purely for Data Registration purposes.
+                            // ContentConstraints when written out as SDMX should NOT output Registration Attachments
+                            continue;
+                        default:
+                            throw new SdmxNotImplementedException("Writing a constraint attachment for target : " + xsRef.TargetReference);
+                    }
+
+                    StaxRefUtilV3.WriteReference(xsRef, writer, nodeName);
+                }
+
+                //Datasources need to be written after references for the output to be valid
+                if (constraintAttachment.DataSources != null)
                     {
                         foreach (var ds in constraintAttachment.DataSources)
                         {
@@ -75,47 +110,15 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Constraint
                         else
                         {
                             writer.WriteStartElement(Ns, "QueryableDataSource");
-                            writer.WriteAttribute("isRESTDatasource", ds.RESTDatasource.ToString());
-                            writer.WriteAttribute("isWebServiceDatasource", ds.WebServiceDatasource.ToString());
-                            writer.WriteElement(Ns, "DataURL", ds.DataUrl.ToString());
+                            writer.WriteAttribute("isRESTDatasource", ds.RESTDatasource.ToString().ToLowerInvariant());
+                            writer.WriteAttribute("isWebServiceDatasource", ds.WebServiceDatasource.ToString().ToLowerInvariant());
+                            writer.WriteElement(SdmxNamespace.GetFromEnum(SdmxNamespaceEnumType.Common3).Namespace, "DataURL", ds.DataUrl.ToString());
                             writer.WriteEndElement(); // End QueryableDataSource
                         }
                     }
                     }
 
-                    foreach (var xsRef in constraintAttachment.StructureReference)
-                    {
-                        string nodeName;
-                        switch (xsRef.TargetReference.EnumType)
-                        {
-                            case SdmxStructureEnumType.DataProvider:
-                                nodeName = "DataProvider";
-                                break;
-                            case SdmxStructureEnumType.Dsd:
-                                nodeName = "DataStructure";
-                                break;
-                            case SdmxStructureEnumType.Msd:
-                                nodeName = "MetadataStructure";
-                                break;
-                            case SdmxStructureEnumType.MetadataFlow:
-                                nodeName = "Metadataflow";
-                                break;
-                            case SdmxStructureEnumType.Dataflow:
-                                nodeName = "Dataflow";
-                                break;
-                            case SdmxStructureEnumType.ProvisionAgreement:
-                                nodeName = "ProvisionAgreement";
-                                break;
-                            case SdmxStructureEnumType.Registration:
-                                // ContentConstraints can be applied to Registrations but this is purely for Data Registration purposes.
-                                // ContentConstraints when written out as SDMX should NOT output Registration Attachments
-                                continue;
-                            default:
-                                throw new SdmxNotImplementedException("Writing a constraint attachment for target : " + xsRef.TargetReference);
-                        }
 
-                        StaxRefUtilV3.WriteReference(xsRef, writer, nodeName);
-                    }
 
                     writer.WriteEndElement(); // End ConstraintAttachment
                 }
