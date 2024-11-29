@@ -155,22 +155,32 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Constraint
                 }
             }
 
-            private void WriteKeySetKeyValue(List<IConstrainedKeyValue> kvs, string elementName, StaxWriter writer)
+        private void WriteKeySetKeyValue(List<IConstrainedKeyValue> kvs, string elementName, StaxWriter writer)
+        {
+            foreach (IConstrainedKeyValue kv in kvs)
             {
-                foreach (IConstrainedKeyValue kv in kvs)
+                writer.WriteStartElement(Ns, elementName);
+                writer.WriteAttribute("id", kv.Concept);
+
+                if (kv.IsRemovePrefix())
                 {
-                    writer.WriteStartElement(Ns, elementName);
-                    writer.WriteAttribute("id", kv.Concept);
-
-                    if (kv.IsRemovePrefix())
-                    {
-                        writer.WriteAttribute("removePrefix", kv.IsRemovePrefix().ToString().ToLower());
-                    }
-
-                    writer.WriteElement(Ns, "Value", kv.Code);
-                    writer.WriteEndElement(); // End KeyValue
+                    writer.WriteAttribute("removePrefix", kv.IsRemovePrefix().ToString().ToLower());
                 }
+                if (kv.ComplexNodeValues.Any())
+                {
+                    foreach (var complex in kv.ComplexNodeValues)
+                    {
+                        writer.WriteElement(Ns, "Value", complex.Code);
+                    }
+                }
+                else
+                {
+                    writer.WriteElement(Ns, "Value", kv.Code);
+                }
+
+                writer.WriteEndElement(); // End KeyValue
             }
         }
+    }
 
 }

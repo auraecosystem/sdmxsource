@@ -95,6 +95,12 @@ namespace SdmxCoreTests.Format.Ml.Reader.Generic
         {
             AssertReader(TestContentConstraintInstances.GetSeriesConstraintWithMultiValues());
         }
+
+        [Test]
+        public void TestMultipleComponent()
+        {
+            AssertReader(TestContentConstraintInstances.GetMultipleComponent());
+        }
     }
 
 }

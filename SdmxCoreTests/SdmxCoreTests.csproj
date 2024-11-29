@@ -20,6 +20,7 @@
     <ProjectReference Include="..\SdmxAPI\SdmxAPI.csproj" />
     <ProjectReference Include="..\SdmxCore\SdmxCore.csproj" />
     <ProjectReference Include="..\SdmxObjects\SdmxObjects.csproj" />
+    <ProjectReference Include="..\SdmxStructureParser\SdmxStructureParser.csproj" />
     <ProjectReference Include="..\SdmxStructureRetrieval\SdmxStructureRetrieval.csproj" />
     <ProjectReference Include="..\TestUtils\TestUtils.csproj" />
   </ItemGroup>
@@ -74,6 +75,9 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Update="Resources\Engine\Structure\3.0.0\ContentConstraint\TestCubesRemovePrefix.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Engine\Structure\3.0.0\ContentConstraint\TestMultipleComponent.xml">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Update="Resources\Engine\Structure\3.0.0\ContentConstraint\TestMultipleCubes.xml">

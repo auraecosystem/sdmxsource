@@ -152,12 +152,12 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
                 jsonGenerator.WriteStartObject();
                 SdmxJsonStaticHelper.WriteNonNullString(jsonGenerator, "id", kv.Concept);
                 jsonGenerator.WriteArrayFieldStart("values");
-                if (kv.HasMultipleValues)
+                if (kv.ComplexNodeValues.Any())
                 {
-                    foreach (string value in kv.Values)
+                    foreach (var complex in kv.ComplexNodeValues)
                     {
                         jsonGenerator.WriteStartObject();
-                        jsonGenerator.WriteStringField("value", value);
+                        jsonGenerator.WriteStringField("value", complex.Code);
                         jsonGenerator.WriteEndObject();
                     }
                 }
@@ -256,7 +256,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
                 }
 
             }
-            if (constraintAttachment.DataSources != null && !constraintAttachment.DataSources.Any())
+            if (constraintAttachment.DataSources != null && constraintAttachment.DataSources.Any())
             {
                 IDataSource simpleDs = constraintAttachment.DataSources
                     .Where(dataSource => dataSource.SimpleDatasource)

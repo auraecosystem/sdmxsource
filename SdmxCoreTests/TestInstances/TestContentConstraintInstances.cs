@@ -28,6 +28,7 @@ namespace SdmxCoreTests.TestInstances
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using SdmxCoreTests.Utils;
@@ -177,6 +178,19 @@ namespace SdmxCoreTests.TestInstances
             keys.ConstrainedDataKeys[4].ValidTo = "2010";
             keys.ConstrainedDataKeys[6].ValidFrom = "2008";
             keys.ConstrainedDataKeys[6].ValidTo = "2009";
+            return tCons.ImmutableInstance;
+        }
+
+        public static IContentConstraintObject GetMultipleComponent()
+        {
+            IContentConstraintMutableObject tCons = TestContentConstraintUtil.Create("EXAMPLE", "CN_DATA", "1.4.220-draft", new StructureReferenceImpl("EXAMPLE", "DF_EXAMPLE", "2.0.0-draft", SdmxStructureEnumType.Dataflow));
+            tCons.ConstraintAttachment.AddDataSources(new DataSourceMutableCore()
+            {
+                DataUrl = new Uri("https://nsiws/rest/v2"),
+                RESTDatasource = true,
+                WebServiceDatasource = false,
+            });
+            TestContentConstraintUtil.AddKeyset(tCons, false, "FREQ:A,CURRENCY:C%;OBS_COM:%,OBS_STATUS:A/N/C");
             return tCons.ImmutableInstance;
         }
 
