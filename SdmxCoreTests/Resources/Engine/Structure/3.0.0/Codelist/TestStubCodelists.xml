@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<message:Structure xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xml="http://www.w3.org/XML/1998/namespace" xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message" xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/common">
+  <message:Header>
+    <message:ID>IREF936008</message:ID>
+    <message:Test>false</message:Test>
+    <message:Prepared>2024-11-28T11:33:20Z</message:Prepared>
+    <message:Sender id="ZZZ" />
+    <message:Receiver id="not_supplied" />
+  </message:Header>
+  <message:Structures>
+    <str:Codelists>
+      <str:Codelist id="CL_ADJUSTMENT" version="1.1" agencyID="ECB" isExternalReference="true" structureURL="http://example.com/rest/codelist/ECB/CL_ADJUSTMENT/1.1">
+        <com:Name xml:lang="en">TEST</com:Name>
+      </str:Codelist>
+      <str:Codelist id="CL_AREAS" version="1.0" agencyID="ECB" isExternalReference="true" structureURL="http://example.com/rest/codelist/ECB/CL_AREAS/1.0">
+        <com:Name xml:lang="en">TEST</com:Name>
+      </str:Codelist>
+	</str:Codelists>
+</message:Structures>
+</message:Structure>
