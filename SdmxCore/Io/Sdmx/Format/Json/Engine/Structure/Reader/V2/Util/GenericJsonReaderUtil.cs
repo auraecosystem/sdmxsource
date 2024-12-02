@@ -42,7 +42,11 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util
             {
                 if (jReader.IsEndObject())
                 {
-                    //identifiableBean.AddLink(new LinkObject(rel, href, uri, urn));
+                    if (href != null && "self".Equals(rel) && identifiableBean is IMaintainableMutableObject maintainable) {
+                        maintainable.StructureURL = href;
+                        href = null;
+                    }
+                    identifiableBean.AddLink(new LinkObject(rel, href, uri, urn, type));
                     return true;
                 }
                 string fieldName = jReader.GetCurrentFieldName();
@@ -58,7 +62,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util
                         type = jReader.GetValueAsString();
                         break;
                     case "urn":
-                        //  urn = URN.GetInstance(jReader.GetValueAsString());
+                        urn = URN.GetInstance(new Uri(jReader.GetValueAsString()));
                         break;
                 }
             }
