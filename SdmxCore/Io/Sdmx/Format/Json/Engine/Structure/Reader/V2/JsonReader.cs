@@ -226,8 +226,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
 
         public DateTime? GetValueAsDate()
         {
-            var dateStr = GetValueAsString();
-            return DateUtil.FormatDate(dateStr, true);
+            return token == JsonToken.Date ? (DateTime?)jReader.Value : null;
         }
 
         public bool? GetValueAsBoolean() => jReader.Value as bool?;

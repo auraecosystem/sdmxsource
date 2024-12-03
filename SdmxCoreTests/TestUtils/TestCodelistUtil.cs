@@ -56,12 +56,13 @@ namespace SdmxCoreTests.TestUtils
             }
             return mutable.ImmutableInstance;
         }
-        public static ICodelistObject GenerateStubCodelist(string agency, string id, string version, string structureUrl )
+        public static ICodelistObject GenerateStubCodelist(string agency, string id, string version, string structureUrl , DateTime? validFrom = null)
         {
             ICodelistMutableObject mutable = new CodelistMutableCore();
             TestMaintainableUtil.SetMaintainableProperties(mutable, agency, id, version);
             mutable.ExternalReference = TertiaryBool.ParseBoolean(true);
             mutable.StructureURL = new Uri(structureUrl);
+            mutable.StartDate = validFrom;
             return mutable.ImmutableInstance;
         }
 

@@ -146,7 +146,7 @@ namespace SdmxCoreTests.TestInstances
         }
         public static ICodelistObject GetStubADJUSTMENT()
         {
-            return TestCodelistUtil.GenerateStubCodelist("ECB", "CL_ADJUSTMENT", "1.1", "http://example.com/rest/codelist/ECB/CL_ADJUSTMENT/1.1");
+            return TestCodelistUtil.GenerateStubCodelist("ECB", "CL_ADJUSTMENT", "1.1", "http://example.com/rest/codelist/ECB/CL_ADJUSTMENT/1.1", new DateTime(2007,1,1, 0,0,0, DateTimeKind.Utc));
         }
 
         public static ICodelistObject GetStubAreas()
