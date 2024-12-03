@@ -22,6 +22,7 @@ pipeline {
   environment {
     PROJ='CommonAPI.sln'
     CONFIG="${params.build_config}"
+    DEBUG_TYPE="${params.build_config == 'Debug'? 'DebugType=embedded': 'Optimize=true'}"
     DOTNET_CLI_HOME = "/tmp/DOTNET_CLI_HOME"
     BASH_ENV='/.profile'
   }
@@ -100,7 +101,7 @@ pipeline {
     }
     stage('Build') {
       steps {
-        dotnetBuild(project: env.PROJ, configuration: env.CONFIG, noRestore: true)
+        dotnetBuild(project: env.PROJ, configuration: env.CONFIG, noRestore: true, propertiesString: env.DEBUG_TYPE)
       }
     }
     stage('Test') {
