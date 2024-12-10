@@ -9,6 +9,7 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
+using Org.Sdmxsource.Sdmx.Util.Objects.Annotation;
 using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
@@ -18,7 +19,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
     /// </summary>
     public static class HclSupport
     {
-        private static string HCL_ANNOTATION_TYPE = "HIER_CONTEXT";
         private static Regex _metaHclRegex = new Regex(@"^([^:]+):([^:]+):([^(]+)\(([\d.]+)\)\.(.+)$", RegexOptions.Compiled);
 
         /// <summary>
@@ -158,12 +158,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             
             if (dsd != null)
             {
-                RetrieveHclCodes(objectRetrieval, dict, language, dsd.Annotations.Where(x => x.Type.Equals(HCL_ANNOTATION_TYPE, StringComparison.OrdinalIgnoreCase)));
+                RetrieveHclCodes(objectRetrieval, dict, language, dsd.Annotations.Where(x => AnnotationConstant.HCL_ANNOTATION_TYPE.Equals(x.Type, StringComparison.OrdinalIgnoreCase)));
             }
 
             if (dataflow != null)
             {
-                RetrieveHclCodes(objectRetrieval, dict, language, dataflow.Annotations.Where(x => x.Type.Equals(HCL_ANNOTATION_TYPE, StringComparison.OrdinalIgnoreCase)));
+                RetrieveHclCodes(objectRetrieval, dict, language, dataflow.Annotations.Where(x => AnnotationConstant.HCL_ANNOTATION_TYPE.Equals(x.Type, StringComparison.OrdinalIgnoreCase)));
             }
             
             return dict;

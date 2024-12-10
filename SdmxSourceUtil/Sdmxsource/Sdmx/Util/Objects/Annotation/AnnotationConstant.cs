@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="AnnotationConstant.cs" company="EUROSTAT">
 //   Date Created : 2015-02-20
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -32,5 +32,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Annotation
         ///     The code time dimension annotation title
         /// </summary>
         public const string CodeTimeDimensionTitle = "CODED_TIME_DIMENSION";
+        /// <summary>
+        /// Annotation contains reference to MSD in a Title
+        /// </summary>
+        public const string Metadata = "Metadata";
+        /// <summary>
+        /// Annotation contains reference to Hierarchical codelist in a Text
+        /// </summary>
+        public const string HCL_ANNOTATION_TYPE = "HIER_CONTEXT";
     }
 }
