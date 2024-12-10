@@ -1,4 +1,5 @@
 using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Util.Objects.Annotation;
 
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 {
@@ -742,7 +743,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 return;
             }
 
-            var msdAnnotation = dsd.Annotations.FirstOrDefault(x => x.Type.Equals("Metadata", StringComparison.OrdinalIgnoreCase));
+            var msdAnnotation = dsd.Annotations.FirstOrDefault(x => AnnotationConstant.Metadata.Equals(x.Type, StringComparison.OrdinalIgnoreCase));
 
             if (msdAnnotation == null || string.IsNullOrEmpty(msdAnnotation.Title))
             {

@@ -30,6 +30,7 @@
 
 using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+using Org.Sdmxsource.Sdmx.Util.Objects.Annotation;
 using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 using Org.Sdmxsource.Util.Attributes;
 
@@ -282,7 +283,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 return;
             }
 
-            var msdAnnotation = dsd.Annotations.FirstOrDefault(x => x.Type.Equals("Metadata", StringComparison.OrdinalIgnoreCase));
+            var msdAnnotation = dsd.Annotations.FirstOrDefault(x => AnnotationConstant.Metadata.Equals(x.Type, StringComparison.OrdinalIgnoreCase));
 
             if (msdAnnotation == null || string.IsNullOrEmpty(msdAnnotation.Title))
             {
