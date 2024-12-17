@@ -22,13 +22,12 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
+namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
 {
-    using global::Io.Sdmx.Api.Singleton;
-    using global::Io.Sdmx.Core.Sdmx.Api.Model.Structure;
-    using global::Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2;
-    using global::Io.Sdmx.Format.Json.Util;
-    using global::Io.Sdmx.Utils.Core.Application;
+    using Io.Sdmx.Api.Singleton;
+    using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
+    using Io.Sdmx.Format.Json.Util;
+    using Io.Sdmx.Utils.Core.Application;
     using Org.Sdmxsource.Json;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
