@@ -21,6 +21,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using Org.Sdmxsource.Sdmx.Util.Objects.Annotation;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 {
     using System;
@@ -731,7 +734,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                 return;
             }
 
-            var msdAnnotation = this.DataStructure.Annotations.FirstOrDefault(x => x.Type.Equals("Metadata", StringComparison.OrdinalIgnoreCase));
+            var msdAnnotation = this.DataStructure.Annotations.FirstOrDefault(x => AnnotationConstant.Metadata.Equals(x.Type, StringComparison.OrdinalIgnoreCase));
 
             if (msdAnnotation == null || string.IsNullOrEmpty(msdAnnotation.Title))
             {

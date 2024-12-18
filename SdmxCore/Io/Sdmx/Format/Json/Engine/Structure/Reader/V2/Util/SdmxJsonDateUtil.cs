@@ -8,8 +8,10 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util
     {
         public static DateTime ReadDate(JsonReader jReader)
         {
-            string dateString = jReader.GetValueAsString();
-            return DateUtil.FormatDate(dateString, true);
+            // must avoid conversion of date to string
+            // should be datetime with offset
+            return jReader.GetValueAsDate().GetValueOrDefault();
+            //return DateUtil.FormatDate(dateString, true);
         }
     }
 }

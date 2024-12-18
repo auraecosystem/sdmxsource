@@ -1,58 +1,59 @@
 {
-  "meta": {
-    "id": "IREF898904",
-    "test": false,
-    "schema": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
-    "prepared": "2024-11-28T10:31:38Z",
-    "contentLanguages": [
-      "en"
-    ],
-    "sender": {
-      "id": "FusionRegistry"
+    "meta": {
+        "id": "IREF898904",
+        "test": false,
+        "schema": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+        "prepared": "2024-11-28T10:31:38Z",
+        "contentLanguages": [
+            "en"
+        ],
+        "sender": {
+            "id": "FusionRegistry"
+        }
+    },
+    "data": {
+        "codelists": [
+            {
+                "links": [
+                    {
+                        "rel": "self",
+                        "href": "http://example.com/rest/codelist/ECB/CL_ADJUSTMENT/1.1",
+                        "type": "codelist",
+                        "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                        "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ECB:CL_ADJUSTMENT(1.1)"
+                    }
+                ],
+                "id": "CL_ADJUSTMENT",
+                "name": "TEST",
+                "names": {
+                    "en": "TEST"
+                },
+                "version": "1.1",
+                "agencyID": "ECB",
+                "isExternalReference": true,
+                "validFrom": "2007-01-01T00:00:00",
+                "isPartial": false
+            },
+            {
+                "links": [
+                    {
+                        "rel": "self",
+                        "href": "http://example.com/rest/codelist/ECB/CL_AREAS/1.0",
+                        "type": "codelist",
+                        "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                        "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ECB:CL_AREAS(1.0)"
+                    }
+                ],
+                "id": "CL_AREAS",
+                "name": "TEST",
+                "names": {
+                    "en": "TEST"
+                },
+                "version": "1.0",
+                "agencyID": "ECB",
+                "isExternalReference": true,
+                "isPartial": false
+            }
+        ]
     }
-  },
-  "data": {
-    "codelists": [
-      {
-        "links": [
-          {
-            "rel": "self",
-            "href": "http://example.com/rest/codelist/ECB/CL_ADJUSTMENT/1.1",
-            "type": "codelist",
-            "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
-            "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ECB:CL_ADJUSTMENT(1.1)"
-          }
-        ],
-        "id": "CL_ADJUSTMENT",
-        "name": "TEST",
-        "names": {
-          "en": "TEST"
-        },
-        "version": "1.1",
-        "agencyID": "ECB",
-        "isExternalReference": true,
-        "isPartial": false
-      },
-      {
-        "links": [
-          {
-            "rel": "self",
-            "href": "http://example.com/rest/codelist/ECB/CL_AREAS/1.0",
-            "type": "codelist",
-            "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
-            "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ECB:CL_AREAS(1.0)"
-          }
-        ],
-        "id": "CL_AREAS",
-        "name": "TEST",
-        "names": {
-          "en": "TEST"
-        },
-        "version": "1.0",
-        "agencyID": "ECB",
-        "isExternalReference": true,
-        "isPartial": false
-      }
-    ]
-  }
 }

@@ -47,22 +47,23 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Constraint
 
             private void WriteConstraintAttachement(IConstraintAttachment constraintAttachment, StaxWriter writer)
             {
-                if (constraintAttachment != null)
+                if (constraintAttachment != null && (constraintAttachment.StructureReference.Count > 0 || constraintAttachment.DataSources.Count > 0))
                 {
                     writer.WriteStartElement(Ns,"ConstraintAttachment");
 
-                    if (constraintAttachment.DataOrMetadataSetReference != null)
-                    {
-                        var dsRef = constraintAttachment.DataOrMetadataSetReference;
-                        string element = dsRef.IsDataSetReference ? "DataSet" : "MetadataSet";
+                /* SDMX 3.0.0 doesn't support DataSet element */
+                    //if (constraintAttachment.DataOrMetadataSetReference != null)
+                    //{
+                    //    var dsRef = constraintAttachment.DataOrMetadataSetReference;
+                    //    string element = dsRef.IsDataSetReference ? "DataSet" : "MetadataSet";
 
-                        writer.WriteStartElement(Ns, element);
-                        writer.WriteStartElement(StaxStructureWriterUtil.CommonNs, "DataProvider");
-                        StaxRefUtilV3.WriteReference(dsRef.DataSetReference, writer);
-                        writer.WriteEndElement(); // End DataProvider
-                        writer.WriteElement(StaxStructureWriterUtil.CommonNs, "ID", dsRef.SetId);
-                        writer.WriteEndElement(); // End DataSet
-                    }
+                    //    writer.WriteStartElement(Ns, element);
+                    //    writer.WriteStartElement(StaxStructureWriterUtil.CommonNs, "DataProvider");
+                    //    StaxRefUtilV3.WriteReference(dsRef.DataSetReference, writer);
+                    //    writer.WriteEndElement(); // End DataProvider
+                    //    writer.WriteElement(StaxStructureWriterUtil.CommonNs, "ID", dsRef.SetId);
+                    //    writer.WriteEndElement(); // End DataSet
+                    //}
 
                 foreach (var xsRef in constraintAttachment.StructureReference)
                 {
