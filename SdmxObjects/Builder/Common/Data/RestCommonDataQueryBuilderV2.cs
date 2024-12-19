@@ -63,9 +63,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
         public RestCommonDataQueryBuilderV2()
         {
         }
-
-
-        //@Override
+  
         public ICommonDataQuery BuildCommonDataQuery(RestDataQueryParamsV2 queryParams)
         {
 
@@ -180,7 +178,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
                         dataStructures.Add(ds);
 
                     }
-                    if (dataStructures == null || dataStructures.Any())
+                    if (dataStructures == null || !dataStructures.Any())
                     {
                         throw new SdmxSemmanticException("DSD could not be found from dataflow : " + dataflowReference);
                     }

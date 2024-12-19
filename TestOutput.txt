@@ -1,0 +1,44 @@
+Org.Sdmxsource.Sdmx.Api.Exception.SdmxNoResultsException: No Dataflow exists matching : Target :Dataflow - Agency Id: * - Maintainable Id: * - Version: +
+Start 1st set Up14:41:37.8457850
+End 1st set up14:41:37.9753975
+Start 2nd set up14:41:37.9763329
+Start 2nd set up14:41:37.9924389
+Org.Sdmxsource.Sdmx.Api.Exception.SdmxNoResultsException: No Dataflow exists matching : Target :Dataflow - Agency Id: TEST_AGENCY - Maintainable Id: DF_TEST2 - Version: 3.2.0
+Start 1st set Up14:41:38.0197564
+End 1st set up14:41:38.0236447
+Start 2nd set up14:41:38.0237714
+Start 2nd set up14:41:38.0240264
+Org.Sdmxsource.Sdmx.Api.Exception.SdmxNoResultsException: No Dataflow exists matching : Target :Dataflow - Agency Id: TEST_AGENCY - Maintainable Id: DF_TEST1 - Version: 2.0.0
+Start 1st set Up14:41:38.0245974
+End 1st set up14:41:38.0247410
+Start 2nd set up14:41:38.0247475
+Start 2nd set up14:41:38.0248958
+Org.Sdmxsource.Sdmx.Api.Exception.SdmxNoResultsException: No Dataflow exists matching : Target :Dataflow - Agency Id: TEST_AGENCY - Maintainable Id: DF_TEST1 - Version: 2.0.0
+Start 1st set Up14:41:38.0252252
+End 1st set up14:41:38.0253533
+Start 2nd set up14:41:38.0253592
+Start 2nd set up14:41:38.0254006
+Org.Sdmxsource.Sdmx.Api.Exception.SdmxNoResultsException: No Dataflow exists matching : Target :Dataflow - Agency Id: TEST_AGENCY - Maintainable Id: DF_TEST1 - Version: 2.0.0
+Start 1st set Up14:41:38.0255869
+End 1st set up14:41:38.0257310
+Start 2nd set up14:41:38.0257387
+Start 2nd set up14:41:38.0257795
+Org.Sdmxsource.Sdmx.Api.Exception.SdmxNoResultsException: No Dataflow exists matching : Target :Dataflow - Agency Id: TEST_AGENCY - Maintainable Id: DF_TEST1 - Version: 2.0.0
+Start 1st set Up14:41:38.0259645
+End 1st set up14:41:38.0260781
+Start 2nd set up14:41:38.0260877
+Start 2nd set up14:41:38.0261197
+Org.Sdmxsource.Sdmx.Api.Exception.SdmxNoResultsException: No Dataflow exists matching : Target :Dataflow - Agency Id: TEST_AGENCY - Maintainable Id: DF_TEST1 - Version: 2.0.0
+Start 1st set Up14:41:38.0421618
+End 1st set up14:41:38.0423311
+Start 2nd set up14:41:38.0423383
+Start 2nd set up14:41:38.0423976
+Org.Sdmxsource.Sdmx.Api.Exception.SdmxNoResultsException: No Dataflow exists matching : Target :Dataflow - Agency Id: TEST_AGENCY - Maintainable Id: DF_TEST1 - Version: 2.0.0
+Start 1st set Up14:41:38.0426741
+End 1st set up14:41:38.0428196
+Start 2nd set up14:41:38.0428261
+Start 2nd set up14:41:38.0428886
+Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException: SpecificStructureReference is not maintainable
+Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException: SpecificStructureReference is not maintainable
+Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException: SpecificStructureReference is not maintainable
+Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException: SpecificStructureReference is null and specific reference detail was requested

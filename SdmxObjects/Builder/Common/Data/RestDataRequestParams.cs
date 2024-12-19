@@ -26,6 +26,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
     using System;
     using System.Collections.Generic;
     using System.Collections.Immutable;
+    using System.Linq;
     using System.Text;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common;
@@ -135,7 +136,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
             }
             string[] split = query.Split('?');
 
-            string[] queryPrefix = split[0].Split('/');
+            string[] queryPrefix = split[0].Split('/').Where(x => !string.IsNullOrEmpty(x)).ToArray();
             if (queryPrefix.Length < 2)
             {
                 throw new SdmxSemmanticException("Missing context'");
