@@ -5,7 +5,7 @@ using Org.Sdmxsource.Sdmx.Api.Model.Format;
 
 namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model
 {
-    public class RestV2QueryWithWriterFormat: IStructureQueryWithWriterFormat<StringBuilder>
+    public class RestV2QueryWithWriterFormat: IStructureQueryWithWriterFormat<StringBuilder>, IDataQueryWithWriterFormat<StringBuilder>
     {
         private StringBuilder stringBuilder;
         /// <summary>

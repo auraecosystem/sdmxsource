@@ -9,6 +9,7 @@
     <LangVersion>12.0</LangVersion>
   </PropertyGroup>
   <ItemGroup>
+    <Folder Include="Builder\Common\Data\" />
     <Folder Include="Properties\" />
   </ItemGroup>
   <ItemGroup>
