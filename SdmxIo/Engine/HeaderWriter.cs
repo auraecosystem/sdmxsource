@@ -227,33 +227,35 @@ namespace Estat.Sri.SdmxParseBase.Engine
             writeRef = WriteRef30;
 
             var relevantStructuers = header.Structures.Where(x => x.StructureReference.TargetReference == structureEnumType);
-            if (relevantStructuers.Count() > 0)
+            ElementNameTable structureElement = GetStructureElement(structureEnumType);
+
+            foreach (var structure in relevantStructuers)
             {
-                ElementNameTable structureElement = GetStructureElement(structureEnumType);
+                // start structure  (message ns)
+                this.WriteStartElement(this.Namespaces.Message, ElementNameTable.Structure);
 
+                // write structureId attribute
+                this.WriteAttributeString(AttributeNameTable.structureID, GetRef(structure.StructureReference));
 
-                // structures (2.1)
-                foreach (var structure in relevantStructuers)
+                // structure specific namespace attribute (mandatory)
+                // <xs:attribute name="namespace" type="xs:anyURI" use="required"/>
+                if (this.Namespaces.DataSetStructureSpecific != null)
                 {
-                    // start structure  (message ns)
-                    this.WriteStartElement(this.Namespaces.Message, ElementNameTable.Structure);
-
-                    // write structureId attribute
-                    this.WriteAttributeString(AttributeNameTable.structureID, GetRef(structure.StructureReference));
-
-                    // structure specific namespace attribute
-                    if (this.Namespaces.DataSetStructureSpecific != null)
-                    {
-                        this.WriteAttributeString(
-                            AttributeNameTable.@namespace,
-                            this.Namespaces.DataSetStructureSpecific.NS);
-                    }
-
-                    writeRef(this.Namespaces.Common, structureElement, structure.StructureReference);
-
-                    // end structure (message ns)
-                    this.WriteEndElement();
+                    this.WriteAttributeString(
+                        AttributeNameTable.@namespace,
+                        this.Namespaces.DataSetStructureSpecific.NS);
                 }
+                else
+                {
+                    throw new SdmxSemmanticException("Header/Structure/namespace is mandatory in SDMX 3.0.0 ");
+                }
+                
+                this.WriteAttributeString(AttributeNameTable.dimensionAtObservation, structure.DimensionAtObservation);
+
+                writeRef(this.Namespaces.Common, structureElement, structure.StructureReference);
+
+                // end structure (message ns)
+                this.WriteEndElement();
             }
 
             if (providedHeader != null)
