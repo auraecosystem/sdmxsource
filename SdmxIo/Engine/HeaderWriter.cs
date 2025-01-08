@@ -21,6 +21,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using Estat.Sri.SdmxParseBase.Helper;
+
 namespace Estat.Sri.SdmxParseBase.Engine
 {
     using System;
@@ -239,16 +242,9 @@ namespace Estat.Sri.SdmxParseBase.Engine
 
                 // structure specific namespace attribute (mandatory)
                 // <xs:attribute name="namespace" type="xs:anyURI" use="required"/>
-                if (this.Namespaces.DataSetStructureSpecific != null)
-                {
-                    this.WriteAttributeString(
-                        AttributeNameTable.@namespace,
-                        this.Namespaces.DataSetStructureSpecific.NS);
-                }
-                else
-                {
-                    throw new SdmxSemmanticException("Header/Structure/namespace is mandatory in SDMX 3.0.0 ");
-                }
+                this.WriteAttributeString(
+                                        AttributeNameTable.@namespace,
+                                        WriterHelper.GenerateStructureSpecificNameSpace30(structure.StructureReference.TargetUrn, structure.DimensionAtObservation));
                 
                 this.WriteAttributeString(AttributeNameTable.dimensionAtObservation, structure.DimensionAtObservation);
 

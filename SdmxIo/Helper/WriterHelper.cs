@@ -21,6 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using System;
+using System.Globalization;
+
 namespace Estat.Sri.SdmxParseBase.Helper
 {
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -49,6 +53,61 @@ namespace Estat.Sri.SdmxParseBase.Helper
             {
                 throw new SdmxNotImplementedException(errors);
             }
+        }
+
+        /// <summary>
+        /// Generate the namespace for SDMX-ML 3.0.0 Structure Specific Data
+        /// Both <paramref name="urn"/> and <paramref name="dimensionAtObservation"/> are mandatory
+        /// </summary>
+        /// <param name="urn">The context URN, in most cases the dataflow urn </param>
+        /// <param name="dimensionAtObservation">The dimension at observation. </param>
+        /// <returns>A string with the XML namespace</returns>
+        public static string GenerateStructureSpecificNameSpace30(Uri urn, string dimensionAtObservation)
+        {
+            return GenerateStructureSpecificCommon(urn, dimensionAtObservation);
+        }
+
+        private static string GenerateStructureSpecificCommon(Uri urn, string dimensionAtObservation)
+        {
+            if (urn == null)
+            {
+                throw new ArgumentNullException(nameof(urn));
+            }
+
+            if (dimensionAtObservation == null)
+            {
+                throw new ArgumentNullException(nameof(dimensionAtObservation));
+            }
+
+            if (string.IsNullOrEmpty(dimensionAtObservation))
+            {
+                throw new ArgumentException($"{nameof(dimensionAtObservation)} cannot be empty.");
+            }
+
+            return string.Format(
+                CultureInfo.InvariantCulture, 
+                "{0}:ObsLevelDim:{1}",
+                urn, 
+                dimensionAtObservation);
+        }
+
+        /// <summary>
+        /// Generate the namespace for SDMX-ML 2.1 Structure Specific Data
+        /// Both <paramref name="urn"/> and <paramref name="dimensionAtObservation"/> are mandatory
+        /// </summary>
+        /// <param name="urn">The context URN, in most cases the dataflow urn. </param>
+        /// <param name="dimensionAtObservation">The dimension at observation. </param>
+        /// <param name="explicitMeasures">If the SDMX 2.1 feature explicit measures will be used. This is </param>
+        /// <returns>A string with the XML namespace</returns>
+        public static string GenerateStructureSpecificNameSpace21(Uri urn, string dimensionAtObservation, bool explicitMeasures)
+        {
+            var ns = GenerateStructureSpecificCommon(urn, dimensionAtObservation);
+            if (explicitMeasures)
+            {
+                return ns + ":explicit";
+            }
+
+            return ns;
         }
     }
 }
