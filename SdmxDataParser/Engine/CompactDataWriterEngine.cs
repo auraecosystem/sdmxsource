@@ -21,6 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using System.Security.Cryptography;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 {
     using System;
@@ -434,6 +438,19 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             }
 
             this.WriteObservation(this._obsConcept, obsConceptValue, obsValue, annotations);
+        }
+
+        /// <inheritdoc />
+        public override void WriteObservation(string obsConceptValue, params IAnnotation[] annotations)
+        {
+            if (IsThree || this.KeyFamily.IsCompatible(SdmxSchema.GetFromEnum(SdmxSchemaEnumType.VersionTwoPointOne)))
+            {
+                WriteObservation(this._obsConcept, obsConceptValue, null, annotations);
+            }
+            else
+            {
+                throw new SdmxSemmanticException("Error while closing Comp node, this function is usable only in SDMX 3.0");
+            }
         }
 
         /// <summary>

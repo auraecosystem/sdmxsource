@@ -2,9 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text;
+using System.Xml;
+using Io.Sdmx.Utils.Core.Xml;
 using NUnit.Framework;
 using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
 using Org.Sdmxsource.Sdmx.Api.Engine;
 using Org.Sdmxsource.Sdmx.Api.Factory;
 using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
@@ -19,11 +21,10 @@ using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
-using Org.Sdmxsource.Sdmx.Structureparser.Workspace;
-using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
 using Org.Sdmxsource.Sdmx.Util.Date;
-using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+using Org.Sdmxsource.Sdmx.Util.Xml;
 using Org.Sdmxsource.Util.Io;
+using Org.Sdmxsource.Util.Xml;
 
 namespace SdmxDataParserTests
 {
@@ -41,6 +42,69 @@ namespace SdmxDataParserTests
         private static string V30_MULTI_MEASURE_COMPLEX_XL = "tests/v30/TEST_XL_COMPL+STS+2.0-DF-DSD-full.xml";
         private readonly IReadableDataLocationFactory _dataLocationFactory = new ReadableDataLocationFactory();
 
+        [TestCase("CURRENCY_DENOM")]
+        [TestCase("TIME_PERIOD")]
+        [TestCase("AllDimensions")]
+        public void TestHeader300ODimAtObs(string dimAtObservation)
+        {
+            // WRITE XML
+            String mode = "simplei-header-no-time";
+            var dataFormat = new SdmxDataFormatCore(dataFormatType);
+            var structureObjects = GetSdmxObjects(V30_DSD_SIMPLE);
+            var dataStructure = structureObjects.DataStructures.First();
+            var dataflow = structureObjects.Dataflows.FirstOrDefault();
+            var datasetHeaderBean = new DatasetHeaderCore("SOME_DATASET_ID", DatasetAction.GetFromEnum(DatasetActionEnumType.Information),
+                new DatasetStructureReferenceCore("IREF0001", dataStructure.AsReference, null, null, dimAtObservation));
+                
+            var dataWriterManager = new DataWriterManager();
+            var startTime = new DateTime(2005, 1, 1);
+            using (Stream writer = File.Create(mode))
+            {
+                using (IDataWriterEngine dataWriter = dataWriterManager.GetDataWriterEngine(dataFormat, writer))
+                {
+                    var header = GetHeader(dataStructure);
+                    dataWriter.WriteHeader(header);
+                    dataWriter.StartDataset(dataflow, dataStructure, datasetHeaderBean);
+                
+                    dataWriter.StartSeries();
+                    dataWriter.WriteSeriesKeyValue("FREQ", "A");
+                    dataWriter.WriteSeriesKeyValue("CURRENCY", "CAD");
+                    if (!dimAtObservation.Equals("CURRENCY_DENOM"))
+                    {
+                        dataWriter.WriteSeriesKeyValue("CURRENCY_DENOM", "EUR");
+                    }
+
+                    dataWriter.WriteSeriesKeyValue("EXR_TYPE", "SP00");
+                    dataWriter.WriteSeriesKeyValue("EXR_SUFFIX", "A");
+                    dataWriter.WriteSeriesKeyValue("TIME_FORMAT", "P1Y");
+                    if (dimAtObservation.Equals("CURRENCY_DENOM"))
+                    {
+                        dataWriter.WriteSeriesKeyValue("TIME_PERIOD", "2000");
+                    }
+
+                    dataWriter.WriteAttributeValue("COLLECTION", "A");
+                    dataWriter.WriteAttributeValue("DECIMALS", "4");
+                    dataWriter.WriteAttributeValue("SOURCE_AGENCY", "4F0");
+                    dataWriter.WriteAttributeValue("TITLE", "Canadian dollar/Euro");
+                    dataWriter.WriteAttributeValue("TITLE_COMPL", "ECB reference exchange rate, Canadian dollar/Euro, 2:15 pm (C.E.T.)");
+                    dataWriter.WriteAttributeValue("UNIT", "CAD");
+                    dataWriter.WriteAttributeValue("UNIT_MULT", "0");
+
+                    dataWriter.WriteObservation(dimAtObservation.Equals("CURRENCY_DENOM") ? "EUR" : "2000");
+                    dataWriter.WriteMeasureValue("OBS_VALUE", "1.0");
+                    dataWriter.WriteAttributeValue("OBS_STATUS", "A");
+                }
+            }
+                
+            // READ & VERIFY XML
+                
+            using var fileReader = File.OpenRead(mode);
+            using var reader = XmlReader.Create(fileReader);
+            StaxUtil.JumpToNode(reader, "Structure", "DataSet");
+            Assert.That(reader.LocalName, Is.EqualTo("Structure"));
+            Assert.That(reader.GetAttribute("namespace"), Is.Not.Null);
+            Assert.That(reader.GetAttribute("dimensionAtObservation"), Is.EqualTo(DimensionObject.TimeDimensionFixedId));
+        }
         [Test]
         public void SimpleDataASttributesTest()
         {
