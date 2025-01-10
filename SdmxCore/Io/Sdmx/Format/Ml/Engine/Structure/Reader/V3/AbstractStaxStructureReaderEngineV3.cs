@@ -156,10 +156,10 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
                 //case SdmxStructureEnumType.CodeList:
                 case SdmxStructureEnumType.ConceptScheme:               
                 //TODO SDMXCORE remove when implemented, source engine skips them              
-                case SdmxStructureEnumType.DataConstraint:
                     //Already read from StructuresParsingEngine
-                    reader.SkipNode();
+                    reader.SkipToEndNode(reader.ElementName);
                     break;
+                case SdmxStructureEnumType.DataConstraint:
                 case SdmxStructureEnumType.ContentConstraint:
                     foreach (IMaintainableObject maint in StaxContentConstraintReaderEngineV3.Instance.ProcessSDMX(reader))
                     {
