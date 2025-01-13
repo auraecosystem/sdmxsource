@@ -249,46 +249,46 @@
     <None Update="Resources\Engine\Structure\SdmxJsonV2\Codelist\TestStubCodelists.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="Resources\Engine\Structure\SdmxJsonV2\ContentConstraint\testActualConstraint.json">
+    <None Update="Resources\Engine\Structure\SdmxJsonV2\ContentConstraint\TestActualConstraint.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Resources\Engine\Structure\SdmxJsonV2\ContentConstraint\testCascade.json">
+    <None Update="Resources\Engine\Structure\SdmxJsonV2\ContentConstraint\TestCascade.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Resources\Engine\Structure\SdmxJsonV2\ContentConstraint\testCubeConstraintOnComponent.json">
+    <None Update="Resources\Engine\Structure\SdmxJsonV2\ContentConstraint\TestCubeConstraintOnComponent.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Resources\Engine\Structure\SdmxJsonV2\ContentConstraint\testCubeConstraintWithValidity.json">
+    <None Update="Resources\Engine\Structure\SdmxJsonV2\ContentConstraint\TestCubeConstraintWithValidity.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Resources\Engine\Structure\SdmxJsonV2\ContentConstraint\testCubesRemovePrefix.json">
+    <None Update="Resources\Engine\Structure\SdmxJsonV2\ContentConstraint\TestCubesRemovePrefix.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Resources\Engine\Structure\SdmxJsonV2\ContentConstraint\testMultipleCubes.json">
+    <None Update="Resources\Engine\Structure\SdmxJsonV2\ContentConstraint\TestMultipleCubes.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Resources\Engine\Structure\SdmxJsonV2\ContentConstraint\testSeriesConstraint.json">
+    <None Update="Resources\Engine\Structure\SdmxJsonV2\ContentConstraint\TestSeriesConstraint.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Resources\Engine\Structure\SdmxJsonV2\ContentConstraint\testSeriesConstraintWithAttrValues.json">
+    <None Update="Resources\Engine\Structure\SdmxJsonV2\ContentConstraint\TestSeriesConstraintWithAttrValues.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Resources\Engine\Structure\SdmxJsonV2\ContentConstraint\testSeriesConstraintWithMultiValues.json">
+    <None Update="Resources\Engine\Structure\SdmxJsonV2\ContentConstraint\TestSeriesConstraintWithMultiValues.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Resources\Engine\Structure\SdmxJsonV2\ContentConstraint\testSeriesConstraintWithValidity.json">
+    <None Update="Resources\Engine\Structure\SdmxJsonV2\ContentConstraint\TestSeriesConstraintWithValidity.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Resources\Engine\Structure\SdmxJsonV2\ContentConstraint\testSeriesRemovePrefix.json">
+    <None Update="Resources\Engine\Structure\SdmxJsonV2\ContentConstraint\TestSeriesRemovePrefix.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Resources\Engine\Structure\SdmxJsonV2\DataProviderScheme\testContactDetails.json">
+    <None Update="Resources\Engine\Structure\SdmxJsonV2\DataProviderScheme\TestContactDetails.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Resources\Engine\Structure\SdmxJsonV2\DataProviderScheme\testMultipleSchemes.json">
+    <None Update="Resources\Engine\Structure\SdmxJsonV2\DataProviderScheme\TestMultipleSchemes.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Resources\Engine\Structure\SdmxJsonV2\DataProviderScheme\testSimpleScheme.json">
+    <None Update="Resources\Engine\Structure\SdmxJsonV2\DataProviderScheme\TestSimpleScheme.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Update="Resources\Engine\Structure\SdmxJsonV2\DataStructure\TestSentinelValues.json">
@@ -377,6 +377,9 @@
     </None>
     <None Include="Resources\Engine\Structure\SdmxJsonV2\DataStructure\TestSeriesAttributes.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Engine\Structure\3.0.0\AgencyScheme\TestContactInAgencyScheme.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
   </ItemGroup>
 

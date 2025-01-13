@@ -175,6 +175,15 @@ namespace SdmxStructureParserTests
             Assert.That(sdmxObjects.DataStructures, Has.Count.EqualTo(1));
             WriteStructures(sdmxObjects, "ECB_EXR-write");
         }
+        
+        [Test]
+        public void ReadDataflowWithAgency()
+        {
+            ISdmxObjects sdmxObjects = ReadStructures("tests/v30/dataflow-with-agency.xml", SdmxSchemaEnumType.VersionThree);
+            Assert.That(sdmxObjects.AgenciesSchemes, Has.Count.EqualTo(1));
+            Assert.That(sdmxObjects.Dataflows, Has.Count.EqualTo(1));
+            Assert.That(sdmxObjects.DataStructures, Has.Count.EqualTo(1));
+        }
 
         [Test]
         public void Readwrite300samplewithmultiplemeasures()
