@@ -284,7 +284,8 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
         {
             jsonGenerator.WriteStartObject();
             WriteIdentifiable(jsonGenerator, group, externalLinks);
-            jsonGenerator.WriteStringField("id", group.Id);
+            //SDMXCORE CHANGE we already write the id in the above method
+            //jsonGenerator.WriteStringField("id", group.Id);
 
             if (group.AttachmentConstraintRef != null)
             {
