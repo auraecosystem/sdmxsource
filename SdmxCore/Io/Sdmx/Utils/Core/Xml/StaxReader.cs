@@ -32,7 +32,6 @@ namespace Io.Sdmx.Utils.Core.Xml
     using System.Xml;
     using Org.Sdmxsource.Util.Io;
     using Org.Sdmxsource.Util.Extensions;
-    using System.Reflection;
 
     public class StaxReader : IStaxReader
     {
@@ -60,7 +59,8 @@ namespace Io.Sdmx.Utils.Core.Xml
             _stack = new Stack<string>();
             XmlReaderSettings settings = new XmlReaderSettings
             {
-                DtdProcessing = DtdProcessing.Ignore
+                DtdProcessing = DtdProcessing.Ignore,
+                IgnoreWhitespace =  true
             };
 
             try
@@ -93,30 +93,30 @@ namespace Io.Sdmx.Utils.Core.Xml
                 while (_streamReader.Read())
                 {
                     XmlNodeType eventType = _streamReader.NodeType;
-                    if (eventType == XmlNodeType.Element)
+                    switch (eventType)
                     {
-                        _isStartElement = true;
-                        _elementName = _streamReader.LocalName;
-                        _stack.Push(_elementName);
-                        return true;
-                    }
-                    if (eventType == XmlNodeType.EndElement)
-                    {
-                        _elementName = _streamReader.LocalName;
-                        if (_stack.Count == 0)
+                        case XmlNodeType.Element:
+                            _isStartElement = true;
+                            _elementName = _streamReader.LocalName;
+                            _stack.Push(_elementName);
+                            return true;
+                        case XmlNodeType.EndElement:
                         {
-                            return false;
+                            _elementName = _streamReader.LocalName;
+                            if (_stack.Count == 0)
+                            {
+                                return false;
+                            }
+                            else
+                            {
+                                _stack.Pop();
+                            }
+                            _isStartElement = false;
+                            return true;
                         }
-                        else
-                        {
-                            _stack.Pop();
-                        }
-                        _isStartElement = false;
-                        return true;
-                    }
-                    if (eventType == XmlNodeType.DocumentType)
-                    {
-                        _hasDocType = true;
+                        case XmlNodeType.DocumentType:
+                            _hasDocType = true;
+                            break;
                     }
                 }
                 return false;
@@ -249,9 +249,9 @@ namespace Io.Sdmx.Utils.Core.Xml
                 GetAttributes();
             }
 
-            if (_attributes.ContainsKey(attrId))
+            if (_attributes.TryGetValue(attrId, out var value))
             {
-                return _attributes[attrId];
+                return value;
             }
             return null;
         }
@@ -285,7 +285,9 @@ namespace Io.Sdmx.Utils.Core.Xml
                 {
                     _streamReader.MoveToContent();
                 }
-                return _streamReader.ReadElementContentAsString();
+
+                return _streamReader.ReadString();
+                // return _streamReader.ReadElementContentAsString();
             }
             catch (XmlException e)
             {

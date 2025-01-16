@@ -399,6 +399,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             }
         }
 
+        /// <inheritdoc />
+        public virtual void WriteObservation(string obsConceptValue, params IAnnotation[] annotations)
+        {
+            WriteObservation(obsConceptValue, null, annotations);
+        }
+
         /// <summary>
         ///     Writes an observation, the observation concept is assumed to be that which has been defined to be at the
         ///     observation level (as declared in the start dataset method DatasetHeaderObject).
@@ -470,18 +476,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             params IAnnotation[] annotations)
         {
             this.WriteObservation(DateUtil.FormatDate(obsTime, sdmxSwTimeFormat), obsValue, annotations);
-        }
-
-        public void WriteObservation(string obsConceptValue, params IAnnotation[] annotations)
-        {
-            if (IsThree)
-            {
-                WriteObservation(obsConceptValue, null, annotations);
-            }
-            else
-            {
-                throw new SdmxSemmanticException("Error while closing Comp node, this function is usable only in SDMX 3.0");
-            }
         }
 
         /// <summary>
