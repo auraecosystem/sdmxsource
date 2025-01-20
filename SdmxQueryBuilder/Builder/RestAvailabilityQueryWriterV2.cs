@@ -303,9 +303,17 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Builder
                 IList<string> componentIds = availabilityQuery.Components.Select(e => e.Id).ToList();
                 AppendPathPartOrWildcard(_stringBuilder, string.Join(",", componentIds), "*");
             }
+            bool first = true;
+            if (availabilityQuery.SpecificStructureReference != null) 
+            {
+                _stringBuilder.Append("?references=");
+                _stringBuilder.Append(availabilityQuery.SpecificStructureReference.StructureType.ToLower());
+                first = false;
+            }
             if (restParams.QueryParameters != null && restParams.QueryParameters.Any())
             {
-                _stringBuilder.Append('?');               
+                _stringBuilder.Append(first ? "?" : "+");
+                                         
                 _stringBuilder.Append(string.Join("&", restParams.QueryParameters.Select(kv => string.Format("{0}={1}", kv.Key, kv.Value))));
             }
         }
