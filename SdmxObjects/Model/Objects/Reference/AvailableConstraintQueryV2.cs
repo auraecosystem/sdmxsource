@@ -30,7 +30,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
@@ -79,9 +78,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             // _structureReferences are set in the RetrieveArtefactInfo called by base constructor
             ComponentFilters = query.ComponentFilters;
-           /// _timeFilters = query.TimeFilters;
+           // _timeFilters = query.TimeFilters;
             _structureReferenceIterator = new StructureReferenceIteratorWithAction(_structureReferences,
                 (structureRef) => IteratorAction(structureRef, query));
+            
+            _structureReferenceIterator.MoveNext();
         }
 
         /// <summary>
@@ -113,7 +114,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             switch (structureType)
             {
                 case SdmxStructureEnumType.Dataflow:
-                    AddStructureReferences<IDataflowObject>(queryReference, queryMetadata);
+                   
+                    //AddStructureReferences<IDataflowObject>(queryReference, queryMetadata);
+                    AddStructureReferences<IDataflowObject>(queryReference);
                     break;
                 case SdmxStructureEnumType.Dsd:
                     AddStructureReferences<IDataStructureObject>(queryReference, queryMetadata);
@@ -149,7 +152,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             try
             {
-                var sdmxObjects = RetrievalManger.GetMaintainableObjects<T>(queryReference, queryMetadata);
+                var sdmxObjects = RetrievalManger.GetMaintainableObjects<T>(queryReference, queryMetadata);              
+                _structureReferences.AddAll(sdmxObjects.Select(d => d.AsReference));
+            }
+            catch (SdmxNoResultsException)
+            {
+                // RetrievalManger will throw SdmxNoResultsException if no objects are found for this query reference.
+                // So none will be added in the _structureReferences. 
+            }
+        }
+
+        /// <summary>
+        /// Retrieves the artefacts that match the <paramref name="queryReference"/>,
+        /// and adds it as reference in the <see cref="_structureReferences"/> to feed the iterator.
+        /// </summary>
+        /// <typeparam name="T">The type of <see cref="IMaintainableObject"/></typeparam>
+        /// <param name="queryReference"></param>    
+        private void AddStructureReferences<T>(IStructureReference queryReference)
+            where T : IMaintainableObject
+        {
+            try
+            {
+                var sdmxObjects = RetrievalManger.GetMaintainableObjects<T>(queryReference);
                 _structureReferences.AddAll(sdmxObjects.Select(d => d.AsReference));
             }
             catch (SdmxNoResultsException)

@@ -38,6 +38,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
+    using Org.Sdmxsource.Sdmx.Sdmxobjects.Model.Objects.Reference.Common;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry;
     using Org.Sdmxsource.Util.Extensions;
@@ -75,7 +76,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             {
                 throw new ArgumentNullException(nameof(retrievalManger));
             }
-            this.RetrievalManger = retrievalManger;
+            this.RetrievalManger = retrievalManger;     
 
             LastUpdatedDate = query.UpdatedAfter;
             DateFrom = query.StartPeriod;
@@ -259,13 +260,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <exception cref="SdmxNoResultsException"></exception>
         protected virtual void RetrieveArtefactInfo(IRestAvailableConstraintQuery query)
         {
-            Dataflow = RetrievalManger.GetMaintainableObject<IDataflowObject>(query.FlowRef);
+            Dataflow = RetrievalManger.GetMaintainableObject<IDataflowObject>(query.FlowRef.MaintainableReference);
             if (Dataflow == null)
             {
                 throw new SdmxNoResultsException("Cannot find dataflow for query " + query.FlowRef);
             }
 
-            DataStructure = RetrievalManger.GetMaintainableObject<IDataStructureObject>(Dataflow.DataStructureRef);
+            DataStructure = RetrievalManger.GetMaintainableObject<IDataStructureObject>(Dataflow.DataStructureRef.MaintainableReference);
             if (DataStructure == null)
             {
                 throw new SdmxNoResultsException("Cannot find datasetructure for query " + Dataflow.DataStructureRef);
@@ -392,6 +393,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             }
 
             Selections = selections;
-        }
+        }     
     }
 }

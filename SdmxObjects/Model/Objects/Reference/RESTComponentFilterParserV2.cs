@@ -69,7 +69,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             var componentFilterBuilder = RootComponentFilter.Builder
                 .NewInstance(componentName)
                 .SetAsTimeRange(isTimeRange);
-            int? logicalOperator = null;
+            int logicalOperator = 0;
             RESTQueryOperator queryOperator = _defaultQueryOperator;
 
             // when query operators detected
@@ -87,11 +87,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                         switch (logicalOperatorValue)
                         {
                             case ',':
-                                logicalOperator = 1;
+                                logicalOperator = (int)LogicalOperator.Or;
                                 break;
                             case '+':
                             case ' ':
-                                logicalOperator = 0;
+                                logicalOperator = (int)LogicalOperator.And;
                                 break;
                             default:
                                 throw new SdmxSemmanticException($"Invalid logical operator '{logicalOperatorValue}'. Accepted values are ',' & '+'.");

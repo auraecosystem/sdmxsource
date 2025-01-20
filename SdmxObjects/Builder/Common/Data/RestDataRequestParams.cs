@@ -27,7 +27,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
     using System.Collections.Generic;
     using System.Collections.Immutable;
     using System.Linq;
-    using System.Text;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common;
     using Org.Sdmxsource.Util.Extensions;
@@ -92,7 +91,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
 
         public static RestDataRequestParams CreateV1RequestParams(string flowRef, string key, string providerRef, IDictionary<string, string> queryParameters)
         {
-
             return new RestDataRequestParams(RestApiVersion.V1, null, null, null, null, flowRef, key, providerRef, queryParameters);
         }
 
