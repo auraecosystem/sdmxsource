@@ -312,7 +312,7 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Builder
             }
             if (restParams.QueryParameters != null && restParams.QueryParameters.Any())
             {
-                _stringBuilder.Append(first ? "?" : "+");
+                _stringBuilder.Append(first ? "?" : "&");
                                          
                 _stringBuilder.Append(string.Join("&", restParams.QueryParameters.Select(kv => string.Format("{0}={1}", kv.Key, kv.Value))));
             }
