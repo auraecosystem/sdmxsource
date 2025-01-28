@@ -431,6 +431,7 @@ public class JsovV20DataWriterEngineAlt : IDataWriterEngine
     public void WriteComplexAttributeValue(IKeyValue keyValue)
     {
         // Value is not stored in _specificDataSetStateIndex but written directly
+        _specificDataSetStateIndex.StoreComponentOnly(keyValue);
         switch (_dataPosition)
         {
             case JsonDataPosition.Dataset:
@@ -460,6 +461,7 @@ public class JsovV20DataWriterEngineAlt : IDataWriterEngine
     {
         _obsWriter.EnsureHasStarted();
         _obsKeyBuilder.WithMeasureValue(keyValue);
+        _specificDataSetStateIndex.StoreComponentOnly(keyValue);
     }
 
     /// <inheritdoc />

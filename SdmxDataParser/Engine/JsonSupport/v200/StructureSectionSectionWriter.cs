@@ -82,6 +82,7 @@ internal class StructureSectionSectionWriter
             this.WriteStructureDimensions(structure.Value);
             this.WriteStructureAttributes(structure.Value);
             this.WriteStructureAnnotations(structure.Value);
+            this.WriteStructureMeasures(structure.Value);
             
             _jsonGenerator.WriteArrayFieldStart("dataSets");
             var datasets = _datasetStructureIndex.GetDatasetsForStructure(structure.Key);
@@ -95,6 +96,19 @@ internal class StructureSectionSectionWriter
         }
         
         _jsonGenerator.WriteEndArray();
+    }
+
+    private void WriteStructureMeasures(SpecificDataSetStateIndex value)
+    {
+        this._jsonGenerator.WriteObjectFieldStart("measures");
+        this._jsonGenerator.WriteArrayFieldStart("observation");
+        foreach(var measure in value.Measures) 
+        {
+            var superObject = value.CurrentDsdSuperObject.GetComponentById(measure);
+            WriteComponent(superObject, -1, value);
+        }
+        this._jsonGenerator.WriteEndArray();
+        this._jsonGenerator.WriteEndObject();
     }
 
     private void WriteStructureAnnotations(SpecificDataSetStateIndex structureValue)
@@ -358,93 +372,75 @@ internal class StructureSectionSectionWriter
         {
             throw new ArgumentNullException(nameof(component));
         }
-    
+
         _log.Debug("{}");
         this._jsonGenerator.WriteStartObject();
         this._jsonGenerator.WriteStringField("id", component.Id);
-    
+
         CommonWriter.WriteLocalizedText("name", "names", component.Concept.Names, this._jsonGenerator, _translator, true);
-    
+
         if (position >= 0)
         {
             this._jsonGenerator.WriteNumberField("keyPosition", position);
         }
-    
+        else 
+        {
+            // no position so we assume measure/attribute
+            this._jsonGenerator.WriteBooleanField("isMandatory", component.BuiltFrom.Mandatory);
+        }
+
         var isTime = component.Id.Equals(DimensionObject.TimeDimensionFixedId);
-    
+
         this._jsonGenerator.WriteArrayFieldStart("roles");
         this._jsonGenerator.WriteString(component.Concept.Id);
         this._jsonGenerator.WriteEndArray();
 
         if (component is IAttributeSuperObject attribute)
         {
-            this._jsonGenerator.WriteObjectFieldStart("relationship");
-    
-    
-            if (attribute.AttachmentLevel == AttributeAttachmentLevel.DataSet)
-            {
-                this._jsonGenerator.WriteObjectFieldStart("dataflow");
-                this._jsonGenerator.WriteEndObject();
-            }
-            else if (attribute.AttachmentLevel == AttributeAttachmentLevel.DimensionGroup)
-            {
-                this._jsonGenerator.WriteArrayFieldStart("dimensions");
-    
-                foreach (var dimension in attribute.DimensionReferences)
-                {
-                    this._jsonGenerator.WriteString(dimension);
-                }
-    
-                this._jsonGenerator.WriteEndArray();
-            }
-            else if (attribute.AttachmentLevel == AttributeAttachmentLevel.Group)
-            {
-                // TODO this
-                var dsd = attribute.BuiltFrom.IdentifiableParent.IdentifiableParent as IDataStructureObject;
-    
-                if (dsd == null)
-                {
-                    throw new ArgumentException($"Missing DSD of attribute {attribute.BuiltFrom.GetFullIdPath(true)}");
-                }
-                var group = dsd.Groups.FirstOrDefault(g => g.Id.Equals(attribute.AttachmentGroup, StringComparison.OrdinalIgnoreCase));
-    
-                if (group == null)
-                {
-                    throw new ArgumentException($"Missing Group ({attribute.AttachmentGroup}) of attribute {attribute.BuiltFrom.GetFullIdPath(true)}");
-                }
-    
-                this._jsonGenerator.WriteArrayFieldStart("dimensions");
-    
-                foreach (var dimension in group.DimensionRefs)
-                {
-                    this._jsonGenerator.WriteString(dimension);
-                }
-    
-                this._jsonGenerator.WriteEndArray();
-            }
-            else if (attribute.AttachmentLevel == AttributeAttachmentLevel.Observation)
-            {
-                this._jsonGenerator.WriteObjectFieldStart("observation");
-                this._jsonGenerator.WriteEndObject();
-            }
-    
-            this._jsonGenerator.WriteEndObject();
+            WriteAttribute(attribute);
         }
-    
+
+        WriteComponentValues(component, specificDataSetStateIndex, isTime);
+
+        // Component annotations
+
+        if (component.HasAnnotations() || component.Concept.HasAnnotations())
+        {
+            this._jsonGenerator.WriteArrayFieldStart("annotations");
+
+            if (component.HasAnnotations())
+            {
+                CommonWriter.WriteAnnotationReferences(component.BuiltFrom.Annotations, this._jsonGenerator, specificDataSetStateIndex);
+            }
+
+            if (component.Concept.HasAnnotations())
+            {
+                CommonWriter.WriteAnnotationReferences(component.Concept.BuiltFrom.Annotations, this._jsonGenerator, specificDataSetStateIndex);
+            }
+
+            this._jsonGenerator.WriteEndArray();
+        }
+
+        _log.Debug("{/}");
+        this._jsonGenerator.WriteEndObject();
+    }
+
+    private void WriteComponentValues(IComponentSuperObject component, SpecificDataSetStateIndex specificDataSetStateIndex, bool isTime)
+    {
         _log.Debug("[values]");
         this._jsonGenerator.WriteArrayFieldStart("values");
         var allCodes = new List<string>(specificDataSetStateIndex.GetReportedValues(component.Id));
-    
+
         var codelist = isTime ? null : component.GetCodelist(true);
         var map = !isTime && _useHierarchicalCodelists
             ? this._hclDictionary.TryGetValue(component.Id, out var value) ? value : HclSupport.RetrieveCodes(codelist)
             : null;
-    
+
         if (map != null)
         {
             var hash = new HashSet<string>(allCodes);
             var notReportedCodes = new List<string>();
-    
+
             foreach (var p in allCodes.SelectMany(currentCode => HclSupport.GetAllParents(map, currentCode)))
             {
                 if (hash.Add(p))
@@ -452,15 +448,15 @@ internal class StructureSectionSectionWriter
                     notReportedCodes.Add(p);
                 }
             }
-    
+
             allCodes.AddRange(notReportedCodes);
         }
-    
+
         foreach (var currentCode in allCodes)
         {
             _log.Debug("{}");
             this._jsonGenerator.WriteStartObject();
-    
+
             if (isTime)
             {
                 var start = DateUtil.FormatDate(DateUtil.FormatDate(currentCode, true), TimeFormatEnumType.DateTime);
@@ -473,25 +469,25 @@ internal class StructureSectionSectionWriter
             else
             {
                 var code = specificDataSetStateIndex.FindCodelistItemByValue(codelist, currentCode);
-    
+
                 if (code != null)
                 {
                     this._jsonGenerator.WriteStringField("id", code.Item1.Id);
                     this._jsonGenerator.WriteNumberField("order", code.Item2);
                     CommonWriter.WriteLocalizedText("name", "names", code.Item1.Names, this._jsonGenerator, _translator, true);
-    
+
                     if (!string.IsNullOrEmpty(code.Item1.ParentCode))
                     {
                         this._jsonGenerator.WriteStringField("parent", code.Item1.ParentCode);
                     }
-    
-                    if (_useHierarchicalCodelists && map!=null)
+
+                    if (_useHierarchicalCodelists && map != null)
                     {
-                        var parents = map.TryGetValue(currentCode, out var hcl) 
-                            ? hcl.Parents 
+                        var parents = map.TryGetValue(currentCode, out var hcl)
+                            ? hcl.Parents
                             : null;
-    
-                        if (parents!=null && parents.Any())
+
+                        if (parents != null && parents.Any())
                         {
                             this._jsonGenerator.WriteArrayFieldStart("parents");
                             foreach (var p in parents)
@@ -501,7 +497,7 @@ internal class StructureSectionSectionWriter
                             this._jsonGenerator.WriteEndArray();
                         }
                     }
-    
+
                     if (ObjectUtil.ValidCollection(code.Item1.Annotations))
                     {
                         this._jsonGenerator.WriteArrayFieldStart("annotations");
@@ -520,7 +516,7 @@ internal class StructureSectionSectionWriter
                     {
                         this._jsonGenerator.WriteStringField("value", currentCode);
                     }
-    
+
                     if (codelist != null &&
                         !string.IsNullOrEmpty(currentCode) &&
                         !this._missingCodelistCodes.Contains(codelist + currentCode) &&
@@ -531,34 +527,67 @@ internal class StructureSectionSectionWriter
                     }
                 }
             }
-    
+
             _log.Debug("{/}");
             this._jsonGenerator.WriteEndObject();
         }
-    
+
         _log.Debug("[/values]");
         this._jsonGenerator.WriteEndArray();
-    
-        // Component annotations
-    
-        if (component.HasAnnotations() || component.Concept.HasAnnotations())
-        {
-            this._jsonGenerator.WriteArrayFieldStart("annotations");
-    
-            if (component.HasAnnotations())
-            {
-                CommonWriter.WriteAnnotationReferences(component.BuiltFrom.Annotations, this._jsonGenerator, specificDataSetStateIndex);
-            }
+    }
 
-            if (component.Concept.HasAnnotations())
+    private void WriteAttribute(IAttributeSuperObject attribute)
+    {
+        this._jsonGenerator.WriteObjectFieldStart("relationship");
+
+
+        if (attribute.AttachmentLevel == AttributeAttachmentLevel.DataSet)
+        {
+            this._jsonGenerator.WriteObjectFieldStart("dataflow");
+            this._jsonGenerator.WriteEndObject();
+        }
+        else if (attribute.AttachmentLevel == AttributeAttachmentLevel.DimensionGroup)
+        {
+            this._jsonGenerator.WriteArrayFieldStart("dimensions");
+
+            foreach (var dimension in attribute.DimensionReferences)
             {
-                CommonWriter.WriteAnnotationReferences(component.Concept.BuiltFrom.Annotations, this._jsonGenerator, specificDataSetStateIndex);
+                this._jsonGenerator.WriteString(dimension);
             }
 
             this._jsonGenerator.WriteEndArray();
         }
-    
-        _log.Debug("{/}");
+        else if (attribute.AttachmentLevel == AttributeAttachmentLevel.Group)
+        {
+            // TODO this
+            var dsd = attribute.BuiltFrom.IdentifiableParent.IdentifiableParent as IDataStructureObject;
+
+            if (dsd == null)
+            {
+                throw new ArgumentException($"Missing DSD of attribute {attribute.BuiltFrom.GetFullIdPath(true)}");
+            }
+            var group = dsd.Groups.FirstOrDefault(g => g.Id.Equals(attribute.AttachmentGroup, StringComparison.OrdinalIgnoreCase));
+
+            if (group == null)
+            {
+                throw new ArgumentException($"Missing Group ({attribute.AttachmentGroup}) of attribute {attribute.BuiltFrom.GetFullIdPath(true)}");
+            }
+
+            this._jsonGenerator.WriteArrayFieldStart("dimensions");
+
+            foreach (var dimension in group.DimensionRefs)
+            {
+                this._jsonGenerator.WriteString(dimension);
+            }
+
+            this._jsonGenerator.WriteEndArray();
+        }
+        else if (attribute.AttachmentLevel == AttributeAttachmentLevel.Observation)
+        {
+            this._jsonGenerator.WriteObjectFieldStart("observation");
+            this._jsonGenerator.WriteEndObject();
+        }
+
         this._jsonGenerator.WriteEndObject();
     }
 }

@@ -32,7 +32,6 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using Newtonsoft.Json.Linq;
 using Org.Sdmxsource.Json;
 using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -85,7 +84,7 @@ internal static class CommonWriter
         {
             return;
         }
-        
+
         foreach (var attribute in componentValues)
         {
             if (attribute == null)
@@ -139,109 +138,118 @@ internal static class CommonWriter
             }
         }
     }
-     public static void WriteAttributes(JsonGenerator jsonGenerator, IList<ComponentValue> componentValues)
+    public static void WriteAttributes(JsonGenerator jsonGenerator, IList<ComponentValue> componentValues)
+    {
+        if (componentValues == null)
         {
-            if (componentValues == null)
+            return;
+        }
+
+        foreach (var attribute in componentValues)
+        {
+            if (attribute == null)
             {
-                return;
+                jsonGenerator.WriteNull();
+                continue;
             }
-            
-            foreach (var attribute in componentValues)
+            var attributeComponentValueType = attribute.ComponentValueType;
+            switch (attributeComponentValueType)
             {
-                if (attribute == null)
-                {
+                case ComponentValue.ValueType.Null:
                     jsonGenerator.WriteNull();
-                    continue;
-                }
-                var attributeComponentValueType = attribute.ComponentValueType;
-                switch (attributeComponentValueType)
-                {
-                    case ComponentValue.ValueType.Null:
-                        jsonGenerator.WriteNull();
-                        break;
-                    case ComponentValue.ValueType.Position:
-                        jsonGenerator.WriteNumber(attribute.Position);
-                        break;
-                    case ComponentValue.ValueType.Array:
-                        jsonGenerator.WriteStartArray();
-                        foreach (var arrayValue in attribute.ArrayValues)
-                        {
-                            jsonGenerator.WriteString(arrayValue);
-                        }
-                        jsonGenerator.WriteEndArray();
-                        break;
-                    case ComponentValue.ValueType.MultiLingualText:
-                        foreach (var text in attribute.MultiLingualValue)
+                    break;
+                case ComponentValue.ValueType.Position:
+                    jsonGenerator.WriteNumber(attribute.Position);
+                    break;
+                case ComponentValue.ValueType.Array:
+                    jsonGenerator.WriteStartArray();
+                    foreach (var arrayValue in attribute.ArrayValues)
+                    {
+                        jsonGenerator.WriteString(arrayValue);
+                    }
+                    jsonGenerator.WriteEndArray();
+                    break;
+                case ComponentValue.ValueType.MultiLingualText:
+                    foreach (var text in attribute.MultiLingualValue)
+                    {
+                        jsonGenerator.WriteStartObject();
+                        jsonGenerator.WriteStringField(text.Locale, text.Value);
+                        jsonGenerator.WriteEndObject();
+                    }
+                    break;
+                case ComponentValue.ValueType.ScalarValue:
+                    jsonGenerator.WriteString(attribute.ScalarValue);
+                    break;
+                case ComponentValue.ValueType.MultiLingualTextArray:
+                    jsonGenerator.WriteStartArray();
+                    foreach (var texts in attribute.MultiLingualValueArray)
+                    {
+                        foreach (var text in texts)
                         {
                             jsonGenerator.WriteStartObject();
                             jsonGenerator.WriteStringField(text.Locale, text.Value);
                             jsonGenerator.WriteEndObject();
                         }
-                        break;
-                    case ComponentValue.ValueType.ScalarValue:
-                        jsonGenerator.WriteString(attribute.ScalarValue);
-                        break;
-                    case ComponentValue.ValueType.MultiLingualTextArray:
-                        jsonGenerator.WriteStartArray();
-                        foreach (var texts in attribute.MultiLingualValueArray)
-                        {
-                            foreach (var text in texts)
-                            {
-                                jsonGenerator.WriteStartObject();
-                                jsonGenerator.WriteStringField(text.Locale, text.Value);
-                                jsonGenerator.WriteEndObject();
-                            }
-                        }
-                        jsonGenerator.WriteEndArray();
-                        break;
-                    default:
-                        throw new ArgumentOutOfRangeException();
-                }
-            }
-        }
-
-        private static void WriteMeasure(JsonGenerator jsonGenerator, string value, TextEnumType textType)
-        {
-            if (value == null)
-            {
-                jsonGenerator.WriteNull();
-                return;
-            }
-            switch (textType)
-            {
-                case TextEnumType.BigInteger:
-                case TextEnumType.Decimal:
-                case TextEnumType.Numeric:
-                    jsonGenerator.WriteValue(Convert.ToDecimal(value, CultureInfo.InvariantCulture));
-                    break;
-                case TextEnumType.Integer:
-                    jsonGenerator.WriteValue(Convert.ToInt32(value, CultureInfo.InvariantCulture));
-                    break;
-                case TextEnumType.Long:
-                case TextEnumType.Count:
-                case TextEnumType.InclusiveValueRange:
-                case TextEnumType.ExclusiveValueRange:
-                case TextEnumType.Incremental:
-                    jsonGenerator.WriteValue(Convert.ToInt64(value, CultureInfo.InvariantCulture));
-                    break;
-                case TextEnumType.Short:
-                    jsonGenerator.WriteValue(Convert.ToInt16(value, CultureInfo.InvariantCulture));
-                    break;
-                case TextEnumType.Float:
-                    jsonGenerator.WriteValue(Convert.ToSingle(value, CultureInfo.InvariantCulture));
-                    break;
-                case TextEnumType.Double:
-                    jsonGenerator.WriteValue(Convert.ToDouble(value, CultureInfo.InvariantCulture));
-                    break;
-                case TextEnumType.Boolean:
-                    jsonGenerator.WriteValue(Convert.ToBoolean(value, CultureInfo.InvariantCulture));
+                    }
+                    jsonGenerator.WriteEndArray();
                     break;
                 default:
-                    jsonGenerator.WriteValue(value);
-                    break;
+                    throw new ArgumentOutOfRangeException();
             }
         }
-        
+    }
+
+    private static void WriteMeasure(JsonGenerator jsonGenerator, string value, TextEnumType textType)
+    {
+        if (value == null)
+        {
+            jsonGenerator.WriteNull();
+            return;
+        }
+        switch (textType)
+        {
+            case TextEnumType.BigInteger:
+            case TextEnumType.Decimal:
+            case TextEnumType.Numeric:
+                jsonGenerator.WriteValue(Convert.ToDecimal(value, CultureInfo.InvariantCulture));
+                break;
+            case TextEnumType.Integer:
+                jsonGenerator.WriteValue(Convert.ToInt32(value, CultureInfo.InvariantCulture));
+                break;
+            case TextEnumType.Long:
+            case TextEnumType.Count:
+            case TextEnumType.InclusiveValueRange:
+            case TextEnumType.ExclusiveValueRange:
+            case TextEnumType.Incremental:
+                jsonGenerator.WriteValue(Convert.ToInt64(value, CultureInfo.InvariantCulture));
+                break;
+            case TextEnumType.Short:
+                jsonGenerator.WriteValue(Convert.ToInt16(value, CultureInfo.InvariantCulture));
+                break;
+            case TextEnumType.Float:
+                jsonGenerator.WriteValue(Convert.ToSingle(value, CultureInfo.InvariantCulture));
+                break;
+            case TextEnumType.Double:
+                if (string.Equals("inf", value, StringComparison.OrdinalIgnoreCase) 
+                || string.Equals("NaN", value, StringComparison.OrdinalIgnoreCase)
+                || string.Equals("-", value, StringComparison.OrdinalIgnoreCase))
+                {
+                    jsonGenerator.WriteValue(value);
+                }
+                else
+                {
+                    jsonGenerator.WriteValue(Convert.ToDouble(value, CultureInfo.InvariantCulture));
+                }
+                break;
+            case TextEnumType.Boolean:
+                jsonGenerator.WriteValue(Convert.ToBoolean(value, CultureInfo.InvariantCulture));
+                break;
+            default:
+                jsonGenerator.WriteValue(value);
+                break;
+        }
+    }
+
 
     /// <summary>
     /// Write a localized Text
@@ -257,16 +265,16 @@ internal static class CommonWriter
         {
             return;
         }
-            
+
         var translations = translator.GetSelectedTextInPreferredLanguages(texts, provideAtLeastOneItem);
-            
+
         if (translations == null || !translations.Any())
         {
             return;
         }
-            
+
         jsonGenerator.WriteStringField(propertyName, translations.First().Value);
-            
+
         jsonGenerator.WriteObjectFieldStart(arrayPropertyName);
 
         foreach (var translation in translations)
@@ -316,17 +324,17 @@ internal static class CommonWriter
         {
             return;
         }
-    
+
         var translations = translator.GetSelectedTextInPreferredLanguages(textTypeWrapper, provideAtLeastOneItem);
-    
+
         if (translations == null || !translations.Any())
         {
             return;
         }
-    
+
         jsonGenerator.WriteStringField(propertyName, translations.First().Value);
-    
-    
+
+
         jsonGenerator.WriteObjectFieldStart(arrayPropertyName);
 
         foreach (var text in translations)

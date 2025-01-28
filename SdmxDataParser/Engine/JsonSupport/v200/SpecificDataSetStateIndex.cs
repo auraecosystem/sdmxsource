@@ -35,6 +35,7 @@ using System.Linq;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
@@ -483,6 +484,14 @@ internal class SpecificDataSetStateIndex
         {
             // store the effective dimension at observation at the same level as the other dimensions
             _dimensionOrder.Add(dimensionAtObservation, index);
+        }
+    }
+
+    internal void StoreComponentOnly(IKeyValue keyValue)
+    {
+        if (!this._codesForComponentMap.ContainsKey(keyValue.Concept))
+        {
+            _codesForComponentMap.Add(keyValue.Concept, new List<string>());
         }
     }
 }

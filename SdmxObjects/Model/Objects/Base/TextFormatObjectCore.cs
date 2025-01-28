@@ -37,9 +37,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Util;
-
+    using Org.Sdmxsource.Util.Extensions;
     using TextFormatType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.TextFormatType;
 
     /// <summary>
@@ -177,7 +179,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             this._pattern = textFormatMutable.Pattern;
 
             // This is correct. See SDMXRI-488
-            this._multilingual = textFormatMutable.Multilingual;
+            // workaround Multilingual was true in the past for metadata attributes
+            // but not in 3.x data attributes
+            // https://github.com/sdmx-twg/sdmx-json/blob/71fe5eaa9fcd29e3c15f2f0216a19b9b650b1dbd/metadata-message/docs/1-sdmx-json-field-guide.md?plain=1#L337
+            if (_textType != null && !_textType.EnumType.IsOneOf(TextEnumType.String, TextEnumType.Xhtml))
+            {
+                this._multilingual = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.False);
+            }
+            else if (!(parent is IMetadataAttributeObject) && (textFormatMutable.Multilingual == null || textFormatMutable.Multilingual.IsUnset()))
+            {
+                this._multilingual = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.False);
+            }
+            else 
+            {
+                this._multilingual = textFormatMutable.Multilingual;
+            }
+
             if (textFormatMutable.SentinelValues != null)
             {
                 this._sentinelValues.AddRange(textFormatMutable.SentinelValues.Select(v => new SentinelValueCore(v, this)));
