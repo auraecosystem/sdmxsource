@@ -21,6 +21,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
 namespace Org.Sdmxsource.Sdmx.Util.Objects
 {
     using System;
@@ -314,6 +317,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
             }
 
             return null;
+        }
+
+        /// <summary>
+        /// Returns a value indicating if the specified <paramref name="representedObject"/> has array representation
+        /// </summary>
+        /// <param name="representedObject">The represented component, e.g. DSD Attribute or Measure</param>
+        /// <returns><c>true</c> if the representation of <paramref name="representedObject"/> is an array; else false</returns>
+        public static bool IsArray(IRepresentedObject representedObject)
+        {
+            return representedObject.RepresentationMinOccurs != 1 || representedObject.RepresentationMaxOccurs != null && (representedObject.RepresentationMaxOccurs.IsUnbounded || representedObject.RepresentationMaxOccurs.Occurrences != 1);
         }
     }
 }

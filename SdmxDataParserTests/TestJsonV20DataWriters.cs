@@ -22,37 +22,34 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using Newtonsoft.Json;
-using NSubstitute;
 using Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 using Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist;
-using Org.Sdmxsource.Sdmx.Util.Date;
 using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
 namespace SdmxDataParserTests
 {
     using System;
     using System.Collections.Generic;
+
     using System.Globalization;
     using System.IO;
     using System.Linq;
 
+    using log4net.Config;
     using Newtonsoft.Json.Linq;
+    using Newtonsoft.Json.Schema;
+
     using NUnit.Framework;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
     using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.DataParser.Engine;
@@ -74,6 +71,12 @@ namespace SdmxDataParserTests
     [TestFixture]
     public class TestJsonV20DataWriters
     {
+        [OneTimeSetUp]
+        public static void Init() {
+            BasicConfigurator.Configure();
+
+        }
+
         [TestCase("tests/v21/264D_264_SALDI2_ATTRIBUTE_TEST.xml", "tests/Data/test_264D_264_SALDI2_2-generic_output.series.xml", DatasetStructureReference.AllDimensions)]
         [TestCase("tests/v21/264D_264_SALDI2_ATTRIBUTE_TEST.xml", "tests/Data/test_264D_264_SALDI2_2-generic_output.series.xml", null)]
         public void TestGroupAttributes(string dsdFile, string dataFile, string dimensionAtObservation)
@@ -131,69 +134,207 @@ namespace SdmxDataParserTests
 
                         dataWriter.StartDataset(null, dsd, datasetHeader, null);
 
+                        // emulate DR, first do the dataset attributes, the groups and then the series
+
+                        Assume.That(dataReaderEngine.MoveNextDataset());
+                        CopyDatasetAndGroupAttribures(dataWriter, dataReaderEngine, [], i);
+                        dataReaderEngine.Reset();
+                        // second pass of input file
+                        Assume.That(dataReaderEngine.MoveNextDataset());
                         //--
-                        if (dataReaderEngine.MoveNextDataset())
+
+                        while (dataReaderEngine.MoveNextKeyable())
                         {
-                            foreach (var att in dataReaderEngine.DatasetAttributes)
+                            var currentKey = dataReaderEngine.CurrentKey;
+
+                            if (!currentKey.Series)
+                            {
+                                // only series in 2nd pass
+                                continue;
+                            }
+
+                            dataWriter.StartSeries(currentKey.Annotations.ToArray());
+
+                            foreach (var kv in currentKey.Key)
+                            {
+                                dataWriter.WriteSeriesKeyValue(kv.Concept, kv.Code);
+                            }
+
+                            foreach (var att in currentKey.Attributes)
                             {
                                 dataWriter.WriteAttributeValue(att.Concept, att.Code);
                             }
 
-                            while (dataReaderEngine.MoveNextKeyable())
+                            while (dataReaderEngine.MoveNextObservation())
                             {
-                                var currentKey = dataReaderEngine.CurrentKey;
+                                IObservation currentObservation = dataReaderEngine.CurrentObservation;
 
-                                if (currentKey.Series)
+                                dataWriter.WriteObservation(DimensionObject.TimeDimensionFixedId, currentObservation.ObsTime, currentObservation.ObservationValue);
+
+                                foreach (var att in currentObservation.Attributes)
                                 {
-                                    dataWriter.StartSeries(currentKey.Annotations.ToArray());
+                                    dataWriter.WriteAttributeValue(att.Concept, att.Code);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
 
-                                    foreach (var kv in currentKey.Key)
+            JObject result = JObject.Parse(File.ReadAllText(fileName), new JsonLoadSettings() {LineInfoHandling = LineInfoHandling.Ignore});
+
+            VerifyJsonResult(result);
+        }
+
+        private static void CopyDatasetAndGroupAttribures(IDataWriterEngine dataWriter, IDataReaderEngine dataReaderEngine, Action<string, string> recordToken)
+        {
+            int datasetAttributeIndex = 0;
+            foreach (var att in dataReaderEngine.DatasetAttributes)
+            {
+                recordToken($"data.dataSet[{0}].attributes[${datasetAttributeIndex}]", "0");
+                recordToken($"data.structures[0].attributes.dataSet[${datasetAttributeIndex}].Id", att.Concept);
+                dataWriter.WriteAttributeValue(att.Concept, att.Code);
+            }
+
+            while (dataReaderEngine.MoveNextKeyable())
+            {
+                var currentKey = dataReaderEngine.CurrentKey;
+                if (currentKey.Series)
+                {
+                    continue;
+                }
+                var arr = new List<IAnnotation>()
+                            {
+                                new AnnotationObjectCore(
+                                    new AnnotationType()
                                     {
-                                        dataWriter.WriteSeriesKeyValue(kv.Concept, kv.Code);
-                                    }
-
-                                    foreach (var att in currentKey.Attributes)
-                                    {
-                                        dataWriter.WriteAttributeValue(att.Concept, att.Code);
-                                    }
-
-                                    while (dataReaderEngine.MoveNextObservation())
-                                    {
-                                        IObservation currentObservation = dataReaderEngine.CurrentObservation;
-
-                                        dataWriter.WriteObservation(DimensionObject.TimeDimensionFixedId, currentObservation.ObsTime, currentObservation.ObservationValue);
-
-                                        foreach (var att in currentObservation.Attributes)
+                                        AnnotationTitle = "Test",
+                                        AnnotationText = new List<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>()
                                         {
-                                            dataWriter.WriteAttributeValue(att.Concept, att.Code);
+                                            new Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType() {lang = "en", TypedValue = "some value here"}
+                                        },
+                                        AnnotationType1 = "Some"
+                                    },
+                                    currentKey.DataStructure)
+                            };
+
+                dataWriter.StartGroup(currentKey.GroupName, arr.ToArray()); //currentKey.Annotations.ToArray()
+
+                foreach (var kv in currentKey.Key)
+                {
+                    dataWriter.WriteGroupKeyValue(kv.Concept, kv.Code);
+                }
+
+                foreach (var att in currentKey.Attributes)
+                {
+                    dataWriter.WriteAttributeValue(att.Concept, att.Code);
+                }
+            }
+        }
+
+
+        [TestCase("tests/v21/264D_264_SALDI2_ATTRIBUTE_TEST.xml", "tests/Data/test_264D_264_SALDI2_2-generic_output.series.xml", DatasetStructureReference.AllDimensions)]
+        [TestCase("tests/v21/264D_264_SALDI2_ATTRIBUTE_TEST.xml", "tests/Data/test_264D_264_SALDI2_2-generic_output.series.xml", null)]
+        public void TestSdmx300Methods(string dsdFile, string dataFile, string dimensionAtObservation)
+        {
+            var dataType = DataType.GetFromEnum(DataEnumType.Json20);
+            var sdmxObjects = GetSdmxObjects(dsdFile);
+            var dsd = sdmxObjects.DataStructures.First();
+
+            var fileName = dataFile.Replace(".xml", ".json");
+            if (dimensionAtObservation == DatasetStructureReference.AllDimensions)
+            {
+                fileName = fileName.Replace(".series.", ".flat.");
+            }
+
+            var preferedLanguageTranslator = new BestMatchLanguageTranslator(
+                new List<CultureInfo>() {CultureInfo.GetCultureInfo("it-IT"), CultureInfo.GetCultureInfo("fr"), CultureInfo.GetCultureInfo("en-US")},
+                sdmxObjects,
+                CultureInfo.GetCultureInfo("en"));
+
+            var sdmxJsonFormat = new SdmxJsonDataFormat(
+                new InMemorySdmxSuperObjectRetrievalManager(new SuperObjectsBuilder(), sdmxObjects),
+                dataType,
+                preferedLanguageTranslator,
+                new InMemoryRetrievalManager(sdmxObjects)
+            );
+
+            var sdmxDataReaderFactory = new SdmxDataReaderFactory(new DataInformationManager(new FixedConceptEngine(), new ReportedDateEngine()), null);
+            var factory = new ReadableDataLocationFactory();
+            var dataWriterManager = new DataWriterManager(new SdmxJsonDataWriterFactory()
+            {
+                UseHierarchicalCodelists = true
+            });
+
+            IList<KeyValuePair<string, string>> tokens = new List<KeyValuePair<string, string>>();
+''
+            using (Stream writer = File.Create(fileName))
+            using (IDataWriterEngine dataWriter = dataWriterManager.GetDataWriterEngine(sdmxJsonFormat, writer))
+            {
+                // write the same dataset twice to test support of multiple structures in json ver 2.0
+                for (var i = 0; i < 2; i++)
+                {
+                    using (var sourceData = factory.GetReadableDataLocation(new FileInfo(dataFile)))
+                    using (var dataReaderEngine = sdmxDataReaderFactory.GetDataReaderEngine(sourceData, dsd, null))
+                    {
+                        if (i == 0)
+                        {
+                            dataWriter.WriteHeader(dataReaderEngine.Header);
+                        }
+
+                        if (string.IsNullOrEmpty(dimensionAtObservation))
+                        {
+                            dimensionAtObservation = dataReaderEngine.Header.Structures.First().DimensionAtObservation;
+                        }
+
+                        var dsRef = new DatasetStructureReferenceCore("Test", dsd.AsReference, null, null, dimensionAtObservation); //"TIME_PERIOD"
+                        var datasetHeader = new DatasetHeaderCore("DS12345", DatasetActionEnumType.Information, dsRef);
+
+                        dataWriter.StartDataset(null, dsd, datasetHeader, null);
+
+                        Assume.That(dataReaderEngine.MoveNextDataset());
+                        CopyDatasetAndGroupAttribures(dataWriter, dataReaderEngine, tokens);
+                        dataReaderEngine.Reset();
+                        // second pass of input file
+                        Assume.That(dataReaderEngine.MoveNextDataset());
+
+                        while (dataReaderEngine.MoveNextKeyable())
+                        {
+                            var currentKey = dataReaderEngine.CurrentKey;
+
+                            if (currentKey.Series)
+                            {
+                                dataWriter.StartSeries(currentKey.Annotations.ToArray());
+
+                                foreach (var kv in currentKey.Key)
+                                {
+                                    dataWriter.WriteSeriesKeyValue(kv.Concept, kv.Code);
+                                }
+
+                                foreach (var att in currentKey.Attributes)
+                                {
+                                    dataWriter.WriteAttributeValue(att.Concept, att.Code);
+                                }
+
+                                while (dataReaderEngine.MoveNextObservation())
+                                {
+                                    IObservation currentObservation = dataReaderEngine.CurrentObservation;
+
+                                    dataWriter.WriteObservation(currentObservation.CrossSectionalValue?.Code ?? currentObservation.ObsTime);
+                                    if (currentObservation.GetMeasures().Count > 0) 
+                                    {
+                                        foreach (var measures in currentObservation.GetMeasures())
+                                        {
+                                            dataWriter.WriteMeasureValue(measures.Concept, measures.Code);
                                         }
                                     }
-                                }
-                                else
-                                {
-                                    var arr = new List<IAnnotation>()
+                                    else
                                     {
-                                        new AnnotationObjectCore(
-                                            new AnnotationType()
-                                            {
-                                                AnnotationTitle = "Test",
-                                                AnnotationText = new List<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>()
-                                                {
-                                                    new Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType() {lang = "en", TypedValue = "some value here"}
-                                                },
-                                                AnnotationType1 = "Some"
-                                            },
-                                            currentKey.DataStructure)
-                                    };
+                                        dataWriter.WriteMeasureValue(currentObservation.SeriesKey.DataStructure.PrimaryMeasure.Id, currentObservation.ObservationValue);
 
-                                    dataWriter.StartGroup(currentKey.GroupName, arr.ToArray()); //currentKey.Annotations.ToArray()
-
-                                    foreach (var kv in currentKey.Key)
-                                    {
-                                        dataWriter.WriteGroupKeyValue(kv.Concept, kv.Code);
                                     }
 
-                                    foreach (var att in currentKey.Attributes)
+                                    foreach (var att in currentObservation.Attributes)
                                     {
                                         dataWriter.WriteAttributeValue(att.Concept, att.Code);
                                     }
@@ -251,8 +392,8 @@ namespace SdmxDataParserTests
 
                 dataWriter.StartGroup("meta-partial");
                 dataWriter.WriteGroupKeyValue("FREQ", "A");
-                dataWriter.WriteSeriesKeyValue("SERIES", "SI_POV_EMP1");
-                dataWriter.WriteSeriesKeyValue("REF_AREA", "234");
+                dataWriter.WriteGroupKeyValue("SERIES", "SI_POV_EMP1");
+                dataWriter.WriteGroupKeyValue("REF_AREA", "234");
                 dataWriter.WriteAttributeValue("STRING_MULTILANG_TYPE", jsonValue);
 
                 dataWriter.StartGroup("meta-full-key");
