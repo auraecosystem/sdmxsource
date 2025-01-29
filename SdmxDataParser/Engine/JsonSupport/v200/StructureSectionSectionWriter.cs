@@ -60,6 +60,9 @@ internal class StructureSectionSectionWriter
     private readonly Dictionary<string,Dictionary<string,HclSupport.HclCode>> _hclDictionary;
     private readonly bool _useHierarchicalCodelists;
 
+    public IList<IFooterMessage> Errors => _errors;
+
+
     public StructureSectionSectionWriter(JsonGenerator jsonGenerator, DatasetStructureIndex datasetStructureIndex, ITranslator translator, Dictionary<string, Dictionary<string, HclSupport.HclCode>> hclDictionary)
     {
         _jsonGenerator = jsonGenerator;

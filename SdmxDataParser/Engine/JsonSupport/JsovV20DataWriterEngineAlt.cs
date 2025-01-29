@@ -529,6 +529,14 @@ public class JsovV20DataWriterEngineAlt : IDataWriterEngine
                 CloseDataSetArray();
                 StructureSectionSectionWriter structureSectionWriter = new StructureSectionSectionWriter(_jsonGenerator, _datasetStructureIndex, Translator, _hclDictionary);
                 structureSectionWriter.WriteStructures();
+                _jsonGenerator.WriteEndObject(); // close data
+                IList<IFooterMessage> errors = structureSectionWriter.Errors;
+                if (ObjectUtil.ValidArray(this._footers)) 
+                { 
+                   errors = errors.Union(_footers).ToArray();
+                }
+                ErrorWriter errorWriter = new ErrorWriter(errors, _jsonGenerator, Translator);
+                errorWriter.WriteErrors();
             }
 
             this._jsonGenerator?.Close();
