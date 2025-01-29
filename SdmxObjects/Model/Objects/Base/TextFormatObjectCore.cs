@@ -184,11 +184,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             // https://github.com/sdmx-twg/sdmx-json/blob/71fe5eaa9fcd29e3c15f2f0216a19b9b650b1dbd/metadata-message/docs/1-sdmx-json-field-guide.md?plain=1#L337
             if (_textType != null && !_textType.EnumType.IsOneOf(TextEnumType.String, TextEnumType.Xhtml))
             {
-                this._multilingual = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.False);
+                this._multilingual = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             }
             else if (!(parent is IMetadataAttributeObject) && (textFormatMutable.Multilingual == null || textFormatMutable.Multilingual.IsUnset()))
             {
-                this._multilingual = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.False);
+                this._multilingual = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             }
             else 
             {
