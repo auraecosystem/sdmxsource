@@ -399,21 +399,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             else if(IsHigherThanTwoPoinZero)
             {
                 // TODO explict measure possibly in a different implementation ?
-                if(this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne)
-                {
-                    this._namespace = string.Format(
-                    CultureInfo.InvariantCulture,
+                this._namespace = string.Format(
+                    CultureInfo.InvariantCulture, 
                     "{0}:ObsLevelDim:{1}",
-                    artefactForHeader.Urn,
+                    artefactForHeader.Urn, 
                     this.DimensionAtObservation);
-                    if(this._datasetHeader != null && this._datasetHeader.DataStructureReference.IsExplicitMeasures)
-                    {
-                        this._namespace += ":explicit";
-                    }
-                }
-                else
+                if (this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne
+                    && this._datasetHeader!= null 
+                    && this._datasetHeader.DataStructureReference.IsExplicitMeasures)
                 {
-                    this._namespace = artefactForHeader.Urn.ToString();
+                    this._namespace += ":explicit";
                 }
             }
             else
@@ -634,22 +629,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             else if (this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionThree)
             {
                 string structureRef = GetRef(GetHeaderStructure(dataflow, this.KeyFamily, header));
-                switch (this.DataFormatType)
-                {
-                    case BaseDataFormatEnumType.Compact:
-                        this.WriteAttributeString(
-                            this.Namespaces.Xsi,
-                            AttributeNameTable.type,
-                            this.Namespaces.DataSetStructureSpecific.Prefix + ":DataSetType");
-                        this.WriteAttributeString(
-                            this.Namespaces.StructureSpecific30,
-                            AttributeNameTable.structureRef,
-                            structureRef);
-                        break;
-                    default:
-                        this.WriteAttributeString(AttributeNameTable.structureRef, structureRef);
-                        break;
-                }
+                this.WriteAttributeString(
+                    this.Namespaces.StructureSpecific30,
+                    AttributeNameTable.dataScope,
+                    "DataStructure");
+                this.WriteAttributeString(
+                    this.Namespaces.Xsi,
+                    AttributeNameTable.type,
+                    this.Namespaces.DataSetStructureSpecific.Prefix + ":DataSetType");
+                this.WriteAttributeString(
+                    this.Namespaces.StructureSpecific30,
+                    AttributeNameTable.structureRef,
+                    structureRef);
 
             }
         }

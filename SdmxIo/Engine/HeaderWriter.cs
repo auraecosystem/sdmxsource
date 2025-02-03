@@ -677,20 +677,14 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </param>
         private void WritePartyType(IParty partyObj, ElementNameTable name)
         {
-            // The name namespace changes based on the sdmx schema
-            bool isVersionTwo = this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwo;
             this.WriteStartElement(this.Namespaces.Message, name);
 
             this.TryWriteAttribute(AttributeNameTable.id, partyObj.Id);
-            this.WriteTextType(isVersionTwo ? this.Namespaces.Message : this.Namespaces.Common, partyObj.Name, ElementNameTable.Name);
+            this.WriteTextType(this.NameNamespace, partyObj.Name, ElementNameTable.Name);
 
             foreach (IContact contact in partyObj.Contacts)
             {
                 this.WriteContactType(contact);
-            }
-            if (!isVersionTwo && name == ElementNameTable.Sender && !string.IsNullOrEmpty(partyObj.TimeZone))
-            {
-                this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.Timezone, partyObj.TimeZone);
             }
 
             this.WriteEndElement();

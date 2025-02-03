@@ -64,22 +64,7 @@ namespace Estat.Sri.SdmxParseBase.Helper
         /// <returns>A string with the XML namespace</returns>
         public static string GenerateStructureSpecificNameSpace30(Uri urn, string dimensionAtObservation)
         {
-            if (urn == null)
-            {
-                throw new ArgumentNullException(nameof(urn));
-            }
-
-            if (dimensionAtObservation == null)
-            {
-                throw new ArgumentNullException(nameof(dimensionAtObservation));
-            }
-
-            if (string.IsNullOrEmpty(dimensionAtObservation))
-            {
-                throw new ArgumentException($"{nameof(dimensionAtObservation)} cannot be empty.");
-            }
-
-            return urn.ToString(); ;
+            return GenerateStructureSpecificCommon(urn, dimensionAtObservation);
         }
 
         private static string GenerateStructureSpecificCommon(Uri urn, string dimensionAtObservation)
