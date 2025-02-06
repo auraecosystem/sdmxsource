@@ -209,6 +209,8 @@ public class JsovV20DataWriterEngineAlt : IDataWriterEngine
         this._dimensionAtObservation = _isFlat ? dsd.GetDimensions().Last().Id : dimensionAtObservation;
          
         _datasetWriter.Start();
+        _datasetWriter.SetAction(header.Action);
+        _datasetWriter.SetContext(dsd.AsReference);
         this._specificDataSetStateIndex =_datasetStructureIndex.StartNewDataset(dataflow, dsd,  this._dimensionAtObservation, this._isFlat);
         
         this.BindHierarchicalCodelists(dataflow, dsd);

@@ -40,7 +40,6 @@ namespace SdmxDataParserTests
 
     using log4net.Config;
     using Newtonsoft.Json.Linq;
-    using Newtonsoft.Json.Schema;
 
     using NUnit.Framework;
 
@@ -59,6 +58,8 @@ namespace SdmxDataParserTests
     using Org.Sdmxsource.Sdmx.DataParser.Manager;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
     using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
@@ -740,23 +741,7 @@ namespace SdmxDataParserTests
  
              };
 
-            foreach (var expected in tokens)
-            {
-                System.Diagnostics.Debug.WriteLine(expected.Key);
-                var tokenToCheck = result.SelectToken(expected.Key);
-                Assert.NotNull(tokenToCheck, expected.Key);
-                if (expected.Key.EndsWith("start") || expected.Key.EndsWith("end")) 
-                {
-                    var value = DateUtil.FormatDate(tokenToCheck.Value<DateTime>(), TimeFormatEnumType.DateTime);
-                    Assert.That(value, Is.EqualTo(expected.Value));
-                }
-                else
-                {
-                    var value1 = tokenToCheck.Value<object>();
-                    var value = Convert.ToString(value1, CultureInfo.InvariantCulture);
-                    Assert.That(value, Is.EqualTo(expected.Value));
-                }
-            }
+            ValidateTokens(result, tokens);
         }
         [Test]
         public void MultipleMeasuresComplexTest2Series()
@@ -940,13 +925,14 @@ namespace SdmxDataParserTests
             {
                 UseHierarchicalCodelists = false
             });
+            var annotation = new AnnotationMutableCore() {Id="@SDMX",Title="TIME_PERID", Type="LAYOUT_ROW"};
             using (Stream writer = File.Create(mode))
             using (IDataWriterEngine dataWriter = dataWriterManager.GetDataWriterEngine(sdmxJsonFormat, writer))
             {
 
                 var header = GetHeader(dsd);
                 dataWriter.WriteHeader(header);
-                dataWriter.StartDataset(dataflow, dsd, datasetHeaderBean);
+                dataWriter.StartDataset(dataflow, dsd, datasetHeaderBean, new AnnotationObjectCore(annotation, null));
 
                 dataWriter.StartSeries();
                 dataWriter.WriteSeriesKeyValue("FREQ", "M");
@@ -987,6 +973,7 @@ namespace SdmxDataParserTests
             JObject result = JObject.Parse(File.ReadAllText(mode), new JsonLoadSettings() { LineInfoHandling = LineInfoHandling.Ignore });
             var tokens = new Dictionary<string, string>
              {
+                {"data.dataSets[0].annotations[0]", "0"},
                 {"data.dataSets[0].observations.0:0:0:0:0:0:0:0[0][0]", "2.3"},
                 {"data.dataSets[0].observations.0:0:0:0:0:0:0:0[0][1]", "NaN"},
                 {"data.dataSets[0].observations.0:0:0:0:0:0:0:0[1]", "123.456"},
@@ -1098,6 +1085,10 @@ namespace SdmxDataParserTests
             VerifyJObject("\"ESTAT\"", jObject, "meta.sender.id");
             Assert.IsNotNull(jObject.SelectToken("data"));
             Assert.IsNotNull(jObject.SelectToken("data.dataSets"));
+            Assert.IsNotNull(jObject.SelectToken("data.dataSets[0].action"));
+            Assert.IsNotNull(jObject.SelectToken("data.dataSets[0].links"));
+            Assert.IsNotNull(jObject.SelectToken("data.dataSets[0].links[0].urn"));
+            Assert.IsNotNull(jObject.SelectToken("data.dataSets[0].links[0].rel"));
             Assert.IsNotNull(jObject.SelectToken("data.structures"));
             Assert.IsNotNull(jObject.SelectToken("data.structures[0].dimensions"));
             Assert.IsNotNull(jObject.SelectToken("data.structures[0].attributes"));

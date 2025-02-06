@@ -29,9 +29,14 @@
 // -----------------------------------------------------------------------
 
 using System;
+using Io.Sdmx.Format.Json.Util;
+using Io.Sdmx.Utils.Sdmx.Xs;
 using log4net;
 using Org.Sdmxsource.Json;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 using Org.Sdmxsource.Util.Extensions;
+using static Io.Sdmx.Format.Json.Util.SdmxJsonStaticHelper;
 
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport.v200;
 
@@ -39,6 +44,7 @@ internal class DatasetJsonWriter : IJsonWriter
 {
     private static readonly ILog _log = LogManager.GetLogger(typeof(ObsJsonWriter));
     private readonly JsonGenerator _jsonGenerator;
+    private IStructureReference _structureReference;
 
     private enum WriterStatus
     {
@@ -49,6 +55,8 @@ internal class DatasetJsonWriter : IJsonWriter
     }
     
     private WriterStatus _status = WriterStatus.NotStarted;
+    private DatasetAction _action;
+
 
     public DatasetJsonWriter(JsonGenerator jsonGenerator)
     {
@@ -99,6 +107,20 @@ internal class DatasetJsonWriter : IJsonWriter
         }
     }
 
+    public void SetContext(IStructureReference structureReference)
+    {
+        if (structureReference is null)
+        {
+            throw new ArgumentNullException(nameof(structureReference));
+        }
+
+        this._structureReference = structureReference;
+    }
+
+    public void SetAction(DatasetAction action) 
+    {
+        this._action = action;
+    }
     public void WriteSubSection(JsonKeyEntry jsonKeyEntry)
     {
         if (_status != WriterStatus.Started)
@@ -109,7 +131,16 @@ internal class DatasetJsonWriter : IJsonWriter
         this._jsonGenerator.WriteStartObject();
   
         this._jsonGenerator.WriteNumberField("structure", jsonKeyEntry.Index);
-        
+        if (this._action != null) 
+        {
+            this._jsonGenerator.WriteStringField("action", _action.Action);
+        }
+        if (this._structureReference != null) 
+        {
+            var rel = this._structureReference.MaintainableStructureEnumType.UrnPackage;
+            var link = new LinkObject(rel, null, null, URN.GetInstance(this._structureReference.MaintainableUrn), null);
+            SdmxJsonStaticHelper.WriteLinks(new [] {link}, _jsonGenerator, true);
+        }
         this._jsonGenerator.WriteArrayFieldStart("annotations");
         CommonWriter.WriteAnnotationReferences(jsonKeyEntry.Annotations, _jsonGenerator);
         this._jsonGenerator.WriteEndArray();
