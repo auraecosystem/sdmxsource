@@ -70,7 +70,7 @@ internal class SeriesKeyBuilder : IKeyBuilder
         {
             throw new ArgumentNullException(nameof(dimensionKeyValue));
         }
-        this._componentsValues.Add(dimensionKeyValue.Concept, dimensionKeyValue);
+        this._componentsValues[dimensionKeyValue.Concept] = dimensionKeyValue;
         return this;
     }
 
@@ -81,7 +81,7 @@ internal class SeriesKeyBuilder : IKeyBuilder
             throw new ArgumentNullException(nameof(attributeKeyValue));
         }
 
-        this._componentsValues.Add(attributeKeyValue.Concept, attributeKeyValue);
+        this._componentsValues[attributeKeyValue.Concept] = attributeKeyValue;
         return this;
     }
 

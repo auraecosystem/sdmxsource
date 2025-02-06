@@ -653,8 +653,7 @@ namespace SdmxDataParserTests
                 preferedLanguageTranslator,
                 new InMemoryRetrievalManager(sdmxObjects)
             );
-            var datasetHeaderBean = new DatasetHeaderCore("SOME_DATASET_ID", DatasetAction.GetFromEnum(DatasetActionEnumType.Information), new DatasetStructureReferenceCore(dsd.AsReference)); var startTime = new DateTime(2005, 1, 1);
-
+            var datasetHeaderBean = new DatasetHeaderCore("SOME_DATASET_ID", DatasetAction.GetFromEnum(DatasetActionEnumType.Information), new DatasetStructureReferenceCore(dsd.AsReference)); 
 
             List<IComplexNodeValue> complexNodes1 = new List<IComplexNodeValue>();
 
@@ -784,7 +783,7 @@ namespace SdmxDataParserTests
                 preferedLanguageTranslator,
                 new InMemoryRetrievalManager(sdmxObjects)
             );
-            var datasetHeaderBean = new DatasetHeaderCore("SOME_DATASET_ID", DatasetAction.GetFromEnum(DatasetActionEnumType.Information), new DatasetStructureReferenceCore(dsd.AsReference)); var startTime = new DateTime(2005, 1, 1);
+            var datasetHeaderBean = new DatasetHeaderCore("SOME_DATASET_ID", DatasetAction.GetFromEnum(DatasetActionEnumType.Information), new DatasetStructureReferenceCore(dsd.AsReference)); 
 
 
             List<IComplexNodeValue> complexNodes1 = new List<IComplexNodeValue>();
@@ -837,7 +836,8 @@ namespace SdmxDataParserTests
                 dataWriter.WriteMeasureValue("MEASURE_2", "123.456");
                 dataWriter.WriteComplexMeasureValue(obsKeyValue1);
                 dataWriter.WriteComplexAttributeValue(obsConfKeyValue);
-                
+
+
                 dataWriter.StartSeries();
                 dataWriter.WriteSeriesKeyValue("FREQ", "M");
                 dataWriter.WriteSeriesKeyValue("REF_AREA", "EL");
@@ -879,15 +879,144 @@ namespace SdmxDataParserTests
                 {"data.structures[0].dimensions.observation[0].values[0].name", "1999-M01"},
                 {"data.structures[0].dimensions.observation[0].values[1].start", "2000-03-01T00:00:00"},
                 {"data.structures[0].measures.observation[1].id", "MEASURE_2"},
- 
-             };
 
+             };
+            ValidateTokens(result, tokens);
+        }
+        [Test]
+        public void MultipleMeasuresComplexTest2SeriesAllDim()
+        {
+            var sdmxObjects = GetSdmxObjects(Path.Combine("tests", "v30", "test-sdmxv3.0.0-measures-array-ESTAT+STS+2.0-DF-DSD-full.xml"));
+
+            var objectRetrievalManager = new InMemoryRetrievalManager(sdmxObjects);
+            var dataflow = objectRetrievalManager.GetMaintainableObject<IDataflowObject>(new MaintainableRefObjectImpl("ESTAT", "SSTSCONS_PROD_M", "2.0"));
+            var dsd = objectRetrievalManager.GetMaintainableObject<IDataStructureObject>(dataflow.DataStructureRef);
+
+            Assume.That(dataflow, Is.Not.Null);
+            Assume.That(dsd, Is.Not.Null);
+            // WRITE XML
+            string mode = "tests/Data/complex2series-alldim.json";
+            var preferedLanguageTranslator = new BestMatchLanguageTranslator(
+                 new List<CultureInfo>() { CultureInfo.GetCultureInfo("it-IT"), CultureInfo.GetCultureInfo("fr"), CultureInfo.GetCultureInfo("en-US") },
+                 sdmxObjects,
+                 CultureInfo.GetCultureInfo("en"));
+
+            var dataType = DataType.GetFromEnum(DataEnumType.Json20);
+            var sdmxJsonFormat = new SdmxJsonDataFormat(
+                new InMemorySdmxSuperObjectRetrievalManager(new SuperObjectsBuilder(), sdmxObjects),
+                dataType,
+                preferedLanguageTranslator,
+                new InMemoryRetrievalManager(sdmxObjects)
+            );
+            var datasetHeaderBean = new DatasetHeaderCore("SOME_DATASET_ID", 
+                DatasetAction.GetFromEnum(DatasetActionEnumType.Information), 
+                new DatasetStructureReferenceCore("test", dsd.AsReference, null, null, DatasetStructureReference.AllDimensions));
+
+            List<IComplexNodeValue> complexNodes1 = new List<IComplexNodeValue>();
+
+            ComplexNodeValue node1 = new ComplexNodeValue(typeof(string), "2.3", null);
+            ComplexNodeValue node11 = new ComplexNodeValue(typeof(string), "NaN", null);
+            complexNodes1.Add(node1);
+            complexNodes1.Add(node11);
+
+            List<IComplexNodeValue> complexNodes2 = new List<IComplexNodeValue>();
+
+            ComplexNodeValue node2 = new ComplexNodeValue(typeof(string), "30000", null);
+            ComplexNodeValue node22 = new ComplexNodeValue(typeof(string), "INF", null);
+            complexNodes2.Add(node2);
+            complexNodes2.Add(node22);
+
+            var obsKeyValue1 = new KeyValueImpl("MEASURE_1", complexNodes1);
+
+            var obsKeyValue2 = new KeyValueImpl("MEASURE_1", complexNodes2);
+
+            var obsConfValues = new List<IComplexNodeValue>();
+            obsConfValues.Add(new ComplexNodeValue(typeof(string), "N"));
+            obsConfValues.Add(new ComplexNodeValue(typeof(string), "C"));
+            obsConfValues.Add(new ComplexNodeValue(typeof(string), "R"));
+
+            var obsConfKeyValue = new KeyValueImpl("OBS_CONF", obsConfValues);
+            var dataWriterManager = new DataWriterManager(new SdmxJsonDataWriterFactory()
+            {
+                UseHierarchicalCodelists = false
+            });
+            using (Stream writer = File.Create(mode))
+            using (IDataWriterEngine dataWriter = dataWriterManager.GetDataWriterEngine(sdmxJsonFormat, writer))
+            {
+
+                var header = GetHeader(dsd);
+                dataWriter.WriteHeader(header);
+                dataWriter.StartDataset(dataflow, dsd, datasetHeaderBean);
+
+                dataWriter.StartSeries();
+                dataWriter.WriteSeriesKeyValue("FREQ", "M");
+                dataWriter.WriteSeriesKeyValue("REF_AREA", "GR");
+                dataWriter.WriteSeriesKeyValue("ADJUSTMENT", "N");
+                dataWriter.WriteSeriesKeyValue("STS_INDICATOR", "PROD");
+                dataWriter.WriteSeriesKeyValue("STS_ACTIVITY", "NS0030");
+                dataWriter.WriteSeriesKeyValue("STS_INSTITUTION", "1");
+                dataWriter.WriteSeriesKeyValue("STS_BASE_YEAR", "2000");
+                dataWriter.WriteAttributeValue("TIME_FORMAT", "P1M");
+
+                dataWriter.WriteObservation("1999-M01");
+                dataWriter.WriteMeasureValue("MEASURE_2", "123.456");
+                dataWriter.WriteComplexMeasureValue(obsKeyValue1);
+                dataWriter.WriteComplexAttributeValue(obsConfKeyValue);
+
+
+                dataWriter.StartSeries();
+                dataWriter.WriteSeriesKeyValue("FREQ", "M");
+                dataWriter.WriteSeriesKeyValue("REF_AREA", "EL");
+                dataWriter.WriteSeriesKeyValue("ADJUSTMENT", "N");
+                dataWriter.WriteSeriesKeyValue("STS_INDICATOR", "PROD");
+                dataWriter.WriteSeriesKeyValue("STS_ACTIVITY", "NS0030");
+                dataWriter.WriteSeriesKeyValue("STS_INSTITUTION", "1");
+                dataWriter.WriteSeriesKeyValue("STS_BASE_YEAR", "2000");
+                dataWriter.WriteAttributeValue("TIME_FORMAT", "P1M");
+
+                dataWriter.WriteObservation("2000-M03");
+                dataWriter.WriteMeasureValue("MEASURE_2", "13.456");
+                dataWriter.WriteComplexMeasureValue(obsKeyValue2);
+                dataWriter.WriteComplexAttributeValue(obsConfKeyValue);
+            }
+
+            // READ & VERIFY JSON
+            JObject result = JObject.Parse(File.ReadAllText(mode), new JsonLoadSettings() { LineInfoHandling = LineInfoHandling.Ignore });
+            var tokens = new Dictionary<string, string>
+             {
+                {"data.dataSets[0].observations.0:0:0:0:0:0:0:0[0][0]", "2.3"},
+                {"data.dataSets[0].observations.0:0:0:0:0:0:0:0[0][1]", "NaN"},
+                {"data.dataSets[0].observations.0:0:0:0:0:0:0:0[1]", "123.456"},
+                {"data.dataSets[0].observations.0:0:0:0:0:0:0:0[2]", "0"},
+                {"data.dataSets[0].observations.0:0:0:0:0:0:0:0[3][0]", "N"},
+                {"data.dataSets[0].observations.0:0:0:0:0:0:0:0[3][1]", "C"},
+                {"data.dataSets[0].observations.0:0:0:0:0:0:0:0[3][2]", "R"},
+                {"data.dataSets[0].observations.0:1:0:0:0:0:0:1[1]", "13.456"},
+                {"data.dataSets[0].observations.0:1:0:0:0:0:0:1[0][0]", "30000"},
+                {"data.dataSets[0].observations.0:1:0:0:0:0:0:1[0][1]", "INF"},
+                {"data.dataSets[0].observations.0:1:0:0:0:0:0:1[3][0]", "N"},
+                {"data.dataSets[0].observations.0:1:0:0:0:0:0:1[3][1]", "C"},
+                {"data.dataSets[0].observations.0:1:0:0:0:0:0:1[3][2]", "R"},
+                {"data.structures[0].dimensions.observation[1].id", "REF_AREA"},
+                {"data.structures[0].attributes.observation[0].id", "TIME_FORMAT"},
+                {"data.structures[0].attributes.observation[1].id", "OBS_CONF"},
+                {"data.structures[0].dimensions.observation[1].values[1].id", "EL"},
+                {"data.structures[0].dimensions.observation[7].id", "TIME_PERIOD"},
+                {"data.structures[0].dimensions.observation[7].values[0].name", "1999-M01"},
+                {"data.structures[0].dimensions.observation[7].values[1].start", "2000-03-01T00:00:00"},
+                {"data.structures[0].measures.observation[1].id", "MEASURE_2"},
+
+             };
+            ValidateTokens(result, tokens);
+        }
+        private static void ValidateTokens(JObject result, Dictionary<string, string> tokens)
+        {
             foreach (var expected in tokens)
             {
                 System.Diagnostics.Debug.WriteLine(expected.Key);
                 var tokenToCheck = result.SelectToken(expected.Key);
                 Assert.NotNull(tokenToCheck, expected.Key);
-                if (expected.Key.EndsWith("start") || expected.Key.EndsWith("end")) 
+                if (expected.Key.EndsWith("start") || expected.Key.EndsWith("end"))
                 {
                     var value = DateUtil.FormatDate(tokenToCheck.Value<DateTime>(), TimeFormatEnumType.DateTime);
                     Assert.That(value, Is.EqualTo(expected.Value));
@@ -900,6 +1029,8 @@ namespace SdmxDataParserTests
                 }
             }
         }
+
+
         /// <summary>
         /// Gets the SDMX objects.
         /// </summary>

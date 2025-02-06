@@ -481,13 +481,14 @@ public class JsovV20DataWriterEngineAlt : IDataWriterEngine
             .WithDataflow(Dataflow)
             .WithAnnotations(annotations);
         _specificDataSetStateIndex.StoreComponentValue(_dimensionAtObservation, obsConceptValue, true);
-        _obsKeyBuilder.WithKeyValue(new KeyValueImpl(obsConceptValue, _dimensionAtObservation));
         if (!_isFlat)
         {
+            _obsKeyBuilder.WithKeyValue(new KeyValueImpl(obsConceptValue, _dimensionAtObservation));
             _obsWriter.Start();
         }
         else
         {
+            _seriesKeyBuilder.WithKeyValue(new KeyValueImpl(obsConceptValue, _dimensionAtObservation));
             _obsWriter.WriteSubSection(_seriesKeyBuilder.Build());
         }
     }
