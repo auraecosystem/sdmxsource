@@ -50,14 +50,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport.v200;
 
 internal class StructureSectionSectionWriter
 {
-    private static readonly ILog _log= LogManager.GetLogger(typeof(StructureSectionSectionWriter));
+    private static readonly ILog _log = LogManager.GetLogger(typeof(StructureSectionSectionWriter));
     private readonly JsonGenerator _jsonGenerator;
     private readonly DatasetStructureIndex _datasetStructureIndex;
     private readonly ITranslator _translator;
 
-    private readonly IList<IFooterMessage> _errors= new List<IFooterMessage>();
+    private readonly IList<IFooterMessage> _errors = new List<IFooterMessage>();
     private readonly ISet<string> _missingCodelistCodes = new HashSet<string>(StringComparer.Ordinal);
-    private readonly Dictionary<string,Dictionary<string,HclSupport.HclCode>> _hclDictionary;
+    private readonly Dictionary<string, Dictionary<string, HclSupport.HclCode>> _hclDictionary;
     private readonly bool _useHierarchicalCodelists;
 
     public IList<IFooterMessage> Errors => _errors;
@@ -71,33 +71,33 @@ internal class StructureSectionSectionWriter
         _hclDictionary = hclDictionary;
         _useHierarchicalCodelists = _hclDictionary != null && _hclDictionary.Count > 0;
     }
-    
+
     public void WriteStructures()
     {
         _jsonGenerator.WriteArrayFieldStart("structures");
         foreach (var structure in this._datasetStructureIndex.StructureComponentValueIndices)
         {
             _jsonGenerator.WriteStartObject();
-            
-            CommonWriter.WriteLocalizedText("name", "names", structure.Value.Context.Names, this._jsonGenerator, _translator , true);
+
+            CommonWriter.WriteLocalizedText("name", "names", structure.Value.Context.Names, this._jsonGenerator, _translator, true);
             CommonWriter.WriteLocalizedText("description", "descriptions", structure.Value.Context.Descriptions, this._jsonGenerator, _translator);
-            
+
             this.WriteStructureDimensions(structure.Value);
             this.WriteStructureAttributes(structure.Value);
             this.WriteStructureAnnotations(structure.Value);
             this.WriteStructureMeasures(structure.Value);
-            
+
             _jsonGenerator.WriteArrayFieldStart("dataSets");
             var datasets = _datasetStructureIndex.GetDatasetsForStructure(structure.Key);
             foreach (var dataset in datasets)
             {
                 _jsonGenerator.WriteNumber(dataset);
             }
-            
+
             _jsonGenerator.WriteEndArray();
             _jsonGenerator.WriteEndObject();
         }
-        
+
         _jsonGenerator.WriteEndArray();
     }
 
@@ -105,7 +105,7 @@ internal class StructureSectionSectionWriter
     {
         this._jsonGenerator.WriteObjectFieldStart("measures");
         this._jsonGenerator.WriteArrayFieldStart("observation");
-        foreach(var measure in value.Measures) 
+        foreach (var measure in value.Measures)
         {
             var superObject = value.CurrentDsdSuperObject.GetComponentById(measure);
             WriteComponent(superObject, -1, value);
@@ -116,7 +116,7 @@ internal class StructureSectionSectionWriter
 
     private void WriteStructureAnnotations(SpecificDataSetStateIndex structureValue)
     {
-        
+
         this._jsonGenerator.WriteArrayFieldStart("annotations");
 
         var annotations = structureValue.Annotations;
@@ -125,68 +125,68 @@ internal class StructureSectionSectionWriter
             this.WriteAnnotation(annotation);
         }
 
-        this._jsonGenerator.WriteEndArray();    
+        this._jsonGenerator.WriteEndArray();
     }
 
-        /// <summary>
-        /// Writes annotation object to structure/annotations, this object is referenced by index from other artifacts
-        /// https://github.com/sdmx-twg/sdmx-json/blob/master/data-message/docs/1-sdmx-json-field-guide.md#annotation
-        /// </summary>
-        /// <param name="annotation">
-        /// The annotation.
-        /// </param>
-        private void WriteAnnotation(IAnnotation annotation)
+    /// <summary>
+    /// Writes annotation object to structure/annotations, this object is referenced by index from other artifacts
+    /// https://github.com/sdmx-twg/sdmx-json/blob/master/data-message/docs/1-sdmx-json-field-guide.md#annotation
+    /// </summary>
+    /// <param name="annotation">
+    /// The annotation.
+    /// </param>
+    private void WriteAnnotation(IAnnotation annotation)
+    {
+        _log.Debug("{}");
+        this._jsonGenerator.WriteStartObject();
+
+        if (annotation.Id != null)
         {
-            _log.Debug("{}");
-            this._jsonGenerator.WriteStartObject();
-
-            if (annotation.Id != null)
-            {
-                this._jsonGenerator.WriteStringField("id", annotation.Id);
-            }
-
-            if (annotation.Title != null)
-            {
-                this._jsonGenerator.WriteStringField("title", annotation.Title);
-            }
-
-            if (annotation.Type != null)
-            {
-                this._jsonGenerator.WriteStringField("type", annotation.Type);
-            }
-
-            if (annotation.Value != null)
-            {
-                this._jsonGenerator.WriteStringField("value", annotation.Value.ToString());
-            }
-
-            if (ObjectUtil.ValidCollection(annotation.Urls))
-            {
-                _jsonGenerator.WriteArrayFieldStart("links");
-                foreach (var annotationUrl in annotation.Urls)
-                {
-                    _jsonGenerator.WriteStartObject();
-                    this._jsonGenerator.WriteStringField("uri", annotationUrl.Uri.ToString());
-                    this._jsonGenerator.WriteStringField("hreflang", annotationUrl.Locale);
-                    _jsonGenerator.WriteEndObject();
-                }
-
-                _jsonGenerator.WriteEndArray();
-            }
-            else if (annotation.Uri != null)
-            {
-                // TODO uri not part of SDMX-JSON 2.0.0 schema
-                _jsonGenerator.WriteArrayFieldStart("links");
-                _jsonGenerator.WriteStartObject();
-                this._jsonGenerator.WriteStringField("uri", annotation.Uri.ToString());
-                _jsonGenerator.WriteEndObject();
-                _jsonGenerator.WriteEndArray();
-            }
-
-            CommonWriter.WriteLocalizedText("text", "texts", annotation.Text, this._jsonGenerator, _translator);
-            _log.Debug("{/}");
-            this._jsonGenerator.WriteEndObject();
+            this._jsonGenerator.WriteStringField("id", annotation.Id);
         }
+
+        if (annotation.Title != null)
+        {
+            this._jsonGenerator.WriteStringField("title", annotation.Title);
+        }
+
+        if (annotation.Type != null)
+        {
+            this._jsonGenerator.WriteStringField("type", annotation.Type);
+        }
+
+        if (annotation.Value != null)
+        {
+            this._jsonGenerator.WriteStringField("value", annotation.Value.ToString());
+        }
+
+        if (ObjectUtil.ValidCollection(annotation.Urls))
+        {
+            _jsonGenerator.WriteArrayFieldStart("links");
+            foreach (var annotationUrl in annotation.Urls)
+            {
+                _jsonGenerator.WriteStartObject();
+                this._jsonGenerator.WriteStringField("uri", annotationUrl.Uri.ToString());
+                this._jsonGenerator.WriteStringField("hreflang", annotationUrl.Locale);
+                _jsonGenerator.WriteEndObject();
+            }
+
+            _jsonGenerator.WriteEndArray();
+        }
+        else if (annotation.Uri != null)
+        {
+            // TODO uri not part of SDMX-JSON 2.0.0 schema
+            _jsonGenerator.WriteArrayFieldStart("links");
+            _jsonGenerator.WriteStartObject();
+            this._jsonGenerator.WriteStringField("uri", annotation.Uri.ToString());
+            _jsonGenerator.WriteEndObject();
+            _jsonGenerator.WriteEndArray();
+        }
+
+        CommonWriter.WriteLocalizedText("text", "texts", annotation.Text, this._jsonGenerator, _translator);
+        _log.Debug("{/}");
+        this._jsonGenerator.WriteEndObject();
+    }
     /// <summary>
     /// Writes structure/attributes/dataSet node
     /// </summary>
@@ -203,71 +203,71 @@ internal class StructureSectionSectionWriter
         }
         this._jsonGenerator.WriteEndArray();
     }
-    
-        /// <summary>
-        /// Writes structure/attributes/dimensionGroup node 
-        /// </summary>
-        private void WriteStructureDimensionGroupAttributes(SpecificDataSetStateIndex specificDataSetStateIndex)
+
+    /// <summary>
+    /// Writes structure/attributes/dimensionGroup node 
+    /// </summary>
+    private void WriteStructureDimensionGroupAttributes(SpecificDataSetStateIndex specificDataSetStateIndex)
+    {
+        this._jsonGenerator.WriteArrayFieldStart("dimensionGroup");
+        foreach (var attribute in specificDataSetStateIndex.DimensionGroupAttributes)
         {
-            this._jsonGenerator.WriteArrayFieldStart("dimensionGroup");
-            foreach (var attribute in specificDataSetStateIndex.DimensionGroupAttributes)
+            if (specificDataSetStateIndex.CurrentDsdSuperObject.GetComponentById(attribute) is IAttributeSuperObject superAttr)
             {
-                if (specificDataSetStateIndex.CurrentDsdSuperObject.GetComponentById(attribute) is IAttributeSuperObject superAttr)
-                {
-                    this.WriteComponent(superAttr, -1, specificDataSetStateIndex);
-                }
-                // metadata attribute
-                else
-                {
-                    this.WriteMetaAttribute(attribute, specificDataSetStateIndex);
-                }
+                this.WriteComponent(superAttr, -1, specificDataSetStateIndex);
             }
-            this._jsonGenerator.WriteEndArray();
+            // metadata attribute
+            else
+            {
+                this.WriteMetaAttribute(attribute, specificDataSetStateIndex);
+            }
+        }
+        this._jsonGenerator.WriteEndArray();
+    }
+
+    /// <summary>
+    /// Writes metadata attribute node
+    /// </summary>
+    /// <param name="metaAttributeId"></param>
+    /// <param name="specificDataSetStateIndex"></param>
+    private void WriteMetaAttribute(string metaAttributeId, SpecificDataSetStateIndex specificDataSetStateIndex)
+    {
+        if (!specificDataSetStateIndex.MetadataAttributes.TryGetValue(metaAttributeId, out var metaAttribute))
+        {
+            throw new InvalidOperationException($"Unknown metadata attribute `{metaAttributeId}`");
         }
 
-        /// <summary>
-        /// Writes metadata attribute node
-        /// </summary>
-        /// <param name="metaAttributeId"></param>
-        /// <param name="specificDataSetStateIndex"></param>
-        private void WriteMetaAttribute(string metaAttributeId, SpecificDataSetStateIndex specificDataSetStateIndex)
+        this._jsonGenerator.WriteStartObject();
+        this._jsonGenerator.WriteStringField("id", metaAttributeId);
+
+        CommonWriter.WriteLocalizedText("name", "names", metaAttribute.Value.Names, this._jsonGenerator, _translator, true);
+
+        this._jsonGenerator.WriteArrayFieldStart("values");
+
+        foreach (var value in specificDataSetStateIndex.GetReportedValues(metaAttributeId))
         {
-            if (!specificDataSetStateIndex.MetadataAttributes.TryGetValue(metaAttributeId, out var metaAttribute))
-            {
-                throw new InvalidOperationException($"Unknown metadata attribute `{metaAttributeId}`");
-            }
-
             this._jsonGenerator.WriteStartObject();
-            this._jsonGenerator.WriteStringField("id", metaAttributeId);
+            this._jsonGenerator.WritePropertyName("value");
 
-            CommonWriter.WriteLocalizedText("name", "names",  metaAttribute.Value.Names, this._jsonGenerator, _translator, true);
+            var json = CommonWriter.ParseMetaAsJson(value);
 
-            this._jsonGenerator.WriteArrayFieldStart("values");
-            
-            foreach (var value in specificDataSetStateIndex.GetReportedValues(metaAttributeId))
+            if (json != null)
             {
-                this._jsonGenerator.WriteStartObject();
-                this._jsonGenerator.WritePropertyName("value");
-
-                var json = CommonWriter.ParseMetaAsJson(value);
-
-                if (json != null)
-                {
-                    this._jsonGenerator.WriteRawValue(json.ToString());
-                }
-                else
-                {
-                    this._jsonGenerator.WriteString(value);
-                }
-                
-                this._jsonGenerator.WriteEndObject();
+                this._jsonGenerator.WriteRawValue(json.ToString());
+            }
+            else
+            {
+                this._jsonGenerator.WriteString(value);
             }
 
-            this._jsonGenerator.WriteEndArray();
-
-            // close meta attribute
             this._jsonGenerator.WriteEndObject();
         }
+
+        this._jsonGenerator.WriteEndArray();
+
+        // close meta attribute
+        this._jsonGenerator.WriteEndObject();
+    }
     /// <summary>
     /// Writes the attributes.
     /// </summary>
@@ -275,10 +275,10 @@ internal class StructureSectionSectionWriter
     {
         _log.Debug("{attributes}");
         this._jsonGenerator.WriteObjectFieldStart("attributes");
-    
+
         this.WriteStructureDatasetAttributes(specificDataSetStateIndex);
         this.WriteStructureDimensionGroupAttributes(specificDataSetStateIndex);
-    
+
         this._jsonGenerator.WriteArrayFieldStart("series");
         if (!specificDataSetStateIndex.IsFlat)
         {
@@ -289,7 +289,7 @@ internal class StructureSectionSectionWriter
             }
         }
         this._jsonGenerator.WriteEndArray();
-    
+
         this._jsonGenerator.WriteArrayFieldStart("observation");
         IEnumerable<string> observationAttributes = specificDataSetStateIndex.IsFlat ? specificDataSetStateIndex.SeriesAttributes.Union(specificDataSetStateIndex.ObservationAttributes) : specificDataSetStateIndex.ObservationAttributes;
         foreach (var attribute in observationAttributes)
@@ -298,7 +298,7 @@ internal class StructureSectionSectionWriter
             this.WriteComponent(superObject, -1, specificDataSetStateIndex);
         }
         this._jsonGenerator.WriteEndArray();
-    
+
         _log.Debug("{/attributes}");
         this._jsonGenerator.WriteEndObject();
     }
@@ -309,7 +309,7 @@ internal class StructureSectionSectionWriter
     {
         _log.Debug("{dimensions}");
         this._jsonGenerator.WriteObjectFieldStart("dimensions");
-    
+
         this.WriteDimensionsDataset();
         this.WriteDimensionsSeries(specificDataSetStateIndex);
         this.WriteDimensionsObservation(specificDataSetStateIndex);
@@ -330,7 +330,7 @@ internal class StructureSectionSectionWriter
         {
             var superObject = specificDataSetStateIndex.CurrentDsdSuperObject.GetDimensionById(observationDimension);
             // Note that a Dimensions' position is 1 indexed, but we need it 0-indexed, so subtract 1
-            this.WriteComponent(superObject, superObject.BuiltFrom.Position -1, specificDataSetStateIndex);
+            this.WriteComponent(superObject, superObject.BuiltFrom.Position - 1, specificDataSetStateIndex);
         }
 
         _log.Debug("[/observation]");
@@ -338,16 +338,16 @@ internal class StructureSectionSectionWriter
     }
     private void WriteDimensionsSeries(SpecificDataSetStateIndex specificDataSetStateIndex)
     {
-            _log.Debug("[series]");
-            this._jsonGenerator.WriteArrayFieldStart("series");
-            foreach (var dimension in specificDataSetStateIndex.SeriesDimensions)
-            {
-                var componentSuperObject = specificDataSetStateIndex.CurrentDsdSuperObject.GetDimensionById(dimension);
-                // Note that a Dimensions' position is 1 indexed, but we need it 0-indexed, so subtract 1
-                WriteComponent(componentSuperObject, componentSuperObject.BuiltFrom.Position - 1, specificDataSetStateIndex);
-            }
+        _log.Debug("[series]");
+        this._jsonGenerator.WriteArrayFieldStart("series");
+        foreach (var dimension in specificDataSetStateIndex.SeriesDimensions)
+        {
+            var componentSuperObject = specificDataSetStateIndex.CurrentDsdSuperObject.GetDimensionById(dimension);
+            // Note that a Dimensions' position is 1 indexed, but we need it 0-indexed, so subtract 1
+            WriteComponent(componentSuperObject, componentSuperObject.BuiltFrom.Position - 1, specificDataSetStateIndex);
+        }
 
-            this._jsonGenerator.WriteEndArray();
+        this._jsonGenerator.WriteEndArray();
     }
 
     /// <summary>
@@ -386,7 +386,7 @@ internal class StructureSectionSectionWriter
         {
             this._jsonGenerator.WriteNumberField("keyPosition", position);
         }
-        else 
+        else
         {
             // no position so we assume measure/attribute
             this._jsonGenerator.WriteBooleanField("isMandatory", component.BuiltFrom.Mandatory);
