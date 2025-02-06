@@ -51,7 +51,6 @@ internal class SeriesKeyBuilder : IKeyBuilder
     private IDataStructureObject _datastructure;
     private IDataflowObject _dataflow;
     private readonly bool _isFlat;
-    private bool _buildCalled = false;
 
     private SeriesKeyBuilder(SpecificDataSetStateIndex specificDataSetStateIndex, bool isFlat)
     {
@@ -118,12 +117,7 @@ internal class SeriesKeyBuilder : IKeyBuilder
         JsonKeyEntry jsonKeyEntry = new JsonKeyEntry();
         var seriesKey = BuildSeriesKey();
         jsonKeyEntry.Key = string.Join(":", seriesKey);
-        if (_buildCalled)
-        {
-            return jsonKeyEntry;
-        }
-        // for flat we will call it multiple times but we need attributes and annotations once
-        _buildCalled = true;
+
         var attributeArray = BuildSeriesAttributeArray();
         jsonKeyEntry.Attributes = attributeArray;
         jsonKeyEntry.Annotations = _annotations?.Select(annotation => _specificDataSetStateIndex.GetAnnotationIndex(annotation)).ToArray();

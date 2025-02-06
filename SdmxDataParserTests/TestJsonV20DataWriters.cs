@@ -963,7 +963,10 @@ namespace SdmxDataParserTests
                 dataWriter.WriteComplexMeasureValue(obsKeyValue1);
                 dataWriter.WriteComplexAttributeValue(obsConfKeyValue);
 
-
+                dataWriter.WriteObservation("1999-M02");
+                dataWriter.WriteMeasureValue("MEASURE_2", "7.891");
+                dataWriter.WriteComplexMeasureValue(obsKeyValue1);
+                dataWriter.WriteComplexAttributeValue(obsConfKeyValue);
                 dataWriter.StartSeries();
                 dataWriter.WriteSeriesKeyValue("FREQ", "M");
                 dataWriter.WriteSeriesKeyValue("REF_AREA", "EL");
@@ -991,19 +994,29 @@ namespace SdmxDataParserTests
                 {"data.dataSets[0].observations.0:0:0:0:0:0:0:0[3][0]", "N"},
                 {"data.dataSets[0].observations.0:0:0:0:0:0:0:0[3][1]", "C"},
                 {"data.dataSets[0].observations.0:0:0:0:0:0:0:0[3][2]", "R"},
-                {"data.dataSets[0].observations.0:1:0:0:0:0:0:1[1]", "13.456"},
-                {"data.dataSets[0].observations.0:1:0:0:0:0:0:1[0][0]", "30000"},
-                {"data.dataSets[0].observations.0:1:0:0:0:0:0:1[0][1]", "INF"},
-                {"data.dataSets[0].observations.0:1:0:0:0:0:0:1[3][0]", "N"},
-                {"data.dataSets[0].observations.0:1:0:0:0:0:0:1[3][1]", "C"},
-                {"data.dataSets[0].observations.0:1:0:0:0:0:0:1[3][2]", "R"},
+
+                {"data.dataSets[0].observations.0:0:0:0:0:0:0:1[0][0]", "2.3"},
+                {"data.dataSets[0].observations.0:0:0:0:0:0:0:1[0][1]", "NaN"},
+                {"data.dataSets[0].observations.0:0:0:0:0:0:0:1[1]", "7.891"},
+                {"data.dataSets[0].observations.0:0:0:0:0:0:0:1[2]", "0"},
+                {"data.dataSets[0].observations.0:0:0:0:0:0:0:1[3][0]", "N"},
+                {"data.dataSets[0].observations.0:0:0:0:0:0:0:1[3][1]", "C"},
+                {"data.dataSets[0].observations.0:0:0:0:0:0:0:1[3][2]", "R"},
+
+                {"data.dataSets[0].observations.0:1:0:0:0:0:0:2[1]", "13.456"},
+                {"data.dataSets[0].observations.0:1:0:0:0:0:0:2[0][0]", "30000"},
+                {"data.dataSets[0].observations.0:1:0:0:0:0:0:2[0][1]", "INF"},
+                {"data.dataSets[0].observations.0:1:0:0:0:0:0:2[3][0]", "N"},
+                {"data.dataSets[0].observations.0:1:0:0:0:0:0:2[3][1]", "C"},
+                {"data.dataSets[0].observations.0:1:0:0:0:0:0:2[3][2]", "R"},
                 {"data.structures[0].dimensions.observation[1].id", "REF_AREA"},
                 {"data.structures[0].attributes.observation[0].id", "TIME_FORMAT"},
                 {"data.structures[0].attributes.observation[1].id", "OBS_CONF"},
                 {"data.structures[0].dimensions.observation[1].values[1].id", "EL"},
                 {"data.structures[0].dimensions.observation[7].id", "TIME_PERIOD"},
                 {"data.structures[0].dimensions.observation[7].values[0].name", "1999-M01"},
-                {"data.structures[0].dimensions.observation[7].values[1].start", "2000-03-01T00:00:00"},
+                {"data.structures[0].dimensions.observation[7].values[2].start", "2000-03-01T00:00:00"},
+                {"data.structures[0].dimensions.observation[7].values[1].name", "1999-M02"},
                 {"data.structures[0].measures.observation[1].id", "MEASURE_2"},
 
              };
