@@ -160,7 +160,7 @@ internal class StructureSectionSectionWriter
                 this._jsonGenerator.WriteStringField("value", annotation.Value.ToString());
             }
 
-            if (annotation.Urls != null)
+            if (ObjectUtil.ValidCollection(annotation.Urls))
             {
                 _jsonGenerator.WriteArrayFieldStart("links");
                 foreach (var annotationUrl in annotation.Urls)
