@@ -337,7 +337,7 @@ public class JsovV20DataWriterEngineAlt : IDataWriterEngine
         }
         var jsonKeyEntry = _groupKeyBuilder.Build();
         _groupKeyBuilder = null;
-        if (jsonKeyEntry.Attributes.Length == 0)
+        if (jsonKeyEntry.Attributes.Length == 0 && jsonKeyEntry.Annotations.Length == 0)
         {
             return;
         }
