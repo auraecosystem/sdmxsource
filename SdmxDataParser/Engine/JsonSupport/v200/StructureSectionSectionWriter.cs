@@ -31,6 +31,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Io.Sdmx.Format.Json.Util;
+using Io.Sdmx.Utils.Sdmx.Xs;
 using log4net;
 using Org.Sdmxsource.Json;
 using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -45,6 +47,7 @@ using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Util.Date;
 using Org.Sdmxsource.Translator;
 using Org.Sdmxsource.Util;
+using static Io.Sdmx.Format.Json.Util.SdmxJsonStaticHelper;
 
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport.v200;
 
@@ -82,6 +85,7 @@ internal class StructureSectionSectionWriter
             CommonWriter.WriteLocalizedText("name", "names", structure.Value.Context.Names, this._jsonGenerator, _translator, true);
             CommonWriter.WriteLocalizedText("description", "descriptions", structure.Value.Context.Descriptions, this._jsonGenerator, _translator);
 
+            WriteLink(structure);
             this.WriteStructureDimensions(structure.Value);
             this.WriteStructureAttributes(structure.Value);
             this.WriteStructureAnnotations(structure.Value);
@@ -99,6 +103,14 @@ internal class StructureSectionSectionWriter
         }
 
         _jsonGenerator.WriteEndArray();
+    }
+
+    private void WriteLink(KeyValuePair<IMaintainableObject, SpecificDataSetStateIndex> structure)
+    {
+        var dsd = structure.Value.Context;
+        var rel = dsd.StructureType.UrnPackage;
+        var link = new LinkObject(rel, null, null, URN.GetInstance(dsd.Urn), null);
+        SdmxJsonStaticHelper.WriteLinks(new[] { link }, _jsonGenerator, true);
     }
 
     private void WriteStructureMeasures(SpecificDataSetStateIndex value)

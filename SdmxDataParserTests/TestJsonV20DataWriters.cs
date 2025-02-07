@@ -1090,6 +1090,7 @@ namespace SdmxDataParserTests
             Assert.IsNotNull(jObject.SelectToken("data.dataSets[0].links[0].urn"));
             Assert.IsNotNull(jObject.SelectToken("data.dataSets[0].links[0].rel"));
             Assert.IsNotNull(jObject.SelectToken("data.structures"));
+            Assert.IsNotNull(jObject.SelectToken("data.structures[0].links"));
             Assert.IsNotNull(jObject.SelectToken("data.structures[0].dimensions"));
             Assert.IsNotNull(jObject.SelectToken("data.structures[0].attributes"));
             Assert.IsNotNull(jObject.SelectToken("data.structures[0].measures"));
