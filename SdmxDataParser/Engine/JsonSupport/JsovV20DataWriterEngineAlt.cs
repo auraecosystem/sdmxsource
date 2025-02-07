@@ -214,10 +214,11 @@ public class JsovV20DataWriterEngineAlt : IDataWriterEngine
         this._specificDataSetStateIndex =_datasetStructureIndex.StartNewDataset(dataflow, dsd,  this._dimensionAtObservation, this._isFlat);
         
         this.BindHierarchicalCodelists(dataflow, dsd);
+        var dataflowAndDatasetAnnotations = dsd.Annotations.Union(dataflow?.Annotations ?? []).Union(annotations ?? []).ToArray();
         _datasetKeyBuilder = new DatasetAttributeKeyBuilder(_specificDataSetStateIndex, _datasetStructureIndex)
             .WithDataflow(dataflow)
             .WithDataStructure(dsd)
-            .WithAnnotations(annotations);
+            .WithAnnotations(dataflowAndDatasetAnnotations);
 
         this.Dataflow = dataflow;
         this.DataStructureDefinition = dsd;

@@ -106,7 +106,7 @@ internal class DatasetAttributeKeyBuilder : IKeyBuilder
         jsonKeyEntry.Attributes = attributeArray;
         if (_annotations != null)
         {
-            jsonKeyEntry.Annotations = _annotations.Select(annotation => _specificDataSetStateIndex.GetAnnotationIndex(annotation)).ToArray();
+            jsonKeyEntry.Annotations = _annotations.Select(_specificDataSetStateIndex.GetAnnotationIndex).ToArray();
         }
         
         return jsonKeyEntry;
