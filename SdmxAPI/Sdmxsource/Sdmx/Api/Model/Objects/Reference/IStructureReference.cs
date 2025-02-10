@@ -162,5 +162,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference
         ///     The <see cref="bool" /> .
         /// </returns>
         bool IsMatch(IMaintainableObject reference);
+
+        /// <summary>
+        /// Get/set IsFinal
+        /// </summary>
+        TertiaryBool IsFinal { get; set; }
+
+        /// <summary>
+        /// Gets the target urn for sdmx 3.0.
+        /// </summary>
+        public Uri TargetUrn30 { get; }
     }
 }

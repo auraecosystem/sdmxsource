@@ -80,6 +80,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         ///     The version.
         /// </summary>
         private string _version;
+        /// <summary>
+        /// Structure is final
+        /// </summary>
+        private TertiaryBool _isFinal;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="StructureReferenceImpl" /> class.
@@ -620,6 +624,75 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
                 return null;
             }
         }
+
+        /// <summary>
+        /// Gets the target urn for sdmx 3.0.
+        /// </summary>
+        public Uri TargetUrn30
+        {
+            //same as the Target Urn for other formats except we need to take into account that now
+            //the value of isFinal is in the version
+            get
+            {
+                if (this._targetStructureType == SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Agency)
+                    && this._childReference != null && !string.IsNullOrWhiteSpace(this._childReference.Id))
+                {
+                    if (this._agencyId.Equals(AgencyScheme.DefaultScheme))
+                    {
+                        return new Uri(this._targetStructureType.UrnPrefix + this._childReference.Id);
+                    }
+
+                    return new Uri(this._targetStructureType.UrnPrefix + this._agencyId + "." + this._childReference.Id);
+                }
+
+                if (!string.IsNullOrWhiteSpace(this._agencyId) && !string.IsNullOrWhiteSpace(this._maintainableId)
+                    && !string.IsNullOrWhiteSpace(this._version))
+                {
+                    var ids = new List<string>();
+                    if (this._childReference != null)
+                    {
+                        IIdentifiableRefObject currentRef = this._childReference;
+                        while (currentRef != null)
+                        {
+                            // Ignore identifiable targets that do no have the ids in the URN
+                            switch (currentRef.StructureEnumType.EnumType)
+                            {
+                                case SdmxStructureEnumType.AttributeDescriptor:
+                                case SdmxStructureEnumType.DimensionDescriptor:
+                                case SdmxStructureEnumType.MeasureDescriptor:
+                                    if (this._targetStructureType == currentRef.StructureEnumType)
+                                    {
+                                        ids.Add(currentRef.Id);
+                                    }
+
+                                    break;
+
+                                default:
+                                    ids.Add(currentRef.Id);
+                                    break;
+                            }
+
+                            currentRef = currentRef.ChildReference;
+                        }
+                    }
+
+                    var version = this.IsFinal!= null && this.IsFinal.IsSet() && !this.IsFinal.IsTrue? VersionableUtil.FormatDraftVersion(this._version) : this._version;
+
+                    return this._targetStructureType.GenerateUrn(
+                        this._agencyId,
+                        this._maintainableId,
+                        version,
+                        ids.ToArray());
+                }
+
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Get/Set IsFinal for the structure reference
+        /// </summary>
+        public TertiaryBool IsFinal {  get; set; }
 
         /// <inheritdoc/>
         public string GetTargetUrn(bool includeWildcards)

@@ -599,7 +599,9 @@ namespace Estat.Sri.SdmxParseBase.Engine
         private void WriteRef30(NamespacePrefixPair ns, ElementNameTable structureElement, IStructureReference structureReference) 
         {
             // start structure (common ns)
-            this.TryToWriteElement(ns, structureElement, structureReference.TargetUrn);
+
+            //
+            this.TryToWriteElement(ns, structureElement, structureReference.TargetUrn30);
         }
 
 

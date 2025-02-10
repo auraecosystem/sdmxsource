@@ -30,6 +30,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
     #endregion
 
@@ -131,5 +132,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         /// returns true if the version for this structure type is fixed to 1.0
         /// </summary>
         bool IsFixedVersion { get; }
+
+        /// <summary>
+        /// Get the StructureReference with final information
+        /// </summary>
+        IStructureReference AsReference30 { get; }
     }
 }
