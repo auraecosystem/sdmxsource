@@ -1716,7 +1716,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             if (ObjectUtil.ValidString(id))
             {
                 var component = GetComponent(id);
-                if(component == null || component.StructureType != SdmxStructureEnumType.Measure)
+                if(component == null || !component.StructureType.EnumType.IsOneOf(SdmxStructureEnumType.Measure, SdmxStructureEnumType.PrimaryMeasure))
                 {
                     return null;
                 }
