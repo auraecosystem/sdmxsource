@@ -31,6 +31,7 @@ namespace Org.Sdmxsource.Util
     using System.Text;
     using System.Text.RegularExpressions;
     using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
     #endregion
 
@@ -392,6 +393,19 @@ namespace Org.Sdmxsource.Util
                 return draftVersion;
             }
             return version;
+        }
+
+        /// <summary>
+        /// Format version for 3.0 writing
+        /// </summary>
+        /// <param name="structureReference"></param>
+        /// <returns></returns>
+        public static string FormatFor30(IStructureReference structureReference)
+        {
+            return structureReference.IsFinal != null && structureReference.IsFinal.IsSet() && !structureReference.IsFinal.IsTrue ? 
+                            FormatDraftVersion(structureReference.Version) : 
+                            structureReference.Version;
+
         }
 
         /// <summary>

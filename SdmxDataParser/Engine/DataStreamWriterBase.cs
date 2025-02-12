@@ -402,7 +402,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 this._namespace = string.Format(
                     CultureInfo.InvariantCulture, 
                     "{0}:ObsLevelDim:{1}",
-                    artefactForHeader.Urn, 
+                    artefactForHeader.AsReference30.TargetUrn30, 
                     this.DimensionAtObservation);
                 if (this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne
                     && this._datasetHeader!= null 
@@ -628,7 +628,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             }
             else if (this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionThree)
             {
-                string structureRef = GetRef(GetHeaderStructure(dataflow, this.KeyFamily, header));
+                string structureRef = GetRef30(GetHeaderStructure(dataflow, this.KeyFamily, header).AsReference30);
                 this.WriteAttributeString(
                     this.Namespaces.StructureSpecific30,
                     AttributeNameTable.dataScope,

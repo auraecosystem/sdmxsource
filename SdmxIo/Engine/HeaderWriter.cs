@@ -46,6 +46,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
     using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+    using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Attributes;
     using Org.Sdmxsource.Util.Extensions;
 
@@ -238,13 +239,13 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 this.WriteStartElement(this.Namespaces.Message, ElementNameTable.Structure);
 
                 // write structureId attribute
-                this.WriteAttributeString(AttributeNameTable.structureID, GetRef(structure.StructureReference));
+                this.WriteAttributeString(AttributeNameTable.structureID, GetRef30(structure.StructureReference));
 
                 // structure specific namespace attribute (mandatory)
                 // <xs:attribute name="namespace" type="xs:anyURI" use="required"/>
                 this.WriteAttributeString(
                                         AttributeNameTable.@namespace,
-                                        WriterHelper.GenerateStructureSpecificNameSpace30(structure.StructureReference.TargetUrn, structure.DimensionAtObservation));
+                                        WriterHelper.GenerateStructureSpecificNameSpace30(structure.StructureReference.TargetUrn30, structure.DimensionAtObservation));
                 
                 this.WriteAttributeString(AttributeNameTable.dimensionAtObservation, structure.DimensionAtObservation);
 
@@ -294,6 +295,8 @@ namespace Estat.Sri.SdmxParseBase.Engine
 
             this.WriteEndElement();
         }
+
+
 
         /// <summary>
         ///     This is the main method of the class that writes the <see cref="IHeader" /> for SDMX 2.0

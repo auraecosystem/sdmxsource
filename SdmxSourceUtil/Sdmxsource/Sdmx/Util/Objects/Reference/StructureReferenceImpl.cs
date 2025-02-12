@@ -676,12 +676,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
                         }
                     }
 
-                    var version = this.IsFinal!= null && this.IsFinal.IsSet() && !this.IsFinal.IsTrue? VersionableUtil.FormatDraftVersion(this._version) : this._version;
-
+                    
                     return this._targetStructureType.GenerateUrn(
                         this._agencyId,
                         this._maintainableId,
-                        version,
+                        VersionableUtil.FormatFor30(this),
                         ids.ToArray());
                 }
 
