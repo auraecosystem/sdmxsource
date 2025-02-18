@@ -76,7 +76,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
                     case DataEnumType.Json10:
                         return new JsonV10DataWriterEngine(outStream, sdmxJsonDataFormat.SdmxSuperObjectRetrievalManager, sdmxJsonDataFormat.Translator);
                     case DataEnumType.Json20:
-                        return new JsonV20DataWriterEngine(
+                        return new JsovV20DataWriterEngineAlt(
                             outStream, 
                             sdmxJsonDataFormat.SdmxSuperObjectRetrievalManager, 
                             sdmxJsonDataFormat.SdmxObjectRetrievalManager, 
