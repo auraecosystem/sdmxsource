@@ -270,7 +270,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <value>
         ///     The structure reference.
         /// </value>
-        public IStructureReference AsReference
+        public virtual IStructureReference AsReference
         {
             get
             {

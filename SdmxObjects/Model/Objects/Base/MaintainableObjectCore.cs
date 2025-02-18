@@ -35,7 +35,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Sdmx.Api.Model.Diff;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Util.Date;
+    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Attributes;
 
@@ -846,7 +848,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
-        
+        /// <summary>
+        ///     Gets the as reference.
+        /// </summary>
+        /// <value>
+        ///     The structure reference.
+        /// </value>
+        public override IStructureReference AsReference
+        {
+            get
+            {
+                return new StructureReferenceImpl(this) { IsFinal = this._isFinal};
+            }
+        }
+
 
         /*public IMaintainableObject GetStub(Uri actualLocation, bool isServiceUrl);
         public IMaintainableMutableObject MutableInstance { get; }*/

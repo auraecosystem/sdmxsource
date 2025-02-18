@@ -38,6 +38,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Util.Objects;
+    using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Attributes;
     using Org.Sdmxsource.Util.Extensions;
 
@@ -402,7 +403,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 this._namespace = string.Format(
                     CultureInfo.InvariantCulture, 
                     "{0}:ObsLevelDim:{1}",
-                    artefactForHeader.Urn, 
+                    VersionableUtil.GetTargetUrn30For(artefactForHeader.AsReference), 
                     this.DimensionAtObservation);
                 if (this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne
                     && this._datasetHeader!= null 
@@ -628,7 +629,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             }
             else if (this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionThree)
             {
-                string structureRef = GetRef(GetHeaderStructure(dataflow, this.KeyFamily, header));
+                string structureRef = GetRef30(GetHeaderStructure(dataflow, this.KeyFamily, header));
                 // Removed for SDMX2-7483. When the writers are reformated to be format specific, remove if 'dataScope' is not wanted.
                 //this.WriteAttributeString(
                 //    this.Namespaces.StructureSpecific30,

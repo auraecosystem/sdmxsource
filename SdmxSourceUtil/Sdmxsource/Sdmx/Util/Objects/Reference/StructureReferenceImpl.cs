@@ -80,6 +80,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         ///     The version.
         /// </summary>
         private string _version;
+        /// <summary>
+        /// Structure is final
+        /// </summary>
+        private TertiaryBool _isFinal;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="StructureReferenceImpl" /> class.
@@ -620,6 +624,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
                 return null;
             }
         }
+
+        
+
+        /// <summary>
+        /// Get/Set IsFinal for the structure reference
+        /// </summary>
+        public TertiaryBool IsFinal {  get; set; }
 
         /// <inheritdoc/>
         public string GetTargetUrn(bool includeWildcards)

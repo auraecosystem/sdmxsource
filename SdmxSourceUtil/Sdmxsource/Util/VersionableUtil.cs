@@ -30,7 +30,10 @@ namespace Org.Sdmxsource.Util
     using System.Globalization;
     using System.Text;
     using System.Text.RegularExpressions;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
     #endregion
 
@@ -395,6 +398,19 @@ namespace Org.Sdmxsource.Util
         }
 
         /// <summary>
+        /// Format version for 3.0 writing
+        /// </summary>
+        /// <param name="structureReference"></param>
+        /// <returns></returns>
+        public static string FormatFor30(IStructureReference structureReference)
+        {
+            return structureReference.IsFinal != null && structureReference.IsFinal.IsSet() && !structureReference.IsFinal.IsTrue ? 
+                            FormatDraftVersion(structureReference.Version) : 
+                            structureReference.Version;
+
+        }
+
+        /// <summary>
         /// Tests is the given version is valid against sdmx 3.0 schema.
         /// </summary>
         /// <param name="version">The version to validate.</param>
@@ -414,6 +430,68 @@ namespace Org.Sdmxsource.Util
             //Final flag is replaced by the -SOMETHING extension in version. When it is present it means that artefact is not final. When it is not present it means that the artefact is final.
             //For consistency this applies also to legacy SDMX 2.1 versioning systems.
             return !version.Contains("-");
+        }
+
+        /// <summary>
+        /// Gets the target urn for sdmx 3.0.
+        /// </summary>
+        public static Uri GetTargetUrn30For(IStructureReference structureReference)
+        {
+            //same as the Target Urn for other formats except we need to take into account that now
+            //the value of isFinal is in the version
+            
+                if (structureReference.TargetStructureType == SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Agency)
+                    && structureReference.ChildReference != null && !string.IsNullOrWhiteSpace(structureReference.ChildReference.Id))
+                {
+                    if (structureReference.AgencyId.Equals(AgencyScheme.DefaultScheme))
+                    {
+                        return new Uri(structureReference.TargetStructureType.UrnPrefix + structureReference.ChildReference.Id);
+                    }
+
+                    return new Uri(structureReference.TargetStructureType.UrnPrefix + structureReference.AgencyId + "." + structureReference.ChildReference.Id);
+                }
+
+                if (!string.IsNullOrWhiteSpace(structureReference.AgencyId) && !string.IsNullOrWhiteSpace(structureReference.MaintainableId)
+                    && !string.IsNullOrWhiteSpace(structureReference.Version))
+                {
+                    var ids = new List<string>();
+                    if (structureReference.ChildReference != null)
+                    {
+                        IIdentifiableRefObject currentRef = structureReference.ChildReference;
+                        while (currentRef != null)
+                        {
+                            // Ignore identifiable targets that do no have the ids in the URN
+                            switch (currentRef.StructureEnumType.EnumType)
+                            {
+                                case SdmxStructureEnumType.AttributeDescriptor:
+                                case SdmxStructureEnumType.DimensionDescriptor:
+                                case SdmxStructureEnumType.MeasureDescriptor:
+                                    if (structureReference.TargetReference == currentRef.StructureEnumType)
+                                    {
+                                        ids.Add(currentRef.Id);
+                                    }
+
+                                    break;
+
+                                default:
+                                    ids.Add(currentRef.Id);
+                                    break;
+                            }
+
+                            currentRef = currentRef.ChildReference;
+                        }
+                    }
+
+
+                    return structureReference.TargetStructureType.GenerateUrn(
+                        structureReference.AgencyId,
+                        structureReference.MaintainableId,
+                        FormatFor30(structureReference),
+                        ids.ToArray());
+                }
+
+                return null;
+            
         }
     }
 }

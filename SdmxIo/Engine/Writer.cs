@@ -239,6 +239,21 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 .Replace("$", "_dollar_sign_");
         }
 
+        protected string GetRef30(IStructureReference structureReference)
+        {
+            var version = VersionableUtil.FormatFor30(structureReference);
+            return string.Format(
+                CultureInfo.InvariantCulture,
+                "{0}_{1}_{2}",
+                structureReference.AgencyId,
+                structureReference.MaintainableId,
+                version)
+                .Replace('.', '_')
+                .Replace("@", "_at_")
+                .Replace("$", "_dollar_sign_");
+
+        }
+
         /// <summary>
         ///     Write the element if it's value is not empty or null
         /// </summary>
