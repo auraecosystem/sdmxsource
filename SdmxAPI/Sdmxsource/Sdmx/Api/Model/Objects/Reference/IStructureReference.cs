@@ -167,10 +167,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference
         /// Get/set IsFinal
         /// </summary>
         TertiaryBool IsFinal { get; set; }
-
-        /// <summary>
-        /// Gets the target urn for sdmx 3.0.
-        /// </summary>
-        public Uri TargetUrn30 { get; }
+        SdmxStructureType TargetStructureType { get; }
     }
 }

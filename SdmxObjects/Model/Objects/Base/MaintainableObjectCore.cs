@@ -854,7 +854,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <value>
         ///     The structure reference.
         /// </value>
-        public IStructureReference AsReference30
+        public override IStructureReference AsReference
         {
             get
             {
