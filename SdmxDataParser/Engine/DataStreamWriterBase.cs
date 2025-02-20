@@ -629,7 +629,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             }
             else if (this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionThree)
             {
-                string structureRef = GetRef30(GetHeaderStructure(dataflow, this.KeyFamily, header));
+                string structureRef = GetRef30(GetHeaderStructure(dataflow, this.KeyFamily, header).AsReference);
                 // Removed for SDMX2-7483. When the writers are reformated to be format specific, remove if 'dataScope' is not wanted.
                 //this.WriteAttributeString(
                 //    this.Namespaces.StructureSpecific30,
