@@ -25,15 +25,17 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
 {
     using System;
     using System.Collections.Generic;
+    using System.Globalization;
     using global::Io.Sdmx.Api.Singleton;
     using global::Io.Sdmx.Utils.Core.Application;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Util;
 
     public class SdmxJsonContentConstraintReaderEngineV2 :
@@ -154,6 +156,9 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
                         case "removePrefix":
                             kv.IsRemovePrefix = jReader.GetValueAsBoolean() ?? false;
                             break;
+                        case "timeRange":
+                            ReadTimeRange(kv, jReader);
+                            break;
                         default:
                             continue;
                     }
@@ -272,6 +277,84 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
                 ret.Add(cubeWrapper);
             }
             return ret;
+        }
+
+        //NOTE SDMXSOURCE_SDMXCORE CHANGE added this method to properly handle time period values
+        private void ReadTimeRange(IKeyValuesMutable kv, JsonReader jReader)
+        {
+            ITimeRangeMutableObject timeRangeBean = new TimeRangeMutableCore();
+            while (jReader.MoveNext())
+            {
+                if (jReader.IsEndObject())
+                {
+                    break;
+                }
+                string currentFieldName = jReader.GetCurrentFieldName();
+                switch (currentFieldName)
+                {
+                    case "startPeriod":
+                        ReadDateValue(timeRangeBean, jReader, true);
+                        break;
+                    case "endPeriod":
+                        ReadDateValue(timeRangeBean, jReader, false);
+                        break;
+                    default:
+                        continue;
+                }
+            }
+            if (timeRangeBean.StartDate != null && timeRangeBean.EndDate != null)
+            {
+                // if we do not set the is range to true only the start date value will be returned
+                timeRangeBean.IsRange = true;
+            }
+            kv.TimeRange = timeRangeBean;
+        }
+
+        private void ReadDateValue(ITimeRangeMutableObject timeRangeBean, JsonReader jReader, bool isStart)
+        {
+            string date = null;
+            bool? isInclusive = null;
+            while (jReader.MoveNext())
+            {
+                if (jReader.IsEndObject())
+                {
+                    break;
+                }
+                switch (jReader.GetCurrentFieldName())
+                {
+                    case "period":
+                        if (DateTime.TryParseExact(jReader.GetValueAsString(), "M/d/yyyy h:mm:ss tt", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime dateTime))
+                        {
+                            date = dateTime.ToString("yyyy-MM-ddTHH:mm:ss");
+                        }
+                        break;
+                    case "isInclusive":
+                        isInclusive = jReader.GetValueAsBoolean();
+                        break;
+                }
+            }
+            if (isStart)
+            {
+                if (date != null)
+                {
+                    timeRangeBean.StartDate = new SdmxDateCore(date);
+                }
+                if (isInclusive != null)
+                {
+                    timeRangeBean.IsStartInclusive = isInclusive ?? default;
+                }
+            }
+            else
+            {
+                if (date != null)
+                {
+                    timeRangeBean.EndDate = new SdmxDateCore(date);
+                }
+                if (isInclusive != null)
+                {
+                    timeRangeBean.IsEndInclusive = isInclusive ?? default;
+                }
+            }
         }
 
         /// <summary> 
