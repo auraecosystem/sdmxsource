@@ -99,7 +99,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             var dataQueryV2 = _dataQuery as IRestDataQueryV2;
             if (dataQueryV2 != null)
             {
-                if (!dataQueryV2.HasGenericElement)
+                if (!dataQueryV2.HasGenericElement || 
+                    (dataQueryV2.Measures == Measures.GetFromEnum(MeasuresEnumType.None) && dataQueryV2.Attributes == Attributes.GetFromEnum(AttributesEnumType.Msd)))
                 {
                     base.SetStructureReferences();
                 }
