@@ -161,8 +161,8 @@ namespace SdmxCore.Io.Sdmx.Parsers
                 // Unknown class type
                 _log.InfoFormat("Fusion JSON structure reader, unknown structure: {0}", fieldName);
             }
-
-            return sdmxStructure == null ? null : readers[sdmxStructure];
+            readers.TryGetValue(sdmxStructure, out var value);
+            return sdmxStructure == null ? null : value; 
         }
 
         protected void ReadMetaInfo(JsonReader jReader, ISdmxObjects sdmxBeans)

@@ -201,7 +201,7 @@ internal static class CommonWriter
 
     private static void WriteMeasure(JsonGenerator jsonGenerator, string value, TextEnumType textType)
     {
-        if (value == null)
+        if (string.IsNullOrEmpty(value))
         {
             jsonGenerator.WriteNull();
             return;
