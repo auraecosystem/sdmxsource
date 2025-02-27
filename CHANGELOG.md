@@ -1,5 +1,13 @@
 # Changelog
 
+## sdmxsource.net v10.4.0 (2025-02-27)
+
+### Tickets v10.4.0
+
+- SDMXRI-2608: SDMXRI minor issues found in v10.3.0-(2024-12-06)
+- SDMXRI-2605: SDMX-JSON Data 2.0.0 writer Multiple measure, array values
+- SDMXRI-2363: Use native json writer methods to escape observation value for non-numerical measure
+
 ## sdmxsource.net v10.3.0 (2024-12-06)
 
 ### Details v10.3.0
