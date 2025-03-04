@@ -33,8 +33,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// Initializes a new instance of the <see cref="DataQueryMetadataCore"/> class, by parsing the query string
         /// </summary>
         /// <param name="queryString">The query string to parse.</param>
-        public DataQueryMetadataCore(string[] queryString)
-            : base(queryString)
+        /// <param name="requestFormat"></param>
+        public DataQueryMetadataCore(string[] queryString,string requestFormat)
+            : base(queryString,requestFormat)
         {
         }
     }

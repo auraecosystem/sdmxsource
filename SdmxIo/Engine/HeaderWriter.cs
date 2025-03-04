@@ -239,13 +239,13 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 this.WriteStartElement(this.Namespaces.Message, ElementNameTable.Structure);
 
                 // write structureId attribute
-                this.WriteAttributeString(AttributeNameTable.structureID, GetRef30(structure.StructureReference));
+                this.WriteAttributeString(AttributeNameTable.structureID, GetRef(structure.StructureReference));
 
                 // structure specific namespace attribute (mandatory)
                 // <xs:attribute name="namespace" type="xs:anyURI" use="required"/>
                 this.WriteAttributeString(
                                         AttributeNameTable.@namespace,
-                                        WriterHelper.GenerateStructureSpecificNameSpace30(VersionableUtil.GetTargetUrn30For(structure.StructureReference), structure.DimensionAtObservation));
+                                        WriterHelper.GenerateStructureSpecificNameSpace30(structure.StructureReference.TargetUrn, structure.DimensionAtObservation));
                 
                 this.WriteAttributeString(AttributeNameTable.dimensionAtObservation, structure.DimensionAtObservation);
 
@@ -604,7 +604,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             // start structure (common ns)
 
             //
-            this.TryToWriteElement(ns, structureElement, VersionableUtil.GetTargetUrn30For(structureReference));
+            this.TryToWriteElement(ns, structureElement, structureReference.TargetUrn);
         }
 
 

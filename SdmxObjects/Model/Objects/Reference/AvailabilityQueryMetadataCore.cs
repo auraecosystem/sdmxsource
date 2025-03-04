@@ -25,6 +25,8 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 {
     using System.Collections.Generic;
+    using System.Linq;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
 
     /// <summary>
@@ -32,13 +34,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     /// </summary>
     public class AvailabilityQueryMetadataCore : IObjectQueryMetadata
     {
+        private StructureOutputFormatEnumType _structureReferenceFormat;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="AvailabilityQueryMetadataCore"/> class, by parsing the query string
         /// </summary>
         /// <param name="queryString">The query string to parse.</param>
-        public AvailabilityQueryMetadataCore(string[] queryString)
+        /// <param name="requestFormat"></param>
+        public AvailabilityQueryMetadataCore(string[] queryString,string requestFormat = null)
         {
             ParserQuerystring(queryString);
+            ParserRequestFormat(requestFormat);
         }
 
         /// <summary>
@@ -55,6 +61,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         ///     Gets a value indicating whether this is a query for all of the stable versions of the given artefacts
         /// </summary>
         public bool IsReturnStub { get; private set; }
+
+        /// <summary>
+        /// <inheritdoc/>
+        /// </summary>
+        public StructureOutputFormatEnumType StructureReferenceFormat => _structureReferenceFormat;
 
         /// <summary>
         /// Parses a query string to get query metadata.
@@ -74,6 +85,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     this.IsReturnLatest = true;
                     this.IsReturnStable = true;
                 }
+            }
+        }
+
+        private void ParserRequestFormat(string requestFormat)
+        {
+            if (!string.IsNullOrEmpty(requestFormat))
+            {
+                if (requestFormat.Contains("data+xml;version=3.0.0") ||
+                    requestFormat.Contains("data+csv;version=2.0.0") ||
+                    requestFormat.Contains("data+json;version=2.0.0"))
+                {
+                    _structureReferenceFormat = StructureOutputFormatEnumType.SdmxV3StructureDocument;
+                }
+                else
+                {
+                    _structureReferenceFormat = StructureOutputFormatEnumType.SdmxV21StructureDocument;
+                }
+
+            }
+            else
+            {
+                _structureReferenceFormat = StructureOutputFormatEnumType.SdmxV21StructureDocument;
             }
         }
     }
