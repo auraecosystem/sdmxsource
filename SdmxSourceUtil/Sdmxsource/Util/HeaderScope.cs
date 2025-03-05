@@ -46,6 +46,8 @@ namespace Org.Sdmxsource.Util
 
         private static AsyncLocal<bool> _isPit = new AsyncLocal<bool>();
 
+        private static AsyncLocal<string> _acceptHeader = new AsyncLocal<string>();
+
         private static AsyncLocal<DateTime> _dataLastUpdate = new AsyncLocal<DateTime>();
 
         private static AsyncLocal<bool> _writeUrn = new AsyncLocal<bool>();
@@ -86,6 +88,11 @@ namespace Org.Sdmxsource.Util
             if (!string.IsNullOrEmpty(headerCollection["If-Modified-Since"]))
             {
                 _ifModifiedSince.Value = DateTime.Parse(headerCollection["If-Modified-Since"], CultureInfo.InvariantCulture);
+            }
+
+            if (!string.IsNullOrEmpty(headerCollection["Accept"]))
+            {
+                _acceptHeader.Value = headerCollection["Accept"];
             }
 
             _writeUrn.Value = writeUrn;
@@ -172,6 +179,10 @@ namespace Org.Sdmxsource.Util
         /// Should return the sql generated for the dissemination database
         /// </summary>
         public static bool ReturnDisseminationDbSql { get => _returnDisseminationDbSql.Value; set => _returnDisseminationDbSql.Value = value; }
+        /// <summary>
+        /// Accept Header of the request
+        /// </summary>
+        public static string AcceptHeader { get => _acceptHeader.Value; }
 
         /// <summary>
         /// Parses the header string.

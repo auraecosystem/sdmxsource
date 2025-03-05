@@ -44,10 +44,5 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         ///     Gets a value indicating whether is a query that may return stub artefacts.
         /// </summary>
         bool IsReturnStub { get; }
-
-        /// <summary>
-        /// The structure format for the data request
-        /// </summary>
-        StructureOutputFormatEnumType StructureReferenceFormat { get; }
     }
 }

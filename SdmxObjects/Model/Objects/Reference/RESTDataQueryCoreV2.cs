@@ -92,10 +92,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         private SdmxStructureType _contextHolder;
 
         /// <inheritdoc />
-        public RESTDataQueryCoreV2(IList<string> querystring, IDictionary<string, string> queryParameters,string requestFormat = null) 
+        public RESTDataQueryCoreV2(IList<string> querystring, IDictionary<string, string> queryParameters) 
             : base(querystring, queryParameters)
         {
-            QueryMetadata = new DataQueryMetadataCore(querystring.ToArray(),requestFormat);
+            QueryMetadata = new DataQueryMetadataCore(querystring.ToArray());
             _structureReferenceIterator = new StructureReferenceIteratorCore(_structureReferences);
         }
 

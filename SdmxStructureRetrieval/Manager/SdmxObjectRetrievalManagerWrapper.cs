@@ -92,7 +92,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             }
 
             SdmxStructureType type = SdmxStructureType.ParseClass(typeof(T));
-            CommonStructureQueryCore.Builder builder = CommonBuilder(maintainableReference, returnLatest, type);
+            CommonStructureQueryCore.Builder builder = CommonBuilder(maintainableReference, returnLatest, type, false);
             builder.SetRequestedDetail(returnStub ? ComplexStructureQueryDetailEnumType.Stub : ComplexStructureQueryDetailEnumType.Full);
             builder.SetReferencedDetail(returnStub ? ComplexMaintainableQueryDetailEnumType.Stub : ComplexMaintainableQueryDetailEnumType.Full);
             ICommonStructureQuery structureQuery = builder.Build();
@@ -114,7 +114,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             }
 
             SdmxStructureType type = SdmxStructureType.ParseClass(typeof(T));
-            CommonStructureQueryCore.Builder builder = CommonBuilder(maintainableReference, metadata.IsReturnLatest, type, metadata.IsReturnStable,metadata.StructureReferenceFormat);
+            CommonStructureQueryCore.Builder builder = CommonBuilder(maintainableReference, metadata.IsReturnLatest, type, metadata.IsReturnStable);
             builder.SetRequestedDetail(metadata.IsReturnStub ? ComplexStructureQueryDetailEnumType.Stub : ComplexStructureQueryDetailEnumType.Full);
             builder.SetReferencedDetail(metadata.IsReturnStub ? ComplexMaintainableQueryDetailEnumType.Stub : ComplexMaintainableQueryDetailEnumType.Full);
             ICommonStructureQuery structureQuery = builder.Build();
@@ -174,9 +174,9 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
 
         // The ISdmxObjectRetrievalManager interface is still used externally, so need to keep converters to ICommonStructureQuery
 
-        private CommonStructureQueryCore.Builder CommonBuilder(IMaintainableRefObject maintainableReference, bool returnLatest, SdmxStructureType type, bool returnStable = false, StructureOutputFormatEnumType structureOutputFormat = StructureOutputFormatEnumType.SdmxV21StructureDocument)
+        private CommonStructureQueryCore.Builder CommonBuilder(IMaintainableRefObject maintainableReference, bool returnLatest, SdmxStructureType type, bool returnStable = false)
         {
-            var builder = CommonStructureQueryCore.Builder.NewQuery(CommonStructureQueryType.Other, StructureOutputFormat.GetFromEnum(structureOutputFormat));
+            var builder = CommonStructureQueryCore.Builder.NewQuery(CommonStructureQueryType.Other, StructureOutputFormat.GetFromEnum(HeaderUtil.StructureFormatFrom(HeaderScope.AcceptHeader)));
             builder.SetMaintainableTarget(type);
             if (maintainableReference.HasAgencyId())
             {
