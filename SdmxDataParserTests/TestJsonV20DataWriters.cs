@@ -1005,6 +1005,202 @@ namespace SdmxDataParserTests
                 {"data.structures[0].dimensions.observation[7].values[2].start", "2000-03-01T00:00:00"},
                 {"data.structures[0].dimensions.observation[7].values[1].name", "1999-M02"},
                 {"data.structures[0].measures.observation[1].id", "MEASURE_2"},
+             };
+            ValidateTokens(result, tokens);
+        }
+
+        [Test]
+        public void ShouldSupportArrayAttributesAtSeries()
+        {
+            var sdmxObjects = GetSdmxObjects(Path.Combine("tests", "v30", "SSTSCONS_PROD_M_TUTORIAL-3.0.0.xml"));
+
+            var objectRetrievalManager = new InMemoryRetrievalManager(sdmxObjects);
+            // ESTAT+SSTSCONS_PROD_M_TUTORIAL+3.0.0
+            var dataflow = objectRetrievalManager.GetMaintainableObject<IDataflowObject>(new MaintainableRefObjectImpl("ESTAT", "SSTSCONS_PROD_M_TUTORIAL", "3.0.0"));
+            var dsd = objectRetrievalManager.GetMaintainableObject<IDataStructureObject>(dataflow.DataStructureRef);
+
+            Assume.That(dataflow, Is.Not.Null);
+            Assume.That(dsd, Is.Not.Null);
+            // WRITE XML
+            string mode = "tests/Data/ShouldSupportArrayAttributesAtSeries-timeperiod.json";
+            var preferedLanguageTranslator = new BestMatchLanguageTranslator(
+                 new List<CultureInfo>() { CultureInfo.GetCultureInfo("it-IT"), CultureInfo.GetCultureInfo("fr"), CultureInfo.GetCultureInfo("en-US") },
+                 sdmxObjects,
+                 CultureInfo.GetCultureInfo("en"));
+
+            var dataType = DataType.GetFromEnum(DataEnumType.Json20);
+            var sdmxJsonFormat = new SdmxJsonDataFormat(
+                new InMemorySdmxSuperObjectRetrievalManager(new SuperObjectsBuilder(), sdmxObjects),
+                dataType,
+                preferedLanguageTranslator,
+                new InMemoryRetrievalManager(sdmxObjects)
+            );
+            var datasetHeaderBean = new DatasetHeaderCore("SOME_DATASET_ID", 
+                DatasetAction.GetFromEnum(DatasetActionEnumType.Information), 
+                new DatasetStructureReferenceCore(dsd.AsReference));
+
+            List<IComplexNodeValue> complexNodes1 = new List<IComplexNodeValue>();
+
+            ComplexNodeValue node1 = new ComplexNodeValue(typeof(string), "2.3", null);
+            ComplexNodeValue node11 = new ComplexNodeValue(typeof(string), "NaN", null);
+            complexNodes1.Add(node1);
+            complexNodes1.Add(node11);
+
+            List<IComplexNodeValue> complexNodes2 = new List<IComplexNodeValue>();
+
+            ComplexNodeValue node2 = new ComplexNodeValue(typeof(string), "30000", null);
+            ComplexNodeValue node22 = new ComplexNodeValue(typeof(string), "INF", null);
+            complexNodes2.Add(node2);
+            complexNodes2.Add(node22);
+
+            var obsKeyValue1 = new KeyValueImpl("MEASURE_1", complexNodes1);
+
+            var obsKeyValue2 = new KeyValueImpl("MEASURE_1", complexNodes2);
+
+            var obsConfValues = new List<IComplexNodeValue>();
+            obsConfValues.Add(new ComplexNodeValue(typeof(string), "N"));
+            obsConfValues.Add(new ComplexNodeValue(typeof(string), "C"));
+            obsConfValues.Add(new ComplexNodeValue(typeof(string), "R"));
+
+            var obsConfKeyValue = new KeyValueImpl("OBS_CONF", obsConfValues);
+            var dataWriterManager = new DataWriterManager(new SdmxJsonDataWriterFactory()
+            {
+                UseHierarchicalCodelists = false
+            });
+            using (Stream writer = File.Create(mode))
+            using (IDataWriterEngine dataWriter = dataWriterManager.GetDataWriterEngine(sdmxJsonFormat, writer))
+            {
+
+                var header = GetHeader(dsd);
+                dataWriter.WriteHeader(header);
+                dataWriter.StartDataset(dataflow, dsd, datasetHeaderBean);
+
+                dataWriter.StartGroup("Sibling");
+                dataWriter.WriteGroupKeyValue("REF_AREA","IT");
+                dataWriter.WriteGroupKeyValue("ADJUSTMENT","C");
+                dataWriter.WriteGroupKeyValue("STS_INDICATOR","TOVD");
+                dataWriter.WriteGroupKeyValue("STS_ACTIVITY","NS0040");
+                dataWriter.WriteGroupKeyValue("STS_INSTITUTION","1");
+                dataWriter.WriteGroupKeyValue("STS_BASE_YEAR","2000");
+                dataWriter.WriteAttributeValue("DECIMALS", "2");
+                dataWriter.WriteAttributeValue("TITLE_COMPL", "Elements of the full national etc.");
+                dataWriter.WriteAttributeValue("UNIT_MULT", "0");
+
+                dataWriter.StartGroup("Sibling");
+                dataWriter.WriteGroupKeyValue("REF_AREA","IT");
+                dataWriter.WriteGroupKeyValue("ADJUSTMENT","C");
+                dataWriter.WriteGroupKeyValue("STS_INDICATOR","TOVT");
+                dataWriter.WriteGroupKeyValue("STS_ACTIVITY","NS0040");
+                dataWriter.WriteGroupKeyValue("STS_INSTITUTION","1");
+                dataWriter.WriteGroupKeyValue("STS_BASE_YEAR","2000");
+                dataWriter.WriteAttributeValue("DECIMALS", "2");
+                dataWriter.WriteAttributeValue("TITLE_COMPL", "Elements of the full national etc.");
+                dataWriter.WriteAttributeValue("UNIT_MULT", "0");
+
+                dataWriter.StartGroup("Sibling");
+                dataWriter.WriteGroupKeyValue("REF_AREA","IT");
+                dataWriter.WriteGroupKeyValue("ADJUSTMENT","S");
+                dataWriter.WriteGroupKeyValue("STS_INDICATOR","PROD");
+                dataWriter.WriteGroupKeyValue("STS_ACTIVITY","NS0021");
+                dataWriter.WriteGroupKeyValue("STS_INSTITUTION","1");
+                dataWriter.WriteGroupKeyValue("STS_BASE_YEAR","2000");
+                dataWriter.WriteAttributeValue("DECIMALS", "2");
+                dataWriter.WriteAttributeValue("TITLE_COMPL", "Elements of the full national etc.");
+                dataWriter.WriteAttributeValue("UNIT_MULT", "0");
+
+                dataWriter.StartGroup("Sibling");
+                dataWriter.WriteGroupKeyValue("REF_AREA","IT");
+                dataWriter.WriteGroupKeyValue("ADJUSTMENT","W");
+                dataWriter.WriteGroupKeyValue("STS_INDICATOR","PROD");
+                dataWriter.WriteGroupKeyValue("STS_ACTIVITY","NS0020");
+                dataWriter.WriteGroupKeyValue("STS_INSTITUTION","1");
+                dataWriter.WriteGroupKeyValue("STS_BASE_YEAR","2000");
+                dataWriter.WriteAttributeValue("DECIMALS", "2");
+                dataWriter.WriteAttributeValue("TITLE_COMPL", "Elements of the full national etc.");
+                dataWriter.WriteAttributeValue("UNIT_MULT", "0");
+
+                dataWriter.StartGroup("Sibling");
+                dataWriter.WriteGroupKeyValue("REF_AREA","IT");
+                dataWriter.WriteGroupKeyValue("ADJUSTMENT","W");
+                dataWriter.WriteGroupKeyValue("STS_INDICATOR","TOVD");
+                dataWriter.WriteGroupKeyValue("STS_ACTIVITY","NS0050");
+                dataWriter.WriteGroupKeyValue("STS_INSTITUTION","1");
+                dataWriter.WriteGroupKeyValue("STS_BASE_YEAR","2000");
+                dataWriter.WriteAttributeValue("DECIMALS", "2");
+                dataWriter.WriteAttributeValue("TITLE_COMPL", "Elements of the full national etc.");
+                dataWriter.WriteAttributeValue("UNIT_MULT", "0");
+
+                dataWriter.StartGroup("Sibling");
+                dataWriter.WriteGroupKeyValue("REF_AREA","IT");
+                dataWriter.WriteGroupKeyValue("ADJUSTMENT","W");
+                dataWriter.WriteGroupKeyValue("STS_INDICATOR","TOVT");
+                dataWriter.WriteGroupKeyValue("STS_ACTIVITY","NS0030");
+                dataWriter.WriteGroupKeyValue("STS_INSTITUTION","1");
+                dataWriter.WriteGroupKeyValue("STS_BASE_YEAR","2000");
+                dataWriter.WriteAttributeValue("DECIMALS", "2");
+                dataWriter.WriteAttributeValue("TITLE_COMPL", "Elements of the full national etc.");
+                dataWriter.WriteAttributeValue("UNIT_MULT", "0");
+
+
+                dataWriter.StartSeries();
+                dataWriter.WriteSeriesKeyValue("FREQ", "M");
+                dataWriter.WriteSeriesKeyValue("REF_AREA", "IT");
+                dataWriter.WriteSeriesKeyValue("ADJUSTMENT", "C");
+                dataWriter.WriteSeriesKeyValue("STS_INDICATOR", "TOVD");
+                dataWriter.WriteSeriesKeyValue("STS_ACTIVITY", "NS0040");
+                dataWriter.WriteSeriesKeyValue("STS_INSTITUTION", "1");
+                dataWriter.WriteSeriesKeyValue("STS_BASE_YEAR", "2000");
+                dataWriter.WriteAttributeValue("AVAILABILITY", "A");
+                dataWriter.WriteAttributeValue("BREAKS", "BREAK_1");
+                dataWriter.WriteAttributeValue("COLLECTION", "A");
+                dataWriter.WriteAttributeValue("TIME_FORMAT", "P1M");
+                
+                dataWriter.WriteComplexAttributeValue(KeyValueImpl.BuildWithArray("UNIT_INDEX_BASE", "IT"));
+
+                dataWriter.WriteObservation("2005-01");
+                dataWriter.WriteMeasureValue("MEASURE1", "1.1");
+                dataWriter.WriteMeasureValue("MEASURE2", "2");
+                dataWriter.WriteComplexMeasureValue(KeyValueImpl.BuildWithArray("MEASURE_ARRAY", "1.1", "2"));
+                dataWriter.WriteAttributeValue("OBS_CONF", "F");
+                dataWriter.WriteComplexAttributeValue(KeyValueImpl.BuildWithArray("OBS_STATUS", "F", "H", "L"));
+
+                dataWriter.WriteObservation("2005-02");
+                dataWriter.WriteMeasureValue("MEASURE1", "2.2");
+                dataWriter.WriteMeasureValue("MEASURE2", "2");
+                dataWriter.WriteComplexMeasureValue(KeyValueImpl.BuildWithArray("MEASURE_ARRAY", "2.2", "2"));
+                dataWriter.WriteAttributeValue("OBS_CONF", "F");
+                dataWriter.WriteComplexAttributeValue(KeyValueImpl.BuildWithArray("OBS_STATUS", "F", "H", "L"));
+
+               
+            }
+
+            // READ & VERIFY JSON
+            JObject result = JObject.Parse(File.ReadAllText(mode), new JsonLoadSettings() { LineInfoHandling = LineInfoHandling.Ignore });
+            var tokens = new Dictionary<string, string>
+             {
+                {"data.dataSets[0].series.0:0:0:0:0:0:0.attributes[0]", "0"},
+                {"data.dataSets[0].series.0:0:0:0:0:0:0.attributes[1]", "0"},
+                {"data.dataSets[0].series.0:0:0:0:0:0:0.attributes[2]", "0"},
+                {"data.dataSets[0].series.0:0:0:0:0:0:0.attributes[3]", "0"},
+                {"data.dataSets[0].series.0:0:0:0:0:0:0.attributes[4][0]", "IT"},
+                {"data.dataSets[0].series.0:0:0:0:0:0:0.observations.0[0]", "1.1"},
+                {"data.dataSets[0].series.0:0:0:0:0:0:0.observations.0[1]", "2"},
+                {"data.dataSets[0].series.0:0:0:0:0:0:0.observations.0[2][0]", "1.1"},
+                {"data.dataSets[0].series.0:0:0:0:0:0:0.observations.0[2][1]", "2"},
+                {"data.dataSets[0].series.0:0:0:0:0:0:0.observations.0[3]", "0"},
+                {"data.dataSets[0].series.0:0:0:0:0:0:0.observations.0[4][0]", "F"},
+                {"data.structures[0].dimensions.series[1].id", "REF_AREA"},
+                {"data.structures[0].attributes.series[0].id", "AVAILABILITY"},
+                {"data.structures[0].attributes.series[1].id", "BREAKS"},
+                {"data.structures[0].attributes.series[2].id", "COLLECTION"},
+                {"data.structures[0].attributes.series[3].id", "TIME_FORMAT"},
+                {"data.structures[0].attributes.observation[0].id", "OBS_CONF"},
+                {"data.structures[0].attributes.observation[1].id", "OBS_STATUS"},
+                {"data.structures[0].dimensions.series[1].values[0].id", "IT"},
+                {"data.structures[0].dimensions.observation[0].id", "TIME_PERIOD"},
+                {"data.structures[0].dimensions.observation[0].values[0].name", "2005-01"},
+                {"data.structures[0].dimensions.observation[0].values[1].start", "2005-02-01T00:00:00"},
+                {"data.structures[0].measures.observation[1].id", "MEASURE2"},
 
              };
             ValidateTokens(result, tokens);

@@ -179,6 +179,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             return new KeyValueImpl(componentId, complexValues);
         }
 
+        /// <summary>
+        /// This is like <see cref="KeyValueImpl.BuildComplex(string, string[])"/> but unlike that method it will always consider 
+        /// it complex even if it has one code
+        /// </summary>
+        /// <param name="componentId">The component ID</param>
+        /// <param name="complexValues">The codes/uncoded valeues</param>
+        /// <returns></returns>
+        public static IKeyValue BuildWithArray(string componentId, params string[] complexValues)
+        {
+            List<IComplexNodeValue> complexNodeValues = new List<IComplexNodeValue>(complexValues.Select(c => new ComplexNodeValue(c)));
+            return new KeyValueImpl(componentId, complexNodeValues);
+        }
         public List<string> Values => new List<string>();
 
         public bool HasMultipleValues => false;
