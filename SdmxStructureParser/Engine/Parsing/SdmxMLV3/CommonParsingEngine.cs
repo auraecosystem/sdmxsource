@@ -49,6 +49,25 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
             return new Dictionary<string, XmlParsingConsumer<T>>();
         }
 
+        private static readonly Dictionary<string, Action<XmlReader, ITextFormatMutableObject>> textFormatAttributes = new Dictionary<string, Action<XmlReader, ITextFormatMutableObject>>(StringComparer.Ordinal) 
+        {
+            { "textType", (reader, obj) => ParseDataTypeAttributeValue(reader.Value).IfNotNull(v => obj.TextType = v) },
+            { "isSequence", (reader, obj) => ParseTertiaryBooleanAttributeValue(reader.Value).IfNotNull(v => obj.Sequence = v) },
+            { "interval", (reader, obj) => ParseDecimalAttributeValue(reader.Value).IfNotNull(v => obj.Interval = v) },
+            { "startValue", (reader, obj) => ParseDecimalAttributeValue(reader.Value).IfNotNull(v => obj.StartValue = v) },
+            { "endValue", (reader, obj) => ParseDecimalAttributeValue(reader.Value).IfNotNull(v => obj.EndValue = v) },
+            { "timeInterval", (reader, obj) => ParseStringAttributeValue(reader.Value).IfNotNull(v => obj.TimeInterval = v) },
+            { "startTime", (reader, obj) => ParseStandardTimePeriodTypeAttributeValue(reader.Value).IfNotNull(v => obj.StartTime = v) },
+            { "endTime", (reader, obj) => ParseStandardTimePeriodTypeAttributeValue(reader.Value).IfNotNull(v => obj.EndTime = v) },
+            { "minLength", (reader, obj) => ParsePositiveIntegerAttributeValue(reader.Value).IfNotNull(v => obj.MinLength = v) },
+            { "maxLength", (reader, obj) => ParsePositiveIntegerAttributeValue(reader.Value).IfNotNull(v => obj.MaxLength = v) },
+            { "minValue", (reader, obj) => ParseDecimalAttributeValue(reader.Value).IfNotNull(v => obj.MinValue = v) },
+            { "maxValue", (reader, obj) => ParseDecimalAttributeValue(reader.Value).IfNotNull(v => obj.MaxValue = v) },
+            { "decimals", (reader, obj) => ParsePositiveIntegerAttributeValue(reader.Value).IfNotNull(v => obj.Decimals = v) },
+            { "pattern", (reader, obj) => ParseStringAttributeValue(reader.Value).IfNotNull(v => obj.Pattern = v) },
+            { "isMultiLingual", (reader, obj) => ParseTertiaryBooleanAttributeValue(reader.Value).IfNotNull(v => obj.Multilingual = v) }
+        };
+
         /// <summary>
         /// Get the string value of an element.
         /// Is meant to be used instead of <see cref="XmlReader.ReadElementContentAsString()"/>
@@ -156,6 +175,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
         protected T ParseAttributeValue<T>(XmlReader reader, string attributeName, Predicate<string> attributeValidator, Func<string, T> valueConverter)
         {
             string value = reader.GetAttribute(attributeName);
+            return ParseAttributeValue(attributeValidator, valueConverter, value);
+        }
+
+        private static T ParseAttributeValue<T>(Predicate<string> attributeValidator, Func<string, T> valueConverter, string value)
+        {
             if (value != null && attributeValidator.Invoke(value))
             {
                 return valueConverter.Invoke(value);
@@ -163,6 +187,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
 
             return default;
         }
+
 
         protected IRepresentationMutableObject ParseRepresentation(XmlReader reader, string endTag)
         {
@@ -201,22 +226,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
         {
             ITextFormatMutableObject obj = new TextFormatMutableCore();
 
-            ParseDataTypeAttributeValue(reader, "textType").IfNotNull(v => obj.TextType = v);
-            ParseTertiaryBooleanAttributeValue(reader, "isSequence").IfNotNull(v => obj.Sequence = v);
-            ParseDecimalAttributeValue(reader, "interval").IfNotNull(v => obj.Interval = v);
-            ParseDecimalAttributeValue(reader, "startValue").IfNotNull(v => obj.StartValue = v);
-            ParseDecimalAttributeValue(reader, "endValue").IfNotNull(v => obj.EndValue = v);
-            ParseStringAttributeValue(reader, "timeInterval").IfNotNull(v => obj.TimeInterval = v);
-            ParseStandardTimePeriodTypeAttributeValue(reader, "startTime").IfNotNull(v => obj.StartTime = v);
-            ParseStandardTimePeriodTypeAttributeValue(reader, "endTime").IfNotNull(v => obj.EndTime = v);
-            ParsePositiveIntegerAttributeValue(reader, "minLength").IfNotNull(v => obj.MinLength = v);
-            ParsePositiveIntegerAttributeValue(reader, "maxLength").IfNotNull(v => obj.MaxLength = v);
-            ParseDecimalAttributeValue(reader, "minValue").IfNotNull(v => obj.MinValue = v);
-            ParseDecimalAttributeValue(reader, "maxValue").IfNotNull(v => obj.MaxValue = v);
-            ParsePositiveIntegerAttributeValue(reader, "decimals").IfNotNull(v => obj.Decimals = v);
-            ParseStringAttributeValue(reader, "pattern").IfNotNull(v => obj.Pattern = v);
-            ParseTertiaryBooleanAttributeValue(reader, "isMultiLingual").IfNotNull(v => obj.Multilingual = v);
-
+            if (reader.HasAttributes)  
+            {
+                for (int i = 0; i < reader.AttributeCount; i++) 
+                {
+                   reader.MoveToAttribute(i);
+                   // ignore default value because we don't want the defaults from the schema
+                   if (!reader.IsDefault && textFormatAttributes.TryGetValue(reader.Name, out var action)) 
+                   {
+                        action(reader, obj);
+                   }
+                }
+                // move back to element TextFormat
+                reader.MoveToElement();
+            }
+            
             ParseNext(reader, obj, this.ParseSentinel, endTag);
 
             return obj;
@@ -226,7 +250,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
         {
             return ParseAttributeValue(reader, attributeName,v =>  ObjectUtil.ValidString(v), s => s);
         }
-
+        private static string ParseStringAttributeValue(string value)
+        {
+            return ParseAttributeValue(v =>  ObjectUtil.ValidString(v), s => s, value);
+        }
         protected int? ParseIntAttributeValue(XmlReader reader, string attributeName)
         {
             return ParseAttributeValue(reader, attributeName, ObjectUtil.ValidInt, v => v.ParseToNullableStruct(int.Parse));
@@ -236,23 +263,40 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
         {
             return ParseAttributeValue(reader, attributeName, ObjectUtil.ValidInt, v => v.ParseToNullableStruct(long.Parse));
         }
-
+        private static long? ParsePositiveIntegerAttributeValue(string value)
+        {
+            return ParseAttributeValue(ObjectUtil.ValidInt, v => v.ParseToNullableStruct(long.Parse), value);
+        }
         protected decimal? ParseDecimalAttributeValue(XmlReader reader, string attributeName)
         {
             return ParseAttributeValue(reader, attributeName, ObjectUtil.ValidDecimal, v => v.ParseToNullableStruct(decimal.Parse));
         }
+        private static decimal? ParseDecimalAttributeValue(string value)
+        {
+            return ParseAttributeValue(ObjectUtil.ValidDecimal, v => v.ParseToNullableStruct(decimal.Parse), value);
+        }
+
 
         protected ISdmxDate ParseStandardTimePeriodTypeAttributeValue(XmlReader reader, string attributeName)
         {
             // validation should catch any errors
             return ParseAttributeValue(reader, attributeName, v => ObjectUtil.ValidString(v), v => new SdmxDateCore(v));
         }
+        private static ISdmxDate ParseStandardTimePeriodTypeAttributeValue(string value)
+        {
+            // validation should catch any errors
+            return ParseAttributeValue(v => ObjectUtil.ValidString(v), v => new SdmxDateCore(v), value);
+        }
+
 
         protected TertiaryBool ParseTertiaryBooleanAttributeValue(XmlReader reader, string attributeName)
         {
             return ParseAttributeValue(reader, attributeName, BooleanConverter.IsBoolean, b => TertiaryBool.ParseBoolean(XmlConvert.ToBoolean(b)));
         }
-
+        private static TertiaryBool ParseTertiaryBooleanAttributeValue(string value)
+        {
+            return ParseAttributeValue(BooleanConverter.IsBoolean, b => TertiaryBool.ParseBoolean(XmlConvert.ToBoolean(b)), value);
+        }
         protected bool? ParseBooleanAttributeValue(XmlReader reader, string attributeName)
         {
             return ParseAttributeValue(reader, attributeName, BooleanConverter.IsBoolean, XmlConvert.ToBoolean);
@@ -262,7 +306,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
         {
             return ParseAttributeValue(reader, attributeName, v => ObjectUtil.ValidString(v), TextTypeBuilderv3.Build);
         }
-
+        private static TextType ParseDataTypeAttributeValue(string value)
+        {
+            return ParseAttributeValue(v => ObjectUtil.ValidString(v), TextTypeBuilderv3.Build, value);
+        }
         protected CascadeSelection? ParseCascadeSelectionAttributeValue(XmlReader reader, string attributeName)
         {
             return ParseAttributeValue(reader, attributeName, v => ObjectUtil.ValidString(v), TextTypeBuilderv3.BuildCascadeSelection);

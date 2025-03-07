@@ -32,6 +32,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
+using log4net;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
@@ -53,6 +54,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport.v200;
 
 internal class SpecificDataSetStateIndex
 {
+    private static readonly ILog _log = LogManager.GetLogger(typeof(SpecificDataSetStateIndex));
     private readonly ISdmxObjectRetrievalManager _objectRetrievalManager;
     private readonly string _dimensionAtObservation;
     private readonly bool _isFlat;
@@ -145,7 +147,20 @@ internal class SpecificDataSetStateIndex
     /// </returns>
     public IList<string> GetReportedValues(string componentId)
     {
-        return this._codesForComponentMap[componentId];
+        if (_codesForComponentMap.TryGetValue(componentId, out var values)) 
+        {
+            return values;
+        }
+        if (_complexComponents.Contains(componentId)) 
+        {
+            _log.WarnFormat("No reported values found for complex component '{0}'. Probably wrong method used to write the value.", componentId);
+        }
+        else 
+        {
+            _log.WarnFormat("No reported values found for non-complex component '{0}'. Possibly bug.", componentId);
+        }
+        
+        return [];
     }
 
     /// <summary>
