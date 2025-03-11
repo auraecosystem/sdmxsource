@@ -711,7 +711,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                     return true;
                 }
 
-                if (attribute.Representation.TextFormat?.TextType.EnumType == TextEnumType.Xhtml)
+                if (attribute.Representation.TextFormat?.TextType?.EnumType == TextEnumType.Xhtml)
                 {
                     return true;
                 }
