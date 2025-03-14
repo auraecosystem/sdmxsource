@@ -709,7 +709,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
             WriteIMaintainableObject(metadataflow);
 
-            if (metadataflow.IsExternalReference != null && !metadataflow.IsExternalReference.IsTrue && metadataflow.MetadataStructureRef != null)
+            if ((metadataflow.IsExternalReference == null || !metadataflow.IsExternalReference.IsTrue) && metadataflow.MetadataStructureRef != null)
             {
                 // the metadatastructure reference field must not be null only when the maintainable object is not an external reference
                 _jsonGenerator.WriteStringField("structure", metadataflow.MetadataStructureRef.TargetUrn.ToString());
