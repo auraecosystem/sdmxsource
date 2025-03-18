@@ -21,19 +21,19 @@ namespace Org.Sdmxsource.Util.Extensions
             if (HeaderScope.IfModifiedSince.HasValue)
             {
                 bool isModified = false;
-
+                
                 foreach (var obj in objects)
                 {
                     if (obj.LastModified.HasValue && obj.LastModified.Value > HeaderScope.IfModifiedSince)
                     {
-                        isModified = true;
+                        isModified = true;                        
                         break;
                     }
                 }
 
                 if (!isModified)
                 {
-                    throw new SdmxNotModifiedException();
+                    throw new SdmxNotModifiedException($"The requested data have not been modified", HeaderScope.DataLastUpdate);
                 }
             }
         }

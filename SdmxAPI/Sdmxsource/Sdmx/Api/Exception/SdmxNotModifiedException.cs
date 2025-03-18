@@ -75,6 +75,22 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <summary>
         ///     Initializes a new instance of the <see cref="T:Org.Sdmxsource.Sdmx.Api.Exception.SdmxNotModifiedException" />
         ///     class.
+        ///     Creates Exception from an error Message and initializes the property LastModified 
+        /// </summary>
+        /// <param name="errorMessage">
+        ///     The error message
+        /// </param>
+        /// <param name="lastModified"></param>
+        public SdmxNotModifiedException(string errorMessage, DateTime lastModified)
+            : base(errorMessage, _sdmxErrorCode)
+        {
+            LastModified = lastModified.ToString("yyyy-MM-dd");
+        }
+
+        /// <inheritdoc />
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="T:Org.Sdmxsource.Sdmx.Api.Exception.SdmxNotModifiedException" />
+        ///     class.
         ///     If the <paramref name="innerException" /> is a SdmxException - then the
         ///     error code will be used, if it is not, then InternalServerError will be used
         /// </summary>
@@ -114,5 +130,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
             : base(info, context)
         {
         }
+
+        /// <summary>
+        ///  Gets the LastModified date as a string with format "yyyy-MM-dd"
+        /// </summary>
+        public string LastModified { get; }
     }
 }
