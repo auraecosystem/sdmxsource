@@ -32,8 +32,14 @@ namespace SdmxCoreTests.TestInstances
     using System;
     using System.Numerics;
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
+
+    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+
     using SdmxCoreTests.TestInstances.io.sdmx.im.util.model;
 
     public static class TestMSDInstances
@@ -66,7 +72,7 @@ namespace SdmxCoreTests.TestInstances
             tf.TextType = TextType.GetFromEnum(TextEnumType.Integer);
             tf.MaxLength = 10;
             tf.MinLength = 5;
-            msd = TestMSDUtil.AddAttributes(msd.MutableInstance, 0, 1, false, tf, "CONTACT.PHONE");
+            msd = TestMSDUtil.AddAttributes(msd.MutableInstance, -1, 1, false, tf, "CONTACT.PHONE");
             return msd;
         }
 
@@ -106,6 +112,60 @@ namespace SdmxCoreTests.TestInstances
 
             return msd;
         }
+
+        internal static IMetadataStructureDefinitionObject GetImportOccurs()
+        {
+            var mutable = new MetadataStructureDefinitionMutableCore();
+            mutable.Id = "MSD";
+            mutable.AgencyId = "SDMX";
+            mutable.Version = "1.0.0-draft";
+            mutable.AddName("en", "MSD 3.0 sampleaaaaaaa");
+
+            var contact = new MetadataAttributeMutableCore();
+            contact.Presentational = TertiaryBool.ParseBoolean(true);
+            contact.Id = "CONTACT";
+            contact.MaxOccurs = 1; // workaround
+            contact.ConceptRef = new StructureReferenceImpl("urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:SDMX_CDC(2.2).CONTACT");
+
+            // add root metadata attribute
+            mutable.AddMetadataAttributes(contact);
+
+            var contact_name = new MetadataAttributeMutableCore();
+            contact_name.Id = "CONTACT_NAME";
+            contact_name.MinOccurs = 1;
+            contact_name.MaxOccurs = 1;
+            contact_name.ConceptRef = new StructureReferenceImpl("urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:SDMX_CDC(2.2).CONTACT_NAME");
+            contact_name.Representation = new RepresentationMutableCore();
+            contact_name.Representation.TextFormat = new TextFormatMutableCore();
+            contact_name.Representation.TextFormat.TextType = TextType.GetFromEnum(TextEnumType.String);
+
+            // add contact_name to contact
+            contact.AddMetadataAttributes(contact_name);
+
+            var address = new MetadataAttributeMutableCore();
+            address.Presentational = TertiaryBool.ParseBoolean(true);
+            address.Id = "ADDRESS";
+            address.MaxOccurs = 3;
+            address.MinOccurs = 1;
+            address.ConceptRef = new StructureReferenceImpl("urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:SDMX_CDC(2.2).ADDRESS");
+
+            contact.AddMetadataAttributes(address);
+
+            var house_number = new MetadataAttributeMutableCore();
+            house_number.Id = "HOUSE_NUMBER";
+            house_number.MinOccurs = 1;
+            house_number.MaxOccurs = 1;
+            house_number.Representation = new RepresentationMutableCore();
+            house_number.Representation.TextFormat = new TextFormatMutableCore();
+            house_number.Representation.TextFormat.TextType = TextType.GetFromEnum(TextEnumType.Integer);
+            house_number.ConceptRef = new StructureReferenceImpl("urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:SDMX_CDC(2.2).HOUSE_NUMBER");
+
+            address.AddMetadataAttributes(house_number);
+
+            return mutable.ImmutableInstance;
+
+        }
+
     }
 
 }

@@ -84,24 +84,34 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Metadata
                 {
                     attributes["isPresentational"] = "true";
                 }
-                attributes["maxOccurs"] = "unbounded";
 
-                var representation = metadataAttribute.Representation;
-                if (representation != null)
+                //SDMXCORE CHANGE we get the min/max occurs from the metadataAttribute not the representation
+                // Metadata attribute min/max occurs are **not** related to the representation min/max occurs
+                // see https://github.com/sdmx-twg/sdmx-ml/blob/v3.0.0/schemas/SDMXStructureMetadataStructure.xsd#L128
+
+                if (metadataAttribute.MinOccurs != null && metadataAttribute.MinOccurs >= 0)
                 {
-                    if (representation.MinOccurs != null && representation.MinOccurs >= 0)
-                    {
-                        attributes["minOccurs"] = metadataAttribute.MinOccurs.ToString();
-                    }
-                    var maxOccurs = representation.MaxOccurs;
-                    if (maxOccurs != null && maxOccurs.Occurrences >= 1 && maxOccurs.Occurrences < int.MaxValue)
-                    {
-                        attributes["maxOccurs"] = metadataAttribute.MaxOccurs.ToString();
-                    }
+                    attributes["minOccurs"] = metadataAttribute.MinOccurs.ToString();
                 }
+
+                // TODO maxOccur1s has 3 states the Integer cannot hold them
+                // 1. Not set ( assumed to be 1)
+                // 2. A non negative integer >= 1
+                // 3. unbounded represented currently as null
+                var maxOccurs = metadataAttribute.MaxOccurs;
+                if (maxOccurs != null && maxOccurs >= 1 && maxOccurs < int.MaxValue)
+                {
+                    attributes["maxOccurs"] = metadataAttribute.MaxOccurs.ToString();
+                }
+                else
+                {
+                    attributes["maxOccurs"] = "unbounded";
+                }
+                
                 writer.WriteAttributes(attributes);
                 StaxAnnotableWriterUtilV3.WriteObject(metadataAttribute, writer);
                 StaxRefUtilV3.WriteReference(metadataAttribute.ConceptRef, writer, "ConceptIdentity");
+                var representation = metadataAttribute.Representation;
                 if (representation != null)
                 {
                     if (representation.TextFormat != null || representation.Representation != null)

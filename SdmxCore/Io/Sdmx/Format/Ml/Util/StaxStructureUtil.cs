@@ -35,6 +35,8 @@ namespace Io.Sdmx.Format.Ml.Util
     using Org.Sdmxsource.Util;
     using System;
     using Org.Sdmxsource.Sdmx.Util.Date;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
 
     public class StaxStructureUtil
     {
@@ -108,7 +110,41 @@ namespace Io.Sdmx.Format.Ml.Util
             }
             return null;
         }
-
+        /// <summary>
+        /// Gets the max occurrence for metadata attributes
+        /// </summary>
+        /// <param name="attributes">the xml attributes</param>
+        /// <param name="attributeId">the xml attribute id (maxOccurs)</param>
+        /// <param name="isMandatory">if it is mandatory (false)</param>
+        /// <returns>an integer or null for unbounded ( TODO change this)</returns>
+        public static int? getMaxOccursAsInteger(IDictionary<string, string> attributes, string attributeId, bool isMandatory)
+        {
+            string asString = GetAttribute(attributes, attributeId, isMandatory);
+            if (asString != null)
+            {
+                if (asString.Equals("unbounded"))
+                {
+                    return null;
+                }
+                return int.Parse(asString);
+            }
+            // max occurs default is 1
+            return 1;
+        }
+        public static IOccurenceObject getMaxOccursAsOccurence(IDictionary<string, string> attributes, string attributeId, bool isMandatory)
+        {
+            string asString = GetAttribute(attributes, attributeId, isMandatory);
+            if (asString != null)
+            {
+                if (asString.Equals("unbounded"))
+                {
+                    return UnboundedOccurenceObjectCore.Instance;
+                }
+                return new FiniteOccurenceObjectCore(int.Parse(asString));
+            }
+            // not present
+            return null;
+        }
         public static decimal? GetAttributeAsBigDecimal(IDictionary<string, string> attributes, string attributeId, bool isMandatory)
         {
             string asString = GetAttribute(attributes, attributeId, isMandatory);

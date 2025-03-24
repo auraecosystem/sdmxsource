@@ -381,6 +381,9 @@
     <None Update="Resources\Engine\Structure\3.0.0\AgencyScheme\TestContactInAgencyScheme.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="Resources\Engine\Structure\3.0.0\MetadataStructure\TestMsdImportOccurs.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
 
   <ItemGroup>
