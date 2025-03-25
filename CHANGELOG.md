@@ -1,5 +1,25 @@
 # Changelog
 
+## sdmxsource.net v8.19.7 (2025-03-25)
+
+### Details v8.19.7
+
+1. Fix bug not getting the correct content constraints for data query filterting when dataflow version was not provideded
+
+### Tickets v8.19.7
+
+The following bug have been corrected:
+
+- SDMXRI-2649: Wrong Allowed CC version used in data extractions when the DF version is omitted
+
+## sdmxsource.net v8.19.6 (2024-10-02)
+
+### Tickets v8.19.6
+
+The following new features added:
+
+- SDMXRI-2498: Update requests with range header over a limit
+
 ## sdmxsource.net v8.19.5 (2024-09-05)
 
 ### Details v8.19.5
