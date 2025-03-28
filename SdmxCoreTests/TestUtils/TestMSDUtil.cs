@@ -56,7 +56,7 @@ namespace SdmxCoreTests.TestInstances
             {
                 var mutable = new MetadataStructureDefinitionMutableCore();
                 TestMaintainableUtil.SetMaintainableProperties(mutable, "ACY", "MSD", "1.0.0");
-                AddAttributes(mutable, 0, 1, coded, new TextFormatMutableCore(), attributes);
+                AddAttributes(mutable, -1, 1, coded, new TextFormatMutableCore(), attributes);
                 return mutable.ImmutableInstance;
             }
 
@@ -70,12 +70,12 @@ namespace SdmxCoreTests.TestInstances
                 {
                     attributeIds[i] = "MA" + i;
                 }
-                return AddAttributes(mutable, 0, 1, true, new TextFormatMutableCore(), attributeIds);
+                return AddAttributes(mutable, -1, 1, true, new TextFormatMutableCore(), attributeIds);
             }
 
             public static IMetadataStructureDefinitionObject AddAttributes(IMetadataStructureDefinitionObject msd, bool coded, params string[] attributeId)
             {
-                return AddAttributes(msd.MutableInstance, 0, 1, coded, new TextFormatMutableCore(), attributeId);
+                return AddAttributes(msd.MutableInstance, -1, 1, coded, new TextFormatMutableCore(), attributeId);
             }
 
             public static IMetadataStructureDefinitionObject AddAttributes(IMetadataStructureDefinitionMutableObject mutable,
@@ -112,10 +112,12 @@ namespace SdmxCoreTests.TestInstances
                         if (minOccurs < 0 && maxOccurs < 0)
                         {
                             attMutable.Presentational = TertiaryBool.ParseBoolean(true);
+                            attMutable.MaxOccurs = 1; // null means unbounded but the default is 1.
                         }
                         else
                         {
-                            attMutable.MinOccurs = minOccurs == 0 ? null : minOccurs;
+                            // note the default is 1
+                            attMutable.MinOccurs = minOccurs == -1 ? null : minOccurs;
                             attMutable.MaxOccurs = maxOccurs;
                         }
                         l.Add(attMutable);

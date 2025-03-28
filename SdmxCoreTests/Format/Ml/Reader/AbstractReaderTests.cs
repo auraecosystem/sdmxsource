@@ -75,7 +75,7 @@ namespace SdmxCoreTests.Format.Ml.Reader
                 { 
                     Console.WriteLine(diff.ToString()); 
                 }
-                Assert.IsTrue(result);
+                Assert.IsTrue(result, string.Join("\n", report.GetDifferences().Select(s => s.ToString())));
 
             }
         }

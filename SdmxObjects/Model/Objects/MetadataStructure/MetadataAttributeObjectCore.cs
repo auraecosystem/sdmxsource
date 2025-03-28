@@ -156,6 +156,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                     this._maxOccurs = null; // unbounded 
                 }
             }
+            else
+            {
+                // default value and null currently means unbounded
+                this._maxOccurs = 1; 
+            }
 
             if (metadataAttribute.isPresentational)
             {

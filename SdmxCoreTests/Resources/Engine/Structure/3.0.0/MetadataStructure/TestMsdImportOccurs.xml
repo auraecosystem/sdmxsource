@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mes:Structure xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xml="http://www.w3.org/XML/1998/namespace" xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message" xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/common">
+	<mes:Header>
+		<mes:ID>IREF773427</mes:ID>
+		<mes:Test>false</mes:Test>
+		<mes:Prepared>2024-06-20T09:55:49Z</mes:Prepared>
+		<mes:Sender id="ZZZ"/>
+		<mes:Receiver id="not_supplied"/>
+	</mes:Header>
+	<mes:Structures>
+		<str:MetadataStructures>
+			<str:MetadataStructure agencyID="SDMX" id="MSD" version="1.0.0-draft" isExternalReference="false" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataStructure=SDMX:MSD(1.0.0-draft)" >
+			  <com:Name xml:lang="en">MSD 3.0 sampleaaaaaaa</com:Name>
+			  <str:MetadataStructureComponents>
+				<str:MetadataAttributeList>
+				  <str:MetadataAttribute id="CONTACT" maxOccurs="1" isPresentational="true" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=SDMX:MSD(1.0.0-draft).CONTACT">
+					<str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:SDMX_CDC(2.2).CONTACT</str:ConceptIdentity>
+					<str:MetadataAttribute id="CONTACT_NAME" minOccurs="1" maxOccurs="1" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=SDMX:MSD(1.0.0-draft).CONTACT.CONTACT_NAME">
+					  <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:SDMX_CDC(2.2).CONTACT_NAME</str:ConceptIdentity>
+					  <str:LocalRepresentation>
+						<str:TextFormat textType="String"/>
+					  </str:LocalRepresentation>
+					</str:MetadataAttribute>
+					<str:MetadataAttribute id="ADDRESS" minOccurs="1" maxOccurs="3"
+										   isPresentational="true" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=SDMX:MSD(1.0.0-draft).CONTACT.ADDRESS">
+					  <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:SDMX_CDC(2.2).ADDRESS</str:ConceptIdentity>
+					  <str:MetadataAttribute id="HOUSE_NUMBER" minOccurs="1"
+											 maxOccurs="1" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=SDMX:MSD(1.0.0-draft).CONTACT.ADDRESS.HOUSE_NUMBER">
+						<str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:SDMX_CDC(2.2).HOUSE_NUMBER</str:ConceptIdentity>
+						<str:LocalRepresentation>
+						  <str:TextFormat textType="Integer"/>
+						</str:LocalRepresentation>
+					  </str:MetadataAttribute>
+					</str:MetadataAttribute>
+				  </str:MetadataAttribute>
+				</str:MetadataAttributeList>
+			  </str:MetadataStructureComponents>
+			</str:MetadataStructure>
+		</str:MetadataStructures>
+	</mes:Structures>
+</mes:Structure>

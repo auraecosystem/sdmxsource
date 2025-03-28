@@ -49,7 +49,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util
             string exitNode = reader.ElementName;
             IDictionary<string, string> attributes = reader.GetAttributes();
             int? minOccurs = StaxStructureUtil.GetAttributeAsInteger(attributes, "minOccurs", false);
-            int? maxOccurs = StaxStructureUtil.GetAttributeAsInteger(attributes, "maxOccurs", false);
+            var maxOccurs = StaxStructureUtil.getMaxOccursAsOccurence(attributes, "maxOccurs", false);
             if (minOccurs != null)
             {
                 bean.MinOccurs = minOccurs.Value;
@@ -57,8 +57,9 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util
             if (maxOccurs != null)
             {
                 // NOTE SDMXSOURCE_SDMXCORE CHANGE
-                bean.MaxOccurs = new FiniteOccurenceObjectCore(maxOccurs.Value);
+                bean.MaxOccurs = maxOccurs;
             }
+            
             while (reader.MoveNextNode())
             {
                 string nodeName = reader.ElementName;

@@ -154,7 +154,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Metadata
             IDictionary<string, string> attributes = reader.GetAttributes();
 
             returnBean.MinOccurs = StaxStructureUtil.GetAttributeAsInteger(attributes, "minOccurs", false);
-            returnBean.MaxOccurs = StaxStructureUtil.GetAttributeAsInteger(attributes, "maxOccurs", false);
+            returnBean.MaxOccurs = StaxStructureUtil.getMaxOccursAsInteger(attributes, "maxOccurs", false);
             returnBean.Presentational = StaxStructureUtil.GetAttributeAsTertiaryBoolean(attributes, "isPresentational", false);
             StaxIdentifiableUtilV3.ProcessObject(returnBean, reader);
 
