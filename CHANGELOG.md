@@ -1,5 +1,21 @@
 # Changelog
 
+## sdmxsource.net v10.5.0 (2025-04-08)
+
+### Tickets v10.5.0
+
+- SDMXRI-2240: SDMXRI.NET retrieve/persist Metadataflow
+- SDMXRI-2510: MAWS.NET : Support 2 URL for NSIWS for data and structure
+- SDMXRI-2625: SDMXRI minor issues found in v10.4.0-(2025-02-27)
+- SDMXRI-2616: Fix detail=referencepartial
+
+### Details v10.5.0
+
+1. Fixed c parameter query bug
+1. Added structures to the export(Msd,Metadataflow,StructureMap)
+1. Backend support 2 URL for NSIWS for data and structure
+1. Fixed bug that threw Exception for query with parameter `referencepartial`
+
 ## sdmxsource.net v10.4.0 (2025-02-27)
 
 ### Tickets v10.4.0
