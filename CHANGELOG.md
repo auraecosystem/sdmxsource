@@ -4,18 +4,20 @@
 
 ### Tickets v10.5.0
 
-- SDMXRI-2240: SDMXRI.NET retrieve/persist Metadataflow
+- SDMXRI-2617: Fix data queries with attributes=msd measures=none
 - SDMXRI-2510: MAWS.NET : Support 2 URL for NSIWS for data and structure
+- SDMXRI-2240: SDMXRI.NET retrieve/persist Metadataflow
 - SDMXRI-2625: SDMXRI minor issues found in v10.4.0-(2025-02-27)
-- SDMXRI-2616: Fix detail=referencepartial
+- SDMXRI-2649: Wrong Allowed CC version used in data extractions when the DF version is omitted
+- SDMXRI-2633: Update the documentation of SDMXSource .NET
 
 ### Details v10.5.0
 
-1. Fixed c parameter query bug
-1. Added structures to the export(Msd,Metadataflow,StructureMap)
+1. Fixed bug where non final structure(dataflow:ESTAT:SSTSCONS_PROD_M:2.4.3-draft) would show as final in data responses
 1. Backend support 2 URL for NSIWS for data and structure
-1. Fixed bug that threw Exception for query with parameter `referencepartial`
-
+1. Update and improve documentation(it has been moved to .md format)
+1. Handle better values when importing and parsing structure files
+ 
 ## sdmxsource.net v10.4.0 (2025-02-27)
 
 ### Tickets v10.4.0
