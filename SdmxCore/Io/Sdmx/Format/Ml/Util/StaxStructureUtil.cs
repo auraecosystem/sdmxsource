@@ -295,7 +295,7 @@ namespace Io.Sdmx.Format.Ml.Util
 
         public static string GetLangLocale(IStaxReader staxReader)
         {
-            string lang = staxReader.GetAttributes()["lang"];
+            string lang = staxReader.GetAttributes().ContainsKey("lang") ? staxReader.GetAttributes()["lang"] : null;
             if (!ObjectUtil.ValidString(lang))
             {
                 lang = "en";

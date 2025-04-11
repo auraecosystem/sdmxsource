@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mes:GenericMetadata xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xml="http://www.w3.org/XML/1998/namespace" xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message" xmlns:generic="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/metadata/generic" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/common">
+    <mes:Header>
+        <mes:ID>IREF642501</mes:ID>
+        <mes:Test>false</mes:Test>
+        <mes:Prepared>2025-03-12T07:24:18Z</mes:Prepared>
+        <mes:Sender id="ZZZ"/>
+        <mes:Structure structureID="DMBB_SIMS_A_1_0">
+            <com:StructureUsage>urn:sdmx:org.sdmx.infomodel.metadatastructure.Metadataflow=ESTAT:DMBB_SIMS_A(1.0)</com:StructureUsage>
+        </mes:Structure>
+    </mes:Header>
+    <mes:MetadataSet agencyID="ESTAT" id="SIMS_MSD" version="1.0">
+        <com:Annotations>
+            <com:Annotation>
+                <com:AnnotationTitle>Eurostat Website</com:AnnotationTitle>
+                <com:AnnotationType>URL</com:AnnotationType>
+                <com:AnnotationURL>https://ec.europa.eu/eurostat/web/main/home</com:AnnotationURL>
+            </com:Annotation>
+            <com:Annotation>
+                <com:AnnotationTitle>Annex 2</com:AnnotationTitle>
+                <com:AnnotationType>FILE</com:AnnotationType>
+                <com:AnnotationText xml:lang="en">Annexes/DMBB_SIMS_A_DE_2023_0000_an_1.docx</com:AnnotationText>
+            </com:Annotation>
+            <com:Annotation>
+                <com:AnnotationTitle>Eurostat Website</com:AnnotationTitle>
+                <com:AnnotationType>URL</com:AnnotationType>
+                <com:AnnotationURL>https://ec.europa.eu/eurostat/web/main/home</com:AnnotationURL>
+            </com:Annotation>
+            <com:Annotation>
+                <com:AnnotationTitle>Annex 2</com:AnnotationTitle>
+                <com:AnnotationType>FILE</com:AnnotationType>
+                <com:AnnotationText xml:lang="en">Annexes/DMBB_SIMS_A_DE_2023_0000_an_2.docx</com:AnnotationText>
+            </com:Annotation>
+            <com:Annotation>
+                <com:AnnotationType>FOR_PUBLICATION</com:AnnotationType>
+                <com:AnnotationText xml:lang="en">YES</com:AnnotationText>
+            </com:Annotation>
+        </com:Annotations>
+        <com:Name xml:lang="en">ZZZ</com:Name>
+        <generic:Metadataflow>urn:sdmx:org.sdmx.infomodel.metadatastructure.Metadataflow=ESTAT:DMBB_SIMS_A(1.0)</generic:Metadataflow>
+        <generic:Target>urn:sdmx:org.sdmx.infomodel.datastructure.TimeDimension=ESTAT:SIMS_MSD(1.0).TIME_PERIOD</generic:Target>
+        <generic:Target>urn:sdmx:org.sdmx.infomodel.base.DataProvider=ESTAT:DATA_PROVIDERS(1.0).DE1</generic:Target>
+        <generic:Target>urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=ESTAT:*(*)</generic:Target>
+        <generic:Attribute id="CONTACT">
+            <generic:Value>&amp;lt;p&amp;gt;Filled[CONTACT]&amp;lt;/p&amp;gt;</generic:Value>
+            <generic:Attribute id="CONTACT_ORGANISATION">
+                <com:Annotations>
+                    <com:Annotation>
+                        <com:AnnotationType>RESTRICTED_FOR_PUBLICATION</com:AnnotationType>
+                        <com:AnnotationText xml:lang="en">YES</com:AnnotationText>
+                    </com:Annotation>
+                </com:Annotations>
+                <generic:Value>&amp;lt;p&amp;gt;&amp;lt;img src="Images/DMBB_SIMS_A_DE_2023_0000_img1.png" alt="" name="DMBB_SIMS_A_DE_2023_0000_img1.png" /&amp;gt;&amp;lt;/p&amp;gt;</generic:Value>
+            </generic:Attribute>
+            <generic:Attribute id="CONTACT_FUNCT"/>
+        </generic:Attribute>
+        <generic:Attribute id="CONTACT_PHONE">
+            <generic:Value>&amp;lt;p&amp;gt;Filled[CONTACT_PHONE]&amp;lt;/p&amp;gt;</generic:Value>
+        </generic:Attribute>
+    </mes:MetadataSet>
+</mes:GenericMetadata>

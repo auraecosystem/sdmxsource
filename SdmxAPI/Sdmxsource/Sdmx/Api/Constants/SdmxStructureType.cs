@@ -43,6 +43,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Valuelist;
+    using Org.Sdmxsource.Sdmx.Api.Model.Refmetadata;
+    using Xml.Schema.Linq;
 
     #endregion
 
@@ -93,6 +95,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         ///     The text type.
         /// </summary>
         TextType,
+
+        /// <summary>
+        ///     The text type container
+        /// </summary>
+        TextTypeContainer,
 
         /// <summary>
         ///     The related structures.
@@ -213,6 +220,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         ///     The metadata report.
         /// </summary>
         MetadataReport,
+
+        /// <summary>
+        ///    The metadata attribute report
+        /// </summary>
+        ReportedMetadataAttribute,
 
         /// <summary>
         ///     The metadata report target.
@@ -924,12 +936,25 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         new SdmxStructureType(
                         SdmxStructureEnumType.MetadataDocument,
                         "Metadata Document")
-                    },
-                    {
+                    },                 
+                     {
+                        // BASE        
                         SdmxStructureEnumType.MetadataSet,
                         new SdmxStructureType(
                         SdmxStructureEnumType.MetadataSet,
+                        typeof(IReportedMetadataSetObject),
+                        "metadatastructure",
+                        "MetadataSet",
                         "Metadata Set")
+                    },
+                    {
+                      SdmxStructureEnumType.ReportedMetadataAttribute,
+                      new SdmxStructureType(
+                          SdmxStructureEnumType.MetadataAttribute,
+                          "metadatastructure",
+                          "MetadataAttribute",
+                          "Metadata Attribute",
+                          SdmxStructureEnumType.MetadataSet)
                     },
                     {
                         SdmxStructureEnumType.MetadataReport,

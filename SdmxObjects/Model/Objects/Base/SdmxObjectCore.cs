@@ -281,6 +281,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             return SdmxObjectUtil.CreateTertiary(isSet, valueren);
         }
 
+        protected virtual ISet<ICrossReference> GetCrossReferenceInternal()
+        {
+            return new HashSet<ICrossReference>();
+        }
+
         /// <summary>
         ///     The deep equals.
         /// </summary>

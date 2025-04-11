@@ -34,6 +34,13 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util
         {
             contact.Id = reader.GetAttributes().ContainsKey("id") ? reader.GetAttributes()["id"] : null;
 
+            // In C#'s implementation, MoveNextNode()  goes immediately to the next node,
+            // but Java first reads the current node and then goes to Next.
+            if (reader.ElementName.Equals("Contact") && reader.IsEmptyElement)
+            {
+                return;
+            }
+
             while (reader.MoveNextNode())
             {
                 string nodeName = reader.ElementName;
@@ -73,12 +80,8 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util
                     }
                     else
                     {
-                        StaxStructureUtil.ThrowUnexpectedNodeException(reader);
+                        //StaxStructureUtil.ThrowUnexpectedNodeException(reader);
                     }
-                }
-                else if (nodeName.Equals("Contact"))
-                {
-                    return;
                 }
             }
         }

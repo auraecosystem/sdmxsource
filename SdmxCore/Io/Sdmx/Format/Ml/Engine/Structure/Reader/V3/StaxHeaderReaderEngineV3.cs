@@ -155,7 +155,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
             return null;
         }
 
-        private static IParty ProcessParty(IStaxReader reader)
+        protected static IParty ProcessParty(IStaxReader reader)
         {
             string exitNode = reader.ElementName;
             bool isEmptyElement = reader.IsEmptyElement;
