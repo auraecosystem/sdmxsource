@@ -2462,14 +2462,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                         break;
                     }
 
-                case SdmxStructureEnumType.MetadataProvider:             
+                case SdmxStructureEnumType.MetadataProvider:
                 case SdmxStructureEnumType.ConceptSchemeMapV30:
                 case SdmxStructureEnumType.CategorySchemeMapV30:
                 case SdmxStructureEnumType.OrganisationSchemeMapV30:
                 case SdmxStructureEnumType.ReportingTaxonomyMapV30:
                 case SdmxStructureEnumType.DataConstraint:
                 case SdmxStructureEnumType.MetadataConstraint:
-                    {
+                case SdmxStructureEnumType.MetadataSet:
+                    { 
                         //TODO: Add to returnSet when interfaces are created
                         break;
                     }

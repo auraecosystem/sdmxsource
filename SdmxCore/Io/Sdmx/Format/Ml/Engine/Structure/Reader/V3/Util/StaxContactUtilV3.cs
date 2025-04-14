@@ -32,17 +32,15 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util
     {
         public static void ProcessObject(IContactMutableObject contact, IStaxReader reader)
         {
-            contact.Id = reader.GetAttributes().ContainsKey("id") ? reader.GetAttributes()["id"] : null;
-
-            // In C#'s implementation, MoveNextNode()  goes immediately to the next node,
-            // but Java first reads the current node and then goes to Next.
-            if (reader.ElementName.Equals("Contact") && reader.IsEmptyElement)
+            var attributes = reader.GetAttributes();
+            if (attributes != null)
             {
-                return;
+                attributes.TryGetValue("id", out string id);
+                contact.Id = id;
             }
 
             while (reader.MoveNextNode())
-            {
+            {            
                 string nodeName = reader.ElementName;
                 if (reader.IsStartElement)
                 {
@@ -82,6 +80,10 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util
                     {
                         //StaxStructureUtil.ThrowUnexpectedNodeException(reader);
                     }
+                }
+                else if (nodeName.Equals("Contact"))
+                {
+                    return;
                 }
             }
         }
