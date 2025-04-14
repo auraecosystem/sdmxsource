@@ -31,6 +31,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         public char? MultipleValueDelimiter { get; set; }
 
         /// <summary>
+        /// Delimiter between columns
+        /// </summary>
+        public string Delimiter { get; protected set; }
+
+        /// <summary>
         /// The SDMX ids of the components (attributes and measures) that should be included as columns in the csv.
         /// </summary>
         public List<string> RequestedComponentIds { get; private set; }

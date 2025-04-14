@@ -69,6 +69,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             {
                 conf.Delimiter = ";";
             }
+            if (!string.IsNullOrEmpty(options.Delimiter))
+            {
+                conf.Delimiter = options.Delimiter;
+            }
             this.csvWriter = new CsvWriter(new StreamWriter(outStream, options.Encoding), conf); 
             
         }
