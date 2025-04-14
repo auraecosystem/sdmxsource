@@ -24,7 +24,6 @@
 namespace Io.Sdmx.Im.Objects.Container
 {
     using System.Collections.Generic;
-    using System.Collections.Immutable;
     using System.Linq;
     using Io.Sdmx.Api.Sdmx.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -42,7 +41,7 @@ namespace Io.Sdmx.Im.Objects.Container
             {
                 if (_set == null)
                 {
-                    return ImmutableHashSet<IReportedMetadataSetObject>.Empty;
+                    _set = new HashSet<IReportedMetadataSetObject>();
                 }
                 return _set;
             }
@@ -50,10 +49,16 @@ namespace Io.Sdmx.Im.Objects.Container
 
         public void AddReferenceMetadata(IReportedMetadataSetObject metadataSet)
         {
+            if (metadataSet == null)
+            {
+                return; 
+            }
+
             if (_set == null)
             {
                 _set = new HashSet<IReportedMetadataSetObject>();
             }
+
             _set.Add(metadataSet);
         }
 
@@ -70,22 +75,32 @@ namespace Io.Sdmx.Im.Objects.Container
 
         public void Merge(IReferenceMetadataContainer container)
         {
-            if (container != null)
+            if (container == null || container.ReferenceMetadata == null)
             {
-                foreach (var set in container.ReferenceMetadata)
+                return;
+            }
+
+            foreach (var set in container.ReferenceMetadata)
+            {
+                if (set != null)
                 {
                     AddReferenceMetadata(set);
                 }
             }
         }
 
-        public override ISet<IMaintainableObject> AllMaintainables 
+        public override ISet<IMaintainableObject> AllMaintainables
         {
-            get 
+            get
             {
-                return new HashSet<IMaintainableObject>(ReferenceMetadata.Cast<IMaintainableObject>());
+                if (_set == null || _set.Count == 0)
+                {
+                    return new HashSet<IMaintainableObject>();
+                }
+
+                return new HashSet<IMaintainableObject>(_set.Cast<IMaintainableObject>());
             }
-        } 
+        }
 
     }
 }
