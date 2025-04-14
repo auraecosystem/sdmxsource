@@ -404,14 +404,14 @@ namespace SdmxQueryBuilderTests
                 if (filterCount == 1)
                 {
                     Assert.AreEqual(filter.OperatorType.EnumType, RESTQueryOperatorEnumType.GreaterThanOrEqualTo);
-                    Assert.Null(filter.LogicalOperator);
+                    Assert.AreEqual(filter.LogicalOperator, 0);
                     Assert.True(filter.Values.Count == 1);
                     Assert.AreEqual(filter.Values.Single() , "2020-01");
                 }
                 else if (filterCount == 2)
                 {
                     Assert.AreEqual(filter.OperatorType.EnumType, RESTQueryOperatorEnumType.LessThanOrEqualTo);
-                    Assert.AreEqual(filter.LogicalOperator, 0);
+                    Assert.AreEqual(filter.LogicalOperator, 1);
                     Assert.True(filter.Values.Count == 1);
                     Assert.AreEqual(filter.Values.Single() , "2020-12");
                 }

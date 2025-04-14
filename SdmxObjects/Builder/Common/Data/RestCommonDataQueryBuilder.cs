@@ -95,10 +95,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
                 }
                 else
                 {
-                    dimensionAtObservation = "AllDimensions";
+                    dimensionAtObservation = DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.All).Value;
                 }
             }
-            else if (!dimensionAtObservation.Equals("AllDimensions"))
+            else if (!dimensionAtObservation.Equals(DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.All).Value))
             {
                 IDimension dimension = dataStructure.GetDimension(dimensionAtObservation);
                 if (dimension == null)
