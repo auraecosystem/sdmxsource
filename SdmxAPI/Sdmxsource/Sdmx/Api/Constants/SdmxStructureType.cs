@@ -44,7 +44,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Valuelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Refmetadata;
-    using Xml.Schema.Linq;
 
     #endregion
 
