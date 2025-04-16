@@ -642,11 +642,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common
                         }
                         else
                         {
-                            _dimensionAtObservation = DimensionAtObservationEnumType.All.ToString();
+                            _dimensionAtObservation = Api.Constants.DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.All).Value;
                         }
                     }
                 }
-                else if (!_dimensionAtObservation.Equals(DimensionAtObservationEnumType.All.ToString()))
+                else if (!_dimensionAtObservation.Equals(Api.Constants.DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.All).Value))
                 {
                     IList<IDataStructureObject> invalidStructures = new List<IDataStructureObject>();
                     IList<IDataflowObject> invalidDataflows = new List<IDataflowObject>();
