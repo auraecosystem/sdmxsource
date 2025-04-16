@@ -295,12 +295,24 @@ namespace Io.Sdmx.Format.Ml.Util
 
         public static string GetLangLocale(IStaxReader staxReader)
         {
-            string lang = staxReader.GetAttributes()["lang"];
-            if (!ObjectUtil.ValidString(lang))
+            string defaultLang = "en";
+            if (staxReader == null)
             {
-                lang = "en";
+                return defaultLang;
             }
-            return lang;
+
+            var attributes = staxReader.GetAttributes();
+            if (attributes == null)
+            {
+                return defaultLang;
+            }
+
+            if (attributes.TryGetValue("lang", out string lang) && ObjectUtil.ValidString(lang))
+            {
+                return lang;
+            }
+        
+            return defaultLang;
         }
     }
 }
