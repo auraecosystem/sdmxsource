@@ -155,7 +155,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
             return null;
         }
 
-        private static IParty ProcessParty(IStaxReader reader)
+        protected static IParty ProcessParty(IStaxReader reader)
         {
             string exitNode = reader.ElementName;
             bool isEmptyElement = reader.IsEmptyElement;
@@ -210,6 +210,12 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
         private static IContact ProcessContact(IStaxReader reader)
         {
             IContactMutableObject contact = new ContactMutableObjectCore();
+            // In C#'s implementation, MoveNextNode()  goes immediately to the next node,
+            // but Java first reads the current node and then goes to Next.
+            if (reader.ElementName.Equals("Contact") && reader.IsEmptyElement)
+            {
+                return new ContactCore(contact);
+            }
             StaxContactUtilV3.ProcessObject(contact, reader);
             return new ContactCore(contact);
         }

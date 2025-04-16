@@ -1,0 +1,394 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<message:GenericMetadata xmlns:generic="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/metadata/generic"
+                         xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message"
+                         xmlns:common="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/common"
+                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                         xsi:schemaLocation="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message https://raw.githubusercontent.com/sdmx-twg/mx-ml/develop/schemas/SDMXMessage.xsd">
+    <message:Header>
+        <message:ID>DMBB_SIMS_A</message:ID>
+        <message:Test>false</message:Test>
+        <message:Prepared>2024-02-19T13:25:13</message:Prepared>
+        <message:Sender id="DE1">
+            <message:Contact/>
+        </message:Sender>
+        <common:Name>DMBB_SIMS_A_DE_2023_0000</common:Name>
+        <message:Structure structureID="DMBB_SIMS_A_1_0">
+            <common:StructureUsage>urn:sdmx:org.sdmx.infomodel.metadatastructure.Metadataflow=ESTAT:DMBB_SIMS_A(1.0)</common:StructureUsage>
+        </message:Structure>
+        <message:DataSetID>DMBB_SIMS_A_1708341923636</message:DataSetID>
+    </message:Header>
+    <message:MetadataSet id="SIMS_MSD" agencyID="ESTAT" version="1.0">
+        <common:Annotations>
+            <common:Annotation>
+                <common:AnnotationTitle>Eurostat Website</common:AnnotationTitle>
+                <common:AnnotationType>URL</common:AnnotationType>
+                <common:AnnotationURL>https://ec.europa.eu/eurostat/web/main/home</common:AnnotationURL>
+            </common:Annotation>
+            <common:Annotation>
+                <common:AnnotationTitle>Annex 2</common:AnnotationTitle>
+                <common:AnnotationType>FILE</common:AnnotationType>
+                <common:AnnotationText>Annexes/DMBB_SIMS_A_DE_2023_0000_an_1.docx</common:AnnotationText>
+            </common:Annotation>
+            <common:Annotation>
+                <common:AnnotationTitle>Eurostat Website</common:AnnotationTitle>
+                <common:AnnotationType>URL</common:AnnotationType>
+                <common:AnnotationURL>https://ec.europa.eu/eurostat/web/main/home</common:AnnotationURL>
+            </common:Annotation>
+            <common:Annotation>
+                <common:AnnotationTitle>Annex 2</common:AnnotationTitle>
+                <common:AnnotationType>FILE</common:AnnotationType>
+                <common:AnnotationText>Annexes/DMBB_SIMS_A_DE_2023_0000_an_2.docx</common:AnnotationText>
+            </common:Annotation>
+            <common:Annotation>
+                <common:AnnotationType>FOR_PUBLICATION</common:AnnotationType>
+                <common:AnnotationText>YES</common:AnnotationText>
+            </common:Annotation>
+        </common:Annotations>
+        <common:Name></common:Name>
+        <generic:Metadataflow>urn:sdmx:org.sdmx.infomodel.metadatastructure.Metadataflow=ESTAT:DMBB_SIMS_A(1.0)</generic:Metadataflow>
+        <generic:Target>urn:sdmx:org.sdmx.infomodel.datastructure.TimeDimension=ESTAT:SIMS_MSD(1.0).TIME_PERIOD</generic:Target>
+        <generic:Target>urn:sdmx:org.sdmx.infomodel.base.DataProvider=ESTAT:DATA_PROVIDERS(1.0.0).DE1</generic:Target>
+        <generic:Target>urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=ESTAT:*(*)</generic:Target>
+        <generic:Attribute id="CONTACT">
+            <generic:Value>&lt;p&gt;Filled[CONTACT]&lt;/p&gt;</generic:Value>
+            <generic:Attribute id="CONTACT_ORGANISATION">
+                <generic:Value>&lt;p&gt;&lt;img src="Images/DMBB_SIMS_A_DE_2023_0000_img1.png" alt="" name="DMBB_SIMS_A_DE_2023_0000_img1.png" /&gt;&lt;/p&gt;</generic:Value>
+            </generic:Attribute>
+            <generic:Attribute id="ORGANISATION_UNIT">
+                <common:Annotations>
+                    <common:Annotation>
+                        <common:AnnotationType>RESTRICTED_FOR_PUBLICATION</common:AnnotationType>
+                        <common:AnnotationText>YES</common:AnnotationText>
+                    </common:Annotation>
+                </common:Annotations>
+                <generic:Value>&lt;p&gt;Test: This concept should be Restricted&lt;/p&gt;
+                    &lt;p&gt;&lt;img src="Images/DMBB_SIMS_A_DE_2023_0000_img2.png" alt="" name="DMBB_SIMS_A_DE_2023_0000_img2.png" /&gt;&lt;/p&gt;</generic:Value>
+            </generic:Attribute>
+            <generic:Attribute id="CONTACT_NAME">
+                <common:Annotations>
+                    <common:Annotation>
+                        <common:AnnotationType>RESTRICTED_FOR_PUBLICATION</common:AnnotationType>
+                        <common:AnnotationText>YES</common:AnnotationText>
+                    </common:Annotation>
+                </common:Annotations>
+                <generic:Value>&lt;p&gt;bpa&lt;/p&gt;</generic:Value>
+            </generic:Attribute>
+            <generic:Attribute id="CONTACT_FUNCT">
+                <common:Annotations>
+                    <common:Annotation>
+                        <common:AnnotationType>RESTRICTED_FOR_PUBLICATION</common:AnnotationType>
+                        <common:AnnotationText>YES</common:AnnotationText>
+                    </common:Annotation>
+                </common:Annotations>
+                <generic:Value>&lt;p&gt;Test: This concept is restricted as per Typology.&lt;/p&gt;</generic:Value>
+            </generic:Attribute>
+            <generic:Attribute id="CONTACT_MAIL">
+                <generic:Value>&lt;p&gt;Filled[CONTACT_MAIL]&lt;/p&gt;</generic:Value>
+            </generic:Attribute>
+            <generic:Attribute id="CONTACT_EMAIL">
+                <common:Annotations>
+                    <common:Annotation>
+                        <common:AnnotationType>RESTRICTED_FOR_PUBLICATION</common:AnnotationType>
+                        <common:AnnotationText>YES</common:AnnotationText>
+                    </common:Annotation>
+                </common:Annotations>
+                <generic:Value>&lt;p&gt;Test: This concept is restricted as per Typology.&lt;/p&gt;</generic:Value>
+            </generic:Attribute>
+            <generic:Attribute id="CONTACT_PHONE">
+                <generic:Value>&lt;p&gt;Filled[CONTACT_PHONE]&lt;/p&gt;</generic:Value>
+            </generic:Attribute>
+            <generic:Attribute id="CONTACT_FAX">
+                <generic:Value>&lt;p&gt;Filled[CONTACT_FAX]&lt;/p&gt;</generic:Value>
+            </generic:Attribute>
+        </generic:Attribute>
+        <generic:Attribute id="META_UPDATE">
+            <generic:Value>2019-12-02</generic:Value>
+            <generic:Attribute id="META_CERTIFIED">
+                <generic:Value>2014-05-27</generic:Value>
+            </generic:Attribute>
+            <generic:Attribute id="META_POSTED">
+                <generic:Value>2014-05-27</generic:Value>
+            </generic:Attribute>
+            <generic:Attribute id="META_LAST_UPDATE">
+                <generic:Value>2014-05-27</generic:Value>
+            </generic:Attribute>
+        </generic:Attribute>
+        <generic:Attribute id="STAT_PRES">
+            <generic:Value>&lt;p&gt;Filled[STAT_PRES]&lt;/p&gt;</generic:Value>
+            <generic:Attribute id="DATA_DESCR">
+                <generic:Value>&lt;p&gt;Filled[DATA_DESCR]&lt;/p&gt;</generic:Value>
+            </generic:Attribute>
+            <generic:Attribute id="CLASS_SYSTEM">
+                <common:Annotations>
+                    <common:Annotation>
+                        <common:AnnotationTitle>Annex 1</common:AnnotationTitle>
+                        <common:AnnotationType>FILE</common:AnnotationType>
+                        <common:AnnotationText>Annexes/DMBB_SIMS_A_DE_2023_0000_an_3.xlsx</common:AnnotationText>
+                    </common:Annotation>
+                    <common:Annotation>
+                        <common:AnnotationTitle>Eurostat Website</common:AnnotationTitle>
+                        <common:AnnotationType>URL</common:AnnotationType>
+                        <common:AnnotationURL>https://ec.europa.eu/eurostat/web/main/home</common:AnnotationURL>
+                    </common:Annotation>
+                    <common:Annotation>
+                        <common:AnnotationTitle>Annex 1</common:AnnotationTitle>
+                        <common:AnnotationType>FILE</common:AnnotationType>
+                        <common:AnnotationText>Annexes/DMBB_SIMS_A_DE_2023_0000_an_4.xlsx</common:AnnotationText>
+                    </common:Annotation>
+                    <common:Annotation>
+                        <common:AnnotationTitle>Eurostat Website</common:AnnotationTitle>
+                        <common:AnnotationType>URL</common:AnnotationType>
+                        <common:AnnotationURL>https://ec.europa.eu/eurostat/web/main/home</common:AnnotationURL>
+                    </common:Annotation>
+                </common:Annotations>
+                <generic:Value>&lt;p&gt;Filled[CLASS_SYSTEM]&lt;/p&gt;</generic:Value>
+            </generic:Attribute>
+            <generic:Attribute id="COVERAGE_SECTOR">
+                <generic:Value>&lt;p&gt;Filled[COVERAGE_SECTOR]&lt;/p&gt;</generic:Value>
+            </generic:Attribute>
+            <generic:Attribute id="STAT_CONC_DEF">
+                <generic:Value>&lt;p&gt;Filled[STAT_CONC_DEF]&lt;/p&gt;</generic:Value>
+            </generic:Attribute>
+            <generic:Attribute id="STAT_UNIT">
+                <generic:Value>&lt;p&gt;Filled[STAT_UNIT]&lt;/p&gt;</generic:Value>
+            </generic:Attribute>
+            <generic:Attribute id="STAT_POP">
+                <generic:Value>&lt;p&gt;Filled[STAT_POP]&lt;/p&gt;</generic:Value>
+            </generic:Attribute>
+            <generic:Attribute id="REF_AREA">
+                <generic:Value>&lt;p&gt;Filled[REF_AREA]&lt;/p&gt;</generic:Value>
+            </generic:Attribute>
+            <generic:Attribute id="COVERAGE_TIME">
+                <generic:Value>&lt;p&gt;Filled[COVERAGE_TIME]&lt;/p&gt;</generic:Value>
+            </generic:Attribute>
+            <generic:Attribute id="BASE_PER">
+                <generic:Value>&lt;p&gt;Filled[BASE_PER]&lt;/p&gt;</generic:Value>
+            </generic:Attribute>
+        </generic:Attribute>
+        <generic:Attribute id="UNIT_MEASURE">
+            <generic:Value>&lt;p&gt;Filled[UNIT_MEASURE]&lt;/p&gt;</generic:Value>
+        </generic:Attribute>
+        <generic:Attribute id="REF_PERIOD">
+            <generic:Value>&lt;p&gt;Filled[REF_PERIOD]&lt;/p&gt;</generic:Value>
+        </generic:Attribute>
+        <generic:Attribute id="INST_MANDATE">
+            <generic:Value>Filled[INST_MANDATE]</generic:Value>
+            <generic:Attribute id="INST_MAN_LA_OA">
+                <generic:Value>Filled[INST_MAN_LA_OA]</generic:Value>
+            </generic:Attribute>
+            <generic:Attribute id="INST_MAN_SHAR">
+                <generic:Value>Filled[INST_MAN_SHAR]</generic:Value>
+            </generic:Attribute>
+        </generic:Attribute>
+        <generic:Attribute id="CONF">
+            <generic:Value>Filled[CONF]</generic:Value>
+            <generic:Attribute id="CONF_POLICY">
+                <generic:Value>Filled[CONF_POLICY]</generic:Value>
+            </generic:Attribute>
+            <generic:Attribute id="CONF_DATA_TR">
+                <generic:Value>Filled[CONF_DATA_TR]</generic:Value>
+            </generic:Attribute>
+        </generic:Attribute>
+        <generic:Attribute id="REL_POLICY">
+            <generic:Value>Filled[REL_POLICY]</generic:Value>
+            <generic:Attribute id="REL_CAL_POLICY">
+                <generic:Value>Filled[REL_CAL_POLICY]</generic:Value>
+            </generic:Attribute>
+            <generic:Attribute id="REL_CAL_ACCESS">
+                <generic:Value>Filled[REL_CAL_ACCESS]</generic:Value>
+            </generic:Attribute>
+            <generic:Attribute id="REL_POL_US_AC">
+                <generic:Value>Filled[REL_POL_US_AC]</generic:Value>
+            </generic:Attribute>
+        </generic:Attribute>
+        <generic:Attribute id="FREQ_DISS">
+            <generic:Value>Filled[FREQ_DISS]</generic:Value>
+        </generic:Attribute>
+        <generic:Attribute id="ACCESSIBILITY_CLARITY">
+            <generic:Value>Filled[ACCESSIBILITY_CLARITY]</generic:Value>
+            <generic:Attribute id="NEWS_REL">
+                <generic:Value>Filled[NEWS_REL]</generic:Value>
+            </generic:Attribute>
+            <generic:Attribute id="PUBLICATIONS">
+                <generic:Value>Filled[PUBLICATIONS]</generic:Value>
+            </generic:Attribute>
+            <generic:Attribute id="ONLINE_DB">
+                <generic:Value>Filled[ONLINE_DB]</generic:Value>
+                <generic:Attribute id="DATATABLE_CONSULT">
+                    <generic:Value>Filled[DATATABLE_CONSULT]</generic:Value>
+                </generic:Attribute>
+            </generic:Attribute>
+            <generic:Attribute id="MICRO_DAT_ACC">
+                <generic:Value>Filled[MICRO_DAT_ACC]</generic:Value>
+            </generic:Attribute>
+            <generic:Attribute id="DISS_OTHER">
+                <generic:Value>Filled[DISS_OTHER]</generic:Value>
+                <generic:Attribute id="METADATA_CONSULT">
+                    <generic:Value>Filled[METADATA_CONSULT]</generic:Value>
+                </generic:Attribute>
+            </generic:Attribute>
+            <generic:Attribute id="DOC_METHOD">
+                <generic:Value>Filled[DOC_METHOD]</generic:Value>
+                <generic:Attribute id="METADATA_COMPLETE">
+                    <generic:Value>Filled[METADATA_COMPLETE]</generic:Value>
+                </generic:Attribute>
+            </generic:Attribute>
+            <generic:Attribute id="QUALITY_DOC">
+                <generic:Value>Filled[QUALITY_DOC]</generic:Value>
+            </generic:Attribute>
+        </generic:Attribute>
+        <generic:Attribute id="QUALITY_MGMNT">
+            <generic:Value>Filled[QUALITY_MGMNT]</generic:Value>
+            <generic:Attribute id="QUALITY_ASSURE">
+                <generic:Value>Filled[QUALITY_ASSURE]</generic:Value>
+            </generic:Attribute>
+            <generic:Attribute id="QUALITY_ASSMNT">
+                <generic:Value>Filled[QUALITY_ASSMNT]</generic:Value>
+            </generic:Attribute>
+        </generic:Attribute>
+        <generic:Attribute id="RELEVANCE">
+            <generic:Value>Filled[RELEVANCE]</generic:Value>
+            <generic:Attribute id="USER_NEEDS">
+                <generic:Value>Filled[USER_NEEDS]</generic:Value>
+            </generic:Attribute>
+            <generic:Attribute id="USER_SAT">
+                <generic:Value>Filled[USER_SAT]</generic:Value>
+            </generic:Attribute>
+            <generic:Attribute id="COMPLETENESS">
+                <generic:Value>Filled[COMPLETENESS]</generic:Value>
+                <generic:Attribute id="COMPLETENESS_RATE">
+                    <generic:Value>Filled[COMPLETENESS_RATE]</generic:Value>
+                </generic:Attribute>
+            </generic:Attribute>
+        </generic:Attribute>
+        <generic:Attribute id="ACCURACY">
+            <generic:Value>Filled[ACCURACY]</generic:Value>
+            <generic:Attribute id="ACCURACY_OVERALL">
+                <generic:Value>Filled[ACCURACY_OVERALL]</generic:Value>
+            </generic:Attribute>
+            <generic:Attribute id="SAMPLING_ERR">
+                <generic:Value>Filled[SAMPLING_ERR]</generic:Value>
+                <generic:Attribute id="SAMPLING_ERR_IND">
+                    <generic:Value>Filled[SAMPLING_ERR_IND]</generic:Value>
+                </generic:Attribute>
+            </generic:Attribute>
+            <generic:Attribute id="NONSAMPLING_ERR">
+                <generic:Value>Filled[NONSAMPLING_ERR]</generic:Value>
+                <generic:Attribute id="COVERAGRE_ERR">
+                    <generic:Value>Filled[COVERAGRE_ERR]</generic:Value>
+                    <generic:Attribute id="OVERCOVERAGE_RATE">
+                        <generic:Value>Filled[OVERCOVERAGE_RATE]</generic:Value>
+                    </generic:Attribute>
+                    <generic:Attribute id="COMMON_UNIT_SHARE">
+                        <generic:Value>Filled[COMMON_UNIT_SHARE]</generic:Value>
+                    </generic:Attribute>
+                </generic:Attribute>
+                <generic:Attribute id="NONRESPONSE_ERR">
+                    <generic:Value>Filled[NONRESPONSE_ERR]</generic:Value>
+                    <generic:Attribute id="UNIT_NONRESPONSE_RATE">
+                        <generic:Value>Filled[UNIT_NONRESPONSE_RATE]</generic:Value>
+                    </generic:Attribute>
+                    <generic:Attribute id="ITEM_NONRESPONSE_RATE">
+                        <generic:Value>Filled[ITEM_NONRESPONSE_RATE]</generic:Value>
+                    </generic:Attribute>
+                </generic:Attribute>
+                <generic:Attribute id="PROCESSING_ERR">
+                    <generic:Value>Filled[PROCESSING_ERR]</generic:Value>
+                </generic:Attribute>
+                <generic:Attribute id="MODEL_ASSUMP_ERR">
+                    <generic:Value>Filled[MODEL_ASSUMP_ERR]</generic:Value>
+                </generic:Attribute>
+            </generic:Attribute>
+        </generic:Attribute>
+        <generic:Attribute id="TIMELINESS_PUNCT">
+            <generic:Value>Filled[TIMELINESS_PUNCT]</generic:Value>
+            <generic:Attribute id="TIMELINESS">
+                <generic:Value>Filled[TIMELINESS]</generic:Value>
+                <generic:Attribute id="TIMELAG_FIRST">
+                    <generic:Value>Filled[TIMELAG_FIRST]</generic:Value>
+                </generic:Attribute>
+                <generic:Attribute id="TIMELAG_FINAL">
+                    <generic:Value>Filled[TIMELAG_FINAL]</generic:Value>
+                </generic:Attribute>
+            </generic:Attribute>
+            <generic:Attribute id="PUNCTUALITY">
+                <generic:Value>Filled[PUNCTUALITY]</generic:Value>
+                <generic:Attribute id="PUNCTUALITY_RELEASE">
+                    <generic:Value>Filled[PUNCTUALITY_RELEASE]</generic:Value>
+                </generic:Attribute>
+            </generic:Attribute>
+        </generic:Attribute>
+        <generic:Attribute id="COHER_COMPAR">
+            <generic:Value>Filled[COHER_COMPAR]</generic:Value>
+            <generic:Attribute id="COMPAR_GEO">
+                <generic:Value>Filled[COMPAR_GEO]</generic:Value>
+                <generic:Attribute id="ASYMMETRY_COEFF">
+                    <generic:Value>Filled[ASYMMETRY_COEFF]</generic:Value>
+                </generic:Attribute>
+            </generic:Attribute>
+            <generic:Attribute id="COMPAR_TIME">
+                <generic:Value>Filled[COMPAR_TIME]</generic:Value>
+                <generic:Attribute id="COMPAR_LENGTH">
+                    <generic:Value>Filled[COMPAR_LENGTH]</generic:Value>
+                </generic:Attribute>
+            </generic:Attribute>
+            <generic:Attribute id="COHER_X_DOM">
+                <generic:Value>Filled[COHER_X_DOM]</generic:Value>
+                <generic:Attribute id="COHER_FREQSTAT">
+                    <generic:Value>Filled[COHER_FREQSTAT]</generic:Value>
+                </generic:Attribute>
+                <generic:Attribute id="COHER_NATACCOUNTS">
+                    <generic:Value>Filled[COHER_NATACCOUNTS]</generic:Value>
+                </generic:Attribute>
+            </generic:Attribute>
+            <generic:Attribute id="COHER_INTERNAL">
+                <generic:Value>Filled[COHER_INTERNAL]</generic:Value>
+            </generic:Attribute>
+        </generic:Attribute>
+        <generic:Attribute id="COST_BURDEN">
+            <generic:Value>Filled[COST_BURDEN]</generic:Value>
+        </generic:Attribute>
+        <generic:Attribute id="DATA_REV">
+            <generic:Value>Filled[DATA_REV]</generic:Value>
+            <generic:Attribute id="REV_POLICY">
+                <generic:Value>Filled[REV_POLICY]</generic:Value>
+            </generic:Attribute>
+            <generic:Attribute id="REV_PRACTICE">
+                <generic:Value>Filled[REV_PRACTICE]</generic:Value>
+                <generic:Attribute id="DATA_REV_AVGSIZE">
+                    <generic:Value>Filled[DATA_REV_AVGSIZE]</generic:Value>
+                </generic:Attribute>
+            </generic:Attribute>
+        </generic:Attribute>
+        <generic:Attribute id="STAT_PROCESS">
+            <generic:Value>Filled[STAT_PROCESS]</generic:Value>
+            <generic:Attribute id="SOURCE_TYPE">
+                <generic:Value>Filled[SOURCE_TYPE]</generic:Value>
+            </generic:Attribute>
+            <generic:Attribute id="FREQ_COLL">
+                <generic:Value>Filled[FREQ_COLL]</generic:Value>
+            </generic:Attribute>
+            <generic:Attribute id="COLL_METHOD">
+                <generic:Value>Filled[COLL_METHOD]</generic:Value>
+            </generic:Attribute>
+            <generic:Attribute id="DATA_VALIDATION">
+                <generic:Value>Filled[DATA_VALIDATION]</generic:Value>
+            </generic:Attribute>
+            <generic:Attribute id="DATA_COMP">
+                <generic:Value>Filled[DATA_COMP]</generic:Value>
+                <generic:Attribute id="IMPUTATION_RATE">
+                    <generic:Value>Filled[IMPUTATION_RATE]</generic:Value>
+                </generic:Attribute>
+            </generic:Attribute>
+            <generic:Attribute id="ADJUSTMENT">
+                <generic:Value>Filled[ADJUSTMENT]</generic:Value>
+                <generic:Attribute id="SEASONAL_ADJ">
+                    <generic:Value>Filled[SEASONAL_ADJ]</generic:Value>
+                </generic:Attribute>
+            </generic:Attribute>
+        </generic:Attribute>
+        <generic:Attribute id="COMMENT_DSET">
+            <generic:Value>Filled[COMMENT_DSET]</generic:Value>
+        </generic:Attribute>
+    </message:MetadataSet>
+</message:GenericMetadata>

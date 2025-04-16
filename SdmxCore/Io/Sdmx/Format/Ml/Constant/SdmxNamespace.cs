@@ -42,7 +42,8 @@ namespace Io.Sdmx.Format.Ml.Constant
         Common3,
         Structure3,
         Registry3,
-        Footer3_0
+        Footer3_0,
+        Msd3,
     }
 
     public class SdmxNamespace : BaseConstantType<SdmxNamespaceEnumType>
@@ -101,7 +102,12 @@ namespace Io.Sdmx.Format.Ml.Constant
                 {
                     SdmxNamespaceEnumType.Footer3_0,
                     new SdmxNamespace(SdmxNamespaceEnumType.Footer3_0, "footer", "http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message/footer")
+                },
+                {
+                    SdmxNamespaceEnumType.Msd3,
+                    new SdmxNamespace(SdmxNamespaceEnumType.Msd3, "generic", SdmxConstants.GenericMetadataNs300)
                 }
+
             };
 
         private readonly Namespace _ns;

@@ -42,36 +42,21 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         string Id { get; }
 
         /// <summary> 
-        /// Returns the action for this container 
+        ///  Sets the action for this container.  Returns the action for this container 
         /// </summary>
         /// <returns>
         /// 
         /// </returns> 
-        DatasetAction Action { get; }
+        DatasetAction Action { get; set; }    
 
         /// <summary> 
-        /// Sets the action for this container 
-        /// </summary>
-        /// <param name=" action"> 
-        /// </param> 
-        void SetAction(DatasetAction action);
+        ///  Sets the header on this set of objects.
+        ///  Gets the header for this objects container. 
+        ///  Returns null if there is no header associated with this container. 
+        /// </summary>    
+        IHeader Header { get; set; }
 
-        /// <summary> 
-        /// Returns the header for this objects container. Returns null if there is no header associated with this container. 
-        /// </summary>
-        /// <returns>
-        /// 
-        /// </returns> 
-        IHeader Header { get; }
-
-        /// <summary> 
-        /// Sets the header on this set of objects 
-        /// </summary>
-        /// <returns>
-        /// 
-        /// </returns> 
-        void SetHeader(IHeader header);
-
+       
         void SetSelectedLocales(ISet<string> selectedLocales);
 
         /// <summary> 

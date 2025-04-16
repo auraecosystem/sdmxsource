@@ -42,14 +42,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
 
         public string Id => id;
 
-        public DatasetAction Action => action;
-
-        public void SetAction(DatasetAction action)
+        public DatasetAction Action
         {
-            this.action = action;
+            set => this.action = value;
+            get => this.action;
         }
-
-        public IHeader Header => header;
+        
+        public IHeader Header
+        {
+            get => this.header;
+            set => this.header = value;
+        }
 
         public void SetHeader(IHeader header)
         {
@@ -77,6 +80,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             }
         }
 
-        public abstract ISet<IMaintainableObject> AllMaintainables { get; }
+        public abstract ISet<IMaintainableObject> AllMaintainables { get; } 
     }
 }
