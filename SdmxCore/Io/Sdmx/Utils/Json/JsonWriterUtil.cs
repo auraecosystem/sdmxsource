@@ -39,7 +39,10 @@ namespace Io.Sdmx.Utils.Json
 
         public static JsonGenerator CreateJsonWriter(Stream outStream)
         {
-            return new JsonGenerator(new StreamWriter(outStream, new UTF8Encoding(false)));
+            return new JsonGenerator(new StreamWriter(outStream, new UTF8Encoding(false))) 
+            { 
+                Formatting = Newtonsoft.Json.Formatting.Indented,
+            };
         }
 
         /// <summary> 
