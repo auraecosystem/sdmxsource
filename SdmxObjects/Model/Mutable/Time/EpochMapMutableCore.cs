@@ -43,6 +43,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Time
             // Initialize properties from the provided bean
             this.BasePeriod = bean.BasePeriod.DateInSdmxFormat;
             this.EpochInterval = bean.EpochInterval;
+            this.SourceComponent = bean.SourceComponent;
+            this.TargetComponent = bean.TargetComponent;
+            this.OutputFrequencyId = bean.OutputFrequencyId;
+            this.OutputFrequencyDimId = bean.OutputFrequencyDimId;
         }
     }
 

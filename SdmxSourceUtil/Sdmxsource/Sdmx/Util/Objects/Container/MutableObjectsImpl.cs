@@ -157,6 +157,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         private readonly ISet<IStructureSetMutableObject> _structureSet;
 
         /// <summary>
+        ///     The _structureMapV3.
+        /// </summary>
+        private readonly ISet<IStructureMapV3Mutable> _structureMapV3;
+
+        /// <summary>
         ///     The _subscriptions.
         /// </summary>
         private readonly ISet<ISubscriptionMutableObject> _subscriptions;
@@ -184,6 +189,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             this._metadataStructures = new HashSet<IMetadataStructureDefinitionMutableObject>();
             this._processes = new HashSet<IProcessMutableObject>();
             this._structureSet = new HashSet<IStructureSetMutableObject>();
+            this._structureMapV3 = new HashSet<IStructureMapV3Mutable>();
             this._reportingTaxonomy = new HashSet<IReportingTaxonomyMutableObject>();
             this._provisionAgreement = new HashSet<IProvisionAgreementMutableObject>();
             this._registrations = new HashSet<IRegistrationMutableObject>();
@@ -216,6 +222,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             this._metadataStructures = new HashSet<IMetadataStructureDefinitionMutableObject>();
             this._processes = new HashSet<IProcessMutableObject>();
             this._structureSet = new HashSet<IStructureSetMutableObject>();
+            this._structureMapV3 = new HashSet<IStructureMapV3Mutable>();
             this._reportingTaxonomy = new HashSet<IReportingTaxonomyMutableObject>();
             this._provisionAgreement = new HashSet<IProvisionAgreementMutableObject>();
             this._registrations = new HashSet<IRegistrationMutableObject>();
@@ -271,6 +278,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 returnSet.UnionWith(this._metadataStructures);
                 returnSet.UnionWith(this._processes);
                 returnSet.UnionWith(this._structureSet);
+                returnSet.UnionWith(this._structureMapV3);
                 returnSet.UnionWith(this._reportingTaxonomy);
                 returnSet.UnionWith(this._provisionAgreement);
                 returnSet.UnionWith(this._registrations);
@@ -514,6 +522,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             get
             {
                 return this._structureSet;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the structure map v3
+        /// </summary>
+        public ISet<IStructureMapV3Mutable> StructureMapV3Mutables
+        {
+            get
+            {
+                return this._structureMapV3;
             }
         }
 
@@ -887,6 +906,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 return;
             }
 
+            var structureMapV3Mutable = identifiableMutableObject as IStructureMapV3Mutable;
+            if (structureMapV3Mutable != null)
+            {
+                this.AddStructureV3Map(structureMapV3Mutable);
+            }
+
             var registrationMutableObject = identifiableMutableObject as IRegistrationMutableObject;
             if (registrationMutableObject != null)
             {
@@ -1044,6 +1069,19 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
+        ///   The add structure map v3
+        /// </summary>
+        /// <param name="structureMapV3Mutable"></param>
+        public void AddStructureV3Map(IStructureMapV3Mutable structureMapV3Mutable)
+        {
+            if(structureMapV3Mutable != null)
+            {
+                this._structureMapV3.Remove(structureMapV3Mutable);
+                this._structureMapV3.Add(structureMapV3Mutable);
+            }
+        }
+
+        /// <summary>
         ///     The add subscription.
         /// </summary>
         /// <param name="subscriptionMutableObject">
@@ -1115,6 +1153,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                     return new HashSet<IMaintainableMutableObject>(this._processes);
                 case SdmxStructureEnumType.StructureSet:
                     return new HashSet<IMaintainableMutableObject>(this._structureSet);
+                case SdmxStructureEnumType.StructureMapV30:
+                    return new HashSet<IMaintainableMutableObject>(this._structureMapV3);
                 case SdmxStructureEnumType.ReportingTaxonomy:
                     return new HashSet<IMaintainableMutableObject>(this._reportingTaxonomy);
                 case SdmxStructureEnumType.ProvisionAgreement:
@@ -1343,6 +1383,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         public void RemoveStructureSet(IStructureSetMutableObject structureSetMutableObject)
         {
             this._structureSet.Remove(structureSetMutableObject);
+        }
+
+        /// <summary>
+        ///    The remove structure map v3
+        /// </summary>
+        /// <param name="structureMapV3Mutable">
+        ///   The structure map v3 mutable object.
+        /// </param>
+        public void RemoveStructureMapV3(IStructureMapV3Mutable structureMapV3Mutable)
+        {
+            this._structureMapV3.Remove(structureMapV3Mutable);
         }
 
         /// <summary>

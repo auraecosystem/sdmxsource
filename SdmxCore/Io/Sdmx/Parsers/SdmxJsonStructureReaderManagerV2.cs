@@ -51,7 +51,7 @@ namespace SdmxCore.Io.Sdmx.Parsers
             // RegisterReader(SdmxJsonOrganisationUnitSchemeReaderEngineV2.GetInstance());
             // RegisterReader(SdmxJsonProvisionAgreementReaderEngineV2.GetInstance());
             // RegisterReader(SdmxJsonPDQReaderEngineV2.GetInstance());
-            // RegisterReader(SdmxJsonStructureMapReaderEngineV2.GetInstance());
+            RegisterReader(SdmxJsonStructureMapReaderEngineV2.Instance);
             // RegisterReader(SdmxJsonRepresentationMapReaderEngineV2.GetInstance());
         }
 

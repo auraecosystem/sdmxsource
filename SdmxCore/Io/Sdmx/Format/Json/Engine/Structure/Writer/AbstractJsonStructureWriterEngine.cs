@@ -54,6 +54,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer
     using io.sdmx.format.json.engine.structure.writer.sdmx.v2;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.Api.Util;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
 
     public abstract class AbstractJsonStructureWriterEngine : AbstractStructureWriterEngine, IStructureWriterEngine
     {
@@ -91,6 +92,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer
                     foreach (SdmxStructureType maintainableType in SdmxStructureType.MaintainableStructureTypes)
                     {
                         string arrayName = GetMaintainableJsonKey(maintainableType);
+                       
                         switch (maintainableType.EnumType)
                         {
                             case SdmxStructureEnumType.CodeList:
@@ -178,6 +180,14 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer
                                 contentConstraints.AddAll(objects.GetMaintainables(maintainableType).Cast<IContentConstraintObject>());
                                 WriteStructuresOfType(jsonGenerator, contentConstraints, additionalLinks, arrayName,
                                     SdmxJsonContentConstraintWriterEngineV2.Instance);
+                                break;
+
+                            case SdmxStructureEnumType.StructureMapV30:
+                                ISet<IStructureMapV3Object> structureMapsV30 =
+                                    new SortedSet<IStructureMapV3Object>(MaintainableSortByIdentifiers<IStructureMapV3Object>.Instance);
+                                structureMapsV30.AddAll(objects.GetMaintainables(maintainableType).Cast<IStructureMapV3Object>());
+                                WriteStructuresOfType(jsonGenerator, structureMapsV30, additionalLinks, arrayName,
+                                    SdmxJsonStructureMapWriterEngineV2.Instance);
                                 break;
 
                                 //TODO SDMXCORE other types too

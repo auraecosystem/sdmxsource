@@ -30,6 +30,7 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Time;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping;
 using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Time;
 
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
 {
@@ -49,13 +50,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
         }
 
-        public StructureMapV3MutableCore(IStructureMapV3Object bean) : base(bean)
+        public StructureMapV3MutableCore(IStructureMapV3Object structureMap)
+            : base(structureMap)
         {
-            this._sourceRef = new StructureReferenceImpl(bean.SourceRef.TargetUrn);
-            this._targetRef = new StructureReferenceImpl(bean.TargetRef.TargetUrn);
-            this._timeFormatMapping = bean.TimeFormatMapping;
-            this._fixedOutputs = new Dictionary<string, string>(bean.FixedOutputs);
-            this._fixedInputs = new Dictionary<string, string>(bean.FixedInputs);
+            this._sourceRef = new StructureReferenceImpl(structureMap.SourceRef.TargetUrn);
+            this._targetRef = new StructureReferenceImpl(structureMap.TargetRef.TargetUrn);
+            this._timeFormatMapping = structureMap.TimeFormatMapping;          
+            foreach (var compMap in structureMap.ComponentMaps)
+            {
+                _componentMaps.Add(new ComponentMapV3MutableCore(compMap, this));
+            }
+            this._fixedOutputs = new Dictionary<string, string>(structureMap.FixedOutputs);
+            this._fixedInputs = new Dictionary<string, string>(structureMap.FixedInputs);
+            foreach (ITimePatternMapObject timePatternMapBean in structureMap.TimePatternMaps)
+            {
+                _timePatternMaps.Add(new TimePatternMapMutableCore(timePatternMapBean, this));
+            }
+            foreach (IEpochMapObject epochMaps in structureMap.EpochMap)
+            {
+                _epochMap.Add(new EpochMapMutableCore(epochMaps, this));
+            }
         }
 
 
