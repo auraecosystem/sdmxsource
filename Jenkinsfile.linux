@@ -22,7 +22,7 @@ pipeline {
   environment {
     PROJ='CommonAPI.sln'
     CONFIG="${params.build_config}"
-    DEBUG_TYPE="${params.build_config == 'Debug'? 'DebugType=embedded': 'Optimize=true'}"
+    DEBUG_TYPE="${params.build_config == 'Debug'? 'DebugType=portable': 'Optimize=true'}"
     DOTNET_CLI_HOME = "/tmp/DOTNET_CLI_HOME"
     BASH_ENV='/.profile'
   }
