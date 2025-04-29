@@ -101,6 +101,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             //var jsonString = Encoding.UTF8.GetString(rdl.InputStream.get);
             streamReader = new StreamReader(rdl.InputStream);
             jReader = new JsonTextReader(streamReader);
+            jReader.DateParseHandling = DateParseHandling.None;
         }
 
         public void Iterate(Iterator it)

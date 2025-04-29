@@ -30,8 +30,10 @@ namespace SdmxCoreTests.TestInstances
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using SdmxCoreTests.Utils;
+    using static System.Runtime.InteropServices.JavaScript.JSType;
 
     public class TestContentConstraintInstances
     {
@@ -257,6 +259,26 @@ namespace SdmxCoreTests.TestInstances
             cubeRegionExc.AddAttributeValue(keyValues2);
             tCons.ExcludedCubeRegion = cubeRegionExc;
 
+            return tCons.ImmutableInstance;
+        }
+
+        public static IContentConstraintObject GetTimeRange()
+        {
+            IContentConstraintMutableObject tCons = TestContentConstraintUtil.Create("SDMX", "CC", "1.0", new StructureReferenceImpl("ESTAT", "SSTSIND_PROD_M", "2.0", SdmxStructureEnumType.Dataflow));
+            tCons.IsDefiningActualDataPresent = true;
+            tCons.AddAnnotation(new AnnotationMutableCore() { Id = "obs_count", Title = "624", Type = "sdmx_metrics" });
+            ICubeRegionMutableObject cubeRegionInc = new CubeRegionMutableCore();
+            IKeyValuesMutable keyValues1 = new KeyValuesMutableImpl();
+            keyValues1.Id = "TIME_PERIOD";
+            var timeRange = new TimeRangeMutableCore();
+            timeRange.StartDate = new SdmxDateCore("1990-01-01T00:00:00");
+            timeRange.EndDate = new SdmxDateCore("2007-04-30T00:00:00");
+            timeRange.IsStartInclusive = true;
+            timeRange.IsEndInclusive = true;
+            timeRange.IsRange = true;
+            keyValues1.TimeRange = timeRange;
+            cubeRegionInc.AddKeyValue(keyValues1);
+            tCons.IncludedCubeRegion = cubeRegionInc;
             return tCons.ImmutableInstance;
         }
     }

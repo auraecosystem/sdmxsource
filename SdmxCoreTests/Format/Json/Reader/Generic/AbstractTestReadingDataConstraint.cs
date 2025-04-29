@@ -95,6 +95,27 @@ namespace SdmxCoreTests.Format.Json.Reader.Generic
         {           
             AssertReader(TestContentConstraintInstances.GetSeriesConstraintWithValidity());
         }
+
+
+        /// <summary>
+        /// Test parsing of time ranges from JSON.
+        /// 
+        /// Originally, the JsonTextReader automatically parsed ISO 8601 date strings (e.g., "1990-01-01T00:00:00")
+        /// into DateTime objects, resulting in GetValueAsString() returning a reformatted date (e.g., "1/1/1990 12:00:00 AM").
+        /// 
+        /// This caused parsing to behave differently between environments.
+        /// 
+        /// To fix this, DateParseHandling was set to None, ensuring that GetValueAsString()
+        /// always returns the raw JSON string without automatic DateTime conversion.
+        /// 
+        /// Parsing is now explicitly controlled and consistent across platforms.
+        /// </summary>
+        [Test]
+        public void TestTimeRange()
+        {
+            AssertReader(TestContentConstraintInstances.GetTimeRange());
+        }
+
     }
 
 }

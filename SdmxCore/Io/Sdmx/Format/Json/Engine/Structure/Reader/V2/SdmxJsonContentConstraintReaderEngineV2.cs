@@ -323,7 +323,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
                 switch (jReader.GetCurrentFieldName())
                 {
                     case "period":
-                        if (DateTime.TryParseExact(jReader.GetValueAsString(), "M/d/yyyy h:mm:ss tt", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime dateTime))
+                        if (DateTime.TryParse(jReader.GetValueAsString(), CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime dateTime))
                         {
                             date = dateTime.ToString("yyyy-MM-ddTHH:mm:ss");
                         }
