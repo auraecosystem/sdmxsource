@@ -96,8 +96,21 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.StructureMap
                 writer.WriteStartElement(Ns, "DatePatternMap");
                 writer.WriteAttribute("sourcePattern", map.Pattern);
                 writer.WriteAttribute("locale", map.Locale);
+                writer.WriteAttribute("id", map.OutputFrequencyId);
                 WriteAbstractTimePatternMap(map, writer);
                 writer.WriteEndElement(); //End EpochMap
+            }
+        }
+
+        private void WriteFrequencyFormatMaps(IList<IEpochMapObject> maps, StaxWriter writer)
+        {
+            foreach (IEpochMapObject map in maps)
+            {
+                writer.WriteStartElement(Ns, "EpochMap");
+                writer.WriteAttribute("basePeriod", map.BasePeriod.DateInSdmxFormat); 
+                writer.WriteAttribute("epochPeriod", map.EpochInterval.ToString());
+                WriteAbstractTimePatternMap(map, writer);
+                writer.WriteEndElement(); //End FixedValueMap
             }
         }
 

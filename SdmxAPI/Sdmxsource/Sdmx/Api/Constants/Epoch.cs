@@ -28,10 +28,36 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
     public enum EPOCH
     {
-        DAY,
-        SECOND,
-        MILLISECOND,
-        MICROSECOND,
-        NANOSECOND
+        day,
+        second,
+        millisecond,
+        microsecond,
+        nanosecond,
+        
+    }
+
+    public static class EpochExtensions
+    {
+        /// <summary>
+        ///   Gets the EPOCH enum value from string
+        /// </summary>
+        /// <param name="text"></param>
+        /// <returns></returns>
+        /// <exception cref="ArgumentNullException"></exception>
+        /// <exception cref="ArgumentException"></exception>
+        public static EPOCH FromString(string text)
+        {
+            if (string.IsNullOrEmpty(text))
+            {
+                throw new ArgumentNullException(text);
+            }
+
+            if (Enum.TryParse(text, true, out EPOCH result))
+            {
+                return result;
+            }
+
+            throw new ArgumentException($"'{text}' is not a valid EPOCH value.");
+        }
     }
 }
