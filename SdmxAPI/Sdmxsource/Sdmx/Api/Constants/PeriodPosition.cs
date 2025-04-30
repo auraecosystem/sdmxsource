@@ -58,6 +58,30 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     throw new ArgumentException("Invalid PERIOD_POSITION value");
             }
         }
+
+        /// <summary>
+        ///   Gets the PERIOD_POSITION enum value from string
+        /// </summary>
+        /// <param name="text"></param>
+        /// <returns></returns>
+        /// <exception cref="ArgumentNullException"></exception>
+        /// <exception cref="ArgumentException"></exception>
+        public static PERIOD_POSITION FromString(string text)
+        {
+            if (string.IsNullOrEmpty(text))
+            {
+                throw new ArgumentNullException(text);
+            }
+
+            if (Enum.TryParse(text, true, out PERIOD_POSITION result))
+            {
+                return result;
+            }
+
+            throw new ArgumentException($"'{text}' is not a valid PERIOD_POSITION value.");
+        }
+
+
     }
 
 }

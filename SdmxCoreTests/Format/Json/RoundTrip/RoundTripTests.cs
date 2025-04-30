@@ -1,14 +1,6 @@
-using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Drawing;
 using System.Globalization;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2;
 using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3;
-using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -17,7 +9,6 @@ using Org.Sdmxsource.Sdmx.Api.Util;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
 using Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing;
-using Org.Sdmxsource.Sdmx.Structureparser.Factory;
 using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
 using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
 using Org.Sdmxsource.Sdmx.Util.Objects.Container;
@@ -25,24 +16,23 @@ using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 using Org.Sdmxsource.Translator;
 using Org.Sdmxsource.Util.Io;
 using SdmxCore.Io.Sdmx.Parsers;
-using SdmxCoreTests.Format.Json.Engine.Structure.Reader.Generic;
 
 namespace SdmxCoreTests.Format.Json.RoundTrip
 {
-    
+
     internal class RoundTripTests 
     {
 
         [Test]
         public void UseJSONFileToReadThenWriteAndCompare()
         {
-            var supportedTypes = new List<SdmxStructureEnumType>() { 
+            var supportedTypes = new List<SdmxStructureEnumType>() {
                 SdmxStructureEnumType.Dataflow,
                 SdmxStructureEnumType.Dsd,
                 SdmxStructureEnumType.CodeList,
                 SdmxStructureEnumType.Categorisation,
                 SdmxStructureEnumType.ConceptScheme,
-                SdmxStructureEnumType.CategoryScheme
+                SdmxStructureEnumType.CategoryScheme,
             };
 
             var ignoreFiles = new List<string>()

@@ -126,9 +126,9 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.StructureMap
             IDictionary<string, string> attributes = reader.GetAttributes();
 
             returnBean.BasePeriod = attributes["basePeriod"];
-            if (attributes.ContainsKey("epochPeriod") && Enum.TryParse<EPOCH>(attributes["epochPeriod"].ToUpperInvariant(), out var epochPeriod))
+            if (attributes.ContainsKey("epochPeriod") && Enum.TryParse<EPOCH>(attributes["epochPeriod"], out var periodEpoch))
             {
-                returnBean.EpochInterval = epochPeriod;
+                returnBean.EpochInterval = periodEpoch;
             }
             if (attributes.ContainsKey("resolvePeriod") && Enum.TryParse<PERIOD_POSITION>(attributes["resolvePeriod"].ToUpperInvariant(), out var periodResolution))
             {
@@ -173,6 +173,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.StructureMap
                 else if (nodeName.Equals("MappedFrequencies"))
                 {
                     //returnBean.setSourceComponent(reader.getElementText());
+                    returnBean.OutputFrequencyId = reader.GetElementText();
                 }
                 else if (nodeName.Equals("TargetFrequencyID"))
                 {

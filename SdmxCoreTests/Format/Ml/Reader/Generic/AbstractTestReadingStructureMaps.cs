@@ -119,7 +119,7 @@ namespace SdmxCoreTests.Format.Ml.Reader.Generic
             var mutableMap = TestStructureMapUtil.GenerateMap(true);
             var epoch = mutableMap.AddEpochMap();
             epoch.BasePeriod = "1970";
-            epoch.EpochInterval = EPOCH.MILLISECOND;
+            epoch.EpochInterval = EPOCH.millisecond;
             epoch.OutputFrequencyId = "FREQ";
             epoch.SourceComponent = "TIME_IN";
             epoch.TargetComponent = "TIME_OUT";
