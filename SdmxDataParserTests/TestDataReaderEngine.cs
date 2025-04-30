@@ -232,6 +232,27 @@ namespace SdmxDataParserTests
             }
         }
 
+        [TestCase(@"tests/Data/CompactWithFooter.xml")]
+        public void TestCompactDataReaderForFooter(string file)
+        {
+            IDataStructureObject dsd = BuildDsd();
+            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            {
+                var dataReaderEngine = new CompactDataReaderEngine(sourceData, null, dsd);
+                while (dataReaderEngine.MoveNextDataset())
+                {
+                    while (dataReaderEngine.MoveNextKeyable())
+                    {
+                        while (dataReaderEngine.MoveNextObservation())
+                        {
+
+                        }
+                    }
+                }
+            }
+        }
+
+
         /// <summary>
         /// Tests the generic data reader.
         /// </summary>

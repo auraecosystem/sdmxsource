@@ -311,7 +311,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                                 return true;
                             }
                             
-                            if (ElementNameTable.Annotations.Is(nodeName))
+                            if (ElementNameTable.Annotations.Is(nodeName) || ElementNameTable.Footer.Is(nodeName))
                             {
                                 StaxUtil.SkipToEndNode(this.Parser, nodeName);
                             }
