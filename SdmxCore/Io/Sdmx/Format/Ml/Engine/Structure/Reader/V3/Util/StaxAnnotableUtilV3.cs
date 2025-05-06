@@ -84,7 +84,12 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util
         /// </param> 
         private static void ProcessAnnotation(IAnnotationMutableObject annotation, IStaxReader staxReader)
         {
+            var annotationIsEmpty = staxReader.IsEmptyElement;
             annotation.Id = staxReader.AttributeCount > 0 ? staxReader.GetAttributeValue(null, "id") : null;
+            if (annotationIsEmpty)
+            {
+                return;
+            }
             while (staxReader.MoveNextNode())
             {
                 string nodeName = staxReader.ElementName;

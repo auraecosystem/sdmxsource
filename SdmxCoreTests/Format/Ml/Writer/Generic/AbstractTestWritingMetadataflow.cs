@@ -53,6 +53,11 @@ namespace SdmxCoreTests.Format.Ml.Writer.Generic
         {
             AssertWriter(TestMetadataflowInstances.MultipleTargets());
         }
+        [Test]
+        public void TestAnnotation()
+        {
+            AssertWriter(TestMetadataflowInstances.MetadataWithAnnotation());
+        }
     }
 
 }

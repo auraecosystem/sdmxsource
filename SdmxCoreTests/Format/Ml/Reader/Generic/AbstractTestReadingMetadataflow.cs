@@ -54,6 +54,12 @@ namespace SdmxCoreTests.Format.Ml.Reader.Generic
             AssertReader(TestMetadataflowInstances.MultipleTargets());
         }
 
+        [Test]
+        public void TestAnnotation()
+        {
+            AssertReader(TestMetadataflowInstances.MetadataWithAnnotation());
+        }
+
     }
 
 }

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<message:Structure xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xml="http://www.w3.org/XML/1998/namespace" xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message" xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/common">
+	<message:Header>
+		<message:ID>IREF390501</message:ID>
+		<message:Test>false</message:Test>
+		<message:Prepared>2025-05-06T16:44:11Z</message:Prepared>
+		<message:Sender id="ZZZ" />
+		<message:Receiver id="not_supplied" />
+	</message:Header>
+	<message:Structures>
+		<str:Metadataflows>
+			<str:Metadataflow id="TEST_MDF" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.Metadataflow=TEST:TEST_MDF(2.4)" version="2.4" agencyID="TEST" isExternalReference="false">
+				<com:Annotations>
+					<com:Annotation id="annotationId" />
+				</com:Annotations>
+				<com:Name xml:lang="en">TEST_MDF</com:Name>
+				<str:Structure>urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataStructure=TEST:TEST_MDF(2.4)</str:Structure>
+				<str:Target>urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataStructure=TEST:TEST_MSD(1.0)</str:Target>
+			</str:Metadataflow>
+		</str:Metadataflows>
+	</message:Structures>
+</message:Structure>
