@@ -1109,15 +1109,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         "Hierarchical Code List")
                     },
                     {
-                        SdmxStructureEnumType.Hierarchy,
-                        new SdmxStructureType(
-                        SdmxStructureEnumType.Hierarchy,
-                        "codelist",
-                        "Hierarchy",
-                        "Hierarchy",
-                        SdmxStructureEnumType.HierarchicalCodelist)
-                    },
-                    {
                         SdmxStructureEnumType.HierarchyV30,
                         new SdmxStructureType(
                         SdmxStructureEnumType.HierarchyV30,
@@ -1125,6 +1116,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         "codelist",
                         "Hierarchy",
                         "Hierarchy")
+                        SdmxStructureEnumType.HierarchicalCodelist)
+                    },
+                    {
+                        SdmxStructureEnumType.Hierarchy,
+                        new SdmxStructureType(
+                        SdmxStructureEnumType.Hierarchy,
+                        typeof(IHierarchyV30),
+                        "codelist",
+                        "Hierarchy",
+                        "Hierarchy",
+                        SdmxStructureEnumType.HierarchicalCodelist)
                     },
                     {
                         SdmxStructureEnumType.HierarchyAssociation,

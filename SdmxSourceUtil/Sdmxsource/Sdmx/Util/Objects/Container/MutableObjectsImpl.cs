@@ -40,6 +40,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Process;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 
     #endregion
 
@@ -167,6 +168,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         private readonly ISet<ISubscriptionMutableObject> _subscriptions;
 
         /// <summary>
+        ///    The _hierarchyV30
+        /// </summary>
+        private readonly ISet<IHierarchyMutableObjectV30> _hierarchyV30;
+
+        /// <summary>
+        ///    The _hierarchyAssociation
+        /// </summary>
+        private readonly ISet<IHierarchyAssociationMutableObject> _hierarchyAssociation;
+
+        /// <summary>
         ///     Initializes a new instance of the <see cref="MutableObjectsImpl" /> class.
         /// </summary>
         public MutableObjectsImpl()
@@ -194,6 +205,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             this._provisionAgreement = new HashSet<IProvisionAgreementMutableObject>();
             this._registrations = new HashSet<IRegistrationMutableObject>();
             this._subscriptions = new HashSet<ISubscriptionMutableObject>();
+            this._hierarchyV30 = new HashSet<IHierarchyMutableObjectV30>();
+            this._hierarchyAssociation = new HashSet<IHierarchyAssociationMutableObject>();
         }
 
         /// <summary>
@@ -227,6 +240,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             this._provisionAgreement = new HashSet<IProvisionAgreementMutableObject>();
             this._registrations = new HashSet<IRegistrationMutableObject>();
             this._subscriptions = new HashSet<ISubscriptionMutableObject>();
+            this._hierarchyV30 = new HashSet<IHierarchyMutableObjectV30>();
+            this._hierarchyAssociation = new HashSet<IHierarchyAssociationMutableObject>();
 
             if (maintainables != null)
             {
@@ -283,6 +298,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 returnSet.UnionWith(this._provisionAgreement);
                 returnSet.UnionWith(this._registrations);
                 returnSet.UnionWith(this._subscriptions);
+                returnSet.UnionWith(this._hierarchyAssociation);
+                returnSet.UnionWith(this._hierarchyV30);
                 return returnSet;
             }
         }
@@ -546,6 +563,26 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 return this._subscriptions;
             }
         }
+
+        /// <summary>
+        ///    Gets the hierarchies
+        /// </summary>
+        public ISet<IHierarchyMutableObjectV30> Hierarchies
+        {
+            get
+            {
+                return this._hierarchyV30;
+            }
+        }
+
+        public ISet<IHierarchyAssociationMutableObject> HierarchyAssociations 
+        {
+            get
+            {
+                return this._hierarchyAssociation;
+            }
+        }
+
 
         /// <summary>
         ///     The add agency scheme.
@@ -923,6 +960,18 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             {
                 this.AddProvision(provisionAgreementMutableObject);
             }
+
+            var hierarchyMutableObjectV30 = identifiableMutableObject as IHierarchyMutableObjectV30;
+            if(hierarchyMutableObjectV30 != null)
+            {
+                this.AddHierarchyV30(hierarchyMutableObjectV30);
+            }
+
+            var hierarchyAssociationMutableObject = identifiableMutableObject as IHierarchyAssociationMutableObject;
+            if(hierarchyAssociationMutableObject != null)
+            {
+                this.AddHierarchyAssociation(hierarchyAssociationMutableObject);
+            }
         }
 
         /// <summary>
@@ -1093,6 +1142,32 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             {
                 this._subscriptions.Remove(subscriptionMutableObject);
                 this._subscriptions.Add(subscriptionMutableObject);
+            }
+        }
+
+        /// <summary>
+        ///    The add hierarchyV30
+        /// </summary>
+        /// <param name="hierarchyMutableObjectV30"></param>
+        public void AddHierarchyV30(IHierarchyMutableObjectV30 hierarchyMutableObjectV30)
+        {
+            if (hierarchyMutableObjectV30 != null)
+            {
+                this._hierarchyV30.Remove(hierarchyMutableObjectV30);
+                this._hierarchyV30.Add(hierarchyMutableObjectV30);
+            }
+        }
+
+        /// <summary>
+        ///    The add hierarchyAssociation
+        /// </summary>
+        /// <param name="hierarchyAssociationMutableObject"></param>
+        public void AddHierarchyAssociation(IHierarchyAssociationMutableObject hierarchyAssociationMutableObject)
+        {
+            if (hierarchyAssociationMutableObject != null)
+            {
+                this._hierarchyAssociation.Remove(hierarchyAssociationMutableObject);
+                this._hierarchyAssociation.Add(hierarchyAssociationMutableObject);
             }
         }
 
@@ -1405,6 +1480,24 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         public void RemoveSubscription(ISubscriptionMutableObject subscriptionMutableObject)
         {
             this._subscriptions.Remove(subscriptionMutableObject);
+        }
+
+        /// <summary>
+        ///   The remove hierarchyV30
+        /// </summary>
+        /// <param name="hierarchyMutableObjectV30"></param>
+        public void RemoveHierarchyV30(IHierarchyMutableObjectV30 hierarchyMutableObjectV30)
+        {
+            this._hierarchyV30.Remove(hierarchyMutableObjectV30);
+        }
+
+        /// <summary>
+        ///   The remove hierarchyAssociation
+        /// </summary>
+        /// <param name="hierachyAssociationMutableObject"></param>
+        public void RemoveHierachyAssociation(IHierarchyAssociationMutableObject hierachyAssociationMutableObject)
+        {
+            this._hierarchyAssociation.Remove(hierachyAssociationMutableObject);
         }
 
         // ADDERS
