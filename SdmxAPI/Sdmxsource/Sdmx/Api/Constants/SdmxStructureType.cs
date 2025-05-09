@@ -935,7 +935,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         new SdmxStructureType(
                         SdmxStructureEnumType.MetadataDocument,
                         "Metadata Document")
-                    },                 
+                    },
                      {
                         // BASE        
                         SdmxStructureEnumType.MetadataSet,
@@ -1087,7 +1087,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         "codelist",
                         "Codelist",
                         "Codelist")
-                    },                    
+                    },
                     {
                         SdmxStructureEnumType.Code,
                         new SdmxStructureType(
@@ -1116,13 +1116,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         "codelist",
                         "Hierarchy",
                         "Hierarchy")
-                        SdmxStructureEnumType.HierarchicalCodelist)
                     },
                     {
                         SdmxStructureEnumType.Hierarchy,
                         new SdmxStructureType(
                         SdmxStructureEnumType.Hierarchy,
-                        typeof(IHierarchyV30),
                         "codelist",
                         "Hierarchy",
                         "Hierarchy",
@@ -1163,7 +1161,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         "codelist",
                         "ValueList",
                         "Value List")
-                    },                  
+                    },
                     {
                         // CATEGORY SCHEME        
                         SdmxStructureEnumType.Categorisation,
@@ -1271,6 +1269,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         "Dataflow",
                         "Dataflow")
                     },
+                     {
+                        SdmxStructureEnumType.DimensionDescriptor,
+                        new SdmxStructureType(
+                        SdmxStructureEnumType.DimensionDescriptor,
+                        "datastructure",
+                        "DimensionDescriptor",
+                        "Dimension Descriptor",
+                        SdmxStructureEnumType.Dsd,
+                        DimensionList.FixedId)
+                    },
                     {
                         SdmxStructureEnumType.Dimension,
                         new SdmxStructureType(
@@ -1297,16 +1305,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         "CrossSectionalMeasure",
                         "Cross Sectional Measure",
                         SdmxStructureEnumType.Dsd)
-                    },
-                    {
-                        SdmxStructureEnumType.DimensionDescriptor,
-                        new SdmxStructureType(
-                        SdmxStructureEnumType.DimensionDescriptor,
-                        "datastructure",
-                        "DimensionDescriptor",
-                        "Dimension Descriptor",
-                        SdmxStructureEnumType.Dsd,
-                        DimensionList.FixedId)
                     },
                     {
                         SdmxStructureEnumType.MeasureDimension,
@@ -1578,6 +1576,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         "StructureSet",
                         "Structure Set")
                     },
+                     { // structuremapping
+                        SdmxStructureEnumType.StructureMapV30,
+                        new SdmxStructureType(
+                            SdmxStructureEnumType.StructureMapV30,
+                            typeof(IStructureSetObject),//TODO: Temporary add interface
+                            "structuremapping",
+                            "StructureMap",
+                            "Structure Map")
+                    },
                     {
                         SdmxStructureEnumType.StructureMap,
                         new SdmxStructureType(
@@ -1732,16 +1739,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         new SdmxStructureType(
                         SdmxStructureEnumType.MetadataAttributeUsage,
                         "Metadata Attribute Usage")
-                    },
-                    { // structuremapping
-                        SdmxStructureEnumType.StructureMapV30,
-                        new SdmxStructureType(
-                            SdmxStructureEnumType.StructureMapV30,
-                            typeof(IStructureSetObject),//TODO: Temporary add interface
-                            "structuremapping",
-                            "StructureMap",
-                            "Structure Map")
-                    },
+                    },                   
                     {
                         SdmxStructureEnumType.RepresentationMapV30,
                         new SdmxStructureType(
