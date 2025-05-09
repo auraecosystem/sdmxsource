@@ -382,6 +382,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
                     if (parentStructureEnum.NestedDepth == currentDepth)
                     {
                         returnType = parentStructureEnum;
+                        break;
                     }
 
                     parentStructureEnum = parentStructureEnum.ParentStructureType;
