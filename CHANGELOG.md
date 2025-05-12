@@ -1,5 +1,19 @@
 # Changelog
 
+## sdmxsource.net v10.6.0 (2025-05-12)
+
+### Tickets v10.6.0
+
+- SDMXRI-2491: SdmxSource .NET SDMX-ML-3.0.0 metadataset reader
+- SDMXRI-2244: SDMXRI.NET retrieve/persist StructureMap
+
+### Details v10.6.0
+
+1. Fixed bug for REST requests with dimensionAtObservation = 'All' 
+1. Fixed bug with json content constraint reader v2 reading the date wrong on linux
+1. Fixed issue with CompactDataReaderEngine not being able to handle Footer node
+1. Ignore 'limit' and 'offset' parameters until the backend implementation
+
 ## sdmxsource.net v10.5.0 (2025-04-08)
 
 ### Tickets v10.5.0

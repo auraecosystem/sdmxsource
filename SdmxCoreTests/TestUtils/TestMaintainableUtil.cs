@@ -49,6 +49,7 @@ namespace SdmxCoreTests.TestUtils
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Process;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+    using System.Security.Cryptography;
 
     /// <summary> 
     /// Used to generate objects 
@@ -612,10 +613,13 @@ namespace SdmxCoreTests.TestUtils
             return mutable.ImmutableInstance;
         }
 
-        public static IMaintainableObject AddAnnotation(IMaintainableObject maint, string title, string type, string url)
+        public static IMaintainableObject AddAnnotation(IMaintainableMutableObject mutable, string title, string type, string url)
         {
-            IMaintainableMutableObject mutable = maint.MutableInstance;
-            mutable.AddAnnotation(title, type, url);
+            IAnnotationMutableObject annotation = new AnnotationMutableCore()
+            {
+                Id = "annotationId",
+            };
+            mutable.AddAnnotation(annotation);
             return mutable.ImmutableInstance;
         }
     }

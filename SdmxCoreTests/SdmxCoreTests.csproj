@@ -132,6 +132,9 @@
     <None Update="Resources\Engine\Structure\3.0.0\Hierarchy\TestHierarchy.xml">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <None Update="Resources\Engine\Structure\3.0.0\Metadataflow\TestAnnotation.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Resources\Engine\Structure\3.0.0\MetadataProviderScheme\TestSimple.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

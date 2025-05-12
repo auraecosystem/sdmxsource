@@ -256,6 +256,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     {
                         this.SetAsOfDate(value);
                     }
+                    else if (key.Equals("limit", StringComparison.OrdinalIgnoreCase))
+                    {
+                        //Needs implementation
+                        //https://citnet.tech.ec.europa.eu/CITnet/jira/browse/SDMXRI-2569
+                    }
+                    else if (key.Equals("offset", StringComparison.OrdinalIgnoreCase))
+                    {
+                        //Needs implementation
+                        //https://citnet.tech.ec.europa.eu/CITnet/jira/browse/SDMXRI-2569
+                    }
+
                     else if (_cParamRegex.IsMatch(key))
                     {
                         string component = _cParamRegex.Match(key).Value;

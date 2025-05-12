@@ -16,7 +16,7 @@ namespace Io.Sdmx.Im.Util.Model
         /// <param name="targets"> - 1 or more targets </param>
         /// <returns>
         /// </returns> 
-        public static IMetadataFlow GenerateMetaDataflow(string agency, string id, string version, params IStructureReference[] targets)
+        public static IMetadataFlow GenerateMetaDataflow(string agency, string id, string version,bool addAnnotation = false, params IStructureReference[] targets)
         {
             IMetadataFlowMutableObject mutable = new MetadataflowMutableCore();
             IStructureReference msdRef = new StructureReferenceImpl(agency, id, version, SdmxStructureEnumType.Msd);
@@ -29,6 +29,10 @@ namespace Io.Sdmx.Im.Util.Model
                 }
             }
             TestMaintainableUtil.SetMaintainableProperties(mutable, new MaintainableRefObjectImpl(agency, id, version));
+            if (addAnnotation)
+            {
+                TestMaintainableUtil.AddAnnotation(mutable, "title", "type", "http://test.com");
+            }
             return mutable.ImmutableInstance;
         }
 
