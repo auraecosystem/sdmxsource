@@ -38,6 +38,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Process;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 
     #endregion
 
@@ -158,6 +159,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable
         ///     Gets the subscriptions.
         /// </summary>
         ISet<ISubscriptionMutableObject> Subscriptions { get; }
+
+        /// <summary>
+        ///    Gets the hierarchies
+        /// </summary>
+        ISet<IHierarchyMutableObjectV30> Hierarchies {  get; }
+        
+        /// <summary>
+        ///    Gets the hierarchy associations
+        /// </summary>
+        ISet<IHierarchyAssociationMutableObject> HierarchyAssociations { get; }
 
         /// <summary>
         ///     Adds the specified agency scheme.
@@ -345,6 +356,18 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable
         void AddSubscription(ISubscriptionMutableObject subscriptionMutableObject);
 
         /// <summary>
+        ///    The add hierarchyAssociation
+        /// </summary>
+        /// <param name="hierarchyAssociationMutableObject"></param>
+        void AddHierarchyAssociation(IHierarchyAssociationMutableObject hierarchyAssociationMutableObject);
+
+        /// <summary>
+        ///    The add hierarchyV30
+        /// </summary>
+        /// <param name="hierarchyMutableObjectV30"></param>
+        void AddHierarchyV30(IHierarchyMutableObjectV30 hierarchyMutableObjectV30);
+
+        /// <summary>
         ///     Gets all the maintainable objects of a given type
         /// </summary>
         /// <param name="structureType">
@@ -519,6 +542,18 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable
         ///     The mutable object to remove..
         /// </param>
         void RemoveSubscription(ISubscriptionMutableObject subscriptionMutableObject);
+
+        /// <summary>
+        ///   The remove hierarchyV30
+        /// </summary>
+        /// <param name="hierarchyMutableObjectV30"></param>
+        void RemoveHierarchyV30(IHierarchyMutableObjectV30 hierarchyMutableObjectV30);
+
+        /// <summary>
+        ///   The remove hierarchyAssociation
+        /// </summary>
+        /// <param name="hierachyAssociationMutableObject"></param>
+        void RemoveHierachyAssociation(IHierarchyAssociationMutableObject hierachyAssociationMutableObject);
 
         // ADD
     }

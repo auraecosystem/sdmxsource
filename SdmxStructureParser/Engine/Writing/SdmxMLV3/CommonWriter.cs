@@ -28,7 +28,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
 
     public class CommonWriter
     {
@@ -45,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
                 //order to be able to write the 3.0 xml
                 var asReference = identifiableObject.AsReference;
                 urn = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Measure).
-                        GenerateUrn(asReference.AgencyId, asReference.MaintainableId, asReference.Version,new[] { asReference.FullId}).ToString();
+                        GenerateUrn(asReference.AgencyId, asReference.MaintainableId, asReference.Version,new[] { identifiableObject.Id }).ToString();
             }
             else
             {

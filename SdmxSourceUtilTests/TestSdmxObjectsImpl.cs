@@ -785,6 +785,7 @@ namespace SdmxSourceUtilTests
                     && !structureType.EnumType.IsOneOf(
                         SdmxStructureEnumType.MetadataProvisionAgreement, 
                         SdmxStructureEnumType.MetadataConstraint, 
+                        SdmxStructureEnumType.MetadataSet,
                         SdmxStructureEnumType.DataConstraint, 
                         SdmxStructureEnumType.MetadataProviderScheme, 
                         SdmxStructureEnumType.HierarchyV30, 
