@@ -48,6 +48,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         protected Dictionary<string, string> _currentGroupKey =
             new Dictionary<string, string>();
         protected string[] groupBuffer;
+        private readonly char[] _decimalSeparators = { '.', ',' };
 
         protected List<KeyValuePair<string, string>> _currentMsdAttributes =
             new List<KeyValuePair<string, string>>();
@@ -366,6 +367,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             if (this._csvOptions.UseCultureSpecificColumnAndDecimalSeparators &&
                 column.IsNumericTextType &&
                 !this._translator.DefaultLanguage.Equals(this._translator.SelectedLanguage) &&
+                value.IndexOfAny(_decimalSeparators) != -1 &&
                 decimal.TryParse(value, NumberStyles.Number, this._translator.DefaultLanguage, out var decimalValue))
             {
                 return decimalValue.ToString(_translator.SelectedLanguage);

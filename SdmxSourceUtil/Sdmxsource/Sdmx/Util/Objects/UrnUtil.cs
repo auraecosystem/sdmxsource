@@ -324,7 +324,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
 
             string urnPrefix = splitUrn[0];
             SdmxStructureType targetEnumType = SdmxStructureType.ParsePrefix(urnPrefix);
-            if (targetEnumType != structureEnumType)
+            if (targetEnumType.EnumType != structureEnumType.EnumType)
             {
                 throw new SdmxSemmanticException(
                     ExceptionCode.StructureUrnUnexpectedPrefix, 
