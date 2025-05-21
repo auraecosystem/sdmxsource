@@ -64,62 +64,103 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             {
                 throw new ArgumentNullException(nameof(queryValue));
             }
-            
+
             // initialize parameters
             var componentFilterBuilder = RootComponentFilter.Builder
                 .NewInstance(componentName)
                 .SetAsTimeRange(isTimeRange);
-            int logicalOperator = 0;
-            RESTQueryOperator queryOperator = _defaultQueryOperator;
 
-            // when query operators detected
+            // Check if query contains explicit operators
             if (_matchComparisonOperator.IsMatch(queryValue))
             {
-                if (!_matchComparisonOperatorAtBeginning.IsMatch(queryValue))
-                {
-                    throw new SdmxSemmanticException("comparison operator must start at the beginning of the string");
-                }
-                foreach (Match match in _operatorParts.Matches(queryValue))
-                {
-                    if (match.Index > 0)
-                    {
-                        char logicalOperatorValue = queryValue[match.Index - 1];
-                        switch (logicalOperatorValue)
-                        {
-                            case ',':
-                                logicalOperator = (int)LogicalOperator.Or;
-                                break;
-                            case '+':
-                            case ' ':
-                                logicalOperator = (int)LogicalOperator.And;
-                                break;
-                            default:
-                                throw new SdmxSemmanticException($"Invalid logical operator '{logicalOperatorValue}'. Accepted values are ',' & '+'.");
-                        }
-                    }
-                    string[] complexValue = match.Value.Split(':');
-                    queryOperator = RESTQueryOperator.GetFromOperatorType(complexValue[0]);
-                    if (queryOperator == null)
-                    {
-                        string allowedOperatorTypes = string.Join(", ", RESTQueryOperator.Values.Select(v => v.OperatorType));
-                        throw new SdmxSemmanticException(
-                            "Unknown query operator '" + complexValue[0]
-                            + $"' allowed operators are [{allowedOperatorTypes}]");
-                    }
-                    
-                    // add filter values
-                    var values = complexValue[1];
-                    ParseAndAddFilterValues(componentFilterBuilder, queryOperator, logicalOperator, values);
-                }
+                ParseWithOperators(componentName, queryValue, componentFilterBuilder);
             }
-            // when no query operators detected (simplest case)
             else
             {
-                // add filter values
-                ParseAndAddFilterValues(componentFilterBuilder, queryOperator, logicalOperator, queryValue);
+                // Simple case - no explicit operators
+                ParseAndAddFilterValues(componentFilterBuilder, _defaultQueryOperator, 0, queryValue);
             }
-            
+
             return componentFilterBuilder.Build();
+        }
+
+        private void ParseWithOperators(string componentName, string queryValue, RootComponentFilter.Builder builder)
+        {
+            if (!_matchComparisonOperatorAtBeginning.IsMatch(queryValue))
+            {
+                throw new SdmxSemmanticException("comparison operator must start at the beginning of the string");
+            }
+
+            // Split by commas first (OR operator)
+            var orParts = queryValue.Split(',');
+
+            for (int orIndex = 0; orIndex < orParts.Length; orIndex++)
+            {
+                string orPart = orParts[orIndex];
+                int? logicalOperator = orIndex > 0 ? (int)LogicalOperator.Or : 0;
+
+                // Check if this part contains AND operators
+                if (_splitByAnd.IsMatch(orPart))
+                {
+                    var andParts = _splitByAnd.Split(orPart);
+
+                    for (int andIndex = 0; andIndex < andParts.Length; andIndex++)
+                    {
+                        string andPart = andParts[andIndex];
+                        int? andLogicalOperator = andIndex > 0 ? (int)LogicalOperator.And : logicalOperator;
+
+                        // Check if this part has an operator
+                        if (_matchComparisonOperator.IsMatch(andPart))
+                        {
+                            string[] operatorAndValue = andPart.Split(':');
+                            if (operatorAndValue.Length == 2)
+                            {
+                                RESTQueryOperator queryOperator = RESTQueryOperator.GetFromOperatorType(operatorAndValue[0]);
+                                if (queryOperator == null)
+                                {
+                                    string allowedOperatorTypes = string.Join(", ", RESTQueryOperator.Values.Select(v => v.OperatorType));
+                                    throw new SdmxSemmanticException(
+                                        "Unknown query operator '" + operatorAndValue[0]
+                                        + $"' allowed operators are [{allowedOperatorTypes}]");
+                                }
+
+                                // Add the filter value
+                                var values = new List<string> { operatorAndValue[1] };
+                                builder.AddFilterValues(queryOperator, andLogicalOperator, values, new List<List<string>>());
+                            }
+                        }
+                        else if (andIndex > 0) // This is a value after an AND operator
+                        {
+                            var values = new List<string> { andPart };
+                            builder.AddFilterValues(_defaultQueryOperator, andLogicalOperator, values, new List<List<string>>());
+                        }
+                    }
+                }
+                else if (_matchComparisonOperator.IsMatch(orPart))
+                {
+                    // This is a simple operator expression
+                    string[] operatorAndValue = orPart.Split(':');
+                    if (operatorAndValue.Length == 2)
+                    {
+                        RESTQueryOperator queryOperator = RESTQueryOperator.GetFromOperatorType(operatorAndValue[0]);
+                        if (queryOperator == null)
+                        {
+                            string allowedOperatorTypes = string.Join(", ", RESTQueryOperator.Values.Select(v => v.OperatorType));
+                            throw new SdmxSemmanticException(
+                                "Unknown query operator '" + operatorAndValue[0]
+                                + $"' allowed operators are [{allowedOperatorTypes}]");
+                        }
+
+                        // Add the filter value
+                        var values = new List<string> { operatorAndValue[1] };
+                        builder.AddFilterValues(queryOperator, logicalOperator, values, new List<List<string>>());
+                    }
+                }
+                else
+                {
+                    ParseAndAddFilterValues(builder, _defaultQueryOperator, logicalOperator, orPart);
+                }
+            }
         }
 
         private void ParseAndAddFilterValues(RootComponentFilter.Builder builder, RESTQueryOperator queryOperator, int? logicalOperator, string input)
