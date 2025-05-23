@@ -97,11 +97,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             if (dataStructure == null)
                 throw new ArgumentNullException("dataStructure");
 
-            if (this.datasetStarted)
+            // The same dataflow, different action (updated-after case)
+            if (this.datasetStarted && this._currentDataflow.Urn == dataflow.Urn)
             {
-                if(this._currentDataflow.Urn != dataflow.Urn)
-                    throw new InvalidOperationException("Dataset has been already started");
-
                 this.FlushRow();
                 this.ResetDatasetBuffer();
                 this.ResetSeriesKey();
@@ -111,8 +109,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 _currentAction = header?.Action ?? DatasetAction.GetFromEnum(DatasetActionEnumType.Information);
 
                 this.SetCurrentIncludeHistoryValues(header);
-
-                // The same dataflow, different action (updated-after case)
                 return;
             }
 
