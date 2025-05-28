@@ -442,9 +442,16 @@ internal class StructureSectionSectionWriter
 
     private void WriteComponentValues(IComponentSuperObject component, SpecificDataSetStateIndex specificDataSetStateIndex, bool isTime)
     {
+        var allCodes = new List<string>(specificDataSetStateIndex.GetReportedValues(component.Id));
+
+        if (!allCodes.Any())
+        {
+            this._jsonGenerator.WriteNullField("values");
+            return;
+        }
+
         _log.Debug("[values]");
         this._jsonGenerator.WriteArrayFieldStart("values");
-        var allCodes = new List<string>(specificDataSetStateIndex.GetReportedValues(component.Id));
 
         var codelist = isTime ? null : component.GetCodelist(true);
         var map = !isTime && _useHierarchicalCodelists
