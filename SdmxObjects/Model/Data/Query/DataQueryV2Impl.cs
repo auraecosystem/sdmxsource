@@ -99,6 +99,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             var dataQueryV2 = _dataQuery as IRestDataQueryV2;
             if (dataQueryV2 != null)
             {
+                //when dataquery is not generic(i.e doenst contain `*` we expect only one structure reference)
+                //otherwise there might be multiple dataflows as reference
                 if (!dataQueryV2.HasGenericElement || 
                     (dataQueryV2.Measures == Measures.GetFromEnum(MeasuresEnumType.None) && dataQueryV2.Attributes == Attributes.GetFromEnum(AttributesEnumType.Msd)))
                 {

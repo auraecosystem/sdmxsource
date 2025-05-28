@@ -83,13 +83,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Extension
         public static bool IsGeneric(this IStructureReference reference)
         {
             if (SdmxConstants.RestWildcard.Equals(reference.AgencyId)
-                || SdmxConstants.RestWildcard.Equals(reference.MaintainableId)
-                || SdmxConstants.RestWildcard.Equals(reference.Version)
-                //might have been already nullified by the above method
-                || reference.AgencyId == null
-                || reference.MaintainableId == null
-                || reference.Version == null
-                )
+             || SdmxConstants.RestWildcard.Equals(reference.MaintainableId)
+             || string.Equals(reference.Version, SdmxConstants.RestWildcard)
+             || reference.Version?.Contains(SdmxConstants.RestWildcard) == true
+             || reference.AgencyId == null
+             || reference.MaintainableId == null
+             || reference.Version == null)
+
             {
                 return true;
             }

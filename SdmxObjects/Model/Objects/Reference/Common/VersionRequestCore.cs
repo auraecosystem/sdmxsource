@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
     public class VersionRequestCore : IVersionRequest
     {
         private static readonly string _latestStable = "+";
-        private static readonly string _latestUnStable = "+";
+        private static readonly string _latestUnStable = "~";
         /// <summary>
         /// No idea why this should be public.
         /// </summary>
@@ -107,8 +107,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                 {
                     this._wildcard = new VersionWildcardCore(wildCardInt.wildCardType.Value, PositionValues[wildCardInt.wildCardPosition]);
                 }
-
-                PopulateVersionParticles(particles);
+                //if particles.Length it means that we just have an wildcard
+                //and that should match all possible versions and we don't need to populate
+                //particles, it will match the latest irregardless of version format
+                //~ This matches the latest available version of an artefact in form of x, x.y, x.y.z or x.y.z-ext.
+                if (particles.Length > 1)
+                {
+                    PopulateVersionParticles(particles);
+                }
             }
             this._validFrom = null;
             this._validTo = null;
@@ -137,7 +143,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                     {
                         throw new SdmxSemmanticException("Only versions with 2 or 3 parts are supported.");
                     }
-                    PopulateVersionParticles(particles);
+                    if (particles.Length > 1)
+                    {
+                        PopulateVersionParticles(particles);
+                    }
                 }
             }
 
@@ -156,9 +165,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                 if (returnLatest) 
                 {
                     var latestChar = returnStable ? _latestStable : _latestUnStable;
-                    return version.Split(',').Select(v => new VersionRequestCore(v + latestChar)).ToArray();
+                    return version.Split(',')
+                                  .Select(v =>
+                                  {
+                                      // Remove any extension part "-draft", "-beta"
+                                      // If other parameters for the function are ok 2.4.3-draft will be transformed to 2.4.3~
+                                      var baseVersion = v.Split('-')[0]; 
+                                      return new VersionRequestCore(baseVersion + latestChar);
+                                  })
+                                  .ToArray();
+
                 }
-                
+
                 return version.Split(',').Select(v => new VersionRequestCore(v)).ToArray();
             }
             else if (returnLatest) {
@@ -249,18 +267,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
             }
         }
 
-        private int? VersionAsInt(string particle)
+        private int VersionAsInt(string particle)
         {
+            // Define regex to match any wildcard character
             Regex wildCardRegex = new Regex(@"[+~*]");
-            if (int.TryParse(wildCardRegex.Replace(particle, ""), out int result))
+
+            // If particle is exactly a wildcard (e.g., "~", "+", "*")
+            if (wildCardRegex.IsMatch(particle) && particle.All(c => "+~*".Contains(c)))
             {
-                return result;
+                return 0;
             }
-            else
+
+            // Remove wildcard characters and try to parse what's left
+            string stripped = wildCardRegex.Replace(particle, "");
+
+            if (int.TryParse(stripped, out int value))
             {
-                return null;
+                return value;
             }
+
+            // Fallback if parsing fails — you can throw or return 0 depending on your use case
+            throw new FormatException($"Invalid version particle: '{particle}'");
         }
+
 
         #endregion
 
