@@ -47,5 +47,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
         /// A collection of filters for the components
         /// </summary>
         IList<ComponentFilter> ComponentFilters { get; }
+
+        /// <summary>
+        ///  Gets the DataQuery
+        /// </summary>
+        public IRestDataQueryV2 DataQuery { get;  }
     }
 }

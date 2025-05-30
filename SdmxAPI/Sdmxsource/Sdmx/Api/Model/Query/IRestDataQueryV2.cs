@@ -78,5 +78,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         /// Checks if the query has generic values ('*' or null)
         /// </summary>
         bool HasGenericElement { get; }
+
+        /// <summary>
+        ///  Gets the Limit
+        /// </summary>
+        public int? Limit { get; }
+
+        /// <summary>
+        ///  Gets the OffSet
+        /// </summary>
+        public int? OffSet { get; }
     }
 }

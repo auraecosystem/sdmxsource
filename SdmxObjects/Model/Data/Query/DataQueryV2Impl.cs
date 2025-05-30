@@ -59,7 +59,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// <param name="dataQuery">The data query.</param>
         /// <param name="retrievalManager">The retrieval manager.</param>
         /// <param name="applyContentConstraints">The apply contentConstraints flag.</param>
-        /// <param name="applyWildcardValues">The apply wildcard flag.</param>
         /// <exception cref="SdmxNoResultsException">See base constructor.</exception>
         /// <exception cref="SdmxSemmanticException">See base constructor.</exception>
         /// <exception cref="ArgumentNullException">See base constructor.</exception>
