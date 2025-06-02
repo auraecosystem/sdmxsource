@@ -423,7 +423,7 @@ internal class SpecificDataSetStateIndex
 
     public bool IsComplex(IComponent a)
     {
-        return DataStructureUtil.IsArray(a) || a.IsMultilingual;
+        return DataStructureUtil.IsArray(a);
     }
 
     private void BuildMeasureIndex(IDataStructureObject dataStructureObject)
