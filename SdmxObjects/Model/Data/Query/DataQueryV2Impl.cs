@@ -51,6 +51,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
     /// </summary>
     public class DataQueryV2Impl : DataQueryImpl, IDataQueryV2
     {
+        private readonly int? _limit;
+        private readonly int? _offset;
 
         /// <summary>
         /// Initializes a new instance of the class <see cref="DataQueryV2Impl"/>.
@@ -66,6 +68,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             : base(dataQuery, retrievalManager, applyContentConstraints)
         {
             this.DataQuery = dataQuery;
+            this._limit = dataQuery.Limit;
+            this._offset = dataQuery.OffSet;
         }
 
         /// <summary>
@@ -121,5 +125,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// <inheritdoc/>
         /// </summary>
         public override List<IStructureReference> StructureReferences => DataQuery.StructureReferences.ToList();
+
+        public int? Limit => _limit;
+
+        public int? OffSet => _offset;
     }
 }

@@ -36,7 +36,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
     /// <summary>
     /// This interface extends the <see cref="IDataQuery"/> for the SDMX REST 2.0 data query.
     /// </summary>
-    public interface IDataQueryV2 : IDataQuery
+    public interface IDataQueryV2 : IDataQuery, IQueryV2Parameters
     {
         /// <summary>
         /// Allows for the <see cref="IDataQuery"/> to build from multiple rest queries.
@@ -47,10 +47,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
         /// A collection of filters for the components
         /// </summary>
         IList<ComponentFilter> ComponentFilters { get; }
-
-        /// <summary>
-        ///  Gets the DataQuery
-        /// </summary>
-        public IRestDataQueryV2 DataQuery { get;  }
+      
     }
 }

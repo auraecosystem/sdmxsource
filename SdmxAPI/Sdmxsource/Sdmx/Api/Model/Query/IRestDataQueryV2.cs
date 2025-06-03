@@ -37,7 +37,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
     /// <summary>
     /// This interface extends the <see cref="IRestDataQuery"/> for the SDMX REST 2.0 Data Query.
     /// </summary>
-    public interface IRestDataQueryV2 : IRestDataQuery
+    public interface IRestDataQueryV2 : IRestDataQuery, IQueryV2Parameters
     {
         /// <summary>
         /// Allow multiple <see cref="IStructureReference"/>s
@@ -78,15 +78,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         /// Checks if the query has generic values ('*' or null)
         /// </summary>
         bool HasGenericElement { get; }
-
-        /// <summary>
-        ///  Gets the Limit
-        /// </summary>
-        public int? Limit { get; }
-
-        /// <summary>
-        ///  Gets the OffSet
-        /// </summary>
-        public int? OffSet { get; }
+    
     }
 }
