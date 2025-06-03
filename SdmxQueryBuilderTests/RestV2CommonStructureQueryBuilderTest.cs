@@ -132,7 +132,7 @@ namespace SdmxQueryBuilderTests
             string structure = "datastructure";
             string agencyID = "*";
             string resourceID = "*";
-            string version = "1.0.0-ext,2.1+.7)";
+            string version = "1.0.0-ext,2.1+.7";
             string childRefs = null;
             string detail = null;
             string references = null;
@@ -158,7 +158,7 @@ namespace SdmxQueryBuilderTests
             Assert.IsTrue(version2.SpecifiesVersion);
             Assert.AreEqual(2, version2.Major);
             Assert.AreEqual(1, version2.Minor);
-            Assert.IsNull(version2.Patch);
+            Assert.AreEqual(7,version2.Patch);
             Assert.IsNull(version2.Extension);
             Assert.AreEqual(VersionPosition.Minor, version2.WildCard.WildcardPosition);
             Assert.AreEqual(VersionQueryTypeEnum.LatestStable, version2.WildCard.WildcardType);
