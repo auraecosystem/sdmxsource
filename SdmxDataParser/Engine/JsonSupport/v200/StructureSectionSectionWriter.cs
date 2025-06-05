@@ -66,13 +66,13 @@ internal class StructureSectionSectionWriter
     public IList<IFooterMessage> Errors => _errors;
 
 
-    public StructureSectionSectionWriter(JsonGenerator jsonGenerator, DatasetStructureIndex datasetStructureIndex, ITranslator translator, Dictionary<string, Dictionary<string, HclSupport.HclCode>> hclDictionary)
+    public StructureSectionSectionWriter(JsonGenerator jsonGenerator, DatasetStructureIndex datasetStructureIndex, ITranslator translator, Dictionary<string, Dictionary<string, HclSupport.HclCode>> hclDictionary, bool useHierarchicalCodelists)
     {
         _jsonGenerator = jsonGenerator;
         _datasetStructureIndex = datasetStructureIndex;
         _translator = translator;
         _hclDictionary = hclDictionary;
-        _useHierarchicalCodelists = _hclDictionary != null && _hclDictionary.Count > 0;
+        _useHierarchicalCodelists = useHierarchicalCodelists;
     }
 
     public void WriteStructures()
