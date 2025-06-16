@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping.V3
                 {
                     this._validFrom = sdmxObject.ValidityPeriod.GetStartPeriod().DateInSdmxFormat;
                 }
-                if (sdmxObject.ValidityPeriod.HasStartPeriod())
+                if (sdmxObject.ValidityPeriod.HasEndPeriod())
                 {
                     this._validTo = sdmxObject.ValidityPeriod.GetEndPeriod().DateInSdmxFormat;
                 }
