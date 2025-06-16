@@ -103,7 +103,7 @@ namespace SdmxDataParserTests
             StaxUtil.JumpToNode(reader, "Structure", "DataSet");
             Assert.That(reader.LocalName, Is.EqualTo("Structure"));
             Assert.That(reader.GetAttribute("namespace"), Is.Not.Null);
-            Assert.That(reader.GetAttribute("dimensionAtObservation"), Is.EqualTo(DimensionObject.TimeDimensionFixedId));
+            Assert.That(reader.GetAttribute("dimensionAtObservation"), Is.EqualTo(dimAtObservation));
         }
         [Test]
         public void SimpleDataASttributesTest()
