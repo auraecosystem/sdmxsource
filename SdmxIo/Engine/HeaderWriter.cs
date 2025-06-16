@@ -157,7 +157,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             }
             else if (this.TargetSchema == SdmxSchemaEnumType.VersionThree)
             {
-                WriteHeader30(header, SdmxStructureEnumType.Dsd);
+                WriteHeader30(header, SdmxStructureEnumType.Dsd, dimensionAtObservation);
             }
             else
             {
@@ -182,7 +182,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             }
             else if(this.TargetSchema == SdmxSchemaEnumType.VersionThree)
             {
-                WriteHeader30(header,SdmxStructureEnumType.Dataflow);
+                WriteHeader30(header,SdmxStructureEnumType.Dataflow,dimensionAtObservation);
             }
             else
             {
@@ -190,7 +190,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             }
         }
 
-        private void WriteHeader30(IHeader header, SdmxStructureEnumType structureEnumType)
+        private void WriteHeader30(IHeader header, SdmxStructureEnumType structureEnumType, string dimensionAtObservation)
         {
             IHeader providedHeader = header;
             SdmxSchemaEnumType sdmxSchema = this.TargetSchema.EnumType;
@@ -243,11 +243,14 @@ namespace Estat.Sri.SdmxParseBase.Engine
 
                 // structure specific namespace attribute (mandatory)
                 // <xs:attribute name="namespace" type="xs:anyURI" use="required"/>
+                // dimension at observation attribute
+                string dimensionAtObs = dimensionAtObservation ?? DimensionObject.TimeDimensionFixedId;
                 this.WriteAttributeString(
                                         AttributeNameTable.@namespace,
-                                        WriterHelper.GenerateStructureSpecificNameSpace30(structure.StructureReference.TargetUrn, structure.DimensionAtObservation));
-                
-                this.WriteAttributeString(AttributeNameTable.dimensionAtObservation, structure.DimensionAtObservation);
+                                        WriterHelper.GenerateStructureSpecificNameSpace30(structure.StructureReference.TargetUrn, dimensionAtObs));
+
+               
+                this.WriteAttributeString(AttributeNameTable.dimensionAtObservation, dimensionAtObs);
 
                 writeRef(this.Namespaces.Common, structureElement, structure.StructureReference);
 

@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="DataReaderWriterTransform.cs" company="EUROSTAT">
 //   Date Created : 2016-09-07
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -927,12 +927,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
 
                 if (!keyable.TimeSeries)
                 {
-                    if (keyable.ObsTime == null)
-                    {
-                        throw new SdmxSemmanticException("Dataset is cross sectional, cross section is missing a time");
-                    }
+                    //if (keyable.ObsTime == null)
+                    //{
+                    //    throw new SdmxSemmanticException("Dataset is cross sectional, cross section is missing a time");
+                    //}
 
-                    dataWriterEngine.WriteSeriesKeyValue(DimensionObject.TimeDimensionFixedId, keyable.ObsTime);
+                    //dataWriterEngine.WriteSeriesKeyValue(DimensionObject.TimeDimensionFixedId, keyable.ObsTime);
                 }
             }
             else

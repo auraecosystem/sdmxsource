@@ -267,7 +267,7 @@ namespace SdmxObjectsTests
                 new object[]{"2.4.*-draft-ext",
                     new DummyVersionRequest()
                     {
-                        Major = 2, Minor = 4, Patch = null,
+                        Major = 2, Minor = 4, Patch = 0,
                         SpecifiesVersion = true,
                         VersionQueryType = VersionQueryTypeEnum.All,
                         Extension = "draft-ext",
@@ -277,8 +277,8 @@ namespace SdmxObjectsTests
                 new object[]{"+.4.1-ext", // is that valid?
                     new DummyVersionRequest()
                     {
-                        Major = null, Minor = 4, Patch = 1,
-                        SpecifiesVersion = false,
+                        Major = 0, Minor = 4, Patch = 1,
+                        SpecifiesVersion = true,
                         VersionQueryType = VersionQueryTypeEnum.LatestStable,
                         Extension = "ext",
                         WildCard = new VersionWildcardCore(VersionQueryTypeEnum.LatestStable, VersionPosition.Major)
@@ -308,7 +308,7 @@ namespace SdmxObjectsTests
                 new object[]{"3.~.0",
                     new DummyVersionRequest()
                     {
-                        Major =3, Minor = null, Patch = 0,
+                        Major =3, Minor = 0, Patch = 0,
                         SpecifiesVersion = true,
                         VersionQueryType = VersionQueryTypeEnum.Latest,
                         Extension = null,
@@ -343,7 +343,7 @@ namespace SdmxObjectsTests
                 new object[]{"1.*.0",
                     new DummyVersionRequest()
                     {
-                        Major =1, Minor = null, Patch = 0,
+                        Major =1, Minor = 0, Patch = 0,
                         SpecifiesVersion = true,
                         VersionQueryType = VersionQueryTypeEnum.All,
                         Extension = null,

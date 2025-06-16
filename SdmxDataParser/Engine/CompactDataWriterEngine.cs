@@ -44,6 +44,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.DataParser.Properties;
     using Org.Sdmxsource.Sdmx.Util.Objects;
+    using Org.Sdmxsource.Sdmx.Util.Sdmx;
 
     /// <summary>
     ///     This class is responsible for writing Compact SDMX-ML data messages
@@ -282,10 +283,20 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             base.StartDataset(dataflow, dsd, header, annotations);
             this._primaryMeasureConcept = this.GetComponentId(dsd.PrimaryMeasure);
             this._compactNs = !this.IsHigherThanTwoPoinZero ? this.Namespaces.DataSetStructureSpecific : NamespacePrefixPair.Empty;
-            this._obsConcept = this.IsHigherThanTwoPoinZero ? this.DimensionAtObservation : ConceptRefUtil.GetConceptId(this.KeyFamily.TimeDimension.ConceptRef);
+            this._obsConcept = GetObsConcept(dsd);
 
             // we must store the annotations because the element still open and attributes may be written.
             this._datasetAnnotations = annotations;
+        }
+
+        private string GetObsConcept(IDataStructureObject dsd)
+        {
+            
+            if(this.IsThree && DimensionAtObservationHelper.IsAllDimensions(this.DimensionAtObservation))
+            {
+                return DimensionAtObservationHelper.BuildEffectiveDimensionAtObservation(this.DimensionAtObservation, dsd);
+            }
+            return this.IsHigherThanTwoPoinZero ? this.DimensionAtObservation : ConceptRefUtil.GetConceptId(this.KeyFamily.TimeDimension.ConceptRef);
         }
 
         /// <summary>
