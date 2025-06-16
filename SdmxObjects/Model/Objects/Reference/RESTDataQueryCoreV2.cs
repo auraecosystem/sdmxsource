@@ -91,6 +91,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </summary>
         private SdmxStructureType _contextHolder;
 
+        private int? _limit;
+        private int? _offset;   
+
         /// <inheritdoc />
         public RESTDataQueryCoreV2(IList<string> querystring, IDictionary<string, string> queryParameters) 
             : base(querystring, queryParameters)
@@ -130,6 +133,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         ///  Gets the time filters
         /// </summary>
         public IList<ICommonTimePeriodFilter> TimeFilters => _timeFilters;
+
+        /// <summary>
+        ///  Gets the Limit
+        /// </summary>
+        public int? Limit => _limit;
+
+        /// <summary>
+        ///  Gets the OffSet
+        /// </summary>
+        public int? OffSet => _offset;
 
         /// <inheritdoc />
         public virtual IStructureReferenceIterator StartFlowRefIterator()
@@ -257,14 +270,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                         this.SetAsOfDate(value);
                     }
                     else if (key.Equals("limit", StringComparison.OrdinalIgnoreCase))
-                    {
-                        //Needs implementation
-                        //https://citnet.tech.ec.europa.eu/CITnet/jira/browse/SDMXRI-2569
+                    {                       
+                        this.SetLimit(value);
                     }
                     else if (key.Equals("offset", StringComparison.OrdinalIgnoreCase))
                     {
-                        //Needs implementation
-                        //https://citnet.tech.ec.europa.eu/CITnet/jira/browse/SDMXRI-2569
+                       this.SetOffSet(value);
                     }
 
                     else if (_cParamRegex.IsMatch(key))
@@ -339,6 +350,34 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 }
 
                 _timeFilters = new ComponentFilterParserUtils().ParseTime(value);
+            }
+        }
+
+        private void SetLimit(string limit) 
+        {
+            try
+            {
+                _limit = int.Parse(limit);
+            }
+            catch (FormatException e)
+            {
+                throw new SdmxSemmanticException(
+                        "Query parameter 'firstNObservations' expects an Integer, was given: " + limit,
+                            e);
+            }
+        }
+
+        private void SetOffSet(string offSet)
+        {
+            try
+            {
+                _offset = int.Parse(offSet);
+            }
+            catch (FormatException e)
+            {
+                throw new SdmxSemmanticException(
+                        "Query parameter 'firstNObservations' expects an Integer, was given: " + offSet,
+                            e);
             }
         }
 

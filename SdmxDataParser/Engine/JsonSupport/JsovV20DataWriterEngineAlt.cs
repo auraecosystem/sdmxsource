@@ -100,7 +100,6 @@ public class JsovV20DataWriterEngineAlt : IDataWriterEngine
     private bool _isFlat;
     private string _dimensionAtObservation;
 
-    // TODO copy support for HCL
     private Dictionary<string,Dictionary<string,HclSupport.HclCode>> _hclDictionary;
     
     private SpecificDataSetStateIndex _specificDataSetStateIndex;
@@ -531,7 +530,7 @@ public class JsovV20DataWriterEngineAlt : IDataWriterEngine
             if (_jsonGenerator != null && _datasetStructureIndex.CurrentDataSetIndex >=0 )
             {
                 CloseDataSetArray();
-                StructureSectionSectionWriter structureSectionWriter = new StructureSectionSectionWriter(_jsonGenerator, _datasetStructureIndex, Translator, _hclDictionary);
+                StructureSectionSectionWriter structureSectionWriter = new StructureSectionSectionWriter(_jsonGenerator, _datasetStructureIndex, Translator, _hclDictionary, _useHierarchicalCodelists);
                 structureSectionWriter.WriteStructures();
                 _jsonGenerator.WriteEndObject(); // close data
                 IList<IFooterMessage> errors = structureSectionWriter.Errors;
