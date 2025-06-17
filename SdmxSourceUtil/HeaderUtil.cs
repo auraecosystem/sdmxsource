@@ -32,7 +32,7 @@ namespace Org
             }
             else
             {
-                return StructureOutputFormatEnumType.SdmxV21StructureDocument;
+                return StructureOutputFormatEnumType.SdmxV3StructureDocument;
             }
         }
     }

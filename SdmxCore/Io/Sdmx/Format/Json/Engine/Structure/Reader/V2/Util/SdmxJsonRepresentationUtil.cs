@@ -55,7 +55,18 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util
                         break;
                     case "maxOccurs":
                         // NOTE SDMXSOURCE_SDMXCORE CHANGE
-                        representation.MaxOccurs = new FiniteOccurenceObjectCore(jReader.GetValueAsInt());
+                        var maxOccursString = jReader.GetValueAsString();
+                        if (!string.IsNullOrEmpty(maxOccursString))
+                        {
+                            if (maxOccursString.Equals("unbounded"))
+                            {
+                                representation.MaxOccurs = UnboundedOccurenceObjectCore.Instance;
+                            }
+                            if (int.TryParse(maxOccursString, out int maxOccursInt))
+                            {
+                                representation.MaxOccurs = new FiniteOccurenceObjectCore(maxOccursInt);
+                            }
+                        }
                         break;
                 }
             }
