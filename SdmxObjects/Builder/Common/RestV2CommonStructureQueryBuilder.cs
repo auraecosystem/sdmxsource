@@ -71,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common
                 builder.SetVersionRequests(new VersionRequestCore(queryParams.Version));
             }
 
-            if (ObjectUtil.ValidString(queryParams.SpecificItemIds))
+            if (SdmxStructureTypeUtils.IsItemScheme(structureType) && ObjectUtil.ValidString(queryParams.SpecificItemIds))
             {
                 var itemType = SdmxStructureTypeUtils.GetItemStructureType(structureType);
                 var childReferences = queryParams.SpecificItemIds.Split(',')
