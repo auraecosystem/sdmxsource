@@ -36,6 +36,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ConceptScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping.V3;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Process;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
@@ -178,6 +179,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         private readonly ISet<IHierarchyAssociationMutableObject> _hierarchyAssociation;
 
         /// <summary>
+        ///    The _representation map
+        /// </summary>
+        private readonly ISet<IRepresentationMapMutableObject> _representationMap;
+
+        /// <summary>
         ///     Initializes a new instance of the <see cref="MutableObjectsImpl" /> class.
         /// </summary>
         public MutableObjectsImpl()
@@ -207,6 +213,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             this._subscriptions = new HashSet<ISubscriptionMutableObject>();
             this._hierarchyV30 = new HashSet<IHierarchyMutableObjectV30>();
             this._hierarchyAssociation = new HashSet<IHierarchyAssociationMutableObject>();
+            this._representationMap = new HashSet<IRepresentationMapMutableObject>();
         }
 
         /// <summary>
@@ -242,6 +249,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             this._subscriptions = new HashSet<ISubscriptionMutableObject>();
             this._hierarchyV30 = new HashSet<IHierarchyMutableObjectV30>();
             this._hierarchyAssociation = new HashSet<IHierarchyAssociationMutableObject>();
+            this._representationMap = new HashSet<IRepresentationMapMutableObject>();
 
             if (maintainables != null)
             {
@@ -300,6 +308,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 returnSet.UnionWith(this._subscriptions);
                 returnSet.UnionWith(this._hierarchyAssociation);
                 returnSet.UnionWith(this._hierarchyV30);
+                returnSet.UnionWith(this._representationMap);
                 return returnSet;
             }
         }
@@ -575,6 +584,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             }
         }
 
+        /// <summary>
+        ///   Gets the hierarchyAssociations
+        /// </summary>
         public ISet<IHierarchyAssociationMutableObject> HierarchyAssociations 
         {
             get
@@ -583,6 +595,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             }
         }
 
+        /// <summary>
+        ///   Gets the representation maps
+        /// </summary>
+        public ISet<IRepresentationMapMutableObject> RepresentationMaps 
+        { 
+            get
+            { 
+                return this._representationMap;
+            }
+        }
 
         /// <summary>
         ///     The add agency scheme.
@@ -972,6 +994,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             {
                 this.AddHierarchyAssociation(hierarchyAssociationMutableObject);
             }
+
+            var representationMap = identifiableMutableObject as IRepresentationMapMutableObject;
+            if(representationMap != null)
+            {
+                this.AddRepresentationMap(representationMap);
+            }
         }
 
         /// <summary>
@@ -1168,6 +1196,19 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             {
                 this._hierarchyAssociation.Remove(hierarchyAssociationMutableObject);
                 this._hierarchyAssociation.Add(hierarchyAssociationMutableObject);
+            }
+        }
+
+        /// <summary>
+        ///   The add representation map
+        /// </summary>
+        /// <param name="representationMapMutableObject"></param>
+        public void AddRepresentationMap(IRepresentationMapMutableObject representationMapMutableObject) 
+        {
+            if(representationMapMutableObject != null)
+            {
+                this._representationMap.Remove(representationMapMutableObject);
+                this._representationMap.Add(representationMapMutableObject);
             }
         }
 
@@ -1498,6 +1539,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         public void RemoveHierachyAssociation(IHierarchyAssociationMutableObject hierachyAssociationMutableObject)
         {
             this._hierarchyAssociation.Remove(hierachyAssociationMutableObject);
+        }
+
+        /// <summary>
+        ///  The remove representation map
+        /// </summary>
+        /// <param name="representationMapMutableObject"></param>
+        public void RemoveRepresentationMap(IRepresentationMapMutableObject representationMapMutableObject)
+        {
+            this._representationMap.Remove(representationMapMutableObject);
         }
 
         // ADDERS
