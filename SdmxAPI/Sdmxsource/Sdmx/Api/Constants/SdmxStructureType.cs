@@ -1605,6 +1605,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         SdmxStructureEnumType.StructureSet)
                     },
                     {
+                        SdmxStructureEnumType.RepresentationMapV30,
+                        new SdmxStructureType(
+                            SdmxStructureEnumType.RepresentationMapV30,
+                            typeof(IRepresentationMapObject),//TODO: Temporary add interface
+                            "structuremapping",
+                            "RepresentationMap",
+                            "Representation Map")
+                    },
+                    {
                         SdmxStructureEnumType.RepresentationMap,
                         new SdmxStructureType(
                         SdmxStructureEnumType.RepresentationMap,
@@ -1739,16 +1748,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         new SdmxStructureType(
                         SdmxStructureEnumType.MetadataAttributeUsage,
                         "Metadata Attribute Usage")
-                    },                   
-                    {
-                        SdmxStructureEnumType.RepresentationMapV30,
-                        new SdmxStructureType(
-                            SdmxStructureEnumType.RepresentationMapV30,
-                            typeof(IRepresentationMapObject),//TODO: Temporary add interface
-                            "structuremapping",
-                            "RepresentationMap",
-                            "Representation Map")
-                    },
+                    },                                      
                     {
                         SdmxStructureEnumType.ConceptSchemeMapV30,
                         new SdmxStructureType(

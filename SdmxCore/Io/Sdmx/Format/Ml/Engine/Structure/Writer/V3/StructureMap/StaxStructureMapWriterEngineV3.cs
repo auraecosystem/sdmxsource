@@ -23,19 +23,16 @@
 
 namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.StructureMap
 {
-    using System;
     using System.Collections.Generic;
-    using System.Xml;
     using global::Io.Sdmx.Api.Singleton;
     using global::Io.Sdmx.Core.Sdmx.Api.Model.Structure;
-    using global::Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
     using global::Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3;
+    using global::Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
+    using global::Io.Sdmx.Utils.Core.Application;
     using global::Io.Sdmx.Utils.Core.Xml;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Time;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using global::Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Provision;
-    using global::Io.Sdmx.Utils.Core.Application;
 
     public class StaxStructureMapWriterEngineV3 : AbstractV3Writer<IStructureMapV3Object>, IFusionSingleton
     {

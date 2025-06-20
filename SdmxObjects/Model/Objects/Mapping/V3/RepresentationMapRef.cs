@@ -25,6 +25,7 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
 {
     using System.Collections.Generic;
+    using System.Collections.Immutable;
     using System.Linq;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -119,12 +120,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
                 };
                 return references;
             }
-            return (ISet<ICrossReference>)Enumerable.Empty<ICrossReference>();
+            return ImmutableHashSet<ICrossReference>.Empty;
         }
      
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
-            return (ISet<ISdmxObject>)Enumerable.Empty<ISdmxObject>();
+            return ImmutableHashSet<ISdmxObject>.Empty;
         }
                    
         public string GetKey()

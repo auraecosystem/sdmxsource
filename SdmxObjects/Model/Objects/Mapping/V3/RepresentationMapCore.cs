@@ -170,8 +170,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////REFERENCES				             //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
-        //@Override
-        protected ISet<ICrossReference> GetCrossReferenceInternal()
+
+        protected override ISet<ICrossReference> GetCrossReferenceInternal()
         {
             ISet<ICrossReference> references = new HashSet<ICrossReference>();
             foreach (IMappedRelationshipObject mappedRelationship in this.mappedValues)

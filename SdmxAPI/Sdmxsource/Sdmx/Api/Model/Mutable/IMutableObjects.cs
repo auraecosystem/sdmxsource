@@ -34,6 +34,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ConceptScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping.V3;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Process;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
@@ -169,6 +170,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable
         ///    Gets the hierarchy associations
         /// </summary>
         ISet<IHierarchyAssociationMutableObject> HierarchyAssociations { get; }
+
+        /// <summary>
+        ///   Gets the representation maps
+        /// </summary>
+        ISet<IRepresentationMapMutableObject> RepresentationMaps { get; }
 
         /// <summary>
         ///     Adds the specified agency scheme.
@@ -368,6 +374,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable
         void AddHierarchyV30(IHierarchyMutableObjectV30 hierarchyMutableObjectV30);
 
         /// <summary>
+        ///   The add reprsentation map
+        /// </summary>
+        /// <param name="representationMapMutableObject"></param>
+        void AddRepresentationMap(IRepresentationMapMutableObject representationMapMutableObject);
+
+        /// <summary>
         ///     Gets all the maintainable objects of a given type
         /// </summary>
         /// <param name="structureType">
@@ -554,6 +566,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable
         /// </summary>
         /// <param name="hierachyAssociationMutableObject"></param>
         void RemoveHierachyAssociation(IHierarchyAssociationMutableObject hierachyAssociationMutableObject);
+
+        /// <summary>
+        ///   The remove representation map
+        /// </summary>
+        /// <param name="representationMapMutableObject"></param>
+        void RemoveRepresentationMap(IRepresentationMapMutableObject representationMapMutableObject);
 
         // ADD
     }

@@ -55,6 +55,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
             : base(sdmxObject, parent)
         {
             this.position = position;
+            this.StructureType = sdmxObject.StructureType ?? SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Any);
             if (ObjectUtil.ValidString(sdmxObject.ValidFrom) || ObjectUtil.ValidString(sdmxObject.ValidTo))
             {
                 validityPeriod = new SdmxPeriodCore(sdmxObject.ValidFrom, sdmxObject.ValidTo);
