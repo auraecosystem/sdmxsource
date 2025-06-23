@@ -1,5 +1,15 @@
 # Changelog
 
+## sdmxsource.net v10.7.0 (2025-06-23)
+
+### Tickets v10.7.0
+
+- SDMXRI-2570: Update c Data Query Parameter according to new REST 2.1 documentation
+- SDMXRI-2243: retrieve/persist RepresentationMap
+- SDMXRI-2245: retrieve/persist Hierarchy
+- SDMXRI-2246: retrieve/persist HierarchyAssociation
+- SDMXRI-2569 Data url to support SDMX 3.1 offset and limit parameters
+
 ## sdmxsource.net v10.6.0 (2025-05-12)
 
 ### Tickets v10.6.0
@@ -31,7 +41,7 @@
 1. Backend support 2 URL for NSIWS for data and structure
 1. Update and improve documentation(it has been moved to .md format)
 1. Handle better values when importing and parsing structure files
- 
+
 ## sdmxsource.net v10.4.0 (2025-02-27)
 
 ### Tickets v10.4.0
