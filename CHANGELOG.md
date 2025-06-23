@@ -9,6 +9,16 @@
 - SDMXRI-2245: retrieve/persist Hierarchy
 - SDMXRI-2246: retrieve/persist HierarchyAssociation
 - SDMXRI-2569 Data url to support SDMX 3.1 offset and limit parameters
+- SDMXRI-2698 Empty measures in the json v2 data response's structures section
+- SDMXRI-2707 Dimensiongroup attributes written both in structure and data part (not using the index)
+- SDMXRI-2691 Improve performance of csv retrieval of culture specific decimal separators
+- SDMXRI-2706 when useHierarchicalCodelists option is used and Component doesn't have HierarchicalCodelist attached fallback to ordinal Codelist hierarchy when writing "parents" not in json
+
+### Details v10.7.0
+
+1. Allow multiple datasets for multiple dataflows in csv20 data writer 
+1. Fixes for DimensionAtObservation requests
+1. Fix issues with unbound max occurs and default header when Accept header is null or empty
 
 ## sdmxsource.net v10.6.0 (2025-05-12)
 
