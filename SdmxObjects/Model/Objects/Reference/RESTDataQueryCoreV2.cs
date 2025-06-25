@@ -34,6 +34,7 @@ using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 using Org.Sdmxsource.Sdmx.Api.Model.Query;
 using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.SdmxBeans.Model.Beans.Reference;
 using Org.Sdmxsource.Sdmx.Util.Extension;
 using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 using Org.Sdmxsource.Util;
@@ -94,6 +95,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         private int? _limit;
         private int? _offset;   
 
+        /// <summary>
+        ///   Field for <see cref="SortFilter"/>
+        /// </summary>
+        private IList<SortFilter> _sortFilters = new List<SortFilter>();
+
         /// <inheritdoc />
         public RESTDataQueryCoreV2(IList<string> querystring, IDictionary<string, string> queryParameters) 
             : base(querystring, queryParameters)
@@ -143,6 +149,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         ///  Gets the OffSet
         /// </summary>
         public int? OffSet => _offset;
+
+        /// <summary>
+        ///  Get SortFilters
+        /// </summary>
+        public IList<SortFilter> SortFilters => _sortFilters;
 
         /// <inheritdoc />
         public virtual IStructureReferenceIterator StartFlowRefIterator()
@@ -277,6 +288,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     {
                        this.SetOffSet(value);
                     }
+                    else if (key.Equals("sort", StringComparison.OrdinalIgnoreCase))
+                    {
+                        this.SetSortFilters(value);
+                    }
 
                     else if (_cParamRegex.IsMatch(key))
                     {
@@ -362,7 +377,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             catch (FormatException e)
             {
                 throw new SdmxSemmanticException(
-                        "Query parameter 'firstNObservations' expects an Integer, was given: " + limit,
+                        "Query parameter 'limit' expects an Integer, was given: " + limit,
                             e);
             }
         }
@@ -376,9 +391,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             catch (FormatException e)
             {
                 throw new SdmxSemmanticException(
-                        "Query parameter 'firstNObservations' expects an Integer, was given: " + offSet,
+                        "Query parameter 'offSet' expects an Integer, was given: " + offSet,
                             e);
             }
+        }
+
+        private void SetSortFilters(string filters)
+        {
+            this._sortFilters = RestSortFilterParserV2.Parse(filters);
         }
 
         /// <summary>

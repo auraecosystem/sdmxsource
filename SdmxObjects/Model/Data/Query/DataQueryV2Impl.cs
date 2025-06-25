@@ -33,7 +33,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
     using System;
     using System.Collections.Generic;
     using System.Linq;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
@@ -53,6 +52,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
     {
         private readonly int? _limit;
         private readonly int? _offset;
+        private readonly IList<SortFilter> _sortFilters;
 
         /// <summary>
         /// Initializes a new instance of the class <see cref="DataQueryV2Impl"/>.
@@ -70,6 +70,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             this.DataQuery = dataQuery;
             this._limit = dataQuery.Limit;
             this._offset = dataQuery.OffSet;
+            this._sortFilters = dataQuery.SortFilters;
         }
 
         /// <summary>
@@ -131,5 +132,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         public int? Limit => _limit;
 
         public int? OffSet => _offset;
+
+        public IList<SortFilter> SortFilters => _sortFilters;
     }
 }

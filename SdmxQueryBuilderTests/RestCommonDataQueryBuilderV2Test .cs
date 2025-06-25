@@ -21,7 +21,7 @@ namespace SdmxQueryBuilderTests
     [TestFixture]
     public class RestCommonDataQueryBuilderV2Test
     {
-
+      
         [Test]
         public void TestParseTimeFilter()
         {
@@ -194,6 +194,34 @@ namespace SdmxQueryBuilderTests
             Assert.Null(dataQuery.FirstNObservations);
             Assert.Null(dataQuery.LastNObservations);
 
+        }
+
+        [Test]
+        public void TestSortParemeter()
+        {
+            var queryString = new List<string> { "data", "dataflow", "IT1", "61_69", "1.0", "all" };
+            Dictionary<string, string> queryParameters = new Dictionary<string, string>
+            {
+                { "sort", "STS_ACTIVITY:asc+TIME_PERIOD:desc" }
+            };
+            var restDataQuery = new RESTDataQueryCoreV2(queryString, queryParameters);
+
+            Mock<ISdmxObjectRetrievalManager> retrievalManagerMock = new Mock<ISdmxObjectRetrievalManager>();
+
+            IStructureReference flowRef = new StructureReferenceImpl("IT1", "61_69", "1.0", SdmxStructureEnumType.Dataflow);
+            IDataflowObject dataflow = GetDataFlow(flowRef);
+            HashSet<IDataflowObject> dataflows = [dataflow];
+            retrievalManagerMock.Setup(m => m.GetMaintainableObject<IDataflowObject>(flowRef, restDataQuery.QueryMetadata)).Returns(dataflow);
+            IDataStructureObject dataStructure = GetDataStructure(dataflow, "FREQ");
+            retrievalManagerMock.Setup(m => m.GetMaintainableObject<IDataStructureObject>(dataflow.DataStructureRef.MaintainableReference)).Returns(dataStructure);
+
+            IDataQueryV2 dataQuery = new DataQueryV2Impl(restDataQuery, retrievalManagerMock.Object);
+
+            Assert.AreEqual(2, dataQuery.SortFilters.Count);
+            Assert.AreEqual("STS_ACTIVITY", dataQuery.SortFilters.First().SortKey);
+            Assert.AreEqual(SortOrder.Asceding, dataQuery.SortFilters.First().SortOrder);
+            Assert.AreEqual("TIME_PERIOD", dataQuery.SortFilters[1].SortKey);
+            Assert.AreEqual(SortOrder.Desceding, dataQuery.SortFilters[1].SortOrder);
         }
 
         [Test]

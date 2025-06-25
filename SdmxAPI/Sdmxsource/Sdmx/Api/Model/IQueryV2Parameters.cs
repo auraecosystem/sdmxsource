@@ -21,11 +21,22 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Model.Query;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model
 {
     public interface IQueryV2Parameters 
     {
         int? Limit { get; }
         int? OffSet { get; }
+
+        /// <summary>
+        ///  The order in which the returned data should be sorted
+        /// </summary>
+        /// <returns>
+        ///  sort parameter as <see cref="SortFilter"/>
+        /// </returns> 
+        IList<SortFilter> SortFilters { get; }
     }
 }
