@@ -98,6 +98,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// </summary>
         /// <seealso href="https://tools.ietf.org/html/rfc7231#section-6.5.6"/>
         NotAcceptable,
+        /// <summary>
+        /// This represents the HTTP code 404
+        /// </summary>
+        NotFound,
     }
 
     /// <summary>
@@ -210,6 +214,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                             406,
                             "Not Acceptable",
                             406)
+                    },
+                    {
+                        SdmxErrorCodeEnumType.NotFound,
+                        new SdmxErrorCode(
+                            SdmxErrorCodeEnumType.NotFound,
+                            404,
+                            "Not Found",
+                            404)
                     },
                 };
 
