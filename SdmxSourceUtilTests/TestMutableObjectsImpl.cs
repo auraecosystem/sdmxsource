@@ -122,6 +122,10 @@ namespace SdmxSourceUtilTests
             CollectionAssert.IsEmpty(s.Subscriptions);
             Assert.AreSame(s.Subscriptions, s.Subscriptions);
 
+            Assert.IsNotNull(s.MetadataProvisionAgreements);
+            CollectionAssert.IsEmpty(s.MetadataProvisionAgreements);
+            Assert.AreSame(s.MetadataProvisionAgreements, s.MetadataProvisionAgreements);
+
             var agencySchemeMock = new Mock<IAgencySchemeMutableObject>();
             agencySchemeMock.Setup(o => o.StructureType).Returns(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AgencyScheme));
 
@@ -388,6 +392,20 @@ namespace SdmxSourceUtilTests
             CollectionAssert.IsEmpty(s.Subscriptions);
             s.AddIdentifiable(subscriptionObject);
             CollectionAssert.IsNotEmpty(s.Subscriptions);
+
+            var metadataprovisionagreementMock = new Mock<IMetadataProvisionAgreementMutable>();
+            metadataprovisionagreementMock.Setup(o => o.StructureType).Returns(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataProvisionAgreement));
+
+            metadataprovisionagreementMock.Setup(o => o.AgencyId).Returns("TEST_AGENCY");
+            metadataprovisionagreementMock.Setup(o => o.Id).Returns("ID_SUBSCRIPTIONOBJECT");
+            metadataprovisionagreementMock.Setup(o => o.Version).Returns("1.2");
+            IMetadataProvisionAgreementMutable metadataprovisionagreementObject = metadataprovisionagreementMock.Object;
+            s.AddMetadataProvisionAgreement(metadataprovisionagreementObject);
+            CollectionAssert.IsNotEmpty(s.MetadataProvisionAgreements);
+            s.RemoveMetadataProvisionAgreement(metadataprovisionagreementObject);
+            CollectionAssert.IsEmpty(s.MetadataProvisionAgreements);
+            s.AddIdentifiable(metadataprovisionagreementObject);
+            CollectionAssert.IsNotEmpty(s.MetadataProvisionAgreements);
 
             var s5 = new MutableObjectsImpl(s.Dataflows);
             CollectionAssert.IsNotEmpty(s5.Dataflows);

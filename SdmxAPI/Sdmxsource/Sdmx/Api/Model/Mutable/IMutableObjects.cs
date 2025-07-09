@@ -177,6 +177,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable
         ISet<IRepresentationMapMutableObject> RepresentationMaps { get; }
 
         /// <summary>
+        ///  Gets the metadata provision agreements
+        /// </summary>
+        ISet<IMetadataProvisionAgreementMutable> MetadataProvisionAgreements { get; }
+
+        /// <summary>
         ///     Adds the specified agency scheme.
         /// </summary>
         /// <param name="agencySchemeMutableObject">
@@ -380,6 +385,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable
         void AddRepresentationMap(IRepresentationMapMutableObject representationMapMutableObject);
 
         /// <summary>
+        ///  The add metadata provision agreement
+        /// </summary>
+        /// <param name="metadataProvisionAgreementMutable"></param>
+        void AddMetadataProvisionAgreement(IMetadataProvisionAgreementMutable metadataProvisionAgreementMutable);
+
+        /// <summary>
         ///     Gets all the maintainable objects of a given type
         /// </summary>
         /// <param name="structureType">
@@ -572,6 +583,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable
         /// </summary>
         /// <param name="representationMapMutableObject"></param>
         void RemoveRepresentationMap(IRepresentationMapMutableObject representationMapMutableObject);
+
+        /// <summary>
+        ///  The remove metadata provision agreement
+        /// </summary>
+        /// <param name="metadataProvisionAgreementMutable"></param>
+        void RemoveMetadataProvisionAgreement(IMetadataProvisionAgreementMutable metadataProvisionAgreementMutable);
 
         // ADD
     }

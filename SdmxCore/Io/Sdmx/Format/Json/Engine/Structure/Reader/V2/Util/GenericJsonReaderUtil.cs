@@ -5,6 +5,10 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
 using static Io.Sdmx.Format.Json.Util.SdmxJsonStaticHelper;
 using SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2;
+using System.Collections.Generic;
+using System.Linq;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 //using static Io.Sdmx.Format.Json.Util.SdmxJsonStaticHelper;
 
 namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util
@@ -84,5 +88,31 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util
                 throw new SdmxSemmanticException("Link contains illegal URI : " + value, e);
             }
         }
+
+        public static List<IStructureReference> ReadRefArray(JsonReader jReader)
+        {
+            var structureReferences = new List<IStructureReference>();
+            foreach (var refString in jReader.ReadStringArray())
+            {
+                if (string.IsNullOrEmpty(refString))
+                {
+                    continue;
+                }
+
+                try
+                {
+                    IStructureReference structureReference = new StructureReferenceImpl(refString);
+                    structureReferences.Add(structureReference);
+                }
+                catch (Exception ex)
+                {
+                    throw new SdmxSemmanticException($"Failed to parse reference: {refString}", ex);
+                }
+            }
+
+            return structureReferences;           
+        }
+
+
     }
 }

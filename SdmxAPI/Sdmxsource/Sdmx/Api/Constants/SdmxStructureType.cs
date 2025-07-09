@@ -1890,6 +1890,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             : base(enumType)
         {
             this._structureType = structureType;
+            if (this._structureType.Equals("Any"))
+            {
+                this._urnPrefix = "urn:sdmx:org.sdmx.infomodel.base.Any=";
+            }
         }
 
         /// <summary>
