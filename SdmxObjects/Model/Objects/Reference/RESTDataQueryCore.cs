@@ -718,7 +718,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     }
                 }
 
-                
+                this.ValidateAsOfAndUpdatedAfter();
+            }
+        }
+
+        /// <summary>
+        /// Validates that if asOf is set, then updatedAfter MUST be older than asOf.
+        /// </summary>
+        /// <exception cref="SdmxSemmanticException">Throws with status code 422 when updatedAfter is more recent than asOf</exception>
+        protected void ValidateAsOfAndUpdatedAfter()
+        {
+            if (this.AsOfDate != null && this._updatedAfter != null)
+            {
+                if (this._updatedAfter.IsLater(this.AsOfDate))
+                {
+                    throw new SdmxSemmanticException(
+                        "Invalid query parameters: updatedAfter cannot be more recent than asOf", null);
+                }
             }
         }
 
