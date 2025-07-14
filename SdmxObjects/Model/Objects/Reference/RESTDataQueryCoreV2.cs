@@ -305,7 +305,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                             "Unknown query parameter  '" + key
                             + "' allowed parameters [updatedAfter, firstNObservations, lastNObservations, dimensionAtObservation, detail, attributes, measures, includeHistory, asOf]");
                     }
+                   
                 }
+
+                base.ValidateAsOfAndUpdatedAfter();
             }
         }
 
