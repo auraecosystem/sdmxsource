@@ -269,7 +269,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
 
                             if (ElementNameTable.Series.Is(nodeName))
                             {
-                                //StaxUtil.JumpToNode(this.RunAheadParser, ElementNameTable.Series.FastToString(), null);
+                                if (!ElementNameTable.Series.Is(this.RunAheadParser.LocalName))
+                                {
+                                    StaxUtil.JumpToNode(this.RunAheadParser, ElementNameTable.Series.FastToString(), null);
+                                }
                                 this.DatasetPositionInternal = Api.Constants.DatasetPosition.Series;
                                 return true;
                             }
@@ -1085,10 +1088,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 string localName = this.RunAheadParser.LocalName;
                 if (nodeType == XmlNodeType.Element)
                 {
+                    //the next node might be a complex node
                     if (ElementNameTable.Comp.Is(localName))
                     {
                         var complexValue = ProcessComplexComponent();
                         attributes.Add(new KeyValueImpl(complexValue.Item1, complexValue.Item2));
+                    }
+                    //or another group
+                    else if (ElementNameTable.Group.Is(localName) || ElementNameTable.Series.Is(localName))
+                    {
+                        break;
                     }
                 }
                 else if (nodeType == XmlNodeType.EndElement)

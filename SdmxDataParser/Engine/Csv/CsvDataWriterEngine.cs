@@ -176,10 +176,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             this.currentObsBuffer = new string[this.currentObsBuffer.Length];
             this.currentObsBuffer[column.Index] = NormalizeTimeFormat(column, obsConceptValue);
 
-            var measureColumn = this.columnMap[VALUE_COLUMN_ID];
-            obsValue = GetCultureSpecificValue(obsValue, measureColumn);
+            if(this.columnMap.TryGetValue(VALUE_COLUMN_ID,out var measureColumn))
+            {
+                obsValue = GetCultureSpecificValue(obsValue, measureColumn);
 
-            this.currentObsBuffer[measureColumn.Index] = obsValue;
+                this.currentObsBuffer[measureColumn.Index] = obsValue;
+            }
+            
             GenerateGroupBuffer(obsConceptValue);
             this.flushObsRequired = true;
         }
@@ -252,9 +255,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 this.csvWriter.WriteField(this.GetColumn(dim));
             }
 
-            // VALUE
-            this.columnMap[VALUE_COLUMN_ID] = new Column(VALUE_COLUMN_ID, index++, false, dataStructure.PrimaryMeasure.Representation?.TextFormat?.TextType?.IsNumericTextType ?? false);
-            this.csvWriter.WriteField(VALUE_COLUMN_ID);
+
+            foreach(var measure in dataStructure.Measures)
+            {
+                // VALUE
+                this.columnMap[measure.Id] = new Column(measure.Id, index++, false, measure.Representation?.TextFormat?.TextType?.IsNumericTextType ?? false);
+                this.csvWriter.WriteField(measure.Id);
+            }
+            
 
             // Attributes
             foreach (var attr in dataStructure.Attributes)
