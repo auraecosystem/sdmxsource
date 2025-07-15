@@ -399,6 +399,18 @@
     <None Update="Resources\Engine\Structure\3.0.0\MetadataStructure\TestMsdImportOccurs.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="Resources\Engine\Structure\SdmxJsonV2\MetadataProvisionAgreement\testMultipleTargets.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Engine\Structure\SdmxJsonV2\MetadataProvisionAgreement\testSingleAbsoluteTargetOfType.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Engine\Structure\SdmxJsonV2\MetadataProvisionAgreement\testSingleWildcardAnyStructure.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Engine\Structure\SdmxJsonV2\MetadataProvisionAgreement\testSingleWildcardTargetOfType.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
     <None Update="Resources\Engine\Structure\SdmxJsonV2\StructureMap\TestEpochMapOutputFreqDim.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

@@ -1223,6 +1223,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         void RemoveMetadataStructure(IMetadataStructureDefinitionObject metadataStructureDefinition);
 
         /// <summary>
+        ///    Removes the metadata provision agreement from the container, if it exists
+        /// </summary>
+        /// <param name="metadataProvisionAgreement"></param>
+        void RemoveMetadataProvisionAgreement(IMetadataProvisionAgreement metadataProvisionAgreement);
+
+        /// <summary>
         ///     Removes the organisation unit scheme from the container, if it exists
         /// </summary>
         /// <param name="organisationUnitScheme">

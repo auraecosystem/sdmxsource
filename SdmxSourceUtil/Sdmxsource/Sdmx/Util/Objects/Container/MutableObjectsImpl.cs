@@ -184,6 +184,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         private readonly ISet<IRepresentationMapMutableObject> _representationMap;
 
         /// <summary>
+        ///    The _metadata provision agreement
+        /// </summary>
+        private readonly ISet<IMetadataProvisionAgreementMutable> _metadataProvisionAgreement;
+
+        /// <summary>
         ///     Initializes a new instance of the <see cref="MutableObjectsImpl" /> class.
         /// </summary>
         public MutableObjectsImpl()
@@ -214,6 +219,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             this._hierarchyV30 = new HashSet<IHierarchyMutableObjectV30>();
             this._hierarchyAssociation = new HashSet<IHierarchyAssociationMutableObject>();
             this._representationMap = new HashSet<IRepresentationMapMutableObject>();
+            this._metadataProvisionAgreement = new HashSet<IMetadataProvisionAgreementMutable>();
         }
 
         /// <summary>
@@ -250,6 +256,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             this._hierarchyV30 = new HashSet<IHierarchyMutableObjectV30>();
             this._hierarchyAssociation = new HashSet<IHierarchyAssociationMutableObject>();
             this._representationMap = new HashSet<IRepresentationMapMutableObject>();
+            this._metadataProvisionAgreement = new HashSet<IMetadataProvisionAgreementMutable>();
 
             if (maintainables != null)
             {
@@ -309,6 +316,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 returnSet.UnionWith(this._hierarchyAssociation);
                 returnSet.UnionWith(this._hierarchyV30);
                 returnSet.UnionWith(this._representationMap);
+                returnSet.UnionWith(this._metadataProvisionAgreement);
                 return returnSet;
             }
         }
@@ -604,6 +612,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             { 
                 return this._representationMap;
             }
+        }
+
+        /// <summary>
+        ///  Gets the metadata provision agreements
+        /// </summary>
+        public ISet<IMetadataProvisionAgreementMutable> MetadataProvisionAgreements 
+        { 
+            get
+            {
+                return this._metadataProvisionAgreement;
+            }            
         }
 
         /// <summary>
@@ -1000,6 +1019,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             {
                 this.AddRepresentationMap(representationMap);
             }
+
+            var metadataprovisionAgreement = identifiableMutableObject as IMetadataProvisionAgreementMutable;
+            if(metadataprovisionAgreement != null)
+            {
+                this.AddMetadataProvisionAgreement(metadataprovisionAgreement);
+            }
         }
 
         /// <summary>
@@ -1213,6 +1238,19 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
+        ///  The add metadataprovision agreement
+        /// </summary>
+        /// <param name="metadataProvisionAgreementMutable"></param>
+        public void AddMetadataProvisionAgreement(IMetadataProvisionAgreementMutable metadataProvisionAgreementMutable)
+        {
+            if (metadataProvisionAgreementMutable != null)
+            {
+                this._metadataProvisionAgreement.Remove(metadataProvisionAgreementMutable);
+                this._metadataProvisionAgreement.Add(metadataProvisionAgreementMutable);
+            }
+        }
+
+        /// <summary>
         ///     Gets all the maintainables of a given type
         /// </summary>
         /// <param name="structureType">
@@ -1279,6 +1317,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                     return new HashSet<IMaintainableMutableObject>(this._registrations);
                 case SdmxStructureEnumType.Subscription:
                     return new HashSet<IMaintainableMutableObject>(this._subscriptions);
+                case SdmxStructureEnumType.MetadataProvisionAgreement:
+                    return new HashSet<IMaintainableMutableObject>(this._metadataProvisionAgreement);
                 default:
                     throw new ArgumentException(
                         "Can not return structure type:" + sdmxStructureEnumType, 
@@ -1548,6 +1588,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         public void RemoveRepresentationMap(IRepresentationMapMutableObject representationMapMutableObject)
         {
             this._representationMap.Remove(representationMapMutableObject);
+        }
+
+        /// <summary>
+        ///  The remove metadata provision agreement
+        /// </summary>
+        /// <param name="metadataProvisionAgreementMutable"></param>
+        public void RemoveMetadataProvisionAgreement(IMetadataProvisionAgreementMutable metadataProvisionAgreementMutable)
+        {
+            this._metadataProvisionAgreement.Remove(metadataProvisionAgreementMutable);
         }
 
         // ADDERS

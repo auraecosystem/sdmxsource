@@ -96,7 +96,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx
                 case SdmxStructureEnumType.MetadataFlow: return "metadataflows";
                 case SdmxStructureEnumType.Msd: return "metadataStructures";
                 case SdmxStructureEnumType.MetadataProviderScheme: return "metadataProviderSchemes";
-                //            case METADATA_PROVISION : return "metadataProvisionAgreements";
+                case SdmxStructureEnumType.MetadataProvisionAgreement: return "metadataprovisionagreements";
                 case SdmxStructureEnumType.Categorisation: return "categorisations";
                 default:
                     return maintainableType.UrnClass.ToLower() + "s";

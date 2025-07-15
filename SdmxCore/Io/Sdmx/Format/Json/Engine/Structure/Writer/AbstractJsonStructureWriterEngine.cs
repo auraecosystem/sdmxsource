@@ -55,6 +55,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
 
     public abstract class AbstractJsonStructureWriterEngine : AbstractStructureWriterEngine, IStructureWriterEngine
     {
@@ -190,7 +191,15 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer
                                     SdmxJsonStructureMapWriterEngineV2.Instance);
                                 break;
 
-                                //TODO SDMXCORE other types too
+                            case SdmxStructureEnumType.MetadataProvisionAgreement:
+                                ISet<IMetadataProvisionAgreement> metadataProvisionAgreement =
+                                    new SortedSet<IMetadataProvisionAgreement>(MaintainableSortByIdentifiers<IMetadataProvisionAgreement>.Instance);
+                                metadataProvisionAgreement.AddAll(objects.GetMaintainables(maintainableType).Cast<IMetadataProvisionAgreement>());
+                                WriteStructuresOfType(jsonGenerator, metadataProvisionAgreement, additionalLinks, arrayName,
+                                    SdmxJsonMetadataProvisionWriterEngineV2.Instance);
+                                break;
+
+                            //TODO SDMXCORE other types too
                             default: continue;
                         }
                     }

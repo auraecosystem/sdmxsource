@@ -3098,6 +3098,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 return;
             }
 
+            var metadataProvisionAgreementObject = maintainableObject as IMetadataProvisionAgreement;
+            if(metadataProvisionAgreementObject != null)
+            {
+                this.RemoveMetadataProvisionAgreement(metadataProvisionAgreementObject);
+                return;
+            }
+
             var organisationUnitSchemeObject = maintainableObject as IOrganisationUnitSchemeObject;
             if (organisationUnitSchemeObject != null)
             {
@@ -3174,6 +3181,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         public void RemoveMetadataStructure(IMetadataStructureDefinitionObject metadataStructureDefinition)
         {
             this._metadataStructures.Remove(metadataStructureDefinition);
+        }
+
+        /// <summary>
+        ///    The remove metadata provision agreement
+        /// </summary>
+        /// <param name="metadataProvisionAgreement"></param>
+        public void RemoveMetadataProvisionAgreement(IMetadataProvisionAgreement metadataProvisionAgreement)
+        {
+            this._metadataProvisionAgreements.Remove(metadataProvisionAgreement);
         }
 
         /// <summary>
