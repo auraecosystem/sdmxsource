@@ -1094,6 +1094,60 @@ namespace SdmxDataParserTests
             }
         }
 
+        [TestCase(@"tests/V30/SSTSCONS_PROD_M_TUTORIAL-3.0.0.xml", @"tests/Data/V30/SSTSCONS_PROD_M_TUTORIAL+3.0.0+ESTAT_data.xml")]
+        public void TestCompactDataReader30(string structureFile,string dataFile)
+        {
+            IDataStructureObject dsd = GetSdmxObjects(structureFile).DataStructures.FirstOrDefault();
+            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(dataFile)))
+            {
+                var dataReaderEngine = new CompactDataReaderEngine(sourceData, null, dsd);
+                Assert.NotNull(dataReaderEngine.Header);
+                Assert.IsTrue(dataReaderEngine.MoveNextDataset());
+                //we can have multiple groups, we move to the NextKeyable until the key is a series
+                var i = 0;
+                while (dataReaderEngine.MoveNextKeyable()) 
+                {
+                    if (dataReaderEngine.CurrentKey.Series)
+                    {
+                        if (dataReaderEngine.CurrentKey.GetKeyValue("STS_ACTIVITY") == "NS0021")
+                        {
+                            Assert.AreEqual("M", dataReaderEngine.CurrentKey.GetKeyValue("FREQ"));
+                            Assert.AreEqual("S", dataReaderEngine.CurrentKey.GetKeyValue("ADJUSTMENT"));
+                            Assert.AreEqual("NS0021", dataReaderEngine.CurrentKey.GetKeyValue("STS_ACTIVITY"));
+                            var unitIndexBase = dataReaderEngine.CurrentKey.GetAttribute("UNIT_INDEX_BASE").ComplexNodeValues;
+                            Assert.AreEqual(null, unitIndexBase[0].Code);//for now use null, might be removed later
+                            Assert.AreEqual("PROD", unitIndexBase[1].Code);
+                            Assert.AreEqual("NS0021", unitIndexBase[2].Code);
+                            Assert.IsTrue(dataReaderEngine.MoveNextObservation());
+                            var obsStatus = dataReaderEngine.CurrentObservation.GetAttribute("OBS_STATUS").ComplexNodeValues;
+                            Assert.AreEqual("A", obsStatus[0].Code);
+                            Assert.AreEqual("B", obsStatus[1].Code);
+                            Assert.AreEqual("E", obsStatus[2].Code);
+                            Assert.AreEqual("2.2", dataReaderEngine.CurrentObservation.GetMeasure("MEASURE1").Code);
+                            Assert.AreEqual("2.2", dataReaderEngine.CurrentObservation.GetMeasure("MEASURE2").Code);
+                            var measureArray = dataReaderEngine.CurrentObservation.GetMeasure("MEASURE_ARRAY").ComplexNodeValues;
+                            Assert.AreEqual("58", measureArray[0].Code);
+                            Assert.AreEqual("77", measureArray[1].Code);
+                            while (dataReaderEngine.MoveNextObservation())
+                            {
+                                Assert.NotNull(dataReaderEngine.CurrentObservation);
+                            }
+                        }
+                    }
+                    //check the third group
+                    else if(i==2)
+                    {
+                        Assert.AreEqual(null, dataReaderEngine.CurrentKey.GetKeyValue("FREQ"));
+                        Assert.AreEqual("S", dataReaderEngine.CurrentKey.GetKeyValue("ADJUSTMENT"));
+                        Assert.AreEqual("NS0021", dataReaderEngine.CurrentKey.GetKeyValue("STS_ACTIVITY"));
+                        Assert.AreEqual("0", dataReaderEngine.CurrentKey.GetAttribute("UNIT_MULT").Code);
+                    }
+                    i++;
+                }
+               
+            }
+        }
+
         /// <summary>
         /// Gets the SDMX objects.
         /// </summary>

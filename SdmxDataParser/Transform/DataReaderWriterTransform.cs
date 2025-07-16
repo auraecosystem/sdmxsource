@@ -33,7 +33,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
     using System;
     using System.Collections.Generic;
     using System.Linq;
-
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -54,6 +54,20 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
     /// </summary>
     public class DataReaderWriterTransform : IDataReaderWriterTransform
     {
+        private readonly IDataStructureObject _dataStructureObject;
+        private bool _shouldWriteOnlySeries;
+
+        public DataReaderWriterTransform(IDataStructureObject dataStructureObject, bool shouldWriteOnlySeries)
+        {
+            this._dataStructureObject = dataStructureObject;
+            _shouldWriteOnlySeries = shouldWriteOnlySeries;
+        }
+
+        public DataReaderWriterTransform()
+        {
+        }
+
+
         /// <summary>
         /// Copies the dataset to writer.
         /// </summary>
@@ -372,7 +386,25 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
             }
             else
             {
-                dataWriterEngine.WriteObservation(DimensionObject.TimeDimensionFixedId, obs.ObsTime, obs.ObservationValue, this.GetAnnotations(obs.Annotations));
+                if (HasMultipleMeasures())
+                {
+                    dataWriterEngine.WriteObservation(obs.ObsTime);
+                    foreach (var measureValues in obs.GetMeasures())
+                    {
+                        if (measureValues.ComplexNodeValues != null && measureValues.ComplexNodeValues.Any())
+                        {
+                            dataWriterEngine.WriteComplexMeasureValue(measureValues);
+                        }
+                        else
+                        {
+                            dataWriterEngine.WriteMeasureValue(measureValues.Concept, measureValues.Code);
+                        }
+                    }
+                }
+                else
+                {
+                    dataWriterEngine.WriteObservation(DimensionObject.TimeDimensionFixedId, obs.ObsTime, obs.ObservationValue, this.GetAnnotations(obs.Annotations));
+                }
             }
 
             if (obs.Attributes != null)
@@ -382,6 +414,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
                     dataWriterEngine.WriteAttributeValue(kv.Concept, kv.Code);
                 }
             }
+        }
+
+        private bool HasMultipleMeasures()
+        {
+            return this._dataStructureObject != null && this._dataStructureObject.IsCompatible(SdmxSchema.GetFromEnum(SdmxSchemaEnumType.VersionThree)) && _dataStructureObject.Measures.Count != 1;
         }
 
         /// <summary>
@@ -467,13 +504,23 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
 
                         try
                         {
-                            if (includeObs)
+                            if (!_shouldWriteOnlySeries || currentKey.Series)
                             {
-                                this.WriteKeyableToWriter(dataReaderEngine, dataWriterEngine, currentKey, maxObs, dateFrom ?? DateTime.MinValue, dateTo ?? DateTime.MinValue);
-                            }
-                            else
-                            {
-                                this.WriteKeyableToWriter(dataWriterEngine, currentKey);
+                                if (includeObs)
+                                {
+                                    this.WriteKeyableToWriter(
+                                        dataReaderEngine,
+                                        dataWriterEngine,
+                                        currentKey,
+                                        maxObs,
+                                        dateFrom ?? DateTime.MinValue,
+                                        dateTo ?? DateTime.MinValue
+                                    );
+                                }
+                                else
+                                {
+                                    this.WriteKeyableToWriter(dataWriterEngine, currentKey);
+                                }
                             }
                         }
                         catch (Exception th)

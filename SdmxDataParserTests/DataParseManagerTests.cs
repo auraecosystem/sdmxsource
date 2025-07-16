@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="DataParseManagerTests.cs" company="EUROSTAT">
 //   Date Created : 2016-09-08
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -30,9 +30,11 @@
 
 namespace SdmxDataParserTests
 {
+    using System.Collections.Generic;
+    using System.Globalization;
     using System.IO;
     using System.Linq;
-
+    using System.Text;
     using NUnit.Framework;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -40,15 +42,18 @@ namespace SdmxDataParserTests
     using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.DataParser.Factory;
     using Org.Sdmxsource.Sdmx.DataParser.Manager;
     using Org.Sdmxsource.Sdmx.DataParser.Transform;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
+    using Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
     using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+    using Org.Sdmxsource.Translator;
     using Org.Sdmxsource.Util.Io;
     using Org.Sdmxsource.XmlHelper;
 
@@ -59,7 +64,7 @@ namespace SdmxDataParserTests
         public void SetUp()
         {
             _dataReaderManager = new DataReaderManager();
-            _dataWriterManager = new DataWriterManager(new DataWriterFactory());
+            _dataWriterManager = new DataWriterManager(new DataWriterFactory(),new SdmxCsvDataWriterFactory());
             _structureParsingManager = new StructureParsingManager();
             _writeableDataLocationFactory = new WriteableDataLocationFactory();
             _sourceData = new FileReadableDataLocation("tests/Data/Compact-VersionTwoPointOne-ESTAT.xml");
@@ -193,5 +198,7 @@ namespace SdmxDataParserTests
             readableDataLocation.Close();
             File.Delete(_tempFileName);
         }
+
+        
     }
 }
