@@ -31,6 +31,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Structureparser.Factory;
+    using Org.Sdmxsource.Util;
 
     /// <summary>
     ///     The dimension xml bean builder.
@@ -89,7 +90,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 
                 if (!string.IsNullOrWhiteSpace(maintRef.Version))
                 {
-                    builtObj.codelistVersion = maintRef.Version;
+                    builtObj.codelistVersion = VersionableUtil.CleanVersion(maintRef.Version);
                 }
             }
 
@@ -113,7 +114,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 
                 if (!string.IsNullOrWhiteSpace(maintainableRef.Version))
                 {
-                    builtObj.conceptVersion = maintainableRef.Version;
+                    builtObj.conceptVersion = VersionableUtil.CleanVersion(maintainableRef.Version);
                 }
             }
 

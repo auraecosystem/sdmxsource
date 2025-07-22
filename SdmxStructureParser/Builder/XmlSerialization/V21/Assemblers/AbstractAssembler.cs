@@ -252,7 +252,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                 string value1 = maintRef.Version;
                 if (!string.IsNullOrWhiteSpace(value1))
                 {
-                    refBase.maintainableParentVersion = maintRef.Version;
+                    refBase.maintainableParentVersion = VersionableUtil.CleanVersion(maintRef.Version);
                 }
             }
             else
@@ -266,7 +266,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                 string value1 = maintRef.Version;
                 if (!string.IsNullOrWhiteSpace(value1))
                 {
-                    refBase.version = maintRef.Version;
+                    refBase.version = VersionableUtil.CleanVersion(maintRef.Version);
                 }
             }
 

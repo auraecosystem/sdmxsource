@@ -95,12 +95,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 string value5 = refBean0.Version;
                 if (!string.IsNullOrWhiteSpace(value5))
                 {
-                    keyFamilyRefType.Version = refBean0.Version;
+                    keyFamilyRefType.Version = VersionableUtil.CleanVersion(refBean0.Version);
                 }
 
                 if (ObjectUtil.ValidString(dataStructureRef.TargetUrn))
                 {
-                    keyFamilyRefType.URN = dataStructureRef.TargetUrn;
+                    keyFamilyRefType.URN = new Uri(VersionableUtil.CleanVersion(dataStructureRef.TargetUrn.ToString()));
                 }
             }
         }
@@ -138,7 +138,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                         string value5 = maintainableReference.Version;
                         if (!string.IsNullOrWhiteSpace(value5))
                         {
-                            categoryRefType.CategorySchemeVersion = maintainableReference.Version;
+                            categoryRefType.CategorySchemeVersion = VersionableUtil.CleanVersion(maintainableReference.Version);
                         }
 
                         CategoryIDType idType = null;
