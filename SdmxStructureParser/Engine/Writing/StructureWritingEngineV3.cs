@@ -51,8 +51,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
     {
         private readonly XmlWriter _writer;
         private readonly WriterConfig _config;
+        private bool _disposed;
 
         // TODO: remove after adding in ISdmxArtefactWriterEngine
+
         public const string STR_PREFIX = "str";
         public const string COM_PREFIX = "com";
         public const string MES_PREFIX = "mes";
@@ -270,8 +272,20 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
         public void Dispose()
         {
-            Close();
-            this.Dispose();
+            this.Dispose(true);
+        }
+
+        protected void Dispose(bool managed)
+        {
+            if (_disposed)
+            {
+                return;
+            }
+            this._disposed = true;
+            if (managed)
+            {
+                Close();
+            }
         }
     }
 }
