@@ -105,7 +105,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 {
                     if (!string.IsNullOrWhiteSpace(mutable.Value))
                     {
-                        this._name.Add(new TextTypeWrapperImpl(mutable, this));
+                        this._name.Add(mutable.CreateImmutable(this));
                     }
                 }
             }
@@ -117,7 +117,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 {
                     if (!string.IsNullOrWhiteSpace(mutable0.Value))
                     {
-                        this._description.Add(new TextTypeWrapperImpl(mutable0, this));
+                        this._description.Add(mutable0.CreateImmutable(this));
                     }
                 }
             }
@@ -299,6 +299,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             get
             {
                 return new ReadOnlyCollection<ITextTypeWrapper>(this._description);
+
             }
         }
 

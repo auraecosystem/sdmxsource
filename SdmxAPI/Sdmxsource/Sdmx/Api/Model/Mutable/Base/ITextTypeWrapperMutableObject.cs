@@ -21,6 +21,8 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
 {
     /// <summary>
@@ -37,5 +39,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         ///     Gets or sets the value.
         /// </summary>
         string Value { get; set; }
+
+/// <summary>
+/// Create an immutable instance of this class
+/// </summary>
+/// <param name="parent"></param>
+/// <returns></returns>
+        ITextTypeWrapper CreateImmutable(ISdmxObject parent);
     }
 }
