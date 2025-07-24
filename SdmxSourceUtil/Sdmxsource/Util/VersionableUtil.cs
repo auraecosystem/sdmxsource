@@ -90,6 +90,23 @@ namespace Org.Sdmxsource.Util
         }
 
         /// <summary>
+        ///   Removes any '+' characters from the given version string.
+        ///   This is useful when dealing with version strings that contain wildcard characters
+        ///   that need to be sanitized for certain operations or comparisons.
+        /// </summary>
+        /// <param name="version"></param>
+        /// <returns></returns>
+        public static string CleanVersion(string version)
+        {
+            if(version != null && version.Contains("+"))
+            {
+                return version.Replace("+", "");
+            }
+
+            return version;
+        }
+
+        /// <summary>
         /// Formats the supplied version string.
         /// </summary>
         /// <param name="version">The version string to format.</param>

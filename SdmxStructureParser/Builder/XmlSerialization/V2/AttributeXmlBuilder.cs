@@ -31,6 +31,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Structureparser.Factory;
+    using Org.Sdmxsource.Util;
 
     /// <summary>
     ///     Builds a v2 AttributeType from a schema independent IAttributeObject
@@ -137,7 +138,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 string str3 = maintRef.Version;
                 if (!string.IsNullOrWhiteSpace(str3))
                 {
-                    builtObj.codelistVersion = maintRef.Version;
+                    builtObj.codelistVersion = VersionableUtil.CleanVersion(maintRef.Version);
                 }
             }
 
@@ -165,7 +166,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 string str1 = maintRef0.Version;
                 if (!string.IsNullOrWhiteSpace(str1))
                 {
-                    builtObj.conceptVersion = maintRef0.Version;
+                    builtObj.conceptVersion = VersionableUtil.CleanVersion(maintRef0.Version);
                 }
             }
 
