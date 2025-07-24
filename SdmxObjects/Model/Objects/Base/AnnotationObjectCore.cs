@@ -33,6 +33,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects;
 
@@ -76,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     The annotation urls
         /// </summary>
-        private readonly IList<IAnnotationURL> _urls = new List<IAnnotationURL>();
+        private readonly IList<IAnnotationURL> _urls = Array.Empty<IAnnotationURL>();
 
         /// <summary>
         ///     The value
@@ -98,14 +99,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         public AnnotationObjectCore(IAnnotationMutableObject annotationMutable, ISdmxObject parent)
             : base(annotationMutable, parent)
         {
-            this._text = new List<ITextTypeWrapper>();
             this._id = annotationMutable.Id;
             this._title = annotationMutable.Title;
             this._type = annotationMutable.Type;
             this._value = annotationMutable.Value;
 
-            if (annotationMutable.Text != null)
+            if (annotationMutable.Text != null && annotationMutable.Text.Count > 0)
             {
+                this._text = new List<ITextTypeWrapper>(annotationMutable.Text.Count);
                 foreach (ITextTypeWrapperMutableObject mutable in annotationMutable.Text)
                 {
                     if (!string.IsNullOrWhiteSpace(mutable.Value))
@@ -114,9 +115,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     }
                 }
             }
-
-            if(annotationMutable.Urls != null)
+            else
             {
+                this._text = Array.Empty<ITextTypeWrapper>();;
+            }
+
+            if (annotationMutable.Urls != null && annotationMutable.Urls.Count > 0)
+            {
+                _urls = new List<IAnnotationURL>(annotationMutable.Urls.Count);
                 foreach (IAnnotationUrlMutableObject annotationUrl in annotationMutable.Urls)
                 {
                     if (!string.IsNullOrWhiteSpace(annotationUrl.Uri))

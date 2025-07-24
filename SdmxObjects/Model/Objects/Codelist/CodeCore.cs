@@ -180,7 +180,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 }
 
                 //TODO use ReadOnly to avoid copying
-                return _childCodes.ToArray();
+                return (IList<ICode>)_childCodes;
             }
         }
 

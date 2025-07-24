@@ -72,7 +72,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         protected internal NameableCore([ValidatedNotNull]INameableObject agencyScheme)
             : base(agencyScheme)
         {
-            this._description = new List<ITextTypeWrapper>();
+            this._description = Array.Empty<ITextTypeWrapper>();
             this._name = agencyScheme.Names;
             this.ValidateNameableAttributes();
         }
@@ -98,7 +98,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ArgumentNullException("itemMutableObject");
             }
 
-            this._description = new List<ITextTypeWrapper>();
 
             if (itemMutableObject.Names != null)
             {
@@ -111,8 +110,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 }
             }
 
-            if (itemMutableObject.Descriptions != null)
+            if (itemMutableObject.Descriptions != null && itemMutableObject.Descriptions.Count > 0)
             {
+                this._description = new List<ITextTypeWrapper>(itemMutableObject.Descriptions.Count);
                 foreach (ITextTypeWrapperMutableObject mutable0 in itemMutableObject.Descriptions)
                 {
                     if (!string.IsNullOrWhiteSpace(mutable0.Value))
@@ -120,6 +120,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                         this._description.Add(new TextTypeWrapperImpl(mutable0, this));
                     }
                 }
+            }
+            else
+            {
+                this._description = Array.Empty<ITextTypeWrapper>();
             }
 
             this.ValidateNameableAttributes();
@@ -294,7 +298,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return new List<ITextTypeWrapper>(this._description);
+                return new ReadOnlyCollection<ITextTypeWrapper>(this._description);
             }
         }
 

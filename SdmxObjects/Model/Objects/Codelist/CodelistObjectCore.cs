@@ -38,6 +38,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+
     using Org.Sdmxsource.Util.Extensions;
 
     using CodeType = Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.CodeType;
@@ -522,21 +524,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
+            if (!ValidationContext.ShouldValidate())
+            {
+                // skip expensive validation 
+                return;
+            }
+
             if (this.Items != null)
             {
-                // CHECK FOR DUPLICATION OF URN & ILLEGAL PARENTING
-                var parentChildMap = new Dictionary<ICode, HashSet<ICode>>();
-
-                // Check for duplication
-                var duplicates = this.Items.Select(code => code.Id).GetDuplicates(StringComparer.Ordinal).FirstOrDefault();
-                if (duplicates != null)
-                {
-                    throw new SdmxSemmanticException(ExceptionCode.DuplicateUrn, this.Items.First(code => duplicates.Equals(code.Id)).Urn);
-                }
 
                 // NOT in Java. Added for performance reasons in .NET do not replace blindly in the next sync
-                this._codeSet = this.Items.ToDictionary(code => code.Id, StringComparer.Ordinal);
+                CreateIdCodeDict();
 
+                // CHECK FOR DUPLICATION OF URN & ILLEGAL PARENTING
+                var parentChildMap = new Dictionary<ICode, HashSet<ICode>>();
                 // partial codelist might not have parent
                 if (this.Partial)
                 {
@@ -569,6 +570,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
         }
 
+        private void CreateIdCodeDict()
+        {
+            this._codeSet = new Dictionary<string, ICode>(Items.Count, StringComparer.Ordinal);
+            for (int i = 0; i < this.Items.Count; i++)
+            {
+                var code = this.Items[i];
+                // Check for duplication
+                if (_codeSet.ContainsKey(code.Id))
+                {
+                    throw new SdmxSemmanticException(ExceptionCode.DuplicateUrn, code.Urn);
+                }
+                _codeSet.Add(code.Id, code);
+            }
+        }
+
         ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -589,5 +605,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
+
     }
 }

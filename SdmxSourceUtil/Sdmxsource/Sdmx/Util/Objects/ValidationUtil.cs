@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Util.Objects
 {
+    using System;
     #region Using directives
 
     using System.Collections.Generic;
@@ -121,7 +122,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
                 regex = new Regex(validPatternStr, RegexOptions.Compiled);
             }
 
-            ISet<string> languages = new HashSet<string>();
+            ISet<string> languages = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             if (textTypes != null)
             {
                 foreach (ITextTypeWrapper currentTextType in textTypes)
@@ -135,12 +136,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
                         }
                     }
 
-                    if (languages.Contains(currentTextType.Locale))
+                    if (!languages.Add(currentTextType.Locale))
                     {
                         throw new SdmxSemmanticException(ExceptionCode.DuplicateLanguage, currentTextType.Locale);
                     }
-
-                    languages.Add(currentTextType.Locale);
                 }
             }
         }
