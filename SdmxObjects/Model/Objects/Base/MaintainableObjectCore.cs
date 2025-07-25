@@ -229,6 +229,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
 
             this._version = itemMutableObject.Version;
+            this.SdmxVersion = itemMutableObject.SdmxVersion;
             this.ValidateMaintainableAttributes();
         }
 
@@ -861,6 +862,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return new StructureReferenceImpl(this) { IsFinal = this._isFinal};
             }
         }
+
+        /// <summary>
+        /// <inheritdoc/>
+        /// </summary>
+        public SdmxStandard SdmxVersion { get; set; }
 
 
         /*public IMaintainableObject GetStub(Uri actualLocation, bool isServiceUrl);

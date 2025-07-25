@@ -93,5 +93,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         ///  Gets or set the last modified
         /// </summary>
         DateTime? LastModified { get; set; }
+
+        /// <summary>
+        /// The version of the file from which the artefact was imported in
+        /// </summary>
+        SdmxStandard SdmxVersion { get; set; }
     }
 }

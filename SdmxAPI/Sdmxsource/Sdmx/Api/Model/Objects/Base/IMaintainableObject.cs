@@ -132,5 +132,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         /// returns true if the version for this structure type is fixed to 1.0
         /// </summary>
         bool IsFixedVersion { get; }
+
+        /// <summary>
+        /// The version of the file from which the artefact was imported in
+        /// </summary>
+        SdmxStandard SdmxVersion {get;set;}
     }
 }
