@@ -530,13 +530,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 return;
             }
 
-            if (this.Items != null)
+            if (this.InternalItems != null)
             {
 
+                // CHECK FOR DUPLICATION and build a dictionary
                 // NOT in Java. Added for performance reasons in .NET do not replace blindly in the next sync
                 CreateIdCodeDict();
 
-                // CHECK FOR DUPLICATION OF URN & ILLEGAL PARENTING
                 var parentChildMap = new Dictionary<ICode, HashSet<ICode>>();
                 // partial codelist might not have parent
                 if (this.Partial)
@@ -544,7 +544,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                     return;
                 }
 
-                foreach (ICode code in this.Items)
+                // CHECK FOR DUPLICATION OF URN & ILLEGAL PARENTING
+                foreach (ICode code in this.InternalItems)
                 {
                     if (!string.IsNullOrWhiteSpace(code.ParentCode))
                     {
@@ -573,9 +574,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         private void CreateIdCodeDict()
         {
             this._codeSet = new Dictionary<string, ICode>(Items.Count, StringComparer.Ordinal);
-            for (int i = 0; i < this.Items.Count; i++)
+            var items = this.InternalItems;
+            for (int i = 0; i < items.Count; i++)
             {
-                var code = this.Items[i];
+                var code = this.InternalItems[i];
                 // Check for duplication
                 if (_codeSet.ContainsKey(code.Id))
                 {

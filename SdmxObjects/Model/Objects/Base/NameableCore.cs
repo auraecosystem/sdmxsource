@@ -99,8 +99,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
 
 
-            if (itemMutableObject.Names != null)
+            if (itemMutableObject.Names != null && itemMutableObject.Names.Count > 0)
             {
+                _name = new List<ITextTypeWrapper>(itemMutableObject.Names.Count);
                 foreach (ITextTypeWrapperMutableObject mutable in itemMutableObject.Names)
                 {
                     if (!string.IsNullOrWhiteSpace(mutable.Value))

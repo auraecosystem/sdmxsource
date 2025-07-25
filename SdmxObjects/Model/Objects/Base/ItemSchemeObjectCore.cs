@@ -25,6 +25,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
     using System;
     using System.Collections.Generic;
+    using System.Collections.ObjectModel;
     using System.Xml.Serialization;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common;
@@ -265,12 +266,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 if (this._items == null)
                 {
-                    return new List<TItem>();
+                    return Array.Empty<TItem>();
                 }
 
-                return new List<TItem>(this._items);
+                return new ReadOnlyCollection<TItem>(this._items);
             }
         }
+
+        
 
         /// <summary>
         ///     Gets a value indicating whether partial.
@@ -381,6 +384,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             this._items.Add(item);
         }
+
+        /// <summary>
+        /// Get direct access to the internal item list
+        /// </summary>
+        protected IList<TItem> InternalItems => this._items;
 
         /// <summary>
         ///     Get composites internal.

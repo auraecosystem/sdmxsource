@@ -60,6 +60,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         private string _valueren;
 
         private ISdmxObject _parent;
+        [NonSerialized]
+        private string _iso639Language = null;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="TextTypeWrapperMutableCore" /> class.
@@ -138,7 +140,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 
         bool ITextTypeWrapper.Html => false;
 
-        string ITextTypeWrapper.ISO639Language => null;
+        string ITextTypeWrapper.ISO639Language
+        {
+            get
+            {
+                if (_iso639Language == null)
+                {
+                    _iso639Language = new CultureInfo(_locale).TwoLetterISOLanguageName;
+                }
+                return _iso639Language;
+            }
+        }
 
         ISet<ISdmxObject> ISdmxObject.Composites => System.Collections.Immutable.ImmutableHashSet<ISdmxObject>.Empty;
 
@@ -161,15 +173,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                 // Default to english
                 this._locale = _defaultLocale;
             }
-            else if (!LocaleConstants.ValidLocaleSet.Contains(this._locale))
+            else 
             {
-                throw new SdmxSemmanticException("Illegal Locale: " + this._locale);
+                if (_locale.Length > 4)
+                {
+                    // Java workaround
+                    this._locale = this._locale.Replace("_", "-");
+                }
+
+                if (!LocaleConstants.ValidLocaleSet.Contains(this._locale))
+                {
+                    throw new SdmxSemmanticException("Illegal Locale: " + this._locale);
+                }
             }
 
             if (string.IsNullOrWhiteSpace(this._valueren))
             {
                 throw new SdmxSemmanticException("Text Type can not have an empty string value");
             }
+            _valueren = _valueren.Trim();
         }
 
         /// <summary>
@@ -267,5 +289,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             Validate();
             return this;
         }
+        /// <summary>
+        /// Override to print locale and value
+        /// </summary>
+        /// <returns></returns>
+        public override string ToString()
+        {
+            return _locale + " : " + _valueren;
+        }
+
     }
 }
