@@ -34,8 +34,9 @@ namespace Org.Sdmxsource
             stubMappings.AddRange(CheckRepresentationMap(requestedObjects.RepresentationMaps, outputFormat));
             stubMappings.AddRange(CheckHierarchicalCodelist(requestedObjects.HierarchicalCodelists, outputFormat));
             stubMappings.AddRange(CheckHierachy(requestedObjects.Hierarchies, outputFormat));
+            //should we also check geospatial_geogridcodelist,geospatial_geographiccodelist,geospatial_geocomponents?
 
-            foreach(var mappings in stubMappings)
+            foreach (var mappings in stubMappings)
             {
                 requestedObjects.RemoveMaintainable(mappings.Source);
                 requestedObjects.AddIdentifiable(mappings.Target);
@@ -49,7 +50,7 @@ namespace Org.Sdmxsource
             foreach (var hierarchy in hierarchies)
             {
                 //hierarchy is 3.0
-                if (hierarchy.SdmxVersion == SdmxStandard.VersionThree)
+                if (IsPriorToThreePointZero(outputFormat) && hierarchy.SdmxVersion != SdmxStandard.VersionThree)
                 {
                     var stub = CreateStubWithAnnotation(outputFormat.SdmxOutputFormat.OutputVersion.ToString(), hierarchy.SdmxVersion.ToVersionString(), hierarchy);
                     stubMappings.Add((hierarchy, stub));
@@ -66,7 +67,7 @@ namespace Org.Sdmxsource
             foreach (var hierarchicalCodelist in hierarchicalCodelists)
             {
                 //hierarchy is prior to 3.0
-                if (hierarchicalCodelist.SdmxVersion == SdmxStandard.VersionThree)
+                if (IsThreePointZero(outputFormat) && hierarchicalCodelist.SdmxVersion != SdmxStandard.VersionThree)
                 {
                     var stub = CreateStubWithAnnotation(outputFormat.SdmxOutputFormat.OutputVersion.ToString(), hierarchicalCodelist.SdmxVersion.ToVersionString(), hierarchicalCodelist);
                     stubMappings.Add((hierarchicalCodelist, stub));
@@ -81,7 +82,7 @@ namespace Org.Sdmxsource
             foreach (var representationMap in representationMaps)
             {
                 //hierarchy is 3.0
-                if (representationMap.SdmxVersion != SdmxStandard.VersionThree)
+                if (IsPriorToThreePointZero(outputFormat) && representationMap.SdmxVersion != SdmxStandard.VersionThree)
                 {
                     var stub = CreateStubWithAnnotation(outputFormat.SdmxOutputFormat.OutputVersion.ToString(), representationMap.SdmxVersion.ToVersionString(), representationMap);
                     stubMappings.Add((representationMap, stub));
@@ -96,7 +97,7 @@ namespace Org.Sdmxsource
             foreach (var structureMap in structureMaps)
             {
                 //structure map is 3.0
-                if (structureMap.SdmxVersion != SdmxStandard.VersionThree)
+                if (IsPriorToThreePointZero(outputFormat) && structureMap.SdmxVersion == SdmxStandard.VersionThree)
                 {
                     var stub = CreateStubWithAnnotation(outputFormat.SdmxOutputFormat.OutputVersion.ToString(), structureMap.SdmxVersion.ToVersionString(), structureMap);
                     stubMappings.Add((structureMap, stub));
@@ -111,7 +112,7 @@ namespace Org.Sdmxsource
             foreach (var structureSet in structureSets)
             {
                 //structure set are not in sdmx 3.0
-                if (structureSet.SdmxVersion == SdmxStandard.VersionThree)
+                if (IsThreePointZero(outputFormat) && structureSet.SdmxVersion != SdmxStandard.VersionThree)
                 {
                     var stub = CreateStubWithAnnotation(outputFormat.SdmxOutputFormat.OutputVersion.ToString(), structureSet.SdmxVersion.ToVersionString(), structureSet);
                     stubMappings.Add((structureSet, stub));
