@@ -29,11 +29,11 @@ namespace Org.Sdmxsource
             stubMappings.AddRange(CheckDsds(requestedObjects.DataStructures, outputFormat));
             stubMappings.AddRange(CheckMsd(requestedObjects.MetadataStructures,outputFormat));
             stubMappings.AddRange(CheckMetadaflow(requestedObjects.Metadataflows,outputFormat));
-            CheckStructureSet(requestedObjects.StructureSets, outputFormat);
-            CheckStructureMap(requestedObjects.StructureMaps, outputFormat);
-            CheckRepresentationMap(requestedObjects.RepresentationMaps, outputFormat);
-            CheckHierarchicalCodelist(requestedObjects.HierarchicalCodelists, outputFormat);
-            CheckHierachy(requestedObjects.Hierarchies, outputFormat);
+            stubMappings.AddRange(CheckStructureSet(requestedObjects.StructureSets, outputFormat));
+            stubMappings.AddRange(CheckStructureMap(requestedObjects.StructureMaps, outputFormat));
+            stubMappings.AddRange(CheckRepresentationMap(requestedObjects.RepresentationMaps, outputFormat));
+            stubMappings.AddRange(CheckHierarchicalCodelist(requestedObjects.HierarchicalCodelists, outputFormat));
+            stubMappings.AddRange(CheckHierachy(requestedObjects.Hierarchies, outputFormat));
 
             foreach(var mappings in stubMappings)
             {
