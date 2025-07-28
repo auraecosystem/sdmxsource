@@ -207,7 +207,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                     this._registryMessageType == RegistryMessageEnumType.Null
                         ? SdmxMessageUtil.GetRegistryMessageType(dataLocation)
                         : this._registryMessageType);
-                return this.ProcessRegistryInterfaceDocument(dataLocation, registryMessage, schemaVersion.EnumType);
+                return this.ProcessRegistryInterfaceDocument(dataLocation, registryMessage, schemaVersion.EnumType).UpdateSdmxStandard(schemaVersion.SdmxStandard);
             }
 
             if (schemaVersion == SdmxSchemaEnumType.VersionThree)
@@ -219,7 +219,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                     // each engine supports different structures, merge the results
                     ISdmxObjects structureObjects = structureReaderEngineV3.GetSdmxObjects(dataLocation);
                     structureObjects.Merge(structureDocumentParser.Build());
-                    return structureObjects;
+                    return structureObjects.UpdateSdmxStandard(schemaVersion.SdmxStandard);
                 }
                 catch (XmlException e)
                 {
@@ -232,7 +232,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                 {
                     using (XmlReader reader = XMLParser.CreateSdmxMlReader(inputStream, schemaVersion))
                     {
-                        return this.ParseSdmxStructureMessage(reader, schemaVersion.EnumType, messageType);
+                        return this.ParseSdmxStructureMessage(reader, schemaVersion.EnumType, messageType).UpdateSdmxStandard(schemaVersion.SdmxStandard);
                     }
                 }
             }

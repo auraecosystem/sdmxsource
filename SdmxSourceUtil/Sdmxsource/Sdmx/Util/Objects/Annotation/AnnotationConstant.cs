@@ -40,5 +40,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Annotation
         /// Annotation contains reference to Hierarchical codelist in a Text
         /// </summary>
         public const string HCL_ANNOTATION_TYPE = "HIER_CONTEXT";
+        /// <summary>
+        /// Annotation for notifing that the structure is not compatible with the request
+        /// </summary>
+        public const string SdmxStandard = "SdmxStandard";
     }
 }

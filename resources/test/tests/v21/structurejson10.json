@@ -1,0 +1,115 @@
+{
+   "meta":{
+      "schema":"https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/metadata-message/tools/schemas/1.0/sdmx-json-metadata-schema.json",
+      "id":1753374624453,
+      "prepared":"7/24/2025 7:30:24 PM",
+      "sender":{
+         
+      },
+      "receivers":[
+         
+      ],
+      "links":[
+         
+      ]
+   },
+   "data":{
+      "metadataSets":[
+         {
+            "action":"Replace",
+            "publicationPeriod":"20200201-20201201",
+            "reportingBegin":"2020-02-01",
+            "reportingEnd":"2020-02-01",
+            "id":"TEST_PRES",
+            "structureRef":"urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataStructure=ESTAT:NATACC_MSD(1.5)",
+            "validFrom":"2020-02-01T00:00:00",
+            "validTo":"2020-12-31T00:00:00",
+            "annotations":[
+               {
+                  "id":"TEstAnnotationCreation",
+                  "type":null,
+                  "texts":{
+                     "en":"aaaTEst test"
+                  }
+               }
+            ],
+            "names":{
+               "it":"test isPresentational"
+            },
+            "reports":[
+               {
+                  "id":"A",
+                  "annotations":[
+                     {
+                        "id":"ReportId",
+                        "type":"testforType",
+                        "texts":{
+                           "en":"18"
+                        }
+                     },
+                     {
+                        "id":"MetadataSetId",
+                        "type":null,
+                        "texts":{
+                           "en":"6"
+                        }
+                     },
+                     {
+                        "id":"ReportStateId",
+                        "type":null,
+                        "texts":{
+                           "en":"4"
+                        }
+                     },
+                     {
+                        "id":"ReportStateName",
+                        "type":null,
+                        "texts":{
+                           "en":"DRAFT"
+                        }
+                     }
+                  ],
+                  "target":{
+                     "id":"NATACC",
+                     "referenceValues":[
+                        {
+                           "id":"DATA_PROVIDER",
+                           "object":"urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ECB:ECB_EXR1(1.0)"
+                        },
+                        {
+                           "id":"TIME_PERIOD",
+                           "object":"urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ECB:ECB_EXR1(1.0)"
+                        },
+                        {
+                           "id":"DATAFLOW",
+                           "object":"urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=IT1:AAA(1.0)"
+                        }
+                     ]
+                  },
+                  "attributeSet":{
+                     "reportedAttributes":[
+                        {
+                           "id":"COMMENT_DSET",
+                           "annotations":[
+                              {
+                                 "id":"ReportStateName",
+                                 "type":null,
+                                 "texts":{
+                                    "en":"testprova",
+                                    "it":"testprova ITA"
+                                 }
+                              }
+                           ],
+                           "value":"349",
+                           "structuredTexts":{
+                              
+                           }
+                        }
+                     ]
+                  }
+               }
+            ]
+         }
+      ]
+   }
+}

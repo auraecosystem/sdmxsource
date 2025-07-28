@@ -2526,15 +2526,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         "Generate maintainable URN given too many args (given identifiable ids) ");
                 }
             }
-
-            if (!this.IsMaintainable)
-            {
-                if (identifiableIds == null || identifiableIds.Length == 0)
-                {
-                    throw new ArgumentException("Generate identifiable URN missing required identifiable id");
-                }
-            }
-
             string returnString = string.Format(
                 CultureInfo.InvariantCulture,
                 "{0}{1}:{2}({3})",
@@ -2542,6 +2533,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 agencyId,
                 maintainableId,
                 version);
+
+            if (!this.IsMaintainable)
+            {
+                if (identifiableIds == null || identifiableIds.Length == 0)
+                {
+                    returnString+=".*";
+                }
+            }
+
+            
             if (identifiableIds != null)
             {
                 returnString = identifiableIds.Aggregate(

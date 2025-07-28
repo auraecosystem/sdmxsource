@@ -124,11 +124,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             this._agencyId = agencyScheme.AgencyId;
             this._serviceUrl = agencyScheme.ServiceUrl;
             this._structureUrl = agencyScheme.StructureUrl;
-            if (actualLocation == null)
-            {
-                throw new SdmxSemmanticException(
-                    "Stub Objects require a Uri defining the actual service to obtain the full Sdmx artefact from");
-            }
+            //if (actualLocation == null)
+            //{
+            //    throw new SdmxSemmanticException(
+            //        "Stub Objects require a Uri defining the actual service to obtain the full Sdmx artefact from");
+            //}
 
             if (isServiceUrl)
             {

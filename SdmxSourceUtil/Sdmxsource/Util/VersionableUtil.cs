@@ -431,5 +431,10 @@ namespace Org.Sdmxsource.Util
             //For consistency this applies also to legacy SDMX 2.1 versioning systems.
             return !version.Contains("-");
         }
+
+        public static bool IsValid2XOnly(string version)
+        {
+            return _valid2xOnly.IsMatch(version);
+        }
     }
 }
