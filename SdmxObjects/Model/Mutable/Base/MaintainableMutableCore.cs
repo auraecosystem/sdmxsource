@@ -139,6 +139,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             this._isFinalStructure = objTarget.IsFinal;
             this._version = objTarget.Version;
             this._isExternalReference = objTarget.IsExternalReference;
+            this.SdmxVersion = objTarget.SdmxVersion;
         }
 
         /// <summary>
@@ -412,8 +413,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                    Equals(this.StructureType, other.StructureType)
                    ;
         }
-
-
+        /// <summary>
+        /// <inheritdoc/>
+        /// </summary>
+        public SdmxStandard SdmxVersion { get; set; }
         // TODO Test this method orders a list index 0 higher version then a list with index 1
     }
 }

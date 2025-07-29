@@ -1284,6 +1284,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         ///     The subscription.
         /// </param>
         void RemoveSubscription(ISubscriptionObject subscription);
+
+        /// <summary>
+        /// Update the structures version from the file
+        /// </summary>
+        /// <param name="sdmxStandard"></param>
+        /// <returns></returns>
+        ISdmxObjects UpdateSdmxStandard(SdmxStandard sdmxStandard);
+
         /// <summary>
         /// Returns a list of Cross References that are not yet in the bucket
         /// </summary>

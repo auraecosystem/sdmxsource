@@ -3513,6 +3513,23 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             } 
         }
 
+        /// <summary>
+        /// <inheritdoc/>
+        /// </summary>
+        /// <param name="sdmxStandard"></param>
+        /// <returns></returns>
+        public ISdmxObjects UpdateSdmxStandard(SdmxStandard sdmxStandard)
+        {
+            var maintainables = GetAllMaintainables();
+            if (maintainables.Any())
+            {
+                foreach (var structure in maintainables)
+                {
+                    structure.SdmxVersion = sdmxStandard;
+                }
+            }
+            return this;
+        }
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////METHODS                                 //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////

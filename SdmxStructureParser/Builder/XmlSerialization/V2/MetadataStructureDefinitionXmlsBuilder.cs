@@ -114,15 +114,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 
                 for (int i = 0; i < buildFrom.MetadataTargets.Count; i++)
                 {
-                    var metadataTarget = buildFrom.MetadataTargets[i];
-                    if (metadataTarget.KeyDescriptorValuesTarget != null || metadataTarget.ReportPeriodTarget != null
-                        || metadataTarget.ConstraintContentTarget != null || metadataTarget.DataSetTarget != null)
-                    {
-                        throw new SdmxNotImplementedException(
-                            ExceptionCode.Unsupported, 
-                            "MSD contains Metadata Target content incompatible with SMDX v2.0 - please use SDMX v2.1");
-                    }
 
+                    var metadataTarget = buildFrom.MetadataTargets[i];
                     if (metadataTarget.IdentifiableTarget.Count >= maxMetadataTargetSize)
                     {
                         maxMetadataTargetSize = metadataTarget.IdentifiableTarget.Count;

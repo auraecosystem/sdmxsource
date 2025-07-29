@@ -129,7 +129,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                     using (var sr = new StreamReader(dataLocation.InputStream))
                     using (var reader = new JsonTextReader(sr))
                     {
-                        return this._sdmxBeansJsonBuilder.Build((JObject)JToken.ReadFrom(reader));
+                        return this._sdmxBeansJsonBuilder.Build((JObject)JToken.ReadFrom(reader)).UpdateSdmxStandard(schemaVersion.SdmxStandard);
                     }
                 }
                 catch (JsonException e)
@@ -146,7 +146,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
             {
                 try
                 {
-                   return SdmxJsonStructureReaderManagerV2.Instance.ReadJson(dataLocation, new InMemoryRetrievalManager());
+                   return SdmxJsonStructureReaderManagerV2.Instance.ReadJson(dataLocation, new InMemoryRetrievalManager()).UpdateSdmxStandard(schemaVersion.SdmxStandard);
                 }
                 catch (JsonException e)
                 {

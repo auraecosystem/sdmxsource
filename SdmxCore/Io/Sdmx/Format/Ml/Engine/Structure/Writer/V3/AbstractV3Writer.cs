@@ -33,7 +33,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
     using Io.Sdmx.Utils.Core.Xml;
     using System.Collections.Generic;
 
-    public abstract class AbstractV3Writer<T> : IStaxMaintainableWriterEngine<T> 
+    public abstract class AbstractV3Writer<T> : IStaxMaintainableWriterEngine<T>
         where T : IMaintainableObject
     {
         protected static Namespace Ns = StaxStructureWriterUtil.StrcutureNs3_0;
@@ -48,7 +48,8 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
             StaxMaintainableWriterUtilV3.WriteObject(maint, RootNodeName, externalLinks, writer, GetAdditionalMaintainableAttributes(maint));
 
             //Note a Provision Agreement can not be a stub according to the SDMX version 2.1 Schema
-            if (maint.StructureType == SdmxStructureEnumType.ProvisionAgreement || !maint.IsExternalReference.IsTrue)
+            //MetadataFlow can not be a stub for SDMX 3.0
+            if (maint.StructureType == SdmxStructureEnumType.ProvisionAgreement || maint.StructureType == SdmxStructureEnumType.MetadataFlow || !maint.IsExternalReference.IsTrue)
             {
                 WriteMaintainableInternal(maint, externalLinks, writer);
             }

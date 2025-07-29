@@ -201,6 +201,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         private MetadataflowObjectCore(IMetadataFlow agencyScheme, Uri actualLocation, bool isServiceUrl)
             : base(agencyScheme, actualLocation, isServiceUrl)
         {
+            //This constructor is used for creating stubs, SDMX 3.0 doesn't allow
+            //Metadaflows without structure and targets
+            _metadataStructureRef = agencyScheme.MetadataStructureRef;
+            _targets = new List<IStructureReference>()
+            {
+                 new StructureReferenceImpl(agencyScheme)
+            };
             Log.Debug("Stub IMetadataFlow Built");
         }
 
