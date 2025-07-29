@@ -216,7 +216,7 @@ namespace Org.Sdmxsource
                 foreach (IDataStructureObject dataStructure in dataStructures)
                 {
                     if (dataStructure.SdmxVersion == SdmxStandard.VersionThree &&
-                       (dataStructure.Measures.Count > 1 || dataStructure.Components.Any(x => x.RepresentationMaxOccurs.Occurrences > 1 || x.RepresentationMaxOccurs.IsUnbounded) || !VersionableUtil.IsValid2XOnly(dataStructure.Version))
+                       (dataStructure.Measures.Count > 1 || dataStructure.Components.Any(x => x.RepresentationMaxOccurs.Occurrences > 1 || x.RepresentationMaxOccurs.IsUnbounded))
 )
                     {
                         var stub = CreateStubWithAnnotation(requestedVersion.SdmxOutputFormat.OutputVersion.ToString(), dataStructure.SdmxVersion.ToVersionString(),dataStructure);
