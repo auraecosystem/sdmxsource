@@ -27,7 +27,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist
     #region Using directives
 
     using System.Collections.Generic;
-
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
     #endregion
@@ -43,5 +43,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist
      * @return
      */
         IHierarchyV30 CloneForDate(DateTime aDate);
+
+        new IHierarchyMutableObjectV30 MutableInstance { get; }
     }
 }

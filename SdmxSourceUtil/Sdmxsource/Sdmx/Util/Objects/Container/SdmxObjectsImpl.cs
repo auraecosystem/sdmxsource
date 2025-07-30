@@ -2843,6 +2843,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             this._hierarchies.UnionWith(sdmxObjects.Hierarchies);
             this._metadataProviderSchemes.UnionWith(sdmxObjects.MetadataProviderSchemes);
             this._metadataProvisionAgreements.UnionWith(sdmxObjects.MetadataProvisionAgreements);
+            this._representationMaps.UnionWith(sdmxObjects.RepresentationMaps);
         }
 
         /// <summary>
@@ -3000,6 +3001,24 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
+        ///     The remove hierarchy.
+        /// </summary>
+        /// <param name="hierarchy"></param>
+        public void RemoveHierarchy(IHierarchyV30 hierarchy)
+        {
+            this._hierarchies.Remove(hierarchy);
+        }
+ 
+        /// <summary>
+        ///     The remove representation map
+        /// </summary>
+        /// <param name="representationMap"></param>
+        public void RemoveRepresentationMap(IRepresentationMapObject representationMap)
+        {
+            this._representationMaps.Remove(representationMap);
+        }
+
+        /// <summary>
         ///     The remove maintainable.
         /// </summary>
         /// <param name="maintainableObject">
@@ -3075,6 +3094,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             {
                 this.RemoveHierarchicalCodelist(hierarchicalCodelistObject);
                 return;
+            }
+
+            var hierarchy = maintainableObject as IHierarchyV30;
+            if (hierarchy != null)
+            {
+                this.RemoveHierarchy(hierarchy);
             }
 
             var dataStructureObject = maintainableObject as IDataStructureObject;
@@ -3158,6 +3183,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             if (subscriptionObject != null)
             {
                 this.RemoveSubscription(subscriptionObject);
+            }
+
+            var representationMap = maintainableObject as IRepresentationMapObject;
+            if(representationMap != null)
+            {
+                this.RemoveRepresentationMap(representationMap);
             }
         }
 
@@ -3268,16 +3299,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             this._subscriptions.Remove(subscription);
         }
-
-        /// <summary>
-        /// remove hierarchy
-        /// </summary>
-        /// <param name="hierarchyV30"></param>
-        public void RemoveHierarchy(IHierarchyV30 hierarchyV30)
-        {
-            this._hierarchies.Remove(hierarchyV30);
-        }
-
+      
         /// <summary>
         /// remove hierarchy association
         /// </summary>

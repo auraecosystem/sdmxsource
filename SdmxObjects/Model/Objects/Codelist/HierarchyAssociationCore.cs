@@ -108,19 +108,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <exception cref="SdmxSemmanticException"></exception>
         protected void Validate()
         {
-            if (hierarchyRef == null)
+            if (!this.IsExternalReference.IsTrue)
             {
-                throw new SdmxSemmanticException("Hierarchy Association is missing reference to Hierarchy");
-            }
+                if (hierarchyRef == null)
+                {
+                    throw new SdmxSemmanticException("Hierarchy Association is missing reference to Hierarchy");
+                }
 
-            if (hierarchyRef.TargetReference != SdmxStructureEnumType.HierarchyV30)
-            {
-                throw new SdmxSemmanticException("Hierarchy Reference must reference structure type: " + SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchyV30).UrnPrefix);
-            }
+                if (hierarchyRef.TargetReference != SdmxStructureEnumType.HierarchyV30)
+                {
+                    throw new SdmxSemmanticException("Hierarchy Reference must reference structure type: " + SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchyV30).UrnPrefix);
+                }
 
-            if (linkRef == null)
-            {
-                throw new SdmxSemmanticException("Hierarchy Association is missing reference to Maintainable");
+                if (linkRef == null)
+                {
+                    throw new SdmxSemmanticException("Hierarchy Association is missing reference to Maintainable");
+                }
             }
         }
 

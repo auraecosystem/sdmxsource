@@ -34,7 +34,7 @@ using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
 {
-    [Serializable]
+    
     /// <summary>
     /// <inheritdoc/>
     /// </summary>
