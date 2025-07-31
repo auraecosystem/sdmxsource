@@ -38,8 +38,12 @@ namespace Org.Sdmxsource
 
             foreach (var mappings in stubMappings)
             {
-                requestedObjects.RemoveMaintainable(mappings.Source);
-                requestedObjects.AddIdentifiable(mappings.Target);
+                //we replace only artefacts that have a SdmxVersion
+                if (mappings.Source.SdmxVersion != SdmxStandard.Null)
+                {
+                    requestedObjects.RemoveMaintainable(mappings.Source);
+                    requestedObjects.AddIdentifiable(mappings.Target);
+                }
             }
             
         }
