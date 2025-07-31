@@ -24,6 +24,7 @@
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3
 {
     using System.Collections.Generic;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping.V3;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
     /// <summary> 
@@ -58,7 +59,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3
         /// <returns>
         ///  immutable list of mapped values, or an empty list if no mapped values exist 
         /// </returns> 
-        IList<IMappedRelationshipObject> MappedValues { get; }       
+        IList<IMappedRelationshipObject> MappedValues { get; }
+
+        new IRepresentationMapMutableObject MutableInstance { get; }
 
     }
 

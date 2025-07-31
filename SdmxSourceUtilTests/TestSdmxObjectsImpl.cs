@@ -35,6 +35,7 @@ namespace SdmxSourceUtilTests
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
@@ -129,6 +130,14 @@ namespace SdmxSourceUtilTests
             Assert.IsNotNull(s.HierarchicalCodelists);
             CollectionAssert.IsEmpty(s.HierarchicalCodelists);
             Assert.AreNotSame(s.HierarchicalCodelists, s.HierarchicalCodelists);
+
+            Assert.IsNotNull(s.Hierarchies);
+            CollectionAssert.IsEmpty(s.Hierarchies);
+            Assert.AreNotSame(s.Hierarchies, s.Hierarchies);
+
+            Assert.IsNotNull(s.RepresentationMaps);
+            CollectionAssert.IsEmpty(s.RepresentationMaps);
+            Assert.AreNotSame(s.RepresentationMaps, s.RepresentationMaps);
 
             Assert.IsNotNull(s.MetadataStructures);
             CollectionAssert.IsEmpty(s.MetadataStructures);
@@ -405,6 +414,42 @@ namespace SdmxSourceUtilTests
             CollectionAssert.IsNotEmpty(s.HierarchicalCodelists);
             s2.Merge(s);
             CollectionAssert.IsNotEmpty(s2.HierarchicalCodelists);
+
+            var hierarchyObjectMock = new Mock<IHierarchyV30>();
+            hierarchyObjectMock.Setup(o => o.StructureType)
+                                          .Returns(
+                                              SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchyV30));
+
+            hierarchyObjectMock.Setup(o => o.AgencyId).Returns("TEST_AGENCY");
+            hierarchyObjectMock.Setup(o => o.Id).Returns("ID_HIERARCHYOBJECT");
+            hierarchyObjectMock.Setup(o => o.Version).Returns("1.2");
+            IHierarchyV30 hierarchyObject = hierarchyObjectMock.Object;
+            s.AddHierarchy(hierarchyObject);
+            CollectionAssert.IsNotEmpty(s.Hierarchies);
+            s.RemoveHierarchy(hierarchyObject);
+            CollectionAssert.IsEmpty(s.Hierarchies);
+            s.AddIdentifiable(hierarchyObject);
+            CollectionAssert.IsNotEmpty(s.Hierarchies);
+            s2.Merge(s);
+            CollectionAssert.IsNotEmpty(s2.Hierarchies);
+
+            var representationMapObjectMock = new Mock<IRepresentationMapObject>();
+            representationMapObjectMock.Setup(o => o.StructureType)
+                                          .Returns(
+                                              SdmxStructureType.GetFromEnum(SdmxStructureEnumType.RepresentationMapV30));
+
+            representationMapObjectMock.Setup(o => o.AgencyId).Returns("TEST_AGENCY");
+            representationMapObjectMock.Setup(o => o.Id).Returns("ID_REPRESENTATIONNAPOBJECT");
+            representationMapObjectMock.Setup(o => o.Version).Returns("1.2");
+            IRepresentationMapObject representationMapObject = representationMapObjectMock.Object;
+            s.AddRepresentationMap(representationMapObject);
+            CollectionAssert.IsNotEmpty(s.RepresentationMaps);
+            s.RemoveRepresentationMap(representationMapObject);
+            CollectionAssert.IsEmpty(s.RepresentationMaps);
+            s.AddIdentifiable(representationMapObject);
+            CollectionAssert.IsNotEmpty(s.RepresentationMaps);
+            s2.Merge(s);
+            CollectionAssert.IsNotEmpty(s2.RepresentationMaps);
 
             var metadataFlowMock = new Mock<IMetadataFlow>();
             metadataFlowMock.Setup(o => o.StructureType)

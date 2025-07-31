@@ -1199,6 +1199,18 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         void RemoveHierarchicalCodelist(IHierarchicalCodelistObject hierarchicalCodelistObject);
 
         /// <summary>
+        ///    Removes the hierarchy from the container, if it exists
+        /// </summary>
+        /// <param name="hierarchy"></param>
+        void RemoveHierarchy(IHierarchyV30 hierarchy);
+
+        /// <summary>
+        ///   Removes the representation map from the container, if it exists
+        /// </summary>
+        /// <param name="representationMapObject"></param>
+        void RemoveRepresentationMap(IRepresentationMapObject representationMapObject);
+
+        /// <summary>
         ///     Removes the maintainable from the container, if it exists
         /// </summary>
         /// <param name="maintainableObject">
