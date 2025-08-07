@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 
 using System.Collections.Generic;
+using System.Linq;
 using Io.Sdmx.Api.Singleton;
 using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
 using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
@@ -58,7 +59,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.CategoryScheme
 
         protected override void WriteMaintainableInternal(ICategorySchemeObject maint, IExternalMaintainableLinks externalLinks, StaxWriter writer)
         {
-            WriteCategories((List<ICategoryObject>)maint.Items, externalLinks, writer);
+            WriteCategories(maint.Items.ToList(), externalLinks, writer);
         }
 
         private void WriteCategories(List<ICategoryObject> categories, IExternalMaintainableLinks externalLinks, StaxWriter writer)
