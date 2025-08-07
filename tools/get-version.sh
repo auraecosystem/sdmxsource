@@ -5,18 +5,18 @@ set -e
 #set -x
 
 
-if [[ $# < 1 || $# > 3 ]]; then
+if [[ $# -lt 1 || $# -gt 3 ]]; then
     echo "usage:"
     echo "$0 (major|minor|patch|current) <pre-release> <metadata>"
     echo "pre-release is optional and understands a special value 'No' to disable it"
     echo "metadata is optional"
     echo "Examples"
     echo "$0 minor alpha e2f20240a22d"
-    exit -1
+    exit 3
 fi
 
 # mandatory parameters
-if [[ $# > 0 && "$1" != current* && "$1" != No*  ]]; then
+if [[ $# -gt 0 && "$1" != current* && "$1" != No*  ]]; then
   limitUpdate="-a $1"
 else
   limitUpdate=""
@@ -30,12 +30,12 @@ else
   exit 0
 fi
 
-if [[ $# > 1 && "$2" != No* ]]; then
+if [[ $# -gt 1 && "$2" != No* ]]; then
   prerelease="-p $2"
 else
   prerelease=""
 fi
-if [[ $# > 2 && -n "$3" ]]; then
+if [[ $# -gt 2 && -n "$3" ]]; then
   metadata="-b $3"
 else
   metadata=""
@@ -52,9 +52,8 @@ if [[ ! -f /tmp/.dotnet-minver-cli-installed ]]; then
   touch /tmp/.dotnet-minver-cli-installed 
 fi
 
-
 ver=$(minver $limitUpdate $metadata $prerelease -t rel-)
 if [[ -z $prerelease ]]; then
   ver=${ver%%-*}
 fi
-echo -n $ver
+echo -n "$ver"

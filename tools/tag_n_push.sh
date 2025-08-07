@@ -6,7 +6,7 @@ set -u
 if [[ $# != 3 ]]; then
     echo "In case old and new commit do not match tag and commit"
     echo "USAGE: $0 <old commit hash> <new commit hash> <tag>"
-    exit -1
+    exit 2
 fi
 
 OLD_COMMIT=$1
