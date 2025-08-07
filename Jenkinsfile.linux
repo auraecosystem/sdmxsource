@@ -18,6 +18,7 @@ pipeline {
     choice(name: 'build_config', choices: ['Release', 'Debug'], description: 'Select build configuration')
     booleanParam(name: 'build_archive', defaultValue: false, description: 'Check to create the zip archive to be send to CIRCA')
     booleanParam(name: 'test', defaultValue: false, description: 'Run tests')
+    booleanParam(name: 'merge_master', defaultValue: false, description: 'merge new version to master.')
   }
   environment {
     PROJ='CommonAPI.sln'
@@ -132,6 +133,18 @@ pipeline {
       steps {
        withCredentials([gitUsernamePassword(credentialsId: 'citnet_user_with_token', gitToolName: 'Default')]) {
           sh './tools/tag_n_push.sh "$OLD_COMMIT" "$NEW_COMMIT" "$NEW_VERSION"'
+        }
+      }
+    }
+    stage ('Merge to master') {
+      when {
+        allOf { 
+          expression {return params.merge_master }
+        }
+      }
+      steps {
+        withCredentials([gitUsernamePassword(credentialsId: 'citnet_user_with_token', gitToolName: 'Default')]) {
+          sh './tools/merge_to_master.sh "$BRANCH"'
         }
       }
     }
