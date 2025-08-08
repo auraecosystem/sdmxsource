@@ -1,5 +1,22 @@
 # Changelog
 
+## sdmxsource.net v10.8.0 (2025-08-08)
+
+### Tickets v10.8.0
+
+- SDMXRI-2241: SDMXRI.NET retrieve/persist MetadataProvisionAgreement
+- SDMXRI-2413: Persist and use SDMX version of imported artefacts .NET
+- SDMXRI-2574: .NET Support REST 2.1 sort Data Query Parameter
+- SDMXRI-2645: Minor changes to asOf parameter in NSIWS .NET
+- SDMXRI-2723: SDMXRI minor issues found in v10.7.0-(2025-06-23)
+- SDMXRI-2741: NL-CBS memory consumption
+
+### Details v10.8.0
+
+1. Performance improvements
+1. Use SDMX Standard to determine which structures are not compatible with requests
+
+
 ## sdmxsource.net v10.7.0 (2025-06-23)
 
 ### Tickets v10.7.0
