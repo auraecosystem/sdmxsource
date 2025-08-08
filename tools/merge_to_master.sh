@@ -13,4 +13,10 @@ NEW_VERSION=$1
 git checkout master
 git pull
 git merge "$NEW_VERSION"
-git push
+if [[ $NEW_VERSION =~ SDMXRI ]]; then
+  git reset --merge ORIG_HEAD
+else
+  echo git push
+fi
+git checkout "$NEW_VERSION"
+
