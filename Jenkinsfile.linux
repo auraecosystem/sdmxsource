@@ -144,7 +144,7 @@ pipeline {
       }
       steps {
         withCredentials([gitUsernamePassword(credentialsId: 'citnet_user_with_token', gitToolName: 'Default')]) {
-          sh './tools/merge_to_master.sh "$BRANCH"'
+          sh './tools/merge_to_master.sh "$GIT_LOCAL_BRANCH"'
         }
       }
     }
