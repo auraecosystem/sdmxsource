@@ -635,7 +635,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (agencySchemeMutableObject != null)
             {
-                this._agencyScheme.Remove(agencySchemeMutableObject);
                 this._agencyScheme.Add(agencySchemeMutableObject);
             }
         }
@@ -660,7 +659,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (categorisationMutableObject != null)
             {
-                this._categorisations.Remove(categorisationMutableObject);
                 this._categorisations.Add(categorisationMutableObject);
             }
         }
@@ -675,7 +673,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (categorySchemeMutableObject != null)
             {
-                this._categorySchemes.Remove(categorySchemeMutableObject);
                 this._categorySchemes.Add(categorySchemeMutableObject);
             }
         }
@@ -690,7 +687,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (codelistMutableObject != null)
             {
-                this._codelists.Remove(codelistMutableObject);
                 this._codelists.Add(codelistMutableObject);
             }
         }
@@ -705,7 +701,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (codelistMutableObject != null)
             {
-                this._geoGridCodelist.Remove(codelistMutableObject);
                 this._geoGridCodelist.Add(codelistMutableObject);
             }
         }
@@ -720,7 +715,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (codelistMutableObject != null)
             {
-                this._geographicCodelist.Remove(codelistMutableObject);
                 this._geographicCodelist.Add(codelistMutableObject);
             }
         }
@@ -735,7 +729,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (conceptSchemeMutableObject != null)
             {
-                this._conceptSchemes.Remove(conceptSchemeMutableObject);
                 this._conceptSchemes.Add(conceptSchemeMutableObject);
             }
         }
@@ -750,7 +743,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (contentConstraintMutableObject != null)
             {
-                this._contentConstraint.Remove(contentConstraintMutableObject);
                 this._contentConstraint.Add(contentConstraintMutableObject);
             }
         }
@@ -765,7 +757,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (dataConsumerSchemeMutableObject != null)
             {
-                this._dataConsumerScheme.Remove(dataConsumerSchemeMutableObject);
                 this._dataConsumerScheme.Add(dataConsumerSchemeMutableObject);
             }
         }
@@ -780,7 +771,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (dataflowMutableObject != null)
             {
-                this._dataflows.Remove(dataflowMutableObject);
                 this._dataflows.Add(dataflowMutableObject);
             }
         }
@@ -795,7 +785,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (dataProviderSchemeMutableObject != null)
             {
-                this._dataProviderScheme.Remove(dataProviderSchemeMutableObject);
                 this._dataProviderScheme.Add(dataProviderSchemeMutableObject);
             }
         }
@@ -810,7 +799,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (dataStructureMutableObject != null)
             {
-                this._dataStructures.Remove(dataStructureMutableObject);
                 this._dataStructures.Add(dataStructureMutableObject);
             }
         }
@@ -825,7 +813,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (hierarchicalCodelistMutableObject != null)
             {
-                this._hcls.Remove(hierarchicalCodelistMutableObject);
                 this._hcls.Add(hierarchicalCodelistMutableObject);
             }
         }
@@ -1059,7 +1046,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (metadataFlowMutableObject != null)
             {
-                this._metadataflows.Remove(metadataFlowMutableObject);
                 this._metadataflows.Add(metadataFlowMutableObject);
             }
         }
@@ -1075,7 +1061,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (metadataStructureDefinitionMutableObject != null)
             {
-                this._metadataStructures.Remove(metadataStructureDefinitionMutableObject);
                 this._metadataStructures.Add(metadataStructureDefinitionMutableObject);
             }
         }
@@ -1090,7 +1075,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (organisationUnitSchemeMutableObject != null)
             {
-                this._organisationUnitScheme.Remove(organisationUnitSchemeMutableObject);
                 this._organisationUnitScheme.Add(organisationUnitSchemeMutableObject);
             }
         }
@@ -1105,7 +1089,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (processMutableObject != null)
             {
-                this._processes.Remove(processMutableObject);
                 this._processes.Add(processMutableObject);
             }
         }
@@ -1120,7 +1103,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (provisionAgreementMutableObject != null)
             {
-                this._provisionAgreement.Remove(provisionAgreementMutableObject);
                 this._provisionAgreement.Add(provisionAgreementMutableObject);
             }
         }
@@ -1135,7 +1117,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (registrationMutableObject != null)
             {
-                this._registrations.Remove(registrationMutableObject);
                 this._registrations.Add(registrationMutableObject);
             }
         }
@@ -1150,7 +1131,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (reportingTaxonomyMutableObject != null)
             {
-                this._reportingTaxonomy.Remove(reportingTaxonomyMutableObject);
                 this._reportingTaxonomy.Add(reportingTaxonomyMutableObject);
             }
         }
@@ -1165,7 +1145,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (structureSetMutableObject != null)
             {
-                this._structureSet.Remove(structureSetMutableObject);
                 this._structureSet.Add(structureSetMutableObject);
             }
         }
@@ -1178,7 +1157,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if(structureMapV3Mutable != null)
             {
-                this._structureMapV3.Remove(structureMapV3Mutable);
                 this._structureMapV3.Add(structureMapV3Mutable);
             }
         }
@@ -1193,7 +1171,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (subscriptionMutableObject != null)
             {
-                this._subscriptions.Remove(subscriptionMutableObject);
                 this._subscriptions.Add(subscriptionMutableObject);
             }
         }
@@ -1206,7 +1183,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (hierarchyMutableObjectV30 != null)
             {
-                this._hierarchyV30.Remove(hierarchyMutableObjectV30);
                 this._hierarchyV30.Add(hierarchyMutableObjectV30);
             }
         }
@@ -1219,7 +1195,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (hierarchyAssociationMutableObject != null)
             {
-                this._hierarchyAssociation.Remove(hierarchyAssociationMutableObject);
                 this._hierarchyAssociation.Add(hierarchyAssociationMutableObject);
             }
         }
@@ -1232,7 +1207,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if(representationMapMutableObject != null)
             {
-                this._representationMap.Remove(representationMapMutableObject);
                 this._representationMap.Add(representationMapMutableObject);
             }
         }
@@ -1245,7 +1219,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (metadataProvisionAgreementMutable != null)
             {
-                this._metadataProvisionAgreement.Remove(metadataProvisionAgreementMutable);
                 this._metadataProvisionAgreement.Add(metadataProvisionAgreementMutable);
             }
         }
