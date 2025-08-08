@@ -45,6 +45,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+    using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Attributes;
     using Org.Sdmxsource.Util.Io;
 
@@ -209,7 +210,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
 
                 if (DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.All).Value.Equals(this._datasetHeader.DataStructureReference.DimensionAtObservation))
                 {
-                    return this.DataStructure.DimensionList.Dimensions.Last().Id;
+                    var measures = _currentDsd.GetDimensions(SdmxStructureEnumType.MeasureDimension, SdmxStructureEnumType.Dimension, SdmxStructureEnumType.TimeDimension);
+                    if (ObjectUtil.ValidCollection(measures))
+                    {
+                        return measures.Last().Id;
+                    }
+                        
+                    //return this.DataStructure.DimensionList.Dimensions.Last().Id;
                 }
 
                 return this._datasetHeader.DataStructureReference.DimensionAtObservation;

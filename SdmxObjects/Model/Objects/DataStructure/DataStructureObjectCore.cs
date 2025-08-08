@@ -1122,8 +1122,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     {
                         return false;
                     }
-                    // no measures
-                    if (!this.Measures.Any() && this.PrimaryMeasure == null)
+                    // no measures or the one measure does not have the fixed id OBS_VALUE
+                    if ((!this.Measures.Any() || this.Measures.Count == 1) && this.PrimaryMeasure == null)
                     {
                         return false;
                     }

@@ -28,14 +28,8 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
-using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Metadata;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata;
-
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 {
-    using System;
-    using System.IO;
     using System.Linq;
     using System.Reflection;
 
@@ -43,13 +37,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
     using Org.Sdmxsource.Json;
     using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
     using Org.Sdmxsource.Sdmx.DataParser.Model;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure;
     using Org.Sdmxsource.Translator;
 
     /// <summary>
@@ -257,13 +250,15 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             _log.Debug("['variable series key']");
             this.JsonGenerator.WriteArrayFieldStart(seriesKey);
 
+            this.WriteMeasures(obs);
+
             // Write the observation value as the first array field.
-            this.WriteObservationValue(obs.ObservationValue);
+            //this.WriteObservationValue(obs.ObservationValue);
 
             // Write the attribute values (or null).
             foreach (var attr in this.CurrentDsdSuperObject.Attributes.Where(
-                a => a.AttachmentLevel != AttributeAttachmentLevel.DataSet 
-                     && a.AttachmentLevel!= AttributeAttachmentLevel.Group) )
+                a => a.AttachmentLevel != AttributeAttachmentLevel.DataSet
+                     && a.AttachmentLevel != AttributeAttachmentLevel.Group))
             {
                 var kv = obs.GetAttribute(attr.Id) ?? obs.SeriesKey.GetAttribute(attr.Id);
 
@@ -287,6 +282,21 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             _log.Debug("[/'variable series key']");
             this.JsonGenerator.WriteEndArray();
+        }
+
+        private void WriteMeasures(IObservation obs)
+        {
+            IPrimaryMeasureSuperObject primaryMeasure = (IPrimaryMeasureSuperObject)this.CurrentDsdSuperObject.PrimaryMeasure;
+
+            if (primaryMeasure != null)
+            {
+                WriteMeasureValue(obs, primaryMeasure.Id);
+            }
+
+            foreach (IMeasureSuperObject attr in this.CurrentDsdSuperObject.Measures)
+            {
+                WriteMeasureValue(obs, attr.Id);
+            }
         }
     }
 }

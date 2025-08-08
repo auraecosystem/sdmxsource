@@ -36,8 +36,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
     using System.Linq;
     using System.Reflection;
     using System.Text;
-
+    using Io.Sdmx.Utils.Json;
     using log4net;
+    using Newtonsoft.Json;
     using Newtonsoft.Json.Linq;
 
     using Org.Sdmxsource.Json;
@@ -1364,5 +1365,30 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         }
 
         #endregion
+
+        protected void WriteMeasureValue(IObservation obs, string id)
+        {
+            // Try to get attribute from Observation, fall back to SeriesKey
+            IKeyValue kv = obs.GetAttribute(id) ?? obs.SeriesKey.GetAttribute(id);
+
+            //Code is for simple values and we also need to check for multiple values
+            string attrValue = kv?.Code;
+            List<IComplexNodeValue> complexNodeValues = kv?.ComplexNodeValues;
+
+            if (attrValue != null)
+            {
+                this.JsonGenerator.WriteRawValue(attrValue);
+            }
+            else if (complexNodeValues != null && complexNodeValues.Count > 0)
+            {
+                // Write array values
+                JsonWriterUtil.WriteStringArray(JsonGenerator, null, complexNodeValues.Select(cnv => cnv.Code).ToList());
+            }
+            else
+            {
+                this.JsonGenerator.WriteNull();
+            }
+        }
+
     }
 }

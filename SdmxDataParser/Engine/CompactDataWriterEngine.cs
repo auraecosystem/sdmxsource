@@ -31,6 +31,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
     using System.Collections.Generic;
     using System.Globalization;
     using System.IO;
+    using System.Linq;
     using System.Text;
     using System.Xml;
 
@@ -498,7 +499,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                     this.WriteAttributeString(keyValuePair.Key, keyValuePair.Value);
                 }
             }
-
+          
             if (this._datasetHeader != null && this._datasetHeader.DataStructureReference.IsExplicitMeasures && IsHigherThanTwoPoinZero)
             {
                 this.WriteAttributeString(this.Namespaces.Xsi, AttributeNameTable.type, string.Format(
@@ -509,7 +510,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             }
             else
             {
-                this.WriteAttributeString(observationConceptId, obsConceptValue);
+                if (!_componentVals.Any(x=>x.Key.Equals(observationConceptId)))
+                {
+                    this.WriteAttributeString(observationConceptId, obsConceptValue);
+                }
             }
 
             this.TryWriteAttribute(this._primaryMeasureConcept, string.IsNullOrEmpty(primaryMeasureValue) ? this.DefaultObs : primaryMeasureValue);
