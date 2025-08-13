@@ -243,13 +243,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     Gets the id.
         /// </summary>
-        public override string Id
-        {
-            get
-            {
-                return AttributeListObject.FixedId;
-            }
-        }
+        public override string Id => AttributeListObject.FixedId;
 
         /// <inheritdoc/>
         public IList<IMetadataAttributeUsage> MetadataAttributes => 

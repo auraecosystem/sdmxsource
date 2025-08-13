@@ -172,22 +172,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <summary>
         /// <inheritdoc/>
         /// </summary>
-        public override ISet<ICrossReference> CrossReferences
-        {
-            get
-            {
-                ISet<ICrossReference> references = new HashSet<ICrossReference>();
-                if (metaDataProviderRef != null)
-                {
-                    references.Add(metaDataProviderRef);
-                }
-                if (metadataflowRef != null)
-                {
-                    references.Add(metadataflowRef);
-                }
-                return references;
-            }
-        }
+        public override ISet<ICrossReference> CrossReferences => GetCrossReferences();
 
         /// <summary>
         /// <inheritdoc/>
@@ -237,6 +222,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                 mutable.StructureURL = actualLocation;
             }
             return mutable.ImmutableInstance;
+        }
+
+        private ISet<ICrossReference> GetCrossReferences()
+        {
+            var references = new HashSet<ICrossReference>();
+            if (metaDataProviderRef != null)
+            {
+                references.Add(metaDataProviderRef);
+            }
+            if (metadataflowRef != null)
+            {
+                references.Add(metadataflowRef);
+            }
+            return references;
         }
     }
 }

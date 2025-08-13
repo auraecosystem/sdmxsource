@@ -215,21 +215,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////REFERENCES				             //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
-        public override ISet<ICrossReference> CrossReferences
-        {
-            get
-            {
-                HashSet<ICrossReference> references = new HashSet<ICrossReference>();
-                references.Add(_sourceRef);
-                references.Add(_targetRef);
-                if (_timeFormatMapping != null)
-                {
-                    references.Add(_timeFormatMapping);
-                }
-                return references;
-            }
-        }
+        public override ISet<ICrossReference> CrossReferences => GetCrossReferences();
 
+        private ISet<ICrossReference> GetCrossReferences()
+        {
+            var references = new HashSet<ICrossReference>();
+            references.Add(_sourceRef);
+            references.Add(_targetRef);
+            if (_timeFormatMapping != null)
+            {
+                references.Add(_timeFormatMapping);
+            }
+            return references;
+        }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////COMPOSITES				             //////////////////////////////////////////////////

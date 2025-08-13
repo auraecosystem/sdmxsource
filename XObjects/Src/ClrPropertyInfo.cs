@@ -224,13 +224,8 @@ namespace Xml.Schema.Linq.CodeGen {
             get { return targetNamespace; }
             
         }
-        
-        internal override XCodeTypeReference ReturnType {
-            get {
-               return new XCodeTypeReference("IEnumerable", new CodeTypeReference(Constants.XElement));
-            }
-            
-        }
+
+        internal override XCodeTypeReference ReturnType => new XCodeTypeReference("IEnumerable", new CodeTypeReference(Constants.XElement));
 
         internal ClrWildCardPropertyInfo(string ns, string targetNs, bool addToType, Occurs schemaOccurs) {
             namespaces = ns;

@@ -178,13 +178,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     Gets the id.
         /// </summary>
-        public override string Id
-        {
-            get
-            {
-                return AgencyScheme.FixedId;
-            }
-        }
+        public override string Id => AgencyScheme.FixedId;
 
         /// <summary>
         ///     Gets the mutable instance.
@@ -200,13 +194,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     Gets the Urn
         /// </summary>
-        public override sealed Uri Urn
-        {
-            get
-            {
-                return base.Urn;
-            }
-        }
+        public override sealed Uri Urn => base.Urn;
 
         /// <summary>
         ///     Gets the version.

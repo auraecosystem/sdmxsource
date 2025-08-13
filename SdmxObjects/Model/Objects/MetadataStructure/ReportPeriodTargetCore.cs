@@ -168,13 +168,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <summary>
         ///     Gets the id.
         /// </summary>
-        public override string Id
-        {
-            get
-            {
-                return ReportPeriodTarget.FixedId;
-            }
-        }
+        public override string Id => ReportPeriodTarget.FixedId;
 
         /// <summary>
         ///     Gets the start time.

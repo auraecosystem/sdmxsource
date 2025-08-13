@@ -114,13 +114,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <summary>
         ///     Gets the structure reference.
         /// </summary>
-        public override IStructureReference StructureReference
-        {
-            get
-            {
-                return this._structureReferences.FirstOrDefault();
-            }
-        }
+        public override IStructureReference StructureReference => this._structureReferences.FirstOrDefault();
 
         /// <summary>
         ///     Gets the structure references.
