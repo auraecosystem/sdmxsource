@@ -162,7 +162,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Refmetadata
             
         public ITextTypeObject StructuredValue => structuredValue;
           
-        public IList<IReportedMetadataAttributeObject> Attributes => this.Attributes;
+        public IList<IReportedMetadataAttributeObject> Attributes => attributes;
         
     }
 
