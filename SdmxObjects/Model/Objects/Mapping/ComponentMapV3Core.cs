@@ -120,18 +120,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <summary>
         /// <inheritdoc/>
         /// </summary>
-        public override ISet<ICrossReference> CrossReferences
-        {
-            get
-            {
-                HashSet<ICrossReference> references = new HashSet<ICrossReference>();
-                if (_representationMapRef != null)
-                {
-                    references.Add(_representationMapRef);
-                }
-                return references;
-            }
-        }
+        public override ISet<ICrossReference> CrossReferences => GetCrossReferences();
 
         /// <summary>
         /// <inheritdoc/>
@@ -148,7 +137,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// </summary>
         public ICrossReference RepresentationMapRef {  get { return _representationMapRef; } }
 
-        
+        private ISet<ICrossReference> GetCrossReferences()
+        {
+            var references = new HashSet<ICrossReference>();
+            if (_representationMapRef != null)
+            {
+                references.Add(_representationMapRef);
+            }
+            return references;
+        }
     }
-
 }

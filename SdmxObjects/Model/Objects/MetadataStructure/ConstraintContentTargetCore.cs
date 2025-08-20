@@ -79,13 +79,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <summary>
         ///     Gets the id.
         /// </summary>
-        public override string Id
-        {
-            get
-            {
-                return ConstraintContentTarget.FixedId;
-            }
-        }
+        public override string Id => ConstraintContentTarget.FixedId;
 
         /// <summary>
         ///     Gets the text type.

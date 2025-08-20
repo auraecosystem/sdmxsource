@@ -186,13 +186,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     Gets the id.
         /// </summary>
-        public override string Id
-        {
-            get
-            {
-                return DataProviderScheme.FixedId;
-            }
-        }
+        public override string Id => DataProviderScheme.FixedId;
 
         /// <summary>
         ///     Gets the mutable instance.

@@ -115,13 +115,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <summary>
         ///     Gets the id.
         /// </summary>
-        public override string Id
-        {
-            get
-            {
-                return KeyDescriptorValuesTarget.FixedId;
-            }
-        }
+        public override string Id => KeyDescriptorValuesTarget.FixedId;
 
         /// <summary>
         ///     Gets the text type.

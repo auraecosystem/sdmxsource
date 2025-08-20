@@ -171,26 +171,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         {
             return new HierarchyAssociationCore(this, actualLocation, isServiceUrl);
         }
-        
+
         /// <summary>
         /// <inheritdoc/>
         /// </summary>
-        public override ISet<ICrossReference> CrossReferences
-        {
-            get
-            {
-                ISet<ICrossReference> xsRef = base.CrossReferences;
-                xsRef.Add(hierarchyRef);
-                xsRef.Add(linkRef);
-
-                if (contextRef != null)
-                {
-                    xsRef.Add(contextRef);
-                }
-
-                return xsRef;
-            }
-        }
+        public override ISet<ICrossReference> CrossReferences => GetCrossReferences();
 
         /// <summary>
         /// <inheritdoc/>
@@ -223,6 +208,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         {
             get { return contextRef; }
         }
-    }
 
+        private ISet<ICrossReference> GetCrossReferences()
+        {
+            ISet<ICrossReference> xsRef = base.CrossReferences;
+            xsRef.Add(hierarchyRef);
+            xsRef.Add(linkRef);
+
+            if (contextRef != null)
+            {
+                xsRef.Add(contextRef);
+            }
+
+            return xsRef;
+        }
+    }
 }

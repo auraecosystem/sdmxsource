@@ -128,13 +128,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <summary>
         ///     Gets the id.
         /// </summary>
-        public override string Id
-        {
-            get
-            {
-                return DataSetTarget.FixedId;
-            }
-        }
+        public override string Id => DataSetTarget.FixedId;
 
         /// <summary>
         ///     Gets the text type.

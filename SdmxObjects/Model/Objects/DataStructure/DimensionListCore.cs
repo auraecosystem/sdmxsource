@@ -275,13 +275,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     Gets the id.
         /// </summary>
-        public override string Id
-        {
-            get
-            {
-                return DimensionList.FixedId;
-            }
-        }
+        public override string Id => DimensionList.FixedId;
 
         /// <summary>
         ///     Gets the Urn

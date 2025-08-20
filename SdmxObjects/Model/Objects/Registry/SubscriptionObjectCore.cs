@@ -252,25 +252,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     Gets the agency id.
         /// </summary>
-        public override string AgencyId
-        {
-            get
-            {
-                if (this._owner.TargetReference == SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Agency))
-                {
-                    if (this._owner.MaintainableReference.AgencyId.Equals(AgencyScheme.DefaultScheme))
-                    {
-                        return this._owner.ChildReference.Id;
-                    }
-
-                    return this._owner.IdentifiableIds.Aggregate(
-                        this._owner.MaintainableReference.AgencyId, 
-                        (current, currentIdentId) => current + ("." + currentIdentId));
-                }
-
-                return this._owner.MaintainableReference.AgencyId;
-            }
-        }
+        public override string AgencyId => GetAgencyId();
 
         /// <summary>
         ///     Gets the http post to.
@@ -398,6 +380,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         protected internal override void ValidateAgencyId()
         {
             // Do nothing yet, not yet fully built
+        }
+
+        private string GetAgencyId()
+        {
+            if (this._owner.TargetReference == SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Agency))
+            {
+                if (this._owner.MaintainableReference.AgencyId.Equals(AgencyScheme.DefaultScheme))
+                {
+                    return this._owner.ChildReference.Id;
+                }
+
+                return this._owner.IdentifiableIds.Aggregate(
+                    this._owner.MaintainableReference.AgencyId,
+                    (current, currentIdentId) => current + ("." + currentIdentId));
+            }
+
+            return this._owner.MaintainableReference.AgencyId;
         }
 
         /// <summary>
