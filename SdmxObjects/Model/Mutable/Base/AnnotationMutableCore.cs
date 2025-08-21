@@ -228,6 +228,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
+        /// Gets or sets the system id of the artefact where the annotation refers to.
+        /// </summary>
+        public virtual long SysId { get; set; }
+
+        /// <summary>
         ///     Gets the URLs.
         /// </summary>
         public virtual IList<IAnnotationUrlMutableObject> Urls => this._urls;

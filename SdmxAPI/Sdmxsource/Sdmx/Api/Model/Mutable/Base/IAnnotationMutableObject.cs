@@ -73,6 +73,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         IList<IAnnotationUrlMutableObject> Urls { get; }
 
         /// <summary>
+        /// Gets or sets the system id of the artefact where the annotation refers to.
+        /// </summary>
+        long SysId { get; set; }
+
+        /// <summary>
         ///     The add annotation url
         /// </summary>
         /// <param name="url">The url</param>
