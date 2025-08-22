@@ -190,7 +190,7 @@ namespace Io.Sdmx.Format.Json.Util
                     jsonGenerator.WriteEndObject();
                     jsonGenerator.WriteEndArray();
                 }
-                if (IannotationObject.Text != null && !IannotationObject.Text.Any())
+                if (IannotationObject.Text != null && IannotationObject.Text.Any())
                 {
                     WriteTextTypeWrapperArray(jsonGenerator, IannotationObject.Text, "texts");
                 }
