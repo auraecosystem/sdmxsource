@@ -69,6 +69,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         private bool _isFlat;
 
         /// <summary>
+        ///     The is cross sectionla measure
+        /// </summary>
+        private bool _isCrossSectionalMeasure;
+
+        /// <summary>
         ///     A value indicating whether the <see cref="StartGroup" /> has been called
         /// </summary>
         private bool _startedGroup;
@@ -138,6 +143,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             get
             {
                 return this._isFlat;
+            }
+        }
+
+        /// <summary>
+        ///    Gets a value indicating whether is cross sectional measure
+        /// </summary>
+        protected bool IsCrossSectionalMeasure
+        {
+            get
+            {
+                return this._isCrossSectionalMeasure;
             }
         }
 
@@ -217,6 +233,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                                 + this.DimensionAtObservation
                                 + "', but this dimension does not exist in the datastructure '" + dsd.Urn + "'");
                         }
+
+                        this._isCrossSectionalMeasure = dimension.MeasureDimension;
                     }
 
                     break;

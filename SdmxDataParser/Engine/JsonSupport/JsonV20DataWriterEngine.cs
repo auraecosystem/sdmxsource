@@ -94,6 +94,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         private AbstractJsonV20DataWriter _internalWriter;
 
         /// <summary>
+        /// The _effective dimension
+        /// </summary>
+        private string _effectiveDimension;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="JsonDataWriterEngine"/> class.
         /// </summary>
         /// <param name="outStream">
@@ -196,8 +201,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                     dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
                 }
 
-                if (dimensionAtObservation == DatasetStructureReference.AllDimensions)
+                if ( DatasetStructureReference.AllDimensions.Equals(dimensionAtObservation))
                 {
+                    this._effectiveDimension = ComputeDimensionAtObs(dsd);
                     this._internalWriter = new JsonV20FlatDataWriter(
                         this._jsonGenerator, 
                         this._superObjectRetrievalManager, 
@@ -208,6 +214,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 }
                 else
                 {
+                    this._effectiveDimension = dimensionAtObservation;
                     this._internalWriter = new JsonV20SeriesDataWriter(
                         this._jsonGenerator, 
                         this._superObjectRetrievalManager, 
@@ -320,7 +327,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         public void WriteObservation(string obsConceptValue, string obsValue, params IAnnotation[] annotations)
         {
-            this._internalWriter.WriteObservation(obsConceptValue, obsValue, annotations);
+            this._internalWriter.WriteObservation(_effectiveDimension, obsConceptValue, obsValue, annotations);
         }
 
         /// <summary>
@@ -532,5 +539,23 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             _log.Debug("{/sender}");
             this._jsonGenerator.WriteEndObject();
         }
+
+        private string ComputeDimensionAtObs(IDataStructureObject dsd)
+        {
+            // It cannot be null
+            string dimensionAtObservation = null;
+            IList<IDimension> measures = dsd.GetDimensions(
+                SdmxStructureEnumType.MeasureDimension,
+                SdmxStructureEnumType.Dimension,
+                SdmxStructureEnumType.TimeDimension
+            );
+
+            if (ObjectUtil.ValidCollection(measures))
+            {
+                dimensionAtObservation = measures[measures.Count - 1].Id;
+            }
+            return dimensionAtObservation;
+        }
+
     }
 }

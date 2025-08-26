@@ -5,6 +5,7 @@ using System.Text;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Util;
 
 namespace Org.Sdmxsource.Sdmx.Util.Sdmx
 {
@@ -30,6 +31,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                 if (hasTimeMapping)
                 {
                     return DimensionObject.TimeDimensionFixedId;
+                }
+
+                var measures = dsd.GetDimensions(SdmxStructureEnumType.MeasureDimension, SdmxStructureEnumType.Dimension);
+                if (ObjectUtil.ValidCollection(measures))
+                {
+                    return measures.Last().Id;
                 }
 
                 return dsd.GetDimensions().Last().Id;

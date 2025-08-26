@@ -211,9 +211,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// The attribute value.
         /// </param>
         public override void WriteAttributeValue(string attributeId, string attributeValue)
-        {
-            base.WriteAttributeValue(attributeId, attributeValue);
+        {           
             this.StoreComponentValue(attributeId, attributeValue, false);
+            base.WriteAttributeValue(attributeId, attributeValue);
         }
 
         /// <summary>

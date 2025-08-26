@@ -542,7 +542,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 throw new SdmxException("Error while processing series attributes", e);
             }
 
-            this.BuildCurrentKeyObsFromSeries(timeFormat, key, attributes, timeValue);
+            this.BuildCurrentKeyObsFromSeries(timeFormat, key, attributes, timeValue, unknownConcepts);
+            
+
             return this.CurrentKeyValue;
         }
 
@@ -750,7 +752,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <param name="key">The key.</param>
         /// <param name="attributes">The attributes.</param>
         /// <param name="timeValue">The time value.</param>
-        private void BuildCurrentKeyObsFromSeries(TimeFormat timeFormat, IList<IKeyValue> key, IList<IKeyValue> attributes, string timeValue)
+        /// <param name="unknownConcepts"></param>
+        private void BuildCurrentKeyObsFromSeries(TimeFormat timeFormat, IList<IKeyValue> key, IList<IKeyValue> attributes, string timeValue, ISet<string> unknownConcepts)
         {
             // Clear values
             this._keyValues.Clear();
@@ -808,8 +811,15 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 if (timeFormat == null)
                 {
                 }
+
+                foreach (var measure in this._measuresValues)
+                {
+                    unknownConcepts.Remove(measure.Concept);
+                }
             }
 
+            ValidateConcepts(unknownConcepts, key.ToList());
+         
             this._attributeValues.Clear();
         }
 
