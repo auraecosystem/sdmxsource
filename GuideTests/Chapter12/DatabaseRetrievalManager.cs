@@ -174,6 +174,8 @@ namespace SkeletonApplication
                                   DataSource = ".\\SQLEXPRESS", 
                                   AttachDBFilename = Path.Combine(Path.GetDirectoryName(Assembly.GetEntryAssembly().Location), @"DATABASE SCRIPTS\USECASE1.MDF"), 
                                   IntegratedSecurity = true, 
+                                  Encrypt = true,
+                                  TrustServerCertificate = true,
                               };
             builder.Add("DATABASE", "USE_CASE1");
 
