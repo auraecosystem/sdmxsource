@@ -27,7 +27,7 @@ namespace SkeletonApplication
     using System.Collections.Generic;
     using System.Data;
     using System.Data.Common;
-    using System.Data.SqlClient;
+    using Microsoft.Data.SqlClient;
     using System.IO;
     using System.Linq;
     using System.Reflection;
@@ -174,7 +174,6 @@ namespace SkeletonApplication
                                   DataSource = ".\\SQLEXPRESS", 
                                   AttachDBFilename = Path.Combine(Path.GetDirectoryName(Assembly.GetEntryAssembly().Location), @"DATABASE SCRIPTS\USECASE1.MDF"), 
                                   IntegratedSecurity = true, 
-                                  UserInstance = true /* , UserID = "uc1user", Password = "123" */
                               };
             builder.Add("DATABASE", "USE_CASE1");
 
