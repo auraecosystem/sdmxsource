@@ -145,19 +145,27 @@ internal static class CommonWriter
             return;
         }
 
+        var pendingNulls = 0;
+
         foreach (var attribute in componentValues)
         {
-            if (attribute == null)
+            if (attribute == null || attribute.ComponentValueType == ComponentValue.ValueType.Null)
             {
-                jsonGenerator.WriteNull();
+                // Delay writing nulls as they might be trailing and those should not be written
+                pendingNulls++;
                 continue;
             }
-            var attributeComponentValueType = attribute.ComponentValueType;
-            switch (attributeComponentValueType)
+
+            // Write any pending nulls before writing this non null value
+            for (var i = 0; i < pendingNulls; i++)
             {
-                case ComponentValue.ValueType.Null:
-                    jsonGenerator.WriteNull();
-                    break;
+                jsonGenerator.WriteNull();
+            }
+
+            pendingNulls = 0;
+
+            switch (attribute.ComponentValueType)
+            {
                 case ComponentValue.ValueType.Position:
                     jsonGenerator.WriteNumber(attribute.Position);
                     break;
