@@ -25,8 +25,6 @@
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
 {
     using System;
-    using System.Collections.Generic;
-    using System.Text;
     using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
     using Io.Sdmx.Format.Ml.Api.Engine;
     using Io.Sdmx.Utils.Core.Xml;
@@ -56,6 +54,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
         public void WriteMaintainable(T maint, IExternalMaintainableLinks externalLinks, StaxWriter writer)
         {
             WriteMaintainable(maint, writer);
+        }
+
+        protected virtual T AddSdmx3Annotation(T maint)
+        {
+            // change nothing by default
+            return maint;
         }
     }
 }

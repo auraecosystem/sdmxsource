@@ -43,6 +43,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
         public void WriteStructure(JsonGenerator jsonGenerator, IExternalMaintainableLinks externalLinks, T maintainable)
         {
             jsonGenerator.WriteStartObject();
+            maintainable = AddSdmx3Annotation(maintainable);
             base.WriteNameable(jsonGenerator, maintainable, externalLinks);
             jsonGenerator.WriteStringField("version", maintainable.Version);
             jsonGenerator.WriteStringField("agencyID", maintainable.AgencyId);
@@ -72,6 +73,11 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             jsonGenerator.WriteStringField(fieldName, date);
         }
 
+        protected virtual T AddSdmx3Annotation(T maint)
+        {
+            // change nothing by default
+            return maint;
+        }
         public SdmxStructureType SupportedType => this._supportedType;
     }
 }

@@ -32,6 +32,9 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
     using Io.Sdmx.Utils.Core.Application;
     using Io.Sdmx.Api.Singleton;
     using System.Collections.Generic;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
 
     public class SdmxJsonCategorySchemeWriterEngineV2 : SdmxJsonItemSchemeWriterEngineV2<ICategoryObject, ICategorySchemeObject>, IFusionSingleton
     {
@@ -79,6 +82,21 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
                 WriteItem(jsonGenerator, externalLinks, currentItem);
             }
             jsonGenerator.WriteEndArray();
+        }
+
+        protected override ICategorySchemeObject AddSdmx3Annotation(ICategorySchemeObject maint)
+        {
+            if (maint.IsFinal.IsSet() && !maint.IsFinal.IsTrue && !VersionableUtil.IsSdmxV30Valid(maint.Version))
+            {
+                IAnnotationMutableObject nonFinalAnnotation = new AnnotationMutableCore();
+                nonFinalAnnotation.Type = CustomV3Annotation.GetFromEnum(CustomV3AnnotationEnumType.NonFinalCategoryScheme).Type;
+                nonFinalAnnotation.AddText("en", "true");
+
+                ICategorySchemeMutableObject dataflowMutable = maint.MutableInstance;
+                dataflowMutable.AddAnnotation(nonFinalAnnotation);
+                return dataflowMutable.ImmutableInstance;
+            }
+            return maint;
         }
 
         protected override string ItemName => "categories";
