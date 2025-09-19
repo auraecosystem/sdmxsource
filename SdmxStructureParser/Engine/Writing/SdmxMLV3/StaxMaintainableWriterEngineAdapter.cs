@@ -55,11 +55,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
         {
             WriteMaintainable(maint, writer);
         }
-
-        protected virtual T AddSdmx3Annotation(T maint)
-        {
-            // change nothing by default
-            return maint;
-        }
+    
     }
 }

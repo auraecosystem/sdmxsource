@@ -29,15 +29,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
 
     public enum CustomV3AnnotationEnumType
     {
+        
         /// <summary>
-        ///  The Dataflow is not final
+        ///  The Artefact is not final
         /// </summary>
-        NonFinalDataflow,
-
-        /// <summary>
-        ///  The Category Scheme is not final
-        /// </summary>
-        NonFinalCategoryScheme
+        NonFinalArtefact
     }
 
     public class CustomV3Annotation : BaseConstantType<CustomV3AnnotationEnumType>
@@ -48,18 +44,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private static readonly Dictionary<CustomV3AnnotationEnumType, CustomV3Annotation> Instances =
             new()
             {
-                { CustomV3AnnotationEnumType.NonFinalDataflow,
+                { CustomV3AnnotationEnumType.NonFinalArtefact,
                     new CustomV3Annotation(
-                        CustomV3AnnotationEnumType.NonFinalDataflow,
-                        "NonFinalDataflow",
+                        CustomV3AnnotationEnumType.NonFinalArtefact,
+                        "NonFinalArtefact",
                         null)
-                },
-                { CustomV3AnnotationEnumType.NonFinalCategoryScheme,
-                    new CustomV3Annotation(
-                        CustomV3AnnotationEnumType.NonFinalCategoryScheme,
-                        "NonFinalCategoryScheme",
-                        null)
-                },
+                }
             };
 
         private CustomV3Annotation(CustomV3AnnotationEnumType enumType, string type, string title)
