@@ -64,21 +64,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
                 writer.WriteEndElement();
             }
         }
-
-        protected override IDataflowObject AddSdmx3Annotation(IDataflowObject maint)
-        {
-            if (maint.IsFinal.IsSet() && !maint.IsFinal.IsTrue && !VersionableUtil.IsSdmxV30Valid(maint.Version)) 
-            {
-                IAnnotationMutableObject nonFinalAnnotation = new AnnotationMutableCore();
-                nonFinalAnnotation.Type = CustomV3Annotation.GetFromEnum(CustomV3AnnotationEnumType.NonFinalDataflow).Type;
-                nonFinalAnnotation.AddText("en", "true");
-
-                IDataflowMutableObject dataflowMutable = maint.MutableInstance;
-                dataflowMutable.AddAnnotation(nonFinalAnnotation);
-                return dataflowMutable.ImmutableInstance;
-            }
-
-            return maint;
-        }
+       
     }
 }

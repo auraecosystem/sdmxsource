@@ -24,17 +24,13 @@
 
 namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
 {
-    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Io.Sdmx.Api.Singleton;
+    using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
+    using Io.Sdmx.Utils.Core.Application;
     using Org.Sdmxsource.Json;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
-    using Io.Sdmx.Api.Singleton;
-    using Io.Sdmx.Utils.Core.Application;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
 
     public class SdmxJsonDataflowWriterEngineV2 : SdmxJsonMaintainableStructureWriterEngineV2<IDataflowObject>, IFusionSingleton
     {
@@ -72,21 +68,6 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
                 jsonGenerator.WriteStringField("structure", dataStructureRef.MaintainableUrn.AbsoluteUri);
             }
         }
-
-        protected override IDataflowObject AddSdmx3Annotation(IDataflowObject maint)
-        {
-            if (maint.IsFinal.IsSet() && !maint.IsFinal.IsTrue && !VersionableUtil.IsSdmxV30Valid(maint.Version)) 
-            {
-                IAnnotationMutableObject nonFinalAnnotation = new AnnotationMutableCore();
-                nonFinalAnnotation.Type = CustomV3Annotation.GetFromEnum(CustomV3AnnotationEnumType.NonFinalDataflow).Type;
-                nonFinalAnnotation.AddText("en", "true");
-
-                IDataflowMutableObject dataflowMutable = maint.MutableInstance;
-                dataflowMutable.AddAnnotation(nonFinalAnnotation);
-                return dataflowMutable.ImmutableInstance;
-            }
-
-            return maint;
-        }
+     
     }
 }
