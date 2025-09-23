@@ -46,6 +46,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
                 urn = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Measure).
                         GenerateUrn(asReference.AgencyId, asReference.MaintainableId, asReference.Version,new[] { identifiableObject.Id }).ToString();
             }
+            else if (identifiableObject.StructureType.EnumType == SdmxStructureEnumType.MeasureDimension)
+            {
+                //for measure dimension objects we need to change the urn in 
+                //order to be able to write the 3.0 xml
+                var asReference = identifiableObject.AsReference;
+                urn = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dimension).
+                    GenerateUrn(asReference.AgencyId, asReference.MaintainableId, asReference.Version).ToString();
+            }
             else
             {
                 urn = identifiableObject.Urn.ToString(); 

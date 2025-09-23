@@ -21,6 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
 {
     using System;
@@ -58,28 +64,55 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
             bool isCrossSectional =
                 currentType.Components.Dimension.All(
                     component =>
-                    component.isFrequencyDimension || component.isMeasureDimension
-                    || (component.crossSectionalAttachDataSet.HasValue && component.crossSectionalAttachDataSet.Value)
-                    || (component.crossSectionalAttachGroup.HasValue && component.crossSectionalAttachGroup.Value)
-                    || (component.crossSectionalAttachSection.HasValue && component.crossSectionalAttachSection.Value)
-                    || (component.crossSectionalAttachObservation.HasValue
-                        && component.crossSectionalAttachObservation.Value));
+                        component.isFrequencyDimension || component.isMeasureDimension
+                                                       || (component.crossSectionalAttachDataSet.HasValue && component.crossSectionalAttachDataSet.Value)
+                                                       || (component.crossSectionalAttachGroup.HasValue && component.crossSectionalAttachGroup.Value)
+                                                       || (component.crossSectionalAttachSection.HasValue && component.crossSectionalAttachSection.Value)
+                                                       || (component.crossSectionalAttachObservation.HasValue
+                                                           && component.crossSectionalAttachObservation.Value));
             if (currentType.Components.Attribute.Count > 0)
             {
                 isCrossSectional = isCrossSectional
                                    && currentType.Components.Attribute.All(
                                        component =>
-                                       (component.crossSectionalAttachDataSet.HasValue
-                                        && component.crossSectionalAttachDataSet.Value)
-                                       || (component.crossSectionalAttachGroup.HasValue
-                                           && component.crossSectionalAttachGroup.Value)
-                                       || (component.crossSectionalAttachSection.HasValue
-                                           && component.crossSectionalAttachSection.Value)
-                                       || (component.crossSectionalAttachObservation.HasValue
-                                           && component.crossSectionalAttachObservation.Value));
+                                           (component.crossSectionalAttachDataSet.HasValue
+                                            && component.crossSectionalAttachDataSet.Value)
+                                           || (component.crossSectionalAttachGroup.HasValue
+                                               && component.crossSectionalAttachGroup.Value)
+                                           || (component.crossSectionalAttachSection.HasValue
+                                               && component.crossSectionalAttachSection.Value)
+                                           || (component.crossSectionalAttachObservation.HasValue
+                                               && component.crossSectionalAttachObservation.Value));
             }
 
             return isCrossSectional;
+        }
+
+        /// <summary>
+        /// Convert the cross sectional DSD to a SDMX 3.0.0 compatible one
+        /// Specifically change measure dimension to simple dimension with a codelist representation
+        /// The XS measures are ignored (alternative we could delete the measure dimension & OBS VALUE and use the XS measures)
+        /// </summary>
+        /// <param name="crossSectionalDataStructureObject"></param>
+        /// <returns></returns>
+        public static IDataStructureObject ToSdmx30(
+            ICrossSectionalDataStructureObject crossSectionalDataStructureObject)
+        {
+            var mutable = new DataStructureMutableCore(crossSectionalDataStructureObject);
+            if (crossSectionalDataStructureObject.CrossSectionalMeasures.Count > 0)
+            {
+                var dimensions =
+                    crossSectionalDataStructureObject.GetDimensions(SdmxStructureEnumType.MeasureDimension);
+                foreach (var dimension in dimensions)
+                {
+                    var codelistRef = crossSectionalDataStructureObject.GetCodelistForMeasureDimension(dimension.Id);
+                    var mutableDimension = mutable.Dimensions.First(dim => dimension.Id.Equals(dim.Id));
+                    mutableDimension.SetEnumeration(codelistRef);
+                    mutableDimension.MeasureDimension = false;
+                }
+            }
+
+            return mutable.ImmutableInstance;
         }
     }
 }

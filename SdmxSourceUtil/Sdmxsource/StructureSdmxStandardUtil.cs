@@ -194,9 +194,11 @@ namespace Org.Sdmxsource
             {
                 foreach (IDataStructureObject dataStructure in dataStructures)
                 {
+                    // TODO fix and replace with dataStructure.IsCompatible ( it doesn't check for min occurs != 1)
+                    // TODO why do we need to check both SdmxVersion and Sdmx 3.0.0 features?
                     if (dataStructure.SdmxVersion == SdmxStandard.VersionThree &&
-                       (dataStructure.Measures.Count > 1 || dataStructure.Components.Any(x => x.RepresentationMaxOccurs.Occurrences > 1 || x.RepresentationMaxOccurs.IsUnbounded))
-)
+                       (dataStructure.Measures.Count > 1 || dataStructure.Components.Any(DataStructureUtil.IsArray)))
+
                     {
                         var stub = CreateStubWithAnnotation(requestedVersion.SdmxOutputFormat.OutputVersion.ToString(), dataStructure.SdmxVersion.ToVersionString(),dataStructure);
                         stubMappings.Add((dataStructure, stub));
