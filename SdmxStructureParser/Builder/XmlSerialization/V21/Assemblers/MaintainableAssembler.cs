@@ -21,6 +21,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers
 {
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
@@ -56,7 +59,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
             string str0 = buildFrom.Version;
             if (!string.IsNullOrWhiteSpace(str0))
             {
-                builtObj.version = buildFrom.Version;
+                builtObj.version = VersionableUtil.FormatVersionForSdmx21(buildFrom.Version);
             }
 
             if (buildFrom.StartDate != null)
