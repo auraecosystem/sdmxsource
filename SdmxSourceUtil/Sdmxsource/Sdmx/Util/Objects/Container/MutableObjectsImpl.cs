@@ -27,7 +27,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
 
     using System;
     using System.Collections.Generic;
-    using System.Linq;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
@@ -53,7 +52,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <summary>
         ///     The _agency scheme.
         /// </summary>
-        private readonly ISet<IAgencySchemeMutableObject> _agencyScheme;
+        private readonly HashSet<IAgencySchemeMutableObject> _agencyScheme;
 
         // FUNC this needs to be implemented    
         // private Set<AttachmentConstraintMutableBean> attachmentConstraint = new HashSet<AttachmentConstraintMutableBean>();
@@ -61,165 +60,165 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <summary>
         ///     The _categorisations.
         /// </summary>
-        private readonly ISet<ICategorisationMutableObject> _categorisations;
+        private readonly HashSet<ICategorisationMutableObject> _categorisations;
 
         /// <summary>
         ///     The _category schemes.
         /// </summary>
-        private readonly ISet<ICategorySchemeMutableObject> _categorySchemes;
+        private readonly HashSet<ICategorySchemeMutableObject> _categorySchemes;
 
         /// <summary>
         ///     The _codelists.
         /// </summary>
-        private readonly ISet<ICodelistMutableObject> _codelists;
+        private readonly HashSet<ICodelistMutableObject> _codelists;
 
         /// <summary>
         ///    The _geoGridCodelist
         /// </summary>
-        private readonly ISet<IGeoGridCodelistMutableObject> _geoGridCodelist;
+        private readonly HashSet<IGeoGridCodelistMutableObject> _geoGridCodelist;
 
         /// <summary>
         ///   The _geographicCodelist
         /// </summary>
-        private readonly ISet<IGeographicCodelistMutableObject> _geographicCodelist;
+        private readonly HashSet<IGeographicCodelistMutableObject> _geographicCodelist;
 
         /// <summary>
         ///     The _concept schemes.
         /// </summary>
-        private readonly ISet<IConceptSchemeMutableObject> _conceptSchemes;
+        private readonly HashSet<IConceptSchemeMutableObject> _conceptSchemes;
 
         /// <summary>
         ///     The _content constraint.
         /// </summary>
-        private readonly ISet<IContentConstraintMutableObject> _contentConstraint;
+        private readonly HashSet<IContentConstraintMutableObject> _contentConstraint;
 
         /// <summary>
         ///     The _data consumer scheme.
         /// </summary>
-        private readonly ISet<IDataConsumerSchemeMutableObject> _dataConsumerScheme;
+        private readonly HashSet<IDataConsumerSchemeMutableObject> _dataConsumerScheme;
 
         /// <summary>
         ///     The _dataflows.
         /// </summary>
-        private readonly ISet<IDataflowMutableObject> _dataflows;
+        private readonly HashSet<IDataflowMutableObject> _dataflows;
 
         /// <summary>
         ///     The _data provider scheme.
         /// </summary>
-        private readonly ISet<IDataProviderSchemeMutableObject> _dataProviderScheme;
+        private readonly HashSet<IDataProviderSchemeMutableObject> _dataProviderScheme;
 
         /// <summary>
         ///     The _data structures.
         /// </summary>
-        private readonly ISet<IDataStructureMutableObject> _dataStructures;
+        private readonly HashSet<IDataStructureMutableObject> _dataStructures;
 
         /// <summary>
         ///     The _hcls.
         /// </summary>
-        private readonly ISet<IHierarchicalCodelistMutableObject> _hcls;
+        private readonly HashSet<IHierarchicalCodelistMutableObject> _hcls;
 
         /// <summary>
         ///     The _metadataflows.
         /// </summary>
-        private readonly ISet<IMetadataFlowMutableObject> _metadataflows;
+        private readonly HashSet<IMetadataFlowMutableObject> _metadataflows;
 
         /// <summary>
         ///     The _metadata structures.
         /// </summary>
-        private readonly ISet<IMetadataStructureDefinitionMutableObject> _metadataStructures;
+        private readonly HashSet<IMetadataStructureDefinitionMutableObject> _metadataStructures;
 
         /// <summary>
         ///     The _organisation unit scheme.
         /// </summary>
-        private readonly ISet<IOrganisationUnitSchemeMutableObject> _organisationUnitScheme;
+        private readonly HashSet<IOrganisationUnitSchemeMutableObject> _organisationUnitScheme;
 
         /// <summary>
         ///     The _processes.
         /// </summary>
-        private readonly ISet<IProcessMutableObject> _processes;
+        private readonly HashSet<IProcessMutableObject> _processes;
 
         /// <summary>
         ///     The _provision agreement.
         /// </summary>
-        private readonly ISet<IProvisionAgreementMutableObject> _provisionAgreement;
+        private readonly HashSet<IProvisionAgreementMutableObject> _provisionAgreement;
 
         /// <summary>
         ///     The _registrations.
         /// </summary>
-        private readonly ISet<IRegistrationMutableObject> _registrations;
+        private readonly HashSet<IRegistrationMutableObject> _registrations;
 
         /// <summary>
         ///     The _reporting taxonomy.
         /// </summary>
-        private readonly ISet<IReportingTaxonomyMutableObject> _reportingTaxonomy;
+        private readonly HashSet<IReportingTaxonomyMutableObject> _reportingTaxonomy;
 
         /// <summary>
         ///     The _structure set.
         /// </summary>
-        private readonly ISet<IStructureSetMutableObject> _structureSet;
+        private readonly HashSet<IStructureSetMutableObject> _structureSet;
 
         /// <summary>
         ///     The _structureMapV3.
         /// </summary>
-        private readonly ISet<IStructureMapV3Mutable> _structureMapV3;
+        private readonly HashSet<IStructureMapV3Mutable> _structureMapV3;
 
         /// <summary>
         ///     The _subscriptions.
         /// </summary>
-        private readonly ISet<ISubscriptionMutableObject> _subscriptions;
+        private readonly HashSet<ISubscriptionMutableObject> _subscriptions;
 
         /// <summary>
         ///    The _hierarchyV30
         /// </summary>
-        private readonly ISet<IHierarchyMutableObjectV30> _hierarchyV30;
+        private readonly HashSet<IHierarchyMutableObjectV30> _hierarchyV30;
 
         /// <summary>
         ///    The _hierarchyAssociation
         /// </summary>
-        private readonly ISet<IHierarchyAssociationMutableObject> _hierarchyAssociation;
+        private readonly HashSet<IHierarchyAssociationMutableObject> _hierarchyAssociation;
 
         /// <summary>
         ///    The _representation map
         /// </summary>
-        private readonly ISet<IRepresentationMapMutableObject> _representationMap;
+        private readonly HashSet<IRepresentationMapMutableObject> _representationMap;
 
         /// <summary>
         ///    The _metadata provision agreement
         /// </summary>
-        private readonly ISet<IMetadataProvisionAgreementMutable> _metadataProvisionAgreement;
+        private readonly HashSet<IMetadataProvisionAgreementMutable> _metadataProvisionAgreement;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MutableObjectsImpl" /> class.
         /// </summary>
         public MutableObjectsImpl()
         {
-            this._agencyScheme = new HashSet<IAgencySchemeMutableObject>();
-            this._dataProviderScheme = new HashSet<IDataProviderSchemeMutableObject>();
-            this._dataConsumerScheme = new HashSet<IDataConsumerSchemeMutableObject>();
-            this._organisationUnitScheme = new HashSet<IOrganisationUnitSchemeMutableObject>();
-            this._categorisations = new HashSet<ICategorisationMutableObject>();
-            this._categorySchemes = new HashSet<ICategorySchemeMutableObject>();
-            this._codelists = new HashSet<ICodelistMutableObject>();
-            this._geoGridCodelist = new HashSet<IGeoGridCodelistMutableObject>();
-            this._geographicCodelist = new HashSet<IGeographicCodelistMutableObject>();
-            this._conceptSchemes = new HashSet<IConceptSchemeMutableObject>();
-            this._contentConstraint = new HashSet<IContentConstraintMutableObject>();
-            this._dataflows = new HashSet<IDataflowMutableObject>();
-            this._hcls = new HashSet<IHierarchicalCodelistMutableObject>();
-            this._dataStructures = new HashSet<IDataStructureMutableObject>();
-            this._metadataflows = new HashSet<IMetadataFlowMutableObject>();
-            this._metadataStructures = new HashSet<IMetadataStructureDefinitionMutableObject>();
-            this._processes = new HashSet<IProcessMutableObject>();
-            this._structureSet = new HashSet<IStructureSetMutableObject>();
-            this._structureMapV3 = new HashSet<IStructureMapV3Mutable>();
-            this._reportingTaxonomy = new HashSet<IReportingTaxonomyMutableObject>();
-            this._provisionAgreement = new HashSet<IProvisionAgreementMutableObject>();
-            this._registrations = new HashSet<IRegistrationMutableObject>();
-            this._subscriptions = new HashSet<ISubscriptionMutableObject>();
-            this._hierarchyV30 = new HashSet<IHierarchyMutableObjectV30>();
-            this._hierarchyAssociation = new HashSet<IHierarchyAssociationMutableObject>();
-            this._representationMap = new HashSet<IRepresentationMapMutableObject>();
-            this._metadataProvisionAgreement = new HashSet<IMetadataProvisionAgreementMutable>();
+            _agencyScheme = new HashSet<IAgencySchemeMutableObject>();
+            _dataProviderScheme = new HashSet<IDataProviderSchemeMutableObject>();
+            _dataConsumerScheme = new HashSet<IDataConsumerSchemeMutableObject>();
+            _organisationUnitScheme = new HashSet<IOrganisationUnitSchemeMutableObject>();
+            _categorisations = new HashSet<ICategorisationMutableObject>();
+            _categorySchemes = new HashSet<ICategorySchemeMutableObject>();
+            _codelists = new HashSet<ICodelistMutableObject>();
+            _geoGridCodelist = new HashSet<IGeoGridCodelistMutableObject>();
+            _geographicCodelist = new HashSet<IGeographicCodelistMutableObject>();
+            _conceptSchemes = new HashSet<IConceptSchemeMutableObject>();
+            _contentConstraint = new HashSet<IContentConstraintMutableObject>();
+            _dataflows = new HashSet<IDataflowMutableObject>();
+            _hcls = new HashSet<IHierarchicalCodelistMutableObject>();
+            _dataStructures = new HashSet<IDataStructureMutableObject>();
+            _metadataflows = new HashSet<IMetadataFlowMutableObject>();
+            _metadataStructures = new HashSet<IMetadataStructureDefinitionMutableObject>();
+            _processes = new HashSet<IProcessMutableObject>();
+            _structureSet = new HashSet<IStructureSetMutableObject>();
+            _structureMapV3 = new HashSet<IStructureMapV3Mutable>();
+            _reportingTaxonomy = new HashSet<IReportingTaxonomyMutableObject>();
+            _provisionAgreement = new HashSet<IProvisionAgreementMutableObject>();
+            _registrations = new HashSet<IRegistrationMutableObject>();
+            _subscriptions = new HashSet<ISubscriptionMutableObject>();
+            _hierarchyV30 = new HashSet<IHierarchyMutableObjectV30>();
+            _hierarchyAssociation = new HashSet<IHierarchyAssociationMutableObject>();
+            _representationMap = new HashSet<IRepresentationMapMutableObject>();
+            _metadataProvisionAgreement = new HashSet<IMetadataProvisionAgreementMutable>();
         }
 
         /// <summary>
@@ -228,41 +227,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <param name="maintainables">
         ///     The maintainables.
         /// </param>
-        public MutableObjectsImpl(IEnumerable<IMaintainableMutableObject> maintainables)
+        public MutableObjectsImpl(IEnumerable<IMaintainableMutableObject> maintainables) : this()
         {
-            this._agencyScheme = new HashSet<IAgencySchemeMutableObject>();
-            this._dataProviderScheme = new HashSet<IDataProviderSchemeMutableObject>();
-            this._dataConsumerScheme = new HashSet<IDataConsumerSchemeMutableObject>();
-            this._organisationUnitScheme = new HashSet<IOrganisationUnitSchemeMutableObject>();
-            this._categorisations = new HashSet<ICategorisationMutableObject>();
-            this._categorySchemes = new HashSet<ICategorySchemeMutableObject>();
-            this._codelists = new HashSet<ICodelistMutableObject>();
-            this._geoGridCodelist = new HashSet<IGeoGridCodelistMutableObject>();
-            this._geographicCodelist = new HashSet<IGeographicCodelistMutableObject>();
-            this._conceptSchemes = new HashSet<IConceptSchemeMutableObject>();
-            this._contentConstraint = new HashSet<IContentConstraintMutableObject>();
-            this._dataflows = new HashSet<IDataflowMutableObject>();
-            this._hcls = new HashSet<IHierarchicalCodelistMutableObject>();
-            this._dataStructures = new HashSet<IDataStructureMutableObject>();
-            this._metadataflows = new HashSet<IMetadataFlowMutableObject>();
-            this._metadataStructures = new HashSet<IMetadataStructureDefinitionMutableObject>();
-            this._processes = new HashSet<IProcessMutableObject>();
-            this._structureSet = new HashSet<IStructureSetMutableObject>();
-            this._structureMapV3 = new HashSet<IStructureMapV3Mutable>();
-            this._reportingTaxonomy = new HashSet<IReportingTaxonomyMutableObject>();
-            this._provisionAgreement = new HashSet<IProvisionAgreementMutableObject>();
-            this._registrations = new HashSet<IRegistrationMutableObject>();
-            this._subscriptions = new HashSet<ISubscriptionMutableObject>();
-            this._hierarchyV30 = new HashSet<IHierarchyMutableObjectV30>();
-            this._hierarchyAssociation = new HashSet<IHierarchyAssociationMutableObject>();
-            this._representationMap = new HashSet<IRepresentationMapMutableObject>();
-            this._metadataProvisionAgreement = new HashSet<IMetadataProvisionAgreementMutable>();
-
             if (maintainables != null)
             {
                 foreach (IMaintainableMutableObject currentMaintainable in maintainables)
                 {
-                    this.AddIdentifiable(currentMaintainable);
+                    AddIdentifiable(currentMaintainable);
                 }
             }
         }
@@ -274,7 +245,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._agencyScheme;
+                return _agencyScheme;
             }
         }
 
@@ -287,36 +258,36 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             {
                 var returnSet = new HashSet<IMaintainableMutableObject>();
 
-                returnSet.UnionWith(this._agencyScheme);
+                returnSet.UnionWith(_agencyScheme);
 
                 // FUNC this needs to be implemented        
                 // returnSet.addAll(this.attachmentConstraint);
-                returnSet.UnionWith(this._dataConsumerScheme);
-                returnSet.UnionWith(this._dataProviderScheme);
-                returnSet.UnionWith(this._organisationUnitScheme);
-                returnSet.UnionWith(this._categorisations);
-                returnSet.UnionWith(this._categorySchemes);
-                returnSet.UnionWith(this._codelists);
-                returnSet.UnionWith(this._geoGridCodelist);
-                returnSet.UnionWith(this._geographicCodelist);
-                returnSet.UnionWith(this._conceptSchemes);
-                returnSet.UnionWith(this._contentConstraint);
-                returnSet.UnionWith(this._dataflows);
-                returnSet.UnionWith(this._hcls);
-                returnSet.UnionWith(this._dataStructures);
-                returnSet.UnionWith(this._metadataflows);
-                returnSet.UnionWith(this._metadataStructures);
-                returnSet.UnionWith(this._processes);
-                returnSet.UnionWith(this._structureSet);
-                returnSet.UnionWith(this._structureMapV3);
-                returnSet.UnionWith(this._reportingTaxonomy);
-                returnSet.UnionWith(this._provisionAgreement);
-                returnSet.UnionWith(this._registrations);
-                returnSet.UnionWith(this._subscriptions);
-                returnSet.UnionWith(this._hierarchyAssociation);
-                returnSet.UnionWith(this._hierarchyV30);
-                returnSet.UnionWith(this._representationMap);
-                returnSet.UnionWith(this._metadataProvisionAgreement);
+                returnSet.UnionWith(_dataConsumerScheme);
+                returnSet.UnionWith(_dataProviderScheme);
+                returnSet.UnionWith(_organisationUnitScheme);
+                returnSet.UnionWith(_categorisations);
+                returnSet.UnionWith(_categorySchemes);
+                returnSet.UnionWith(_codelists);
+                returnSet.UnionWith(_geoGridCodelist);
+                returnSet.UnionWith(_geographicCodelist);
+                returnSet.UnionWith(_conceptSchemes);
+                returnSet.UnionWith(_contentConstraint);
+                returnSet.UnionWith(_dataflows);
+                returnSet.UnionWith(_hcls);
+                returnSet.UnionWith(_dataStructures);
+                returnSet.UnionWith(_metadataflows);
+                returnSet.UnionWith(_metadataStructures);
+                returnSet.UnionWith(_processes);
+                returnSet.UnionWith(_structureSet);
+                returnSet.UnionWith(_structureMapV3);
+                returnSet.UnionWith(_reportingTaxonomy);
+                returnSet.UnionWith(_provisionAgreement);
+                returnSet.UnionWith(_registrations);
+                returnSet.UnionWith(_subscriptions);
+                returnSet.UnionWith(_hierarchyAssociation);
+                returnSet.UnionWith(_hierarchyV30);
+                returnSet.UnionWith(_representationMap);
+                returnSet.UnionWith(_metadataProvisionAgreement);
                 return returnSet;
             }
         }
@@ -328,7 +299,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._categorisations;
+                return _categorisations;
             }
         }
 
@@ -339,7 +310,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._categorySchemes;
+                return _categorySchemes;
             }
         }
 
@@ -350,7 +321,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._codelists;
+                return _codelists;
             }
         }
 
@@ -361,7 +332,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._geoGridCodelist;
+                return _geoGridCodelist;
             }
         }
 
@@ -372,7 +343,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._geographicCodelist;
+                return _geographicCodelist;
             }
         }
 
@@ -384,7 +355,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._conceptSchemes;
+                return _conceptSchemes;
             }
         }
 
@@ -395,7 +366,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._contentConstraint;
+                return _contentConstraint;
             }
         }
 
@@ -406,7 +377,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._dataConsumerScheme;
+                return _dataConsumerScheme;
             }
         }
 
@@ -417,7 +388,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._dataflows;
+                return _dataflows;
             }
         }
 
@@ -428,7 +399,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._dataProviderScheme;
+                return _dataProviderScheme;
             }
         }
 
@@ -439,7 +410,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._dataStructures;
+                return _dataStructures;
             }
         }
 
@@ -450,7 +421,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._hcls;
+                return _hcls;
             }
         }
 
@@ -461,8 +432,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                ISdmxObjects returnBeans = new SdmxObjectsImpl();
-                foreach (IMaintainableMutableObject currentMaint in this.AllMaintainables)
+                var returnBeans = new SdmxObjectsImpl();
+                foreach (IMaintainableMutableObject currentMaint in AllMaintainables)
                 {
                     returnBeans.AddIdentifiable(currentMaint.ImmutableInstance);
                 }
@@ -478,7 +449,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._metadataflows;
+                return _metadataflows;
             }
         }
 
@@ -489,7 +460,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._metadataStructures;
+                return _metadataStructures;
             }
         }
 
@@ -500,7 +471,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._organisationUnitScheme;
+                return _organisationUnitScheme;
             }
         }
 
@@ -511,7 +482,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._processes;
+                return _processes;
             }
         }
 
@@ -522,7 +493,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._provisionAgreement;
+                return _provisionAgreement;
             }
         }
 
@@ -533,7 +504,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._registrations;
+                return _registrations;
             }
         }
 
@@ -544,7 +515,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._reportingTaxonomy;
+                return _reportingTaxonomy;
             }
         }
 
@@ -555,7 +526,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureSet;
+                return _structureSet;
             }
         }
 
@@ -566,7 +537,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMapV3;
+                return _structureMapV3;
             }
         }
 
@@ -577,7 +548,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._subscriptions;
+                return _subscriptions;
             }
         }
 
@@ -588,7 +559,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._hierarchyV30;
+                return _hierarchyV30;
             }
         }
 
@@ -599,7 +570,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._hierarchyAssociation;
+                return _hierarchyAssociation;
             }
         }
 
@@ -610,7 +581,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         { 
             get
             { 
-                return this._representationMap;
+                return _representationMap;
             }
         }
 
@@ -621,7 +592,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         { 
             get
             {
-                return this._metadataProvisionAgreement;
+                return _metadataProvisionAgreement;
             }            
         }
 
@@ -635,7 +606,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (agencySchemeMutableObject != null)
             {
-                this._agencyScheme.Add(agencySchemeMutableObject);
+                _agencyScheme.Add(agencySchemeMutableObject);
             }
         }
 
@@ -659,7 +630,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (categorisationMutableObject != null)
             {
-                this._categorisations.Add(categorisationMutableObject);
+                _categorisations.Add(categorisationMutableObject);
             }
         }
 
@@ -673,7 +644,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (categorySchemeMutableObject != null)
             {
-                this._categorySchemes.Add(categorySchemeMutableObject);
+                _categorySchemes.Add(categorySchemeMutableObject);
             }
         }
 
@@ -687,7 +658,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (codelistMutableObject != null)
             {
-                this._codelists.Add(codelistMutableObject);
+                _codelists.Add(codelistMutableObject);
             }
         }
 
@@ -701,7 +672,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (codelistMutableObject != null)
             {
-                this._geoGridCodelist.Add(codelistMutableObject);
+                _geoGridCodelist.Add(codelistMutableObject);
             }
         }
 
@@ -715,7 +686,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (codelistMutableObject != null)
             {
-                this._geographicCodelist.Add(codelistMutableObject);
+                _geographicCodelist.Add(codelistMutableObject);
             }
         }
 
@@ -729,7 +700,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (conceptSchemeMutableObject != null)
             {
-                this._conceptSchemes.Add(conceptSchemeMutableObject);
+                _conceptSchemes.Add(conceptSchemeMutableObject);
             }
         }
 
@@ -743,7 +714,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (contentConstraintMutableObject != null)
             {
-                this._contentConstraint.Add(contentConstraintMutableObject);
+                _contentConstraint.Add(contentConstraintMutableObject);
             }
         }
 
@@ -757,7 +728,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (dataConsumerSchemeMutableObject != null)
             {
-                this._dataConsumerScheme.Add(dataConsumerSchemeMutableObject);
+                _dataConsumerScheme.Add(dataConsumerSchemeMutableObject);
             }
         }
 
@@ -771,7 +742,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (dataflowMutableObject != null)
             {
-                this._dataflows.Add(dataflowMutableObject);
+                _dataflows.Add(dataflowMutableObject);
             }
         }
 
@@ -785,7 +756,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (dataProviderSchemeMutableObject != null)
             {
-                this._dataProviderScheme.Add(dataProviderSchemeMutableObject);
+                _dataProviderScheme.Add(dataProviderSchemeMutableObject);
             }
         }
 
@@ -799,7 +770,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (dataStructureMutableObject != null)
             {
-                this._dataStructures.Add(dataStructureMutableObject);
+                _dataStructures.Add(dataStructureMutableObject);
             }
         }
 
@@ -813,7 +784,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (hierarchicalCodelistMutableObject != null)
             {
-                this._hcls.Add(hierarchicalCodelistMutableObject);
+                _hcls.Add(hierarchicalCodelistMutableObject);
             }
         }
 
@@ -833,105 +804,105 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             var agencySchemeMutableObject = identifiableMutableObject as IAgencySchemeMutableObject;
             if (agencySchemeMutableObject != null)
             {
-                this.AddAgencyScheme(agencySchemeMutableObject);
+                AddAgencyScheme(agencySchemeMutableObject);
                 return;
             }
 
             var dataProviderSchemeMutableObject = identifiableMutableObject as IDataProviderSchemeMutableObject;
             if (dataProviderSchemeMutableObject != null)
             {
-                this.AddDataProviderScheme(dataProviderSchemeMutableObject);
+                AddDataProviderScheme(dataProviderSchemeMutableObject);
                 return;
             }
 
             var dataConsumerSchemeMutableObject = identifiableMutableObject as IDataConsumerSchemeMutableObject;
             if (dataConsumerSchemeMutableObject != null)
             {
-                this.AddDataConsumerScheme(dataConsumerSchemeMutableObject);
+                AddDataConsumerScheme(dataConsumerSchemeMutableObject);
                 return;
             }
 
             var organisationUnitSchemeMutableObject = identifiableMutableObject as IOrganisationUnitSchemeMutableObject;
             if (organisationUnitSchemeMutableObject != null)
             {
-                this.AddOrganisationUnitScheme(organisationUnitSchemeMutableObject);
+                AddOrganisationUnitScheme(organisationUnitSchemeMutableObject);
                 return;
             }
 
             var categorisationMutableObject = identifiableMutableObject as ICategorisationMutableObject;
             if (categorisationMutableObject != null)
             {
-                this.AddCategorisation(categorisationMutableObject);
+                AddCategorisation(categorisationMutableObject);
                 return;
             }
 
             var categorySchemeMutableObject = identifiableMutableObject as ICategorySchemeMutableObject;
             if (categorySchemeMutableObject != null)
             {
-                this.AddCategoryScheme(categorySchemeMutableObject);
+                AddCategoryScheme(categorySchemeMutableObject);
                 return;
             }
 
             var codelistMutableObject = identifiableMutableObject as ICodelistMutableObject;
             if (codelistMutableObject != null)
             {
-                this.AddCodelist(codelistMutableObject);
+                AddCodelist(codelistMutableObject);
                 return;
             }
 
             var geoGridCodelistMutableObject = identifiableMutableObject as IGeoGridCodelistMutableObject;
             if (geoGridCodelistMutableObject != null)
             {
-                this.AddGeoGridCodelist(geoGridCodelistMutableObject);
+                AddGeoGridCodelist(geoGridCodelistMutableObject);
                 return;
             }
 
             var geographicCodelistMutableObject = identifiableMutableObject as IGeographicCodelistMutableObject;
             if (geographicCodelistMutableObject != null)
             {
-                this.AddGeographicCodelist(geographicCodelistMutableObject);
+                AddGeographicCodelist(geographicCodelistMutableObject);
                 return;
             }
 
             var conceptSchemeMutableObject = identifiableMutableObject as IConceptSchemeMutableObject;
             if (conceptSchemeMutableObject != null)
             {
-                this.AddConceptScheme(conceptSchemeMutableObject);
+                AddConceptScheme(conceptSchemeMutableObject);
                 return;
             }
 
             var contentConstraintMutableObject = identifiableMutableObject as IContentConstraintMutableObject;
             if (contentConstraintMutableObject != null)
             {
-                this.AddContentConstraint(contentConstraintMutableObject);
+                AddContentConstraint(contentConstraintMutableObject);
                 return;
             }
 
             var dataflowMutableObject = identifiableMutableObject as IDataflowMutableObject;
             if (dataflowMutableObject != null)
             {
-                this.AddDataflow(dataflowMutableObject);
+                AddDataflow(dataflowMutableObject);
                 return;
             }
 
             var hierarchicalCodelistMutableObject = identifiableMutableObject as IHierarchicalCodelistMutableObject;
             if (hierarchicalCodelistMutableObject != null)
             {
-                this.AddHierarchicalCodelist(hierarchicalCodelistMutableObject);
+                AddHierarchicalCodelist(hierarchicalCodelistMutableObject);
                 return;
             }
 
             var dataStructureMutableObject = identifiableMutableObject as IDataStructureMutableObject;
             if (dataStructureMutableObject != null)
             {
-                this.AddDataStructure(dataStructureMutableObject);
+                AddDataStructure(dataStructureMutableObject);
                 return;
             }
 
             var metadataFlowMutableObject = identifiableMutableObject as IMetadataFlowMutableObject;
             if (metadataFlowMutableObject != null)
             {
-                this.AddMetadataFlow(metadataFlowMutableObject);
+                AddMetadataFlow(metadataFlowMutableObject);
                 return;
             }
 
@@ -939,78 +910,78 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 identifiableMutableObject as IMetadataStructureDefinitionMutableObject;
             if (metadataStructureDefinitionMutableObject != null)
             {
-                this.AddMetadataStructure(metadataStructureDefinitionMutableObject);
+                AddMetadataStructure(metadataStructureDefinitionMutableObject);
                 return;
             }
 
             var processMutableObject = identifiableMutableObject as IProcessMutableObject;
             if (processMutableObject != null)
             {
-                this.AddProcess(processMutableObject);
+                AddProcess(processMutableObject);
                 return;
             }
 
             var subscription = identifiableMutableObject as ISubscriptionMutableObject;
             if (subscription != null)
             {
-                this.AddSubscription(subscription);
+                AddSubscription(subscription);
                 return;
             }
 
             var reportingTaxonomyMutableObject = identifiableMutableObject as IReportingTaxonomyMutableObject;
             if (reportingTaxonomyMutableObject != null)
             {
-                this.AddReportingTaxonomy(reportingTaxonomyMutableObject);
+                AddReportingTaxonomy(reportingTaxonomyMutableObject);
                 return;
             }
 
             var structureSetMutableObject = identifiableMutableObject as IStructureSetMutableObject;
             if (structureSetMutableObject != null)
             {
-                this.AddStructureSet(structureSetMutableObject);
+                AddStructureSet(structureSetMutableObject);
                 return;
             }
 
             var structureMapV3Mutable = identifiableMutableObject as IStructureMapV3Mutable;
             if (structureMapV3Mutable != null)
             {
-                this.AddStructureV3Map(structureMapV3Mutable);
+                AddStructureV3Map(structureMapV3Mutable);
             }
 
             var registrationMutableObject = identifiableMutableObject as IRegistrationMutableObject;
             if (registrationMutableObject != null)
             {
-                this.AddRegistration(registrationMutableObject);
+                AddRegistration(registrationMutableObject);
             }
 
             var provisionAgreementMutableObject = identifiableMutableObject as IProvisionAgreementMutableObject;
             if (provisionAgreementMutableObject != null)
             {
-                this.AddProvision(provisionAgreementMutableObject);
+                AddProvision(provisionAgreementMutableObject);
             }
 
             var hierarchyMutableObjectV30 = identifiableMutableObject as IHierarchyMutableObjectV30;
             if(hierarchyMutableObjectV30 != null)
             {
-                this.AddHierarchyV30(hierarchyMutableObjectV30);
+                AddHierarchyV30(hierarchyMutableObjectV30);
             }
 
             var hierarchyAssociationMutableObject = identifiableMutableObject as IHierarchyAssociationMutableObject;
             if(hierarchyAssociationMutableObject != null)
             {
-                this.AddHierarchyAssociation(hierarchyAssociationMutableObject);
+                AddHierarchyAssociation(hierarchyAssociationMutableObject);
             }
 
             var representationMap = identifiableMutableObject as IRepresentationMapMutableObject;
             if(representationMap != null)
             {
-                this.AddRepresentationMap(representationMap);
+                AddRepresentationMap(representationMap);
             }
 
             var metadataprovisionAgreement = identifiableMutableObject as IMetadataProvisionAgreementMutable;
             if(metadataprovisionAgreement != null)
             {
-                this.AddMetadataProvisionAgreement(metadataprovisionAgreement);
+                AddMetadataProvisionAgreement(metadataprovisionAgreement);
             }
         }
 
@@ -1032,7 +1003,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
 
             foreach (T identifiable in collection)
             {
-                this.AddIdentifiable(identifiable);
+                AddIdentifiable(identifiable);
             }
         }
 
@@ -1046,7 +1017,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (metadataFlowMutableObject != null)
             {
-                this._metadataflows.Add(metadataFlowMutableObject);
+                _metadataflows.Add(metadataFlowMutableObject);
             }
         }
 
@@ -1061,7 +1032,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (metadataStructureDefinitionMutableObject != null)
             {
-                this._metadataStructures.Add(metadataStructureDefinitionMutableObject);
+                _metadataStructures.Add(metadataStructureDefinitionMutableObject);
             }
         }
 
@@ -1075,7 +1046,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (organisationUnitSchemeMutableObject != null)
             {
-                this._organisationUnitScheme.Add(organisationUnitSchemeMutableObject);
+                _organisationUnitScheme.Add(organisationUnitSchemeMutableObject);
             }
         }
 
@@ -1089,7 +1060,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (processMutableObject != null)
             {
-                this._processes.Add(processMutableObject);
+                _processes.Add(processMutableObject);
             }
         }
 
@@ -1103,7 +1074,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (provisionAgreementMutableObject != null)
             {
-                this._provisionAgreement.Add(provisionAgreementMutableObject);
+                _provisionAgreement.Add(provisionAgreementMutableObject);
             }
         }
 
@@ -1117,7 +1088,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (registrationMutableObject != null)
             {
-                this._registrations.Add(registrationMutableObject);
+                _registrations.Add(registrationMutableObject);
             }
         }
 
@@ -1131,7 +1102,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (reportingTaxonomyMutableObject != null)
             {
-                this._reportingTaxonomy.Add(reportingTaxonomyMutableObject);
+                _reportingTaxonomy.Add(reportingTaxonomyMutableObject);
             }
         }
 
@@ -1145,7 +1116,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (structureSetMutableObject != null)
             {
-                this._structureSet.Add(structureSetMutableObject);
+                _structureSet.Add(structureSetMutableObject);
             }
         }
 
@@ -1157,7 +1128,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if(structureMapV3Mutable != null)
             {
-                this._structureMapV3.Add(structureMapV3Mutable);
+                _structureMapV3.Add(structureMapV3Mutable);
             }
         }
 
@@ -1171,7 +1142,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (subscriptionMutableObject != null)
             {
-                this._subscriptions.Add(subscriptionMutableObject);
+                _subscriptions.Add(subscriptionMutableObject);
             }
         }
 
@@ -1183,7 +1154,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (hierarchyMutableObjectV30 != null)
             {
-                this._hierarchyV30.Add(hierarchyMutableObjectV30);
+                _hierarchyV30.Add(hierarchyMutableObjectV30);
             }
         }
 
@@ -1195,7 +1166,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (hierarchyAssociationMutableObject != null)
             {
-                this._hierarchyAssociation.Add(hierarchyAssociationMutableObject);
+                _hierarchyAssociation.Add(hierarchyAssociationMutableObject);
             }
         }
 
@@ -1207,7 +1178,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if(representationMapMutableObject != null)
             {
-                this._representationMap.Add(representationMapMutableObject);
+                _representationMap.Add(representationMapMutableObject);
             }
         }
 
@@ -1219,7 +1190,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (metadataProvisionAgreementMutable != null)
             {
-                this._metadataProvisionAgreement.Add(metadataProvisionAgreementMutable);
+                _metadataProvisionAgreement.Add(metadataProvisionAgreementMutable);
             }
         }
 
@@ -1245,53 +1216,53 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             switch (sdmxStructureEnumType)
             {
                 case SdmxStructureEnumType.AgencyScheme:
-                    return new HashSet<IMaintainableMutableObject>(this._agencyScheme);
+                    return new HashSet<IMaintainableMutableObject>(_agencyScheme);
                 case SdmxStructureEnumType.DataConsumerScheme:
-                    return new HashSet<IMaintainableMutableObject>(this._dataConsumerScheme);
+                    return new HashSet<IMaintainableMutableObject>(_dataConsumerScheme);
                 case SdmxStructureEnumType.DataProviderScheme:
-                    return new HashSet<IMaintainableMutableObject>(this._dataProviderScheme);
+                    return new HashSet<IMaintainableMutableObject>(_dataProviderScheme);
                 case SdmxStructureEnumType.OrganisationUnitScheme:
-                    return new HashSet<IMaintainableMutableObject>(this._organisationUnitScheme);
+                    return new HashSet<IMaintainableMutableObject>(_organisationUnitScheme);
                 case SdmxStructureEnumType.Categorisation:
-                    return new HashSet<IMaintainableMutableObject>(this._categorisations);
+                    return new HashSet<IMaintainableMutableObject>(_categorisations);
                 case SdmxStructureEnumType.CategoryScheme:
-                    return new HashSet<IMaintainableMutableObject>(this._categorySchemes);
+                    return new HashSet<IMaintainableMutableObject>(_categorySchemes);
                 case SdmxStructureEnumType.CodeList:
-                    return new HashSet<IMaintainableMutableObject>(this._codelists);
+                    return new HashSet<IMaintainableMutableObject>(_codelists);
                 case SdmxStructureEnumType.GeographicCodeList:
-                    return new HashSet<IMaintainableMutableObject>(this._geographicCodelist);
+                    return new HashSet<IMaintainableMutableObject>(_geographicCodelist);
                 case SdmxStructureEnumType.GeoGridCodeList:
-                    return new HashSet<IMaintainableMutableObject>(this._geoGridCodelist);
+                    return new HashSet<IMaintainableMutableObject>(_geoGridCodelist);
                 case SdmxStructureEnumType.ConceptScheme:
-                    return new HashSet<IMaintainableMutableObject>(this._conceptSchemes);             
+                    return new HashSet<IMaintainableMutableObject>(_conceptSchemes);             
                 case SdmxStructureEnumType.ContentConstraint:
-                    return new HashSet<IMaintainableMutableObject>(this._contentConstraint);
+                    return new HashSet<IMaintainableMutableObject>(_contentConstraint);
                 case SdmxStructureEnumType.Dataflow:
-                    return new HashSet<IMaintainableMutableObject>(this._dataflows);
+                    return new HashSet<IMaintainableMutableObject>(_dataflows);
                 case SdmxStructureEnumType.HierarchicalCodelist:
-                    return new HashSet<IMaintainableMutableObject>(this._hcls);
+                    return new HashSet<IMaintainableMutableObject>(_hcls);
                 case SdmxStructureEnumType.Dsd:
-                    return new HashSet<IMaintainableMutableObject>(this._dataStructures);
+                    return new HashSet<IMaintainableMutableObject>(_dataStructures);
                 case SdmxStructureEnumType.MetadataFlow:
-                    return new HashSet<IMaintainableMutableObject>(this._metadataflows);
+                    return new HashSet<IMaintainableMutableObject>(_metadataflows);
                 case SdmxStructureEnumType.Msd:
-                    return new HashSet<IMaintainableMutableObject>(this._metadataStructures);
+                    return new HashSet<IMaintainableMutableObject>(_metadataStructures);
                 case SdmxStructureEnumType.Process:
-                    return new HashSet<IMaintainableMutableObject>(this._processes);
+                    return new HashSet<IMaintainableMutableObject>(_processes);
                 case SdmxStructureEnumType.StructureSet:
-                    return new HashSet<IMaintainableMutableObject>(this._structureSet);
+                    return new HashSet<IMaintainableMutableObject>(_structureSet);
                 case SdmxStructureEnumType.StructureMapV30:
-                    return new HashSet<IMaintainableMutableObject>(this._structureMapV3);
+                    return new HashSet<IMaintainableMutableObject>(_structureMapV3);
                 case SdmxStructureEnumType.ReportingTaxonomy:
-                    return new HashSet<IMaintainableMutableObject>(this._reportingTaxonomy);
+                    return new HashSet<IMaintainableMutableObject>(_reportingTaxonomy);
                 case SdmxStructureEnumType.ProvisionAgreement:
-                    return new HashSet<IMaintainableMutableObject>(this._provisionAgreement);
+                    return new HashSet<IMaintainableMutableObject>(_provisionAgreement);
                 case SdmxStructureEnumType.Registration:
-                    return new HashSet<IMaintainableMutableObject>(this._registrations);
+                    return new HashSet<IMaintainableMutableObject>(_registrations);
                 case SdmxStructureEnumType.Subscription:
-                    return new HashSet<IMaintainableMutableObject>(this._subscriptions);
+                    return new HashSet<IMaintainableMutableObject>(_subscriptions);
                 case SdmxStructureEnumType.MetadataProvisionAgreement:
-                    return new HashSet<IMaintainableMutableObject>(this._metadataProvisionAgreement);
+                    return new HashSet<IMaintainableMutableObject>(_metadataProvisionAgreement);
                 default:
                     throw new ArgumentException(
                         "Can not return structure type:" + sdmxStructureEnumType, 
@@ -1309,7 +1280,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveAgencySchemeMutableObjects(IAgencySchemeMutableObject agencySchemeMutableObject)
         {
-            this._agencyScheme.Remove(agencySchemeMutableObject);
+            _agencyScheme.Remove(agencySchemeMutableObject);
         }
 
         /// <summary>
@@ -1320,7 +1291,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveCategorisation(ICategorisationMutableObject categorisationMutableObject)
         {
-            this._categorisations.Remove(categorisationMutableObject);
+            _categorisations.Remove(categorisationMutableObject);
         }
 
         /// <summary>
@@ -1331,7 +1302,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveCategoryScheme(ICategorySchemeMutableObject categorySchemeMutableObject)
         {
-            this._categorySchemes.Remove(categorySchemeMutableObject);
+            _categorySchemes.Remove(categorySchemeMutableObject);
         }
 
         /// <summary>
@@ -1342,7 +1313,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveCodelist(ICodelistMutableObject codelistMutableObject)
         {
-            this._codelists.Remove(codelistMutableObject);
+            _codelists.Remove(codelistMutableObject);
         }
 
         /// <summary>
@@ -1353,7 +1324,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveConceptScheme(IConceptSchemeMutableObject conceptSchemeMutableObject)
         {
-            this._conceptSchemes.Remove(conceptSchemeMutableObject);
+            _conceptSchemes.Remove(conceptSchemeMutableObject);
         }
 
         /// <summary>
@@ -1364,7 +1335,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveContentConstraint(IContentConstraintMutableObject contentConstraintMutableObject)
         {
-            this._contentConstraint.Remove(contentConstraintMutableObject);
+            _contentConstraint.Remove(contentConstraintMutableObject);
         }
 
         /// <summary>
@@ -1376,7 +1347,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         public void RemoveDataConsumberSchemeMutableObjects(
             IDataConsumerSchemeMutableObject dataConsumerSchemeMutableObject)
         {
-            this._dataConsumerScheme.Remove(dataConsumerSchemeMutableObject);
+            _dataConsumerScheme.Remove(dataConsumerSchemeMutableObject);
         }
 
         /// <summary>
@@ -1387,7 +1358,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveDataflow(IDataflowMutableObject dataflowMutableObject)
         {
-            this._dataflows.Remove(dataflowMutableObject);
+            _dataflows.Remove(dataflowMutableObject);
         }
 
         /// <summary>
@@ -1399,7 +1370,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         public void RemoveDataProviderSchemeMutableObjects(
             IDataProviderSchemeMutableObject dataProviderSchemeMutableObject)
         {
-            this._dataProviderScheme.Remove(dataProviderSchemeMutableObject);
+            _dataProviderScheme.Remove(dataProviderSchemeMutableObject);
         }
 
         /// <summary>
@@ -1410,7 +1381,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveDataStructure(IDataStructureMutableObject dataStructureMutableObject)
         {
-            this._dataStructures.Remove(dataStructureMutableObject);
+            _dataStructures.Remove(dataStructureMutableObject);
         }
 
         /// <summary>
@@ -1421,7 +1392,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveHierarchicalCodelist(IHierarchicalCodelistMutableObject hierarchicalCodelistMutableObject)
         {
-            this._hcls.Remove(hierarchicalCodelistMutableObject);
+            _hcls.Remove(hierarchicalCodelistMutableObject);
         }
 
         /// <summary>
@@ -1432,7 +1403,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveMetadataFlow(IMetadataFlowMutableObject metadataFlowMutableObject)
         {
-            this._metadataflows.Remove(metadataFlowMutableObject);
+            _metadataflows.Remove(metadataFlowMutableObject);
         }
 
         /// <summary>
@@ -1444,7 +1415,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         public void RemoveMetadataStructure(
             IMetadataStructureDefinitionMutableObject metadataStructureDefinitionMutableObject)
         {
-            this._metadataStructures.Remove(metadataStructureDefinitionMutableObject);
+            _metadataStructures.Remove(metadataStructureDefinitionMutableObject);
         }
 
         /// <summary>
@@ -1456,7 +1427,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         public void RemoveOrganisationUnitScheme(
             IOrganisationUnitSchemeMutableObject organisationUnitSchemeMutableObject)
         {
-            this._organisationUnitScheme.Remove(organisationUnitSchemeMutableObject);
+            _organisationUnitScheme.Remove(organisationUnitSchemeMutableObject);
         }
 
         /// <summary>
@@ -1467,7 +1438,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveProcess(IProcessMutableObject processMutableObject)
         {
-            this._processes.Remove(processMutableObject);
+            _processes.Remove(processMutableObject);
         }
 
         /// <summary>
@@ -1478,7 +1449,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveProvision(IProvisionAgreementMutableObject provisionAgreementMutableObject)
         {
-            this._provisionAgreement.Remove(provisionAgreementMutableObject);
+            _provisionAgreement.Remove(provisionAgreementMutableObject);
         }
 
         /// <summary>
@@ -1489,7 +1460,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveRegistration(IRegistrationMutableObject registrationMutableObject)
         {
-            this._registrations.Remove(registrationMutableObject);
+            _registrations.Remove(registrationMutableObject);
         }
 
         /// <summary>
@@ -1500,7 +1471,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveReportingTaxonomy(IReportingTaxonomyMutableObject reportingTaxonomyMutableObject)
         {
-            this._reportingTaxonomy.Remove(reportingTaxonomyMutableObject);
+            _reportingTaxonomy.Remove(reportingTaxonomyMutableObject);
         }
 
         /// <summary>
@@ -1511,7 +1482,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveStructureSet(IStructureSetMutableObject structureSetMutableObject)
         {
-            this._structureSet.Remove(structureSetMutableObject);
+            _structureSet.Remove(structureSetMutableObject);
         }
 
         /// <summary>
@@ -1522,7 +1493,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveStructureMapV3(IStructureMapV3Mutable structureMapV3Mutable)
         {
-            this._structureMapV3.Remove(structureMapV3Mutable);
+            _structureMapV3.Remove(structureMapV3Mutable);
         }
 
         /// <summary>
@@ -1533,7 +1504,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveSubscription(ISubscriptionMutableObject subscriptionMutableObject)
         {
-            this._subscriptions.Remove(subscriptionMutableObject);
+            _subscriptions.Remove(subscriptionMutableObject);
         }
 
         /// <summary>
@@ -1542,7 +1513,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <param name="hierarchyMutableObjectV30"></param>
         public void RemoveHierarchyV30(IHierarchyMutableObjectV30 hierarchyMutableObjectV30)
         {
-            this._hierarchyV30.Remove(hierarchyMutableObjectV30);
+            _hierarchyV30.Remove(hierarchyMutableObjectV30);
         }
 
         /// <summary>
@@ -1551,7 +1522,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <param name="hierachyAssociationMutableObject"></param>
         public void RemoveHierachyAssociation(IHierarchyAssociationMutableObject hierachyAssociationMutableObject)
         {
-            this._hierarchyAssociation.Remove(hierachyAssociationMutableObject);
+            _hierarchyAssociation.Remove(hierachyAssociationMutableObject);
         }
 
         /// <summary>
@@ -1560,7 +1531,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <param name="representationMapMutableObject"></param>
         public void RemoveRepresentationMap(IRepresentationMapMutableObject representationMapMutableObject)
         {
-            this._representationMap.Remove(representationMapMutableObject);
+            _representationMap.Remove(representationMapMutableObject);
         }
 
         /// <summary>
@@ -1569,9 +1540,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <param name="metadataProvisionAgreementMutable"></param>
         public void RemoveMetadataProvisionAgreement(IMetadataProvisionAgreementMutable metadataProvisionAgreementMutable)
         {
-            this._metadataProvisionAgreement.Remove(metadataProvisionAgreementMutable);
+            _metadataProvisionAgreement.Remove(metadataProvisionAgreementMutable);
         }
-
-        // ADDERS
     }
 }

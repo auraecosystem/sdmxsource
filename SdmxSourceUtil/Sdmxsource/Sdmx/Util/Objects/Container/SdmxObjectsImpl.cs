@@ -887,7 +887,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                IMutableObjects returnBeans = new MutableObjectsImpl();
+                var returnBeans = new MutableObjectsImpl();
                 foreach (IMaintainableObject currentMaint in AllMaintainables)
                 {
                     returnBeans.AddIdentifiable(currentMaint.MutableInstance);
