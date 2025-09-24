@@ -249,7 +249,7 @@ namespace SdmxObjectsTests
                     {
                         Major = 2, Minor = 4, Patch = 0,
                         SpecifiesVersion = true,
-                        VersionQueryType = VersionQueryTypeEnum.All,
+                        VersionQueryType = VersionQueryTypeEnum.AllStable,
                         Extension = null,
                         WildCard = null
                     }
