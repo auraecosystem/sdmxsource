@@ -1094,7 +1094,7 @@ namespace SdmxDataParserTests
             }
         }
 
-        [TestCase(@"tests/V30/SSTSCONS_PROD_M_TUTORIAL-3.0.0.xml", @"tests/Data/V30/SSTSCONS_PROD_M_TUTORIAL+3.0.0+ESTAT_data.xml")]
+        [TestCase(@"tests/v30/SSTSCONS_PROD_M_TUTORIAL-3.0.0.xml", @"tests/Data/V30/SSTSCONS_PROD_M_TUTORIAL+3.0.0+ESTAT_data.xml")]
         public void TestCompactDataReader30(string structureFile,string dataFile)
         {
             IDataStructureObject dsd = GetSdmxObjects(structureFile).DataStructures.FirstOrDefault();

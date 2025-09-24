@@ -28,49 +28,24 @@ using Org.Sdmxsource.Util.Extensions;
 
 namespace SdmxStructureParserTests
 {
-    using System;
     using System.Globalization;
     using System.IO;
     using System.Linq;
-    using System.Xml;
-
-    using Estat.Sri.SdmxStructureMutableParser.Factory;
-    using Estat.Sri.SdmxStructureMutableParser.Model;
-
     using NUnit.Framework;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Manager.Output;
     using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
     using Org.Sdmxsource.Sdmx.Api.Model.Format;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Process;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
     using Org.Sdmxsource.Sdmx.Structureparser.Factory;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
-    using Org.Sdmxsource.Sdmx.Util.Extension;
     using Org.Sdmxsource.Sdmx.Util.Objects.Annotation;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Translator;
-    using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Io;
-    using Org.Sdmxsource.XmlHelper;
 
     /// <summary>
     /// Test unit for <see cref="StructureWriterManager"/>
@@ -156,7 +131,7 @@ namespace SdmxStructureParserTests
 
             var extension = GetExtension(expectedFormat);
             IStructureFormat sdmxStructureFormat = GetSdmxStructureFormat(expectedFormat);
-            var outputFileName = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}-output" + extension, fileInfo.Name);
+            var outputFileName = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}-output-TestDsd20CrossSectional" + extension, fileInfo.Name);
             using (var stream = File.Create(outputFileName))
             {
                 this._writerManager.WriteStructures(originalObjects, sdmxStructureFormat, stream);
@@ -380,7 +355,7 @@ namespace SdmxStructureParserTests
             StructureOutputFormat format = StructureOutputFormat.GetFromEnum(expectedFormat);
             if (format.OutputVersion.IsXmlFormat())
             {
-                return new SdmxStructureFormat(format);
+                return new SdmxStructureWithExtraInfoFormat(format, true, "nunit", "1.0.0");
             }
             
             var preferredLanguageTranslator = new PreferedLanguageTranslator(
