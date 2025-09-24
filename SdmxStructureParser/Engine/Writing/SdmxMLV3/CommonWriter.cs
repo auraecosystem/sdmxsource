@@ -52,7 +52,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
                 //order to be able to write the 3.0 xml
                 var asReference = identifiableObject.AsReference;
                 urn = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dimension).
-                    GenerateUrn(asReference.AgencyId, asReference.MaintainableId, asReference.Version).ToString();
+                    GenerateUrn(asReference.AgencyId, asReference.MaintainableId, asReference.Version, new[] { identifiableObject.Id }).ToString();
             }
             else
             {
