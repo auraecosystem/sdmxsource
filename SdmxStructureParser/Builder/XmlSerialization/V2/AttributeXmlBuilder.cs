@@ -138,7 +138,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 string str3 = maintRef.Version;
                 if (!string.IsNullOrWhiteSpace(str3))
                 {
-                    builtObj.codelistVersion = VersionableUtil.CleanVersion(maintRef.Version);
+                    builtObj.codelistVersion = VersionableUtil.FormatVersionForSdmx21(maintRef.Version);
                 }
             }
 
@@ -166,7 +166,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 string str1 = maintRef0.Version;
                 if (!string.IsNullOrWhiteSpace(str1))
                 {
-                    builtObj.conceptVersion = VersionableUtil.CleanVersion(maintRef0.Version);
+                    builtObj.conceptVersion = VersionableUtil.FormatVersionForSdmx21(maintRef0.Version);
                 }
             }
 

@@ -310,7 +310,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                         ICrossReference xsRef = crossSectionalDataStructureObject.GetCodelistForMeasureDimension(currentDim.Id);
                         newDimension.codelist = xsRef.MaintainableReference.MaintainableId;
                         newDimension.codelistAgency = xsRef.MaintainableReference.AgencyId;
-                        newDimension.codelistVersion = VersionableUtil.CleanVersion(xsRef.MaintainableReference.Version);
+                        newDimension.codelistVersion = VersionableUtil.FormatVersionForSdmx21(xsRef.MaintainableReference.Version);
                     }
 
                     if (crossSectionalAttachDataSet.Contains(currentDim))

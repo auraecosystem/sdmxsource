@@ -57,6 +57,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
     using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
+    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
     /// <summary>
     ///     The Json V1.0 structure writing engine for SDMX.
@@ -480,12 +481,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
                 if (categorisation.StructureReference != null)
                 {
-                    _jsonGenerator.WriteStringField("source", categorisation.StructureReference.TargetUrn.ToString());
+                    _jsonGenerator.WriteStringField("source", NormalizedStructureReference(categorisation.StructureReference).TargetUrn.ToString());
                 }
 
                 if (categorisation.CategoryReference != null)
                 {
-                    _jsonGenerator.WriteStringField("target", categorisation.CategoryReference.TargetUrn.ToString());
+                    _jsonGenerator.WriteStringField("target", NormalizedStructureReference(categorisation.CategoryReference).TargetUrn.ToString());
                 }
 
                 _jsonGenerator.WriteEndObject();
@@ -532,12 +533,30 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
             // Write DSD Ref
             if (dataflow.DataStructureRef != null)
-                _jsonGenerator.WriteStringField("structure", dataflow.DataStructureRef.TargetUrn.ToString());
+                _jsonGenerator.WriteStringField("structure", NormalizedStructureReference(dataflow.DataStructureRef).TargetUrn.ToString());
 
             _jsonGenerator.WriteEndObject();
         }
 
 
+        private IStructureReference NormalizedStructureReference(IStructureReference structureReference)
+        {
+            if (structureReference != null)
+            {
+                if (structureReference.HasVersion() &&
+                    (structureReference.Version.Contains("+") ||
+                        structureReference.Version.Contains("-") ||
+                        structureReference.Version.Contains("~")))
+                {
+                    var normalizedStructureReference = new StructureReferenceImpl(structureReference);
+                    normalizedStructureReference.Version = VersionableUtil.FormatVersionForSdmx21(structureReference.Version);
+                    return normalizedStructureReference;
+                }
+            }
+
+            // we expect the code to check before
+            return structureReference;
+        }
         /// <summary>
         /// Write a ConceptScheme
         /// </summary>
@@ -571,7 +590,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
                 if (representation.Representation != null && representation.Representation.HasTargetUrn())
                 {
-                    _jsonGenerator.WriteStringField("enumeration", representation.Representation.TargetUrn.ToString());
+                    _jsonGenerator.WriteStringField("enumeration", NormalizedStructureReference(representation.Representation).TargetUrn.ToString());
                 }
 
                 //todo: What about enumerationFormat?
@@ -651,7 +670,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
                 foreach (var codelistRef in hcl.CodelistRef)
                 {
-                    _jsonGenerator.WriteStringField(codelistRef.Alias, codelistRef.CodelistReference.TargetUrn.ToString());
+                    _jsonGenerator.WriteStringField(codelistRef.Alias, NormalizedStructureReference(codelistRef.CodelistReference).TargetUrn.ToString());
                 }
 
                 _jsonGenerator.WriteEndObject();
@@ -712,7 +731,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             if ((metadataflow.IsExternalReference == null || !metadataflow.IsExternalReference.IsTrue) && metadataflow.MetadataStructureRef != null)
             {
                 // the metadatastructure reference field must not be null only when the maintainable object is not an external reference
-                _jsonGenerator.WriteStringField("structure", metadataflow.MetadataStructureRef.TargetUrn.ToString());
+                _jsonGenerator.WriteStringField("structure", NormalizedStructureReference(metadataflow.MetadataStructureRef).TargetUrn.ToString());
             }
 
             _jsonGenerator.WriteEndObject();
@@ -730,12 +749,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
             if (provisionAgreement.DataproviderRef != null)
             {
-                _jsonGenerator.WriteStringField("dataProvider", provisionAgreement.DataproviderRef.TargetUrn.ToString());
+                _jsonGenerator.WriteStringField("dataProvider", NormalizedStructureReference(provisionAgreement.DataproviderRef).TargetUrn.ToString());
             }
 
             if (provisionAgreement.StructureUseage != null)
             {
-                _jsonGenerator.WriteStringField("structureUsage", provisionAgreement.StructureUseage.TargetUrn.ToString());
+                _jsonGenerator.WriteStringField("structureUsage", NormalizedStructureReference(provisionAgreement.StructureUseage).TargetUrn.ToString());
             }
 
             _jsonGenerator.WriteEndObject();
@@ -875,8 +894,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
                 WriteNameableObject(mapObject);
                 
-                _jsonGenerator.WriteStringField("source", mapObject.SourceRef.TargetUrn.AbsoluteUri);
-                _jsonGenerator.WriteStringField("target", mapObject.TargetRef.TargetUrn.AbsoluteUri);
+                _jsonGenerator.WriteStringField("source", NormalizedStructureReference(mapObject.SourceRef).TargetUrn.AbsoluteUri);
+                _jsonGenerator.WriteStringField("target", NormalizedStructureReference(mapObject.TargetRef).TargetUrn.AbsoluteUri);
 
                 if (mapObject is IItemSchemeMapObject itemSchemeMapObject && ObjectUtil.ValidCollection(itemSchemeMapObject.Items))
                 {
@@ -1047,7 +1066,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
             if (code.CodeReference?.TargetUrn != null)
             {
-                _jsonGenerator.WriteStringField("code", code.CodeReference.TargetUrn.ToString());
+                _jsonGenerator.WriteStringField("code", NormalizedStructureReference(code.CodeReference).TargetUrn.ToString());
             }
 
             if (!string.IsNullOrEmpty(code.CodeId))
@@ -1205,7 +1224,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
                     if (group.AttachmentConstraintRef != null)
                     {
-                        _jsonGenerator.WriteStringField("attachmentConstraint", group.AttachmentConstraintRef.TargetUrn.ToString());
+                        _jsonGenerator.WriteStringField("attachmentConstraint", NormalizedStructureReference(group.AttachmentConstraintRef).TargetUrn.ToString());
                     }
 
                     _jsonGenerator.WriteEndObject();
@@ -1311,7 +1330,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
                 if (component.ConceptRef != null)
                 {
-                    _jsonGenerator.WriteStringField("conceptIdentity", component.ConceptRef.TargetUrn.ToString());
+                    _jsonGenerator.WriteStringField("conceptIdentity", NormalizedStructureReference(component.ConceptRef).TargetUrn.ToString());
                 }
 
                 //todo: What about HasCodedRepresentation ??
@@ -1392,7 +1411,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             ICrossReference dataProvider = constraintAttachment.StructureReference.FirstOrDefault(x => x.TargetReference.EnumType == SdmxStructureEnumType.DataProvider);
             if (dataProvider != null)
             {
-                _jsonGenerator.WriteStringField("dataProvider", dataProvider.TargetUrn.AbsoluteUri);
+                _jsonGenerator.WriteStringField("dataProvider", NormalizedStructureReference(dataProvider).TargetUrn.AbsoluteUri);
             }
 
             //Write all dataSets attachments
@@ -1412,7 +1431,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
                 foreach (var ds in dataStructures)
                 {
-                    _jsonGenerator.WriteString(ds.TargetUrn.AbsoluteUri);
+                    _jsonGenerator.WriteString(NormalizedStructureReference(ds).TargetUrn.AbsoluteUri);
                 }
 
                 _jsonGenerator.WriteEndArray();
@@ -1427,7 +1446,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
                 foreach (var df in dataflows)
                 {
-                    _jsonGenerator.WriteString(df.TargetUrn.AbsoluteUri);
+                    _jsonGenerator.WriteString(NormalizedStructureReference(df).TargetUrn.AbsoluteUri);
                 }
 
                 _jsonGenerator.WriteEndArray();
@@ -1441,7 +1460,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
                 foreach (var mds in metadataStructure)
                 {
-                    _jsonGenerator.WriteString(mds.TargetUrn.AbsoluteUri);
+                    _jsonGenerator.WriteString(NormalizedStructureReference(mds).TargetUrn.AbsoluteUri);
                 }
 
                 _jsonGenerator.WriteEndArray();
@@ -1455,7 +1474,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
                 foreach (var metadataFlow in metadataFlows)
                 {
-                    _jsonGenerator.WriteString(metadataFlow.TargetUrn.AbsoluteUri);
+                    _jsonGenerator.WriteString(NormalizedStructureReference(metadataFlow).TargetUrn.AbsoluteUri);
                 }
 
                 _jsonGenerator.WriteEndArray();
@@ -1469,7 +1488,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
                 foreach (var provisionAgreement in provisionAgreements)
                 {
-                    _jsonGenerator.WriteString(provisionAgreement.TargetUrn.AbsoluteUri);
+                    _jsonGenerator.WriteString(NormalizedStructureReference(provisionAgreement).TargetUrn.AbsoluteUri);
                 }
 
                 _jsonGenerator.WriteEndArray();
@@ -1751,7 +1770,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
             if (metadataTargetRegionKey.ObjectReferences.Any())
             {
-                WriteValues("objects", metadataTargetRegionKey.ObjectReferences.Select(or => or.TargetUrn?.AbsoluteUri));
+                WriteValues("objects", metadataTargetRegionKey.ObjectReferences.Select(or => NormalizedStructureReference(or).TargetUrn?.AbsoluteUri));
             }
 
             WriteTimeRangeValue(metadataTargetRegionKey.TimeRange);
@@ -1773,7 +1792,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 _jsonGenerator.WriteArrayFieldStart("conceptRoles");
                 foreach (var conceptRole in conceptRoles)
                 {
-                    _jsonGenerator.WriteString(conceptRole.TargetUrn.ToString());
+                    _jsonGenerator.WriteString(NormalizedStructureReference(conceptRole).TargetUrn.ToString());
                 }
 
                 _jsonGenerator.WriteEndArray();
@@ -1955,7 +1974,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
                 if (maintainableObject.Version != null)
                 {
-                    _jsonGenerator.WriteStringField("version", maintainableObject.Version);
+                    _jsonGenerator.WriteStringField("version", VersionableUtil.FormatVersionForSdmx21(maintainableObject.Version));
                 }
 
                 if (maintainableObject.AgencyId != null)
@@ -2049,7 +2068,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 {
                     _jsonGenerator.WriteStartObject();
                     _jsonGenerator.WriteStringField("rel", "structure");
-                    _jsonGenerator.WriteStringField("urn", reference.TargetUrn.ToString());
+                    _jsonGenerator.WriteStringField("urn", NormalizedStructureReference(reference).TargetUrn.ToString());
                     _jsonGenerator.WriteEndObject();
                 }
             }

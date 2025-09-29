@@ -446,7 +446,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 
             if (!string.IsNullOrWhiteSpace(buildFrom.Version))
             {
-                builtObj.version = buildFrom.Version;
+                builtObj.version = VersionableUtil.FormatVersionForSdmx21(buildFrom.Version);
             }
 
             if (buildFrom.StartDate != null)

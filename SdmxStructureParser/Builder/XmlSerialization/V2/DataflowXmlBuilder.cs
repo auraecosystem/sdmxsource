@@ -95,12 +95,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 string value5 = refBean0.Version;
                 if (!string.IsNullOrWhiteSpace(value5))
                 {
-                    keyFamilyRefType.Version = VersionableUtil.CleanVersion(refBean0.Version);
+                    keyFamilyRefType.Version = VersionableUtil.FormatVersionForSdmx21(refBean0.Version);
                 }
 
                 if (ObjectUtil.ValidString(dataStructureRef.TargetUrn))
                 {
-                    keyFamilyRefType.URN = new Uri(VersionableUtil.CleanVersion(dataStructureRef.TargetUrn.ToString()));
+                    keyFamilyRefType.URN = new Uri(VersionableUtil.FormatVersionForSdmx21(dataStructureRef.TargetUrn.ToString()));
                 }
             }
         }
