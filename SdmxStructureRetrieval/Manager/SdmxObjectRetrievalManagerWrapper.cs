@@ -103,7 +103,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <inheritdoc/>
         public override ISet<T> GetMaintainableObjects<T>(IMaintainableRefObject maintainableReference, IObjectQueryMetadata metadata) 
         {
-             if (maintainableReference is null)
+            if (maintainableReference is null)
             {
                 throw new ArgumentNullException(nameof(maintainableReference));
             }
@@ -174,7 +174,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
 
         // The ISdmxObjectRetrievalManager interface is still used externally, so need to keep converters to ICommonStructureQuery
 
-        private CommonStructureQueryCore.Builder CommonBuilder(IMaintainableRefObject maintainableReference, bool returnLatest, SdmxStructureType type, bool returnStable = false)
+        private static CommonStructureQueryCore.Builder CommonBuilder(IMaintainableRefObject maintainableReference, bool returnLatest, SdmxStructureType type, bool returnStable = false)
         {
             var builder = CommonStructureQueryCore.Builder.NewQuery(CommonStructureQueryType.Other, StructureOutputFormat.GetFromEnum(HeaderUtil.StructureFormatFrom(HeaderScope.AcceptHeader)));
             builder.SetMaintainableTarget(type);
@@ -191,7 +191,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             return builder;
         }
 
-        private ICommonStructureQuery BuildCommonStructureQuery(IRestStructureQuery restStructureQuery)
+        private static ICommonStructureQuery BuildCommonStructureQuery(IRestStructureQuery restStructureQuery)
         {
             IStructureReference structureReference = restStructureQuery.StructureReference;
 
