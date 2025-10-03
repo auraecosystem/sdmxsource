@@ -816,10 +816,18 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                     if (IsJson(jsonString))
                     {
                         JObject jsonObj = JObject.Parse(jsonString);
+                        if (jsonObj["meta"] == null || jsonObj["meta"]["schema"] == null)
+                        {
+                            throw new SdmxSemmanticException("JSON is missing required field: meta.schema");
+                        }
                         string schemaUrl = jsonObj["meta"]["schema"].ToString();
                         return ExtractVersionFromUrl(schemaUrl);
                     }
                 }
+            }
+            catch (SdmxSemmanticException)
+            {
+                throw;
             }
             catch (Exception ex)
             {
