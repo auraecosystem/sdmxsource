@@ -28,7 +28,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
     /// <summary> 
     ///  Represents an enumerated item in an enumerated list (Codelist or ValueList being examples of enumerated lists) 
     /// </summary> 
-    public interface IEnumeratedItemObject : INamedObject
+    public interface IEnumeratedItemObject : IItemObject
     {
         /// <summary> 
         /// </summary>

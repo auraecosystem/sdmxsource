@@ -29,7 +29,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Valuelist
     /// <summary> 
     /// An item in a value list, which has an Id (potentially non-sdmx conformant) and a value which may or may not be multilingual 
     /// </summary> 
-    public interface IValueItemObject : IEnumeratedItemObject, IAnnotableObject
+    public interface IValueItemObject : IEnumeratedItemObject
     {
     }
 

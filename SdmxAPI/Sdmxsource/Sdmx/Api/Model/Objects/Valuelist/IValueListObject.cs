@@ -33,34 +33,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Valuelist
     /// </summary> 
     public interface IValueListObject : IEnumeratedListObject<IValueItemObject>
     {
-
-        /// <summary> 
+        /// <summary>
+        ///     Gets a representation of itself in a @object which can be modified, modifications to the mutable @object
+        ///     are not reflected in the instance of the IMaintainableObject.
         /// </summary>
-        /// <returns>
-        /// an immutable list of items, or an empty list if none exist 
-        /// </returns> 
-        IList<IValueItemObject> Items { get; }
-
-        /// <summary> 
-        /// </summary>
-        /// <returns>
-        /// true if this is a partial list 
-        /// </returns> 
-        bool IsPartial { get; }
-
-        /// <summary> 
-        /// </summary>
-        /// <param name=" id"> 
-        /// </param>
-        /// <returns>
-        /// the item by id, or null if it does not exist 
-        /// </returns> 
-        IValueItemObject GetItemById(string id);
-
-        /// <summary> 
-        /// override from IMaintainableObject 
-        /// </summary> 
-        IValueListMutableObject MutableInstance { get; }      
+        /// <value> </value>
+        new IValueListMutableObject MutableInstance { get; }
     }
-
 }

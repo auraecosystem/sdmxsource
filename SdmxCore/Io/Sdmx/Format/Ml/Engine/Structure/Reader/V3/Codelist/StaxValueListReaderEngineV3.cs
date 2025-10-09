@@ -133,7 +133,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist
 
         private IValueItemMutableObject ProcessValueItem(IStaxReader reader)
         {
-            IValueItemMutableObject code = new ValueItemMutableCore();
+            var code = new ValueItemMutableCore();
             code.Id = reader.GetAttributeValue("id");
             StaxAnnotableUtilV3.ProcessObject(code, reader);
 

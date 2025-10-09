@@ -26,6 +26,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Valuelist
 {
     using System.Collections.Generic;
     using System.Collections.ObjectModel;
+    using System.Xml.Linq;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Diff;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
@@ -37,7 +38,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Valuelist
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Util;
 
-    public class ValueItemObjectCore : AnnotableCore, IValueItemObject
+    public class ValueItemObjectCore : ItemCore, IValueItemObject
     {
         private static readonly long serialVersionUID = 1L;
         private string _id;
@@ -76,30 +77,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Valuelist
         public string ParentCode => null;
 
         public int Position => _position;
-
-        public string Id => _id;
-
-        public IList<ITextTypeWrapper> Names => GetNames();
-
-        public IList<ITextTypeWrapper> Descriptions => GetDescriptions();
-
-        public string Name
-        {
-            get
-            {
-                ITextTypeWrapper ttw = TextTypeUtil.GetDefaultLocale(_name);
-                return ttw?.Value;
-            }
-        }
-
-        public string Description
-        {
-            get
-            {
-                ITextTypeWrapper ttw = TextTypeUtil.GetDefaultLocale(_description);
-                return ttw?.Value;
-            }
-        }
 
         public string Key => _id;
 
@@ -150,47 +127,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Valuelist
             return false;
         }
 
-        public string GetName(string locale)
+        /// <summary>
+        /// <inheritdoc/>
+        /// </summary>
+        /// <param name="startWithIntAllowed"></param>
+        protected internal override void ValidateId(bool startWithIntAllowed)
         {
-            foreach (TextTypeWrapperImpl name in this._name)
-            {
-                if (name.Locale.Equals(locale))
-                {
-                    return name.Value;
-                }
-            }
-            return null;
-        }
-
-        public IList<ITextTypeWrapper> GetDescriptions()
-        {
-            return GetDescriptions(false);
-        }
-
-        public IList<ITextTypeWrapper> GetNames()
-        {
-            return GetNames(false);
-        }
-
-        public IList<ITextTypeWrapper> GetNames(bool disableLocaleFilter)
-        {
-            IList<ITextTypeWrapper> copy = new List<ITextTypeWrapper>(_name);
-            if (disableLocaleFilter)
-            {
-                return copy;
-            }
-
-            return TextTypeUtil.OptionalFilterOnTextType((List<ITextTypeWrapper>)copy);
-        }
-
-        public IList<ITextTypeWrapper> GetDescriptions(bool disableLocaleFilter)
-        {
-            IList<ITextTypeWrapper> copy = new List<ITextTypeWrapper>(_description);
-            if (disableLocaleFilter)
-            {
-                return copy;
-            }
-            return TextTypeUtil.OptionalFilterOnTextType((List<ITextTypeWrapper>)copy);
+           //doesnt need validation
+           //< xs:attribute name = "id" type = "xs:string" use = "required" />
         }
     }
 }

@@ -33,7 +33,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Valuelist
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
 
-    public class ValueItemMutableCore : AnnotableMutableCore, IValueItemMutableObject
+    public class ValueItemMutableCore : ItemMutableCore, IValueItemMutableObject
     {
 
         private static readonly long serialVersionUID = 1L;
@@ -42,93 +42,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Valuelist
         private IList<ITextTypeWrapperMutableObject> _descriptions;
      
         public ValueItemMutableCore()
-                : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ValueItem))
+                : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Code))
         {
         }
 
         public ValueItemMutableCore(IValueItemObject sdmxObject)
                 : base(sdmxObject)
         {
-            _id = sdmxObject.Id;
-            _names = (IList<ITextTypeWrapperMutableObject>)sdmxObject.Names;
-            _descriptions = (IList<ITextTypeWrapperMutableObject>)sdmxObject.Descriptions;
         }
-
-        public IList<ITextTypeWrapperMutableObject> Names
-        {
-            set
-            {
-                if (value != null)
-                {
-                    _names = new List<ITextTypeWrapperMutableObject>();
-                    foreach (TextTypeWrapperImpl currentTextType in value.Cast<ITextTypeWrapper>())
-                    {
-                        _names.Add(new TextTypeWrapperMutableCore(currentTextType));
-                    }
-                }
-            }
-            get
-            {
-                return _names;
-            }
-        }
-
-        public IList<ITextTypeWrapperMutableObject> Descriptions
-        {
-            set
-            {
-                if (value != null)
-                {
-                    _descriptions = new List<ITextTypeWrapperMutableObject>();
-                    foreach (ITextTypeWrapper currentTextType in value.Cast<ITextTypeWrapper>())
-                    {
-                        _descriptions.Add(new TextTypeWrapperMutableCore(currentTextType));
-                    }
-                }
-            }
-            get
-            {
-                return _descriptions;
-            }
-        }
-
-        /// <summary>
-        ///  Sets or Gets the Id
-        /// </summary>
-        public string Id
-        {
-            get => _id;
-            set => _id = value;
-        }
-
-        /// <summary>
-        ///  Add Name
-        /// </summary>
-        /// <param name="locale"></param>
-        /// <param name="value"></param>
-        public void AddName(string locale, string value)
-        {
-            if (_names == null)
-            {
-                this._names = new List<ITextTypeWrapperMutableObject>();
-            }
-            this._names.Add(new TextTypeWrapperMutableCore(locale, value));
-        }
-
-        /// <summary>
-        ///  Add Description
-        /// </summary>
-        /// <param name="locale"></param>
-        /// <param name="value"></param>
-        public void AddDescription(string locale, string value)
-        {
-            if (_descriptions == null)
-            {
-                _descriptions = new List<ITextTypeWrapperMutableObject>();
-            }
-            _descriptions.Add(new TextTypeWrapperMutableCore(locale, value));
-        }
-
     }
-
 }
