@@ -30,7 +30,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Valuelist
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Valuelist;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Valuelist;
-    public class ValueListMutableCore : MaintainableMutableCore<IValueListObject>, IValueListMutableObject
+    public class ValueListMutableCore : ItemSchemeMutableCore<IValueItemMutableObject, IValueItemObject, IValueListObject>,IValueListMutableObject
     {
         private static readonly long serialVersionUID = 1L;
         private IList<IValueItemMutableObject> _valueItems;
@@ -65,21 +65,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Valuelist
             get => _partial;
         }
 
-        public IList<IValueItemMutableObject> Items
-        {
-            get => _valueItems;
-            set => _valueItems = value;
-        }
-
         public override IValueListObject ImmutableInstance => new ValueListObjectCore(this);
 
-        public void AddItem(IValueItemMutableObject item)
+        public override IValueItemMutableObject CreateItem(string id, string name)
         {
-            if (_valueItems == null)
-            {
-                _valueItems = new List<IValueItemMutableObject>();
-            }
-            _valueItems.Add(item);
+            IValueItemMutableObject code = new ValueItemMutableCore();
+            code.Id = id;
+            code.AddName("en", name);
+            this.AddItem(code);
+            return code;
         }
     }
 }

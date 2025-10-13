@@ -40,6 +40,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Process;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Valuelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 
@@ -187,6 +188,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         ///    The _metadata provision agreement
         /// </summary>
         private readonly ISet<IMetadataProvisionAgreementMutable> _metadataProvisionAgreement;
+        /// <summary>
+        /// Collection of value lists
+        /// </summary>
+        private readonly ISet<IValueListMutableObject> _valueLists;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MutableObjectsImpl" /> class.
@@ -220,6 +225,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             this._hierarchyAssociation = new HashSet<IHierarchyAssociationMutableObject>();
             this._representationMap = new HashSet<IRepresentationMapMutableObject>();
             this._metadataProvisionAgreement = new HashSet<IMetadataProvisionAgreementMutable>();
+            this._valueLists = new HashSet<IValueListMutableObject>();
         }
 
         /// <summary>
@@ -257,6 +263,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             this._hierarchyAssociation = new HashSet<IHierarchyAssociationMutableObject>();
             this._representationMap = new HashSet<IRepresentationMapMutableObject>();
             this._metadataProvisionAgreement = new HashSet<IMetadataProvisionAgreementMutable>();
+            this._valueLists = new HashSet<IValueListMutableObject>();
 
             if (maintainables != null)
             {
@@ -317,6 +324,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 returnSet.UnionWith(this._hierarchyV30);
                 returnSet.UnionWith(this._representationMap);
                 returnSet.UnionWith(this._metadataProvisionAgreement);
+                returnSet.UnionWith(this._valueLists);
                 return returnSet;
             }
         }
@@ -623,6 +631,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             {
                 return this._metadataProvisionAgreement;
             }            
+        }
+
+        public ISet<IValueListMutableObject> ValueLists
+        {
+            get
+            {
+                return this._valueLists;
+            }
         }
 
         /// <summary>
@@ -1012,6 +1028,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             {
                 this.AddMetadataProvisionAgreement(metadataprovisionAgreement);
             }
+
+            var valueList = identifiableMutableObject as IValueListMutableObject;
+            if (valueList != null)
+            {
+                this.AddValueList(valueList);
+            }
         }
 
         /// <summary>
@@ -1224,6 +1246,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
+        ///  Add Value List
+        /// </summary>
+        /// <param name="valueList"></param>
+        public void AddValueList(IValueListMutableObject valueList)
+        {
+            if (valueList != null)
+            {
+                this._valueLists.Add(valueList);
+            }
+        }
+        /// <summary>
         ///     Gets all the maintainables of a given type
         /// </summary>
         /// <param name="structureType">
@@ -1292,6 +1325,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                     return new HashSet<IMaintainableMutableObject>(this._subscriptions);
                 case SdmxStructureEnumType.MetadataProvisionAgreement:
                     return new HashSet<IMaintainableMutableObject>(this._metadataProvisionAgreement);
+                case SdmxStructureEnumType.ValueList:
+                    return new HashSet<IMaintainableMutableObject>(this._valueLists);
                 default:
                     throw new ArgumentException(
                         "Can not return structure type:" + sdmxStructureEnumType, 
@@ -1563,6 +1598,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             this._representationMap.Remove(representationMapMutableObject);
         }
 
+        /// <summary>
+        ///  Remove value list
+        /// </summary>
+        /// <param name="valueList"></param>
+        public void RemoveValueList(IValueListMutableObject valueList)
+        {
+            this._valueLists.Remove(valueList);
+        }
         /// <summary>
         ///  The remove metadata provision agreement
         /// </summary>
