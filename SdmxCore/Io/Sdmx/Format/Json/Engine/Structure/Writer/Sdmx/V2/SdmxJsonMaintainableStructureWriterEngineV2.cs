@@ -29,6 +29,9 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
     using Org.Sdmxsource.Json;
+    using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
 
     public abstract class SdmxJsonMaintainableStructureWriterEngineV2<T> : SdmxJsonNameableStructureWriterEngineV2<T>, ISdmxJsonMaintainableStructureWriterEngine<T>
         where T : IMaintainableObject
@@ -43,6 +46,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
         public void WriteStructure(JsonGenerator jsonGenerator, IExternalMaintainableLinks externalLinks, T maintainable)
         {
             jsonGenerator.WriteStartObject();
+            maintainable = AddSdmx3Annotation(maintainable);
             base.WriteNameable(jsonGenerator, maintainable, externalLinks);
             jsonGenerator.WriteStringField("version", maintainable.Version);
             jsonGenerator.WriteStringField("agencyID", maintainable.AgencyId);
@@ -70,6 +74,22 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             }
             string date = aDate.DateInSdmxFormat;
             jsonGenerator.WriteStringField(fieldName, date);
+        }
+
+        protected virtual T AddSdmx3Annotation(T maint)
+        {          
+            if (maint.IsFinal.IsSet() && !maint.IsFinal.IsTrue && !VersionableUtil.IsSdmxV30Valid(maint.Version))
+            {
+                IAnnotationMutableObject nonFinalAnnotation = new AnnotationMutableCore();
+                nonFinalAnnotation.Type = CustomV3Annotation.GetFromEnum(CustomV3AnnotationEnumType.NonFinalArtefact).Type;
+                nonFinalAnnotation.AddText("en", "true");
+
+                IMaintainableMutableObject mutable = maint.MutableInstance;
+                mutable.AddAnnotation(nonFinalAnnotation);
+
+                return (T)mutable.ImmutableInstance;
+            }
+            return maint;
         }
 
         public SdmxStructureType SupportedType => this._supportedType;

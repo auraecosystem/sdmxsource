@@ -61,9 +61,9 @@ internal static class BuilderUtils
     {
         return _nonStringTypes.Contains(textEnumType);
     }
-    public static ComponentValue BuildComponentValue(SpecificDataSetStateIndex specificDataSetStateIndex, Dictionary<string, IKeyValue> componentsValues, IComponent attribute)
+    public static ComponentValue BuildComponentValue(SpecificDataSetStateIndex specificDataSetStateIndex, Dictionary<string, IKeyValue> componentsValues, IComponent attribute, bool isMetadataAttribute = false)
     {
-        string attributeId = attribute.Id;
+        string attributeId = !isMetadataAttribute ? attribute.Id : attribute.GetFullIdPath(false);
         ComponentValue componentValue = ComponentValue.Null;
         if (!componentsValues.TryGetValue(attributeId, out var keyValue))
         {

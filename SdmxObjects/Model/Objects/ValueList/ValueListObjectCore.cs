@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Valuelist
     using Org.Sdmxsource.Util.Extensions;
 
     [Serializable]
-    public class ValueListObjectCore : MaintainableObjectCore<IValueListObject, IValueListMutableObject>, IValueListObject
+    public class ValueListObjectCore : ItemSchemeObjectCore<IValueItemObject,IValueListObject, IValueListMutableObject, IValueItemMutableObject>, IValueListObject
     {
         private static readonly long serialVersionUID = 2L;
 
@@ -49,7 +49,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Valuelist
         [NonSerialized]
         private int idMaxLength = -1;
 
-        private IList<IValueItemObject> _items = new List<IValueItemObject>();
         private bool _partial;
 
         [NonSerialized]
@@ -63,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Valuelist
                 int i = 1;
                 foreach (IValueItemMutableObject currentItem in sdmxObject.Items)
                 {
-                    _items.Add(new ValueItemObjectCore(currentItem, this, i));
+                    this.AddInternalItem(new ValueItemObjectCore(currentItem, this, i));
                     i++;
                 }
             }
@@ -81,33 +80,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Valuelist
             }
         }
 
-        /// <summary> 
-        /// Stub Constructor 
-        /// </summary>
-        /// <param name=" sdmxObject"> 
-        /// </param>
-        /// <param name=" actualLocation"> 
-        /// </param>
-        /// <param name=" isServiceUrl"> 
-        /// </param> 
-        public ValueListObjectCore(IMaintainableObject sdmxObject, Uri actualLocation, bool isServiceUrl)
-            : base(sdmxObject, actualLocation, isServiceUrl)
+        private ValueListObjectCore(IValueListObject valueList, Uri actualLocation, bool isServiceUrl)
+            : base(valueList, actualLocation, isServiceUrl)
         {
-            try
-            {
-                Validate();
-            }
-            catch (SdmxSemmanticException ex)
-            {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
-            }
-            catch (Exception th)
-            {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
-            }
         }
-     
-        public IList<IValueItemObject> Items => _items;
 
         public bool IsPartial => _partial;
         public int CodeMinLength => GetCodeMinLength();
@@ -117,12 +93,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Valuelist
         {
             if (idMinLength < 1)
             {
-                if (_items.Count == 0)
+                if (Items.Count == 0)
                 {
                     return -1;
                 }
                 idMinLength = int.MaxValue;
-                foreach (IValueItemObject currentCode in this._items)
+                foreach (IValueItemObject currentCode in this.Items)
                 {
                     int codeLength = currentCode.Id.Length;
                     idMinLength = Math.Min(idMinLength, codeLength);
@@ -135,11 +111,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Valuelist
         {
             if (idMaxLength < 1)
             {
-                if (_items.Count == 0)
+                if (Items.Count == 0)
                 {
                     return -1;
                 }
-                foreach (IValueItemObject currentCode in this._items)
+                foreach (IValueItemObject currentCode in this.Items)
                 {
                     int codeLength = currentCode.Id.Length;
                     idMaxLength = Math.Max(idMaxLength, codeLength);
@@ -168,7 +144,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Valuelist
             }
             IValueListObject that = (IValueListObject)sdmxObject;
             bool returnVal = true;
-            if (!base.Equivalent(_items, that.Items, includeFinalProperties, "ValueItem", diff))
+            if (!base.Equivalent(Items, that.Items, includeFinalProperties, "ValueItem", diff))
             {
                 returnVal = false;
             }
@@ -184,9 +160,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Valuelist
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         private void Validate()
         {
-            _items = new ReadOnlyCollection<IValueItemObject>(_items); //Collections.UnmodifiableList(_items);
             this.byId = new Dictionary<string, IValueItemObject>();
-            foreach (IValueItemObject currentItem in _items)
+            foreach (IValueItemObject currentItem in Items)
             {
                 string itemId = currentItem.Id;
                 if (this.byId.ContainsKey(itemId))
@@ -228,13 +203,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Valuelist
                     return this;
                 }
                 vlMutable = this.MutableInstance;
-                vlMutable.Items = null;
                 vlMutable.Partial = true;
                 return (IValueListObject)vlMutable.ImmutableInstance;
             }
             vlMutable = this.MutableInstance;
 
             IList<IValueItemMutableObject> toKeep = new List<IValueItemMutableObject>();
+            
             foreach (IValueItemMutableObject item in vlMutable.Items)
             {
                 if (items.Contains(item.Id))
@@ -249,7 +224,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Valuelist
                     toKeep.Add(item);
                 }
             }
-            vlMutable.Items = toKeep;
+            vlMutable.ClearItems();
+            foreach (var item in toKeep)
+            {
+                vlMutable.AddItem(item);
+            }
             vlMutable.Partial = true;
             return (IValueListObject)vlMutable.ImmutableInstance;
         }
@@ -257,7 +236,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Valuelist
         private void BuildByIdMap()
         {
             IDictionary<string, IValueItemObject> byId = new Dictionary<string, IValueItemObject>();
-            foreach (IValueItemObject currentItem in _items)
+            foreach (IValueItemObject currentItem in Items)
             {
                 byId.Put(currentItem.Id, currentItem);
             }

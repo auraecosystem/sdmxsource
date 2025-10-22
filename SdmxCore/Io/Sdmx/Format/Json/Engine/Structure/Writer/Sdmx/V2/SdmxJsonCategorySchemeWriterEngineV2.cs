@@ -24,14 +24,14 @@
 
 namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
 {
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Json;
-    using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
-    using Org.Sdmxsource.Util;
-    using Io.Sdmx.Utils.Core.Application;
-    using Io.Sdmx.Api.Singleton;
     using System.Collections.Generic;
+    using Io.Sdmx.Api.Singleton;
+    using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
+    using Io.Sdmx.Utils.Core.Application;
+    using Org.Sdmxsource.Json;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
+    using Org.Sdmxsource.Util;
 
     public class SdmxJsonCategorySchemeWriterEngineV2 : SdmxJsonItemSchemeWriterEngineV2<ICategoryObject, ICategorySchemeObject>, IFusionSingleton
     {
@@ -80,7 +80,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             }
             jsonGenerator.WriteEndArray();
         }
-
+     
         protected override string ItemName => "categories";
     }
 }

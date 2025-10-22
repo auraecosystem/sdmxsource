@@ -30,17 +30,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
     /// Represents an enumerated list of enumeration items, where a Codelist is an example of a list where the list items are Identifiable (they have a URN) 
     /// and a ValueList is an example of an enumeration where the list items are not Identifiable (they do not have a URN as the Id of the item can be anything) 
     /// </summary> 
-    public interface IEnumeratedListObject<T> : IMaintainableObject where T : IEnumeratedItemObject
+    public interface IEnumeratedListObject<T> : IItemSchemeObject<T> where T : IEnumeratedItemObject
     {
 
-        /// <summary> 
-        /// </summary>
-        /// <returns>
-        /// an immutable list of items, or an empty list if none exist 
-        /// </returns> 
-        IList<T> Items { get; }
-
-        /// <summary> 
         /// </summary>
         /// <returns>
         /// true if this is a partial list 
@@ -64,18 +56,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         /// the child items for the enumeration or an empty list if there are none 
         /// </returns> 
         IList<T> GetChildren(string id);
-
-        /// <summary> 
-        /// Creates a partial list by either removing all or keeping only the set of items passed in, sets the is partial flag to true 
-        /// </summary>
-        /// <param name=" items"> set of item ids 
-        /// </param>
-        /// <param name=" keep"> if true then the set of items which match the passed in ids will be kept, otherwise the set will be used as the set to remove 
-        /// </param>
-        /// <returns>
-        /// the modified IValueListObject 
-        /// </returns> 
-        IEnumeratedListObject<T> FilterItems(ICollection<string> items, bool keep);
 
         /// <summary> 
         /// Returns the value of the shortest length code in the codelist, or -1 if this codelist contains no codes. 

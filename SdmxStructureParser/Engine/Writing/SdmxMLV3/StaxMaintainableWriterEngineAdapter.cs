@@ -24,13 +24,9 @@
 
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Text;
     using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
     using Io.Sdmx.Format.Ml.Api.Engine;
     using Io.Sdmx.Utils.Core.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
     public abstract class StaxMaintainableWriterEngineAdapter<T> : MaintainableWriter<T>, IStaxMaintainableWriterEngine<T>
@@ -43,14 +39,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
 
         public void WriteMaintainable(T maint, StaxWriter writer)
         {
-            try
-            {
-                Write(maint, writer.GetWriter());
-            }
-            catch(Exception e)
-            {
-                throw new SdmxInternalServerException(e.Message);
-            }
+            Write(maint, writer.GetWriter());
         }
 
         public void WriteMaintainable(T maint, IExternalMaintainableLinks externalLinks, StaxWriter writer)

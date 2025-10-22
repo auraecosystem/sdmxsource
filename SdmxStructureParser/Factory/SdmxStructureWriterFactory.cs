@@ -199,9 +199,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                 case SdmxSchemaEnumType.VersionThree:
                     return new StructureWritingEngineV3(writerConfig);
                 default:
-                    throw new SdmxNotImplementedException(
-                        ExceptionCode.Unsupported,
-                        schemaVersion + " - StructureWritingManagerImpl.writeStructure");
+                    return null;
             }
         }
     }

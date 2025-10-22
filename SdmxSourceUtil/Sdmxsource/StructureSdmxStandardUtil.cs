@@ -1,13 +1,8 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
-using System.Text;
 using Org.Sdmxsource.Sdmx.Api.Constants;
-using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Sdmx.Api.Model.Format;
-using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
@@ -15,9 +10,8 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
-using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.Util.Objects;
 using Org.Sdmxsource.Sdmx.Util.Objects.Annotation;
-using Org.Sdmxsource.Util;
 
 namespace Org.Sdmxsource
 {
@@ -139,8 +133,7 @@ namespace Org.Sdmxsource
                     }
                 }
             }
-
-            if (IsPriorToThreePointZero(outputFormat))
+            else if (IsPriorToThreePointZero(outputFormat))
             {
                 foreach (var metadataflow in metadataflows)
                 {
@@ -157,43 +150,22 @@ namespace Org.Sdmxsource
         private static List<(IMaintainableObject Source, IMaintainableObject Target)> CheckMsd(ISet<IMetadataStructureDefinitionObject> metadataStructures, IStructureFormat outputFormat)
         {
             var stubMappings = new List<(IMaintainableObject Source, IMaintainableObject Target)>();
-            if (outputFormat.SdmxOutputFormat.EnumType != StructureOutputFormatEnumType.SdmxV21StructureDocument)
-            {
-                foreach (var msd in metadataStructures)
-                {
-                    for (int i = 0; i < msd.MetadataTargets.Count; i++)
-                    {
-                        if (msd.SdmxVersion == SdmxStandard.VersionTwoPointOne)
-                        {
-                            var metadataTarget = msd.MetadataTargets[i];
-                            if (metadataTarget.KeyDescriptorValuesTarget != null || metadataTarget.ReportPeriodTarget != null
-                                || metadataTarget.ConstraintContentTarget != null || metadataTarget.DataSetTarget != null)
-                            {
-                                var stub = CreateStubWithAnnotation(outputFormat.SdmxOutputFormat.OutputVersion.ToString(), msd.SdmxVersion.ToVersionString(),msd);
-                                stubMappings.Add((msd, stub));
-                            }
-                        }
-                    }
-                }
-            }
-
             if (IsThreePointZero(outputFormat))
             {
                 foreach (var msd in metadataStructures)
                 {
-                    if(msd.MetadataTargets.Any() || msd.ReportStructures.Any())
+                    if(!IsStub(msd) && (msd.MetadataTargets.Any() || msd.ReportStructures.Any()))
                     {
                         var stub = CreateStubWithAnnotation(outputFormat.SdmxOutputFormat.OutputVersion.ToString(), msd.SdmxVersion.ToVersionString(), msd);
                         stubMappings.Add((msd, stub));
                     }
                 }
             }
-
-            if (IsPriorToThreePointZero(outputFormat))
+            else if (IsPriorToThreePointZero(outputFormat))
             {
                 foreach (var msd in metadataStructures)
                 {
-                    if (!msd.MetadataTargets.Any() && !msd.ReportStructures.Any())
+                    if (!IsStub(msd) && !msd.MetadataTargets.Any() && !msd.ReportStructures.Any())
                     {
                         var stub = CreateStubWithAnnotation(outputFormat.SdmxOutputFormat.OutputVersion.ToString(), msd.SdmxVersion.ToVersionString(), msd);
                         stubMappings.Add((msd, stub));
@@ -204,10 +176,13 @@ namespace Org.Sdmxsource
             return stubMappings;
         }
 
+        private static bool IsStub(IMaintainableObject maintainableObject)
+        {
+            return maintainableObject.IsExternalReference != null && maintainableObject.IsExternalReference.IsTrue;
+        }
         private static bool IsThreePointZero(IStructureFormat requestedVersion)
         {
-            return requestedVersion.SdmxOutputFormat.EnumType == StructureOutputFormatEnumType.SdmxV3StructureDocument ||
-                   requestedVersion.SdmxOutputFormat.EnumType == StructureOutputFormatEnumType.JsonV20;
+            return requestedVersion.SdmxOutputFormat.OutputVersion.SdmxStandard == SdmxStandard.VersionThree;
         }
 
         private static List<(IMaintainableObject Source, IMaintainableObject Target)> CheckDsds(ISet<IDataStructureObject> dataStructures, IStructureFormat requestedVersion)
@@ -219,9 +194,11 @@ namespace Org.Sdmxsource
             {
                 foreach (IDataStructureObject dataStructure in dataStructures)
                 {
+                    // TODO fix and replace with dataStructure.IsCompatible ( it doesn't check for min occurs != 1)
+                    // TODO why do we need to check both SdmxVersion and Sdmx 3.0.0 features?
                     if (dataStructure.SdmxVersion == SdmxStandard.VersionThree &&
-                       (dataStructure.Measures.Count > 1 || dataStructure.Components.Any(x => x.RepresentationMaxOccurs.Occurrences > 1 || x.RepresentationMaxOccurs.IsUnbounded))
-)
+                       (dataStructure.Measures.Count > 1 || dataStructure.Components.Any(DataStructureUtil.IsArray)))
+
                     {
                         var stub = CreateStubWithAnnotation(requestedVersion.SdmxOutputFormat.OutputVersion.ToString(), dataStructure.SdmxVersion.ToVersionString(),dataStructure);
                         stubMappings.Add((dataStructure, stub));
@@ -234,8 +211,15 @@ namespace Org.Sdmxsource
 
         private static bool IsPriorToThreePointZero(IStructureFormat requestedVersion)
         {
-            return requestedVersion.SdmxOutputFormat.EnumType == StructureOutputFormatEnumType.SdmxV21StructureDocument ||
-                            requestedVersion.SdmxOutputFormat.EnumType == StructureOutputFormatEnumType.SdmxV2StructureDocument;
+            switch (requestedVersion.SdmxOutputFormat.OutputVersion.SdmxStandard)
+            {
+                case SdmxStandard.VersionTwo:
+                    case SdmxStandard.VersionOne:
+                    case SdmxStandard.VersionTwoPointOne:
+                        return true;
+                default:
+                    return false;
+            }   
         }
 
         private static IMaintainableObject CreateStubWithAnnotation(string requestedVersion, string artefactVersion, IMaintainableObject maintainable)

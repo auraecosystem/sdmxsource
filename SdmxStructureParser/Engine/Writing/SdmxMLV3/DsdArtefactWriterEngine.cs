@@ -22,6 +22,8 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
 {
     using System.Collections.Generic;
@@ -59,6 +61,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
         {
             if (!dsd.IsExternalReference.IsTrue)
             {
+                if (dsd is ICrossSectionalDataStructureObject crossDsd)
+                {
+                    dsd = CrossSectionalUtil.ToSdmx30(crossDsd);
+                }
                 writer.WriteStartElement("DataStructureComponents", SdmxConstants.StructureNs300);
                 WriteDimensions(writer, dsd);
                 // write group

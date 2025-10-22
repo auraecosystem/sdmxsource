@@ -26,18 +26,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Valuelist
     using System.Collections.Generic;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
 
-    public interface IValueListMutableObject : IMaintainableMutableObject
+    public interface IValueListMutableObject : IItemSchemeMutableObject<IValueItemMutableObject>
     {
             
         /// <summary>
         ///  Gets or Sets Partial
         /// </summary>
         bool Partial { set; get; }
-
-        /// <summary>
-        ///  Gets or Sets Items
-        /// </summary>
-        IList<IValueItemMutableObject> Items { get; set; }
 
         /// <summary>
         ///  Adds Item

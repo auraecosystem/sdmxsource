@@ -146,7 +146,7 @@ internal class GroupKeyBuilder : IKeyBuilder
                 IMetadataAttributeObject metadataAttributeObject = _specificDataSetStateIndex.CurrentMsdObject?.MetadataAttributes?.FirstOrDefault(m => string.Equals(m.GetFullIdPath(false), attributeId, StringComparison.Ordinal));
                 if (metadataAttributeObject != null) 
                 {
-                    componentValue = BuilderUtils.BuildComponentValue(_specificDataSetStateIndex, _componentsValues, metadataAttributeObject);
+                    componentValue = BuilderUtils.BuildComponentValue(_specificDataSetStateIndex, _componentsValues, metadataAttributeObject, true);
                 }
             }
             else 

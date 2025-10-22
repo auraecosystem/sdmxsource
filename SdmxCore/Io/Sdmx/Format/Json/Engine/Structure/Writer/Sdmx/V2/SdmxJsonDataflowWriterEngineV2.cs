@@ -24,13 +24,13 @@
 
 namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
 {
-    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Io.Sdmx.Api.Singleton;
+    using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
+    using Io.Sdmx.Utils.Core.Application;
     using Org.Sdmxsource.Json;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
-    using Io.Sdmx.Api.Singleton;
-    using Io.Sdmx.Utils.Core.Application;
 
     public class SdmxJsonDataflowWriterEngineV2 : SdmxJsonMaintainableStructureWriterEngineV2<IDataflowObject>, IFusionSingleton
     {
@@ -68,5 +68,6 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
                 jsonGenerator.WriteStringField("structure", dataStructureRef.MaintainableUrn.AbsoluteUri);
             }
         }
+     
     }
 }

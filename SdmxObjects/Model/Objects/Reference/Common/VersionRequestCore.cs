@@ -102,7 +102,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                 }
                 Wildcard wildCardInt = GetWildcard(particles);
 
-                _versionQueryType = GetVersionQueryType(wildCardInt);
+                _versionQueryType = GetVersionQueryType(wildCardInt, particles.Length == 3);
                 if (wildCardInt.wildCardPosition > -1 && wildCardInt.wildCardPosition < PositionValues.Count)
                 {
                     this._wildcard = new VersionWildcardCore(wildCardInt.wildCardType.Value, PositionValues[wildCardInt.wildCardPosition]);
@@ -253,9 +253,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
             return wildCardInt;
         }
 
-        private VersionQueryTypeEnum GetVersionQueryType(Wildcard wildCardInt)
+        private VersionQueryTypeEnum GetVersionQueryType(Wildcard wildCardInt, bool isThreePartVersion)
         {
-            return wildCardInt.wildCardType ?? VersionQueryTypeEnum.All;
+            if (wildCardInt.wildCardType.HasValue)
+            {
+                return wildCardInt.wildCardType.Value;
+            }
+
+            return _extension == null && isThreePartVersion ? VersionQueryTypeEnum.AllStable : VersionQueryTypeEnum.All;
         }
 
         private void PopulateVersionParticles(string[] particles)

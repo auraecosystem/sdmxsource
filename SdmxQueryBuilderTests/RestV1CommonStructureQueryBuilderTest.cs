@@ -71,7 +71,7 @@ namespace SdmxQueryBuilderTests
         public void TestSpecificStructure()
         {
             // Given
-            string structure = "datastructure";
+            string structure = "codelist";
             string agencyID = "IT1";
             string resourceID = "DDB";
             string version = "1.0";
@@ -89,7 +89,7 @@ namespace SdmxQueryBuilderTests
             ICommonStructureQuery commonStructureQuery = commonStructureQueryBuilder.BuildCommonStructureQuery(restStructureQueryParams);
 
             // Then
-            Assert.AreEqual(SdmxStructureEnumType.Dsd, commonStructureQuery.MaintainableTarget.EnumType);
+            Assert.AreEqual(SdmxStructureEnumType.CodeList, commonStructureQuery.MaintainableTarget.EnumType);
             Assert.IsTrue(commonStructureQuery.HasSpecificAgencyId);
             Assert.AreEqual("IT1", commonStructureQuery.AgencyIds[0]);
             Assert.IsTrue(commonStructureQuery.HasSpecificMaintainableId);

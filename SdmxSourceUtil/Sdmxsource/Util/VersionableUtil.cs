@@ -45,6 +45,7 @@ namespace Org.Sdmxsource.Util
         //semantic version taken from https://sdmx.org/wp-content/uploads/SDMX_3-0-0_SECTION_6_FINAL-1_0.pdf "ANNEX Semantic Versioning" section. Also is the same at https://semver.org/
         //note that json schema regex is different however https://github.com/sdmx-twg/sdmx-json/blob/master/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json#L1837
         //private static readonly Regex _semanticVersionRegex = new Regex("^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$");
+        // The following is semantic versioning with wildcards
         private static readonly Regex _semanticVersionRegex = new Regex(@"^(\+|~(\.0){0,2}|\*(\.0){0,2}|(0|[1-9]\d*)(\.(0|[1-9]\d*))?|(0|[1-9]\d*)(\.(0|[1-9]\d*)){2}(-(([A-Za-z-][A-Za-z0-9-]*)|([A-Za-z0-9-]+[A-Za-z-][A-Za-z0-9-]*)|(0|[1-9][0-9]*))(\.(([A-Za-z-][A-Za-z0-9-]*)|([A-Za-z0-9-]+[A-Za-z-][A-Za-z0-9-]*)|(0|[1-9][0-9]*)))*)?|\+\.0\.0|[1-9]\d*(\.\+\.0|\+(\.(0|[1-9]\d*)){2}|\.(0|[1-9]\d*)(\.\+|\+\.(0|[1-9]\d*)|\.(0|[1-9]\d*)\+))|(0|[1-9]\d*)((\*|~)(\.(0|[1-9]\d*)){1,2}|\.(\*|~)(\.0)?|\.(0|[1-9]\d*)((\*|~)(\.(0|[1-9]\d*))?|\.(0|[1-9]\d*)?(\*|~))))$");
 
         /// <summary>
@@ -53,7 +54,11 @@ namespace Org.Sdmxsource.Util
         private static readonly Regex _versionRegex = new Regex("^([0-9])+(\\.([0-9])+)*$", RegexOptions.Compiled);
 
         /// <summary>
-        ///     The regex matching for version valid only in 2.x schemas
+        ///     The regex matching for version valid only in 2.x schemas (THIS IS NOT CORRECT OR CHANGE NAME)
+        /// 
+        ///   X.Y is valid in 3.0.0
+        ///   X.Y.Z is valid in 2.x
+        ///  What is not valid in 2.1 is X.Y.Z-extension
         /// </summary>
         private static readonly Regex _valid2xOnly = new Regex("^[0-9]\\.[0-9]$", RegexOptions.Compiled);
 
@@ -428,10 +433,12 @@ namespace Org.Sdmxsource.Util
         }
 
         /// <summary>
-        /// Tests is the given version is valid against sdmx 3.0 schema.
+        /// Tests is the given version is valid against semantic version
+        /// If the version is X.Y it returns false ( NOTE THIS IS STILL A VALID SDMX 3.0.0 version otherwise)
+        /// Else X.Y.Z, X.Y.Z-draft and with wildcards it returns true
         /// </summary>
         /// <param name="version">The version to validate.</param>
-        /// <returns><c>true</c> if valid for sdmx 3.0, <c>false</c> otherwise.</returns>
+        /// <returns><c>true</c> if is semantic, <c>false</c> otherwise.</returns>
         public static bool IsSdmxV30Valid(string version)
         {
             return VerifyWildcardVersion(version) && !_valid2xOnly.IsMatch(version);
@@ -449,9 +456,20 @@ namespace Org.Sdmxsource.Util
             return !version.Contains("-");
         }
 
-        public static bool IsValid2XOnly(string version)
+        public static string FormatVersionForSdmx21(string version)
         {
-            return _valid2xOnly.IsMatch(version);
+            if (version == null)
+            {
+                return "1.0";
+            }
+
+            if (_versionRegex.IsMatch(version))
+            {
+                return version;
+            }
+            var extensionIndex = version.IndexOf('-');
+            // we assume it is a valid version
+            return CleanVersion(extensionIndex > 1 ? version.Remove(extensionIndex) : version);
         }
     }
 }

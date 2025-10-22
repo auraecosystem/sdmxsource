@@ -22,6 +22,8 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+
 namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
 {
     using Org.Sdmxsource.Json;
@@ -76,7 +78,10 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
         private void WriteDataStructureComponents(JsonGenerator jsonGenerator, IExternalMaintainableLinks externalLinks, IDataStructureObject dsd)
         {
             jsonGenerator.WriteObjectFieldStart("dataStructureComponents");
-
+            if (dsd is ICrossSectionalDataStructureObject crossDsd)
+            {
+                dsd = CrossSectionalUtil.ToSdmx30(crossDsd);
+            }
             WriteAttributeList(dsd, externalLinks, jsonGenerator);
             WriteDimensionList(dsd, externalLinks, jsonGenerator);
             WriteGroups(dsd, externalLinks, jsonGenerator);

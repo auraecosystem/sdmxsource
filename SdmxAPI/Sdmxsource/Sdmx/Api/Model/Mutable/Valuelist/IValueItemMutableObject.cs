@@ -26,38 +26,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Valuelist
 {
     using System.Collections.Generic;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    public interface IValueItemMutableObject : IAnnotableMutableObject
+    public interface IValueItemMutableObject : IItemMutableObject
     {
-
-        /// <summary> 
-        ///  Sets or Gets the Id
-        /// </summary>      
-        string Id { get; set; }    
-
-        /// <summary> 
-        ///  Returns the text type 
-        /// </summary>      
-        IList<ITextTypeWrapperMutableObject> Names { get; set; }
-       
-        /// <summary>
-        ///  Add Name
-        /// </summary>
-        /// <param name="locale"></param>
-        /// <param name="value"></param>
-        void AddName(string locale, string value);
-
-        /// <summary> 
-        ///  Returns the text type 
-        /// </summary>    
-        IList<ITextTypeWrapperMutableObject> Descriptions { get; set; }      
-        
-        /// <summary>
-        ///  Add Description
-        /// </summary>
-        /// <param name="locale"></param>
-        /// <param name="value"></param>
-        void AddDescription(string locale, string value);
-
     }
-
 }
