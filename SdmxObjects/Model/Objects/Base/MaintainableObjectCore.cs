@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Attributes;
-
+    using Org.Sdmxsource.Util.Extensions;
     using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType;
 
     /// <summary>
@@ -111,8 +111,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///     Throws Validate exception.
         /// </exception>
         protected internal MaintainableObjectCore(
-            [ValidatedNotNull]IMaintainableObject agencyScheme, 
-            Uri actualLocation, 
+            [ValidatedNotNull] IMaintainableObject agencyScheme,
+            Uri actualLocation,
             bool isServiceUrl)
             : base(agencyScheme)
         {
@@ -148,29 +148,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM READER                    //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////    
-        // public MaintainableObjectCore(SdmxStructureType structure, SdmxReader reader) {
-        // super(structure, reader, null);
-        // Map<string, string> attributes = reader.getAttribtues();
-        // this.version = attributes.get("version");
-        // this.agencyId = attributes.get("agencyID");
-        // if(attributes.containsKey("validFrom")) {
-        // this.startDate = new SdmxDateCore(attributes.get("validFrom"));
-        // }
-        // if(attributes.containsKey("validTo")) {
-        // this.endDate = new SdmxDateCore(attributes.get("validTo"));
-        // }
-        // if(attributes.containsKey("serviceURL")) {
-        // setServiceURL(attributes.get("serviceURL"));
-        // }
-        // if(attributes.containsKey("structureURL")) {
-        // setStructureURL(attributes.get("structureURL"));
-        // }
-        // validateMaintainableAttributes();
-        // }
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////BUILD FROM MUTABLE OBJECT                 //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////    
 
@@ -188,7 +165,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ArgumentNullException("itemMutableObject");
             }
 
-            this._isFinal = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._isExternalReference = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._agencyId = itemMutableObject.AgencyId;
 
@@ -206,6 +182,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             if (itemMutableObject.FinalStructure != null)
             {
                 this._isFinal = itemMutableObject.FinalStructure;
+            }
+            else
+            {
+                // SDMX 3.0.0 ?
+                this._isFinal = null;
             }
 
             if (itemMutableObject.ExternalReference != null)
@@ -253,6 +234,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 throw new ArgumentNullException("createdFrom");
             }
+            SdmxVersion = SdmxStandard.VersionTwoPointOne;
 
             this._isFinal = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._isExternalReference = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
@@ -267,6 +249,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 this._endDate = new SdmxDateCore(createdFrom.validTo.Value, TimeFormatEnumType.DateTime);
             }
 
+            // In .NET the isFinal from XML Schema classes is either false or true. 
             this._isFinal = CreateTertiary(createdFrom.isFinal, createdFrom.isFinal);
             this._version = createdFrom.version;
             this._isExternalReference = CreateTertiary(createdFrom.isExternalReference, createdFrom.isExternalReference);
@@ -336,6 +319,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             this._isFinal = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._isExternalReference = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._agencyId = agencyId4;
+            SdmxVersion = SdmxStandard.VersionTwo;
             if (startDate1 != null)
             {
                 var norm = DateUtil.FormatDate(startDate1, true);
@@ -413,6 +397,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             this._isExternalReference = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._agencyId = agencyId1;
             this._version = version0;
+            SdmxVersion = SdmxStandard.VersionOne;
             this._isExternalReference = isExternalReference2;
             if (this._isExternalReference == TertiaryBoolEnumType.True)
             {
@@ -450,34 +435,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 this.ValidateAgencyId();
             }
         }
-
-        ///// <summary>
-        /////   Gets the composites.
-        ///// </summary>
-        // public override ISet<ISdmxObject> Composites
-        // {
-        // get
-        // {
-        // PropertyInfo[] arr1 = typeof(IMaintainableObject).GetProperties();
-        // PropertyInfo[] arr2 = typeof(ISdmxObject).GetProperties();
-        // var arrMerge = new PropertyInfo[arr1.Length + arr2.Length];
-        // int i = 0;
-        // foreach (PropertyInfo m in arr1)
-        // {
-        // arrMerge[i] = m;
-        // i++;
-        // }
-
-        // foreach (PropertyInfo m0 in arr2)
-        // {
-        // arrMerge[i] = m0;
-        // i++;
-        // }
-
-        // this.GenerateSdmxObjectComposites(arrMerge);
-        // return new HashSet<ISdmxObject>(this.CompositesInternal);
-        // }
-        // }
 
         /// <summary>
         ///     Gets or sets the end date.
@@ -803,13 +760,51 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
 
             // check if version is valid for SDMX 3.0 and set/reset the flag.
-            if (_isFinal.IsUnset() && VersionableUtil.IsSdmxV30Valid(_version))
+            // Unset isFinal means it is not final 
+            if (_isFinal == null)
             {
-                _isFinal = TertiaryBool.ParseBoolean(VersionableUtil.IsFinal(_version));
+                // if it is not an old version of SDMX then isFinal depends on the version alone
+                // we should not check for SDMX 3 because every version after SDMX 3 will most likely have the same behavior as SDMX 3
+                // We also consider Null a possible SDMX 3 since it is create by Mutable
+                if (!SdmxVersion.IsOneOf(SdmxStandard.VersionOne, SdmxStandard.VersionTwo, SdmxStandard.VersionTwoPointOne))
+                {
+                    // SDMX 3 or later
+                    if (VersionableUtil.IsSemanticArtefactVersion(_version))
+                    {
+                        // semantic version so we check the draft
+                        _isFinal = TertiaryBool.ParseBoolean(VersionableUtil.IsFinal(_version));
+                    }
+                    else
+                    {
+                        // either we don't know the sdmx version or we have non semantic versions in SDMX 3.0.0 
+                        // which are considered non final
+                        _isFinal = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+                    }
+                }
+                else
+                {
+                    _isFinal = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+                }
+            }
+            else if (!SdmxVersion.IsOneOf(SdmxStandard.VersionOne, SdmxStandard.VersionTwo, SdmxStandard.VersionTwoPointOne)
+                    && _isFinal.IsUnset()
+                    && !VersionableUtil.IsFinal(_version))
+            {
+                // normally Unset is equal to False but in some places it is not
+                // so if is not 3.0.0 and contains '-' and is final is unset we set it to false.
+                _isFinal = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.False);
             }
 
+            // in many places in code we incorrectly assume tha semantic versions are 3.0.0 only 
+            // but it is possible to have a non-final SDMX 2.x artefact with X.Y.Z version without extension
+            // to avoid being treated as final we append the draft extension
+            if (!_isFinal.IsTrue && VersionableUtil.IsSemanticArtefactVersion(_version) && VersionableUtil.IsFinal(_version))
+            {
+                _version += "-draft";
+            }
+            
             // validate that the final flag is set correctly
-            if (!VersionableUtil.IsFinal(Version) && IsFinal.IsTrue)
+            if (!VersionableUtil.IsFinal(_version) && _isFinal.IsTrue)
             {
                 throw new SdmxSemmanticException("Final flag is not compatible with the version of the artefact");
             }
