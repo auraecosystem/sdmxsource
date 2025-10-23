@@ -61,77 +61,77 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <summary>
         ///     The _agency schemes.
         /// </summary>
-        private readonly ISet<IAgencyScheme> _agencySchemes;
+        private readonly HashSet<IAgencyScheme> _agencySchemes;
 
         /// <summary>
         ///     The _attachment constraints.
         /// </summary>
-        private readonly ISet<IAttachmentConstraintObject> _attachmentConstraints;
+        private readonly HashSet<IAttachmentConstraintObject> _attachmentConstraints;
 
         /// <summary>
         ///     The _categorisation.
         /// </summary>
-        private readonly ISet<ICategorisationObject> _categorisation;
+        private readonly HashSet<ICategorisationObject> _categorisation;
 
         /// <summary>
         ///     The _category schemes.
         /// </summary>
-        private readonly ISet<ICategorySchemeObject> _categorySchemes;
+        private readonly HashSet<ICategorySchemeObject> _categorySchemes;
 
         /// <summary>
         ///     The _codelists.
         /// </summary>
-        private readonly ISet<ICodelistObject> _codelists;
+        private readonly HashSet<ICodelistObject> _codelists;
 
         /// <summary>
         ///    The _geographicCodelists
         /// </summary>
-        private readonly ISet<IGeographicCodelistObject> _geographicCodelists;
+        private readonly HashSet<IGeographicCodelistObject> _geographicCodelists;
 
         /// <summary>
         ///    The _geoGridCodelists
         /// </summary>
-        private readonly ISet<IGeoGridCodelistObject> _geoGridCodelists;
+        private readonly HashSet<IGeoGridCodelistObject> _geoGridCodelists;
 
         /// <summary>
         ///   The _valueLists
         /// </summary>
-        private readonly ISet<IValueListObject> _valueLists;
+        private readonly HashSet<IValueListObject> _valueLists;
 
         /// <summary>
         ///     The _concept schemes.
         /// </summary>
-        private readonly ISet<IConceptSchemeObject> _conceptSchemes;
+        private readonly HashSet<IConceptSchemeObject> _conceptSchemes;
 
         /// <summary>
         ///     The _content constraints.
         /// </summary>
-        private readonly ISet<IContentConstraintObject> _contentConstraints;
+        private readonly HashSet<IContentConstraintObject> _contentConstraints;
 
         /// <summary>
         ///     The _data consumer schemes.
         /// </summary>
-        private readonly ISet<IDataConsumerScheme> _dataConsumerSchemes;
+        private readonly HashSet<IDataConsumerScheme> _dataConsumerSchemes;
 
         /// <summary>
         ///     The _dataflows.
         /// </summary>
-        private readonly ISet<IDataflowObject> _dataflows;
+        private readonly HashSet<IDataflowObject> _dataflows;
 
         /// <summary>
         ///     The _data provider schemes.
         /// </summary>
-        private readonly ISet<IDataProviderScheme> _dataProviderSchemes;
+        private readonly HashSet<IDataProviderScheme> _dataProviderSchemes;
 
         /// <summary>
         ///     The _data structures.
         /// </summary>
-        private readonly ISet<IDataStructureObject> _dataStructures;
+        private readonly HashSet<IDataStructureObject> _dataStructures;
 
         /// <summary>
         ///     The _hcls.
         /// </summary>
-        private readonly ISet<IHierarchicalCodelistObject> _hcls;
+        private readonly HashSet<IHierarchicalCodelistObject> _hcls;
 
         /// <summary>
         ///     The _id
@@ -141,73 +141,73 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <summary>
         ///     The _metadataflows.
         /// </summary>
-        private readonly ISet<IMetadataFlow> _metadataflows;
+        private readonly HashSet<IMetadataFlow> _metadataflows;
 
         /// <summary>
         ///     The _metadata structures.
         /// </summary>
-        private readonly ISet<IMetadataStructureDefinitionObject> _metadataStructures;
+        private readonly HashSet<IMetadataStructureDefinitionObject> _metadataStructures;
 
         /// <summary>
         ///     The _organisation unit schemes.
         /// </summary>
-        private readonly ISet<IOrganisationUnitSchemeObject> _organisationUnitSchemes;
+        private readonly HashSet<IOrganisationUnitSchemeObject> _organisationUnitSchemes;
 
         /// <summary>
         ///     The _processes.
         /// </summary>
-        private readonly ISet<IProcessObject> _processes;
+        private readonly HashSet<IProcessObject> _processes;
 
         /// <summary>
         ///     The _provision agreement.
         /// </summary>
-        private readonly ISet<IProvisionAgreementObject> _provisionAgreement;
+        private readonly HashSet<IProvisionAgreementObject> _provisionAgreement;
 
         /// <summary>
         ///     The _registrations.
         /// </summary>
-        private readonly ISet<IRegistrationObject> _registrations;
+        private readonly HashSet<IRegistrationObject> _registrations;
 
         /// <summary>
         ///     The _reporting taxonomy.
         /// </summary>
-        private readonly ISet<IReportingTaxonomyObject> _reportingTaxonomy;
+        private readonly HashSet<IReportingTaxonomyObject> _reportingTaxonomy;
 
         /// <summary>
         ///     The _structure set.
         /// </summary>
-        private readonly ISet<IStructureSetObject> _structureSet;
+        private readonly HashSet<IStructureSetObject> _structureSet;
 
         /// <summary>
         ///     The _subscriptions.
         /// </summary>
-        private readonly ISet<ISubscriptionObject> _subscriptions;
+        private readonly HashSet<ISubscriptionObject> _subscriptions;
 
         /// <summary>
         /// The _hierarchies
         /// </summary>
-        private readonly ISet<IHierarchyV30> _hierarchies;
+        private readonly HashSet<IHierarchyV30> _hierarchies;
         /// <summary>
         /// The hierarchyAssociations
         /// </summary>
-        private readonly ISet<IHierarchyAssociation> _hierarchyAssociations;
+        private readonly HashSet<IHierarchyAssociation> _hierarchyAssociations;
 
         /// <summary>
         /// The _metadataProviderSchemes
         /// </summary>
-        private readonly ISet<IMetadataProviderScheme> _metadataProviderSchemes;
+        private readonly HashSet<IMetadataProviderScheme> _metadataProviderSchemes;
 
         /// <summary>
         /// The _metadataProvisionAgreements
         /// </summary>
-        private readonly ISet<IMetadataProvisionAgreement> _metadataProvisionAgreements;
+        private readonly HashSet<IMetadataProvisionAgreement> _metadataProvisionAgreements;
 
-        private readonly ISet<IRepresentationMapObject> _representationMaps;
+        private readonly HashSet<IRepresentationMapObject> _representationMaps;
 
         /// <summary>
         /// The _structureMaps
         /// </summary>
-        private readonly ISet<IStructureMapV3Object> _structureMaps;
+        private readonly HashSet<IStructureMapV3Object> _structureMaps;
 
         /// <summary>
         ///     The _action.
@@ -224,37 +224,37 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </summary>
         public SdmxObjectsImpl()
         {
-            this._action = DatasetAction.GetFromEnum(DatasetActionEnumType.Information);
-            this._agencySchemes = new HashSet<IAgencyScheme>();
-            this._organisationUnitSchemes = new HashSet<IOrganisationUnitSchemeObject>();
-            this._dataProviderSchemes = new HashSet<IDataProviderScheme>();
-            this._dataConsumerSchemes = new HashSet<IDataConsumerScheme>();
-            this._attachmentConstraints = new HashSet<IAttachmentConstraintObject>();
-            this._contentConstraints = new HashSet<IContentConstraintObject>();
-            this._categorySchemes = new HashSet<ICategorySchemeObject>();
-            this._codelists = new HashSet<ICodelistObject>();
-            this._valueLists = new HashSet<IValueListObject>();
-            this._geographicCodelists = new HashSet<IGeographicCodelistObject>();
-            this._geoGridCodelists = new HashSet<IGeoGridCodelistObject>();
-            this._conceptSchemes = new HashSet<IConceptSchemeObject>();
-            this._dataflows = new HashSet<IDataflowObject>();
-            this._hcls = new HashSet<IHierarchicalCodelistObject>();
-            this._dataStructures = new HashSet<IDataStructureObject>();
-            this._metadataflows = new HashSet<IMetadataFlow>();
-            this._metadataStructures = new HashSet<IMetadataStructureDefinitionObject>();
-            this._processes = new HashSet<IProcessObject>();
-            this._structureSet = new HashSet<IStructureSetObject>();
-            this._reportingTaxonomy = new HashSet<IReportingTaxonomyObject>();
-            this._categorisation = new HashSet<ICategorisationObject>();
-            this._provisionAgreement = new HashSet<IProvisionAgreementObject>();
-            this._registrations = new HashSet<IRegistrationObject>();
-            this._subscriptions = new HashSet<ISubscriptionObject>();
-            this._hierarchies = new HashSet<IHierarchyV30>();
-            this._hierarchyAssociations = new HashSet<IHierarchyAssociation>();
-            this._metadataProviderSchemes = new HashSet<IMetadataProviderScheme>();
-            this._metadataProvisionAgreements = new HashSet<IMetadataProvisionAgreement>();
-            this._structureMaps = new HashSet<IStructureMapV3Object>();
-            this._representationMaps = new HashSet<IRepresentationMapObject>();
+            _action = DatasetAction.GetFromEnum(DatasetActionEnumType.Information);
+            _agencySchemes = new HashSet<IAgencyScheme>();
+            _organisationUnitSchemes = new HashSet<IOrganisationUnitSchemeObject>();
+            _dataProviderSchemes = new HashSet<IDataProviderScheme>();
+            _dataConsumerSchemes = new HashSet<IDataConsumerScheme>();
+            _attachmentConstraints = new HashSet<IAttachmentConstraintObject>();
+            _contentConstraints = new HashSet<IContentConstraintObject>();
+            _categorySchemes = new HashSet<ICategorySchemeObject>();
+            _codelists = new HashSet<ICodelistObject>();
+            _valueLists = new HashSet<IValueListObject>();
+            _geographicCodelists = new HashSet<IGeographicCodelistObject>();
+            _geoGridCodelists = new HashSet<IGeoGridCodelistObject>();
+            _conceptSchemes = new HashSet<IConceptSchemeObject>();
+            _dataflows = new HashSet<IDataflowObject>();
+            _hcls = new HashSet<IHierarchicalCodelistObject>();
+            _dataStructures = new HashSet<IDataStructureObject>();
+            _metadataflows = new HashSet<IMetadataFlow>();
+            _metadataStructures = new HashSet<IMetadataStructureDefinitionObject>();
+            _processes = new HashSet<IProcessObject>();
+            _structureSet = new HashSet<IStructureSetObject>();
+            _reportingTaxonomy = new HashSet<IReportingTaxonomyObject>();
+            _categorisation = new HashSet<ICategorisationObject>();
+            _provisionAgreement = new HashSet<IProvisionAgreementObject>();
+            _registrations = new HashSet<IRegistrationObject>();
+            _subscriptions = new HashSet<ISubscriptionObject>();
+            _hierarchies = new HashSet<IHierarchyV30>();
+            _hierarchyAssociations = new HashSet<IHierarchyAssociation>();
+            _metadataProviderSchemes = new HashSet<IMetadataProviderScheme>();
+            _metadataProvisionAgreements = new HashSet<IMetadataProvisionAgreement>();
+            _structureMaps = new HashSet<IStructureMapV3Object>();
+            _representationMaps = new HashSet<IRepresentationMapObject>();
         }
 
         /// <summary>
@@ -266,7 +266,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         public SdmxObjectsImpl(DatasetAction action)
             : this()
         {
-            this._action = action;
+            _action = action;
         }
 
         /// <summary>
@@ -278,7 +278,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         public SdmxObjectsImpl(IHeader header)
             : this()
         {
-            this._header = header;
+            _header = header;
         }
 
         /// <summary>
@@ -289,8 +289,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         public SdmxObjectsImpl(IHeader header, DatasetAction action)
             : this()
         {
-            this._header = header;
-            this._action = action;
+            _header = header;
+            _action = action;
         }
 
         /// <summary>
@@ -305,12 +305,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         public SdmxObjectsImpl(IHeader header, IEnumerable<IMaintainableObject> maintainables)
             : this()
         {
-            this._header = header;
+            _header = header;
             if (maintainables != null)
             {
                 foreach (IMaintainableObject currentMaintainable in maintainables)
                 {
-                    this.AddIdentifiable(currentMaintainable);
+                    AddIdentifiable(currentMaintainable);
                 }
             }
         }
@@ -328,7 +328,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             {
                 foreach (ISdmxObjects currentBean in beans)
                 {
-                    this.Merge(currentBean);
+                    Merge(currentBean);
                 }
             }
         }
@@ -344,7 +344,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             {
                 foreach (IMaintainableObject currentMaint in maintainableObjects)
                 {
-                    this.AddIdentifiable(currentMaint);
+                    AddIdentifiable(currentMaint);
                 }
             }
         }
@@ -356,12 +356,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._action;
+                return _action;
             }
 
             set
             {
-                this._action = value;
+                _action = value;
             }
         }
 
@@ -373,7 +373,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             get
             {
                 var agencySet = new HashSet<IAgency>();
-                foreach (IAgencyScheme currentAgencyScheme in this._agencySchemes)
+                foreach (IAgencyScheme currentAgencyScheme in _agencySchemes)
                 {
                     agencySet.AddAll(currentAgencyScheme.Items);
                 }
@@ -389,7 +389,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return new RetrunSetCreator<IAgencyScheme>().CreateReturnSet(this._agencySchemes);
+                return RetrunSetCreator<IAgencyScheme>.CreateReturnSet(_agencySchemes);
             }
         }
 
@@ -400,14 +400,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                ISet<IMaintainableObject> returnSet =
+                var returnSet =
                     new SortedSet<IMaintainableObject>(new MaintainableSortByIdentifiers<IMaintainableObject>());
 
                 foreach (SdmxStructureType currentType in SdmxStructureType.Values)
                 {
                     if (currentType.IsMaintainable)
                     {
-                        returnSet.AddAll(this.GetMaintainables(currentType.EnumType));
+                        returnSet.AddAll(GetMaintainables(currentType.EnumType));
                     }
                 }
 
@@ -427,7 +427,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return new RetrunSetCreator<IAttachmentConstraintObject>().CreateReturnSet(this._attachmentConstraints);
+                return RetrunSetCreator<IAttachmentConstraintObject>.CreateReturnSet(_attachmentConstraints);
             }
         }
 
@@ -438,7 +438,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return new RetrunSetCreator<ICategorisationObject>().CreateReturnSet(this._categorisation);
+                return RetrunSetCreator<ICategorisationObject>.CreateReturnSet(_categorisation);
             }
         }
 
@@ -449,7 +449,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return new RetrunSetCreator<ICategorySchemeObject>().CreateReturnSet(this._categorySchemes);
+                return RetrunSetCreator<ICategorySchemeObject>.CreateReturnSet(_categorySchemes);
             }
         }
 
@@ -460,7 +460,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return new RetrunSetCreator<ICodelistObject>().CreateReturnSet(this._codelists);
+                return RetrunSetCreator<ICodelistObject>.CreateReturnSet(_codelists);
             }
         }
 
@@ -471,7 +471,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return new RetrunSetCreator<IGeographicCodelistObject>().CreateReturnSet(this._geographicCodelists);
+                return RetrunSetCreator<IGeographicCodelistObject>.CreateReturnSet(_geographicCodelists);
             }
         }
 
@@ -482,7 +482,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return new RetrunSetCreator<IGeoGridCodelistObject>().CreateReturnSet(this._geoGridCodelists);
+                return RetrunSetCreator<IGeoGridCodelistObject>.CreateReturnSet(_geoGridCodelists);
             }
         }
 
@@ -493,7 +493,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return new RetrunSetCreator<IValueListObject>().CreateReturnSet(this._valueLists);
+                return RetrunSetCreator<IValueListObject>.CreateReturnSet(_valueLists);
             }
         }
 
@@ -504,7 +504,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return new RetrunSetCreator<IMetadataProviderScheme>().CreateReturnSet(this._metadataProviderSchemes);
+                return RetrunSetCreator<IMetadataProviderScheme>.CreateReturnSet(_metadataProviderSchemes);
             }
         }
 
@@ -516,7 +516,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return new RetrunSetCreator<IMetadataProvisionAgreement>().CreateReturnSet(this._metadataProvisionAgreements);
+                return RetrunSetCreator<IMetadataProvisionAgreement>.CreateReturnSet(_metadataProvisionAgreements);
             }
         }
 
@@ -527,7 +527,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return new RetrunSetCreator<IConceptSchemeObject>().CreateReturnSet(this._conceptSchemes);
+                return RetrunSetCreator<IConceptSchemeObject>.CreateReturnSet(_conceptSchemes);
             }
         }
 
@@ -538,7 +538,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return new RetrunSetCreator<IContentConstraintObject>().CreateReturnSet(this._contentConstraints);
+                return RetrunSetCreator<IContentConstraintObject>.CreateReturnSet(_contentConstraints);
             }
         }
 
@@ -549,7 +549,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return new RetrunSetCreator<IDataConsumerScheme>().CreateReturnSet(this._dataConsumerSchemes);
+                return RetrunSetCreator<IDataConsumerScheme>.CreateReturnSet(_dataConsumerSchemes);
             }
         }
 
@@ -560,7 +560,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return new RetrunSetCreator<IDataflowObject>().CreateReturnSet(this._dataflows);
+                return RetrunSetCreator<IDataflowObject>.CreateReturnSet(_dataflows);
             }
         }
 
@@ -571,7 +571,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return new RetrunSetCreator<IDataProviderScheme>().CreateReturnSet(this._dataProviderSchemes);
+                return RetrunSetCreator<IDataProviderScheme>.CreateReturnSet(_dataProviderSchemes);
             }
         }
 
@@ -582,7 +582,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return new RetrunSetCreator<IDataStructureObject>().CreateReturnSet(this._dataStructures);
+                return RetrunSetCreator<IDataStructureObject>.CreateReturnSet(_dataStructures);
             }
         }
 
@@ -594,7 +594,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return new RetrunSetCreator<IStructureMapV3Object>().CreateReturnSet(this._structureMaps);
+                return RetrunSetCreator<IStructureMapV3Object>.CreateReturnSet(_structureMaps);
             }
         }
         /// <summary>
@@ -604,7 +604,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(this._agencySchemes);
+                return ObjectUtil.ValidCollection(_agencySchemes);
             }
         }
 
@@ -615,7 +615,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(this._attachmentConstraints);
+                return ObjectUtil.ValidCollection(_attachmentConstraints);
             }
         }
 
@@ -626,7 +626,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(this._categorisation);
+                return ObjectUtil.ValidCollection(_categorisation);
             }
         }
 
@@ -637,7 +637,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(this._categorySchemes);
+                return ObjectUtil.ValidCollection(_categorySchemes);
             }
         }
 
@@ -648,7 +648,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(this._codelists);
+                return ObjectUtil.ValidCollection(_codelists);
             }
         }
 
@@ -659,7 +659,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(this._geographicCodelists);
+                return ObjectUtil.ValidCollection(_geographicCodelists);
             }
         }
 
@@ -670,7 +670,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(this._conceptSchemes);
+                return ObjectUtil.ValidCollection(_conceptSchemes);
             }
         }
 
@@ -681,7 +681,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(this._contentConstraints);
+                return ObjectUtil.ValidCollection(_contentConstraints);
             }
         }
 
@@ -692,7 +692,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(this._dataConsumerSchemes);
+                return ObjectUtil.ValidCollection(_dataConsumerSchemes);
             }
         }
 
@@ -703,7 +703,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(this._dataflows);
+                return ObjectUtil.ValidCollection(_dataflows);
             }
         }
 
@@ -714,7 +714,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(this._dataProviderSchemes);
+                return ObjectUtil.ValidCollection(_dataProviderSchemes);
             }
         }
 
@@ -725,7 +725,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(this._dataStructures);
+                return ObjectUtil.ValidCollection(_dataStructures);
             }
         }
 
@@ -736,7 +736,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(this._hcls);
+                return ObjectUtil.ValidCollection(_hcls);
             }
         }
 
@@ -747,7 +747,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(this._metadataflows);
+                return ObjectUtil.ValidCollection(_metadataflows);
             }
         }
 
@@ -758,7 +758,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(this._metadataStructures);
+                return ObjectUtil.ValidCollection(_metadataStructures);
             }
         }
 
@@ -769,7 +769,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(this._organisationUnitSchemes);
+                return ObjectUtil.ValidCollection(_organisationUnitSchemes);
             }
         }
 
@@ -780,7 +780,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(this._processes);
+                return ObjectUtil.ValidCollection(_processes);
             }
         }
 
@@ -791,7 +791,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(this._provisionAgreement);
+                return ObjectUtil.ValidCollection(_provisionAgreement);
             }
         }
 
@@ -802,7 +802,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(this._reportingTaxonomy);
+                return ObjectUtil.ValidCollection(_reportingTaxonomy);
             }
         }
 
@@ -813,7 +813,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(this._structureSet);
+                return ObjectUtil.ValidCollection(_structureSet);
             }
         }
 
@@ -824,12 +824,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._header;
+                return _header;
             }
 
             set
             {
-                this._header = value;
+                _header = value;
             }
         }
 
@@ -840,7 +840,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return new RetrunSetCreator<IHierarchicalCodelistObject>().CreateReturnSet(this._hcls);
+                return RetrunSetCreator<IHierarchicalCodelistObject>.CreateReturnSet(_hcls);
             }
         }
 
@@ -851,7 +851,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._id;
+                return _id;
             }
         }
 
@@ -862,7 +862,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return new RetrunSetCreator<IMetadataFlow>().CreateReturnSet(this._metadataflows);
+                return RetrunSetCreator<IMetadataFlow>.CreateReturnSet(_metadataflows);
             }
         }
 
@@ -874,7 +874,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             get
             {
                 return
-                    new RetrunSetCreator<IMetadataStructureDefinitionObject>().CreateReturnSet(this._metadataStructures);
+                    RetrunSetCreator<IMetadataStructureDefinitionObject>.CreateReturnSet(_metadataStructures);
             }
         }
 
@@ -887,8 +887,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                IMutableObjects returnBeans = new MutableObjectsImpl();
-                foreach (IMaintainableObject currentMaint in this.AllMaintainables)
+                var returnBeans = new MutableObjectsImpl();
+                foreach (IMaintainableObject currentMaint in AllMaintainables)
                 {
                     returnBeans.AddIdentifiable(currentMaint.MutableInstance);
                 }
@@ -905,7 +905,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             get
             {
                 return
-                    new RetrunSetCreator<IOrganisationUnitSchemeObject>().CreateReturnSet(this._organisationUnitSchemes);
+                    RetrunSetCreator<IOrganisationUnitSchemeObject>.CreateReturnSet(_organisationUnitSchemes);
             }
         }
 
@@ -916,7 +916,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return new RetrunSetCreator<IProcessObject>().CreateReturnSet(this._processes);
+                return RetrunSetCreator<IProcessObject>.CreateReturnSet(_processes);
             }
         }
 
@@ -927,7 +927,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return new RetrunSetCreator<IProvisionAgreementObject>().CreateReturnSet(this._provisionAgreement);
+                return RetrunSetCreator<IProvisionAgreementObject>.CreateReturnSet(_provisionAgreement);
             }
         }
 
@@ -938,7 +938,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return new RetrunSetCreator<IRegistrationObject>().CreateReturnSet(this._registrations);
+                return RetrunSetCreator<IRegistrationObject>.CreateReturnSet(_registrations);
             }
         }
 
@@ -949,7 +949,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return new RetrunSetCreator<IReportingTaxonomyObject>().CreateReturnSet(this._reportingTaxonomy);
+                return RetrunSetCreator<IReportingTaxonomyObject>.CreateReturnSet(_reportingTaxonomy);
             }
         }
 
@@ -960,7 +960,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return new RetrunSetCreator<IRepresentationMapObject>().CreateReturnSet(this._representationMaps);
+                return RetrunSetCreator<IRepresentationMapObject>.CreateReturnSet(_representationMaps);
             }
         }
 
@@ -972,10 +972,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             get
             {
                 var info = new SdmxObjectsInfoImpl();
-                IList<IAgencyMetadata> agencyMetadataList = new List<IAgencyMetadata>();
-                IList<string> allAgencies = new List<string>();
+                var agencyMetadataList = new List<IAgencyMetadata>();
+                var allAgencies = new List<string>();
 
-                foreach (IMaintainableObject currentMaint in this.AllMaintainables)
+                foreach (IMaintainableObject currentMaint in AllMaintainables)
                 {
                     allAgencies.Add(currentMaint.AgencyId);
                 }
@@ -999,7 +999,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return new RetrunSetCreator<IStructureSetObject>().CreateReturnSet(this._structureSet);
+                return RetrunSetCreator<IStructureSetObject>.CreateReturnSet(_structureSet);
             }
         }
 
@@ -1010,7 +1010,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return new RetrunSetCreator<ISubscriptionObject>().CreateReturnSet(this._subscriptions);
+                return RetrunSetCreator<ISubscriptionObject>.CreateReturnSet(_subscriptions);
             }
         }
 
@@ -1021,7 +1021,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return new RetrunSetCreator<IHierarchyV30>().CreateReturnSet(this._hierarchies);
+                return RetrunSetCreator<IHierarchyV30>.CreateReturnSet(_hierarchies);
             }
         }
 
@@ -1032,7 +1032,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return new RetrunSetCreator<IHierarchyAssociation>().CreateReturnSet(this._hierarchyAssociations);
+                return RetrunSetCreator<IHierarchyAssociation>.CreateReturnSet(_hierarchyAssociations);
             }
         }
 
@@ -1046,7 +1046,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (obj != null)
             {
-                this._agencySchemes.Add(obj);
+                _agencySchemes.Add(obj);
             }
         }
 
@@ -1061,7 +1061,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (obj != null)
             {
-                this._structureMaps.Add(obj);
+                _structureMaps.Add(obj);
             }
         }
         /// <summary>
@@ -1074,7 +1074,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (attachmentConstraint != null)
             {
-                this._attachmentConstraints.Add(attachmentConstraint);
+                _attachmentConstraints.Add(attachmentConstraint);
             }
         }
 
@@ -1088,7 +1088,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (categorisation != null)
             {
-                this._categorisation.Add(categorisation);
+                _categorisation.Add(categorisation);
             }
         }
 
@@ -1102,7 +1102,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (categoryScheme != null)
             {
-                this._categorySchemes.Add(categoryScheme);
+                _categorySchemes.Add(categoryScheme);
             }
         }
 
@@ -1116,7 +1116,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (codelist != null)
             {
-                this._codelists.Add(codelist);
+                _codelists.Add(codelist);
             }
         }
 
@@ -1128,7 +1128,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (valuelist != null)
             {
-                this._valueLists.Add(valuelist);
+                _valueLists.Add(valuelist);
             }
         }
 
@@ -1142,7 +1142,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (geographiccodelist != null)
             {
-                this._geographicCodelists.Add(geographiccodelist);
+                _geographicCodelists.Add(geographiccodelist);
             }
         }
 
@@ -1156,7 +1156,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (geoGridcodelist != null)
             {
-                this._geoGridCodelists.Add(geoGridcodelist);
+                _geoGridCodelists.Add(geoGridcodelist);
             }
         }
 
@@ -1170,7 +1170,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (metadataProviderScheme != null)
             {
-                this._metadataProviderSchemes.Add(metadataProviderScheme);
+                _metadataProviderSchemes.Add(metadataProviderScheme);
             }
         }
 
@@ -1184,7 +1184,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (metadataProvisionAgreement != null)
             {
-                this._metadataProvisionAgreements.Add(metadataProvisionAgreement);
+                _metadataProvisionAgreements.Add(metadataProvisionAgreement);
             }
         }
 
@@ -1198,7 +1198,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (conceptScheme != null)
             {
-                this._conceptSchemes.Add(conceptScheme);
+                _conceptSchemes.Add(conceptScheme);
             }
         }
 
@@ -1212,7 +1212,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (contentConstraint != null)
             {
-                this._contentConstraints.Add(contentConstraint);
+                _contentConstraints.Add(contentConstraint);
             }
         }
 
@@ -1226,7 +1226,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (dataConsumerScheme != null)
             {
-                this._dataConsumerSchemes.Add(dataConsumerScheme);
+                _dataConsumerSchemes.Add(dataConsumerScheme);
             }
         }
 
@@ -1240,7 +1240,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (dataflow != null)
             {
-                this._dataflows.Add(dataflow);
+                _dataflows.Add(dataflow);
             }
         }
 
@@ -1254,7 +1254,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (dataProviderScheme != null)
             {
-                this._dataProviderSchemes.Add(dataProviderScheme);
+                _dataProviderSchemes.Add(dataProviderScheme);
             }
         }
 
@@ -1268,7 +1268,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (dataStructure != null)
             {
-                this._dataStructures.Add(dataStructure);
+                _dataStructures.Add(dataStructure);
             }
         }
 
@@ -1282,7 +1282,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (hierarchicalCodelist != null)
             {
-                this._hcls.Add(hierarchicalCodelist);
+                _hcls.Add(hierarchicalCodelist);
             }
         }
 
@@ -1294,7 +1294,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (representationMap != null)
             {
-                this._representationMaps.Add(representationMap);
+                _representationMaps.Add(representationMap);
             }
         }
 
@@ -1317,189 +1317,189 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             var agencyScheme = identifiableObject as IAgencyScheme;
             if (agencyScheme != null)
             {
-                this.AddAgencyScheme(agencyScheme);
+                AddAgencyScheme(agencyScheme);
                 return;
             }
 
             var attachmentConstraintObject = identifiableObject as IAttachmentConstraintObject;
             if (attachmentConstraintObject != null)
             {
-                this.AddAttachmentConstraint(attachmentConstraintObject);
+                AddAttachmentConstraint(attachmentConstraintObject);
                 return;
             }
 
             var contentConstraintObject = identifiableObject as IContentConstraintObject;
             if (contentConstraintObject != null)
             {
-                this.AddContentConstraintObject(contentConstraintObject);
+                AddContentConstraintObject(contentConstraintObject);
                 return;
             }
 
             var dataConsumerScheme = identifiableObject as IDataConsumerScheme;
             if (dataConsumerScheme != null)
             {
-                this.AddDataConsumerScheme(dataConsumerScheme);
+                AddDataConsumerScheme(dataConsumerScheme);
                 return;
             }
 
             var dataProviderScheme = identifiableObject as IDataProviderScheme;
             if (dataProviderScheme != null)
             {
-                this.AddDataProviderScheme(dataProviderScheme);
+                AddDataProviderScheme(dataProviderScheme);
                 return;
             }
 
             var categorySchemeObject = identifiableObject as ICategorySchemeObject;
             if (categorySchemeObject != null)
             {
-                this.AddCategoryScheme(categorySchemeObject);
+                AddCategoryScheme(categorySchemeObject);
                 return;
             }
 
             var codelistObject = identifiableObject as ICodelistObject;
             if (codelistObject != null)
             {
-                this.AddCodelist(codelistObject);
+                AddCodelist(codelistObject);
                 return;
             }
 
             var geographicCodelist = identifiableObject as IGeographicCodelistObject;
             if (geographicCodelist != null)
             {
-                this.AddGeographicCodelist(geographicCodelist);
+                AddGeographicCodelist(geographicCodelist);
                 return;
             }
 
             var geoGridCodelist = identifiableObject as IGeoGridCodelistObject;
             if (geoGridCodelist != null)
             {
-                this.AddGeoGridCodelist(geoGridCodelist);
+                AddGeoGridCodelist(geoGridCodelist);
                 return;
             }
 
             var valueList = identifiableObject as IValueListObject;
             if (valueList != null)
             {
-                this.AddValuelist(valueList);
+                AddValuelist(valueList);
                 return;
             }
 
             var conceptSchemeObject = identifiableObject as IConceptSchemeObject;
             if (conceptSchemeObject != null)
             {
-                this.AddConceptScheme(conceptSchemeObject);
+                AddConceptScheme(conceptSchemeObject);
                 return;
             }
 
             var dataflowObject = identifiableObject as IDataflowObject;
             if (dataflowObject != null)
             {
-                this.AddDataflow(dataflowObject);
+                AddDataflow(dataflowObject);
                 return;
             }
 
             var hierarchicalCodelistObject = identifiableObject as IHierarchicalCodelistObject;
             if (hierarchicalCodelistObject != null)
             {
-                this.AddHierarchicalCodelist(hierarchicalCodelistObject);
+                AddHierarchicalCodelist(hierarchicalCodelistObject);
                 return;
             }
 
             var hierarchy = identifiableObject as IHierarchyV30;
             if (hierarchy != null)
             {
-                this.AddHierarchy(hierarchy);
+                AddHierarchy(hierarchy);
                 return;
             }
 
             var hierarchyAssociation = identifiableObject as IHierarchyAssociation;
             if (hierarchyAssociation != null)
             {
-                this.AddHierarchyAssociation(hierarchyAssociation);
+                AddHierarchyAssociation(hierarchyAssociation);
                 return;
             }
 
             var dataStructureObject = identifiableObject as IDataStructureObject;
             if (dataStructureObject != null)
             {
-                this.AddDataStructure(dataStructureObject);
+                AddDataStructure(dataStructureObject);
                 return;
             }
 
             var metadataFlow = identifiableObject as IMetadataFlow;
             if (metadataFlow != null)
             {
-                this.AddMetadataFlow(metadataFlow);
+                AddMetadataFlow(metadataFlow);
                 return;
             }
 
             var metadataStructureDefinitionObject = identifiableObject as IMetadataStructureDefinitionObject;
             if (metadataStructureDefinitionObject != null)
             {
-                this.AddMetadataStructure(metadataStructureDefinitionObject);
+                AddMetadataStructure(metadataStructureDefinitionObject);
                 return;
             }
 
             var organisationUnitSchemeObject = identifiableObject as IOrganisationUnitSchemeObject;
             if (organisationUnitSchemeObject != null)
             {
-                this.AddOrganisationUnitScheme(organisationUnitSchemeObject);
+                AddOrganisationUnitScheme(organisationUnitSchemeObject);
                 return;
             }
 
             var structureSetObject = identifiableObject as IStructureSetObject;
             if (structureSetObject != null)
             {
-                this.AddStructureSet(structureSetObject);
+                AddStructureSet(structureSetObject);
                 return;
             }
 
             var processObject = identifiableObject as IProcessObject;
             if (processObject != null)
             {
-                this.AddProcess(processObject);
+                AddProcess(processObject);
                 return;
             }
 
             var reportingTaxonomyObject = identifiableObject as IReportingTaxonomyObject;
             if (reportingTaxonomyObject != null)
             {
-                this.AddReportingTaxonomy(reportingTaxonomyObject);
+                AddReportingTaxonomy(reportingTaxonomyObject);
                 return;
             }
 
             var categorisationObject = identifiableObject as ICategorisationObject;
             if (categorisationObject != null)
             {
-                this.AddCategorisation(categorisationObject);
+                AddCategorisation(categorisationObject);
                 return;
             }
 
             var provisionAgreementObject = identifiableObject as IProvisionAgreementObject;
             if (provisionAgreementObject != null)
             {
-                this.AddProvisionAgreement(provisionAgreementObject);
+                AddProvisionAgreement(provisionAgreementObject);
                 return;
             }
 
             var registrationObject = identifiableObject as IRegistrationObject;
             if (registrationObject != null)
             {
-                this.AddRegistration(registrationObject);
+                AddRegistration(registrationObject);
                 return;
             }
 
             var subscriptionObject = identifiableObject as ISubscriptionObject;
             if (subscriptionObject != null)
             {
-                this.AddSubscription(subscriptionObject);
+                AddSubscription(subscriptionObject);
                 return;
             }
 
             var metadataProviderScheme = identifiableObject as IMetadataProviderScheme;
             if (metadataProviderScheme != null)
             {
-                this.AddMetadataProviderScheme(metadataProviderScheme);
+                AddMetadataProviderScheme(metadataProviderScheme);
                 return;
             }
 
@@ -1507,27 +1507,27 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             var metadataProvisionAgreement = identifiableObject as IMetadataProvisionAgreement;
             if (metadataProvisionAgreement != null)
             {
-                this.AddMetadataProvisionAgreement(metadataProvisionAgreement);
+                AddMetadataProvisionAgreement(metadataProvisionAgreement);
                 return;
             }
 
             var structureMapV3 = identifiableObject as IStructureMapV3Object;
             if (structureMapV3 != null)
             {
-                this.AddStructureMap(structureMapV3);
+                AddStructureMap(structureMapV3);
                 return;
             }
 
             var representationMap = identifiableObject as IRepresentationMapObject;
             if (representationMap != null)
             {
-                this.AddRepresentationMap(representationMap);
+                AddRepresentationMap(representationMap);
                 return;
             }
 
             if (identifiableObject.IdentifiableParent != null)
             {
-                this.AddIdentifiable(identifiableObject.IdentifiableParent);
+                AddIdentifiable(identifiableObject.IdentifiableParent);
             }
             else
             {
@@ -1555,7 +1555,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
 
             foreach (T identifiable in identifiableObjectCollection)
             {
-                this.AddIdentifiable(identifiable);
+                AddIdentifiable(identifiable);
             }
         }
 
@@ -1569,7 +1569,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (metadataFlow != null)
             {
-                this._metadataflows.Add(metadataFlow);
+                _metadataflows.Add(metadataFlow);
             }
         }
 
@@ -1583,7 +1583,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (metadataStructureDefinition != null)
             {
-                this._metadataStructures.Add(metadataStructureDefinition);
+                _metadataStructures.Add(metadataStructureDefinition);
             }
         }
 
@@ -1597,7 +1597,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (organisationUnitScheme != null)
             {
-                this._organisationUnitSchemes.Add(organisationUnitScheme);
+                _organisationUnitSchemes.Add(organisationUnitScheme);
             }
         }
 
@@ -1611,7 +1611,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (process != null)
             {
-                this._processes.Add(process);
+                _processes.Add(process);
             }
         }
 
@@ -1625,7 +1625,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (bean != null)
             {
-                this._provisionAgreement.Add(bean);
+                _provisionAgreement.Add(bean);
             }
         }
 
@@ -1639,7 +1639,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (registration != null)
             {
-                this._registrations.Add(registration);
+                _registrations.Add(registration);
             }
         }
 
@@ -1653,7 +1653,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (reportingTaxonomy != null)
             {
-                this._reportingTaxonomy.Add(reportingTaxonomy);
+                _reportingTaxonomy.Add(reportingTaxonomy);
             }
         }
 
@@ -1662,7 +1662,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (hierarchyV30 != null)
             {
-                this._hierarchies.Add(hierarchyV30);
+                _hierarchies.Add(hierarchyV30);
             }
         }
 
@@ -1670,7 +1670,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (hierarchyAssociation != null)
             {
-                this._hierarchyAssociations.Add(hierarchyAssociation);
+                _hierarchyAssociations.Add(hierarchyAssociation);
             }
         }
 
@@ -1684,7 +1684,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (structureSet != null)
             {
-                this._structureSet.Add(structureSet);
+                _structureSet.Add(structureSet);
             }
         }
 
@@ -1698,7 +1698,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (subscription != null)
             {
-                this._subscriptions.Add(subscription);
+                _subscriptions.Add(subscription);
             }
         }
 
@@ -1713,7 +1713,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public ISet<IAgency> GetAgencies(IMaintainableRefObject maintainableRefObject)
         {
-            return new HashSet<IAgency>(this._agencySchemes.SelectMany(scheme => scheme.Items));
+            return new HashSet<IAgency>(_agencySchemes.SelectMany(scheme => scheme.Items));
         }
 
         /// <summary>
@@ -1728,7 +1728,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public IAgencyScheme GetAgenciesScheme(string agencyId)
         {
-            foreach (IAgencyScheme acyScheme in this._agencySchemes)
+            foreach (IAgencyScheme acyScheme in _agencySchemes)
             {
                 if (acyScheme.AgencyId.Equals(agencyId))
                 {
@@ -1750,7 +1750,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public ISet<IAgencyScheme> GetAgenciesSchemes(IMaintainableRefObject xref)
         {
-            return new Filter<IAgencyScheme>(SdmxStructureEnumType.AgencyScheme).FilterSet(this._agencySchemes, xref);
+            return Filter<IAgencyScheme>.FilterSet(_agencySchemes, xref, SdmxStructureEnumType.AgencyScheme);
         }
 
         /// <summary>
@@ -1764,17 +1764,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public virtual ISet<IMaintainableObject> GetAllMaintainables(params SdmxStructureEnumType[] exclude)
         {
-            ISet<IMaintainableObject> returnSet =
+            var returnSet =
                 new SortedSet<IMaintainableObject>(new MaintainableSortByIdentifiers<IMaintainableObject>());
-            ISet<SdmxStructureEnumType> enumValues =
-                new HashSet<SdmxStructureEnumType>(exclude ?? new SdmxStructureEnumType[0]);
+            var enumValues =
+                new HashSet<SdmxStructureEnumType>(exclude ?? []);
 
             foreach (var structureType in SdmxStructureType.MaintainableStructureTypes)
             {
                 if (!enumValues.Contains(structureType.EnumType) && structureType.IsMaintainable
                     && structureType.EnumType != SdmxStructureEnumType.MetadataSet)
                 {
-                    returnSet.AddAll(this.GetMaintainables(structureType.EnumType));
+                    returnSet.AddAll(GetMaintainables(structureType.EnumType));
                 }
             }
 
@@ -1792,7 +1792,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public ISet<IAttachmentConstraintObject> GetAttachmentConstraints(string agencyId)
         {
-            return new AgencyFilter<IAttachmentConstraintObject>().FilterSet(agencyId, this._attachmentConstraints);
+            return AgencyFilter<IAttachmentConstraintObject>.FilterSet(agencyId, _attachmentConstraints);
         }
 
         /// <summary>
@@ -1807,9 +1807,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         public ISet<IAttachmentConstraintObject> GetAttachmentConstraints(IMaintainableRefObject xref)
         {
             return
-                new Filter<IAttachmentConstraintObject>(SdmxStructureEnumType.AttachmentConstraint).FilterSet(
-                    this._attachmentConstraints,
-                    xref);
+                Filter<IAttachmentConstraintObject>.FilterSet(
+                    _attachmentConstraints,
+                    xref,
+                    SdmxStructureEnumType.AttachmentConstraint);
         }
 
         /// <summary>
@@ -1823,7 +1824,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public ISet<ICategorisationObject> GetCategorisations(string agencyId)
         {
-            return new AgencyFilter<ICategorisationObject>().FilterSet(agencyId, this._categorisation);
+            return AgencyFilter<ICategorisationObject>.FilterSet(agencyId, _categorisation);
         }
 
         /// <summary>
@@ -1838,9 +1839,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         public ISet<ICategorisationObject> GetCategorisations(IMaintainableRefObject xref)
         {
             return
-                new Filter<ICategorisationObject>(SdmxStructureEnumType.Categorisation).FilterSet(
-                    this._categorisation,
-                    xref);
+                Filter<ICategorisationObject>.FilterSet(
+                    _categorisation,
+                    xref,
+                    SdmxStructureEnumType.Categorisation);
         }
 
         /// <summary>
@@ -1854,7 +1856,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public ISet<ICategorySchemeObject> GetCategorySchemes(string agencyId)
         {
-            return new AgencyFilter<ICategorySchemeObject>().FilterSet(agencyId, this._categorySchemes);
+            return AgencyFilter<ICategorySchemeObject>.FilterSet(agencyId, _categorySchemes);
         }
 
         /// <summary>
@@ -1869,9 +1871,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         public ISet<ICategorySchemeObject> GetCategorySchemes(IMaintainableRefObject xref)
         {
             return
-                new Filter<ICategorySchemeObject>(SdmxStructureEnumType.CategoryScheme).FilterSet(
-                    this._categorySchemes,
-                    xref);
+                Filter<ICategorySchemeObject>.FilterSet(
+                    _categorySchemes,
+                    xref,
+                    SdmxStructureEnumType.CategoryScheme);
         }
 
         /// <summary>
@@ -1885,7 +1888,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public ISet<ICodelistObject> GetCodelists(string agencyId)
         {
-            return new AgencyFilter<ICodelistObject>().FilterSet(agencyId, this._codelists);
+            return AgencyFilter<ICodelistObject>.FilterSet(agencyId, _codelists);
         }
 
         /// <summary>
@@ -1899,7 +1902,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public ISet<ICodelistObject> GetCodelists(IMaintainableRefObject xref)
         {
-            return new Filter<ICodelistObject>(SdmxStructureEnumType.CodeList).FilterSet(this._codelists, xref);
+            return Filter<ICodelistObject>.FilterSet(_codelists, xref, SdmxStructureEnumType.CodeList);
         }
 
         /// <summary>
@@ -1913,7 +1916,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public ISet<IGeoGridCodelistObject> GetGeoGridCodelists(string agencyId)
         {
-            return new AgencyFilter<IGeoGridCodelistObject>().FilterSet(agencyId, this._geoGridCodelists);
+            return AgencyFilter<IGeoGridCodelistObject>.FilterSet(agencyId, _geoGridCodelists);
         }
 
         /// <summary>
@@ -1927,7 +1930,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public ISet<IGeoGridCodelistObject> GetGeoGridCodelists(IMaintainableRefObject xref)
         {
-            return new Filter<IGeoGridCodelistObject>(SdmxStructureEnumType.GeoGridCodeList).FilterSet(this._geoGridCodelists, xref);
+            return Filter<IGeoGridCodelistObject>.FilterSet(_geoGridCodelists, xref, SdmxStructureEnumType.GeoGridCodeList);
         }
 
         /// <summary>
@@ -1941,7 +1944,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public ISet<IGeographicCodelistObject> GetGeographicCodelists(string agencyId)
         {
-            return new AgencyFilter<IGeographicCodelistObject>().FilterSet(agencyId, this._geographicCodelists);
+            return AgencyFilter<IGeographicCodelistObject>.FilterSet(agencyId, _geographicCodelists);
         }
 
 
@@ -1956,7 +1959,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public ISet<IGeographicCodelistObject> GetGeographicCodelists(IMaintainableRefObject xref)
         {
-            return new Filter<IGeographicCodelistObject>(SdmxStructureEnumType.GeographicCodeList).FilterSet(this._geographicCodelists, xref);
+            return Filter<IGeographicCodelistObject>.FilterSet(_geographicCodelists, xref, SdmxStructureEnumType.GeographicCodeList);
         }
 
         /// <summary>
@@ -1970,7 +1973,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public ISet<IConceptSchemeObject> GetConceptSchemes(string agencyId)
         {
-            return new AgencyFilter<IConceptSchemeObject>().FilterSet(agencyId, this._conceptSchemes);
+            return AgencyFilter<IConceptSchemeObject>.FilterSet(agencyId, _conceptSchemes);
         }
 
         /// <summary>
@@ -1984,9 +1987,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public ISet<IConceptSchemeObject> GetConceptSchemes(IMaintainableRefObject xref)
         {
-            return new Filter<IConceptSchemeObject>(SdmxStructureEnumType.ConceptScheme).FilterSet(
-                this._conceptSchemes,
-                xref);
+            return Filter<IConceptSchemeObject>.FilterSet(
+                _conceptSchemes,
+                xref,
+                SdmxStructureEnumType.ConceptScheme);
         }
 
         /// <summary>
@@ -2000,7 +2004,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public ISet<IContentConstraintObject> GetContentConstraintObjects(string agencyId)
         {
-            return new AgencyFilter<IContentConstraintObject>().FilterSet(agencyId, this._contentConstraints);
+            return AgencyFilter<IContentConstraintObject>.FilterSet(agencyId, _contentConstraints);
         }
 
         /// <summary>
@@ -2015,9 +2019,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         public ISet<IContentConstraintObject> GetContentConstraintObjects(IMaintainableRefObject maintainableRefObject)
         {
             return
-                new Filter<IContentConstraintObject>(SdmxStructureEnumType.ContentConstraint).FilterSet(
-                    this._contentConstraints,
-                    maintainableRefObject);
+                Filter<IContentConstraintObject>.FilterSet(
+                    _contentConstraints,
+                    maintainableRefObject,
+                    SdmxStructureEnumType.ContentConstraint);
         }
 
         /// <summary>
@@ -2032,7 +2037,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public IDataConsumerScheme GetDataConsumerScheme(string agencyId)
         {
-            foreach (IDataConsumerScheme scheme in this._dataConsumerSchemes)
+            foreach (IDataConsumerScheme scheme in _dataConsumerSchemes)
             {
                 if (scheme.AgencyId.Equals(agencyId))
                 {
@@ -2055,9 +2060,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         public ISet<IDataConsumerScheme> GetDataConsumerSchemes(IMaintainableRefObject maintainableRefObject)
         {
             return
-                new Filter<IDataConsumerScheme>(SdmxStructureEnumType.DataConsumerScheme).FilterSet(
-                    this._dataConsumerSchemes,
-                    maintainableRefObject);
+                Filter<IDataConsumerScheme>.FilterSet(
+                    _dataConsumerSchemes,
+                    maintainableRefObject,
+                    SdmxStructureEnumType.DataConsumerScheme);
         }
 
         /// <summary>
@@ -2071,7 +2077,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public ISet<IDataflowObject> GetDataflows(string agencyId)
         {
-            return new AgencyFilter<IDataflowObject>().FilterSet(agencyId, this._dataflows);
+            return AgencyFilter<IDataflowObject>.FilterSet(agencyId, _dataflows);
         }
 
         /// <summary>
@@ -2085,9 +2091,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public ISet<IDataflowObject> GetDataflows(IMaintainableRefObject maintainableRefObject)
         {
-            return new Filter<IDataflowObject>(SdmxStructureEnumType.Dataflow).FilterSet(
-                this._dataflows,
-                maintainableRefObject);
+            return Filter<IDataflowObject>.FilterSet(
+                _dataflows,
+                maintainableRefObject,
+                SdmxStructureEnumType.Dataflow);
         }
 
         /// <summary>
@@ -2102,7 +2109,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public IDataProviderScheme GetDataProviderScheme(string agencyId)
         {
-            foreach (IDataProviderScheme scheme in this._dataProviderSchemes)
+            foreach (IDataProviderScheme scheme in _dataProviderSchemes)
             {
                 if (scheme.AgencyId.Equals(agencyId))
                 {
@@ -2125,9 +2132,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         public ISet<IDataProviderScheme> GetDataProviderSchemes(IMaintainableRefObject maintainableRefObject)
         {
             return
-                new Filter<IDataProviderScheme>(SdmxStructureEnumType.DataProviderScheme).FilterSet(
-                    this._dataProviderSchemes,
-                    maintainableRefObject);
+                Filter<IDataProviderScheme>.FilterSet(
+                    _dataProviderSchemes,
+                    maintainableRefObject,
+                    SdmxStructureEnumType.DataProviderScheme);
         }
 
         /// <summary>
@@ -2141,7 +2149,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public ISet<IDataStructureObject> GetDataStructures(string agencyId)
         {
-            return new AgencyFilter<IDataStructureObject>().FilterSet(agencyId, this._dataStructures);
+            return AgencyFilter<IDataStructureObject>.FilterSet(agencyId, _dataStructures);
         }
 
         /// <summary>
@@ -2155,9 +2163,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public ISet<IDataStructureObject> GetDataStructures(IMaintainableRefObject maintainableRefObject)
         {
-            return new Filter<IDataStructureObject>(SdmxStructureEnumType.Dsd).FilterSet(
-                this._dataStructures,
-                maintainableRefObject);
+            return Filter<IDataStructureObject>.FilterSet(
+                _dataStructures,
+                maintainableRefObject,
+                SdmxStructureEnumType.Dsd);
         }
 
         /// <summary>
@@ -2171,7 +2180,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public ISet<IHierarchicalCodelistObject> GetHierarchicalCodelists(string agencyId)
         {
-            return new AgencyFilter<IHierarchicalCodelistObject>().FilterSet(agencyId, this._hcls);
+            return AgencyFilter<IHierarchicalCodelistObject>.FilterSet(agencyId, _hcls);
         }
 
         /// <summary>
@@ -2186,9 +2195,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         public ISet<IHierarchicalCodelistObject> GetHierarchicalCodelists(IMaintainableRefObject xref)
         {
             return
-                new Filter<IHierarchicalCodelistObject>(SdmxStructureEnumType.HierarchicalCodelist).FilterSet(
-                    this._hcls,
-                    xref);
+                Filter<IHierarchicalCodelistObject>.FilterSet(
+                    _hcls,
+                    xref,
+                    SdmxStructureEnumType.HierarchicalCodelist);
         }
 
         /// <summary>
@@ -2202,35 +2212,35 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public ISet<IMaintainableObject> GetMaintainables(IAgency agency)
         {
-            ISet<IMaintainableObject> returnSet =
+            var returnSet =
                 new SortedSet<IMaintainableObject>(new MaintainableSortByIdentifiers<IMaintainableObject>());
-            AddAgencyMaintainedStructuresToSet(returnSet, agency, this._agencySchemes);
-            AddAgencyMaintainedStructuresToSet(returnSet, agency, this._dataProviderSchemes);
-            AddAgencyMaintainedStructuresToSet(returnSet, agency, this._dataConsumerSchemes);
-            AddAgencyMaintainedStructuresToSet(returnSet, agency, this._categorySchemes);
-            AddAgencyMaintainedStructuresToSet(returnSet, agency, this._codelists);
-            AddAgencyMaintainedStructuresToSet(returnSet, agency, this._geographicCodelists);
-            AddAgencyMaintainedStructuresToSet(returnSet, agency, this._geoGridCodelists);
-            AddAgencyMaintainedStructuresToSet(returnSet, agency, this._valueLists);
-            AddAgencyMaintainedStructuresToSet(returnSet, agency, this._conceptSchemes);
-            AddAgencyMaintainedStructuresToSet(returnSet, agency, this._dataflows);
-            AddAgencyMaintainedStructuresToSet(returnSet, agency, this._hcls);
-            AddAgencyMaintainedStructuresToSet(returnSet, agency, this._dataStructures);
-            AddAgencyMaintainedStructuresToSet(returnSet, agency, this._metadataflows);
-            AddAgencyMaintainedStructuresToSet(returnSet, agency, this._metadataStructures);
-            AddAgencyMaintainedStructuresToSet(returnSet, agency, this._organisationUnitSchemes);
-            AddAgencyMaintainedStructuresToSet(returnSet, agency, this._processes);
-            AddAgencyMaintainedStructuresToSet(returnSet, agency, this._structureSet);
-            AddAgencyMaintainedStructuresToSet(returnSet, agency, this._reportingTaxonomy);
-            AddAgencyMaintainedStructuresToSet(returnSet, agency, this._categorisation);
-            AddAgencyMaintainedStructuresToSet(returnSet, agency, this._attachmentConstraints);
-            AddAgencyMaintainedStructuresToSet(returnSet, agency, this._contentConstraints);
-            AddAgencyMaintainedStructuresToSet(returnSet, agency, this._registrations);
-            AddAgencyMaintainedStructuresToSet(returnSet, agency, this._subscriptions);
-            AddAgencyMaintainedStructuresToSet(returnSet, agency, this._hierarchies);
-            AddAgencyMaintainedStructuresToSet(returnSet, agency, this._hierarchyAssociations);
-            AddAgencyMaintainedStructuresToSet(returnSet, agency, this._metadataProviderSchemes);
-            AddAgencyMaintainedStructuresToSet(returnSet, agency, this._metadataProvisionAgreements);
+            AddAgencyMaintainedStructuresToSet(returnSet, agency, _agencySchemes);
+            AddAgencyMaintainedStructuresToSet(returnSet, agency, _dataProviderSchemes);
+            AddAgencyMaintainedStructuresToSet(returnSet, agency, _dataConsumerSchemes);
+            AddAgencyMaintainedStructuresToSet(returnSet, agency, _categorySchemes);
+            AddAgencyMaintainedStructuresToSet(returnSet, agency, _codelists);
+            AddAgencyMaintainedStructuresToSet(returnSet, agency, _geographicCodelists);
+            AddAgencyMaintainedStructuresToSet(returnSet, agency, _geoGridCodelists);
+            AddAgencyMaintainedStructuresToSet(returnSet, agency, _valueLists);
+            AddAgencyMaintainedStructuresToSet(returnSet, agency, _conceptSchemes);
+            AddAgencyMaintainedStructuresToSet(returnSet, agency, _dataflows);
+            AddAgencyMaintainedStructuresToSet(returnSet, agency, _hcls);
+            AddAgencyMaintainedStructuresToSet(returnSet, agency, _dataStructures);
+            AddAgencyMaintainedStructuresToSet(returnSet, agency, _metadataflows);
+            AddAgencyMaintainedStructuresToSet(returnSet, agency, _metadataStructures);
+            AddAgencyMaintainedStructuresToSet(returnSet, agency, _organisationUnitSchemes);
+            AddAgencyMaintainedStructuresToSet(returnSet, agency, _processes);
+            AddAgencyMaintainedStructuresToSet(returnSet, agency, _structureSet);
+            AddAgencyMaintainedStructuresToSet(returnSet, agency, _reportingTaxonomy);
+            AddAgencyMaintainedStructuresToSet(returnSet, agency, _categorisation);
+            AddAgencyMaintainedStructuresToSet(returnSet, agency, _attachmentConstraints);
+            AddAgencyMaintainedStructuresToSet(returnSet, agency, _contentConstraints);
+            AddAgencyMaintainedStructuresToSet(returnSet, agency, _registrations);
+            AddAgencyMaintainedStructuresToSet(returnSet, agency, _subscriptions);
+            AddAgencyMaintainedStructuresToSet(returnSet, agency, _hierarchies);
+            AddAgencyMaintainedStructuresToSet(returnSet, agency, _hierarchyAssociations);
+            AddAgencyMaintainedStructuresToSet(returnSet, agency, _metadataProviderSchemes);
+            AddAgencyMaintainedStructuresToSet(returnSet, agency, _metadataProvisionAgreements);
             return returnSet;
         }
 
@@ -2249,128 +2259,128 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity", Justification = "Big switch statement. It is OK.")]
         public ISet<IMaintainableObject> GetMaintainables(SdmxStructureEnumType structureType)
         {
-            ISet<IMaintainableObject> returnSet =
+            var returnSet =
                 new SortedSet<IMaintainableObject>(new MaintainableSortByIdentifiers<IMaintainableObject>());
             switch (structureType)
             {
                 case SdmxStructureEnumType.AgencyScheme:
                     {
-                        returnSet.AddAll(this._agencySchemes);
+                        returnSet.AddAll(_agencySchemes);
                         break;
                     }
 
                 case SdmxStructureEnumType.DataProviderScheme:
                     {
-                        returnSet.AddAll(this._dataProviderSchemes);
+                        returnSet.AddAll(_dataProviderSchemes);
                         break;
                     }
 
                 case SdmxStructureEnumType.DataConsumerScheme:
                     {
-                        returnSet.AddAll(this._dataConsumerSchemes);
+                        returnSet.AddAll(_dataConsumerSchemes);
                         break;
                     }
 
                 case SdmxStructureEnumType.CategoryScheme:
                     {
-                        returnSet.AddAll(this._categorySchemes);
+                        returnSet.AddAll(_categorySchemes);
                         break;
                     }
 
                 case SdmxStructureEnumType.CodeList:
                     {
-                        returnSet.AddAll(this._codelists);
-                        returnSet.AddAll(this._geoGridCodelists);
-                        returnSet.AddAll(this._geographicCodelists);
+                        returnSet.AddAll(_codelists);
+                        returnSet.AddAll(_geoGridCodelists);
+                        returnSet.AddAll(_geographicCodelists);
                         break;
                     }
 
                 case SdmxStructureEnumType.GeoGridCodeList:
                     {
-                        returnSet.AddAll(this._geoGridCodelists);
+                        returnSet.AddAll(_geoGridCodelists);
                         break;
                     }
 
                 case SdmxStructureEnumType.GeographicCodeList:
                     {
-                        returnSet.AddAll(this._geographicCodelists);
+                        returnSet.AddAll(_geographicCodelists);
                         break;
                     }
                 case SdmxStructureEnumType.ConceptScheme:
                     {
-                        returnSet.AddAll(this._conceptSchemes);
+                        returnSet.AddAll(_conceptSchemes);
                         break;
                     }
 
                 case SdmxStructureEnumType.Dataflow:
                     {
-                        returnSet.AddAll(this._dataflows);
+                        returnSet.AddAll(_dataflows);
                         break;
                     }
 
                 case SdmxStructureEnumType.HierarchicalCodelist:
                     {
-                        returnSet.AddAll(this._hcls);
+                        returnSet.AddAll(_hcls);
                         break;
                     }
 
                 case SdmxStructureEnumType.Dsd:
                     {
-                        returnSet.AddAll(this._dataStructures);
+                        returnSet.AddAll(_dataStructures);
                         break;
                     }
 
                 case SdmxStructureEnumType.MetadataFlow:
                     {
-                        returnSet.AddAll(this._metadataflows);
+                        returnSet.AddAll(_metadataflows);
                         break;
                     }
 
                 case SdmxStructureEnumType.Msd:
                     {
-                        returnSet.AddAll(this._metadataStructures);
+                        returnSet.AddAll(_metadataStructures);
                         break;
                     }
 
                 case SdmxStructureEnumType.OrganisationUnitScheme:
                     {
-                        returnSet.AddAll(this._organisationUnitSchemes);
+                        returnSet.AddAll(_organisationUnitSchemes);
                         break;
                     }
 
                 case SdmxStructureEnumType.Process:
                     {
-                        returnSet.AddAll(this._processes);
+                        returnSet.AddAll(_processes);
                         break;
                     }
 
                 case SdmxStructureEnumType.StructureSet:
                     {
-                        returnSet.AddAll(this._structureSet);
+                        returnSet.AddAll(_structureSet);
                         break;
                     }
 
                 case SdmxStructureEnumType.ReportingTaxonomy:
                     {
-                        returnSet.AddAll(this._reportingTaxonomy);
+                        returnSet.AddAll(_reportingTaxonomy);
                         break;
                     }
 
                 case SdmxStructureEnumType.Categorisation:
                     {
-                        returnSet.AddAll(this._categorisation);
+                        returnSet.AddAll(_categorisation);
                         break;
                     }
 
                 case SdmxStructureEnumType.ProvisionAgreement:
                     {
-                        returnSet.AddAll(this._provisionAgreement);
+                        returnSet.AddAll(_provisionAgreement);
                         break;
                     }
 
                 case SdmxStructureEnumType.AttachmentConstraint:
                     {
-                        returnSet.AddAll(this._attachmentConstraints);
+                        returnSet.AddAll(_attachmentConstraints);
                         break;
                     }
 
@@ -2378,57 +2388,57 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 case SdmxStructureEnumType.ActualConstraint:
                 case SdmxStructureEnumType.AllowedConstraint:
                     {
-                        returnSet.AddAll(this._contentConstraints);
+                        returnSet.AddAll(_contentConstraints);
                         break;
                     }
 
                 case SdmxStructureEnumType.Registration:
                     {
-                        returnSet.AddAll(this._registrations);
+                        returnSet.AddAll(_registrations);
                         break;
                     }
 
                 case SdmxStructureEnumType.Subscription:
                     {
-                        returnSet.AddAll(this._subscriptions);
+                        returnSet.AddAll(_subscriptions);
                         break;
                     }
 
                 case SdmxStructureEnumType.HierarchyV30:
                     {
-                        returnSet.AddAll(this._hierarchies);
+                        returnSet.AddAll(_hierarchies);
                         break;
                     }
                 case SdmxStructureEnumType.HierarchyAssociation:
                     {
-                        returnSet.AddAll(this._hierarchyAssociations);
+                        returnSet.AddAll(_hierarchyAssociations);
                         break;
                     }
 
                 case SdmxStructureEnumType.MetadataProviderScheme:
                     {
-                        returnSet.AddAll(this._metadataProviderSchemes);
+                        returnSet.AddAll(_metadataProviderSchemes);
                         break;
                     }
                 case SdmxStructureEnumType.MetadataProvisionAgreement:
                     {
-                        returnSet.AddAll(this._metadataProvisionAgreements);
+                        returnSet.AddAll(_metadataProvisionAgreements);
                         break;
                     }
                 case SdmxStructureEnumType.StructureMapV30:
                     {
-                        returnSet.AddAll(this._structureMaps);
+                        returnSet.AddAll(_structureMaps);
                         break;
                     }
 
                 case SdmxStructureEnumType.ValueList:
                     {
-                        returnSet.AddAll(this._valueLists);
+                        returnSet.AddAll(_valueLists);
                         break;
                     }
                 case SdmxStructureEnumType.RepresentationMapV30:
                     {
-                        returnSet.AddAll(this._representationMaps);
+                        returnSet.AddAll(_representationMaps);
                         break;
                     }
 
@@ -2440,7 +2450,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 case SdmxStructureEnumType.DataConstraint:
                 case SdmxStructureEnumType.MetadataConstraint:
                 case SdmxStructureEnumType.MetadataSet:
-                    { 
+                    {
                         //TODO: Add to returnSet when interfaces are created
                         break;
                     }
@@ -2465,7 +2475,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public ISet<IMetadataFlow> GetMetadataflows(string agencyId)
         {
-            return new AgencyFilter<IMetadataFlow>().FilterSet(agencyId, this._metadataflows);
+            return AgencyFilter<IMetadataFlow>.FilterSet(agencyId, _metadataflows);
         }
 
         /// <summary>
@@ -2479,7 +2489,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public ISet<IMetadataFlow> GetMetadataflows(IMaintainableRefObject xref)
         {
-            return new Filter<IMetadataFlow>(SdmxStructureEnumType.MetadataFlow).FilterSet(this._metadataflows, xref);
+            return Filter<IMetadataFlow>.FilterSet(_metadataflows, xref, SdmxStructureEnumType.MetadataFlow);
         }
 
         /// <summary>
@@ -2493,7 +2503,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public ISet<IMetadataStructureDefinitionObject> GetMetadataStructures(string agencyId)
         {
-            return new AgencyFilter<IMetadataStructureDefinitionObject>().FilterSet(agencyId, this._metadataStructures);
+            return AgencyFilter<IMetadataStructureDefinitionObject>.FilterSet(agencyId, _metadataStructures);
         }
 
         /// <summary>
@@ -2509,9 +2519,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             IMaintainableRefObject maintainableRefObject)
         {
             return
-                new Filter<IMetadataStructureDefinitionObject>(SdmxStructureEnumType.Msd).FilterSet(
-                    this._metadataStructures,
-                    maintainableRefObject);
+                Filter<IMetadataStructureDefinitionObject>.FilterSet(
+                    _metadataStructures,
+                    maintainableRefObject,
+                    SdmxStructureEnumType.Msd);
         }
 
         /// <summary>
@@ -2525,7 +2536,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public ISet<IOrganisationUnitSchemeObject> GetOrganisationUnitSchemes(string agencyId)
         {
-            return new AgencyFilter<IOrganisationUnitSchemeObject>().FilterSet(agencyId, this._organisationUnitSchemes);
+            return AgencyFilter<IOrganisationUnitSchemeObject>.FilterSet(agencyId, _organisationUnitSchemes);
         }
 
         /// <summary>
@@ -2540,9 +2551,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         public ISet<IOrganisationUnitSchemeObject> GetOrganisationUnitSchemes(IMaintainableRefObject xref)
         {
             return
-                new Filter<IOrganisationUnitSchemeObject>(SdmxStructureEnumType.OrganisationUnitScheme).FilterSet(
-                    this._organisationUnitSchemes,
-                    xref);
+                Filter<IOrganisationUnitSchemeObject>.FilterSet(
+                    _organisationUnitSchemes,
+                    xref,
+                    SdmxStructureEnumType.OrganisationUnitScheme);
         }
 
         /// <summary>
@@ -2556,7 +2568,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public ISet<IProcessObject> GetProcesses(string agencyId)
         {
-            return new AgencyFilter<IProcessObject>().FilterSet(agencyId, this._processes);
+            return AgencyFilter<IProcessObject>.FilterSet(agencyId, _processes);
         }
 
         /// <summary>
@@ -2570,7 +2582,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public ISet<IProcessObject> GetProcesses(IMaintainableRefObject xref)
         {
-            return new Filter<IProcessObject>(SdmxStructureEnumType.Process).FilterSet(this._processes, xref);
+            return Filter<IProcessObject>.FilterSet(_processes, xref, SdmxStructureEnumType.Process);
         }
 
         /// <summary>
@@ -2584,7 +2596,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public ISet<IProvisionAgreementObject> GetProvisionAgreements(string agencyId)
         {
-            return new AgencyFilter<IProvisionAgreementObject>().FilterSet(agencyId, this._provisionAgreement);
+            return AgencyFilter<IProvisionAgreementObject>.FilterSet(agencyId, _provisionAgreement);
         }
 
         /// <summary>
@@ -2599,9 +2611,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         public ISet<IProvisionAgreementObject> GetProvisionAgreements(IMaintainableRefObject xref)
         {
             return
-                new Filter<IProvisionAgreementObject>(SdmxStructureEnumType.ProvisionAgreement).FilterSet(
-                    this._provisionAgreement,
-                    xref);
+                Filter<IProvisionAgreementObject>.FilterSet(
+                    _provisionAgreement,
+                    xref,
+                    SdmxStructureEnumType.ProvisionAgreement);
         }
 
         /// <summary>
@@ -2615,7 +2628,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public ISet<IRegistrationObject> GetRegistrations(string agencyId)
         {
-            return new AgencyFilter<IRegistrationObject>().FilterSet(agencyId, this._registrations);
+            return AgencyFilter<IRegistrationObject>.FilterSet(agencyId, _registrations);
         }
 
         /// <summary>
@@ -2629,9 +2642,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public ISet<IRegistrationObject> GetRegistrations(IMaintainableRefObject xref)
         {
-            return new Filter<IRegistrationObject>(SdmxStructureEnumType.Registration).FilterSet(
-                this._registrations,
-                xref);
+            return Filter<IRegistrationObject>.FilterSet(
+                _registrations,
+                xref,
+                SdmxStructureEnumType.Registration);
         }
 
         /// <summary>
@@ -2645,7 +2659,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public ISet<IReportingTaxonomyObject> GetReportingTaxonomys(string agencyId)
         {
-            return new AgencyFilter<IReportingTaxonomyObject>().FilterSet(agencyId, this._reportingTaxonomy);
+            return AgencyFilter<IReportingTaxonomyObject>.FilterSet(agencyId, _reportingTaxonomy);
         }
 
         /// <summary>
@@ -2660,9 +2674,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         public ISet<IReportingTaxonomyObject> GetReportingTaxonomys(IMaintainableRefObject xref)
         {
             return
-                new Filter<IReportingTaxonomyObject>(SdmxStructureEnumType.ReportingTaxonomy).FilterSet(
-                    this._reportingTaxonomy,
-                    xref);
+                Filter<IReportingTaxonomyObject>.FilterSet(
+                    _reportingTaxonomy,
+                    xref,
+                    SdmxStructureEnumType.ReportingTaxonomy);
         }
 
         /// <summary>
@@ -2676,7 +2691,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public ISet<IStructureSetObject> GetStructureSets(string agencyId)
         {
-            return new AgencyFilter<IStructureSetObject>().FilterSet(agencyId, this._structureSet);
+            return AgencyFilter<IStructureSetObject>.FilterSet(agencyId, _structureSet);
         }
 
         /// <summary>
@@ -2690,9 +2705,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public ISet<IStructureSetObject> GetStructureSets(IMaintainableRefObject xref)
         {
-            return new Filter<IStructureSetObject>(SdmxStructureEnumType.StructureSet).FilterSet(
-                this._structureSet,
-                xref);
+            return Filter<IStructureSetObject>.FilterSet(
+                _structureSet,
+                xref,
+                SdmxStructureEnumType.StructureSet);
         }
 
         /// <summary>
@@ -2706,7 +2722,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public ISet<ISubscriptionObject> GetSubscriptions(string agencyId)
         {
-            return new AgencyFilter<ISubscriptionObject>().FilterSet(agencyId, this._subscriptions);
+            return AgencyFilter<ISubscriptionObject>.FilterSet(agencyId, _subscriptions);
         }
 
         /// <summary>
@@ -2720,9 +2736,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public ISet<ISubscriptionObject> GetSubscriptions(IMaintainableRefObject xref)
         {
-            return new Filter<ISubscriptionObject>(SdmxStructureEnumType.Subscription).FilterSet(
-                this._subscriptions,
-                xref);
+            return Filter<ISubscriptionObject>.FilterSet(
+                _subscriptions,
+                xref,
+                SdmxStructureEnumType.Subscription);
         }
 
         /// <summary>
@@ -2733,7 +2750,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public bool HasRegistrations()
         {
-            return this._registrations.Count > 0;
+            return _registrations.Count > 0;
         }
 
         /// <summary>
@@ -2745,7 +2762,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         public bool HasStructures()
         {
             return
-                this.GetAllMaintainables(SdmxStructureEnumType.Registration, SdmxStructureEnumType.Subscription).Count
+                GetAllMaintainables(SdmxStructureEnumType.Registration, SdmxStructureEnumType.Subscription).Count
                 > 0;
         }
 
@@ -2757,7 +2774,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public bool HasSubscriptions()
         {
-            return this._subscriptions.Count > 0;
+            return _subscriptions.Count > 0;
         }
 
         /// <summary>
@@ -2776,44 +2793,44 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
 
             if (sdmxObjects.Header != null)
             {
-                this._header = sdmxObjects.Header;
+                _header = sdmxObjects.Header;
             }
 
             if (sdmxObjects.Action != null)
             {
-                this._action = sdmxObjects.Action;
+                _action = sdmxObjects.Action;
             }
 
             // ADD
-            this._agencySchemes.UnionWith(sdmxObjects.AgenciesSchemes);
-            this._attachmentConstraints.UnionWith(sdmxObjects.AttachmentConstraints);
-            this._contentConstraints.UnionWith(sdmxObjects.ContentConstraintObjects);
-            this._dataConsumerSchemes.UnionWith(sdmxObjects.DataConsumerSchemes);
-            this._dataProviderSchemes.UnionWith(sdmxObjects.DataProviderSchemes);
-            this._categorySchemes.UnionWith(sdmxObjects.CategorySchemes);
-            this._codelists.UnionWith(sdmxObjects.Codelists);
-            this._geographicCodelists.UnionWith(sdmxObjects.GeographicCodelists);
-            this._geoGridCodelists.UnionWith(sdmxObjects.GeoGridCodelists);
-            this._valueLists.UnionWith(sdmxObjects.ValueLists);
-            this._conceptSchemes.UnionWith(sdmxObjects.ConceptSchemes);
-            this._dataflows.UnionWith(sdmxObjects.Dataflows);
-            this._hcls.UnionWith(sdmxObjects.HierarchicalCodelists);
-            this._dataStructures.UnionWith(sdmxObjects.DataStructures);
-            this._metadataflows.UnionWith(sdmxObjects.Metadataflows);
-            this._metadataStructures.UnionWith(sdmxObjects.MetadataStructures);
-            this._organisationUnitSchemes.UnionWith(sdmxObjects.OrganisationUnitSchemes);
-            this._processes.UnionWith(sdmxObjects.Processes);
-            this._structureSet.UnionWith(sdmxObjects.StructureSets);
-            this._reportingTaxonomy.UnionWith(sdmxObjects.ReportingTaxonomys);
-            this._categorisation.UnionWith(sdmxObjects.Categorisations);
-            this._provisionAgreement.UnionWith(sdmxObjects.ProvisionAgreements);
-            this._registrations.UnionWith(sdmxObjects.Registrations);
-            this._subscriptions.UnionWith(sdmxObjects.Subscriptions);
-            this._hierarchyAssociations.UnionWith(sdmxObjects.HierarchyAssociations);
-            this._hierarchies.UnionWith(sdmxObjects.Hierarchies);
-            this._metadataProviderSchemes.UnionWith(sdmxObjects.MetadataProviderSchemes);
-            this._metadataProvisionAgreements.UnionWith(sdmxObjects.MetadataProvisionAgreements);
-            this._representationMaps.UnionWith(sdmxObjects.RepresentationMaps);
+            _agencySchemes.UnionWith(sdmxObjects.AgenciesSchemes);
+            _attachmentConstraints.UnionWith(sdmxObjects.AttachmentConstraints);
+            _contentConstraints.UnionWith(sdmxObjects.ContentConstraintObjects);
+            _dataConsumerSchemes.UnionWith(sdmxObjects.DataConsumerSchemes);
+            _dataProviderSchemes.UnionWith(sdmxObjects.DataProviderSchemes);
+            _categorySchemes.UnionWith(sdmxObjects.CategorySchemes);
+            _codelists.UnionWith(sdmxObjects.Codelists);
+            _geographicCodelists.UnionWith(sdmxObjects.GeographicCodelists);
+            _geoGridCodelists.UnionWith(sdmxObjects.GeoGridCodelists);
+            _valueLists.UnionWith(sdmxObjects.ValueLists);
+            _conceptSchemes.UnionWith(sdmxObjects.ConceptSchemes);
+            _dataflows.UnionWith(sdmxObjects.Dataflows);
+            _hcls.UnionWith(sdmxObjects.HierarchicalCodelists);
+            _dataStructures.UnionWith(sdmxObjects.DataStructures);
+            _metadataflows.UnionWith(sdmxObjects.Metadataflows);
+            _metadataStructures.UnionWith(sdmxObjects.MetadataStructures);
+            _organisationUnitSchemes.UnionWith(sdmxObjects.OrganisationUnitSchemes);
+            _processes.UnionWith(sdmxObjects.Processes);
+            _structureSet.UnionWith(sdmxObjects.StructureSets);
+            _reportingTaxonomy.UnionWith(sdmxObjects.ReportingTaxonomys);
+            _categorisation.UnionWith(sdmxObjects.Categorisations);
+            _provisionAgreement.UnionWith(sdmxObjects.ProvisionAgreements);
+            _registrations.UnionWith(sdmxObjects.Registrations);
+            _subscriptions.UnionWith(sdmxObjects.Subscriptions);
+            _hierarchyAssociations.UnionWith(sdmxObjects.HierarchyAssociations);
+            _hierarchies.UnionWith(sdmxObjects.Hierarchies);
+            _metadataProviderSchemes.UnionWith(sdmxObjects.MetadataProviderSchemes);
+            _metadataProvisionAgreements.UnionWith(sdmxObjects.MetadataProvisionAgreements);
+            _representationMaps.UnionWith(sdmxObjects.RepresentationMaps);
         }
 
         /// <summary>
@@ -2824,7 +2841,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveAgencyScheme(IAgencyScheme agencyScheme)
         {
-            this._agencySchemes.Remove(agencyScheme);
+            _agencySchemes.Remove(agencyScheme);
         }
 
         /// <summary>
@@ -2835,7 +2852,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveAttachmentConstraintObject(IAttachmentConstraintObject attachmentConstraint)
         {
-            this._attachmentConstraints.Remove(attachmentConstraint);
+            _attachmentConstraints.Remove(attachmentConstraint);
         }
 
         /// <summary>
@@ -2846,7 +2863,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveCategorisation(ICategorisationObject categorisation)
         {
-            this._categorisation.Remove(categorisation);
+            _categorisation.Remove(categorisation);
         }
 
         /// <summary>
@@ -2857,7 +2874,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveCategoryScheme(ICategorySchemeObject categoryScheme)
         {
-            this._categorySchemes.Remove(categoryScheme);
+            _categorySchemes.Remove(categoryScheme);
         }
 
         /// <summary>
@@ -2868,7 +2885,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveCodelist(ICodelistObject codelistObject)
         {
-            this._codelists.Remove(codelistObject);
+            _codelists.Remove(codelistObject);
         }
 
         /// <summary>
@@ -2879,7 +2896,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveGeographicCodelist(IGeographicCodelistObject geographicCodelists)
         {
-            this._geographicCodelists.Remove(geographicCodelists);
+            _geographicCodelists.Remove(geographicCodelists);
         }
 
         /// <summary>
@@ -2890,7 +2907,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveGeoGridCodelist(IGeoGridCodelistObject geogridCodelists)
         {
-            this._geoGridCodelists.Remove(geogridCodelists);
+            _geoGridCodelists.Remove(geogridCodelists);
         }
 
         /// <summary>
@@ -2901,7 +2918,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveConceptScheme(IConceptSchemeObject conceptScheme)
         {
-            this._conceptSchemes.Remove(conceptScheme);
+            _conceptSchemes.Remove(conceptScheme);
         }
 
         /// <summary>
@@ -2912,7 +2929,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveContentConstraintObject(IContentConstraintObject contentConstraint)
         {
-            this._contentConstraints.Remove(contentConstraint);
+            _contentConstraints.Remove(contentConstraint);
         }
 
         /// <summary>
@@ -2923,7 +2940,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveDataConsumerScheme(IDataConsumerScheme dataConsumerScheme)
         {
-            this._dataConsumerSchemes.Remove(dataConsumerScheme);
+            _dataConsumerSchemes.Remove(dataConsumerScheme);
         }
 
         /// <summary>
@@ -2934,7 +2951,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveDataflow(IDataflowObject dataflowObject)
         {
-            this._dataflows.Remove(dataflowObject);
+            _dataflows.Remove(dataflowObject);
         }
 
         /// <summary>
@@ -2945,7 +2962,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveDataProviderScheme(IDataProviderScheme dataProviderScheme)
         {
-            this._dataProviderSchemes.Remove(dataProviderScheme);
+            _dataProviderSchemes.Remove(dataProviderScheme);
         }
 
         /// <summary>
@@ -2956,7 +2973,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveDataStructure(IDataStructureObject dataStructureObject)
         {
-            this._dataStructures.Remove(dataStructureObject);
+            _dataStructures.Remove(dataStructureObject);
         }
 
         /// <summary>
@@ -2967,7 +2984,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveHierarchicalCodelist(IHierarchicalCodelistObject hierarchicalCodelistObject)
         {
-            this._hcls.Remove(hierarchicalCodelistObject);
+            _hcls.Remove(hierarchicalCodelistObject);
         }
 
         /// <summary>
@@ -2976,16 +2993,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <param name="hierarchy"></param>
         public void RemoveHierarchy(IHierarchyV30 hierarchy)
         {
-            this._hierarchies.Remove(hierarchy);
+            _hierarchies.Remove(hierarchy);
         }
- 
+
         /// <summary>
         ///     The remove representation map
         /// </summary>
         /// <param name="representationMap"></param>
         public void RemoveRepresentationMap(IRepresentationMapObject representationMap)
         {
-            this._representationMaps.Remove(representationMap);
+            _representationMaps.Remove(representationMap);
         }
 
         /// <summary>
@@ -2999,166 +3016,166 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             var agencyScheme = maintainableObject as IAgencyScheme;
             if (agencyScheme != null)
             {
-                this.RemoveAgencyScheme(agencyScheme);
+                RemoveAgencyScheme(agencyScheme);
                 return;
             }
 
             var attachmentConstraintObject = maintainableObject as IAttachmentConstraintObject;
             if (attachmentConstraintObject != null)
             {
-                this.RemoveAttachmentConstraintObject(attachmentConstraintObject);
+                RemoveAttachmentConstraintObject(attachmentConstraintObject);
                 return;
             }
 
             var contentConstraintObject = maintainableObject as IContentConstraintObject;
             if (contentConstraintObject != null)
             {
-                this.RemoveContentConstraintObject(contentConstraintObject);
+                RemoveContentConstraintObject(contentConstraintObject);
                 return;
             }
 
             var dataConsumerScheme = maintainableObject as IDataConsumerScheme;
             if (dataConsumerScheme != null)
             {
-                this.RemoveDataConsumerScheme(dataConsumerScheme);
+                RemoveDataConsumerScheme(dataConsumerScheme);
                 return;
             }
 
             var dataProviderScheme = maintainableObject as IDataProviderScheme;
             if (dataProviderScheme != null)
             {
-                this.RemoveDataProviderScheme(dataProviderScheme);
+                RemoveDataProviderScheme(dataProviderScheme);
                 return;
             }
 
             var categorySchemeObject = maintainableObject as ICategorySchemeObject;
             if (categorySchemeObject != null)
             {
-                this.RemoveCategoryScheme(categorySchemeObject);
+                RemoveCategoryScheme(categorySchemeObject);
                 return;
             }
 
             var codelistObject = maintainableObject as ICodelistObject;
             if (codelistObject != null)
             {
-                this.RemoveCodelist(codelistObject);
+                RemoveCodelist(codelistObject);
                 return;
             }
 
             var conceptSchemeObject = maintainableObject as IConceptSchemeObject;
             if (conceptSchemeObject != null)
             {
-                this.RemoveConceptScheme(conceptSchemeObject);
+                RemoveConceptScheme(conceptSchemeObject);
                 return;
             }
 
             var dataflowObject = maintainableObject as IDataflowObject;
             if (dataflowObject != null)
             {
-                this.RemoveDataflow(dataflowObject);
+                RemoveDataflow(dataflowObject);
                 return;
             }
 
             var hierarchicalCodelistObject = maintainableObject as IHierarchicalCodelistObject;
             if (hierarchicalCodelistObject != null)
             {
-                this.RemoveHierarchicalCodelist(hierarchicalCodelistObject);
+                RemoveHierarchicalCodelist(hierarchicalCodelistObject);
                 return;
             }
 
             var hierarchy = maintainableObject as IHierarchyV30;
             if (hierarchy != null)
             {
-                this.RemoveHierarchy(hierarchy);
+                RemoveHierarchy(hierarchy);
             }
 
             var dataStructureObject = maintainableObject as IDataStructureObject;
             if (dataStructureObject != null)
             {
-                this.RemoveDataStructure(dataStructureObject);
+                RemoveDataStructure(dataStructureObject);
                 return;
             }
 
             var metadataFlow = maintainableObject as IMetadataFlow;
             if (metadataFlow != null)
             {
-                this.RemoveMetadataFlow(metadataFlow);
+                RemoveMetadataFlow(metadataFlow);
                 return;
             }
 
             var metadataStructureDefinitionObject = maintainableObject as IMetadataStructureDefinitionObject;
             if (metadataStructureDefinitionObject != null)
             {
-                this.RemoveMetadataStructure(metadataStructureDefinitionObject);
+                RemoveMetadataStructure(metadataStructureDefinitionObject);
                 return;
             }
 
             var metadataProvisionAgreementObject = maintainableObject as IMetadataProvisionAgreement;
-            if(metadataProvisionAgreementObject != null)
+            if (metadataProvisionAgreementObject != null)
             {
-                this.RemoveMetadataProvisionAgreement(metadataProvisionAgreementObject);
+                RemoveMetadataProvisionAgreement(metadataProvisionAgreementObject);
                 return;
             }
 
             var organisationUnitSchemeObject = maintainableObject as IOrganisationUnitSchemeObject;
             if (organisationUnitSchemeObject != null)
             {
-                this.RemoveOrganisationUnitScheme(organisationUnitSchemeObject);
+                RemoveOrganisationUnitScheme(organisationUnitSchemeObject);
                 return;
             }
 
             var structureSetObject = maintainableObject as IStructureSetObject;
             if (structureSetObject != null)
             {
-                this.RemoveStructureSet(structureSetObject);
+                RemoveStructureSet(structureSetObject);
                 return;
             }
 
             var processObject = maintainableObject as IProcessObject;
             if (processObject != null)
             {
-                this.RemoveProcess(processObject);
+                RemoveProcess(processObject);
                 return;
             }
 
             var reportingTaxonomyObject = maintainableObject as IReportingTaxonomyObject;
             if (reportingTaxonomyObject != null)
             {
-                this.RemoveReportingTaxonomy(reportingTaxonomyObject);
+                RemoveReportingTaxonomy(reportingTaxonomyObject);
                 return;
             }
 
             var categorisationObject = maintainableObject as ICategorisationObject;
             if (categorisationObject != null)
             {
-                this.RemoveCategorisation(categorisationObject);
+                RemoveCategorisation(categorisationObject);
                 return;
             }
 
             var provisionAgreementObject = maintainableObject as IProvisionAgreementObject;
             if (provisionAgreementObject != null)
             {
-                this.RemoveProvisionAgreement(provisionAgreementObject);
+                RemoveProvisionAgreement(provisionAgreementObject);
                 return;
             }
 
             var registrationObject = maintainableObject as IRegistrationObject;
             if (registrationObject != null)
             {
-                this.RemoveRegistration(registrationObject);
+                RemoveRegistration(registrationObject);
                 return;
             }
 
             var subscriptionObject = maintainableObject as ISubscriptionObject;
             if (subscriptionObject != null)
             {
-                this.RemoveSubscription(subscriptionObject);
+                RemoveSubscription(subscriptionObject);
             }
 
             var representationMap = maintainableObject as IRepresentationMapObject;
-            if(representationMap != null)
+            if (representationMap != null)
             {
-                this.RemoveRepresentationMap(representationMap);
+                RemoveRepresentationMap(representationMap);
             }
         }
 
@@ -3170,7 +3187,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveMetadataFlow(IMetadataFlow metadataFlow)
         {
-            this._metadataflows.Remove(metadataFlow);
+            _metadataflows.Remove(metadataFlow);
         }
 
         /// <summary>
@@ -3181,7 +3198,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveMetadataStructure(IMetadataStructureDefinitionObject metadataStructureDefinition)
         {
-            this._metadataStructures.Remove(metadataStructureDefinition);
+            _metadataStructures.Remove(metadataStructureDefinition);
         }
 
         /// <summary>
@@ -3190,7 +3207,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <param name="metadataProvisionAgreement"></param>
         public void RemoveMetadataProvisionAgreement(IMetadataProvisionAgreement metadataProvisionAgreement)
         {
-            this._metadataProvisionAgreements.Remove(metadataProvisionAgreement);
+            _metadataProvisionAgreements.Remove(metadataProvisionAgreement);
         }
 
         /// <summary>
@@ -3201,7 +3218,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveOrganisationUnitScheme(IOrganisationUnitSchemeObject organisationUnitScheme)
         {
-            this._organisationUnitSchemes.Remove(organisationUnitScheme);
+            _organisationUnitSchemes.Remove(organisationUnitScheme);
         }
 
         /// <summary>
@@ -3212,7 +3229,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveProcess(IProcessObject process)
         {
-            this._processes.Remove(process);
+            _processes.Remove(process);
         }
 
         /// <summary>
@@ -3223,7 +3240,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveProvisionAgreement(IProvisionAgreementObject provisionAgreement)
         {
-            this._provisionAgreement.Remove(provisionAgreement);
+            _provisionAgreement.Remove(provisionAgreement);
         }
 
         /// <summary>
@@ -3234,7 +3251,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveRegistration(IRegistrationObject registration)
         {
-            this._registrations.Remove(registration);
+            _registrations.Remove(registration);
         }
 
         /// <summary>
@@ -3245,7 +3262,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveReportingTaxonomy(IReportingTaxonomyObject reportingTaxonomy)
         {
-            this._reportingTaxonomy.Remove(reportingTaxonomy);
+            _reportingTaxonomy.Remove(reportingTaxonomy);
         }
 
         /// <summary>
@@ -3256,7 +3273,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveStructureSet(IStructureSetObject structureSet)
         {
-            this._structureSet.Remove(structureSet);
+            _structureSet.Remove(structureSet);
         }
 
         /// <summary>
@@ -3267,16 +3284,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public void RemoveSubscription(ISubscriptionObject subscription)
         {
-            this._subscriptions.Remove(subscription);
+            _subscriptions.Remove(subscription);
         }
-      
+
         /// <summary>
         /// remove hierarchy association
         /// </summary>
         /// <param name="hierarchyAssociation"></param>
         public void RemoveHierarchyAssociation(IHierarchyAssociation hierarchyAssociation)
         {
-            this._hierarchyAssociations.Remove(hierarchyAssociation);
+            _hierarchyAssociations.Remove(hierarchyAssociation);
         }
         /// <summary>
         ///     The add agency maintained structures to set.
@@ -3294,15 +3311,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         ///     Generic type param
         /// </typeparam>
         private static void AddAgencyMaintainedStructuresToSet<T>(
-            ISet<IMaintainableObject> toAdd,
+            SortedSet<IMaintainableObject> toAdd,
             IAgency agency,
             IEnumerable<T> walkSet) where T : IMaintainableObject
         {
-            string agencyId = agency.Id;
-
             foreach (T currentMaint in walkSet)
             {
-                if (currentMaint.Id.Equals(agencyId))
+                if (currentMaint.Id.Equals(agency.Id))
                 {
                     toAdd.Add(currentMaint);
                 }
@@ -3315,7 +3330,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <typeparam name="T">
         ///     Generic type param
         /// </typeparam>
-        private class AgencyFilter<T>
+        private static class AgencyFilter<T>
             where T : IMaintainableObject
         {
             /// <summary>
@@ -3330,9 +3345,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             /// <returns>
             ///     A copy of the set of requested objects
             /// </returns>
-            public ISet<T> FilterSet(string agencyId, IEnumerable<T> walkSet)
+            public static ISet<T> FilterSet(string agencyId, IEnumerable<T> walkSet)
             {
-                ISet<T> returnSet = new SortedSet<T>(new MaintainableSortByIdentifiers<T>());
+                var returnSet = new SortedSet<T>(new MaintainableSortByIdentifiers<T>());
 
                 foreach (T currentMaint in walkSet)
                 {
@@ -3352,25 +3367,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <typeparam name="T">
         ///     Generic type param
         /// </typeparam>
-        private class Filter<T>
+        private static class Filter<T>
             where T : IMaintainableObject
         {
-            /// <summary>
-            ///     The _structure type.
-            /// </summary>
-            private readonly SdmxStructureEnumType _structureType;
-
-            /// <summary>
-            ///     Initializes a new instance of the <see cref="Filter{T}" /> class.
-            /// </summary>
-            /// <param name="structureType">
-            ///     The structure type.
-            /// </param>
-            public Filter(SdmxStructureEnumType structureType)
-            {
-                this._structureType = structureType;
-            }
-
             /// <summary>
             ///     The filter set.
             /// </summary>
@@ -3380,21 +3379,22 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             /// <param name="maintainableRefObject">
             ///     The <see cref="IMaintainableRefObject" />..
             /// </param>
+            /// <param name="structureType">The <see cref="SdmxSchemaEnumType"/>.</param>
             /// <returns>
             ///     A copy of the set of requested objects
             /// </returns>
-            public ISet<T> FilterSet(IEnumerable<T> input, IMaintainableRefObject maintainableRefObject)
+            public static ISet<T> FilterSet(IEnumerable<T> input, IMaintainableRefObject maintainableRefObject, SdmxStructureEnumType structureType)
             {
-                ISet<T> returnSet = new SortedSet<T>(new MaintainableSortByIdentifiers<T>());
+                var returnSet = new SortedSet<T>(new MaintainableSortByIdentifiers<T>());
                 if (maintainableRefObject == null)
                 {
                     returnSet.AddAll(input);
                     return returnSet;
                 }
 
-                IStructureReference structureReference = new StructureReferenceImpl(
+                var structureReference = new StructureReferenceImpl(
                     maintainableRefObject,
-                    this._structureType);
+                    structureType);
 
                 foreach (T currentInput in input)
                 {
@@ -3406,8 +3406,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
 
                 return returnSet;
             }
-
-
         }
 
         /// <summary>
@@ -3416,7 +3414,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <typeparam name="T">
         ///     Generic type param
         /// </typeparam>
-        private class RetrunSetCreator<T>
+        private static class RetrunSetCreator<T>
             where T : IMaintainableObject
         {
             /// <summary>
@@ -3428,9 +3426,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             /// <returns>
             ///     A copy of the set of requested objects
             /// </returns>
-            public ISet<T> CreateReturnSet(IEnumerable<T> immutableSet)
+            public static ISet<T> CreateReturnSet(IEnumerable<T> immutableSet)
             {
-                ISet<T> returnSet = new SortedSet<T>(new MaintainableSortByIdentifiers<T>());
+                var returnSet = new SortedSet<T>(new MaintainableSortByIdentifiers<T>());
                 returnSet.AddAll(immutableSet);
                 return returnSet;
             }
@@ -3439,15 +3437,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <summary>
         /// <inheritdoc/>
         /// </summary>
-        public List<IStructureReference> UnresolvedCrossReferences { 
+        public List<IStructureReference> UnresolvedCrossReferences
+        {
             get
             {
                 //get all cross references needed
                 var crossReferences = new List<IStructureReference>();
                 var unresolvedCrossReferences = new List<IStructureReference>();
-                foreach (var sdmxObject in this.GetAllMaintainables())
+                foreach (var sdmxObject in GetAllMaintainables())
                 {
-                   foreach(var crossReference in sdmxObject.CrossReferences)
+                    foreach (var crossReference in sdmxObject.CrossReferences)
                     {
                         var crossRef = new StructureReferenceImpl(crossReference.MaintainableReference, crossReference.MaintainableStructureEnumType);
                         if (!crossReferences.Contains(crossRef))
@@ -3462,7 +3461,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                     foreach (var crossReference in crossReferences)
                     {
                         var found = false;
-                        foreach (var maintanable in this.GetMaintainables(crossReference.MaintainableStructureEnumType))
+                        foreach (var maintanable in GetMaintainables(crossReference.MaintainableStructureEnumType))
                         {
                             if (maintanable.AsReference.Equals(crossReference))
                             {
@@ -3484,14 +3483,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <summary>
         /// Returns a list of Parents with missing cross references
         /// </summary>
-        public List<IStructureReference> ParentsWithUnresolvedCrossReferences {  get
+        public List<IStructureReference> ParentsWithUnresolvedCrossReferences
+        {
+            get
             {
                 //get all cross references needed
-                var crossReferences = new List<IStructureReference>();
                 var parents = new List<IStructureReference>();
-                foreach (var sdmxObject in this.GetAllMaintainables())
+                foreach (var sdmxObject in GetAllMaintainables())
                 {
-                   foreach(var crossReference in sdmxObject.CrossReferences)
+                    foreach (var crossReference in sdmxObject.CrossReferences)
                     {
                         var crossRef = new StructureReferenceImpl(crossReference.MaintainableReference, crossReference.MaintainableStructureEnumType);
                         if (!parents.Contains(sdmxObject.AsReference) && !GetAllMaintainables().Any(x => x.AsReference.Equals(crossRef)))
@@ -3502,7 +3502,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 }
 
                 return parents;
-            } 
+            }
         }
 
         /// <summary>
@@ -3522,13 +3522,5 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             }
             return this;
         }
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////METHODS                                 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-
-        //////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////CONSTRUCTORS                           //////////////////////////////////////////////////
-
-        //////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }
