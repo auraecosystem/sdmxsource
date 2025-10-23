@@ -18,6 +18,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util
             string fieldName = jReader.GetCurrentFieldName();
             string value = jReader.GetValueAsString();
 
+            maint.SdmxVersion = SdmxStandard.VersionThree;
             if (fieldName.Equals("isExternalReference"))
             {
                 maint.ExternalReference = TertiaryBool.ParseBoolean(bool.Parse(value));
