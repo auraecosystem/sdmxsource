@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<message:Structure xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:structure="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure" xmlns:common="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message ../../schemas/SDMXMessage.xsd">
+   <message:Header>
+      <message:ID>QUERY_GR_REG_RESP</message:ID>
+      <message:Test>false</message:Test>
+      <message:Prepared>2010-11-23T08:00:33+01:00</message:Prepared>
+      <message:Sender id="ESTAT"/>
+   </message:Header>
+   <message:Structures>
+   	<structure:Codelists>
+			<structure:Codelist id="CL_AREA" agencyID="TEST" version="2.3.0" isFinal="false">
+				<common:Name xml:lang="en">Area Codelist</common:Name>
+				<structure:Code id="GR-A">
+					<common:Name xml:lang="en">Anatoliki Makedonia kai Thraki</common:Name>
+				</structure:Code>
+			</structure:Codelist>
+		</structure:Codelists>
+   </message:Structures>
+</message:Structure>

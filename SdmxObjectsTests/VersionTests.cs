@@ -70,18 +70,42 @@ namespace SdmxObjectsTests
         [Test]
         [TestCaseSource(nameof(VersionAndFinalFlagArguments))]
         public void CreateObjectWithFinalFlag(
-            string version, TertiaryBoolEnumType? configuredFinalFlag, TertiaryBoolEnumType expectedFinalFlag)
+            string version, TertiaryBoolEnumType? configuredFinalFlag, TertiaryBoolEnumType expectedFinalFlag, string expectedVersion = null)
         {
             IDataStructureMutableObject dsd = SampleObjectsBuilder.BuildDataStructureMutableObject();
             dsd.Version = version;
             dsd.FinalStructure = configuredFinalFlag == null ? null : TertiaryBool.GetFromEnum(configuredFinalFlag.Value);
 
             IDataStructureObject immutable = dsd.ImmutableInstance;
-
-            Assert.AreEqual(version, immutable.Version);
+            Assert.AreEqual(expectedVersion ?? version, immutable.Version);
             Assert.AreEqual(expectedFinalFlag, immutable.IsFinal.EnumType);
         }
+        [TestCase("2.4.0-draft", TertiaryBoolEnumType.False)]
+        [TestCase("2.4.0-draft", TertiaryBoolEnumType.Unset)]
+        [TestCase("2.4.0", TertiaryBoolEnumType.False)]
+        [TestCase("2.4.0", TertiaryBoolEnumType.Unset)]
+        public void CreateNonFinalObjectAnd3PartVersion(string version, TertiaryBoolEnumType configuredFinalFlag)
+        {
+            IDataStructureMutableObject dsd = SampleObjectsBuilder.BuildDataStructureMutableObject();
+            dsd.Version = version;
+            dsd.FinalStructure = TertiaryBool.GetFromEnum(configuredFinalFlag);
+            IDataStructureObject immutable = dsd.ImmutableInstance;
+            Assert.False(immutable.IsFinal.IsTrue);
+            Assert.False(VersionableUtil.IsFinal(immutable.Version));
+        }
 
+
+        [TestCase("2.4.0-draft", true)]
+        [TestCase("2.4.0", true)]
+        [TestCase("2.4", false)]
+        [TestCase("2.4+.0", false)] // no wildcards in artefact version
+        [TestCase("1.202009", false)]
+        [TestCase("10.202009", false)]
+        [TestCase("10.202009.22222", true)]
+        public void ShouldCheckArtefactSemanticVersion(string version, bool expected)
+        {
+            Assert.That(VersionableUtil.IsSemanticArtefactVersion(version), Is.EqualTo(expected));
+        }
         [Test]
         [TestCase("2.4.0-draft", TertiaryBoolEnumType.True)]
         [TestCase("1.0.0-alpha.1", TertiaryBoolEnumType.True)]
@@ -361,17 +385,18 @@ namespace SdmxObjectsTests
             // 3rd argument: expected immutable IsFinal value
             return new object[] 
             {
-                // these examples fall under 3.0 schema 
-                new object[] { "2.4.0"      , TertiaryBoolEnumType.True , TertiaryBoolEnumType.True },
-                new object[] { "2.4.0"      , TertiaryBoolEnumType.Unset, TertiaryBoolEnumType.True },
-                new object[] { "2.4.0"      , null                      , TertiaryBoolEnumType.True },
-                new object[] { "2.4.0-draft", TertiaryBoolEnumType.False, TertiaryBoolEnumType.False },
-                new object[] { "2.4.0-draft", TertiaryBoolEnumType.Unset, TertiaryBoolEnumType.False },
-                new object[] { "2.4.0-draft", null                      , TertiaryBoolEnumType.False },
-                // these examples fall under 2.x schema
-                new object[] { "2.4.0"      , TertiaryBoolEnumType.False, TertiaryBoolEnumType.False },
-                new object[] { "2.4"        , TertiaryBoolEnumType.Unset, TertiaryBoolEnumType.Unset },
-                new object[] { "2.4"        , null                      , TertiaryBoolEnumType.Unset }
+                // these examples fall under 3.0 schema . There is no final in 3.0 so it is always NULL
+                new object[] { "2.4.0"      , null                      , TertiaryBoolEnumType.True, null },
+                new object[] { "2.4.0-draft", null                      , TertiaryBoolEnumType.False, null},
+                new object[] { "2.4"        , null                      , TertiaryBoolEnumType.Unset, null},
+                new object[] { "2.4.0-draft", TertiaryBoolEnumType.False, TertiaryBoolEnumType.False, null},
+                new object[] { "2.4.0-draft", TertiaryBoolEnumType.Unset, TertiaryBoolEnumType.False, null},
+                // Conflicts with business rules. Unset == False. 
+                // new object[] { "2.4.0"      , TertiaryBoolEnumType.Unset, TertiaryBoolEnumType.True, null},
+                // these examples fall under 2.x schema Important: Unset == False
+                new object[] { "2.4.0"      , TertiaryBoolEnumType.True , TertiaryBoolEnumType.True, null},
+                new object[] { "2.4.0"      , TertiaryBoolEnumType.False, TertiaryBoolEnumType.False, "2.4.0-draft" },
+                new object[] { "2.4"        , TertiaryBoolEnumType.Unset, TertiaryBoolEnumType.Unset, null }
             };
         }
 
