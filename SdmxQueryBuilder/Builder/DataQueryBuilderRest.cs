@@ -35,13 +35,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common;
     using Org.Sdmxsource.Sdmx.Util.Date;
 
     #endregion
 
     /// <summary>
-    ///     DataQueryBuilderRest class
+    /// SDMX REST v1.x data query builder
+    /// Only SDMX REST v1.x data features go in here as defined by:
+    /// https://github.com/sdmx-twg/sdmx-rest/blob/v1.5.0/v2_1/ws/rest/docs/4_4_data_queries.md
     /// </summary>
     public class DataQueryBuilderRest : IDataQueryBuilder<string>
     {
@@ -261,26 +262,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
                 this.AppendParam(firstAppend, "dimensionAtObservation", dataQuery.DimensionAtObservation, sb);
             }
 
-            if(dateFrom != null || dateTo != null)
+            if(dateFrom == null && dateTo == null && dataQuery.TimeFilters?.Count == 1)
             {
-                CommonTimePeriodFilter timePeriodFilter = CommonTimePeriodFilter
-               .Create(LogicalOperator.Or)
-               .StartsAt(DateUtil.FormatDate(dateFrom.Value, TimeFormatEnumType.Date))
-               .WithStartPeriodOperator(RESTQueryOperator.GetFromEnum(RESTQueryOperatorEnumType.GreaterThanOrEqualTo))
-               .EndsAt(DateUtil.FormatDate(dateTo.Value, TimeFormatEnumType.Date))
-               .WithEndPeriodOperator(RESTQueryOperator.GetFromEnum(RESTQueryOperatorEnumType.LessThanOrEqualTo))
-               .Build();
-
-                dataQuery.TimeFilters.Add(timePeriodFilter);
-
-                if (dataQuery.TimeFilters != null)
+                // Alternative to dateFrom/dateTo
+                // support is limited in REST v1 so we have to use the first one only
+                ICommonTimePeriodFilter commonTimePeriodFilter = dataQuery.TimeFilters[0];
+                if (commonTimePeriodFilter.StartOrEqualPeriod != null)
                 {
-                    this.AppendParam(firstAppend, "", dataQuery.TimeFilters, sb);
-
+                    this.AppendParam(firstAppend, "startPeriod", commonTimePeriodFilter.StartOrEqualPeriod, sb);
+                }
+                if (commonTimePeriodFilter.EndPeriod != null)
+                {
+                    this.AppendParam(firstAppend, "endPeriod", commonTimePeriodFilter.StartOrEqualPeriod, sb);
                 }
             }
-
-           
         }
 
         /// <summary>
