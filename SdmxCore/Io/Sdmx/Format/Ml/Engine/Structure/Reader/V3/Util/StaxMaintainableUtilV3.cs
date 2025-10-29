@@ -52,8 +52,8 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util
             maint.ServiceURL = serviceUrl != null ? new Uri(serviceUrl) : null;
             string structureUrl = StaxStructureUtil.GetAttribute(attributes, "structureURL", false);
             maint.StructureURL = structureUrl != null ? new Uri(structureUrl) : null;
+            maint.SdmxVersion = Org.Sdmxsource.Sdmx.Api.Constants.SdmxStandard.VersionThree;
 
-            maint.FinalStructure = StaxStructureUtil.GetAttributeAsTertiaryBoolean(attributes, "isFinal", false);
             maint.Version = StaxStructureUtil.GetAttribute(attributes, "version", false);
         }
     }

@@ -1096,6 +1096,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             Core core = new Core(data);
             mutableCore.AgencyId = core.agencyID;
 
+            mutableCore.SdmxVersion = SdmxStandard.VersionTwoPointOne;
             mutableCore.FinalStructure = TertiaryBool.ParseBoolean(core.isFinal);
             mutableCore.Id = core.identifiable.Id;
             mutableCore.StartDate = core.startDate;

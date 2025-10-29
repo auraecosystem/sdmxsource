@@ -49,6 +49,11 @@ namespace Org.Sdmxsource.Util
         private static readonly Regex _semanticVersionRegex = new Regex(@"^(\+|~(\.0){0,2}|\*(\.0){0,2}|(0|[1-9]\d*)(\.(0|[1-9]\d*))?|(0|[1-9]\d*)(\.(0|[1-9]\d*)){2}(-(([A-Za-z-][A-Za-z0-9-]*)|([A-Za-z0-9-]+[A-Za-z-][A-Za-z0-9-]*)|(0|[1-9][0-9]*))(\.(([A-Za-z-][A-Za-z0-9-]*)|([A-Za-z0-9-]+[A-Za-z-][A-Za-z0-9-]*)|(0|[1-9][0-9]*)))*)?|\+\.0\.0|[1-9]\d*(\.\+\.0|\+(\.(0|[1-9]\d*)){2}|\.(0|[1-9]\d*)(\.\+|\+\.(0|[1-9]\d*)|\.(0|[1-9]\d*)\+))|(0|[1-9]\d*)((\*|~)(\.(0|[1-9]\d*)){1,2}|\.(\*|~)(\.0)?|\.(0|[1-9]\d*)((\*|~)(\.(0|[1-9]\d*))?|\.(0|[1-9]\d*)?(\*|~))))$");
 
         /// <summary>
+        /// The regex from SDMX-JSON for artefact semantic version only ( no wildcards). 
+        /// </summary>
+        private static readonly Regex _artefactSemanticVersion = new Regex("^(0|[1-9]\\d*)(\\.(0|[1-9]\\d*)){2}(-(([A-Za-z-]|([A-Za-z-][A-Za-z0-9-]+)|([A-Za-z0-9-]+[A-Za-z-][A-Za-z0-9-]*))|(0|[1-9][0-9]*))(\\.(([A-Za-z-]|([A-Za-z-][A-Za-z0-9-]+)|([A-Za-z0-9-]+[A-Za-z-][A-Za-z0-9-]*))|(0|[1-9][0-9]*)))*)?$");
+
+        /// <summary>
         ///     The version regex matching.
         /// </summary>
         private static readonly Regex _versionRegex = new Regex("^([0-9])+(\\.([0-9])+)*$", RegexOptions.Compiled);
@@ -426,12 +431,35 @@ namespace Org.Sdmxsource.Util
         /// <returns></returns>
         public static string FormatFor30(IStructureReference structureReference)
         {
-            return structureReference.IsFinal != null && structureReference.IsFinal.IsSet() && !structureReference.IsFinal.IsTrue ? 
-                            FormatDraftVersion(structureReference.Version) : 
+            return structureReference.IsFinal != null && structureReference.IsFinal.IsSet() && !structureReference.IsFinal.IsTrue ?
+                            FormatDraftVersion(structureReference.Version) :
                             structureReference.Version;
 
         }
 
+        /// <summary>
+        /// Tests if the specified <paramref name="version"/> is a semantic version compliant to be used as artefact version.
+        /// This means major.minor.patch[-extension]  (-extension ) is optional
+        /// *NOTE* 
+        /// SDMX 2.x support semantic without extension
+        /// SDMX 3.x support semantic with an optional extension
+        ///
+        /// Valid versions
+        /// 1.2.0
+        /// 1.0.0
+        /// 1.0.0-draft
+        /// 30000.40004.202
+        /// Non-semantic versions
+        /// 1.202009
+        /// 1.0
+        /// 1.4-draft
+        /// </summary>
+        /// <param name="version">The version to check</param>
+        /// <returns></returns>
+        public static bool IsSemanticArtefactVersion(string version)
+        {
+            return _artefactSemanticVersion.IsMatch(version);
+        }
         /// <summary>
         /// Tests is the given version is valid against semantic version
         /// If the version is X.Y it returns false ( NOTE THIS IS STILL A VALID SDMX 3.0.0 version otherwise)
