@@ -32,6 +32,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Util.Objects;
+
     using Org.Sdmxsource.Util.Attributes;
 
     /// <summary>
@@ -80,7 +82,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
 
             if (HeaderScope.WriteUrn)
             {
-                assembleInto.urn = assembleFrom.Urn;
+                // Remove the draft version from URN
+                string urn = assembleFrom.Urn.ToString();
+                var version = UrnUtil.GetVersionFromUrn(urn);
+                if (!VersionableUtil.IsFinal(version))
+                {
+                    var sdmx21Version = VersionableUtil.FormatVersionForSdmx21(version);
+                    assembleInto.urn = new Uri(urn.Replace(version, sdmx21Version));
+                }
+                else
+                {
+                    assembleInto.urn = assembleFrom.Urn;
+                }
             }
         }
     }
