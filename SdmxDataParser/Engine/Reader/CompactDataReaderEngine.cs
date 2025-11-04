@@ -684,7 +684,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             
             if (currentDsd.TimeDimension == null)
             {
-                if (!IsTwoPointOne)
+                if (!IsTwoPointOne && !IsThreePointZero)  // In Java the same logic is in the constructor of AbstractSdmx30DataReaderEngine
                 {
                     // CompactData with no TimeDimension is no possible,
                     //throw new SdmxNotImplementedException("The DSD: " + dsd.getId() + " has no time dimension. This is unsupported!");
