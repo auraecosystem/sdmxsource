@@ -425,7 +425,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
                 IMaintainableObject referencedFrom = ((ICrossReference)reference).ReferencedFrom.GetParent<IMaintainableObject>(true);
                 if (referencedFrom != null)
                 {
-                    return VersionableUtil.IsFinal(referencedFrom.Version);
+                    return VersionableUtil.IsFinal(referencedFrom.Version) && referencedFrom.IsFinal.IsTrue;
                 }
             }
             return false;

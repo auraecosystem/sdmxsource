@@ -65,7 +65,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
         /// </summary>
         /// <param name="version">The version literal to create the instance from.</param>
         /// <exception cref="SdmxSemmanticException">Only versions with 2 or 3 parts are supported.</exception>
-        public VersionRequestCore(string version)
+        public VersionRequestCore(string version, VersionQueryTypeEnum defaultQueryType = VersionQueryTypeEnum.AllStable)
         {
             // WARNING SOAP 2.1 requests default to 1.0
             // but REST to latest version
@@ -102,7 +102,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                 }
                 Wildcard wildCardInt = GetWildcard(particles);
 
-                _versionQueryType = GetVersionQueryType(wildCardInt, particles.Length == 3);
+                _versionQueryType = GetVersionQueryType(wildCardInt, particles.Length == 3, defaultQueryType);
                 if (wildCardInt.wildCardPosition > -1 && wildCardInt.wildCardPosition < PositionValues.Count)
                 {
                     this._wildcard = new VersionWildcardCore(wildCardInt.wildCardType.Value, PositionValues[wildCardInt.wildCardPosition]);
@@ -158,11 +158,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
 
         #endregion
 
-        public static IList<IVersionRequest> FromOldApi(string version, bool returnLatest, bool returnStable) 
+        public static IList<IVersionRequest> FromOldApi(string version, bool returnLatest, bool returnStable)
         {
-            if (!string.IsNullOrEmpty(version)) 
+            if (!string.IsNullOrEmpty(version))
             {
-                if (returnLatest) 
+                if (returnLatest)
                 {
                     var latestChar = returnStable ? _latestStable : _latestUnStable;
                     return version.Split(',')
@@ -170,7 +170,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                                   {
                                       // Remove any extension part "-draft", "-beta"
                                       // If other parameters for the function are ok 2.4.3-draft will be transformed to 2.4.3~
-                                      var baseVersion = v.Split('-')[0]; 
+                                      var baseVersion = v.Split('-')[0];
                                       return new VersionRequestCore(baseVersion + latestChar);
                                   })
                                   .ToArray();
@@ -182,13 +182,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
             else if (returnLatest) {
                 if (returnStable)
                 {
-                    return new [] { _latestStableInstance};
+                    return new[] { _latestStableInstance };
                 }
 
-                return new [] { _latestInstance};
+                return new[] { _latestInstance };
             }
 
-            return new [] {_allInstance};
+            return new[] { _allInstance };
         }
 
         /// <summary>
@@ -200,7 +200,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
         {
             return isReferenceByFinal ? 
                 new VersionRequestCore(version) : 
-                new VersionRequestCore(version.Replace('+', '~')); // in case of wildcard reference inside a non-final artefact, the LATEST artefact should be returned
+                new VersionRequestCore(version.Replace('+', '~'), VersionQueryTypeEnum.All); // in case of wildcard reference inside a non-final artefact, the LATEST artefact should be returned
         }
 
         #region private methods
@@ -253,14 +253,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
             return wildCardInt;
         }
 
-        private VersionQueryTypeEnum GetVersionQueryType(Wildcard wildCardInt, bool isThreePartVersion)
+        private VersionQueryTypeEnum GetVersionQueryType(Wildcard wildCardInt, bool isThreePartVersion, VersionQueryTypeEnum defaultVersionType)
         {
             if (wildCardInt.wildCardType.HasValue)
             {
                 return wildCardInt.wildCardType.Value;
             }
 
-            return _extension == null && isThreePartVersion ? VersionQueryTypeEnum.AllStable : VersionQueryTypeEnum.All;
+            return _extension == null && isThreePartVersion ? defaultVersionType : VersionQueryTypeEnum.All;
         }
 
         private void PopulateVersionParticles(string[] particles)
