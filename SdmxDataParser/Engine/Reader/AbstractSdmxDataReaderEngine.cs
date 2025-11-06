@@ -69,6 +69,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             new Dictionary<string, string>(StringComparer.Ordinal);
 
         /// <summary>
+        ///     The _is two 
+        /// </summary>
+        private readonly bool _isTwo;
+
+        /// <summary>
         ///     The _is two point one
         /// </summary>
         private readonly bool _isTwoPointOne;
@@ -158,6 +163,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             : base(dataLocation, objectRetrieval, defaultDataflow, defaultDsd)
         {
             this._sdmxSchemaVersion = SdmxSchema.GetFromEnum(SdmxMessageUtil.GetSchemaVersion(dataLocation));
+            this._isTwo = this._sdmxSchemaVersion.EnumType == SdmxSchemaEnumType.VersionTwo;
             this._isTwoPointOne = this._sdmxSchemaVersion.EnumType == SdmxSchemaEnumType.VersionTwoPointOne;
             this._isThreePointZero = _sdmxSchemaVersion.EnumType == SdmxSchemaEnumType.VersionThree;
         }
@@ -226,6 +232,20 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             set
             {
                 this._groupId = value;
+            }
+        }
+
+        /// <summary>
+        ///     Gets a value indicating whether this instance is SDMXv2.0.
+        /// </summary>
+        /// <value>
+        ///     <c>true</c> if this instance is SDMXv2.0; otherwise, <c>false</c>.
+        /// </value>
+        protected bool IsTwo
+        {
+            get
+            {
+                return this._isTwo;
             }
         }
 
