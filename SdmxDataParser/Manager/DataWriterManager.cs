@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="DataWriterManager.cs" company="EUROSTAT">
 //   Date Created : 2013-06-05
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.DataParser.Manager
 {
-    #region Using directives
+    
 
     using System.IO;
 
@@ -34,7 +34,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
     using Org.Sdmxsource.Sdmx.DataParser.Factory;
     using Org.Sdmxsource.Util;
 
-    #endregion
+    
 
     /// <summary>
     ///     The data writer manager.

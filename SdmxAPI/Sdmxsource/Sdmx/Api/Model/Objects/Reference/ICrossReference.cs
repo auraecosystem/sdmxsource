@@ -23,11 +23,11 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference
 {
-    #region Using directives
+    
 
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
-    #endregion
+    
 
     /// <summary>
     ///     A Cross Reference is a fully formed (all parameters present) immutable structure reference.

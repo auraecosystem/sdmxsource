@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme
 {
-    #region Using directives
+    
 
     using System;
 
@@ -31,7 +31,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
-    #endregion
+    
 
     /// <summary>
     ///     Represents an SDMX Categorisation

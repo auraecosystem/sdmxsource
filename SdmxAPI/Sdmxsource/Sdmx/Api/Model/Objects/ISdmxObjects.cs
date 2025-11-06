@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
 {
-    #region Using directives
+    
 
     using System.Collections.Generic;
 
@@ -43,7 +43,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Valuelist;
 
-    #endregion
+    
 
     /// <summary>
     ///     Container for Structure Sdmx Objects, contains methods to add, remove, merge, and retrieve sdmxObjects.  Also

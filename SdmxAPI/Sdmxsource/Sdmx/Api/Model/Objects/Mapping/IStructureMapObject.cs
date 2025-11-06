@@ -23,11 +23,11 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping
 {
-    #region Using directives
+    
 
     using System.Collections.Generic;
 
-    #endregion
+    
 
     /// <summary>
     ///     Represents an SDMX Structure Map

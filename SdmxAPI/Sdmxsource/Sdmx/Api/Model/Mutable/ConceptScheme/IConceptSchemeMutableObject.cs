@@ -23,12 +23,12 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.ConceptScheme
 {
-    #region Using directives
+    
 
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
 
-    #endregion
+    
 
     /// <summary>
     ///     The ConceptSchemeMutableObject interface.

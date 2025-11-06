@@ -23,12 +23,12 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure
 {
-    #region Using directives
+    
 
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
 
-    #endregion
+    
 
     /// <summary>
     ///     A dimension is one component of a key that together with other dimensions of the key

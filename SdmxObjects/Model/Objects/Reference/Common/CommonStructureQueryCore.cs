@@ -158,7 +158,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
             this._itemCascade = builder._itemCascade;
         }
 
-        #endregion 
+        #endregion
 
         /// <summary>
         /// A builder to help initialize a <see cref="CommonStructureQueryCore"/>.

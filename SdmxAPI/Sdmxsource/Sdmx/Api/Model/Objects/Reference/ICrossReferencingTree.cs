@@ -23,13 +23,13 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference
 {
-    #region Using directives
+    
 
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
-    #endregion
+    
 
     /// <summary>
     ///     Defines a tree structure of Identifiable along with a set of all the structures that cross reference the

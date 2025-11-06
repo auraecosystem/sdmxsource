@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="BaseConstantType.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -23,11 +23,11 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    #region Using directives
+    
 
     using System;
 
-    #endregion
+    
 
     /// <summary>
     ///     Base class for Constant classes which glues them with the specified <typeparamref name="T" />

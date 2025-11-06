@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ISchemaWriterFactory.cs" company="EUROSTAT">
 //   Date Created : 2013-05-21
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -23,12 +23,12 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Factory
 {
-    #region Using directives
+    
 
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Model.Format;
 
-    #endregion
+    
 
     /// <summary>
     ///     Returns a SchemaWriterEngine if it understands the SchemaFormat

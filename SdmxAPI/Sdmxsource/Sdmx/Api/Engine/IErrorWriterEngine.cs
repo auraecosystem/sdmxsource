@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IErrorWriterEngine.cs" company="EUROSTAT">
 //   Date Created : 2013-05-21
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -23,12 +23,12 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Engine
 {
-    #region Using directives
+    
 
     using System;
     using System.IO;
 
-    #endregion
+    
 
     /// <summary>
     ///     Writes Throw messages to the output stream, in the format defined by the implementation

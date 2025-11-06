@@ -23,14 +23,14 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
 {
-    #region Using directives
+    
 
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Reference;
 
-    #endregion
+    
 
     /// <summary>
     ///     The HierarchyMutableObject interface.

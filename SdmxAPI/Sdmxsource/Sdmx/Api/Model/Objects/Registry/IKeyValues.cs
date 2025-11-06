@@ -23,14 +23,14 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry
 {
-    #region Using directives
+    
 
     using System.Collections.Generic;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
-    #endregion
+    
 
     /// <summary>
     ///     Represents an SDMX IKeyValues as defined in a SDMX ContentConstraint

@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Header
 {
-    #region Using directives
+    
 
     using System;
     using System.Collections.Generic;
@@ -32,7 +32,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Header
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
-    #endregion
+    
 
     /// <summary>
     ///     A Header Contains any information to go at the beginning of an exchange message.

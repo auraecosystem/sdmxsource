@@ -24,11 +24,11 @@
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
     using System;
-    #region Using directives
+    
 
     using System.Collections.Generic;
 
-    #endregion
+    
 
     /// <summary>
     ///     Contains all the SDMX Text Types

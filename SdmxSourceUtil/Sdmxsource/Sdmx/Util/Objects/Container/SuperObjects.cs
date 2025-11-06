@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="SuperObjects.cs" company="EUROSTAT">
 //   Date Created : 2013-05-31
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
 {
-    #region Using directives
+    
 
     using System;
     using System.Collections.Generic;
@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Registry;
     using Org.Sdmxsource.Util.Extensions;
 
-    #endregion
+    
 
     /// <summary>
     ///     SuperObjects class

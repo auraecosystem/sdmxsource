@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 {
-    #region Using directives
+    
 
     using System;
     using System.Collections.Generic;
@@ -33,7 +33,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
 
-    #endregion
+    
 
     /// <summary>
     ///     StructureQueryMetadataCore class

@@ -23,11 +23,11 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Data
 {
-    #region Using directives
+    
 
     using System.Collections.Generic;
 
-    #endregion
+    
 
     /// <summary>
     ///     An Attributable artifact has the ability to contain attribute values

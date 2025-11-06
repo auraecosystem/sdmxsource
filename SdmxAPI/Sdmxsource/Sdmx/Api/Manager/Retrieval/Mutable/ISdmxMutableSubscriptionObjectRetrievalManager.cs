@@ -23,14 +23,14 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
 {
-    #region Using directives
+    
 
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
-    #endregion
+    
 
     /// <summary>
     ///     Manages the retrieval of SubscriptionMutableObjects

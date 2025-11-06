@@ -24,7 +24,7 @@
 
 namespace Org.Sdmxsource.Sdmx.Util.Sdmx
 {
-    #region Using directives
+    
 
     using System;
     using System.Collections.Generic;
@@ -41,7 +41,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.Util.Xml;
 
-    #endregion
+    
 
     /// <summary>
     ///     The <c>SDMX</c> message utility class

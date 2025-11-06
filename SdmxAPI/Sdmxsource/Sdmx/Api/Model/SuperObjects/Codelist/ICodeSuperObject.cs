@@ -23,12 +23,12 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist
 {
-    #region Using directives
+    
 
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
 
-    #endregion
+    
 
     /// <summary>
     ///     A code is a id/value pair object, the id is typically what data references where the values is typically

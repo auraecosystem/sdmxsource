@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
 {
-    #region Using directives
+    
 
     using System;
     using System.Collections.Generic;
@@ -31,7 +31,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
 
-    #endregion
+    
 
     /// <summary>
     ///     The complex structure query.

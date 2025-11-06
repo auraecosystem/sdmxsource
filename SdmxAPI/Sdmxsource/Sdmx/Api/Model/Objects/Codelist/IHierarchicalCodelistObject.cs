@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist
 {
-    #region Using directives
+    
 
     using System;
     using System.Collections.Generic;
@@ -31,7 +31,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
-    #endregion
+    
 
     /// <summary>
     ///     Represents an SDMX IHierarchical Code List

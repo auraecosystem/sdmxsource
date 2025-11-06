@@ -23,11 +23,11 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    #region Using directives
+    
 
     using System.Collections.Generic;
 
-    #endregion
+    
 
     /// <summary>
     ///     Contains an enumerated list of the SDMX standard error codes, along with an english representation of the error

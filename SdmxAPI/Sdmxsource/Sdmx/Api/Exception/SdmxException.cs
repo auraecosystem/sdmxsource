@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Exception
 {
-    #region Using Directives
+    
 
     using System;
     using System.Globalization;
@@ -33,7 +33,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Util;
 
-    #endregion
+    
 
     /// <summary>
     ///     Abstract class to be sub-classed by all custom Exceptions in the system.

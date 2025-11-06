@@ -23,11 +23,11 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Builder
 {
-    #region Using directives
+    
 
     using Org.Sdmxsource.Sdmx.Api.Exception;
 
-    #endregion
+    
 
     /// <summary>
     ///     Any Classes implementing this interface are capable of building an object of one type <typeparamref name="TK" />

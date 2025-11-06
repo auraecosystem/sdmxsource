@@ -23,11 +23,11 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
 {
-    #region Using directives
+    
 
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
-    #endregion
+    
 
     /// <summary>
     ///     The CrossSectionalMeasure interface.

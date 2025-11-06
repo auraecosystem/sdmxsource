@@ -93,7 +93,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         private readonly IList<string> _measureDimensions = new List<string>();
 
         #endregion
-
+        
         #region Constructors and Destructors
 
         /// <summary>

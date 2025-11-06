@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IDataParseManager.cs" company="EUROSTAT">
 //   Date Created : 2013-05-21
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.DataParser.Manager
 {
-    #region Using directives
+    
 
     using System.Collections.Generic;
     using System.IO;
@@ -33,7 +33,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Util;
 
-    #endregion
+    
 
     /// <summary>
     ///     The data Manager is responsible for transforming data to adhere to one SMDX schema type to another.

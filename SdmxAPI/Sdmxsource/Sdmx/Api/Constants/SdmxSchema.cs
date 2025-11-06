@@ -23,11 +23,11 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    #region Using directives
+    
 
     using System.Collections.Generic;
 
-    #endregion
+    
 
     /// <summary>
     ///     Defines the different versions of the SDMX-ML schema + EDI / Delimited

@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry
 {
-    #region Using directives
+    
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
@@ -31,7 +31,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
-    #endregion
+    
 
     /// <summary>
     ///     The RegistrationObject interface.

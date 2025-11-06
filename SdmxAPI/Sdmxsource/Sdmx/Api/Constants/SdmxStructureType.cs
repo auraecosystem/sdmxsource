@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    #region Using directives
+    
 
     using System;
     using System.Collections.Generic;
@@ -45,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Valuelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Refmetadata;
 
-    #endregion
+    
 
     /// <summary>
     ///     The sdmx structure enumeration type.

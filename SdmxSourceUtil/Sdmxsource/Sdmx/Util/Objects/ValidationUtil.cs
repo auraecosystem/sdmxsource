@@ -24,7 +24,7 @@
 namespace Org.Sdmxsource.Sdmx.Util.Objects
 {
     using System;
-    #region Using directives
+    
 
     using System.Collections.Generic;
     using System.Text.RegularExpressions;
@@ -33,7 +33,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
-    #endregion
+    
 
     /// <summary>
     ///     The validation util.

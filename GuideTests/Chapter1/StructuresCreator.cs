@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="StructuresCreator.cs" company="EUROSTAT">
 //   Date Created : 2014-04-28
 //   Copyright (c) 2012, 2016 by the European Union. 

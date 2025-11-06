@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Metadata
 {
-    #region Using directives
+    
 
     using System.Collections.Generic;
 
@@ -33,7 +33,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Metadata
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
 
-    #endregion
+    
 
     /// <summary>
     ///     The ReportedAttributeBase interface.

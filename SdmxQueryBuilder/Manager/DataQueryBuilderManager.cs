@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="DataQueryBuilderManager.cs" company="EUROSTAT">
 //   Date Created : 2013-05-27
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -24,7 +24,7 @@
 
 namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
 {
-    #region Using Directives
+    
 
     using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Manager.Query;
@@ -34,7 +34,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
     using Org.Sdmxsource.Sdmx.Structureparser.Model;
     using Org.Sdmxsource.Util;
 
-    #endregion
+    
 
     /// <summary>
     ///     DataQueryBuilderManager class

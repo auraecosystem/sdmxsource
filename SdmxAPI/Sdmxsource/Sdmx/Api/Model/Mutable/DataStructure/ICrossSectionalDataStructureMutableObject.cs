@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure
 {
-    #region Using directives
+    
 
     using System.Collections.Generic;
 
@@ -31,7 +31,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Util;
 
-    #endregion
+    
 
     /// <summary>
     ///     The CrossSectionalDataStructureMutableObject interface.

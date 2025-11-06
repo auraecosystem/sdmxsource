@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.XmlHelper
 {
-    #region Using directives
+    
 
     using System;
     using System.Collections.Generic;
@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.XmlHelper
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Util;
 
-    #endregion
+    
 
     /// <summary>
     ///     The xml parser.

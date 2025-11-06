@@ -23,14 +23,14 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Webservice
 {
-    #region Using directives
+    
 
     using System;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
 
-    #endregion
+    
 
     /// <summary>
     ///     The REST Structure Query Manager is responsible for sending a REST query message to a REST Uri

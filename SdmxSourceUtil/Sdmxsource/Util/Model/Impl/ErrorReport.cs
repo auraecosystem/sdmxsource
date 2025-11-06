@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Util.Model.Impl
 {
-    #region Using directives
+    
 
     using System;
     using System.Collections.Generic;
@@ -31,7 +31,7 @@ namespace Org.Sdmxsource.Util.Model.Impl
     using System.Text.RegularExpressions;
     using System.Web;
 
-    #endregion
+    
 
     /// <summary>
     ///     The error report.

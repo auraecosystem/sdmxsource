@@ -23,14 +23,14 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme
 {
-    #region Using directives
+    
 
     using System;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
-    #endregion
+    
 
     /// <summary>
     ///     Represents an SDMX Reporting Taxonomy

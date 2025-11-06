@@ -23,11 +23,11 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference
 {
-    #region Using directives
+    
 
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Reference;
 
-    #endregion
+    
 
     /// <summary>
     ///     The DataAndMetadataSetReference interface.

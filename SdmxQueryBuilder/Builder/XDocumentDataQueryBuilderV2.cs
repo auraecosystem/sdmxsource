@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="XDocumentDataQueryBuilderV2.cs" company="EUROSTAT">
 //   Date Created : 2013-04-02
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
 {
-    #region Using Directives
+    
 
     using System;
     using System.Collections.Generic;
@@ -38,7 +38,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
 
     using QueryMessageType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message.QueryMessageType;
 
-    #endregion
+    
 
     /// <summary>
     ///     The data query builder.

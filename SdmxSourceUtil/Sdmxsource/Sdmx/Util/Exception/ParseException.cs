@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Util.Exception
 {
-    #region Using directives
+    
 
     using System;
     using System.Runtime.Serialization;
@@ -31,7 +31,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
 
-    #endregion
+    
 
     /// <summary>
     ///     The parse innerException.

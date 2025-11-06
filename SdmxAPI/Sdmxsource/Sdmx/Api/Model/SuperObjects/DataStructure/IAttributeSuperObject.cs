@@ -23,13 +23,13 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure
 {
-    #region Using directives
+    
 
     using System.Collections.Generic;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
 
-    #endregion
+    
 
     /// <summary>
     ///     An Attribute is a item of information used to add additional metadata to a key or observation or

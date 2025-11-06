@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="TextSearch.cs" company="EUROSTAT">
 //   Date Created : 2013-02-20
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -23,14 +23,14 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    #region Using directives
+    
 
     using System;
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Exception;
 
-    #endregion
+    
 
     /// <summary>
     ///     TODO: Update summary.

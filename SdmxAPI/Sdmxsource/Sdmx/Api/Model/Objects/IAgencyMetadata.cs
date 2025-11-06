@@ -23,11 +23,11 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
 {
-    #region Using directives
+    
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
 
-    #endregion
+    
 
     /// <summary>
     ///     The AgencyMetadata interface.

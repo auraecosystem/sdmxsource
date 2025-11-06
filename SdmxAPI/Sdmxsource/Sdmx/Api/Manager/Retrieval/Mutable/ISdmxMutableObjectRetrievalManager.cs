@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
 {
-    #region Using directives
+    
 
     using System.Collections.Generic;
 
@@ -39,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
 
-    #endregion
+    
 
     /// <summary>
     ///     Manages the retrieval of MaintainableMutableObject structures

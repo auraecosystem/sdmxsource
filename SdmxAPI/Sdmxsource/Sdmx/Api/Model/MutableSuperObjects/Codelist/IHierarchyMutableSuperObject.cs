@@ -23,14 +23,14 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Codelist
 {
-    #region Using directives
+    
 
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
 
-    #endregion
+    
 
     /// <summary>
     ///     The HierarchyMutableObjectBase interface.

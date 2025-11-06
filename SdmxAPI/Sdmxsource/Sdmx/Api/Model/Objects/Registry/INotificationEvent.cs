@@ -23,13 +23,13 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry
 {
-    #region Using directives
+    
 
     using System;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
 
-    #endregion
+    
 
     /// <summary>
     ///     Defines a notification event sent out from a registry.  The notification contains reference to the

@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="DataParseMetadata.cs" company="EUROSTAT">
 //   Date Created : 2013-05-21
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.DataParser.Model
 {
-    #region Using directives
+    
 
     using System.IO;
 
@@ -31,7 +31,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Model
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Util;
 
-    #endregion
+    
 
     /// <summary>
     ///     Contains information required for data parsing.

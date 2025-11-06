@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="SdmxReferenceException.cs" company="EUROSTAT">
 //   Date Created : 2013-05-10
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Exception
 {
-    #region Using directives
+    
 
     using System;
     using System.Runtime.Serialization;
@@ -31,7 +31,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
-    #endregion
+    
 
     /// <summary>
     ///     A reference exception is thrown when a cross referenced structure can not be resolved

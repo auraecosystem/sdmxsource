@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure
 {
-    #region Using directives
+    
 
     using System;
     using System.Collections.Generic;
@@ -31,7 +31,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
-    #endregion
+    
 
     /// <summary>
     ///     The MetadataStructureDefinitionObject interface.

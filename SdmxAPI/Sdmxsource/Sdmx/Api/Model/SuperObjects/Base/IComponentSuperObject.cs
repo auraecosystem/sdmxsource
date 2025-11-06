@@ -23,13 +23,13 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base
 {
-    #region Using directives
+    
 
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme;
 
-    #endregion
+    
 
     /// <summary>
     ///     A component is something that can be conceptualized and where the values of the component

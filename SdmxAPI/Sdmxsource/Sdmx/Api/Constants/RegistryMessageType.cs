@@ -23,12 +23,12 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    #region Using directives
+    
 
     using System;
     using System.Collections.Generic;
 
-    #endregion
+    
 
     /// <summary>
     ///     Contains a list of all the Registry Message Types as found under the RegistryInterfaceDocument XML node

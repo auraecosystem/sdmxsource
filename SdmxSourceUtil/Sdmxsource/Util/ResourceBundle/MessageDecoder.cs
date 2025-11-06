@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Util.ResourceBundle
 {
-    #region Using directives
+    
 
     using System;
     using System.Collections.Generic;
@@ -36,7 +36,7 @@ namespace Org.Sdmxsource.Util.ResourceBundle
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Util;
 
-    #endregion
+    
 
     /// <summary>
     ///     MessageDecoder class

@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry
 {
-    #region Using directives
+    
 
     using System.Collections.Generic;
 
@@ -31,7 +31,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
 
-    #endregion
+    
 
     /// <summary>
     ///     The ConstrainedDataKeyMutableObject interface.

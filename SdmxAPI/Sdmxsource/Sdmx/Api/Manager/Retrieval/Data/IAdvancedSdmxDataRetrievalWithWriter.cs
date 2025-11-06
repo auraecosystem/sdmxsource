@@ -26,12 +26,12 @@ using System.Threading.Tasks;
 
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Data
 {
-    #region Using directives
+    
 
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex;
 
-    #endregion
+    
 
     /// <summary>
     ///     The AdvancedSdmxDataRetrievalWithWriter is capable of executing ComplexDataQuery and writing the

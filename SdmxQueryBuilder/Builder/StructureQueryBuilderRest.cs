@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
 {
-    #region Using Directives
+    
 
     using System;
 
@@ -33,7 +33,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
     using Org.Sdmxsource.Sdmx.Util.Extension;
 
-    #endregion
+    
 
     /// <summary>
     ///     StructureQueryBuilderRest class

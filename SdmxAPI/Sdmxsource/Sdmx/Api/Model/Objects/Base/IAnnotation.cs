@@ -23,12 +23,12 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
 {
-    #region Using directives
+    
 
     using System;
     using System.Collections.Generic;
 
-    #endregion
+    
 
     /// <summary>
     ///     Contains annotation information

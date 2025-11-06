@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure
 {
-    #region Using directives
+    
 
     using System;
 
@@ -31,7 +31,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
-    #endregion
+    
 
     /// <summary>
     ///     The DataflowMutableObject interface.

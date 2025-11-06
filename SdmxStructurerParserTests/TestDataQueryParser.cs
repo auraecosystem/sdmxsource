@@ -558,6 +558,6 @@ namespace SdmxStructureParserTests
             ISdmxObjectRetrievalManager retrievalManager = new InMemoryRetrievalManager(objects);
             return retrievalManager;
         }
-
+        
     }
 }

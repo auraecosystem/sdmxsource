@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
 {
-    #region Using directives
+    
 
     using System.Collections.Generic;
 
@@ -31,7 +31,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
-    #endregion
+    
 
     /// <summary>
     ///     Retrieves Identifiable structures from ICrossReference

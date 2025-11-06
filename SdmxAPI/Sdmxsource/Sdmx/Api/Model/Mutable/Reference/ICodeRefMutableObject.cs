@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Reference
 {
-    #region Using directives
+    
 
     using System;
     using System.Collections.Generic;
@@ -31,7 +31,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Reference
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
-    #endregion
+    
 
     /// <summary>
     ///     The CodeRefMutableObject interface.

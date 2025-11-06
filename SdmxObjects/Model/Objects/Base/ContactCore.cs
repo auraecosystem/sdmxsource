@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ContactCore.cs" company="EUROSTAT">
 //   Date Created : 2013-03-11
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
-    #region Using directives
+    
 
     using System;
     using System.Collections.Generic;
@@ -38,7 +38,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
     using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.TextType;
 
-    #endregion
+    
 
     /// <summary>
     ///     The SDMX Object core class

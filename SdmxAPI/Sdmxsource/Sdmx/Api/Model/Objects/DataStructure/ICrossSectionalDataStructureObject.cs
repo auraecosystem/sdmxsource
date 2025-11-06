@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
 {
-    #region Using directives
+    
 
     using System.Collections.Generic;
 
@@ -32,7 +32,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
-    #endregion
+    
 
     /// <summary>
     ///     A Cross Sectional Data Structure extends DataStructure by adding cross sectional information as it was modeled in

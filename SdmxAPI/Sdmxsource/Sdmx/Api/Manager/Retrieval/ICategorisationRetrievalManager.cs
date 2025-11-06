@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
 {
-    #region Using directives
+    
 
     using System.Collections.Generic;
 
@@ -32,7 +32,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.CategoryScheme;
 
-    #endregion
+    
 
     /// <summary>
     ///     Responsible for retrieving categorisations for particular structures

@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
 {
-    #region Using Directives
+    
 
     using System;
     using System.Collections.Generic;
@@ -37,7 +37,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Util.Date;
 
-    #endregion
+    
 
     /// <summary>
     /// SDMX REST v1.x data query builder

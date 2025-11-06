@@ -23,11 +23,11 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
 {
-    #region Using directives
+    
 
     using System;
 
-    #endregion
+    
 
     /// <summary>
     ///     The artefact Uri contains the url to resolve the artefact, and a boolean defining if it is a service Uri or a

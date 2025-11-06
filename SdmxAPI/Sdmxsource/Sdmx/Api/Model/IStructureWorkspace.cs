@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model
 {
-    #region Using directives
+    
 
     using System.IO;
 
@@ -35,7 +35,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
     using Org.Sdmxsource.Sdmx.Api.Util;
 
-    #endregion
+    
 
     /// <summary>
     ///     The structure workspace is built from an input source of SdmxObjects, the workspace provides means to retrieve the

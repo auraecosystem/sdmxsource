@@ -23,12 +23,12 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base
 {
-    #region Using directives
+    
 
     using System.Collections.Generic;
     using System.Globalization;
 
-    #endregion
+    
 
     /// <summary>
     ///     The NameableObjectBase interface.

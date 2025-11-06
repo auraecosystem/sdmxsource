@@ -23,11 +23,11 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Persist
 {
-    #region Using directives
+    
 
     using Org.Sdmxsource.Sdmx.Api.Engine;
 
-    #endregion
+    
 
     /// <summary>
     ///     Manages the persistence of data obtained from a DataReaderEngine

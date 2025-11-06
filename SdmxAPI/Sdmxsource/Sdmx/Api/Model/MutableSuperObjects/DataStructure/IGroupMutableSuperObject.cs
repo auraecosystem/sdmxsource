@@ -23,11 +23,11 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.DataStructure
 {
-    #region Using directives
+    
 
     using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
 
-    #endregion
+    
 
     /// <summary>
     ///     A group is a subset of the dimensionality of the full key.  It is purely to attach attributes.

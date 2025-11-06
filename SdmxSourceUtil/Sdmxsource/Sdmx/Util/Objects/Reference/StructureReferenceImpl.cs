@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
 {
-    #region Using directives
+    
 
     using System;
     using System.Collections.Generic;
@@ -37,7 +37,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Util;
 
-    #endregion
+    
 
     /// <summary>
     ///     This bean guarantees that agencyId, MaintainableId and Version will always be non null.

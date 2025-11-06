@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
 {
-    #region Using directives
+    
 
     using System;
     using System.Collections.Generic;
@@ -33,7 +33,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
-    #endregion
+    
 
     /// <summary>
     ///     A Data Structure also known as a Data Structure Definition (DSD) or KeyFamily describes the dimensionality

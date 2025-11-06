@@ -23,14 +23,14 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Exception
 {
-    #region Using Directives
+    
 
     using System;
     using System.Runtime.Serialization;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
 
-    #endregion
+    
 
     /// <summary>
     ///     Access exception is a specialized form of SdmxException which

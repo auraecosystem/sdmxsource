@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Util
 {
-    #region Using directives
+    
 
     using System;
     using System.Collections.Generic;
@@ -35,7 +35,7 @@ namespace Org.Sdmxsource.Util
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
-    #endregion
+    
 
     /// <summary>
     ///     Utility class providing helper methods to determine if a String is a valid version1.

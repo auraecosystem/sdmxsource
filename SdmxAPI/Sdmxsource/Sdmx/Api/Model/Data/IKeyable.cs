@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Data
 {
-    #region Using directives
+    
 
     using System;
     using System.Collections.Generic;
@@ -32,7 +32,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 
-    #endregion
+    
 
     /// <summary>
     ///     A Keyable is a dataset item that is represented by a Key.  The only two items are SeriesKey and GroupKey, and this

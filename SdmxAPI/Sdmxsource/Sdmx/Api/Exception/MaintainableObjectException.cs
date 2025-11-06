@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Exception
 {
-    #region Using directives
+    
 
     using System;
     using System.Globalization;
@@ -33,7 +33,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
-    #endregion
+    
 
     /// <summary>
     ///     The maintainable Object exception.

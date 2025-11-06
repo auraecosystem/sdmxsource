@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
 {
-    #region Using directives
+    
 
     using System;
     using System.Collections.Generic;
@@ -43,7 +43,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 
-    #endregion
+    
 
     /// <summary>
     ///     The mutable objects impl.

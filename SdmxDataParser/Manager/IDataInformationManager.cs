@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IDataInformationManager.cs" company="EUROSTAT">
 //   Date Created : 2013-05-21
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.DataParser.Manager
 {
-    #region Using directives
+    
 
     using System.Collections.Generic;
 
@@ -33,7 +33,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.DataParser.Model;
 
-    #endregion
+    
 
     /// <summary>
     ///     The purpose of the data information manager is to get metadata off the dataset.

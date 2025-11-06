@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Util.Exception
 {
-    #region Using directives
+    
 
     using System;
     using System.Collections.Generic;
@@ -32,7 +32,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
 
     using Org.Sdmxsource.Sdmx.Api.Exception;
 
-    #endregion
+    
 
     /// <summary>
     ///     The schema validation exception.

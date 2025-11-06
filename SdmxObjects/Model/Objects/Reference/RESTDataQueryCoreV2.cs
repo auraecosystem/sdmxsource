@@ -22,7 +22,7 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-#region Using directives
+
 
 using System;
 using System.Collections.Generic;
@@ -41,7 +41,7 @@ using Org.Sdmxsource.Util;
 
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 {
-    #endregion
+    
 
     /// <summary>
     /// The rest data query for SDMX REST 2.0

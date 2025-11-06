@@ -24,12 +24,12 @@
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist
 {
     using System.Collections.Generic;
-    #region Using directives
+    
 
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 
-    #endregion
+    
 
     /// <summary>
     ///     The CodeMutableObject interface.

@@ -23,12 +23,12 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Data
 {
-    #region Using directives
+    
 
     using System;
     using System.Collections.Generic;
 
-    #endregion
+    
 
     /// <summary>
     ///     A Dimensions point ties a code and concept together to represent an identifier

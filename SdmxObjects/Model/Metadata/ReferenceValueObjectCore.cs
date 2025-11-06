@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
 {
-    #region Using directives
+    
 
     using System;
     using System.Collections.Generic;
@@ -42,7 +42,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
 
     using TargetType = Org.Sdmxsource.Sdmx.Api.Constants.TargetType;
 
-    #endregion
+    
 
     /// <summary>
     ///     The reference value object core.

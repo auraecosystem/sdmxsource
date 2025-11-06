@@ -23,11 +23,11 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    #region Using directives
+    
 
     using System;
 
-    #endregion
+    
 
     /// <summary>
     ///     Containing all the general exception codes used.

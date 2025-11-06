@@ -23,13 +23,13 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model
 {
-    #region Using directives
+    
 
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Exception;
 
-    #endregion
+    
 
     /// <summary>
     ///     The SdmxReader is a technology independent definition of a reader for SDMX-ML files

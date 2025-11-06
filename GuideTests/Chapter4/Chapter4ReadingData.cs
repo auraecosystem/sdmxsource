@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="Chapter4ReadingData.cs" company="EUROSTAT">
 //   Date Created : 2014-07-31
 //   Copyright (c) 2012, 2016 by the European Union. 

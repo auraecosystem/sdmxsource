@@ -23,11 +23,11 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Util
 {
-    #region Using directives
+    
 
     using System.Globalization;
 
-    #endregion
+    
 
     /// <summary>
     ///     Used to resolve message codes to text strings based in the given locale

@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry
 {
-    #region Using directives
+    
 
     using System;
 
@@ -32,7 +32,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
 
-    #endregion
+    
 
     /// <summary>
     ///     The RegistrationMutableObject interface.

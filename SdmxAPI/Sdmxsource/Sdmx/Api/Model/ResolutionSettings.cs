@@ -23,11 +23,11 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model
 {
-    #region Using directives
+    
 
     using System;
 
-    #endregion
+    
 
     /// <summary>
     ///     Contains all the settings for parsing structures.

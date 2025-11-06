@@ -23,11 +23,11 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry
 {
-    #region Using directives
+    
 
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
 
-    #endregion
+    
 
     /// <summary>
     ///     The ReleaseCalendarMutableObject interface.

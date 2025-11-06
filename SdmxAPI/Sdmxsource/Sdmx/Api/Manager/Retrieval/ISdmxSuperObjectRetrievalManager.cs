@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
 {
-    #region Using directives
+    
 
     using System.Collections.Generic;
 
@@ -34,7 +34,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Registry;
 
-    #endregion
+    
 
     /// <summary>
     ///     Manages the retrieval of structures and returns the responses as SDMX SuperObjects

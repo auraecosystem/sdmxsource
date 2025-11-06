@@ -26,7 +26,7 @@ using System.Linq;
 
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 {
-    #region Using directives
+    
 
     using System;
     using System.Collections.Generic;
@@ -38,7 +38,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
 
-    #endregion
+    
 
     /// <summary>
     ///     The rest structure query core.

@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure
 {
-    #region Using directives
+    
 
     using System;
     using System.Collections.Generic;
@@ -34,7 +34,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme;
 
-    #endregion
+    
 
     /// <summary>
     ///     A DataStructure identifies the dimensionality of a dataset in terms of the codelists and concepts used.  It also

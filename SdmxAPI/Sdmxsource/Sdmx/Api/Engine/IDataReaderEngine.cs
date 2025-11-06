@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Engine
 {
-    #region Using directives
+    
 
     using System;
     using System.Collections.Generic;
@@ -35,7 +35,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
 
-    #endregion
+    
 
     /// <summary>
     ///     The DataReaderEngine engine is capable of reading Data Sets in an iterative way.

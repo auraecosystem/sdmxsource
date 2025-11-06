@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
 {
-    #region Using directives
+    
 
     using System;
     using System.Collections.Generic;
@@ -51,7 +51,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
     using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Extensions;
 
-    #endregion
+    
 
     /// <summary>
     ///     The sdmx objects impl.

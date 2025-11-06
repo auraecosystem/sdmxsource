@@ -23,13 +23,13 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
 {
-    #region Using directives
+    
 
     using System.Collections.Generic;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
 
-    #endregion
+    
 
     /// <summary>
     ///     The TextFormatMutableObject interface.

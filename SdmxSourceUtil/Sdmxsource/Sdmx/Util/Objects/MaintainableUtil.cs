@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Util.Objects
 {
-    #region Using directives
+    
 
     using System;
     using System.Collections;
@@ -33,7 +33,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Util;
 
-    #endregion
+    
 
     /// <summary>
     ///     This class provides utility methods that can be performed on a IMaintainableObject

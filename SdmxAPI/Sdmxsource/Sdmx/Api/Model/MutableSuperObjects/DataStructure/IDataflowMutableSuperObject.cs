@@ -23,11 +23,11 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.DataStructure
 {
-    #region Using directives
+    
 
     using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
 
-    #endregion
+    
 
     /// <summary>
     ///     The DataflowMutableObjectBase interface.

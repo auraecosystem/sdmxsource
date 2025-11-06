@@ -1,4 +1,4 @@
-﻿namespace XObjectsGenerator
+namespace XObjectsGenerator
 {
     using S = global::System;
     using IO = global::System.IO;

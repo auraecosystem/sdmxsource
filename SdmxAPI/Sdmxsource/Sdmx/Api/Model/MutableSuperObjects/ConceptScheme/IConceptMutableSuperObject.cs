@@ -23,11 +23,11 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.ConceptScheme
 {
-    #region Using directives
+    
 
     using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
 
-    #endregion
+    
 
     /// <summary>
     ///     The ConceptMutableObjectBase interface.

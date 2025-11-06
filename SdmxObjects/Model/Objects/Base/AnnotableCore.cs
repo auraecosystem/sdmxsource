@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
-    #region Using directives
+    
 
     using System;
     using System.Collections.Generic;
@@ -36,7 +36,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
     using AnnotationsType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.AnnotationsType;
 
-    #endregion
+    
 
     /// <summary>
     ///     The annotable core.

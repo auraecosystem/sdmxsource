@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Metadata
 {
-    #region Using directives
+    
 
     using System.Collections.Generic;
 
@@ -32,7 +32,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Metadata
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
-    #endregion
+    
 
     /// <summary>
     ///     The MetadataReport interface.

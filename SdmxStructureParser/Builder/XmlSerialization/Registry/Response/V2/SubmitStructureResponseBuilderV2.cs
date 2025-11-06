@@ -703,7 +703,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             }
         }
 
-        ////#endregion
+        ////
         ////}
         ////{
         ////private SubmitStructureResponseBuilderV2()

@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="DataQueryFactory.cs" company="EUROSTAT">
 //   Date Created : 2013-05-27
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -24,7 +24,7 @@
 
 namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
 {
-    #region Using Directives
+    
 
     using System.Xml.Linq;
 
@@ -38,7 +38,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2;
     using Org.Sdmxsource.Sdmx.Structureparser.Model;
 
-    #endregion
+    
 
     /// <summary>
     ///     The data query factory implementation.

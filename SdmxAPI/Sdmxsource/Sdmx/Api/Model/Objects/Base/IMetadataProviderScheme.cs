@@ -23,11 +23,11 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
 {
-    #region Using directives
+    
 
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
 
-    #endregion
+    
 
     /// <summary>
     ///     Represents an SDMX 3.0.0 Metadata Provider Scheme

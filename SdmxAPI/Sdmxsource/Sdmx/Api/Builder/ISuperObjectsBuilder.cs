@@ -23,14 +23,14 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Builder
 {
-    #region Using directives
+    
 
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
 
-    #endregion
+    
 
     /// <summary>
     ///     Builds a Super Objects container from the contents of the SdmxObjects container.

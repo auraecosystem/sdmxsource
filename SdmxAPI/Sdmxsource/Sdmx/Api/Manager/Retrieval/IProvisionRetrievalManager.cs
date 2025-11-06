@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
 {
-    #region Using directives
+    
 
     using System.Collections.Generic;
 
@@ -32,7 +32,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
 
-    #endregion
+    
 
     /// <summary>
     ///     Manages the retrieval of provision agreements using simple reference of structures that directly reference a

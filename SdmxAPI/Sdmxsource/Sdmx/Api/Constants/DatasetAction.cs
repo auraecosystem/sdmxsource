@@ -23,13 +23,13 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    #region Using directives
+    
 
     using System;
     using System.Collections.Generic;
     using System.Text;
 
-    #endregion
+    
 
     /// <summary>
     ///     Defines all the actions that are available in the header of a SDMX message

@@ -23,11 +23,11 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Persist.Mutable
 {
-    #region Using directives
+    
 
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
 
-    #endregion
+    
 
     /// <summary>
     ///     Manages the persistence of provisions - this interface deals with mutable Objects, so extra validation is performed

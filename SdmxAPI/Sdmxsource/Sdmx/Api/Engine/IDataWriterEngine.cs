@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Engine
 {
-    #region Using directives
+    
 
     using System;
 
@@ -34,7 +34,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 
-    #endregion
+    
 
     /// <summary>
     ///     A DataWriterEngine has the ability to write data to a given location in a given format based on the calls to the

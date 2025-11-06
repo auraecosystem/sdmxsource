@@ -24,13 +24,13 @@
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist
 {
     using System;
-    #region Using directives
+    
 
     using System.Collections.Generic;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
-    #endregion
+    
 
     /// <summary>
     ///     Geographic codelist - each code provides a geo feature set, 

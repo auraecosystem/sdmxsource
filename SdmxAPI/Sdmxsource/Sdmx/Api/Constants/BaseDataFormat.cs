@@ -23,12 +23,12 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    #region Using directives
+    
 
     using System;
     using System.Collections.Generic;
 
-    #endregion
+    
 
     /// <summary>
     ///     Contains the Data Formats, such as Generic and Compact - without specifying any SDMX schema version

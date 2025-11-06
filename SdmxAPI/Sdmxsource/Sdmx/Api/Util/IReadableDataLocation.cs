@@ -23,12 +23,12 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Util
 {
-    #region Using directives
+    
 
     using System;
     using System.IO;
 
-    #endregion
+    
 
     /// <summary>
     ///     ReadableDataLocation is capable of reading and re-reading the same source of data many times

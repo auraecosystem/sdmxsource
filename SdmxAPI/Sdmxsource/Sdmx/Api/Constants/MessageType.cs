@@ -23,12 +23,12 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    #region Using directives
+    
 
     using System;
     using System.Collections.Generic;
 
-    #endregion
+    
 
     /// <summary>
     ///     Contains a list of the types of SDMX document that can be processed

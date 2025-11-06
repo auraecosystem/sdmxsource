@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 {
-    #region Using directives
+    
 
     using System.Collections.Generic;
 
@@ -32,7 +32,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Util.Attributes;
 
-    #endregion
+    
 
     /// <summary>
     ///     The organisation mutable object

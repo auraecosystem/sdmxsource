@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
 {
-    #region Using directives
+    
 
     using System.Collections.Generic;
 
@@ -33,7 +33,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
-    #endregion
+    
 
     /// <summary>
     ///     Base interface for both standard and complex data queries

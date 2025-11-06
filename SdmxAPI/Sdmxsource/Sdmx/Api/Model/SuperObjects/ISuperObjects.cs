@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects
 {
-    #region Using directives
+    
 
     using System.Collections.Generic;
 
@@ -35,7 +35,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Process;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Registry;
 
-    #endregion
+    
 
     /// <summary>
     ///     SuperObjects is a container for objects of type <b>SuperObjects</b>

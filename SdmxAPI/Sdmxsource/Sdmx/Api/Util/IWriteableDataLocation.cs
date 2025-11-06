@@ -23,11 +23,11 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Util
 {
-    #region Using directives
+    
 
     using System.IO;
 
-    #endregion
+    
 
     /// <summary>
     ///     A WriteableDataLocation extends the capability of being able to read data by giving access to the OutputStream

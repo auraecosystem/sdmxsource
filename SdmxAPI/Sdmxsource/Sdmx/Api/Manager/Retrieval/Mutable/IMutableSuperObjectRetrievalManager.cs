@@ -23,12 +23,12 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
 {
-    #region Using directives
+    
 
     using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
-    #endregion
+    
 
     /// <summary>
     ///     This interface is responsible for providing methods to Retrieve Mutable variants of the SuperObjects

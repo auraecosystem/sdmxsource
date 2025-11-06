@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable
 {
-    #region Using directives
+    
 
     using System.Collections.Generic;
 
@@ -41,7 +41,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 
-    #endregion
+    
 
     /// <summary>
     ///     MutableObjects is a container for MaintainableMutableObjects

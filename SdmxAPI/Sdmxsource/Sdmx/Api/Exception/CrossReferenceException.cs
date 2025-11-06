@@ -23,7 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Exception
 {
-    #region Using Directives
+    
 
     using System;
     using System.Runtime.Serialization;
@@ -32,7 +32,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
-    #endregion
+    
 
     /// <summary>
     ///     Creates a reference exception from a cross reference that could not be resolved in the system

@@ -23,12 +23,12 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    #region Using directives
+    
 
     using System.Collections.Generic;
     using System.Text;
 
-    #endregion
+    
 
     /// <summary>
     ///     Enumerated list of all the different data formats that SDMX supports.
