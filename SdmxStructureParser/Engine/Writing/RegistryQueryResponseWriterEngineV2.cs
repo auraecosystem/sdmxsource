@@ -22,19 +22,19 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.IO;
+using System.Xml;
+using System.Xml.Linq;
+
+using log4net;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V2;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
-    using System;
-    using System.IO;
-    using System.Xml;
-    using System.Xml.Linq;
-
-    using log4net;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V2;
-
     /// <summary>
     ///     The registry query response writing engine v 2.
     /// </summary>

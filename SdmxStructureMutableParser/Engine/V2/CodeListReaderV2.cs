@@ -21,19 +21,19 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Estat.Sri.SdmxParseBase.Helper;
+using Estat.Sri.SdmxParseBase.Model;
+using Estat.Sri.SdmxXmlConstants;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
+
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 {
-    using System;
-
-    using Estat.Sri.SdmxParseBase.Helper;
-    using Estat.Sri.SdmxParseBase.Model;
-    using Estat.Sri.SdmxXmlConstants;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
-
     /// <summary>
     ///     The code list reader for SDMX v2.0
     /// </summary>

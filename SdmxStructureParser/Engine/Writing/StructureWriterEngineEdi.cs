@@ -21,17 +21,17 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.IO;
+
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.EdiParser.Manager;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
-    using System;
-    using System.IO;
-
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.EdiParser.Manager;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-
     /// <summary>
     ///     Not implemented.
     /// </summary>

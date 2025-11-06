@@ -21,21 +21,21 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Threading;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util.Io;
+using TextType = Org.Sdmxsource.Sdmx.Api.Constants.TextType;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Threading;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Io;
-    using TextType = Org.Sdmxsource.Sdmx.Api.Constants.TextType;
-
     /// <summary>
     ///     The text type util.
     /// </summary>

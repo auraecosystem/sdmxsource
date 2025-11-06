@@ -21,17 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ConceptScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme
 {
-    
-
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
-    
-
     /// <summary>
     ///     Represents an SDMX Concept Scheme
     /// </summary>

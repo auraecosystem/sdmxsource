@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="MemoryReadableLocation.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,12 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.IO;
+using System.Net;
+
 namespace Org.Sdmxsource.Util.Io
 {
-    using System;
-    using System.IO;
-    using System.Net;
-
     /// <summary>
     ///     Memory based buffer
     /// </summary>

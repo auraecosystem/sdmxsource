@@ -21,21 +21,21 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using log4net;
+
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
+using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+using Org.Sdmxsource.Util.Io;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 {
-    using System;
-
-    using log4net;
-
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
-    using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-    using Org.Sdmxsource.Util.Io;
-
     /// <summary>
     ///     Super Objects Builder
     /// </summary>

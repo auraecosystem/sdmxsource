@@ -1,31 +1,30 @@
 using Org.Sdmxsource.Sdmx.Util.Date;
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Text.RegularExpressions;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+using Org.Sdmxsource.Sdmx.DataParser.Engine.Reader;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+
+using CsvHelper;
+using CsvHelper.Configuration;
 
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Globalization;
-    using System.IO;
-    using System.Linq;
-    using System.Text.RegularExpressions;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
-    using Org.Sdmxsource.Sdmx.DataParser.Engine.Reader;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-
-    using CsvHelper;
-    using CsvHelper.Configuration;
-
     /// <summary>
     /// This class is responsible for writing SDMX-CSV 2.0 data messages.
     /// </summary>

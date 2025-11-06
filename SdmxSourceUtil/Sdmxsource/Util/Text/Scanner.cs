@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="Scanner.cs" company="EUROSTAT">
 //   Date Created : 2014-07-28
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,14 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Text;
+using System.Text.RegularExpressions;
+
 namespace Org.Sdmxsource.Util.Text
 {
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Text;
-    using System.Text.RegularExpressions;
-
     /// <summary>
     ///     The scanner.
     /// </summary>

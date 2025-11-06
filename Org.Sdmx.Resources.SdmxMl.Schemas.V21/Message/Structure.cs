@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="Structure.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,14 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Xml;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+
+using Xml.Schema.Linq;
+
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
 {
-    using System.Xml;
-
-    using V21.Structure;
-
-    using Xml.Schema.Linq;
-
     /// <summary>
     ///     The structure.
     /// </summary>

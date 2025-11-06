@@ -21,21 +21,21 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Xml;
+
+using Estat.Sri.SdmxParseBase.Model;
+using Estat.Sri.SdmxXmlConstants;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Reference;
+
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Xml;
-
-    using Estat.Sri.SdmxParseBase.Model;
-    using Estat.Sri.SdmxXmlConstants;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Reference;
-
     /// <summary>
     ///     The hierarchical code list writer v 2.
     /// </summary>

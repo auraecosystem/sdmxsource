@@ -21,36 +21,36 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Xml;
+
+using Estat.Sri.SdmxXmlConstants;
+using Estat.Sri.SdmxXmlConstants.Builder;
+
+using log4net;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.DataParser.Manager;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+using Org.Sdmxsource.Sdmx.Util.Date;
+using Org.Sdmxsource.Util.Io;
+
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 {
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Linq;
-    using System.Xml;
-
-    using Estat.Sri.SdmxXmlConstants;
-    using Estat.Sri.SdmxXmlConstants.Builder;
-
-    using log4net;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.DataParser.Manager;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
-    using Org.Sdmxsource.Sdmx.Util.Date;
-    using Org.Sdmxsource.Util.Io;
-
     /// <summary>
     ///     Data reader of data in Cross Sectional format.
     /// </summary>

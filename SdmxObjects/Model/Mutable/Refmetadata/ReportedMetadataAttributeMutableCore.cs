@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Refmetadata;
+using Org.Sdmxsource.Sdmx.Api.Model.Refmetadata;
+using Org.Sdmxsource.Sdmx.Sdmxobjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Refmetadata
 {
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Refmetadata;
-    using Org.Sdmxsource.Sdmx.Api.Model.Refmetadata;
-    using Org.Sdmxsource.Sdmx.Sdmxobjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-
     public class ReportedMetadataAttributeMutableCore : IdentifiableMutableCore, IReportedMetadataAttributeMutableObject
     {
 

@@ -21,18 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure
 {
-    
-
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-
-    
-
     /// <summary>
     ///     The DataflowMutableObject interface.
     /// </summary>

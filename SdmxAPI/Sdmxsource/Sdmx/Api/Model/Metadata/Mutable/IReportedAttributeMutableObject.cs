@@ -21,17 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Metadata.Mutable
 {
-    
-
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
-    
-
     /// <summary>
     ///     The ReportedAttributeMutableObject interface.
     /// </summary>

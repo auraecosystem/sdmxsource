@@ -22,13 +22,13 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Io.Sdmx.Core.Sdmx.Api.Engine.Structure;
+using SdmxCoreTests.TestInstances;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using NUnit.Framework;
+
 namespace SdmxCoreTests.Format.Json.Engine.Structure.Writer.Generic
 {
-    using Io.Sdmx.Core.Sdmx.Api.Engine.Structure;
-    using SdmxCoreTests.TestInstances;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using NUnit.Framework;
-
     public abstract class AbstractTestWritingCategorisation : AbstractWriterTests
     {
         public AbstractTestWritingCategorisation(string format, IStructureWriterEngine writer) : base(SdmxStructureEnumType.Categorisation, format, writer)

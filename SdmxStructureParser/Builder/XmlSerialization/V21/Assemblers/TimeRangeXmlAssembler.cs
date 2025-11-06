@@ -21,14 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers
 {
-    using System;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
     /// <summary>
     ///     The time range xml assembler.
     /// </summary>

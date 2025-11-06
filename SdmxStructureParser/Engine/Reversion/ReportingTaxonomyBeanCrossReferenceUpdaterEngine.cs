@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Util.Extensions;
-
     /// <summary>
     /// The Reporting Taxonomy CrossReference Updater Engine.
     /// </summary>

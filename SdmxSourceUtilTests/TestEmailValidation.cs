@@ -21,12 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using NUnit.Framework;
+
+using Org.Sdmxsource.Util.Email;
+
 namespace SdmxSourceUtilTests
 {
-    using NUnit.Framework;
-
-    using Org.Sdmxsource.Util.Email;
-
     /// <summary>
     ///     Test unit class for <see cref="EmailValidation" />
     /// </summary>

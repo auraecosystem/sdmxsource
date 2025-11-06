@@ -22,14 +22,14 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Translator;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Translator;
-
     /// <summary>
     /// The SDMX json data format.
     /// </summary>

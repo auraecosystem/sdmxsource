@@ -21,20 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.DataParser.Model;
+
 namespace Org.Sdmxsource.Sdmx.DataParser.Manager
 {
-    
-
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.DataParser.Model;
-
-    
-
     /// <summary>
     ///     The purpose of the data information manager is to get metadata off the dataset.
     /// </summary>

@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ConceptType.cs" company="EUROSTAT">
 //   Date Created : 2014-12-15
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -22,12 +22,12 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Xml.Linq;
+using System.Xml.Schema;
+using Xml.Schema.Linq;
+
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure
 {
-    using System.Xml.Linq;
-    using System.Xml.Schema;
-    using Xml.Schema.Linq;
-
     /// <summary>
     ///     The concept type class
     /// </summary>

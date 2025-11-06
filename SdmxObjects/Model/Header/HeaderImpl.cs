@@ -21,31 +21,31 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+using Org.Sdmxsource.Sdmx.Util.Date;
+using Org.Sdmxsource.Sdmx.Util.Objects;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util.Extensions;
+using Org.Sdmxsource.Util.Random;
+
+using Header = Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant.Header;
+using PartyType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.PartyType;
+using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.TextType;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
-    using Org.Sdmxsource.Sdmx.Util.Date;
-    using Org.Sdmxsource.Sdmx.Util.Objects;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Extensions;
-    using Org.Sdmxsource.Util.Random;
-
-    using Header = Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant.Header;
-    using PartyType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.PartyType;
-    using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.TextType;
-
     /// <summary>
     ///     The header impl.
     /// </summary>

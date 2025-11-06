@@ -21,17 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base
 {
-    
-
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-
-    
-
     /// <summary>
     ///     An Annotation is a piece of information that can be held against an Annotable Object.
     ///     <p />

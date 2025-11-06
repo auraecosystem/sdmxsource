@@ -21,12 +21,11 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using global::Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2;
+using SdmxCoreTests.Format.Json.Engine.Structure.Writer.Generic;
+
 namespace SdmxCoreTests.Format.Json.Engine.Structure.Writer.Sdmx.V2
 {
-    using global::Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2;
-    using SdmxCoreTests.Format.Json.Engine.Structure.Writer.Generic;
-
-
     /// <summary> 
     /// Writes in SDMX-JSON v2.0 format - the response files are in src/test/resources/engine/structure/SdmxJsonV2/MetadataProvisionAgreement 
     /// and the names follow the test names, which are in the abstract supertype 

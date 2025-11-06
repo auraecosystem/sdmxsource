@@ -21,44 +21,44 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Text;
+
+using log4net;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
+using Org.Sdmxsource.Json;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+using Org.Sdmxsource.Sdmx.Util.Date;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Linq;
-    using System.Reflection;
-    using System.Text;
-
-    using log4net;
-
-    using Api.Model.Base;
-    using Api.Model.Data;
-    using Api.Model.Objects.Codelist;
-    using Api.Model.Objects.ConceptScheme;
-    using Api.Model.Objects.MetadataStructure;
-    using Api.Model.Objects.Reference;
-    using Api.Model.Objects.Registry;
-    using Builder.XmlSerialization.V21;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
-    using Org.Sdmxsource.Json;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
-    using Org.Sdmxsource.Sdmx.Util.Date;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-
     /// <summary>
     ///     The Json V1.0 structure writing engine for SDMX.
     /// </summary>

@@ -21,18 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Util;
+
+using ReportingCategory = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.ReportingCategory;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers
 {
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Util;
-
-    using ReportingCategory = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.ReportingCategory;
-
     /// <summary>
     ///     The reporting category bean assembler.
     /// </summary>

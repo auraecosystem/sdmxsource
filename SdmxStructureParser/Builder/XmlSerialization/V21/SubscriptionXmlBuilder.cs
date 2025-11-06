@@ -21,25 +21,25 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Xml.Linq;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry;
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers;
+using Org.Sdmxsource.Util;
+
+using Xml.Schema.Linq;
+
+using SubscriptionType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry.SubscriptionType;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Xml.Linq;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers;
-    using Org.Sdmxsource.Util;
-
-    using Xml.Schema.Linq;
-
-    using SubscriptionType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry.SubscriptionType;
-
     /// <summary>
     ///     The subscription xml bean builder.
     /// </summary>

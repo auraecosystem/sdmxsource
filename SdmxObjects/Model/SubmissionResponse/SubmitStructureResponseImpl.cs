@@ -21,14 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Model;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.SubmissionResponse;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SubmissionResponse
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Model;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.SubmissionResponse;
-
     /// <summary>
     ///     The submit structure response impl.
     /// </summary>

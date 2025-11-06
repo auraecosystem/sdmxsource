@@ -22,12 +22,12 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
 {
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-
     /// <summary> 
     /// Container for metadata (structure, reference metadata) 
     /// </summary> 

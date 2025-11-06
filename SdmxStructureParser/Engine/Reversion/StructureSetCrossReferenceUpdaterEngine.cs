@@ -21,17 +21,17 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Util.Extensions;
-
     /// <summary>
     ///     The StructureSet CrossReference Updater Engine.
     /// </summary>

@@ -21,27 +21,27 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers;
+using Org.Sdmxsource.Util;
+
+using DataSetTarget = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.DataSetTarget;
+using IdentifiableObjectTarget = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.IdentifiableObjectTarget;
+using MetadataAttribute = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.MetadataAttribute;
+using MetadataStructureType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.MetadataStructureType;
+using MetadataTarget = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.MetadataTarget;
+using ReportPeriodTarget = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.ReportPeriodTarget;
+using ReportStructure = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.ReportStructure;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 {
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers;
-    using Org.Sdmxsource.Util;
-
-    using DataSetTarget = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.DataSetTarget;
-    using IdentifiableObjectTarget = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.IdentifiableObjectTarget;
-    using MetadataAttribute = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.MetadataAttribute;
-    using MetadataStructureType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.MetadataStructureType;
-    using MetadataTarget = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.MetadataTarget;
-    using ReportPeriodTarget = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.ReportPeriodTarget;
-    using ReportStructure = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.ReportStructure;
-
     /// <summary>
     ///     The metadata structure xml codelistRef builder.
     /// </summary>

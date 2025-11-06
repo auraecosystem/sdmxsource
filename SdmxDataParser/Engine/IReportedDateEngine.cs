@@ -21,17 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Engine;
+
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 {
-    
-
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-
-    
-
     /// <summary>
     ///     The ReportedDateEngine interface.
     /// </summary>

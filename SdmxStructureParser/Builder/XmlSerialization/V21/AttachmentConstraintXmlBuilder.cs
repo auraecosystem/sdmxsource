@@ -21,12 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 {
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-
     /// <summary>
     ///     attachments the constraint xml bean builder.
     /// </summary>

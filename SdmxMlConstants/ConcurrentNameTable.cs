@@ -21,10 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Xml;
+
 namespace Estat.Sri.SdmxXmlConstants
 {
-    using System.Xml;
-
     /// <summary>
     ///     A concurrent version of NameTable. It locks Add methods
     /// </summary>

@@ -21,19 +21,19 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V2
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Util;
-
     /// <summary>
     ///     The query registration response builder v 2.
     /// </summary>

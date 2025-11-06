@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ItemSchemeMapType.cs" company="EUROSTAT">
 //   Date Created : 2014-10-15
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Xml.Linq;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
+
+using Xml.Schema.Linq;
+
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
 {
-    using System.Xml.Linq;
-
-    using Common;
-
-    using Message;
-
-    using Xml.Schema.Linq;
-
     /// <summary>
     ///     <para>
     ///         ItemSchemeMapType is an abstract base type which forms the basis for mapping items between item schemes of the

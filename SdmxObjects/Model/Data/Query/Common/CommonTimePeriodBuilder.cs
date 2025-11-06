@@ -22,15 +22,15 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common
 {
-    using System;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Util;
-
     public class CommonTimePeriodBuilder
     {
         private readonly LogicalOperator logicalOperator;

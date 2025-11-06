@@ -21,15 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Io.Sdmx.Utils.Core.Object
 {
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Linq;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Util.Extensions;
-
     /// <summary> 
     /// Utility class providing helper methods for generic Objects. 
     /// </summary> 

@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry
 {
-    
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-
-    
-
     /// <summary>
     ///     The ContentConstraintMutableObject interface.
     /// </summary>

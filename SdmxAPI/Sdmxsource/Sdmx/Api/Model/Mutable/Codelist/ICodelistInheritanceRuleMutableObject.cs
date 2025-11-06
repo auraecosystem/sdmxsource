@@ -22,14 +22,14 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using System.Collections.Generic;
+using System;
+using Xml.Schema.Linq;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist
 {
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using System.Collections.Generic;
-    using System;
-    using Xml.Schema.Linq;
-
     /// <summary>
     /// CodelistExtension allows for the extension of codelists by referencing the codelists to be extended and providing
     /// inclusion/exclusion rules for selecting the codes to extend.The order of these is important as it is indicates the

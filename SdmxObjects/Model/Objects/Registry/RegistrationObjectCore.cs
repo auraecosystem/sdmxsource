@@ -21,30 +21,30 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using log4net;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util.Random;
+
+using RegistrationType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry.RegistrationType;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 {
-    using System;
-    using System.Collections.Generic;
-
-    using log4net;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Random;
-
-    using RegistrationType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry.RegistrationType;
-
     /// <summary>
     ///     The registration dataStructureObject core.
     /// </summary>

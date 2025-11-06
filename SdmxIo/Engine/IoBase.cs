@@ -21,17 +21,17 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Globalization;
+
+using Estat.Sri.SdmxParseBase.Model;
+using Estat.Sri.SdmxXmlConstants;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Util.Attributes;
+
 namespace Estat.Sri.SdmxParseBase.Engine
 {
-    using System;
-    using System.Globalization;
-
-    using Estat.Sri.SdmxParseBase.Model;
-    using Estat.Sri.SdmxXmlConstants;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Util.Attributes;
-
     /// <summary>
     ///     The writer/reader base.
     /// </summary>

@@ -21,23 +21,23 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Globalization;
+using System.Linq;
+
+using NUnit.Framework;
+
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace SdmxObjectsTests
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Diagnostics;
-    using System.Globalization;
-    using System.Linq;
-
-    using NUnit.Framework;
-
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
-    using Org.Sdmxsource.Util.Extensions;
-
     /// <summary>
     /// The test codelist performance.
     /// </summary>

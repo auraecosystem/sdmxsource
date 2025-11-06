@@ -22,13 +22,13 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using System.Xml;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
 {
-    using System.Collections.Generic;
-    using System.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Util.Extensions;
-
     public abstract class ItemSchemeParsingEngine<T, Y> : MaintainableParsingEngine<T>
         where T : IItemSchemeMutableObject<Y>
         where Y : IItemMutableObject

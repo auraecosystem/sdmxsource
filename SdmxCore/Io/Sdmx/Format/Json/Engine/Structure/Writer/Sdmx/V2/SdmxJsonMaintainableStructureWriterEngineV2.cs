@@ -22,17 +22,17 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
+using Org.Sdmxsource.Json;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+
 namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
 {
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
-    using Org.Sdmxsource.Json;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-
     public abstract class SdmxJsonMaintainableStructureWriterEngineV2<T> : SdmxJsonNameableStructureWriterEngineV2<T>, ISdmxJsonMaintainableStructureWriterEngine<T>
         where T : IMaintainableObject
     {

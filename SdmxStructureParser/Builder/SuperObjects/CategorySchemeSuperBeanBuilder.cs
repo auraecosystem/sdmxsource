@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.CategoryScheme;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 {
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme;
-
     /// <summary>
     ///  The Category Scheme Super Bean Builder
     /// </summary>

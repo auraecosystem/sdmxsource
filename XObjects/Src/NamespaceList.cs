@@ -15,10 +15,6 @@ using Xml.Schema.Linq.CodeGen;
 using System.Text;
 
 namespace Xml.Schema.Linq {
-    using System.Collections;
-    using System.Text;
-    using System.Diagnostics;
-
     internal class XObjectsNamespaceList {
         public enum ListType {
             Any,

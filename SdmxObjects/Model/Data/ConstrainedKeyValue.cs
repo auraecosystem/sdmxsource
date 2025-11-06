@@ -22,12 +22,12 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
 {
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-
     public class ConstrainedKeyValue : IConstrainedKeyValue
     {
         private static readonly Dictionary<string, ConstrainedKeyValue> cache = new Dictionary<string, ConstrainedKeyValue>();

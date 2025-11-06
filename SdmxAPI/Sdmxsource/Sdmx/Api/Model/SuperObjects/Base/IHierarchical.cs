@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base
 {
-    
-
-    using System.Collections.Generic;
-
-    
-
     /// <summary>
     ///     A IHierarchical object is one which can contain a single hierarchy of objects,
     ///     the type of which is defined by generics.

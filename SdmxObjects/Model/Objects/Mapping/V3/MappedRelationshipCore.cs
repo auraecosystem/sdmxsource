@@ -22,24 +22,24 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Text;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Diff;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping.V3;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Diff;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
 {
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Collections.ObjectModel;
-    using System.Linq;
-    using System.Text;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping.V3;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Diff;
-    using Org.Sdmxsource.Util;
-
     /// <summary>
     ///  Defines a relationship between one or more source values (in combination) which are the equivalent to one or more
     ///  target values (in combination)

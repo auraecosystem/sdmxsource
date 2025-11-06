@@ -21,23 +21,23 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Security;
+using System.Xml;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.Util.Sdmx;
+using Org.Sdmxsource.Util.Xml;
+using Org.Sdmxsource.XmlHelper;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization
 {
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Security;
-    using System.Xml;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.Util.Sdmx;
-    using Org.Sdmxsource.Util.Xml;
-    using Org.Sdmxsource.XmlHelper;
-
     /// <summary>
     ///     The abstract response builder.
     /// </summary>

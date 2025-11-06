@@ -21,18 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+using System.Linq;
+
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist;
+using Org.Sdmxsource.Sdmx.StructureRetrieval.Engine;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 {
-    using System.Collections.Generic;
-    using System.Linq;
-
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist;
-    using Org.Sdmxsource.Sdmx.StructureRetrieval.Engine;
-
     /// <summary>
     ///     Hierarchical Codelist Super Object Builder
     /// </summary>

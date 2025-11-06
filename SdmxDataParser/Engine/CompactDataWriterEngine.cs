@@ -24,29 +24,28 @@
 
 using System.Security.Cryptography;
 using Org.Sdmxsource.Sdmx.Api.Exception;
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Xml;
+
+using Estat.Sri.SdmxParseBase.Engine;
+using Estat.Sri.SdmxParseBase.Model;
+using Estat.Sri.SdmxXmlConstants;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.DataParser.Properties;
+using Org.Sdmxsource.Sdmx.Util.Objects;
+using Org.Sdmxsource.Sdmx.Util.Sdmx;
 
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Globalization;
-    using System.IO;
-    using System.Linq;
-    using System.Text;
-    using System.Xml;
-
-    using Estat.Sri.SdmxParseBase.Engine;
-    using Estat.Sri.SdmxParseBase.Model;
-    using Estat.Sri.SdmxXmlConstants;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.DataParser.Properties;
-    using Org.Sdmxsource.Sdmx.Util.Objects;
-    using Org.Sdmxsource.Sdmx.Util.Sdmx;
-
     /// <summary>
     ///     This class is responsible for writing Compact SDMX-ML data messages
     /// </summary>

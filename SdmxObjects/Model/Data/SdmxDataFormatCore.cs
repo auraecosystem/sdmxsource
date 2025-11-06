@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="SdmxDataFormatCore.cs" company="EUROSTAT">
 //   Date Created : 2013-03-14
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data;
-
     /// <summary>
     ///     The SDMX data format core
     /// </summary>

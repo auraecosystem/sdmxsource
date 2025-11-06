@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure
 {
-    
-
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
-
-    
-
     /// <summary>
     ///     This is the measure used in time series data.  There can only be one primary measure.
     /// </summary>

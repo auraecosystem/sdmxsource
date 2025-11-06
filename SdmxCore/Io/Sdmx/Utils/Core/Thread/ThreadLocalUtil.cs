@@ -22,12 +22,12 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using System.Threading;
+
 namespace Io.Sdmx.Utils.Core.Thread
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Threading;
-
     public class ThreadLocalUtil
     {
         public static readonly string ClientRequest = "CLIENT_REQUEST";

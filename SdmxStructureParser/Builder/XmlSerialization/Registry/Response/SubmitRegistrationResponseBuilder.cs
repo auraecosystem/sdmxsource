@@ -21,22 +21,22 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Error;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V2;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V21;
+
+using Xml.Schema.Linq;
+
+using ErrorResponseBuilder = Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Error.ErrorResponseBuilder;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Error;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V2;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V21;
-
-    using Xml.Schema.Linq;
-
-    using ErrorResponseBuilder = Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Error.ErrorResponseBuilder;
-
     /// <summary>
     ///     Builds error and success responses for registration submissions.
     /// </summary>

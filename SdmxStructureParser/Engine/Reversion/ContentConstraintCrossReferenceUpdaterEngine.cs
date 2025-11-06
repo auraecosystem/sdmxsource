@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ContentConstraintCrossReferenceUpdaterEngine.cs" company="EUROSTAT">
 //   Date Created : 2013-03-20
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
 {
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-
     /// <summary>
     ///     TODO: Update summary.
     /// </summary>

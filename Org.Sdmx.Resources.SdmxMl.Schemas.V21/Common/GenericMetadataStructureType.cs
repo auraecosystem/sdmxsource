@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="GenericMetadataStructureType.cs" company="EUROSTAT">
 //   Date Created : 2016-03-03
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -22,12 +22,12 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Xml.Linq;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
+using Xml.Schema.Linq;
+
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common
 {
-    using System.Xml.Linq;
-    using Message;
-    using Xml.Schema.Linq;
-
     /// <summary>
     ///     the generic metadata structure type
     /// </summary>

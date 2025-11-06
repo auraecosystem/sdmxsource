@@ -22,13 +22,14 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Builder.Common;
+using Org.Sdmxsource.Sdmx.Api.Factory;
+using Org.Sdmxsource.Sdmx.Api.Model.Format;
+using Org.Sdmxsource.Sdmx.Querybuilder.Builder;
+using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model;
+
 namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
 {
-    using Org.Sdmxsource.Sdmx.Api.Builder.Common;
-    using Org.Sdmxsource.Sdmx.Api.Factory;
-    using Org.Sdmxsource.Sdmx.Api.Model.Format;
-    using Org.Sdmxsource.Sdmx.Querybuilder.Builder;
-    using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model;
     public class RestDataQueryWriterFactoryV2 : IDataQueryWriterFactory
     {
         /// <summary>

@@ -1,26 +1,26 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
+using CsvHelper;
+using CsvHelper.Configuration;
+using Org.Sdmxsource.Sdmx.DataParser.Model;
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
+using Org.Sdmxsource.Translator;
+using Org.Sdmxsource.Sdmx.Util.Date;
+
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Globalization;
-    using System.IO;
-    using Api.Constants;
-    using Api.Engine;
-    using Api.Manager.Retrieval;
-    using Api.Model;
-    using Api.Model.Header;
-    using Api.Model.Objects.Base;
-    using Api.Model.Objects.DataStructure;
-    using Api.Model.SuperObjects.Codelist;
-    using Api.Model.SuperObjects.DataStructure;
-    using CsvHelper;
-    using CsvHelper.Configuration;
-    using Model;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data;
-    using SdmxObjects.Model.Data;
-    using Translator;
-    using Util.Date;
-
     /// <summary>
     /// This class is responsible for writing SDMX-Csv data messages.
     /// https://github.com/sdmx-twg/sdmx-csv/blob/develop/data-message/docs/sdmx-csv-field-guide.md

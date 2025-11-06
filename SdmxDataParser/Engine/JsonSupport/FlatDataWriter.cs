@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="FlatDataWriter.cs" company="EUROSTAT">
 //   Date Created : 2016-05-31
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -27,26 +27,26 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+
+using log4net;
+
+using Org.Sdmxsource.Json;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model;
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
+using Org.Sdmxsource.Sdmx.DataParser.Model;
+using Org.Sdmxsource.Translator;
+
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 {
-    using System;
-    using System.IO;
-    using System.Linq;
-    using System.Reflection;
-
-    using log4net;
-
-    using Org.Sdmxsource.Json;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
-    using Org.Sdmxsource.Sdmx.DataParser.Model;
-    using Org.Sdmxsource.Translator;
-
     /// <summary>
     /// FlatDataWriter class.
     /// </summary>

@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference
 {
-    
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
-    
-
     /// <summary>
     ///     A Cross Reference is a fully formed (all parameters present) immutable structure reference.
     ///     <p />

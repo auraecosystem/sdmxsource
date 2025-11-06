@@ -21,19 +21,19 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme;
+using Org.Sdmxsource.Util.Attributes;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme;
-    using Org.Sdmxsource.Util.Attributes;
-    using Org.Sdmxsource.Util.Extensions;
-
     /// <summary>
     ///     ComponentSuperObject class
     /// </summary>

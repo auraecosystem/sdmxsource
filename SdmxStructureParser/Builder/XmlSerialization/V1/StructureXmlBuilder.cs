@@ -21,24 +21,24 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V10.message;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure;
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V1;
+
+using StructureType = Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.StructureType;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
 {
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V10.message;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V1;
-
-    using StructureType = Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.StructureType;
-
     /// <summary>
     ///     The structure xml bean builder.
     /// </summary>

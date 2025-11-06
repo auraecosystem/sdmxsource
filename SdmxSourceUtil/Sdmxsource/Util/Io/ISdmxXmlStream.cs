@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ISdmxXmlStream.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,14 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Xml;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+
 namespace Org.Sdmxsource.Util.Io
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Xml;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-
     /// <summary>
     ///     The interface used for XML streaming and carrying SDMX-ML message information
     /// </summary>

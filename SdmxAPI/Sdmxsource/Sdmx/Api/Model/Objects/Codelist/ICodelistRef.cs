@@ -21,15 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist
 {
-    
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-
-    
-
     /// <summary>
     ///     Represents an SDMX Codelist Reference as referenced from a HierarchicalCodelist (includes alias)
     /// </summary>

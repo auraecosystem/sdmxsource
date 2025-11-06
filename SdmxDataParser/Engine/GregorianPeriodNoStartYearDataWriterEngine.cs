@@ -1,11 +1,11 @@
-﻿namespace Org.Sdmxsource.Sdmx.DataParser.Engine
+using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+
+namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 {
-    using Api.Constants.InterfaceConstant;
-    using Api.Engine;
-    using Api.Model.Objects.Base;
-
-    using SdmxObjects.Model.Objects.Base;
-
     /// <inheritdoc />
     /// <summary>
     /// Data writer that calculates the TIME_PERIOD using the defaut value for StartYear

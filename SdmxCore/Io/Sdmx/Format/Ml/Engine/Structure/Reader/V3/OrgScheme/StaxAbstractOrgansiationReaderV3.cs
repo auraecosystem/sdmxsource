@@ -22,14 +22,14 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Io.Sdmx.Api.Xml;
+using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
+using Io.Sdmx.Format.Ml.Util;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.OrgScheme
 {
-    using Io.Sdmx.Api.Xml;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
-    using Io.Sdmx.Format.Ml.Util;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-
     public abstract class StaxAbstractOrgansiationReaderV3
     {
         protected virtual void ProcessOrganisation(IOrganisationMutableObject org, IStaxReader reader)

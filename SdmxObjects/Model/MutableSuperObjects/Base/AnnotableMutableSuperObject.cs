@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
+using Org.Sdmxsource.Util.Attributes;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
-    using Org.Sdmxsource.Util.Attributes;
-
     /// <summary>
     ///     The AnnotableMutableSuperObject class
     /// </summary>

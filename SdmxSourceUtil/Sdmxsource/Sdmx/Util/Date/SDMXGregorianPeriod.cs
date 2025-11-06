@@ -27,13 +27,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+
 namespace Org.Sdmxsource.Sdmx.Util.Date
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-
     /// <summary>
     /// An object representing a Gregorian Period. This is an internal object. It shouldn't be used outside SdmxSourceUtil
     /// For SdmxSource Time period representation please use <see cref="ISdmxDate"/>

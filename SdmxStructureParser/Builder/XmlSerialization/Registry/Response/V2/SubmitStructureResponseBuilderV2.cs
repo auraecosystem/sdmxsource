@@ -21,24 +21,24 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2;
+using Org.Sdmxsource.Util;
+
+using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V2
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Diagnostics.CodeAnalysis;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2;
-    using Org.Sdmxsource.Util;
-
-    using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType;
-
     /// <summary>
     ///     The submit structure response builder v 2.
     /// </summary>

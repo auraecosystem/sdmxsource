@@ -27,13 +27,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Runtime.Serialization;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+
 namespace Org.Sdmxsource.Sdmx.Api.Exception
 {
-    using System;
-    using System.Runtime.Serialization;
-
-    using Constants;
-
     /// <inheritdoc />
     /// <summary>
     /// </summary>

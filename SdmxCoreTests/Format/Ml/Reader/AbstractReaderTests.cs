@@ -22,18 +22,18 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Io.Sdmx.Format.Ml.Api.Engine;
+using NUnit.Framework;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Diff;
+using Org.Sdmxsource.Util.Io;
+using SdmxCoreTests.Format.Ml;
+
 namespace SdmxCoreTests.Format.Ml.Reader
 {
-    using Io.Sdmx.Format.Ml.Api.Engine;
-    using NUnit.Framework;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Diff;
-    using Org.Sdmxsource.Util.Io;
-    using SdmxCoreTests.Format.Ml;
-
     public abstract class AbstractReaderTests : AbstractReadWriteTests
     {
         private readonly IStaxStructureReaderEngine _readerEngine;

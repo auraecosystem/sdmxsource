@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
 {
-    
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
-    
-
     /// <summary>
     ///     Provides methods for retrieving beans where version information is the key criteria
     /// </summary>

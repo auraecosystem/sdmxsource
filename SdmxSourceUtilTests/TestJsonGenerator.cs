@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="TestJsonGenerator.cs" company="EUROSTAT">
 //   Date Created : 2016-07-01
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -27,14 +27,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.IO;
+
+using NUnit.Framework;
+
+using Org.Sdmxsource.Json;
+
 namespace SdmxSourceUtilTests
 {
-    using System.IO;
-
-    using NUnit.Framework;
-
-    using Org.Sdmxsource.Json;
-
     /// <summary>
     /// The test json generator.
     /// </summary>

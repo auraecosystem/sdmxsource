@@ -21,17 +21,17 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+
+using SubmitSubscriptionsResponseType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry.SubmitSubscriptionsResponseType;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V21
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-
-    using SubmitSubscriptionsResponseType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry.SubmitSubscriptionsResponseType;
-
     /// <summary>
     ///     The submit subscription response builder v 21.
     /// </summary>

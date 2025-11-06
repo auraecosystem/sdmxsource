@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="MetadataSuperObject.cs" company="EUROSTAT">
 //   Date Created : 2016-02-15
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Metadata;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
 {
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Metadata;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
-
     /// <summary>
     ///     MetadataSuperObject class
     /// </summary>

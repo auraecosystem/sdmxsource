@@ -21,16 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
 {
-    
-
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-
-    
-
     /// <summary>
     ///     A constrainable @object is one which can have constraints associated with it.
     ///     <p />

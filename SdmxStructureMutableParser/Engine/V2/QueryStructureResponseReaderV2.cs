@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Xml;
+
+using Estat.Sri.SdmxParseBase.Model;
+using Estat.Sri.SdmxStructureMutableParser.Model;
+using Estat.Sri.SdmxXmlConstants;
+
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 {
-    using System.Xml;
-
-    using Estat.Sri.SdmxParseBase.Model;
-    using Estat.Sri.SdmxStructureMutableParser.Model;
-    using Estat.Sri.SdmxXmlConstants;
-
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-
     /// <summary>
     ///     The query structure response reader v 2.
     /// </summary>

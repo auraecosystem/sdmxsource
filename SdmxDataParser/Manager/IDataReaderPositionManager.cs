@@ -21,15 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+
 namespace Org.Sdmxsource.Sdmx.DataParser.Manager
 {
-    
-
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data;
-
-    
-
     /// <summary>
     ///     Moves the data reader position backwards or forwards
     /// </summary>

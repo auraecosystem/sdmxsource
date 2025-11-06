@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
 {
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
-
     /// <summary>
     ///     The query workspace implementation
     /// </summary>

@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Data
 {
-    
-
-    using System.Collections.Generic;
-
-    
-
     /// <summary>
     ///     An Attributable artifact has the ability to contain attribute values
     /// </summary>

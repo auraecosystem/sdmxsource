@@ -22,22 +22,22 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using Io.Sdmx.Api.Singleton;
+using Io.Sdmx.Api.Xml;
+using Io.Sdmx.Format.Ml.Api.Engine;
+using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
+using Io.Sdmx.Format.Ml.Util;
+using Io.Sdmx.Utils.Core.Application;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Valuelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Valuelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Valuelist;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist
 {
-    using System.Collections.Generic;
-    using Io.Sdmx.Api.Singleton;
-    using Io.Sdmx.Api.Xml;
-    using Io.Sdmx.Format.Ml.Api.Engine;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
-    using Io.Sdmx.Format.Ml.Util;
-    using Io.Sdmx.Utils.Core.Application;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Valuelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Valuelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Valuelist;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-
     public class StaxValueListReaderEngineV3 : IStaxMaintainableReaderEngine<IValueListObject>, IFusionSingleton
     {
         private static StaxValueListReaderEngineV3 _instance;

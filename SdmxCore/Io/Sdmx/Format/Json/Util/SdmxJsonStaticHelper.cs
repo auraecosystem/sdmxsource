@@ -22,24 +22,24 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Io.Sdmx.Api.Sdmx.Constants;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
+using Org.Sdmxsource.Json;
+using SdmxCore.IO.Sdmx.Format.Json.Constant;
+using System;
+using System.Linq;
+using System.Collections.Generic;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+using Io.Sdmx.Utils.Sdmx.Xs;
+using Io.Sdmx.Utils.Core.Object;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+
 namespace Io.Sdmx.Format.Json.Util
 {
-    using Io.Sdmx.Api.Sdmx.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
-    using Org.Sdmxsource.Json;
-    using SdmxCore.IO.Sdmx.Format.Json.Constant;
-    using System;
-    using System.Linq;
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
-    using Io.Sdmx.Utils.Sdmx.Xs;
-    using Io.Sdmx.Utils.Core.Object;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-
     public class SdmxJsonStaticHelper
     {
         public static void WriteIdentifiable(JsonGenerator jsonGenerator,

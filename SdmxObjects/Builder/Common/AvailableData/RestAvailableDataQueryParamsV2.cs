@@ -21,12 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+
 namespace Org.Sdmxsource.Sdmx.Sdmxobjects.Builder.Common.Availabledata
 {
-
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-
     public class RestAvailableDataQueryParamsV2
     {//: CommonAvailableDataQueryParams {
 

@@ -21,16 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex
 {
-    
-
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-
-    
-
     /// <summary>
     ///     Contains information about a Complex Structure Query.  The information includes the response detail,
     ///     and which referenced artefacts should be referenced in the response

@@ -21,22 +21,20 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.IO;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
+using Org.Sdmxsource.Sdmx.Api.Util;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model
 {
-    
-
-    using System.IO;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-
-    
-
     /// <summary>
     ///     The structure workspace is built from an input source of SdmxObjects, the workspace provides means to retrieve the
     ///     contained sdmxObjects,

@@ -22,14 +22,14 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using System.Text;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
 namespace Io.Sdmx.Utils.Sdmx.Xs
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Text;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
     public class SdmxVersion : ISdmxVersion
     {
         private static readonly IDictionary<string, SdmxVersion> _cache = new Dictionary<string, SdmxVersion>();

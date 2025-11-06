@@ -21,17 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.IO;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+using Org.Sdmxsource.Sdmx.Api.Model.Query;
+
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Rest
 {
-    
-
-    using System.IO;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Data;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
-
-    
-
     /// <summary>
     ///     Executes the data query, and writes the response to the output stream in the format specified
     /// </summary>

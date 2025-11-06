@@ -21,23 +21,23 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Xml;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.XmlHelper;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
 {
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Xml;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.XmlHelper;
-
     /// <summary>
     ///     The provision parsing manager implementation.
     /// </summary>

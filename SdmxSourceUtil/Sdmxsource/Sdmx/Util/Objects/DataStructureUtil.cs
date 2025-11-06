@@ -23,19 +23,18 @@
 // -----------------------------------------------------------------------
 
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
 namespace Org.Sdmxsource.Sdmx.Util.Objects
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-
     /// <summary>
     ///     The data structure util.
     /// </summary>

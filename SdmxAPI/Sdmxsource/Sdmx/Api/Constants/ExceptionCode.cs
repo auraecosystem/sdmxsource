@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    
-
-    using System;
-
-    
-
     /// <summary>
     ///     Containing all the general exception codes used.
     /// </summary>

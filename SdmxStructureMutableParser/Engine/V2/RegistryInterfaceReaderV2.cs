@@ -21,18 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Xml;
+
+using Estat.Sri.SdmxParseBase.Helper;
+using Estat.Sri.SdmxParseBase.Model;
+using Estat.Sri.SdmxStructureMutableParser.Model;
+using Estat.Sri.SdmxXmlConstants;
+
+using Org.Sdmxsource.Sdmx.Util.Exception;
+
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 {
-    using System;
-    using System.Xml;
-
-    using Estat.Sri.SdmxParseBase.Helper;
-    using Estat.Sri.SdmxParseBase.Model;
-    using Estat.Sri.SdmxStructureMutableParser.Model;
-    using Estat.Sri.SdmxXmlConstants;
-
-    using Org.Sdmxsource.Sdmx.Util.Exception;
-
     /// <summary>
     ///     A SDMX-ML Registry Interface message reader
     /// </summary>

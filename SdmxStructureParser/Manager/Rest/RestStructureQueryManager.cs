@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="RestStructureQueryManager.cs" company="EUROSTAT">
 //   Date Created : 2013-06-06
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,18 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.IO;
+
+using Org.Sdmxsource.Sdmx.Api.Manager.Output;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Rest;
+using Org.Sdmxsource.Sdmx.Api.Model.Format;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Query;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Rest
 {
-    using System;
-    using System.IO;
-
-    using Org.Sdmxsource.Sdmx.Api.Manager.Output;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Rest;
-    using Org.Sdmxsource.Sdmx.Api.Model.Format;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
-
     /// <summary>
     /// The REST structure query manager implementation.
     /// </summary>

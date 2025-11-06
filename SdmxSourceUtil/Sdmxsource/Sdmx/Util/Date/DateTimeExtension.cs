@@ -27,10 +27,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
 namespace Org.Sdmxsource.Sdmx.Util.Date
 {
-    using System;
-
     /// <summary>
     /// The date time extension.
     /// </summary>

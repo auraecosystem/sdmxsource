@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Json;
+using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Io.Sdmx.Api.Singleton;
+using Io.Sdmx.Utils.Core.Application;
+
 namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
 {
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Json;
-    using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Io.Sdmx.Api.Singleton;
-    using Io.Sdmx.Utils.Core.Application;
-
     public class SdmxJsonCategorisationWriterEngineV2 : SdmxJsonMaintainableStructureWriterEngineV2<ICategorisationObject>, IFusionSingleton
     {
         private static SdmxJsonCategorisationWriterEngineV2 _instance;

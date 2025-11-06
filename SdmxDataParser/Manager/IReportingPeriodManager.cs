@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IReportingPeriodManager.cs" company="EUROSTAT">
 //   Date Created : 2018-02-21
 //   Copyright (c) 2012, 2018 by the European Union. 
@@ -27,11 +27,11 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Engine;
+
 namespace Org.Sdmxsource.Sdmx.DataParser.Manager
 {
-    using Api.Constants;
-    using Api.Engine;
-
     /// <summary>
     /// Reporting period manager
     /// </summary>

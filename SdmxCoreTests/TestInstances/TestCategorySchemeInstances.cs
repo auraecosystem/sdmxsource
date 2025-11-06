@@ -22,11 +22,11 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
+using SdmxCoreTests.TestUtils;
+
 namespace SdmxCoreTests.TestInstances
 {
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-    using SdmxCoreTests.TestUtils;
-
     public class TestCategorySchemeInstances
     {
         public static ICategorySchemeObject GenerateFlatScheme()

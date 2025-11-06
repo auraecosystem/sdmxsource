@@ -21,17 +21,17 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using System.Collections.Generic;
+using System.Linq;
+using System;
+
 namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
 {
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System;
-
     public abstract class MetadataContainer : IMetadataContainer
     {
         private string id = Guid.NewGuid().ToString();

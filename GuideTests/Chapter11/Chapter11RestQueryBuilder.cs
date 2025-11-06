@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="Chapter11RestQueryBuilder.cs" company="EUROSTAT">
 //   Date Created : 2015-04-08
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,17 +21,17 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Factory;
+using Org.Sdmxsource.Sdmx.Api.Manager.Query;
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
+using Org.Sdmxsource.Sdmx.Api.Model.Format;
+using Org.Sdmxsource.Sdmx.Api.Model.Query;
+using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory;
+using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager;
+using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model;
+
 namespace GuideTests.Chapter11
 {
-    using Org.Sdmxsource.Sdmx.Api.Factory;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Query;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
-    using Org.Sdmxsource.Sdmx.Api.Model.Format;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
-    using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory;
-    using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager;
-    using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model;
-
     public class Chapter11RestQueryBuilder
     {
         public string BuildRestDataQuery(IDataQuery query)

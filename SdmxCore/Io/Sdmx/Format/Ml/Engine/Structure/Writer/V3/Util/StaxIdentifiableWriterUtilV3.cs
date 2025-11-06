@@ -22,17 +22,17 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using System.Xml;
+using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
+using Io.Sdmx.Format.Ml.Constant;
+using Io.Sdmx.Utils.Core.Xml;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util
 {
-    using System.Collections.Generic;
-    using System.Xml;
-    using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
-    using Io.Sdmx.Format.Ml.Constant;
-    using Io.Sdmx.Utils.Core.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Util.Extensions;
-
     public class StaxIdentifiableWriterUtilV3
     {
         public static void WriteObject(IIdentifiableObject ident, string elementName, IExternalMaintainableLinks externalLinks, StaxWriter writer)

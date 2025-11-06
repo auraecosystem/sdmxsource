@@ -22,14 +22,14 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Io.Sdmx.Format.Ml.Api.Engine;
+using NUnit.Framework;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using SdmxCoreTests.TestInstances;
+using SdmxCoreTests.Format.Ml.Reader;
+
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.Generic
 {
-    using Io.Sdmx.Format.Ml.Api.Engine;
-    using NUnit.Framework;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using SdmxCoreTests.TestInstances;
-    using SdmxCoreTests.Format.Ml.Reader;
-
     public abstract class AbstractTestReadingAgencyScheme : AbstractReaderTests
     {
 

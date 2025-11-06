@@ -21,17 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.IO;
+
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+
 namespace Org.Sdmxsource.Sdmx.DataParser.Manager
 {
-    
-
-    using System.IO;
-
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data;
-
-    
-
     /// <summary>
     ///     The data writer manager
     /// </summary>

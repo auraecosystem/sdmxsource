@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="SdmxStructureWriterV2Factory.cs" company="EUROSTAT">
 //   Date Created : 2013-03-20
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,23 +21,23 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.IO;
+
+using Estat.Sri.SdmxStructureMutableParser.Engine.V2;
+using Estat.Sri.SdmxStructureMutableParser.Model;
+using Estat.Sri.SdmxStructureMutableParser.Properties;
+
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Factory;
+using Org.Sdmxsource.Sdmx.Api.Model.Format;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Util.Objects;
+
 namespace Estat.Sri.SdmxStructureMutableParser.Factory
 {
-    using System;
-    using System.IO;
-
-    using Estat.Sri.SdmxStructureMutableParser.Engine.V2;
-    using Estat.Sri.SdmxStructureMutableParser.Model;
-    using Estat.Sri.SdmxStructureMutableParser.Properties;
-
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Factory;
-    using Org.Sdmxsource.Sdmx.Api.Model.Format;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Util.Objects;
-
     /// <summary>
     ///     The <c>SDMX</c> Structure writer engine factory that uses <see cref="StructureWriterV2" /> and
     ///     <see cref="RegistryInterfaceWriterV2" /> for SDMX v2.0

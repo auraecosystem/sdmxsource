@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ReflectionExtensionMethods.cs" company="EUROSTAT">
 //   Date Created : 2013-04-19
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+
 namespace Org.Sdmxsource.Util.Extensions
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Reflection;
-
     /// <summary>
     ///     Extensions related to Reflection
     /// </summary>

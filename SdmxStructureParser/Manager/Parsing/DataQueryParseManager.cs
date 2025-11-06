@@ -21,36 +21,36 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Security;
+using System.Text.RegularExpressions;
+using System.Xml;
+
+using log4net;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V10;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V10.message;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.Query;
+using Org.Sdmxsource.Sdmx.Util.Sdmx;
+using Org.Sdmxsource.Util.Io;
+using Org.Sdmxsource.Util.Log;
+using Org.Sdmxsource.XmlHelper;
+
+using QueryMessageType = Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.QueryMessageType;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
 {
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Security;
-    using System.Text.RegularExpressions;
-    using System.Xml;
-
-    using log4net;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V10;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V10.message;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.Query;
-    using Org.Sdmxsource.Sdmx.Util.Sdmx;
-    using Org.Sdmxsource.Util.Io;
-    using Org.Sdmxsource.Util.Log;
-    using Org.Sdmxsource.XmlHelper;
-
-    using QueryMessageType = Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.QueryMessageType;
-
     /// <summary>
     ///     The data query parse manager implementation
     /// </summary>

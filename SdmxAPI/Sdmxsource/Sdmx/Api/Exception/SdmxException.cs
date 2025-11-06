@@ -21,20 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Globalization;
+using System.Runtime.Serialization;
+using System.Text;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Util;
+
 namespace Org.Sdmxsource.Sdmx.Api.Exception
 {
-    
-
-    using System;
-    using System.Globalization;
-    using System.Runtime.Serialization;
-    using System.Text;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-
-    
-
     /// <summary>
     ///     Abstract class to be sub-classed by all custom Exceptions in the system.
     /// </summary>

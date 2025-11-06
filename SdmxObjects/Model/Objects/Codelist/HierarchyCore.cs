@@ -21,27 +21,27 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util.Extensions;
+
+using HierarchyType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.HierarchyType;
+using LevelType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.LevelType;
+using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Extensions;
-
-    using HierarchyType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.HierarchyType;
-    using LevelType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.LevelType;
-    using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType;
-
     /// <summary>
     ///     The hierarchy core.
     /// </summary>

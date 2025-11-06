@@ -21,16 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist
 {
-    
-
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
-
-    
-
     /// <summary>
     ///     A hierarchical codelist is made up of one or more hierarchies,
     ///     each containing codes, which can be hierarchical, where the definition

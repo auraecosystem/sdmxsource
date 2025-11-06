@@ -21,18 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.IO;
+using System.Text;
+
+using log4net;
+
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Util.Io;
+using Org.Sdmxsource.Util.Text;
+
 namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
 {
-    using System;
-    using System.IO;
-    using System.Text;
-
-    using log4net;
-
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Util.Io;
-    using Org.Sdmxsource.Util.Text;
-
     /// <summary>
     ///     The file reader implementation.
     /// </summary>

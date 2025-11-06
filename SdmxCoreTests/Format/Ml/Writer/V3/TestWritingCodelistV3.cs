@@ -22,12 +22,12 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using AbstractTestWritingCodelist = SdmxCoreTests.Format.Ml.Writer.Generic.AbstractTestWritingCodelist;
+
 namespace SdmxCoreTests.Format.Ml.Writer.V3
 {
-    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using AbstractTestWritingCodelist = Generic.AbstractTestWritingCodelist;
-
     /// <summary> 
     /// Writes in version 3.0 format - the response files are in src/test/resources/engine/structure/3.0/Hierarchy 
     /// and the names follow the test names, which are in the abstract supertype 

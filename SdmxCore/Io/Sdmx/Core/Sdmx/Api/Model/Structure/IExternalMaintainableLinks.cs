@@ -22,11 +22,11 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
 namespace Io.Sdmx.Core.Sdmx.Api.Model.Structure
 {
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
     /// <summary> 
     /// Links that are not maintained on the maintainable sdmxObject, but attached after be another process, for example reference metadata 
     /// </summary> 

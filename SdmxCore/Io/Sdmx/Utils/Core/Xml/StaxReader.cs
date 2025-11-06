@@ -22,17 +22,17 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Io.Sdmx.Api.Xml;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using System.Collections.Generic;
+using System.IO;
+using System.Text;
+using System.Xml;
+using Org.Sdmxsource.Util.Io;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Io.Sdmx.Utils.Core.Xml
 {
-    using Io.Sdmx.Api.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Text;
-    using System.Xml;
-    using Org.Sdmxsource.Util.Io;
-    using Org.Sdmxsource.Util.Extensions;
-
     public class StaxReader : IStaxReader
     {
         private Stack<string> _stack = new Stack<string>();

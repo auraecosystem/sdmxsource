@@ -22,15 +22,15 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Factory;
+using Org.Sdmxsource.Sdmx.Api.Manager.Query;
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
+using Org.Sdmxsource.Sdmx.Api.Model.Format;
+using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
 {
-    using Org.Sdmxsource.Sdmx.Api.Factory;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Query;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
-    using Org.Sdmxsource.Sdmx.Api.Model.Format;
-    using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory;
-    using Org.Sdmxsource.Util;
-
     /// <summary>
     ///  Checks each <see cref="IDataQueryWriterFactory"/> registered to the Spring beans framework asking each one in turn to
     ///  obtain a query writer.  The first  <see cref="IDataQueryWriterFactory"/> to respond with a not null value, will be used.

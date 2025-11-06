@@ -22,10 +22,10 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Constants;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common
 {
-    using Sdmx.Api.Constants;
-
     /// <summary>
     /// Represents a request for the desired version(s) of the artefact(s).
     /// </summary>

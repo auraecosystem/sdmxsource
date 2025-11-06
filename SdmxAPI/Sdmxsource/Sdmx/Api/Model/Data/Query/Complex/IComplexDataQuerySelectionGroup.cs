@@ -21,18 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex
 {
-    
-
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-
-    
-
     /// <summary>
     ///     A DataQuerySelectionGroup contains a set of DataQuerySelections which are implicitly ANDED together.
     ///     Each DataQuerySelection contains a concept along with one or more selection values.

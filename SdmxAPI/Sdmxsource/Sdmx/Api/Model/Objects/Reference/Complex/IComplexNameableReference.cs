@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex
 {
-    
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-
-    
-
     /// <summary>
     ///     Represents a complex namable reference
     /// </summary>

@@ -28,12 +28,12 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using NUnit.Framework;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+
 namespace Org.Sdmxsource.Sdmx.Sdmxobjects.Model.Objects.Base
 {
-    using System;
-    using NUnit.Framework;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-
     [TestFixture]
     public class TestSdmxDateImplStaticConstructor
     {

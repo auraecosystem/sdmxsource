@@ -22,18 +22,18 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Xml;
+using Org.XmlUnit.Builder;
+using Org.XmlUnit.Diff;
+using Org.XmlUnit.Input;
+using Org.XmlUnit.Validation;
+
 namespace Sdmx.TestUtils.XmlRoundtripTests
 {
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Linq;
-    using System.Xml;
-    using Org.XmlUnit.Builder;
-    using Org.XmlUnit.Diff;
-    using Org.XmlUnit.Input;
-    using Org.XmlUnit.Validation;
-
     /// <summary>
     /// Can compare two xml files for equility.
     /// - Timestamps are compared using the <see cref="DateUtil.FormatDate(object)"/> method.

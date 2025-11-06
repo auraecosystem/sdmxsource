@@ -21,11 +21,11 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Net.Mail;
+
 namespace Org.Sdmxsource.Util.Email
 {
-    using System;
-    using System.Net.Mail;
-
     /// <summary>
     ///     The email validation.
     /// </summary>

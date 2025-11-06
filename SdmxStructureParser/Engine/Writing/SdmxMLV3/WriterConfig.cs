@@ -22,10 +22,10 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.IO;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
 {
-    using System.IO;
-
     public class WriterConfig
     {
         private bool _writeUrn;

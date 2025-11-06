@@ -22,11 +22,11 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using SdmxCoreTests.TestUtils;
+
 namespace SdmxCoreTests.TestInstances
 {
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using SdmxCoreTests.TestUtils;
-
     public class TestOrganisationUnitSchemeInstances
     {       
         /// <summary>

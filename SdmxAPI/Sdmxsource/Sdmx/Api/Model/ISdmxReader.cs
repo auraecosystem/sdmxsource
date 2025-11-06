@@ -21,16 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Exception;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model
 {
-    
-
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-
-    
-
     /// <summary>
     ///     The SdmxReader is a technology independent definition of a reader for SDMX-ML files
     /// </summary>

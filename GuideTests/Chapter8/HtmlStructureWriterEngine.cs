@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="HtmlStructureWriterEngine.cs" company="EUROSTAT">
 //   Date Created : 2015-05-14
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,15 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Globalization;
+using System.IO;
+
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
 namespace GuideTests.Chapter8
 {
-    using System.Globalization;
-    using System.IO;
-
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
     public class HtmlStructureWriterEngine : IStructureWriterEngine
     {
         private readonly TextWriter _writer;

@@ -22,15 +22,15 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
+using SdmxCoreTests.TestUtils;
+
 namespace SdmxCoreTests.TestInstances
 {
-    using System;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
-    using SdmxCoreTests.TestUtils;
-
     public class TestGeographicCodelistInstances
     {
         public static IGeographicCodelistObject GeographicCodelist => TestGeographicCodelistUtil.GenerateCodelist("ACY", "CL_GEO", "1.0", "UK:asd");

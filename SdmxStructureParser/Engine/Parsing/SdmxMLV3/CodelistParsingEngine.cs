@@ -22,17 +22,17 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using System.Text;
+using System.Xml;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Text;
-    using System.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
-    using Org.Sdmxsource.Util.Extensions;
-
     public class CodelistParsingEngine : ItemSchemeParsingEngine<ICodelistMutableObject, ICodeMutableObject>
     {
         internal override IItemSchemeParserConfig<ICodelistMutableObject, ICodeMutableObject> GetItemSchemeParserConfig()

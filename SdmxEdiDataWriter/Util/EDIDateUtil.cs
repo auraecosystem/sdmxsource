@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="EDIDateUtil.cs" company="EUROSTAT">
 //   Date Created : 2014-07-24
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,12 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Text.RegularExpressions;
+
+using Org.Sdmxsource.Sdmx.Util.Date;
+
 namespace Org.Sdmxsource.Sdmx.EdiParser.Util
 {
-    using System.Text.RegularExpressions;
-
-    using Org.Sdmxsource.Sdmx.Util.Date;
-
     /// <summary>
     ///     The EDI date utilities.
     /// </summary>

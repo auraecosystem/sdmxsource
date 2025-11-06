@@ -21,15 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Validation
 {
-    
-
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-
-    
-
     /// <summary>
     ///     The DataValidationManager is responsible for validating data read from a DataReaderEngine
     /// </summary>

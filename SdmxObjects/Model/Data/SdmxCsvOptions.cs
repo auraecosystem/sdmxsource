@@ -1,10 +1,10 @@
+using System.Collections.Generic;
+using System.Text;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
 {
-    using System.Collections.Generic;
-    using System.Text;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-
     /// <summary>
     /// Class for defining Sdmx CSV options
     /// </summary>

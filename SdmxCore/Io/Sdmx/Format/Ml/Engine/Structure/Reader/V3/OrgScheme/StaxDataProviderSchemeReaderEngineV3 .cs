@@ -22,21 +22,21 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using Io.Sdmx.Api.Singleton;
+using Io.Sdmx.Api.Xml;
+using Io.Sdmx.Format.Ml.Api.Engine;
+using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
+using Io.Sdmx.Format.Ml.Util;
+using Io.Sdmx.Utils.Core.Application;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.OrgScheme
 {
-    using System.Collections.Generic;
-    using Io.Sdmx.Api.Singleton;
-    using Io.Sdmx.Api.Xml;
-    using Io.Sdmx.Format.Ml.Api.Engine;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
-    using Io.Sdmx.Format.Ml.Util;
-    using Io.Sdmx.Utils.Core.Application;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-
     public class StaxDataProviderSchemeReaderEngineV3 : StaxAbstractOrgansiationReaderV3, IStaxMaintainableReaderEngine<IDataProviderScheme>, IFusionSingleton
     {
         private static StaxDataProviderSchemeReaderEngineV3 _instance;

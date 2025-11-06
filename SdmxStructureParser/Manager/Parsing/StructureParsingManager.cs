@@ -21,30 +21,30 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects;
+
+using log4net;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Factory;
+using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.Structureparser.Factory;
+using Org.Sdmxsource.Sdmx.Structureparser.Workspace;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util.Log;
+
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Builder.SdmxObjects;
-
-    using log4net;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Factory;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.Structureparser.Factory;
-    using Org.Sdmxsource.Sdmx.Structureparser.Workspace;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Log;
-
-    using SdmxObjects.Model;
-
     /// <summary>
     ///     The structure parsing manager implementation.
     /// </summary>

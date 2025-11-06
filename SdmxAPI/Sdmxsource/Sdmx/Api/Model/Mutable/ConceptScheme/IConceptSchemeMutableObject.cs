@@ -21,15 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.ConceptScheme
 {
-    
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
-
-    
-
     /// <summary>
     ///     The ConceptSchemeMutableObject interface.
     /// </summary>

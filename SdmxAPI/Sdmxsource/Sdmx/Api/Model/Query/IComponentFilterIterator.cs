@@ -22,10 +22,10 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Query
 {
-    using System;
-
     /// <summary>
     /// An iterator to run through all layers of <see cref="ComponentFilter"/>
     /// with the proper order.

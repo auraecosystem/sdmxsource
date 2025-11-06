@@ -21,14 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.IO;
+using System.Net;
+using System.Reflection;
+using System.Xml;
+
 namespace Org.Sdmxsource.XmlHelper
 {
-    using System;
-    using System.IO;
-    using System.Net;
-    using System.Reflection;
-    using System.Xml;
-
     /// <summary>
     ///     The xml embeded resource resolver.
     /// </summary>

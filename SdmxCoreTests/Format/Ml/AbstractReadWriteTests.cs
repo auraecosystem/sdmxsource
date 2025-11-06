@@ -22,12 +22,12 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using NUnit.Framework;
+using Io.Sdmx.Utils.Core.Application;
+
 namespace SdmxCoreTests.Format.Ml
 {
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using NUnit.Framework;
-    using Io.Sdmx.Utils.Core.Application;
-
     public abstract class AbstractReadWriteTests
     {
         private readonly string _baseLocation;

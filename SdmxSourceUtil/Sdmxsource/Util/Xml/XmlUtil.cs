@@ -21,19 +21,19 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.IO;
+using System.Security;
+using System.Text;
+using System.Xml;
+using System.Xml.Linq;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Util;
+
 namespace Org.Sdmxsource.Util.Xml
 {
-    using System;
-    using System.IO;
-    using System.Security;
-    using System.Text;
-    using System.Xml;
-    using System.Xml.Linq;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-
     /// <summary>
     ///     Utility class providing helper methods to aid with XML.
     /// </summary>

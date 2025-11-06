@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IHierarchicCodelistCrossReferenceUpdaterEngine.cs" company="EUROSTAT">
 //   Date Created : 2013-02-20
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,10 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine
 {
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-
     /// <summary>
     ///     TODO: Update summary.
     /// </summary>

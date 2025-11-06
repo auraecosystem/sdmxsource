@@ -1,11 +1,11 @@
+using global::Io.Sdmx.Core.Sdmx.Api.Engine.Structure;
+using NUnit.Framework;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using SdmxCoreTests.Format.Json.Engine.Structure.Writer.Generic;
+using SdmxCoreTests.TestInstances;
+
 namespace Test.Io.Sdmx.Format.Json.Engine.Structure.Writer.Generic
 {
-    using global::Io.Sdmx.Core.Sdmx.Api.Engine.Structure;
-    using NUnit.Framework;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using SdmxCoreTests.Format.Json.Engine.Structure.Writer.Generic;
-    using SdmxCoreTests.TestInstances;
-
     public abstract class AbstractTestWritingStructureMap : AbstractWriterTests
     {
 

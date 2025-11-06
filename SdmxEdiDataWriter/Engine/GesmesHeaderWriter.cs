@@ -21,22 +21,22 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Text;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.EdiParser.Constants;
+using Org.Sdmxsource.Sdmx.EdiParser.Helper;
+using Org.Sdmxsource.Sdmx.Util.Date;
+
 namespace Estat.Sri.SdmxEdiDataWriter.Engine
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Globalization;
-    using System.IO;
-    using System.Text;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.EdiParser.Constants;
-    using Org.Sdmxsource.Sdmx.EdiParser.Helper;
-    using Org.Sdmxsource.Sdmx.Util.Date;
-
     /// <summary>
     ///     This class is used by the SDMX-EDI or else GESMES/TS write the GESMES/TS Header.
     ///     Many parts ported from the <c>sdmx_io.data.GesmesDataWriter.java</c>

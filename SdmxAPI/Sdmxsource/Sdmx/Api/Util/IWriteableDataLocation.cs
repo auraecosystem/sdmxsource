@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.IO;
+
 namespace Org.Sdmxsource.Sdmx.Api.Util
 {
-    
-
-    using System.IO;
-
-    
-
     /// <summary>
     ///     A WriteableDataLocation extends the capability of being able to read data by giving access to the OutputStream
     ///     to the source data.  This allows additional information to be written to the source

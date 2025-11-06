@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ReUsingStructureParsingManagerFast.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -22,18 +22,18 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.IO;
+using Estat.Sri.SdmxStructureMutableParser.Manager;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
+using Org.Sdmxsource.Sdmx.Api.Model;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Util.Io;
+using Org.Sdmxsource.XmlHelper;
+
 namespace ReUsingExamples.Structure
 {
-    using System;
-    using System.IO;
-    using Estat.Sri.SdmxStructureMutableParser.Manager;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
-    using Org.Sdmxsource.Sdmx.Api.Model;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Util.Io;
-    using Org.Sdmxsource.XmlHelper;
-
     /// <summary>
     ///     The re using structure parsing manager.
     /// </summary>

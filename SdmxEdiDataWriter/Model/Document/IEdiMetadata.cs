@@ -21,11 +21,11 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
 {
-    using System;
-    using System.Collections.Generic;
-
     /// <summary>
     ///     The EdiMetadata interface.
     /// </summary>

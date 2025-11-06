@@ -21,21 +21,21 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V10.message;
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Util;
+
+using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V10.message;
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Util;
-
-    using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType;
-
     /// <summary>
     ///     structures the header xml bean builder.
     /// </summary>

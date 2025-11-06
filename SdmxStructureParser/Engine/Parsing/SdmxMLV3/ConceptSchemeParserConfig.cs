@@ -22,17 +22,17 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using System.Xml;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ConceptScheme;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme;
+using Org.Sdmxsource.Util.Extensions;
+using static Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3.CommonParsingEngine;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme;
-    using Org.Sdmxsource.Util.Extensions;
-    using static Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3.CommonParsingEngine;
-
     internal class ConceptSchemeParserConfig : IItemSchemeParserConfig<IConceptSchemeMutableObject, IConceptMutableObject>
     {
         private readonly XmlParsingConsumer<IConceptMutableObject> _consumer;

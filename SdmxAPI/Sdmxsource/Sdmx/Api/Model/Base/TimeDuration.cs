@@ -27,14 +27,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Text;
+using System.Xml;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Base
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Globalization;
-    using System.Text;
-    using System.Xml;
-
     /// <summary>
     /// Holds and parsers the XML subset <c>xs:duration</c> of ISO 8601 duration. SDMX v2.1 supports only the 
     /// </summary>

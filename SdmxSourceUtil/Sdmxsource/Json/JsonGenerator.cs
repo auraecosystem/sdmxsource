@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="JsonGenerator.cs" company="EUROSTAT">
 //   Date Created : 2016-06-22
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -27,12 +27,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.IO;
+
+using Newtonsoft.Json;
+
 namespace Org.Sdmxsource.Json
 {
-    using System.IO;
-
-    using Newtonsoft.Json;
-
     /// <summary>
     /// The json generator class.
     /// </summary>

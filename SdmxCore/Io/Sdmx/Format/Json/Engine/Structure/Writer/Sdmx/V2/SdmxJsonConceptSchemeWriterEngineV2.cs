@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Json;
+using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
+using Io.Sdmx.Utils.Core.Application;
+using Io.Sdmx.Api.Singleton;
+using Io.Sdmx.Format.Json.Util;
+
 namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
 {
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Json;
-    using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
-    using Io.Sdmx.Utils.Core.Application;
-    using Io.Sdmx.Api.Singleton;
-    using Io.Sdmx.Format.Json.Util;
-
     public class SdmxJsonConceptSchemeWriterEngineV2 : SdmxJsonItemSchemeWriterEngineV2<IConceptObject, IConceptSchemeObject>, IFusionSingleton
     {
         private static SdmxJsonConceptSchemeWriterEngineV2 _instance;

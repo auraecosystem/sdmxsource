@@ -27,15 +27,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Xml;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+
 namespace Org.Sdmxsource.Sdmx.Util.Date
 {
-    using System;
-    using System.Xml;
-
-    using Api.Constants;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-
     /// <summary>
     /// This model class represents a Reporting Time Period
     /// </summary>

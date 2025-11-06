@@ -21,15 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.IO;
+
 namespace Org.Sdmxsource.Sdmx.Api.Engine
 {
-    
-
-    using System;
-    using System.IO;
-
-    
-
     /// <summary>
     ///     Writes Throw messages to the output stream, in the format defined by the implementation
     /// </summary>

@@ -21,25 +21,25 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.RegularExpressions;
+using log4net;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Query;
+using Org.Sdmxsource.Sdmx.Sdmxobjects.Model.Objects.Reference.Common;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.Sdmxobjects.Builder.Common.Availabledata
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Text.RegularExpressions;
-    using log4net;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
-    using Org.Sdmxsource.Sdmx.Sdmxobjects.Model.Objects.Reference.Common;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
-    using Org.Sdmxsource.Util;
-
     /// <summary> 
     /// Data query builder for Rest V2 api. For V1 use {@link RestCommonDataQueryBuilder} instead 
     /// </summary> 

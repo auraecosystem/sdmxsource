@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping.V3;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping.V3
 {
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping.V3;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-
     /// <summary>
     ///  Defines the rule for a mapping from a single source value for example
     ///  to map a value GBP, the value should simply be GBP.  However complex rules such as value must

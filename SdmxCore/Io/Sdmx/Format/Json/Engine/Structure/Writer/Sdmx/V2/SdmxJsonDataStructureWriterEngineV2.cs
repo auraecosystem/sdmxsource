@@ -23,21 +23,20 @@
 // -----------------------------------------------------------------------
 
 using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+using Org.Sdmxsource.Json;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Io.Sdmx.Api.Singleton;
+using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
+using Io.Sdmx.Utils.Core.Application;
+using System.Collections.Generic;
+using Io.Sdmx.Format.Json.Util;
+using System.Linq;
 
 namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
 {
-    using Org.Sdmxsource.Json;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Io.Sdmx.Api.Singleton;
-    using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
-    using Io.Sdmx.Utils.Core.Application;
-    using System.Collections.Generic;
-    using Io.Sdmx.Format.Json.Util;
-    using System.Linq;
-
     public class SdmxJsonDataStructureWriterEngineV2 : SdmxJsonMaintainableStructureWriterEngineV2<IDataStructureObject>, IFusionSingleton
     {
         private static SdmxJsonDataStructureWriterEngineV2 _instance;

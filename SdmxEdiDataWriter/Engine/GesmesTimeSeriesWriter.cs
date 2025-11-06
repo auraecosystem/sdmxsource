@@ -21,30 +21,30 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.IO;
+
+using Estat.Sri.SdmxEdiDataWriter.Constants;
+using Estat.Sri.SdmxEdiDataWriter.Engine;
+using Estat.Sri.SdmxEdiDataWriter.Model;
+using Estat.Sri.SdmxParseBase.Engine;
+using Estat.Sri.SdmxParseBase.Helper;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Model;
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.EdiParser.Constants;
+using Org.Sdmxsource.Sdmx.EdiParser.Helper;
+using Org.Sdmxsource.Sdmx.Util.Date;
+
 namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
 {
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-
-    using Estat.Sri.SdmxEdiDataWriter.Constants;
-    using Estat.Sri.SdmxEdiDataWriter.Engine;
-    using Estat.Sri.SdmxEdiDataWriter.Model;
-    using Estat.Sri.SdmxParseBase.Engine;
-    using Estat.Sri.SdmxParseBase.Helper;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Model;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.EdiParser.Constants;
-    using Org.Sdmxsource.Sdmx.EdiParser.Helper;
-    using Org.Sdmxsource.Sdmx.Util.Date;
-
     /// <summary>
     ///     Implementation of the DataWriter interface for writing SDMX-EDI data messages.
     /// </summary>

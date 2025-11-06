@@ -22,13 +22,13 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+
 namespace Sdmx.TestUtils.XmlRoundtripTests
 {
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Linq;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-
     /// <summary>
     /// Has methods to return all the xml sample files for structures for different SDMX schema versions.
     /// </summary>

@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="SdmxXmlStructureV2Format.cs" company="EUROSTAT">
 //   Date Created : 2016-07-11
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -27,15 +27,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Globalization;
+using System.Xml;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Format;
+
 namespace Estat.Sri.SdmxStructureMutableParser.Model
 {
-    using System;
-    using System.Globalization;
-    using System.Xml;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Format;
-
     /// <summary>
     /// The SDMX XML structure format.
     /// </summary>

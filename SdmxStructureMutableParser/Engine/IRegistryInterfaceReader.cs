@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IRegistryInterfaceReader.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,14 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Xml;
+
+using Estat.Sri.SdmxStructureMutableParser.Model;
+
+using Org.Sdmxsource.Sdmx.Util.Exception;
+
 namespace Estat.Sri.SdmxStructureMutableParser.Engine
 {
-    using System.Xml;
-
-    using Estat.Sri.SdmxStructureMutableParser.Model;
-
-    using Org.Sdmxsource.Sdmx.Util.Exception;
-
     /// <summary>
     ///     The RegistryInterfaceReader interface.
     /// </summary>

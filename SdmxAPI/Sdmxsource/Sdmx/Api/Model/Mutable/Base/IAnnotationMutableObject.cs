@@ -21,15 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
 {
-    
-
-    using System;
-    using System.Collections.Generic;
-
-    
-
     /// <summary>
     ///     The AnnotationMutableObject interface.
     /// </summary>

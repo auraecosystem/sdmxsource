@@ -1,4 +1,4 @@
-﻿using NUnit.Framework;
+using NUnit.Framework;
 using Org.Sdmxsource.Sdmx.Api.Engine;
 using Org.Sdmxsource.Sdmx.Api.Factory;
 using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
@@ -10,12 +10,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.IO;
+using System.Net;
 
 namespace ReUsingExamples
 {
-    using System.IO;
-    using System.Net;
-
     [TestFixture("http://localhost/ws/rest/datastructure/ESTAT/STS/3.1/", "http://localhost/ws/rest/data/SSTSCONS_PROD_A/?lastNObservations=1&detail=full")]
     class DownloadDataAndParseViaRest
     {

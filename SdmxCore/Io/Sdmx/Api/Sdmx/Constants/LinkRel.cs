@@ -22,12 +22,12 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+
 namespace Io.Sdmx.Api.Sdmx.Constants
 {
-    using System;
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-
     /// <summary> 
     ///  A list of rel types for the {@link ILinkobject} 
     /// </summary> 

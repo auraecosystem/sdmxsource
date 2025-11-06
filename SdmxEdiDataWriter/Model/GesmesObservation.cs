@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Globalization;
+using System.IO;
+
+using Org.Sdmxsource.Sdmx.EdiParser.Constants;
+
 namespace Estat.Sri.SdmxEdiDataWriter.Model
 {
-    using System.Globalization;
-    using System.IO;
-
-    using Org.Sdmxsource.Sdmx.EdiParser.Constants;
-
     /// <summary>
     ///     The GESMES observation value and flags
     /// </summary>

@@ -21,10 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Model;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
 {
-    using Org.Sdmxsource.Sdmx.Api.Model;
-
     /// <summary>
     ///     The structure workspace holds reference to a SubmitRegistryRequest document,
     ///     the contents of this document can be Structures, Registrations or Provisions

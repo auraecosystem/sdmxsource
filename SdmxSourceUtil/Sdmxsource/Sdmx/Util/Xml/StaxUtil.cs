@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Xml;
+
+using Org.Sdmxsource.Sdmx.Util.Date;
+
 namespace Org.Sdmxsource.Sdmx.Util.Xml
 {
-    using System;
-    using System.Xml;
-
-    using Org.Sdmxsource.Sdmx.Util.Date;
-
     /// <summary>
     ///     The stax util.
     /// </summary>

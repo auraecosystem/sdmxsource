@@ -22,11 +22,11 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Xml;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+
 namespace Io.Sdmx.Utils.Core.Xml
 {
-    using System.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-
     public class StaxException : SdmxSyntaxException
     {
         private int _lineNumber;

@@ -22,10 +22,10 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
 {
-    using System;
-
     /// <summary>
     /// IAnnotationUrlMutableObject defines an external resource. These can indicate localisation by specifying a language for the resource.
     /// Introduced in SDMX 3.0

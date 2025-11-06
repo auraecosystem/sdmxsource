@@ -21,30 +21,30 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util;
+
+using CategorySchemeRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.CategorySchemeRefType;
+using ConceptSchemeRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ConceptSchemeRefType;
+using HierarchicalCodelistRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.HierarchicalCodelistRefType;
+using MetadataStructureRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.MetadataStructureRefType;
+using OrganisationSchemeRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.OrganisationSchemeRefType;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util;
-
-    using CategorySchemeRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.CategorySchemeRefType;
-    using ConceptSchemeRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ConceptSchemeRefType;
-    using HierarchicalCodelistRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.HierarchicalCodelistRefType;
-    using MetadataStructureRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.MetadataStructureRefType;
-    using OrganisationSchemeRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.OrganisationSchemeRefType;
-
     /// <summary>
     ///     The related object structures core.
     /// </summary>

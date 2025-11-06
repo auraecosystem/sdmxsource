@@ -21,10 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Constants;
+
 namespace Org.Sdmxsource.Sdmx.Util.Date
 {
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-
     /// <summary>
     ///     This class contains information related to a GESMES/TS periodicity
     /// </summary>

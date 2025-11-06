@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="EDIUtil.cs" company="EUROSTAT">
 //   Date Created : 2014-07-22
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,19 +21,19 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Globalization;
+using System.Text.RegularExpressions;
+
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.EdiParser.Constants;
+using Org.Sdmxsource.Sdmx.EdiParser.Extension;
+using Org.Sdmxsource.Sdmx.EdiParser.Helper;
+using Org.Sdmxsource.Sdmx.EdiParser.Model.Reader;
+
 namespace Org.Sdmxsource.Sdmx.EdiParser.Util
 {
-    using System;
-    using System.Globalization;
-    using System.Text.RegularExpressions;
-
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.EdiParser.Constants;
-    using Org.Sdmxsource.Sdmx.EdiParser.Extension;
-    using Org.Sdmxsource.Sdmx.EdiParser.Helper;
-    using Org.Sdmxsource.Sdmx.EdiParser.Model.Reader;
-
     /// <summary>
     ///     EDI related utilities.
     /// </summary>

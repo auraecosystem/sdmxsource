@@ -1,21 +1,21 @@
+using System;
+using System.Collections.Generic;
+using global::Io.Sdmx.Api.Singleton;
+using global::Io.Sdmx.Api.Xml;
+using global::Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
+using global::Io.Sdmx.Format.Ml.Util;
+using global::Io.Sdmx.Utils.Core.Application;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
+using SdmxCore.IO.Sdmx.Format.Ml.Api.Engine;
+
 namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist
 {
-    using System;
-    using System.Collections.Generic;
-    using global::Io.Sdmx.Api.Singleton;
-    using global::Io.Sdmx.Api.Xml;
-    using global::Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
-    using global::Io.Sdmx.Format.Ml.Util;
-    using global::Io.Sdmx.Utils.Core.Application;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
-    using SdmxCore.IO.Sdmx.Format.Ml.Api.Engine;
-
     public class StaxCodelistReaderEngineV3 : AbstractStaxMaintainableReaderEngine<IMaintainableObject>, IFusionSingleton
     {
         private static StaxCodelistReaderEngineV3 _instance;

@@ -21,21 +21,21 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+
+using log4net;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util.Log;
+
+using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
 {
-    using System.Collections.Generic;
-
-    using log4net;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Log;
-
-    using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType;
-
     /// <summary>
     ///     Builds Version 1.o SDMX from ISdmx
     /// </summary>

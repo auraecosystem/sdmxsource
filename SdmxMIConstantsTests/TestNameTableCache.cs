@@ -21,12 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Estat.Sri.SdmxXmlConstants;
+
+using NUnit.Framework;
+
 namespace SdmxMlConstantsTests
 {
-    using Estat.Sri.SdmxXmlConstants;
-
-    using NUnit.Framework;
-
     /// <summary>
     ///     Test unit for <see cref="NameTableCache" />
     /// </summary>

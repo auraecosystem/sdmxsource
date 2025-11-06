@@ -22,14 +22,14 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Builder.Common;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common
 {
-    using System;
-    using System.Collections;
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Builder.Common;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-
     /// <summary>
     /// The query parameters for the REST structure requests.
     /// These are the same for v1 and v2, because the request parts are the same. 

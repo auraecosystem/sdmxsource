@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ConceptRepresentation.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,12 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Xml.Linq;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
 {
-    using System.Xml.Linq;
-
-    using Common;
-
     /// <summary>
     ///     <para>
     ///         ConceptRepresentation defines the core representation that are allowed for a concept. The text format allowed

@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V10.message;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V1
 {
-    using System;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V10.message;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-
     /// <summary>
     ///     The v 1 helper.
     /// </summary>

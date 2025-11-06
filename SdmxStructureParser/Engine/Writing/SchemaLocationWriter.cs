@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="SchemaLocationWriter.cs" company="EUROSTAT">
 //   Date Created : 2013-06-06
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,17 +21,17 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Text;
+using System.Xml.Linq;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+
+using Xml.Schema.Linq;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Text;
-    using System.Xml.Linq;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-
-    using Xml.Schema.Linq;
-
     /// <summary>
     /// The Schema location writer
     /// </summary>

@@ -21,12 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+
 namespace Org.Sdmxsource.Sdmx.Util.Date
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-
     /// <summary>
     ///     Bi-annual frequency
     /// </summary>

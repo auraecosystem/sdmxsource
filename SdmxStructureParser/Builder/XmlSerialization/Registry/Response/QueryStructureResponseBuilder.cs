@@ -21,20 +21,20 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V2;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V21;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1;
+using Org.Sdmxsource.Sdmx.Structureparser.Factory;
+
+using Xml.Schema.Linq;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V2;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V21;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1;
-    using Org.Sdmxsource.Sdmx.Structureparser.Factory;
-
-    using Xml.Schema.Linq;
-
     /// <summary>
     ///     Builds error and success responses for querying structures.
     /// </summary>

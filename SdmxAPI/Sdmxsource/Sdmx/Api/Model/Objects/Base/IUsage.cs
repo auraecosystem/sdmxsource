@@ -22,10 +22,10 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Constants;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
 {
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-
     /// <summary>
     /// The usage attribute indicates whether an attribute/measure value must be available for any corresponding existing observation.
     /// </summary>

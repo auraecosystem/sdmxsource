@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.Api.Model.Format;
+
 namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model
 {
-    
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Format;
-
-    
-
     /// <summary>
     ///     RestQueryFormat class
     /// </summary>

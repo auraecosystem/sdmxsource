@@ -22,24 +22,22 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+
+
+using System.Xml.Linq;
+
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Factory;
+using Org.Sdmxsource.Sdmx.Api.Model.Format;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder;
+using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2;
+using Org.Sdmxsource.Sdmx.Structureparser.Model;
+
 namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
 {
-    
-
-    using System.Xml.Linq;
-
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Factory;
-    using Org.Sdmxsource.Sdmx.Api.Model.Format;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
-    using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder;
-    using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2;
-    using Org.Sdmxsource.Sdmx.Structureparser.Model;
-
-    
-
     /// <summary>
     ///     The data query factory implementation.
     /// </summary>

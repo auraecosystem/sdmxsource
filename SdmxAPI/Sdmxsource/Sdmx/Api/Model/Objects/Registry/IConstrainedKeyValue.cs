@@ -22,10 +22,10 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry
 {
-    using Org.Sdmxsource.Sdmx.Api.Model.Data;
-
     public interface IConstrainedKeyValue : IKeyValue
     {
         bool IsRemovePrefix();

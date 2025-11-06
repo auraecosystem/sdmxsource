@@ -22,12 +22,12 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-
     /// <summary>
     /// Contains the possible operators that can be used to compare a value against a query parameter.
     /// </summary>

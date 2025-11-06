@@ -21,15 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme
 {
-    
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-
-    
-
     /// <summary>
     ///     The ReportingTaxonomyMutableObject interface.
     /// </summary>

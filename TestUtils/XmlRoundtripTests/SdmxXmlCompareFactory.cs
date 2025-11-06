@@ -22,12 +22,12 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.XmlHelper;
+
 namespace Sdmx.TestUtils.XmlRoundtripTests
 {
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.XmlHelper;
-
     public class SdmxXmlCompareFactory
     {
         private readonly IDictionary<SdmxSchemaEnumType, XmlCompareEngine> _engines

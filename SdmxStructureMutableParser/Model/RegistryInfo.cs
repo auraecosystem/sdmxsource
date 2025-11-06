@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="RegistryInfo.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,10 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+
 namespace Estat.Sri.SdmxStructureMutableParser.Model
 {
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-
     /// <summary>
     ///     The registry info.
     /// </summary>

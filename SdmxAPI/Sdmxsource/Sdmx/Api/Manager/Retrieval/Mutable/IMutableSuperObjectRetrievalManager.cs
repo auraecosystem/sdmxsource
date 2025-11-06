@@ -21,15 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
 {
-    
-
-    using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-
-    
-
     /// <summary>
     ///     This interface is responsible for providing methods to Retrieve Mutable variants of the SuperObjects
     /// </summary>

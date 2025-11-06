@@ -21,15 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.Collections.Generic;
+using System.Text;
+
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    
-
-    using System.Collections.Generic;
-    using System.Text;
-
-    
-
     /// <summary>
     ///     Enumerated list of all the different data formats that SDMX supports.
     ///     <p />

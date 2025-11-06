@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="EdiPrefixExtension.cs" company="EUROSTAT">
 //   Date Created : 2014-07-23
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.EdiParser.Constants;
+using Org.Sdmxsource.Sdmx.EdiParser.Properties;
+
 namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.EdiParser.Constants;
-    using Org.Sdmxsource.Sdmx.EdiParser.Properties;
-
     /// <summary>
     ///     Extensions for <see cref="EdiPrefix" />
     /// </summary>

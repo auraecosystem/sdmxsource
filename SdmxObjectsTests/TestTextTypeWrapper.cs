@@ -27,13 +27,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using NUnit.Framework;
+
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+
 namespace SdmxObjectsTests
 {
-    using NUnit.Framework;
-
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-
     /// <summary>
     /// Tests the <see cref="TextTypeWrapperImpl"/>
     /// </summary>

@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.SubmissionResponse
 {
-    
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-
-    
-
     /// <summary>
     ///     Response from a SDMX Registry for a Registration submission
     /// </summary>

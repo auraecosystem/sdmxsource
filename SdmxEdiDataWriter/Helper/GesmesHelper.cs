@@ -21,19 +21,19 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Globalization;
+using System.IO;
+using System.Security;
+using System.Text;
+
+using Estat.Sri.SdmxXmlConstants;
+
+using Org.Sdmxsource.Sdmx.EdiParser.Constants;
+using Org.Sdmxsource.Sdmx.Util.Date;
+
 namespace Org.Sdmxsource.Sdmx.EdiParser.Helper
 {
-    using System;
-    using System.Globalization;
-    using System.IO;
-    using System.Security;
-    using System.Text;
-
-    using Estat.Sri.SdmxXmlConstants;
-
-    using Org.Sdmxsource.Sdmx.EdiParser.Constants;
-    using Org.Sdmxsource.Sdmx.Util.Date;
-
     /// <summary>
     ///     A collection of useful static methods for writing GESMES messages
     /// </summary>

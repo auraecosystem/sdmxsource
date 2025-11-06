@@ -22,20 +22,20 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Io.Sdmx.Format.Ml.Api.Engine;
+using NUnit.Framework;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping.V3;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping.V3;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using SdmxCoreTests.TestInstances;
+using SdmxCoreTests.TestUtils;
+
 namespace SdmxCoreTests.Format.Ml.Reader.Generic
 {
-    using Io.Sdmx.Format.Ml.Api.Engine;
-    using NUnit.Framework;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping.V3;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping.V3;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using SdmxCoreTests.TestInstances;
-    using SdmxCoreTests.TestUtils;
-
     public abstract class AbstractTestReadingRepresentationMap : AbstractReaderTests
     {
 

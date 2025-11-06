@@ -21,11 +21,11 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.IO;
+
 namespace Org.Sdmxsource.Util.Io
 {
-    using System;
-    using System.IO;
-
     /// <summary>
     ///     Built from an InputStream - copies the data to a local temporary file, and allocates the information out as new
     ///     input streams on demand

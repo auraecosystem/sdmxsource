@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    
-
-    using System.Collections.Generic;
-
-    
-
     /// <summary>
     ///     Contains an enumerated list of the SDMX standard error codes, along with an english representation of the error
     /// </summary>

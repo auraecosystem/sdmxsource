@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="TestContactObject.cs" company="EUROSTAT">
 //   Date Created : 2016-08-01
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -27,15 +27,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Linq;
+
+using NUnit.Framework;
+
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+
 namespace SdmxObjectsTests
 {
-    using System.Linq;
-
-    using NUnit.Framework;
-
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-
     [TestFixture]
     public class TestContactObject
     {

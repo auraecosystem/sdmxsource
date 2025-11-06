@@ -22,11 +22,11 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
 {
-    using System;
-    using Sdmxsource.Sdmx.Api.Exception;
-
     /// <summary>
     /// OccurrenceBean is used to express the maximum occurrence of an object. It combines an integer, equal or greater than 1,
     /// and the literal text, "unbounded", for objects which have no upper limit on its occurrence

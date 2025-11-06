@@ -21,18 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.Collections.Generic;
+using System.IO;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Format;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
+
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Output
 {
-    
-
-    using System.Collections.Generic;
-    using System.IO;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Format;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
-
-    
-
     /// <summary>
     ///     The schema writer manager interface
     /// </summary>

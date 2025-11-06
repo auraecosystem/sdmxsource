@@ -1,8 +1,8 @@
-﻿namespace Org.Sdmxsource.Sdmx.DataParser.Engine
-{
-    using Api.Constants.InterfaceConstant;
-    using Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+using Org.Sdmxsource.Sdmx.Api.Engine;
 
+namespace Org.Sdmxsource.Sdmx.DataParser.Engine
+{
     /// <inheritdoc />
     public class NoGregorianPeriodDataWriterEngine : ReportingPeriodDataWriterEngineBase
     {

@@ -1,9 +1,9 @@
+using S = global::System;
+using IO = global::System.IO;
+using T = global::System.Text;
+
 namespace XObjectsGenerator
 {
-    using S = global::System;
-    using IO = global::System.IO;
-    using T = global::System.Text;
-
     internal class Update: S.IDisposable
     {
         private readonly IO.MemoryStream stream = new IO.MemoryStream();

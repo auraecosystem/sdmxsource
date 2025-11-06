@@ -22,17 +22,17 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Io.Sdmx.Core.Sdmx.Api.Engine.Structure;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+using Newtonsoft.Json.Linq;
+using SdmxCoreTests.Format.Json.Engine.Structure.Reader.Generic;
+using NUnit.Framework;
+
 namespace SdmxCoreTests.Format.Json.Engine.Structure.Writer.Generic
 {
-    using Io.Sdmx.Core.Sdmx.Api.Engine.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-    using Newtonsoft.Json.Linq;
-    using SdmxCoreTests.Format.Json.Engine.Structure.Reader.Generic;
-    using NUnit.Framework;
-
     public class AbstractWriterTests : AbstractReadWriteTests
     {
         protected bool isDebug = false;

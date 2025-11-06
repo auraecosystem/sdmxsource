@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ReportType.cs" company="EUROSTAT">
 //   Date Created : 2013-03-14
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -22,12 +22,12 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Xml.Linq;
+using System.Xml.Schema;
+using Xml.Schema.Linq;
+
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common
 {
-    using System.Xml.Linq;
-    using System.Xml.Schema;
-    using Xml.Schema.Linq;
-
     /// <summary>
     ///     TODO: Update summary.
     /// </summary>

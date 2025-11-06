@@ -22,11 +22,11 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using Org.Sdmxsource.Sdmx.Api.Model.Query;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 {
-    using System;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
-
     /// <summary>
     /// The basic implementation of <see cref="IDataQueryIterator"/>.
     /// </summary>

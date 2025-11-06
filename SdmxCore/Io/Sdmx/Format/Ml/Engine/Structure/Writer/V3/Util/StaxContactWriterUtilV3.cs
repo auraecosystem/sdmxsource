@@ -22,13 +22,13 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using Io.Sdmx.Format.Ml.Constant;
+using Io.Sdmx.Utils.Core.Xml;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util
 {
-    using System.Collections.Generic;
-    using Io.Sdmx.Format.Ml.Constant;
-    using Io.Sdmx.Utils.Core.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
     public class StaxContactWriterUtilV3
     {
         /// <summary> 

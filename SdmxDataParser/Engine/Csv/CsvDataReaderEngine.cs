@@ -1,30 +1,30 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Text.RegularExpressions;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Util;
+
+using CsvHelper;
+using CsvHelper.Configuration;
+
+using Org.Sdmxsource.Sdmx.DataParser.Engine.Reader;
+
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Globalization;
-    using System.IO;
-    using System.Linq;
-    using System.Text.RegularExpressions;
-
-    using Api.Constants;
-    using Api.Engine;
-    using Api.Exception;
-    using Api.Manager.Retrieval;
-    using Api.Model.Data;
-    using Api.Model.Header;
-    using Api.Model.Objects.DataStructure;
-    using Api.Util;
-
-    using CsvHelper;
-    using CsvHelper.Configuration;
-
-    using Reader;
-
-    using SdmxObjects.Model.Data;
-    using SdmxObjects.Model.Header;
-    using Util.Objects.Reference;
-
     /// <summary>
     /// 
     /// </summary>

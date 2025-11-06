@@ -21,15 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ValidityPeriod;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist
 {
-    
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ValidityPeriod;
-
-    
-
     /// <summary>
     ///     The CodeMutableObject interface.
     /// </summary>

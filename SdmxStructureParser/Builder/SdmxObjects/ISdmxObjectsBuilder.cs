@@ -21,15 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Xml.Linq;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+
+using Structure = Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.Structure;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
 {
-    using System.Xml.Linq;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-
-    using Structure = Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.Structure;
-
     /// <summary>
     ///     SDMXObjects builder builds SDMXObjects from <see cref="XElement" />
     /// </summary>

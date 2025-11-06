@@ -22,10 +22,10 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Constants;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
 {
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-
     public class TextTypeBuilderv3
     {
         public static TextType Build(string dataType)

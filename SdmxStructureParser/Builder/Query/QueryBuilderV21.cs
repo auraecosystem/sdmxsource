@@ -23,44 +23,43 @@
 // -----------------------------------------------------------------------
 
 using System.Linq;
+using System;
+using System.Collections.Generic;
+using System.Xml.Linq;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+
+using CategorisationQueryType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.CategorisationQueryType;
+using CategorySchemeQueryType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.CategorySchemeQueryType;
+using CodelistQueryType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.CodelistQueryType;
+using ConceptSchemeQueryType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.ConceptSchemeQueryType;
+using ConstraintQueryType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.ConstraintQueryType;
+using DataflowQueryType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.DataflowQueryType;
+using DataStructureQueryType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.DataStructureQueryType;
+using HierarchicalCodelistQueryType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.HierarchicalCodelistQueryType;
+using MetadataflowQueryType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.MetadataflowQueryType;
+using MetadataStructureQueryType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.MetadataStructureQueryType;
+using OrganisationSchemeQueryType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.OrganisationSchemeQueryType;
+using ProcessQueryType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.ProcessQueryType;
+using ProvisionAgreementQueryType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.ProvisionAgreementQueryType;
+using QueryRegistrationRequestType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry.QueryRegistrationRequestType;
+using ReportingTaxonomyQueryType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.ReportingTaxonomyQueryType;
+using StructureSetQueryType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.StructureSetQueryType;
+using StructuresQueryType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.StructuresQueryType;
+using TimeRangeCore = Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex.TimeRangeCore;
 
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Xml.Linq;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-
-    using CategorisationQueryType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.CategorisationQueryType;
-    using CategorySchemeQueryType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.CategorySchemeQueryType;
-    using CodelistQueryType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.CodelistQueryType;
-    using ConceptSchemeQueryType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.ConceptSchemeQueryType;
-    using ConstraintQueryType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.ConstraintQueryType;
-    using DataflowQueryType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.DataflowQueryType;
-    using DataStructureQueryType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.DataStructureQueryType;
-    using HierarchicalCodelistQueryType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.HierarchicalCodelistQueryType;
-    using MetadataflowQueryType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.MetadataflowQueryType;
-    using MetadataStructureQueryType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.MetadataStructureQueryType;
-    using OrganisationSchemeQueryType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.OrganisationSchemeQueryType;
-    using ProcessQueryType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.ProcessQueryType;
-    using ProvisionAgreementQueryType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.ProvisionAgreementQueryType;
-    using QueryRegistrationRequestType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry.QueryRegistrationRequestType;
-    using ReportingTaxonomyQueryType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.ReportingTaxonomyQueryType;
-    using StructureSetQueryType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.StructureSetQueryType;
-    using StructuresQueryType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.StructuresQueryType;
-    using TimeRangeCore = Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex.TimeRangeCore;
-
     /// <summary>
     ///     The query bean builder v 21.
     /// </summary>

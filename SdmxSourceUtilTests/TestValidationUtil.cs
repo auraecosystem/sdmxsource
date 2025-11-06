@@ -23,16 +23,15 @@
 // -----------------------------------------------------------------------
 
 using System;
+using NUnit.Framework;
+
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Util.Objects;
 
 namespace SdmxSourceUtilTests
 {
-    using NUnit.Framework;
-
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Util.Objects;
-
     /// <summary>
     ///     Test unit for <see cref="ValidationUtil"/>
     /// </summary>

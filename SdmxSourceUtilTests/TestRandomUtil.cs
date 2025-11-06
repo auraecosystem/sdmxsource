@@ -23,13 +23,12 @@
 // -----------------------------------------------------------------------
 
 using System;
+using NUnit.Framework;
+
+using Org.Sdmxsource.Util.Random;
 
 namespace SdmxSourceUtilTests
 {
-    using NUnit.Framework;
-
-    using Org.Sdmxsource.Util.Random;
-
     /// <summary> Test unit class for <see cref="RandomUtil"/> </summary>
     [TestFixture]
     public class TestRandomUtil

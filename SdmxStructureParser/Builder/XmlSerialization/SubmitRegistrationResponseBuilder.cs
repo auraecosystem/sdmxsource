@@ -21,15 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.SubmissionResponse;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Response;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization
 {
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.SubmissionResponse;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Response;
-
     /// <summary>
     ///     The submit registration response builder.
     /// </summary>

@@ -21,12 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Text;
+using System.Threading;
+
 namespace Org.Sdmxsource.Util.Random
 {
-    using System;
-    using System.Text;
-    using System.Threading;
-
     /// <summary>
     ///     The random util.
     /// </summary>

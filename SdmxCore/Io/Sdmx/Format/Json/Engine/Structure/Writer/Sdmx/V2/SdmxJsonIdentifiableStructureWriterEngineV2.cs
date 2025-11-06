@@ -22,14 +22,14 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
+using Org.Sdmxsource.Json;
+using SdmxCore.IO.Sdmx.Format.Json.Constant;
+using Io.Sdmx.Format.Json.Util;
+
 namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
 {
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
-    using Org.Sdmxsource.Json;
-    using SdmxCore.IO.Sdmx.Format.Json.Constant;
-    using Io.Sdmx.Format.Json.Util;
-
     public abstract class SdmxJsonIdentifiableStructureWriterEngineV2<T>
         where T : IIdentifiableObject
     {

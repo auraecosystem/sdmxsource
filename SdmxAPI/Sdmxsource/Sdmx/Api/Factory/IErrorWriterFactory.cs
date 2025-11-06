@@ -21,15 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Model;
+
 namespace Org.Sdmxsource.Sdmx.Api.Factory
 {
-    
-
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Model;
-
-    
-
     /// <summary>
     ///     Plugin factory used to return error messages in the format specified
     /// </summary>

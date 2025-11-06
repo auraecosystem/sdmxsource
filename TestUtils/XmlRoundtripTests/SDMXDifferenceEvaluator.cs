@@ -22,13 +22,13 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Xml;
+using Org.Sdmxsource.Sdmx.Util.Date;
+using Org.XmlUnit.Diff;
+
 namespace Sdmx.TestUtils.XmlRoundtripTests
 {
-    using System;
-    using System.Xml;
-    using Org.Sdmxsource.Sdmx.Util.Date;
-    using Org.XmlUnit.Diff;
-
     public static class SDMXDifferenceEvaluator
     {
         /// <summary>

@@ -22,18 +22,18 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Linq;
+using Org.Sdmxsource.Sdmx.Api.Builder.Common;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex;
+using Org.Sdmxsource.Sdmx.Util.Sdmx;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common
 {
-    using System;
-    using System.Linq;
-    using Org.Sdmxsource.Sdmx.Api.Builder.Common;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex;
-    using Org.Sdmxsource.Sdmx.Util.Sdmx;
-    using Org.Sdmxsource.Util;
-
     /// <summary>
     /// Builds a <see cref="ICommonStructureQuery"/> from REST v1 request.
     /// </summary>

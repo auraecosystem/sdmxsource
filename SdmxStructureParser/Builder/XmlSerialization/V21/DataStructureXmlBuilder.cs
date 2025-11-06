@@ -21,25 +21,25 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers;
+using Org.Sdmxsource.Sdmx.Util.Objects.Annotation;
+using Org.Sdmxsource.Util;
+
+using DimensionList = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.DimensionList;
+using MeasureList = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.MeasureList;
+using PrimaryMeasure = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.PrimaryMeasure;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 {
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Annotation;
-    using Org.Sdmxsource.Util;
-
-    using DimensionList = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.DimensionList;
-    using MeasureList = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.MeasureList;
-    using PrimaryMeasure = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.PrimaryMeasure;
-
     /// <summary>
     ///     The data structure XML bean builder.
     /// </summary>

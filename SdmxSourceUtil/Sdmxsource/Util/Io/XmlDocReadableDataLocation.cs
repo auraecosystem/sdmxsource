@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="XmlDocReadableDataLocation.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,15 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.IO;
+using System.Text;
+using System.Xml;
+
+using Org.Sdmxsource.Sdmx.Api.Util;
+
 namespace Org.Sdmxsource.Util.Io
 {
-    using System;
-    using System.IO;
-    using System.Text;
-    using System.Xml;
-
-    using Org.Sdmxsource.Sdmx.Api.Util;
-
     /// <summary>
     ///     A <see cref="IReadableDataLocation" /> implementation that reads data from a
     /// </summary>

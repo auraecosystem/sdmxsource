@@ -21,12 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.IO;
+
+using Org.Sdmxsource.Sdmx.Api.Util;
+
 namespace Org.Sdmxsource.Util.Io
 {
-    using System.IO;
-
-    using Org.Sdmxsource.Sdmx.Api.Util;
-
     /// <summary>
     ///     The writeable data location tmp.
     /// </summary>

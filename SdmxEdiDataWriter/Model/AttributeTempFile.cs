@@ -21,19 +21,19 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Text;
+
+using Estat.Sri.SdmxEdiDataWriter.Constants;
+using Estat.Sri.SdmxEdiDataWriter.Engine;
+
+using Org.Sdmxsource.Sdmx.EdiParser.Constants;
+using Org.Sdmxsource.Sdmx.EdiParser.Helper;
+
 namespace Estat.Sri.SdmxEdiDataWriter.Model
 {
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Text;
-
-    using Estat.Sri.SdmxEdiDataWriter.Constants;
-    using Estat.Sri.SdmxEdiDataWriter.Engine;
-
-    using Org.Sdmxsource.Sdmx.EdiParser.Constants;
-    using Org.Sdmxsource.Sdmx.EdiParser.Helper;
-
     /// <summary>
     ///     This class holds <see cref="FileStream" /> and <see cref="GesmesAttributeGroupWriter" /> instances for attribute
     ///     value on-disk buffering

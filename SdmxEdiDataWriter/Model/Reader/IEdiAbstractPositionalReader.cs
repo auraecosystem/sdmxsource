@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.EdiParser.Model.Document;
+
 namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.EdiParser.Model.Document;
-
     /// <summary>
     ///     The EdiAbstractPositionalReader interface.
     /// </summary>

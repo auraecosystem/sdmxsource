@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
 {
-    
-
-    using System.Collections.Generic;
-
-    
-
     /// <summary>
     ///     A DataQuerySelection represents a single dimension, with one or more code selections for it.
     /// </summary>

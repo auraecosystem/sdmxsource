@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.Api.Engine;
+
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Persist
 {
-    
-
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-
-    
-
     /// <summary>
     ///     Manages the persistence of data obtained from a DataReaderEngine
     /// </summary>

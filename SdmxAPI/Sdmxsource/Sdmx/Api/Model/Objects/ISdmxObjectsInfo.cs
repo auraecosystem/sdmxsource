@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
 {
-    
-
-    using System.Collections.Generic;
-
-    
-
     /// <summary>
     ///     The SdmxObjectsInfo interface.
     /// </summary>

@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
+
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Persist.Mutable
 {
-    
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
-
-    
-
     /// <summary>
     ///     Manages the persistence of registrations - this interface deals with mutable sdmxObjects, so extra validation is
     ///     performed to

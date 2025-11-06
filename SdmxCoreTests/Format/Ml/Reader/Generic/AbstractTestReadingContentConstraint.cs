@@ -22,13 +22,13 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Io.Sdmx.Format.Ml.Api.Engine;
+using NUnit.Framework;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using SdmxCoreTests.TestInstances;
+
 namespace SdmxCoreTests.Format.Ml.Reader.Generic
 {
-    using Io.Sdmx.Format.Ml.Api.Engine;
-    using NUnit.Framework;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using SdmxCoreTests.TestInstances;
-
     public abstract class AbstractTestReadingContentConstraint : AbstractReaderTests
     {
         public AbstractTestReadingContentConstraint(SdmxSchema version, IStaxStructureReaderEngine writer)

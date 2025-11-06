@@ -22,12 +22,12 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Security.Principal;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common;
+
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
 {
-    using System.Security.Principal;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common;
-
     /// <summary>
     /// Replaces the IAuthMutableStructureSearchManager.RetrieveStructures method from sdmxextension.
     /// Used only for SOAP 2.0 requests - until end of support.

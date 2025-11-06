@@ -21,15 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Reflection;
+
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Util.Reflect
 {
-    using System;
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Reflection;
-
-    using Org.Sdmxsource.Util.Extensions;
-
     /// <summary>
     ///     The reflect util.
     /// </summary>

@@ -22,16 +22,16 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Io.Sdmx.Api.Singleton;
+using Io.Sdmx.Api.Xml;
+using Io.Sdmx.Utils.Core.Application;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using System.Collections.Generic;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
 {
-    using Io.Sdmx.Api.Singleton;
-    using Io.Sdmx.Api.Xml;
-    using Io.Sdmx.Utils.Core.Application;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Util.Extensions;
-
     public class StaxStructureReaderEngineV3 : AbstractStaxStructureReaderEngineV3, IFusionSingleton
     {
         private static readonly IDictionary<string, SdmxStructureEnumType> _structureTypesToNodeName

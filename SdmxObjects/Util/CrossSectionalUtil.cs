@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="CrossSectionalUtil.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -26,14 +26,13 @@ using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
+using System;
+using System.Linq;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
 
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
 {
-    using System;
-    using System.Linq;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
-
     /// <summary>
     ///     The cross sectional data structure helper class.
     /// </summary>

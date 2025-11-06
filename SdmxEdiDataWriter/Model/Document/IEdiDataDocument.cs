@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IEdiDataDocument.cs" company="EUROSTAT">
 //   Date Created : 2014-03-20
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,12 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.EdiParser.Model.Reader;
+
 namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.EdiParser.Model.Reader;
-
     /// <summary>
     ///     An EDI Data document wraps an EDI data portion of an EDIDocument and can iterate the datasets if given the correct
     ///     DSD that describes the data.

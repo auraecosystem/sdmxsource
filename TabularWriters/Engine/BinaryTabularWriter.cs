@@ -21,12 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.IO;
+
 namespace Estat.Sri.TabularWriters.Engine
 {
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-
     /// <summary>
     ///     A fast binary tabular writer.
     /// </summary>

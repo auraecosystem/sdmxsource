@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    
-
-    using System.Collections.Generic;
-
-    
-
     /// <summary>
     ///     Contains the base query types, without concern for the detail of the query.
     ///     <p />

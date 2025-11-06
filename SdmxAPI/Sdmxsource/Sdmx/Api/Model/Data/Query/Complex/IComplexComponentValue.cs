@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex
 {
-    
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-
-    
-
     /// <summary>
     ///     It models the dimension or attribute or primary measure or time value for which data is requested.
     ///     The value of the component is accompanied by the operator to apply to the string value.

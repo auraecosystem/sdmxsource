@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="RestDataQueryManager.cs" company="EUROSTAT">
 //   Date Created : 2015-05-14
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,20 +21,20 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.IO;
+
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Data;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Rest;
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
+using Org.Sdmxsource.Sdmx.Api.Model.Query;
+using Org.Sdmxsource.Sdmx.DataParser.Manager;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query;
+
 namespace Org.Sdmxsource.Sdmx.DataParser.Rest
 {
-    using System.IO;
-
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Data;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Rest;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
-    using Org.Sdmxsource.Sdmx.DataParser.Manager;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query;
-
     /// <summary>
     ///     This class obtains a DataWriterEngine for a DataFormat, builds a DataQuery from a RESTDataQuery
     ///     and passes this information on to a SdmxDataRetrievalWithWriter to fulfill the query

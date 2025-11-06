@@ -21,17 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.IO;
+
+using Org.Sdmxsource.Sdmx.Api.Model;
+
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Output
 {
-    
-
-    using System;
-    using System.IO;
-
-    using Org.Sdmxsource.Sdmx.Api.Model;
-
-    
-
     /// <summary>
     ///     Responsible for writing error messages in the format given
     /// </summary>

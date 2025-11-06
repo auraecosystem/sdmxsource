@@ -22,10 +22,10 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+
 namespace Org.Sdmxsource.Sdmx.Util.Objects
 {
-    using System;
-
     public class HeaderUtil
     {
         private static int i = 0;

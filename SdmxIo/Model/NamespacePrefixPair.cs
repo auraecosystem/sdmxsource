@@ -21,10 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
 namespace Estat.Sri.SdmxParseBase.Model
 {
-    using System;
-
     /// <summary>
     ///     This class holds a namespace and prefix pair
     /// </summary>

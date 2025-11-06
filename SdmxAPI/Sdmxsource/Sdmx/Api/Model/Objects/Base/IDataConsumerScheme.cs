@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
 {
-    
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-
-    
-
     /// <summary>
     ///     Represents an SDMX Data Consumer Scheme
     /// </summary>

@@ -21,15 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+using System.IO;
+
+using NUnit.Framework;
+
+using Org.Sdmxsource.Util.Io;
+
 namespace SdmxSourceUtilTests
 {
-    using System.Collections.Generic;
-    using System.IO;
-
-    using NUnit.Framework;
-
-    using Org.Sdmxsource.Util.Io;
-
     /// <summary>
     ///     Test unit class for <see cref="StreamUtil" />
     /// </summary>

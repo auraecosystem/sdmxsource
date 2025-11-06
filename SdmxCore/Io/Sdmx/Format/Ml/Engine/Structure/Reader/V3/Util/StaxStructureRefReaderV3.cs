@@ -22,13 +22,13 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Io.Sdmx.Api.Xml;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util
 {
-    using Io.Sdmx.Api.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-
     public class StaxStructureRefReaderV3
     {
         public static IStructureReference GetStructureReference(IStaxReader staxReader, params SdmxStructureEnumType[] targetStructure)

@@ -1,3 +1,7 @@
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
 
 // -----------------------------------------------------------------------
 // <copyright file="CommonTimePeriodFilter.cs" company="EUROSTAT">
@@ -24,11 +28,6 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common
 {
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
-
     public class CommonTimePeriodFilter : ICommonTimePeriodFilter
     {
         private readonly LogicalOperator logicalOperator;

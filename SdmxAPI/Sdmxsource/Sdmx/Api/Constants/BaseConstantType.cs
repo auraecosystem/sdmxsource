@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    
-
-    using System;
-
-    
-
     /// <summary>
     ///     Base class for Constant classes which glues them with the specified <typeparamref name="T" />
     /// </summary>

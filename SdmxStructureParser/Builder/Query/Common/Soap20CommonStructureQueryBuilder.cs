@@ -22,21 +22,21 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using System.Text;
+using log4net;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common;
+using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
+using Org.Sdmxsource.Sdmx.Structureparser.Workspace;
+using Org.Sdmxsource.Util.Io;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query.Common
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Text;
-    using log4net;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common;
-    using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
-    using Org.Sdmxsource.Sdmx.Structureparser.Workspace;
-    using Org.Sdmxsource.Util.Io;
-
     /// <summary>
     /// Note this does not implement CommonStructureQueryBuilder because it does not build a CommonStructureQuery.
     /// Instead it builds a Soap20CommonStructureQuery used only by soap 2.0 requests.

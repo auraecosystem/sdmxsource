@@ -21,12 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.IO;
+
 namespace Org.Sdmxsource.Util.Io
 {
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-
     /// <summary>
     ///     The stream util.
     /// </summary>

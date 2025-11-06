@@ -22,11 +22,11 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Io.Sdmx.Utils.Core.Xml;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+
 namespace Io.Sdmx.Format.Ml.Constant
 {
-    using Io.Sdmx.Utils.Core.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-
     public class StaxStructureWriterUtil
     {
         public static readonly Namespace XmlNs = new Namespace("http://www.w3.org/XML/1998/namespace", "xml");

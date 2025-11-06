@@ -21,14 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.IO;
+
+using NUnit.Framework;
+
+using Org.Sdmxsource.Util.Io;
+
 namespace SdmxSourceUtilTests
 {
-    using System.IO;
-
-    using NUnit.Framework;
-
-    using Org.Sdmxsource.Util.Io;
-
     /// <summary> Test unit class for <see cref="WriteableDataLocationTmp"/> </summary>
     [TestFixture]
     public class TestWriteableDataLocationTmp

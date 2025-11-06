@@ -21,16 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.ConceptScheme
 {
-    
-
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
-
-    
-
     /// <summary>
     ///     The ConceptSchemeMutableObjectBase interface.
     /// </summary>

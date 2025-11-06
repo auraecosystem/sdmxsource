@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="EdiParseManager.cs" company="EUROSTAT">
 //   Date Created : 2014-07-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,20 +21,20 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+using System.IO;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Factory;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.EdiParser.Engine;
+using Org.Sdmxsource.Sdmx.EdiParser.Model;
+using Org.Sdmxsource.Util.Io;
+
 namespace Org.Sdmxsource.Sdmx.EdiParser.Manager
 {
-    using System.Collections.Generic;
-    using System.IO;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Factory;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.EdiParser.Engine;
-    using Org.Sdmxsource.Sdmx.EdiParser.Model;
-    using Org.Sdmxsource.Util.Io;
-
     /// <summary>
     ///     The EDI parse manager.
     /// </summary>

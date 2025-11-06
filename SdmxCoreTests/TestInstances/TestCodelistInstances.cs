@@ -22,20 +22,20 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
+using System.Linq;
+using Org.Sdmxsource.Util.Extensions;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using SdmxCoreTests.TestUtils;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using System;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+
 namespace SdmxCoreTests.TestInstances
 {
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
-    using System.Linq;
-    using Org.Sdmxsource.Util.Extensions;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using SdmxCoreTests.TestUtils;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using System;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-
     public class TestCodelistInstances
     {
         /// <summary> 

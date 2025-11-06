@@ -22,14 +22,14 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using SdmxCoreTests.TestUtils;
+using Io.Sdmx.Core.Sdmx.Api.Engine.Structure;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using NUnit.Framework;
+
 namespace SdmxCoreTests.Format.Json.Engine.Structure.Writer.Generic
 {
-    using SdmxCoreTests.TestUtils;
-    using Io.Sdmx.Core.Sdmx.Api.Engine.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using NUnit.Framework;
-
     public abstract class AbstractTestWritingDataflow : AbstractWriterTests
     {
         public AbstractTestWritingDataflow(string format, IStructureWriterEngine writer) : base(SdmxStructureEnumType.Dataflow, format, writer)

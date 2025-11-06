@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
-
     /// <summary>
     ///     Utility methods for dealing with CodeLists.
     /// </summary>

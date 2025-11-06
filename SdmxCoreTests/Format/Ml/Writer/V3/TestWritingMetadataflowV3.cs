@@ -22,12 +22,12 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using SdmxCoreTests.Format.Ml.Writer.Generic;
+
 namespace SdmxCoreTests.Format.Ml.Writer.V3
 {
-    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using SdmxCoreTests.Format.Ml.Writer.Generic;
-
     public class TestWritingMetadataflowV3 : AbstractTestWritingMetadataflow
     {
         public TestWritingMetadataflowV3() 

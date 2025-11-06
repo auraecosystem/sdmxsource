@@ -21,11 +21,11 @@
 // permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
-    using System;
-    using System.Collections.Generic;
-
     /// <summary>
     ///     The locale constants.
     /// </summary>

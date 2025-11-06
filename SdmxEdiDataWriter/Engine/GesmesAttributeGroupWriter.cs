@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.IO;
+using System.Text;
+
+using Estat.Sri.SdmxEdiDataWriter.Model;
+
 namespace Estat.Sri.SdmxEdiDataWriter.Engine
 {
-    using System.IO;
-    using System.Text;
-
-    using Estat.Sri.SdmxEdiDataWriter.Model;
-
     /// <summary>
     ///     A binary writer for <see cref="GesmesAttributeGroup" />
     /// </summary>

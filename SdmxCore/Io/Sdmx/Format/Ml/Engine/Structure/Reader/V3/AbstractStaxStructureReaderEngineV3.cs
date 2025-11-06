@@ -22,34 +22,34 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using Io.Sdmx.Api.Xml;
+using Io.Sdmx.Format.Ml.Api.Engine;
+using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Categorisation;
+using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.CategoryScheme;
+using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist;
+using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint;
+using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Hcl;
+using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Metadata;
+using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.OrgScheme;
+using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Provision;
+using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.RepresentationMap;
+using Io.Sdmx.Utils.Core.Xml;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist;
+using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Hcl;
+using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Metadata;
+using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.OrgScheme;
+using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.StructureMap;
+
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
 {
-    using System.Collections.Generic;
-    using Io.Sdmx.Api.Xml;
-    using Io.Sdmx.Format.Ml.Api.Engine;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Categorisation;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.CategoryScheme;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Hcl;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Metadata;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.OrgScheme;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Provision;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.RepresentationMap;
-    using Io.Sdmx.Utils.Core.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-    using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist;
-    using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Hcl;
-    using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Metadata;
-    using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.OrgScheme;
-    using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.StructureMap;
-
 #pragma warning disable CS0308 // Warning CS0308: The non-generic type 'System.Collections.ArrayList' cannot be used with type arguments
     public abstract class AbstractStaxStructureReaderEngineV3 : IStaxStructureReaderEngine
     {

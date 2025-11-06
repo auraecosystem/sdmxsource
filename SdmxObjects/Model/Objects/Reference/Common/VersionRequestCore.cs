@@ -22,18 +22,18 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
+using System.Linq;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using System.Text.RegularExpressions;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
 {
-    using System;
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
-    using System.Linq;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using System.Text.RegularExpressions;
-
     /// <summary>
     /// The request for the version(s) of sdmx maintainable(s). 
     /// </summary>

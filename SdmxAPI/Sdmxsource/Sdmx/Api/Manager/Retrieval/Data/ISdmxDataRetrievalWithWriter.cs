@@ -23,12 +23,11 @@
 // -----------------------------------------------------------------------
 
 using System.Threading.Tasks;
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
 
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Data
 {
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
-
     /// <summary>
     ///     The SdmxDataRetrievalWithWriter is capable of executing a DataQuery and writing the response to
     ///     the DataWriterEngine.

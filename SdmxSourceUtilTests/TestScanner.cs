@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="TestScanner.cs" company="EUROSTAT">
 //   Date Created : 2014-07-28
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Globalization;
+using System.IO;
+
+using NUnit.Framework;
+
+using Org.Sdmxsource.Util.Text;
+
 namespace SdmxSourceUtilTests
 {
-    using System;
-    using System.Globalization;
-    using System.IO;
-
-    using NUnit.Framework;
-
-    using Org.Sdmxsource.Util.Text;
-
     /// <summary>
     /// Test unit for <see cref="Scanner"/>
     /// </summary>

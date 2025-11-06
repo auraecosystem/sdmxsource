@@ -21,16 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Collections.Generic;
+using System.Text;
+
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    
-
-    using System;
-    using System.Collections.Generic;
-    using System.Text;
-
-    
-
     /// <summary>
     ///     Defines all the actions that are available in the header of a SDMX message
     /// </summary>

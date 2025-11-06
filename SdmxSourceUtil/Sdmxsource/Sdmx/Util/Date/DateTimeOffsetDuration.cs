@@ -22,12 +22,12 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+
 namespace Org.Sdmxsource.Sdmx.Util.Date
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-
     /// <summary>
     /// Holds the date time 
     /// </summary>

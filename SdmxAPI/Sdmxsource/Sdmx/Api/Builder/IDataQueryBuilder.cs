@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IDataQueryBuilder.cs" company="EUROSTAT">
 //   Date Created : 2013-02-20
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,10 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
+
 namespace Org.Sdmxsource.Sdmx.Api.Builder
 {
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
-
     /// <summary>
     ///     Responsible for building a Data Query that can be used to query services external to the SdmxSource framework
     /// </summary>

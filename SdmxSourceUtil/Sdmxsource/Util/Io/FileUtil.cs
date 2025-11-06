@@ -21,18 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Security;
+using System.Text;
+using System.Threading;
+
+using log4net;
+
 namespace Org.Sdmxsource.Util.Io
 {
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Linq;
-    using System.Security;
-    using System.Text;
-    using System.Threading;
-
-    using log4net;
-
     /// <summary>
     ///     The file util.
     /// </summary>

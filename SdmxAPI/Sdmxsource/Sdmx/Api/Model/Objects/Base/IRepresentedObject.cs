@@ -1,3 +1,6 @@
+using System;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
 // -----------------------------------------------------------------------
 // <copyright file="IRepresentedObject.cs" company="EUROSTAT">
@@ -25,10 +28,6 @@
 
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
 {
-    using System;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-
     //NOTE SDMXSOURCE_SDMXCORE CHANGE
     /// <summary> 
     /// Represents a Object which optionally defines its representation by a text format and/or enumerated type 

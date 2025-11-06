@@ -22,12 +22,12 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Xml;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
+using Xml.Schema.Linq;
+
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21
 {
-    using System.Xml;
-    using Message;
-    using Xml.Schema.Linq;
-
     /// <summary>
     ///     Load SDMX Messages into memory objects
     /// </summary>

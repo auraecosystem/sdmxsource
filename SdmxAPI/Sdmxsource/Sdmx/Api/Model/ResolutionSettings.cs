@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model
 {
-    
-
-    using System;
-
-    
-
     /// <summary>
     ///     Contains all the settings for parsing structures.
     ///     <p />

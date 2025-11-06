@@ -21,15 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.Collections.Generic;
+using System.Globalization;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base
 {
-    
-
-    using System.Collections.Generic;
-    using System.Globalization;
-
-    
-
     /// <summary>
     ///     The NameableObjectBase interface.
     /// </summary>

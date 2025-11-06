@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="XmlReaderBuilder.cs" company="EUROSTAT">
 //   Date Created : 2014-07-16
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,11 +21,11 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.IO;
+using System.Xml;
+
 namespace Estat.Sri.SdmxXmlConstants.Builder
 {
-    using System.IO;
-    using System.Xml;
-
     /// <summary>
     ///     Build an XML reader using the <see cref="NameTableCache" />
     /// </summary>

@@ -22,15 +22,15 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+using global::Io.Sdmx.Format.Ml.Api.Engine;
+using global::Io.Sdmx.Api.Xml;
+
 namespace SdmxCore.IO.Sdmx.Format.Ml.Api.Engine
 {
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-    using global::Io.Sdmx.Format.Ml.Api.Engine;
-    using global::Io.Sdmx.Api.Xml;
-
     public abstract class AbstractStaxMaintainableReaderEngine<T> : IStaxMaintainableReaderEngine<T>
         where T : IMaintainableObject
     {

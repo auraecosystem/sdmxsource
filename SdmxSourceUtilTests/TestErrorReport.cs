@@ -21,14 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using NUnit.Framework;
+
+using Org.Sdmxsource.Util.Model.Impl;
+
 namespace SdmxSourceUtilTests
 {
-    using System;
-
-    using NUnit.Framework;
-
-    using Org.Sdmxsource.Util.Model.Impl;
-
     /// <summary> Test unit class for <see cref="ErrorReport"/> </summary>
     [TestFixture]
     public class TestErrorReport

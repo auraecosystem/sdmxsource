@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="SdmxErrorWriterFactory.cs" company="EUROSTAT">
 //   Date Created : 2013-06-06
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,14 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Factory;
+using Org.Sdmxsource.Sdmx.Api.Model;
+using Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing;
+using Org.Sdmxsource.Sdmx.Structureparser.Model;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
 {
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Factory;
-    using Org.Sdmxsource.Sdmx.Api.Model;
-    using Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing;
-    using Org.Sdmxsource.Sdmx.Structureparser.Model;
-
     /// <summary>
     ///     The SDMX error writer factory.
     /// </summary>

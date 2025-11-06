@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ComponentRoleExtension.cs" company="EUROSTAT">
 //   Date Created : 2016-06-10
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -27,10 +27,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Constants;
+
 namespace Org.Sdmxsource.Sdmx.Util.Extension
 {
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-
     /// <summary>
     /// Some extension methods to the <see cref="ComponentRole"/>
     /// </summary>

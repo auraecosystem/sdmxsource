@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IBuilderFactory.cs" company="EUROSTAT">
 //   Date Created : 2016-06-03
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -28,11 +28,11 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
 {
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder;
-
     /// <summary>
     /// An interface for getting instances of builders
     /// </summary>

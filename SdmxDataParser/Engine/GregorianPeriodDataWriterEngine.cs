@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="GregorianPeriodDataWriterEngine.cs" company="EUROSTAT">
 //   Date Created : 2018-02-21
 //   Copyright (c) 2012, 2018 by the European Union. 
@@ -27,14 +27,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 {
-    using Api.Constants.InterfaceConstant;
-    using Api.Engine;
-    using Api.Model.Objects.Base;
-
-    using SdmxObjects.Model.Objects.Base;
-
     /// <inheritdoc />
     /// <summary>
     /// Gregorian period data writer engine

@@ -25,12 +25,10 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
 
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure
 {
-    using System.Collections.Generic;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-
     /// <summary>
     /// a container of metadata attributes
     /// </summary>

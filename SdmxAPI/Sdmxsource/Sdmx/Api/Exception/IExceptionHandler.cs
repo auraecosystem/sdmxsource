@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IExceptionHandler.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,10 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
 namespace Org.Sdmxsource.Sdmx.Api.Exception
 {
-    using System;
-
     /// <summary>
     ///     ExceptionHandler is used to handle exceptions that are thrown in the system
     /// </summary>

@@ -20,14 +20,14 @@
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Time;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Time;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Time
 {
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Time;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Time;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-
     // Defines the rules for mapping a Component whose value defines a point in time, 
     // but where the syntax of time does not match the SDMX specification.
     // The exact rules for how the source value is formatted are defined in sub interfaces,

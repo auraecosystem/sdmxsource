@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="EdiDataDocument.cs" company="EUROSTAT">
 //   Date Created : 2014-07-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.EdiParser.Model.Reader;
+
 namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.EdiParser.Model.Reader;
-
     /// <summary>
     ///     The edi data document.
     /// </summary>

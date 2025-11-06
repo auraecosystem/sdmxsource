@@ -22,10 +22,10 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Constants;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist
 {
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-
     /// <summary>
     /// Allows for a distinct reference or a wildcard expression for selecting codes from a codelist.
     /// </summary>

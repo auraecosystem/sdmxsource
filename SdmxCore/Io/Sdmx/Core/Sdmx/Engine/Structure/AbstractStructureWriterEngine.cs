@@ -22,15 +22,15 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using System.Linq;
+using Io.Sdmx.Core.Sdmx.Api.Engine.Structure;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Io.Sdmx.Core.Sdmx.Engine.Structure
 {
-    using System.Collections.Generic;
-    using System.Linq;
-    using Io.Sdmx.Core.Sdmx.Api.Engine.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Util.Extensions;
-
     public abstract class AbstractStructureWriterEngine
     {
         private ISet<SdmxStructureType> _supportedTypes;

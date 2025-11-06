@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.Api.Exception;
+
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 {
-    
-
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-
-    
-
     /// <summary>
     ///     The DataValidationEngine is used to validate the data that it has a handle on
     /// </summary>

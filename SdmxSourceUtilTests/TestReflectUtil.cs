@@ -21,15 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+using System.Reflection;
+
+using NUnit.Framework;
+
+using Org.Sdmxsource.Util.Reflect;
+
 namespace SdmxSourceUtilTests
 {
-    using System.Collections.Generic;
-    using System.Reflection;
-
-    using NUnit.Framework;
-
-    using Org.Sdmxsource.Util.Reflect;
-
     /// <summary>
     ///     Test unit for <see cref="ReflectUtil{T}" />
     /// </summary>

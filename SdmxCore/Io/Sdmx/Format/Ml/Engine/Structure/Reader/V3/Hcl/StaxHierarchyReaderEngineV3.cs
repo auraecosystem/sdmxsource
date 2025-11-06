@@ -22,24 +22,24 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using Io.Sdmx.Api.Singleton;
+using Io.Sdmx.Api.Xml;
+using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
+using Io.Sdmx.Format.Ml.Util;
+using Io.Sdmx.Utils.Core.Application;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
+using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
+using SdmxCore.IO.Sdmx.Format.Ml.Api.Engine;
+
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Hcl
 {
-    using System;
-    using System.Collections.Generic;
-    using Io.Sdmx.Api.Singleton;
-    using Io.Sdmx.Api.Xml;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
-    using Io.Sdmx.Format.Ml.Util;
-    using Io.Sdmx.Utils.Core.Application;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
-    using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
-    using SdmxCore.IO.Sdmx.Format.Ml.Api.Engine;
-
     public class StaxHierarchyReaderEngineV3 : AbstractStaxMaintainableReaderEngine<IHierarchyV30>, IFusionSingleton
     {
         private static StaxHierarchyReaderEngineV3 _instance;

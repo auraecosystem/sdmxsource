@@ -1,4 +1,4 @@
-﻿//Copyright (c) Microsoft Corporation.  All rights reserved.
+//Copyright (c) Microsoft Corporation.  All rights reserved.
 
 using System;
 using System.Xml;
@@ -12,10 +12,10 @@ using System.IO;
 using System.Globalization;
 using Microsoft.CSharp;
 using System.Reflection;
+using System.Linq;
 
 namespace XObjectsGenerator
 {
-    using System.Linq;
     public class XObjectsGenerator 
     {
         public static Assembly ThisAssembly;

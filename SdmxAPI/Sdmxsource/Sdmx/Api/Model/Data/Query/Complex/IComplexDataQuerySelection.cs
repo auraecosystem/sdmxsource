@@ -21,15 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex
 {
-    
-
-    using System;
-    using System.Collections.Generic;
-
-    
-
     /// <summary>
     ///     It represents a single component (dimension or attribute),
     ///     with one or more code selections for it along with an operator.

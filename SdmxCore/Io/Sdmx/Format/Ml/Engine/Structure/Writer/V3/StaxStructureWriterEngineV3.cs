@@ -22,47 +22,47 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Io.Sdmx.Api.Sdmx.Manager.Output;
+using Io.Sdmx.Api.Singleton;
+using Io.Sdmx.Core.Sdmx.Api.Engine.Structure;
+using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
+using Io.Sdmx.Core.Sdmx.Engine.Structure;
+using Io.Sdmx.Core.Sdmx.Util;
+using Io.Sdmx.Format.Ml.Api.Engine;
+using Io.Sdmx.Format.Ml.Constant;
+using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Categorisation;
+using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.CategoryScheme;
+using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Codelist;
+using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Mapping;
+using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Msd;
+using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.OrgScheme;
+using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Provision;
+using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
+using Io.Sdmx.Utils.Core.Application;
+using Io.Sdmx.Utils.Core.Xml;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+using Org.Sdmxsource.Util;
+using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
+using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Constraint;
+using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Hcl;
+using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Metadata;
+using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.OrgScheme;
+using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.StructureMap;
+
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
 {
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Linq;
-    using Io.Sdmx.Api.Sdmx.Manager.Output;
-    using Io.Sdmx.Api.Singleton;
-    using Io.Sdmx.Core.Sdmx.Api.Engine.Structure;
-    using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
-    using Io.Sdmx.Core.Sdmx.Engine.Structure;
-    using Io.Sdmx.Core.Sdmx.Util;
-    using Io.Sdmx.Format.Ml.Api.Engine;
-    using Io.Sdmx.Format.Ml.Constant;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Categorisation;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.CategoryScheme;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Codelist;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Mapping;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Msd;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.OrgScheme;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Provision;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
-    using Io.Sdmx.Utils.Core.Application;
-    using Io.Sdmx.Utils.Core.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
-    using Org.Sdmxsource.Util;
-    using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
-    using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Constraint;
-    using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Hcl;
-    using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Metadata;
-    using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.OrgScheme;
-    using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.StructureMap;
-
     public class StaxStructureWriterEngineV3 : AbstractStructureWriterEngine, IStructureWriterEngine, IFusionSingleton
     {
         private static StaxStructureWriterEngineV3 _instance;

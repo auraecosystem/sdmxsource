@@ -1,16 +1,16 @@
+using System;
+using System.Collections.Generic;
+using global::Io.Sdmx.Api.Singleton;
+using global::Io.Sdmx.Utils.Core.Application;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
+using SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2;
+using SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util;
+
 namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
 {
-    using System;
-    using System.Collections.Generic;
-    using global::Io.Sdmx.Api.Singleton;
-    using global::Io.Sdmx.Utils.Core.Application;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
-    using SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2;
-    using SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util;
-
     public class SdmxJsonGeographicCodelistReaderEngineV2 : SdmxJsonItemSchemeReaderEngineV2<IGeographicCodelistObject, IGeoFeatureSetCodeMutableObject, IGeographicCodelistMutableObject>, IFusionSingleton
     {
         private static SdmxJsonGeographicCodelistReaderEngineV2 _instance;

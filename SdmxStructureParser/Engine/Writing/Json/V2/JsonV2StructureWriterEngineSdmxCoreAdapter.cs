@@ -22,17 +22,17 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
+using System.IO;
+using System.Collections.Generic;
+using System;
+using Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2;
+using Org.Sdmxsource.Sdmx.Api.Engine;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.Json.V2
 {
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
-    using System.IO;
-    using System.Collections.Generic;
-    using System;
-    using Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2;
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-
     /// <summary> 
     /// Implementation of Org.Sdmxsource.Sdmx.Api.Engine for json v2. 
     /// This class internally uses SdmxJsonStructureWriterEngineV2 that is the json v2 implementation of the io.sdmx.core.sdmx.api.engine.structure.StructureWriterEngine 

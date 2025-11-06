@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Text;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Translator;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
 {
-    using System;
-    using System.Text;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Translator;
-
     /// <summary>
     ///     SDMX Structure Format class for Json
     /// </summary>

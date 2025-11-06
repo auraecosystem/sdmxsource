@@ -21,17 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.Collections.Generic;
+using System.IO;
+
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
+
 namespace Org.Sdmxsource.Sdmx.Api.Engine
 {
-    
-
-    using System.Collections.Generic;
-    using System.IO;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
-
-    
-
     /// <summary>
     ///     Writes the schema in the format which is defined by this engine
     /// </summary>

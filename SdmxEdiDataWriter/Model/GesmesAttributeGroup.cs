@@ -21,15 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Estat.Sri.SdmxEdiDataWriter.Constants;
+
+using Org.Sdmxsource.Sdmx.EdiParser.Properties;
+
 namespace Estat.Sri.SdmxEdiDataWriter.Model
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Estat.Sri.SdmxEdiDataWriter.Constants;
-
-    using Org.Sdmxsource.Sdmx.EdiParser.Properties;
-
     /// <summary>
     ///     Represents a GESMES attribute group ARR+... and it's IDE - FTX/CDV
     /// </summary>

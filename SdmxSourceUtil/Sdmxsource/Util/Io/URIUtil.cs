@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.IO;
+using System.Net;
+using System.Security;
+
 namespace Org.Sdmxsource.Util.Io
 {
-    using System;
-    using System.IO;
-    using System.Net;
-    using System.Security;
-
     /// <summary>
     ///     The uri util.
     /// </summary>

@@ -22,10 +22,10 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Query
 {
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
-
     /// <summary>
     /// The main use of this iterator is to build the info of a <see cref="IDataQuery"/>
     /// for multiple <see cref="IRestDataQuery.FlowRef"/>.

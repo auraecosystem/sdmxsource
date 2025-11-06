@@ -21,15 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.IO;
+using Io.Sdmx.Utils.Json;
+using Org.Sdmxsource.Json;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+
 namespace Io.Fmr.Validation.Service.Report
 {
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using Io.Sdmx.Utils.Json;
-    using Org.Sdmxsource.Json;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-
     public class MetadataValidationReportWriter
     {
         public void WriteValidationReport(IDictionary<string, IList<string>> errors, Stream output)

@@ -22,10 +22,10 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure
 {
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-
     /// <summary>
     /// Metadata Attribute Usage refines the details of how a metadata attribute from the metadata structure referenced from
     /// the data structure is used.By default, metadata attributes can be expressed at any level of the data.

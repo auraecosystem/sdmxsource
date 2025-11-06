@@ -21,18 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.IO;
+
+using Chapter3WritingData;
+
+using GuideTests.Chapter1;
+using GuideTests.Chapter2;
+using GuideTests.Chapter4;
+
+using NUnit.Framework;
+
 namespace GuideTests
 {
-    using System.IO;
-
-    using Chapter3WritingData;
-
-    using GuideTests.Chapter1;
-    using GuideTests.Chapter2;
-    using GuideTests.Chapter4;
-
-    using NUnit.Framework;
-
     /// <summary>
     /// Test unit for <see cref="ReadingStructures"/>
     /// </summary>

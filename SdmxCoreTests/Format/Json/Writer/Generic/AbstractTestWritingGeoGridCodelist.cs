@@ -22,13 +22,13 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Io.Sdmx.Core.Sdmx.Api.Engine.Structure;
+using NUnit.Framework;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using SdmxCoreTests.TestInstances;
+
 namespace SdmxCoreTests.Format.Json.Engine.Structure.Writer.Generic
 {
-    using Io.Sdmx.Core.Sdmx.Api.Engine.Structure;
-    using NUnit.Framework;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using SdmxCoreTests.TestInstances;
-
     public abstract class AbstractTestWritingGeoGridCodelist : AbstractWriterTests
     {
         public AbstractTestWritingGeoGridCodelist(string format, IStructureWriterEngine writer)

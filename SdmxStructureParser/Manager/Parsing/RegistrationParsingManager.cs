@@ -21,31 +21,31 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Xml;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry;
+using Org.Sdmxsource.XmlHelper;
+
+using ActionTypeConstants = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.ActionTypeConstants;
+using MessageType = Org.Sdmxsource.Sdmx.Api.Constants.MessageType;
+using QueryResultType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry.QueryResultType;
+using RegistrationType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry.RegistrationType;
+using RegistryInterface = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message.RegistryInterface;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
 {
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Xml;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry;
-    using Org.Sdmxsource.XmlHelper;
-
-    using ActionTypeConstants = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.ActionTypeConstants;
-    using MessageType = Org.Sdmxsource.Sdmx.Api.Constants.MessageType;
-    using QueryResultType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry.QueryResultType;
-    using RegistrationType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry.RegistrationType;
-    using RegistryInterface = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message.RegistryInterface;
-
     /// <summary>
     ///     The registration parsing manager implementation.
     /// </summary>

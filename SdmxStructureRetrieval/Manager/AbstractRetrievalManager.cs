@@ -21,12 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+
 namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-
     /// <summary>
     ///     The abstract retrieval manager.
     /// </summary>

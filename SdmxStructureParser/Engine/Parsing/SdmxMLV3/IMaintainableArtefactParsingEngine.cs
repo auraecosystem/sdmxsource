@@ -22,11 +22,11 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Xml;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
 {
-    using System.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
-
     public interface IMaintainableArtefactParsingEngine
     {
         IMutableObjects Parse(XmlReader reader);

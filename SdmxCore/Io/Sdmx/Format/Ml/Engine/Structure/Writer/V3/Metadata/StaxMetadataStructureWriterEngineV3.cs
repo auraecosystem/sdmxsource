@@ -24,20 +24,18 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using global::Io.Sdmx.Api.Singleton;
+using global::Io.Sdmx.Core.Sdmx.Api.Model.Structure;
+using global::Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
+using global::Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3;
+using global::Io.Sdmx.Utils.Core.Xml;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+using global::Io.Sdmx.Utils.Core.Application;
+using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Hcl;
+using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
 
 namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Metadata
 {
-    using System.Collections.Generic;
-    using global::Io.Sdmx.Api.Singleton;
-    using global::Io.Sdmx.Core.Sdmx.Api.Model.Structure;
-    using global::Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
-    using global::Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3;
-    using global::Io.Sdmx.Utils.Core.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
-    using global::Io.Sdmx.Utils.Core.Application;
-    using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Hcl;
-    using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
-
     public class StaxMetadataStructureWriterEngineV3 : AbstractV3Writer<IMetadataStructureDefinitionObject>, IFusionSingleton
     {
         private static StaxMetadataStructureWriterEngineV3 _instance;

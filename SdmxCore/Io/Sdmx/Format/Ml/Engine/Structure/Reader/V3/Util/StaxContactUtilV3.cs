@@ -22,12 +22,12 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Io.Sdmx.Api.Xml;
+using Io.Sdmx.Format.Ml.Util;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util
 {
-    using Io.Sdmx.Api.Xml;
-    using Io.Sdmx.Format.Ml.Util;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-
     public class StaxContactUtilV3
     {
         public static void ProcessObject(IContactMutableObject contact, IStaxReader reader)

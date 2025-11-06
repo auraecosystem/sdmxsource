@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.DataParser.Model;
+
 namespace Org.Sdmxsource.Sdmx.DataParser.Transform
 {
-    
-
-    using Org.Sdmxsource.Sdmx.DataParser.Model;
-
-    
-
     /// <summary>
     ///     The DataTransform interface.
     /// </summary>

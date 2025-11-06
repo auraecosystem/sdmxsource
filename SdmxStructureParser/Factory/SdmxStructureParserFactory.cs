@@ -21,33 +21,33 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.IO;
+using System.Security;
+using System.Xml;
+using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3;
+using log4net;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V10;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Factory;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects.sdmx30;
+using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+using Org.Sdmxsource.Sdmx.Util.Sdmx;
+using Org.Sdmxsource.XmlHelper;
+
+using Structure = Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.Structure;
+using StructureType = Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.StructureType;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
 {
-    using System;
-    using System.IO;
-    using System.Security;
-    using System.Xml;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3;
-    using log4net;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V10;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Factory;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects.sdmx30;
-    using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-    using Org.Sdmxsource.Sdmx.Util.Sdmx;
-    using Org.Sdmxsource.XmlHelper;
-
-    using Structure = Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.Structure;
-    using StructureType = Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.StructureType;
-
     /// <summary>
     /// SdmxStructureParserFactory class
     /// </summary>

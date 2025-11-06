@@ -22,10 +22,10 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    using System.Collections.Generic;
-
     /// <summary>
     /// Contains the artefact version query types (other than specific versions).
     /// </summary>

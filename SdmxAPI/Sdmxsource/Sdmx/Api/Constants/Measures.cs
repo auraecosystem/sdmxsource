@@ -25,11 +25,10 @@
 using System;
 using System.Text;
 using Org.Sdmxsource.Sdmx.Api.Exception;
+using System.Collections.Generic;
 
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    using System.Collections.Generic;
-
     /// <summary>
     /// The measures enum type.
     /// </summary>

@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="CommentDataQueryBuilder.cs" company="EUROSTAT">
 //   Date Created : 2016-08-17
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -28,14 +28,14 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Xml.Linq;
+
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
+using Org.Sdmxsource.Sdmx.Structureparser.Model;
+
 namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
 {
-    using System.Xml.Linq;
-
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
-    using Org.Sdmxsource.Sdmx.Structureparser.Model;
-
     /// <summary>
     /// A <see cref="IDataQueryBuilder{XDocument}" /> that can insert comments.
     /// </summary>

@@ -22,10 +22,10 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.ComponentModel;
+
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    using System.ComponentModel;
-
     /// <summary>
     ///  Properties as reported in the Diff 
     /// </summary> 

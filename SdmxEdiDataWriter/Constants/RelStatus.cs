@@ -21,10 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
 namespace Estat.Sri.SdmxEdiDataWriter.Constants
 {
-    using System;
-
     /// <summary>
     ///     Current REL status
     /// </summary>

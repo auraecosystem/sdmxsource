@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    
-
-    using System.Collections.Generic;
-
-    
-
     /// <summary>
     ///     An alternative to Boolean which supplements the true and false values with a third value of "UNSET".
     /// </summary>

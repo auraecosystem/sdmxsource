@@ -21,15 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.ConceptScheme;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base
 {
-    
-
-    using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.ConceptScheme;
-
-    
-
     /// <summary>
     ///     A component is something that can be concepts and where the values of the component
     ///     can also be taken from a Codelist, an example is a Dimensions

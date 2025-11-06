@@ -22,10 +22,10 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
 {
-    using System.Collections.Generic;
-
     /// <summary> 
     /// Represents an enumerated list of enumeration items, where a Codelist is an example of a list where the list items are Identifiable (they have a URN) 
     /// and a ValueList is an example of an enumeration where the list items are not Identifiable (they do not have a URN as the Id of the item can be anything) 

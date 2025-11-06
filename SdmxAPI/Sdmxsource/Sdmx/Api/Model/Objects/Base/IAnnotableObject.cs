@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
 {
-    
-
-    using System.Collections.Generic;
-
-    
-
     /// <summary>
     ///     An AnnotableObject Object is one which can contain annotations
     ///     <p />

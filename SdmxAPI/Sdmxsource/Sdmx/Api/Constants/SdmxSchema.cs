@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    
-
-    using System.Collections.Generic;
-
-    
-
     /// <summary>
     ///     Defines the different versions of the SDMX-ML schema + EDI / Delimited
     /// </summary>

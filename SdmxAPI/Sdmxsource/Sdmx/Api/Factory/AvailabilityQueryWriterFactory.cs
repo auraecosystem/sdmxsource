@@ -21,11 +21,11 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Builder.Common;
+using Org.Sdmxsource.Sdmx.Api.Model.Format;
+
 namespace Org.Sdmxsource.Sdmx.Api.Factory.Common
 {
-    using Org.Sdmxsource.Sdmx.Api.Builder.Common;
-    using Org.Sdmxsource.Sdmx.Api.Model.Format;
-
     /// <summary> 
     /// An availability query factory is a factory which is responsible for creating a writer that can write 
     /// an AvailabilityQuery message in the format defined by the AvailabilityQueryWithWriterFormat 

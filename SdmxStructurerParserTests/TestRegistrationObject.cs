@@ -22,16 +22,16 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.IO;
+using System.Linq;
+
+using NUnit.Framework;
+
+using Org.Sdmxsource.Util.Io;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization;
+
 namespace SdmxStructureParserTests
 {
-    using System.IO;
-    using System.Linq;
-
-    using NUnit.Framework;
-
-    using Org.Sdmxsource.Util.Io;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization;
-
     [TestFixture]
     public class TestRegistrationObject
     {

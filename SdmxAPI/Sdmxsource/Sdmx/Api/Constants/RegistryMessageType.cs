@@ -21,15 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    
-
-    using System;
-    using System.Collections.Generic;
-
-    
-
     /// <summary>
     ///     Contains a list of all the Registry Message Types as found under the RegistryInterfaceDocument XML node
     ///     <p />

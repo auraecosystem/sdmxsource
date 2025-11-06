@@ -22,10 +22,10 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
+
 namespace Org.Sdmxsource.Sdmx.Api.Builder.Common
 {
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
-
     public interface ICommonDataQueryBuilder<T> where T : ICommonDataQueryParams
     {
         ICommonDataQuery BuildCommonDataQuery(T from);

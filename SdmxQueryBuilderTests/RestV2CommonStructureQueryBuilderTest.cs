@@ -22,17 +22,17 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using NUnit.Framework;
+using Org.Sdmxsource.Util.Extensions;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common;
+using Org.Sdmxsource.Sdmx.Api.Builder.Common;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common;
+using System.Linq;
+
 namespace SdmxQueryBuilderTests
 {
-    using System.Collections.Generic;
-    using NUnit.Framework;
-    using Org.Sdmxsource.Util.Extensions;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common;
-    using Org.Sdmxsource.Sdmx.Api.Builder.Common;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common;
-    using System.Linq;
-
     [TestFixture]
     public class RestV2CommonStructureQueryBuilderTest
     {

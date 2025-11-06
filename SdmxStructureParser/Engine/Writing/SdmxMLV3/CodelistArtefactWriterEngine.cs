@@ -22,13 +22,13 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Xml;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+
+using static Org.Sdmxsource.Sdmx.Api.Constants.SdmxConstants;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
 {
-    using System.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-
-    using static Org.Sdmxsource.Sdmx.Api.Constants.SdmxConstants;
-
     /// <summary>
     /// Writes a codelist in sdmx xml v3.0 format.
     /// </summary>
