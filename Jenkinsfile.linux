@@ -131,42 +131,43 @@ pipeline {
     }
     
     stage ('SonarQube Analysis - Begin') {
-      when {
-        expression { return params.sonar_analysis }
-      }
-      steps {
-        withSonarQubeEnv('sonarqube_token_temp') {
-          script {
-            // Determine version for SonarQube
-            def sonarVersion = env.NEW_VERSION ?: env.BUILD_NUMBER
-            def sonarBranch = env.BRANCH_NAME ?: 'main'
-            
-            // Build SonarScanner command using the installed tool
-            def sonarCommand = "dotnet  /tmp/DOTNET_CLI_HOME/.dotnet/tools/dotnet-sonarscanner begin /k:"${env.SONAR_PROJECT_KEY}" "+ 
-                "/n:"${env.SONAR_PROJECT_NAME}" " +
-                "/v:"${sonarVersion}" " +
-                "/d:sonar.branch.name="${sonarBranch}""
-            
-            
-            // Add test coverage if tests are enabled
-            if (params.test) {
-              sonarCommand += """ \\
-                /d:sonar.cs.opencover.reportsPaths="**/TestResults/**/coverage.opencover.xml" \\
-                /d:sonar.cs.vstest.reportsPaths="**/TestResults/**/*.trx"
-              """
-            }
-            
-            // Add exclusions for common .NET patterns
-            sonarCommand += " " +
-              "/d:sonar.exclusions=\"**/bin/**,**/obj/**,**/packages/**,**/*.Designer.cs,**/*AssemblyInfo.cs\" " +
-              "/d:sonar.test.exclusions=\"**/*Test*/**,**/*Tests*/**\""
+  when {
+    expression { return params.sonar_analysis }
+  }
+  steps {
+    withSonarQubeEnv('sonarqube_token_temp') {
+      script {
+        def sonarVersion = env.NEW_VERSION ?: env.BUILD_NUMBER
+        def sonarBranch = env.BRANCH_NAME ?: 'main'
+        def scannerPath = "/tmp/DOTNET_CLI_HOME/.dotnet/tools/dotnet-sonarscanner"
 
-            
-            sh sonarCommand
-          }
+        // Build clean command string with Groovy interpolation
+        def sonarCommand = """
+          dotnet ${scannerPath} begin \
+            /k:"${env.SONAR_PROJECT_KEY}" \
+            /n:"${env.SONAR_PROJECT_NAME}" \
+            /v:"${sonarVersion}" \
+            /d:sonar.token="${env.SONAR_AUTH_TOKEN}" \
+            /d:sonar.host.url="${env.SONAR_HOST_URL}" \
+            /d:sonar.branch.name="${sonarBranch}" \
+            /d:sonar.exclusions="**/bin/**,**/obj/**,**/packages/**,**/*.Designer.cs,**/*AssemblyInfo.cs" \
+            /d:sonar.test.exclusions="**/*Test*/**,**/*Tests*/**"
+        """
+
+        if (params.test) {
+          sonarCommand += ' /d:sonar.cs.opencover.reportsPaths="**/TestResults/**/coverage.opencover.xml"'
+          sonarCommand += ' /d:sonar.cs.vstest.reportsPaths="**/TestResults/**/*.trx"'
         }
+
+        // Print for debugging
+        echo "Running SonarScanner command:\n${sonarCommand}"
+
+        // Run the scanner
+        sh sonarCommand
       }
     }
+  }
+}
     
     stage('Build') {
       steps {
