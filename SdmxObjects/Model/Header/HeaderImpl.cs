@@ -35,12 +35,11 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
 using Org.Sdmxsource.Sdmx.Util.Date;
-using Org.Sdmxsource.Sdmx.Util.Objects;
 using Org.Sdmxsource.Util;
 using Org.Sdmxsource.Util.Extensions;
 using Org.Sdmxsource.Util.Random;
 
-using Header = Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant.Header;
+using ConstantHeader = Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant.Header;
 using PartyType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.PartyType;
 using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.TextType;
 
@@ -137,7 +136,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// </summary>
         /// <param name="senderId">The sender id.</param>
         public HeaderImpl(string senderId)
-            : this(HeaderUtil.GenerateIREF(), senderId)
+            : this(Sdmx.Util.Objects.HeaderUtil.GenerateIREF(), senderId)
         {
         }
 
@@ -646,12 +645,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
 
             if (!string.IsNullOrWhiteSpace(headerType.KeyFamilyAgency))
             {
-                this._additionalAttributes.Add(Header.DsdAgencyRef, headerType.KeyFamilyAgency);
+                this._additionalAttributes.Add(ConstantHeader.DsdAgencyRef, headerType.KeyFamilyAgency);
             }
 
             if (!string.IsNullOrWhiteSpace(headerType.KeyFamilyRef))
             {
-                this._additionalAttributes.Add(Header.DsdRef, headerType.KeyFamilyRef);
+                this._additionalAttributes.Add(ConstantHeader.DsdRef, headerType.KeyFamilyRef);
             }
 
             this.Validate();
@@ -748,12 +747,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
 
             if (!string.IsNullOrWhiteSpace(headerType.KeyFamilyAgency))
             {
-                this._additionalAttributes.Add(Header.DsdAgencyRef, headerType.KeyFamilyAgency);
+                this._additionalAttributes.Add(ConstantHeader.DsdAgencyRef, headerType.KeyFamilyAgency);
             }
 
             if (!string.IsNullOrWhiteSpace(headerType.KeyFamilyRef))
             {
-                this._additionalAttributes.Add(Header.DsdRef, headerType.KeyFamilyRef);
+                this._additionalAttributes.Add(ConstantHeader.DsdRef, headerType.KeyFamilyRef);
             }
 
             this.Validate();

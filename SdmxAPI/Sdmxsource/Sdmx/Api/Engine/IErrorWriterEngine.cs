@@ -23,8 +23,8 @@
 // -----------------------------------------------------------------------
 
 
-using System;
 using System.IO;
+using SysException = System.Exception;
 
 namespace Org.Sdmxsource.Sdmx.Api.Engine
 {
@@ -45,6 +45,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
         /// <returns>
         ///     The HTTP Status code
         /// </returns>
-        int WriteError(Exception ex, Stream outPutStream);
+        int WriteError(SysException ex, Stream outPutStream);
     }
 }

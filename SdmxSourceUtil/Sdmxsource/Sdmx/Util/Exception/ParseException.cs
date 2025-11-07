@@ -28,6 +28,7 @@ using System.Runtime.Serialization;
 
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Exception;
+using SysException = System.Exception;
 
 namespace Org.Sdmxsource.Sdmx.Util.Exception
 {
@@ -68,7 +69,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
         /// <param name="artifact">The artifact.</param>
         /// <param name="args">The arguments.</param>
         public ParseException(
-            Exception innerException, 
+            SysException innerException, 
             DatasetActionEnumType action, 
             bool isQuery, 
             ArtifactType artifact, 
@@ -92,7 +93,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
         ///     The exception that is the cause of the current exception, or a null reference (Nothing in Visual Basic) if no inner
         ///     exception is specified.
         /// </param>
-        public ParseException(string errorMessage, Exception innerException)
+        public ParseException(string errorMessage, SysException innerException)
             : base(errorMessage, innerException)
         {
         }

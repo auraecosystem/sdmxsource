@@ -27,6 +27,7 @@ using System;
 using System.Runtime.Serialization;
 
 using Org.Sdmxsource.Sdmx.Api.Constants;
+using SysException = System.Exception;
 
 namespace Org.Sdmxsource.Sdmx.Api.Exception
 {
@@ -61,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <param name="exception">
         ///     The exception
         /// </param>
-        public SdmxSemmanticException(string errorMessage, Exception exception)
+        public SdmxSemmanticException(string errorMessage, SysException exception)
             : base(exception, _sdmxErrorCode, errorMessage)
         {
         }
@@ -79,7 +80,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <param name="args">
         ///     The arguments
         /// </param>
-        public SdmxSemmanticException(Exception exception, ExceptionCode code, params object[] args)
+        public SdmxSemmanticException(SysException exception, ExceptionCode code, params object[] args)
             : base(exception, _sdmxErrorCode, code, args)
         {
         }

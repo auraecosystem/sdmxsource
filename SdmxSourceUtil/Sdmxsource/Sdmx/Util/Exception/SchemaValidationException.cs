@@ -29,6 +29,7 @@ using System.Runtime.Serialization;
 using System.Text;
 
 using Org.Sdmxsource.Sdmx.Api.Exception;
+using SysException = System.Exception;
 
 namespace Org.Sdmxsource.Sdmx.Util.Exception
 {
@@ -74,7 +75,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
         ///     The exception that is the cause of the current exception, or a null reference (Nothing in Visual Basic) if no inner
         ///     exception is specified.
         /// </param>
-        public SchemaValidationException(string errorMessage, Exception innerException)
+        public SchemaValidationException(string errorMessage, SysException innerException)
             : base(errorMessage, innerException)
         {
         }
@@ -85,7 +86,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
         /// <param name="args">
         ///     The args.
         /// </param>
-        public SchemaValidationException(Exception args)
+        public SchemaValidationException(SysException args)
             : base(args)
         {
         }

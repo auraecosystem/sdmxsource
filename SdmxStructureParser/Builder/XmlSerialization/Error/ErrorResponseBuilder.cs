@@ -24,10 +24,10 @@
 using System;
 
 using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
 using Org.Sdmxsource.Sdmx.Util.Exception;
 
 using Xml.Schema.Linq;
+using MessageError = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.Error;
 
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Error
 {
@@ -50,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Error
         /// </returns>
         public virtual XTypedElement BuildErrorResponse(Exception exception, string exceptionCode)
         {
-            var errorDocument = new Error();
+            var errorDocument = new MessageError();
 
             var errorMessage = new CodedStatusMessageType();
             errorDocument.ErrorMessage.Add(errorMessage);

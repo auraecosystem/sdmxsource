@@ -30,6 +30,7 @@ using System.Runtime.Serialization;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using SysException = System.Exception;
 
 namespace Org.Sdmxsource.Sdmx.Api.Exception
 {
@@ -86,7 +87,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         ///     The version .
         /// </param>
         public MaintainableObjectException(
-            Exception exception, 
+            SysException exception, 
             SdmxStructureType structureEnumType, 
             string agencyId, 
             string id, 
@@ -121,7 +122,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <param name="maintainableObject">
         ///     The maintainable object.
         /// </param>
-        public MaintainableObjectException(Exception exception, IMaintainableObject maintainableObject)
+        public MaintainableObjectException(SysException exception, IMaintainableObject maintainableObject)
             : this(
                 exception, 
                 maintainableObject != null ? maintainableObject.StructureType : null, 
@@ -159,7 +160,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         ///     The exception that is the cause of the current exception, or a null reference (Nothing in Visual Basic) if no inner
         ///     exception is specified.
         /// </param>
-        public MaintainableObjectException(string errorMessage, Exception innerException)
+        public MaintainableObjectException(string errorMessage, SysException innerException)
             : base(errorMessage, innerException)
         {
             this._structureEnumType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Null);

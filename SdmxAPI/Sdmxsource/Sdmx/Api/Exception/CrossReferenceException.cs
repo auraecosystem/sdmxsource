@@ -29,6 +29,7 @@ using System.Runtime.Serialization;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using SysException = System.Exception;
 
 namespace Org.Sdmxsource.Sdmx.Api.Exception
 {
@@ -79,7 +80,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <param name="exception">
         ///     The exception
         /// </param>
-        public CrossReferenceException(string errorMessage, Exception exception)
+        public CrossReferenceException(string errorMessage, SysException exception)
             : base(exception, ExceptionCode.ReferenceErrorUnresolvable, errorMessage)
         {
         }

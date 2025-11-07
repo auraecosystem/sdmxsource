@@ -31,8 +31,8 @@ using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
 using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
-using Org.Sdmxsource.Sdmx.Util.Objects.Container;
 using Org.Sdmxsource.Util.Io;
+using UtilSuperObjects = Org.Sdmxsource.Sdmx.Util.Objects.Container.SuperObjects;
 
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 {
@@ -177,7 +177,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 
             if (existingObjects == null)
             {
-                existingObjects = new SuperObjects();
+                existingObjects = new UtilSuperObjects();
             }
 
             // IMPORTANT to avoid retrieving something twice the order which each artefact type is 

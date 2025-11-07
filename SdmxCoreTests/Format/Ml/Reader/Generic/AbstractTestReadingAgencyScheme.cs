@@ -26,9 +26,8 @@ using Io.Sdmx.Format.Ml.Api.Engine;
 using NUnit.Framework;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using SdmxCoreTests.TestInstances;
-using SdmxCoreTests.Format.Ml.Reader;
 
-namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.Generic
+namespace SdmxCoreTests.Format.Ml.Reader.Generic
 {
     public abstract class AbstractTestReadingAgencyScheme : AbstractReaderTests
     {

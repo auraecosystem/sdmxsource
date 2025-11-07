@@ -27,6 +27,7 @@ using System;
 using System.Runtime.Serialization;
 
 using Org.Sdmxsource.Sdmx.Api.Constants;
+using SysException = System.Exception;
 
 namespace Org.Sdmxsource.Sdmx.Api.Exception
 {
@@ -76,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <param name="exception">The exception</param>
         /// <param name="code">The exception code</param>
         /// <param name="args">The arguments</param>
-        public SdmxServiceUnavailableException(Exception exception, ExceptionCode code, params object[] args)
+        public SdmxServiceUnavailableException(SysException exception, ExceptionCode code, params object[] args)
             : base(exception, _sdmxErrorCode, code, args)
         {
         }
@@ -93,7 +94,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         ///     The exception that is the cause of the current exception, or a null reference (Nothing in Visual Basic) if no inner
         ///     exception is specified.
         /// </param>
-        public SdmxServiceUnavailableException(string errorMessage, Exception innerException)
+        public SdmxServiceUnavailableException(string errorMessage, SysException innerException)
             : base(innerException, _sdmxErrorCode, errorMessage)
         {
         }

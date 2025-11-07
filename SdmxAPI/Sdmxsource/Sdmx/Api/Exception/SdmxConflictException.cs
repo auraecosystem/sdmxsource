@@ -29,6 +29,7 @@ using System.Runtime.Serialization;
 
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using SysException = System.Exception;
 
 namespace Org.Sdmxsource.Sdmx.Api.Exception
 {
@@ -88,7 +89,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         ///     The exception that is the cause of the current exception, or a null reference (Nothing in Visual Basic) if no inner
         ///     exception is specified.
         /// </param>
-        public SdmxConflictException(string errorMessage, Exception innerException)
+        public SdmxConflictException(string errorMessage, SysException innerException)
             : base(innerException, _sdmxErrorCode, errorMessage)
         {
         }

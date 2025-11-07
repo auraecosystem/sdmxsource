@@ -30,6 +30,7 @@ using System.Text;
 
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Util;
+using SysException = System.Exception;
 
 namespace Org.Sdmxsource.Sdmx.Api.Exception
 {
@@ -37,7 +38,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
     ///     Abstract class to be sub-classed by all custom Exceptions in the system.
     /// </summary>
     [Serializable]
-    public class SdmxException : Exception
+    public class SdmxException : SysException
     {
         /// <summary>
         ///     The default locale.
@@ -72,7 +73,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <summary>
         ///     The _exception
         /// </summary>
-        private readonly Exception _exception;
+        private readonly SysException _exception;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="SdmxException" /> class.
@@ -120,7 +121,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         ///     The exception that is the cause of the current exception, or a null reference (Nothing in Visual Basic) if no inner
         ///     exception is specified.
         /// </param>
-        public SdmxException(string errorMessage, Exception innerException)
+        public SdmxException(string errorMessage, SysException innerException)
             : this(innerException, null, errorMessage)
         {
         }
@@ -138,7 +139,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <param name="message">
         ///     the message
         /// </param>
-        public SdmxException(Exception nestedException, SdmxErrorCode errorCode, string message)
+        public SdmxException(SysException nestedException, SdmxErrorCode errorCode, string message)
             : base(message, nestedException)
         {
             this._exception = nestedException;
@@ -178,7 +179,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <param name="args">
         ///     The arguments
         /// </param>
-        public SdmxException(Exception exception, ExceptionCode code, params object[] args)
+        public SdmxException(SysException exception, ExceptionCode code, params object[] args)
             : this(exception, null, code, args)
         {
         }
@@ -218,7 +219,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         ///     The arguments
         /// </param>
         public SdmxException(
-            Exception nestedException, 
+            SysException nestedException, 
             SdmxErrorCode errorCode, 
             ExceptionCode code, 
             params object[] args)
@@ -411,7 +412,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <returns>
         ///     The <see cref="string" /> .
         /// </returns>
-        public string GetFullMessage(Exception nestedException, string code, object[] args)
+        public string GetFullMessage(SysException nestedException, string code, object[] args)
         {
             string nestedMessage = string.Empty;
             if (nestedException != null)
@@ -471,7 +472,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <returns>
         ///     The <see cref="string" /> .
         /// </returns>
-        public virtual string GetMessage(Exception nestedException, string code, object[] args)
+        public virtual string GetMessage(SysException nestedException, string code, object[] args)
         {
             string nestedMessage = nestedException != null ? nestedException.Message : base.Message;
 
@@ -493,7 +494,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <returns>
         ///     The message.
         /// </returns>
-        public virtual string GetMessage(Exception nestedException, string code, object[] args, CultureInfo locale)
+        public virtual string GetMessage(SysException nestedException, string code, object[] args, CultureInfo locale)
         {
             string nestedMessage = string.Empty;
             if (nestedException != null)

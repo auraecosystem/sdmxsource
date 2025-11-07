@@ -32,12 +32,12 @@ using System.Security;
 using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
-using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Sdmx.Api.Util;
 using Org.Sdmxsource.Sdmx.Util.Xml;
+using SysException = System.Exception;
 
 namespace Org.Sdmxsource.Sdmx.Util.Sdmx
 {
@@ -827,7 +827,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
             {
                 throw;
             }
-            catch (Exception ex)
+            catch (SysException ex)
             {
                 Console.WriteLine($"Error processing the stream: {ex.Message}");
             }
@@ -852,7 +852,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                     var obj = JToken.Parse(input);
                     return true;
                 }
-                catch (Exception e) 
+                catch (SysException e) 
                 {
                     throw e;
                 }
@@ -873,7 +873,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
             }
             else
             {
-                throw new Exception("Version number not found in the URL");
+                throw new SysException("Version number not found in the URL");
             }
         }
     }

@@ -33,7 +33,7 @@ using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme;
 using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
-using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+using UtilSuperObjects = Org.Sdmxsource.Sdmx.Util.Objects.Container.SuperObjects;
 
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 {
@@ -85,7 +85,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 
             if (existingBeans == null)
             {
-                existingBeans = new SuperObjects();
+                existingBeans = new UtilSuperObjects();
             }
 
             var superBeanRetrievalManager = new InMemorySdmxSuperObjectRetrievalManager(existingBeans);

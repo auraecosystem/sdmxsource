@@ -28,6 +28,7 @@ using System.Runtime.Serialization;
 
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using SysException = System.Exception;
 
 namespace Org.Sdmxsource.Sdmx.Api.Exception
 {
@@ -73,7 +74,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// </summary>
         /// <param name="innerException">The inner exception.</param>
         /// <param name="referenceTo">The reference to</param>
-        public SdmxReferenceException(Exception innerException, IStructureReference referenceTo)
+        public SdmxReferenceException(SysException innerException, IStructureReference referenceTo)
             : base(GetErrorString(null, referenceTo), innerException)
         {
             this._referenceTo = referenceTo;
@@ -106,7 +107,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <param name="exception">
         ///     The exception
         /// </param>
-        public SdmxReferenceException(string errorMessage, Exception exception)
+        public SdmxReferenceException(string errorMessage, SysException exception)
             : base(errorMessage, exception)
         {
         }

@@ -28,6 +28,7 @@ using System.Collections.Generic;
 using System.Text;
 
 using Org.Sdmxsource.Sdmx.Api.Exception;
+using SysException = System.Exception;
 
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
@@ -267,7 +268,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         + " allowed parameters: " + sb);
                 }
             }
-            catch (Exception)
+            catch (SysException)
             {
                 foreach (StructureReferenceDetail currentQueryDetail in Values)
                 {

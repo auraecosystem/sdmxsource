@@ -182,7 +182,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         private PartyMutable CreatePartyType()
         {
             var party = new PartyMutable();
-            party.Id = Helper.TrySetFromAttribute(this.Attributes, AttributeNameTable.id, party.Id);
+            party.Id = Helper.Helper.TrySetFromAttribute(this.Attributes, AttributeNameTable.id, party.Id);
             return party;
         }
 

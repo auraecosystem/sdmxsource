@@ -32,7 +32,7 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure;
-using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+using UtilSuperObjects = Org.Sdmxsource.Sdmx.Util.Objects.Container.SuperObjects;
 
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 {
@@ -122,7 +122,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 
             if (existingBeans == null)
             {
-                existingBeans = new SuperObjects();
+                existingBeans = new UtilSuperObjects();
             }
 
             _log.Debug("Build KeyFamilySuperBean SuperBean");

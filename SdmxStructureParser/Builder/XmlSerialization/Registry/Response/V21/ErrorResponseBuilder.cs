@@ -30,6 +30,7 @@ using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Exception;
 
 using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.TextType;
+using MessageError = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.Error;
 
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V21
 {
@@ -48,14 +49,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         ///     The <see cref="Error" />.
         /// </returns>
         /// <exception cref="ArgumentNullException"><paramref name="exception"/> is <see langword="null" />.</exception>
-        public Error BuildErrorResponse(Exception exception)
+        public MessageError BuildErrorResponse(Exception exception)
         {
             if (exception == null)
             {
                 throw new ArgumentNullException("exception");
             }
 
-            var errorDoc = new Error();
+            var errorDoc = new MessageError();
             ErrorType error = errorDoc.Content;
 
             // FUNC Standard error codes
@@ -79,7 +80,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// <returns>
         ///     The <see cref="Error" />.
         /// </returns>
-        public Error BuildErrorResponse(SdmxErrorCodeEnumType errorCode)
+        public MessageError BuildErrorResponse(SdmxErrorCodeEnumType errorCode)
         {
             return this.BuildErrorResponse(SdmxErrorCode.GetFromEnum(errorCode));
         }
@@ -94,14 +95,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         ///     The <see cref="Error" />.
         /// </returns>
         /// <exception cref="ArgumentNullException"><paramref name="errorCode"/> is <see langword="null" />.</exception>
-        public Error BuildErrorResponse(SdmxErrorCode errorCode)
+        public MessageError BuildErrorResponse(SdmxErrorCode errorCode)
         {
             if (errorCode == null)
             {
                 throw new ArgumentNullException("errorCode");
             }
 
-            var errorDoc = new Error();
+            var errorDoc = new MessageError();
             ErrorType error = errorDoc.Content;
 
             // FUNC Standard error codes

@@ -21,9 +21,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-using Io.Sdmx.Format.Ml.Engine.Structure.Reader.Generic;
 using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3;
 using Org.Sdmxsource.Sdmx.Api.Constants;
+using SdmxCoreTests.Format.Ml.Reader.Generic;
 
 namespace SdmxCoreTests.Format.Ml.Reader.V3
 {

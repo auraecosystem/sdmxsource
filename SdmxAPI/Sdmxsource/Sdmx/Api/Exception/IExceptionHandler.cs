@@ -21,7 +21,7 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-using System;
+using SysException = System.Exception;
 
 namespace Org.Sdmxsource.Sdmx.Api.Exception
 {
@@ -35,6 +35,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// </summary>
         /// <param name="ex">The exception.</param>
         /// <exception cref="System.Exception">When a limit is hit.</exception>
-        void HandleException(Exception ex);
+        void HandleException(SysException ex);
     }
 }

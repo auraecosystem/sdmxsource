@@ -23,10 +23,10 @@
 // -----------------------------------------------------------------------
 
 
-using System;
 using System.IO;
 
 using Org.Sdmxsource.Sdmx.Api.Model;
+using SysException = System.Exception;
 
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Output
 {
@@ -50,6 +50,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Output
         /// <returns>
         ///     The HTTP status code based on the error type
         /// </returns>
-        int WriteError(Exception ex, Stream outPutStream, IErrorFormat outputFormat);
+        int WriteError(SysException ex, Stream outPutStream, IErrorFormat outputFormat);
     }
 }
