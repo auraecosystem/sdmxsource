@@ -27,8 +27,6 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-using System.Linq;
-
 using NUnit.Framework;
 
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;

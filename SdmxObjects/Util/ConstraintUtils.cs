@@ -27,7 +27,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
-using Org.Sdmxsource.Sdmx.Api.Model.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
 using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;

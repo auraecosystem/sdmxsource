@@ -36,7 +36,6 @@ using System.Reflection;
 using System.Text;
 using Io.Sdmx.Utils.Json;
 using log4net;
-using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
 using Org.Sdmxsource.Json;

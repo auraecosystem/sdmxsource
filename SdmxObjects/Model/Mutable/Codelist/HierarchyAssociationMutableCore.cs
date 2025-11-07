@@ -22,9 +22,6 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;

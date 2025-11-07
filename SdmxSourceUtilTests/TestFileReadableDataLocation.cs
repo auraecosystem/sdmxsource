@@ -21,8 +21,6 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-using System.Diagnostics;
-
 using NUnit.Framework;
 
 using Org.Sdmxsource.Util.Io;

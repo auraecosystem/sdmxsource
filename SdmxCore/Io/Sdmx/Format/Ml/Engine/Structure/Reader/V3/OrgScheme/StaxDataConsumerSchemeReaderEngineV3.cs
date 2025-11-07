@@ -22,9 +22,7 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using System;
 using System.Collections.Generic;
-using System.Text;
 using Io.Sdmx.Api.Singleton;
 using Io.Sdmx.Api.Xml;
 using Io.Sdmx.Format.Ml.Api.Engine;

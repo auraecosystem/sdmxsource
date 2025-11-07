@@ -39,7 +39,6 @@ using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 using Org.Sdmxsource.Util.Io;
 using Org.Sdmxsource.Sdmx.Api.Model.Data;
 using Org.Sdmxsource.Sdmx.Api.Model.Header;
-using Org.Sdmxsource.Sdmx.DataParser.Engine;
 using Org.Sdmxsource.Sdmx.DataParser.Manager;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;

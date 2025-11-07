@@ -22,7 +22,6 @@
 // </copyright>
 // -----------------------------------------------------------------------
 using System;
-
 using log4net;
 
 using Org.Sdmxsource.Sdmx.Api.Builder;

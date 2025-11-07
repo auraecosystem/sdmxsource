@@ -22,7 +22,6 @@
 // </copyright>
 // -----------------------------------------------------------------------
 using System;
-using System.Linq;
 using log4net;
 
 using Org.Sdmxsource.Sdmx.Api.Exception;

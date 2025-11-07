@@ -35,8 +35,6 @@ using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SubmissionResponse;
 using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
-using StatusMessageType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.StatusMessageType;
-
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Response
 {
     /// <summary>

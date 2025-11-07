@@ -30,7 +30,6 @@ using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
 
 using MeasureList = Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant.MeasureList;

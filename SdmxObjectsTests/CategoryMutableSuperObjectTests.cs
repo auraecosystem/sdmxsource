@@ -30,12 +30,9 @@ using NUnit.Framework;
 
 using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.CategoryScheme;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.CategoryScheme;
-using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Registry;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.CategoryScheme;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Registry;
 
 namespace SdmxObjectsTests
 {

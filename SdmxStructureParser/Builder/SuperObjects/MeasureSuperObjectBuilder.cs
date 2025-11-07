@@ -22,9 +22,6 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;

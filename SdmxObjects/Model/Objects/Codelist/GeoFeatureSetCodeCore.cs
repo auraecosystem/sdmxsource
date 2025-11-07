@@ -4,7 +4,6 @@ using Newtonsoft.Json;
 using System.Linq;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Exception;
-using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
@@ -13,7 +12,6 @@ using Org.Sdmxsource.Util;
 using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
 using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
 using Org.Sdmxsource.Util.Extensions;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Diff;
 using Org.Sdmxsource.Sdmx.Api.Model.Diff;
 
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist

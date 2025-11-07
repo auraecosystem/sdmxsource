@@ -32,7 +32,6 @@ using System;
 using System.Collections.Generic;
 using log4net;
 using Org.Sdmxsource.Json;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Util.Extensions;
 
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport.v200;

@@ -23,8 +23,6 @@
 // -----------------------------------------------------------------------
 
 
-using System;
-
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
 namespace Org.Sdmxsource.Sdmx.Api.Model.Query

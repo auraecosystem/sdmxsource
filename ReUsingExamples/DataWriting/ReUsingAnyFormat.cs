@@ -29,7 +29,6 @@ using System.Linq;
 
 using Estat.Sri.SdmxStructureMutableParser.Manager;
 using Org.Sdmxsource.Sdmx.Api.Constants;
-using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
 using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
 using Org.Sdmxsource.Sdmx.Api.Model;
 using Org.Sdmxsource.Sdmx.Api.Model.Data;

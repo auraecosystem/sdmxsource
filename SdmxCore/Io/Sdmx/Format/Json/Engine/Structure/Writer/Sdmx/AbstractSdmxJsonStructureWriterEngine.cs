@@ -30,8 +30,6 @@ using System.IO;
 using System;
 using Org.Sdmxsource.Json;
 using Io.Sdmx.Format.Json.Util;
-using Io.Sdmx.Api.Singleton;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
 namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx
 {

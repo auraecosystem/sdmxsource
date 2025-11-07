@@ -1,12 +1,6 @@
-using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Org.Sdmxsource.Sdmx.Api.Factory;
 using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects;
 using Org.Sdmxsource.Sdmx.Api.Model;
 using Org.Sdmxsource.Sdmx.Api.Util;

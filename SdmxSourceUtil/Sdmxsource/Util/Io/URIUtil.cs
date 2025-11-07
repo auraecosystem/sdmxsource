@@ -23,7 +23,6 @@
 // -----------------------------------------------------------------------
 using System;
 using System.IO;
-using System.Net;
 using System.Security;
 
 namespace Org.Sdmxsource.Util.Io

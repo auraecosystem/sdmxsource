@@ -22,7 +22,6 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 using SdmxCoreTests.TestUtils;
 

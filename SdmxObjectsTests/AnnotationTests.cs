@@ -23,12 +23,8 @@
 // -----------------------------------------------------------------------
 
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using NUnit.Framework;
-using Org.Sdmxsource.Sdmx.Api.Constants;
-using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
@@ -36,9 +32,7 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 using Org.Sdmxsource.Sdmx.SdmxObjects.TestUtils;
 

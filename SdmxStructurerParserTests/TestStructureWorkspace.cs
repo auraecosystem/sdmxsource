@@ -22,7 +22,6 @@
 // </copyright>
 // -----------------------------------------------------------------------
 using System;
-using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
@@ -38,7 +37,6 @@ using Org.Sdmxsource.Sdmx.Api.Model;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 using Org.Sdmxsource.Sdmx.Api.Util;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;

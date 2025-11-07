@@ -24,7 +24,6 @@
 
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using System.Linq;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Sdmx.Api.Model.Diff;

@@ -23,10 +23,8 @@
 // -----------------------------------------------------------------------
 
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.IO;
-using System.Text;
 using System.Xml;
 using Estat.Sri.SdmxXmlConstants;
 using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -34,12 +32,10 @@ using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Sdmx.Api.Model.Header;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 using Org.Sdmxsource.Sdmx.Api.Util;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3;
-using Org.Sdmxsource.Sdmx.Util.Date;
 using Org.Sdmxsource.Sdmx.Util.Objects.Container;
 using Org.Sdmxsource.XmlHelper;
 

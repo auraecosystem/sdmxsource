@@ -25,7 +25,6 @@
 
 using System;
 using System.Collections.Generic;
-using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base

@@ -28,8 +28,6 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 
-using Estat.Sri.SdmxEdiDataWriter.Engine;
-
 using NUnit.Framework;
 
 using Org.Sdmxsource.Sdmx.Api.Constants;

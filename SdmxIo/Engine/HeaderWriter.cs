@@ -43,9 +43,7 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
 using Org.Sdmxsource.Sdmx.Util.Date;
 using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-using Org.Sdmxsource.Util;
 using Org.Sdmxsource.Util.Attributes;
-using Org.Sdmxsource.Util.Extensions;
 
 namespace Estat.Sri.SdmxParseBase.Engine
 {

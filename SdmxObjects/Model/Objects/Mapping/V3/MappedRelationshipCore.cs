@@ -22,7 +22,6 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -35,7 +34,6 @@ using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping.V3;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Diff;
 using Org.Sdmxsource.Util;
 
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3

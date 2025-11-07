@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
 
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist

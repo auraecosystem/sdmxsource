@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="CodeRefSuperObjectTests.cs" company="EUROSTAT">
 //   Date Created : 2016-02-24
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -22,19 +22,15 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 
 using FluentAssertions;
 
 using NUnit.Framework;
 
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist;
 
 namespace SdmxObjectsTests
 {

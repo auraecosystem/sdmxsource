@@ -28,8 +28,6 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using Org.Sdmxsource.Sdmx.Api.Model.Data;
-
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport.v200;
 
 internal class JsonKeyEntry

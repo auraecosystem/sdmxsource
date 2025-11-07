@@ -36,7 +36,6 @@ using log4net;
 
 using Org.Sdmxsource.Json;
 using Org.Sdmxsource.Sdmx.Api.Constants;
-using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
 using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
 using Org.Sdmxsource.Sdmx.Api.Model;
 using Org.Sdmxsource.Sdmx.Api.Model.Data;

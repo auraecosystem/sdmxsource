@@ -8,11 +8,9 @@ using System.Xml.Schema;
 using System.Xml.Linq;
 using System.IO;
 using System.Linq;
-using System.Threading; 
+using System.Threading;
 using System.Diagnostics;
 using System.Reflection;
-using Xml.Schema.Linq.CodeGen;
-using System.Text;
 using System.Xml.Serialization;
 
 namespace Xml.Schema.Linq {

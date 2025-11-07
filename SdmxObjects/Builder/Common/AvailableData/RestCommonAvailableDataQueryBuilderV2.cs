@@ -35,7 +35,6 @@ using Org.Sdmxsource.Sdmx.Api.Model.Query;
 using Org.Sdmxsource.Sdmx.Sdmxobjects.Model.Objects.Reference.Common;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
 using Org.Sdmxsource.Util;
 
 namespace Org.Sdmxsource.Sdmx.Sdmxobjects.Builder.Common.Availabledata

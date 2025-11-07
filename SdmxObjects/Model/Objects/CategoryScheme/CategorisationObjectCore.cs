@@ -22,7 +22,6 @@
 // </copyright>
 // -----------------------------------------------------------------------
 using System;
-using System.Collections.Generic;
 using System.Globalization;
 
 using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;

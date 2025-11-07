@@ -27,23 +27,11 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-using System;
-
-using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
 using Org.Sdmxsource.Sdmx.Api.Engine;
-using Org.Sdmxsource.Sdmx.Api.Model;
-using Org.Sdmxsource.Sdmx.Api.Model.Header;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-
-using Org.Sdmxsource.Sdmx.DataParser.Manager;
 
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-
-using Org.Sdmxsource.Util;
-
-using Org.Sdmxsource.Sdmx.Util.Date;
 
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 {

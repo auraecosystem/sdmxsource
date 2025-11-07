@@ -25,7 +25,6 @@
 using Io.Sdmx.Api.Singleton;
 using Io.Sdmx.Utils.Core.Application;
 using Org.Sdmxsource.Sdmx.Api.Constants;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using SdmxCore.IO.Sdmx.Format.Json.Constant;
 
 namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2

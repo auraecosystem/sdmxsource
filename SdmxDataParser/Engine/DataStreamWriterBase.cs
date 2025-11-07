@@ -36,9 +36,7 @@ using Org.Sdmxsource.Sdmx.Api.Model.Header;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 using Org.Sdmxsource.Sdmx.Util.Objects;
-using Org.Sdmxsource.Util;
 using Org.Sdmxsource.Util.Attributes;
-using Org.Sdmxsource.Util.Extensions;
 
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 {

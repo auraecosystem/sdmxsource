@@ -23,7 +23,6 @@
 // -----------------------------------------------------------------------
 using Org.Sdmxsource.Sdmx.Api.Engine;
 using Org.Sdmxsource.Sdmx.Api.Model.Format;
-using Org.Sdmxsource.Sdmx.Api.Util;
 
 namespace Org.Sdmxsource.Sdmx.Api.Factory
 {

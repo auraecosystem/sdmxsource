@@ -1,10 +1,4 @@
-using System;
-using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Io.Sdmx.Utils.Sdmx.Xs;
 using NUnit.Framework;
 using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects;

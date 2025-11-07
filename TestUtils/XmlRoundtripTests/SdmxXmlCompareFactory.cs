@@ -22,7 +22,6 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using System.Collections.Generic;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.XmlHelper;
 

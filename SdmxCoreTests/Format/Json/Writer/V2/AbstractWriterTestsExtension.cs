@@ -29,7 +29,6 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects;
 using Org.Sdmxsource.Sdmx.Util.Objects.Container;
 using NUnit.Framework;
-using Newtonsoft.Json.Linq;
 
 namespace SdmxCoreTests.Format.Json.Engine.Structure.Writer.Sdmx.V2
 {

@@ -23,14 +23,8 @@
 // -----------------------------------------------------------------------
 
 
-using Org.Sdmxsource.Sdmx.Api.Constants;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
-using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
 namespace SdmxCoreTests.TestUtils

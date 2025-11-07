@@ -47,7 +47,6 @@ using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Process;
 using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
-using System.Security.Cryptography;
 
 namespace SdmxCoreTests.TestUtils
 {

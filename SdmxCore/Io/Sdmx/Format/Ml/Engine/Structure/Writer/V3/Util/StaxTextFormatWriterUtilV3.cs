@@ -1,6 +1,4 @@
-using System;
 using System.Collections.Generic;
-using System.Text;
 using System.Xml;
 using global::Io.Sdmx.Format.Ml.Constant;
 using global::Io.Sdmx.Utils.Core.Xml;

@@ -3,10 +3,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Xml;
-using Io.Sdmx.Utils.Core.Xml;
 using NUnit.Framework;
 using Org.Sdmxsource.Sdmx.Api.Constants;
-using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
 using Org.Sdmxsource.Sdmx.Api.Engine;
 using Org.Sdmxsource.Sdmx.Api.Factory;
 using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
@@ -24,7 +22,6 @@ using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
 using Org.Sdmxsource.Sdmx.Util.Date;
 using Org.Sdmxsource.Sdmx.Util.Xml;
 using Org.Sdmxsource.Util.Io;
-using Org.Sdmxsource.Util.Xml;
 
 namespace SdmxDataParserTests
 {

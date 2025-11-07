@@ -1,15 +1,9 @@
 //Copyright (c) Microsoft Corporation.  All rights reserved.
 
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Xml;
-using System.Xml.Schema;
 using System.Xml.Linq;
-using System.IO;
-using System.Linq;
 using System.Diagnostics;
-using System.Reflection;
 
 namespace Xml.Schema.Linq {
 

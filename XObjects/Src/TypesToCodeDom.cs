@@ -5,11 +5,9 @@ using System.Xml;
 using System.Xml.Schema;
 using System.Collections.Generic;
 using System.CodeDom;
-using System.CodeDom.Compiler;
 using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
-using System.Security.Permissions;
 
 namespace Xml.Schema.Linq.CodeGen
 {

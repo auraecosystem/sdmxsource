@@ -21,18 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-using System;
 using System.Collections.Generic;
-using System.Text;
 using log4net;
-using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Engine;
 using Org.Sdmxsource.Sdmx.Api.Factory;
 using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
 using Org.Sdmxsource.Sdmx.Api.Model.Format;
 using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
 using Org.Sdmxsource.Sdmx.Api.Util;
-using Org.Sdmxsource.Sdmx.DataParser.Factory;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
 
 namespace Org.Sdmxsource.Sdmx.DataParser.Manager

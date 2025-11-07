@@ -24,7 +24,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Linq;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;

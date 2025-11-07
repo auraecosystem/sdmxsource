@@ -23,7 +23,6 @@
 // -----------------------------------------------------------------------
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Util.Extensions;

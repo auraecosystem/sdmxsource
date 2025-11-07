@@ -24,8 +24,6 @@
 using System;
 using System.Collections.Generic;
 
-using Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects;
-
 using log4net;
 
 using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -40,8 +38,6 @@ using Org.Sdmxsource.Sdmx.Structureparser.Factory;
 using Org.Sdmxsource.Sdmx.Structureparser.Workspace;
 using Org.Sdmxsource.Util;
 using Org.Sdmxsource.Util.Log;
-
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
 
 namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
 {

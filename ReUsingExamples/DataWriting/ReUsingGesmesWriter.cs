@@ -25,7 +25,6 @@
 using System;
 using System.IO;
 using System.Linq;
-using Estat.Sri.SdmxEdiDataWriter.Engine;
 using Estat.Sri.SdmxStructureMutableParser.Manager;
 using Org.Sdmxsource.Sdmx.Api.Engine;
 using Org.Sdmxsource.Sdmx.Api.Manager.Parse;

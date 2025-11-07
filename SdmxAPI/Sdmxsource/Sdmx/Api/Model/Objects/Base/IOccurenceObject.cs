@@ -22,7 +22,6 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using System;
 using Org.Sdmxsource.Sdmx.Api.Exception;
 
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base

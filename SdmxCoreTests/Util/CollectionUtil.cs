@@ -22,8 +22,6 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using System.Collections.Generic;
-
 namespace SdmxCoreTests.Utils
 {
     /// <summary> 

@@ -21,20 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-using System;
 using System.Collections.Generic;
-using System.Text;
-using System.Xml;
 using global::Io.Sdmx.Api.Singleton;
 using global::Io.Sdmx.Core.Sdmx.Api.Model.Structure;
 using global::Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3;
-using global::Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.OrgScheme;
 using global::Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
 using global::Io.Sdmx.Utils.Core.Application;
 using global::Io.Sdmx.Utils.Core.Xml;
 using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
 
 namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Hcl
 {

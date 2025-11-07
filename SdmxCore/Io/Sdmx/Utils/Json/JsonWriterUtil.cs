@@ -21,7 +21,6 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-using Org.Sdmxsource.Sdmx.Api.Exception;
 using Io.Sdmx.Utils.Core.Object;
 using Org.Sdmxsource.Json;
 using System.IO;

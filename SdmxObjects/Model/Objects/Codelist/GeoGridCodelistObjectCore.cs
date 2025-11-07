@@ -35,7 +35,6 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
-using Org.Sdmxsource.Util;
 using Org.Sdmxsource.Util.Extensions;
 
 namespace Io.Sdmx.Im.Objects.Codelist

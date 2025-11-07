@@ -53,8 +53,6 @@ using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
 using Org.Sdmxsource.Sdmx.Util.Date;
 using Org.Sdmxsource.Util;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
 using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing

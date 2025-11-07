@@ -40,8 +40,6 @@ using Io.Sdmx.Core.Sdmx.Api.Engine.Structure;
 using Org.Sdmxsource.Sdmx.Util.Sort;
 using Org.Sdmxsource.Util.Extensions;
 using Io.Sdmx.Utils.Json;
-using Io.Sdmx.Utils.Core.Thread;
-using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
 using System.Linq;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;

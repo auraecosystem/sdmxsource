@@ -22,10 +22,7 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using System;
 using System.Collections.Generic;
-using System.Text;
-using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
 
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure
 {

@@ -21,13 +21,6 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Collections.ObjectModel;
-using log4net.Repository.Hierarchy;
-using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Diff;
-using System.Security.Policy;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using log4net;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;

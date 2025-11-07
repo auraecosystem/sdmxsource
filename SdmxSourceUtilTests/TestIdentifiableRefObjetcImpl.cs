@@ -22,12 +22,10 @@
 // </copyright>
 // -----------------------------------------------------------------------
 using System;
-using System.ComponentModel;
 
 using NUnit.Framework;
 
 using Org.Sdmxsource.Sdmx.Api.Constants;
-using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 

@@ -22,18 +22,13 @@
 // </copyright>
 // -----------------------------------------------------------------------
 using System.Collections.Generic;
-using System.Security.Policy;
 using System.Text;
 using System;
 
 using Org.Sdmxsource.Sdmx.Api.Builder;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common;
-using Org.Sdmxsource.Sdmx.Api.Model.Query;
 using Org.Sdmxsource.Util;
-using Org.Sdmxsource.Util.Extensions;
-using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
-using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Properties;
 using System.Linq;
 
 namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder

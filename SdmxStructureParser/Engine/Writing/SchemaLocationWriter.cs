@@ -28,8 +28,6 @@ using System.Xml.Linq;
 
 using Org.Sdmxsource.Sdmx.Api.Constants;
 
-using Xml.Schema.Linq;
-
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
     /// <summary>

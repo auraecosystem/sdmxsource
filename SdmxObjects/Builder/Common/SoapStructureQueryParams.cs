@@ -23,12 +23,9 @@
 // -----------------------------------------------------------------------
 
 using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Text;
 using Org.Sdmxsource.Sdmx.Api.Builder.Common;
 using Org.Sdmxsource.Sdmx.Api.Constants;
-using Org.Sdmxsource.Sdmx.Api.Model.Query;
 
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common
 {

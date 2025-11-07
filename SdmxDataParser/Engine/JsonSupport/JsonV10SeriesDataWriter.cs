@@ -28,8 +28,6 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using Org.Sdmxsource.Sdmx.Api.Model.Header;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 using System;
 using System.Collections.Generic;
 using System.Globalization;

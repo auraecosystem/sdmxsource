@@ -22,9 +22,6 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 
 namespace Sdmx.TestUtils.XmlRoundtripTests

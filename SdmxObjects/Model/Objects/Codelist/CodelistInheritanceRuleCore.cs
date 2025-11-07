@@ -31,7 +31,6 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Diff;
 using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 using Xml.Schema.Linq;
 

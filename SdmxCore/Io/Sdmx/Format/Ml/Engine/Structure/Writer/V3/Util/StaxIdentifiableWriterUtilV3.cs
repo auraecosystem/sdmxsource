@@ -23,7 +23,6 @@
 // -----------------------------------------------------------------------
 
 using System.Collections.Generic;
-using System.Xml;
 using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
 using Io.Sdmx.Format.Ml.Constant;
 using Io.Sdmx.Utils.Core.Xml;

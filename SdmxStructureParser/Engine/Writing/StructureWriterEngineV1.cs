@@ -30,8 +30,6 @@ using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects;
 using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1;
 
-using Xml.Schema.Linq;
-
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
     /// <summary>

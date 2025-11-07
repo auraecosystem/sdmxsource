@@ -23,8 +23,6 @@
 // -----------------------------------------------------------------------
 
 using System.Collections.Generic;
-using System.Linq;
-using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Model.Query;
 
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference

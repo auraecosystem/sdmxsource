@@ -46,7 +46,6 @@ using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
 using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
 using Org.Sdmxsource.Sdmx.Util.Objects.Reference;

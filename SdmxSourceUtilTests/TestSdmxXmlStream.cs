@@ -21,7 +21,6 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-using System.IO;
 using System.Xml;
 
 using NUnit.Framework;

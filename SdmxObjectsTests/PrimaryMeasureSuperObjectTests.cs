@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="PrimaryMeasureSuperObjectTests.cs" company="EUROSTAT">
 //   Date Created : 2016-02-24
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -22,11 +22,7 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using System;
 using System.Linq;
-using System.Text;
-
-using FluentAssertions;
 
 using NUnit.Framework;
 

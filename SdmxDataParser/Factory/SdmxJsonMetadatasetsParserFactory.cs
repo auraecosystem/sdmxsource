@@ -22,18 +22,10 @@
 // </copyright>
 // -----------------------------------------------------------------------
 using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Text;
-using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Engine;
-using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Sdmx.Api.Factory;
 using Org.Sdmxsource.Sdmx.Api.Model.Format;
-using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
-using Org.Sdmxsource.Sdmx.Api.Util;
 using Org.Sdmxsource.Sdmx.DataParser.Engine;
 
 namespace Org.Sdmxsource.Sdmx.DataParser.Factory

@@ -1,9 +1,7 @@
-using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Text;
 using Moq;
 using NUnit.Framework;
 using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -16,7 +14,6 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 using Org.Sdmxsource.Sdmx.DataParser.Engine.Csv;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure;
 using Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects;
 using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
 using Org.Sdmxsource.Translator;

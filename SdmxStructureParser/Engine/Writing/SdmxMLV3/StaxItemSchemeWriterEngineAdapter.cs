@@ -22,7 +22,6 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using System;
 using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
 using Io.Sdmx.Format.Ml.Api.Engine;
 using Io.Sdmx.Utils.Core.Xml;

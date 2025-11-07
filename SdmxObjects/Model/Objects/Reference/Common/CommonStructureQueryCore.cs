@@ -32,9 +32,6 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
 using Org.Sdmxsource.Sdmx.Api.Model.Query;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
-using Org.Sdmxsource.Sdmx.Util.Sdmx;
 using Org.Sdmxsource.Util;
 
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common

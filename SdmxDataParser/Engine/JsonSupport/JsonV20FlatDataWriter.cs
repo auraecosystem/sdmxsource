@@ -40,7 +40,6 @@ using Org.Sdmxsource.Sdmx.Api.Model.Data;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
 using Org.Sdmxsource.Sdmx.DataParser.Model;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure;
 using Org.Sdmxsource.Translator;
 
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport

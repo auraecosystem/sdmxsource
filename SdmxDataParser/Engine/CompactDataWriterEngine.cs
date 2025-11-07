@@ -22,7 +22,6 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using System.Security.Cryptography;
 using Org.Sdmxsource.Sdmx.Api.Exception;
 using System;
 using System.Collections.Generic;

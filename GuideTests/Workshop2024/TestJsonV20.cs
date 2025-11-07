@@ -23,15 +23,9 @@
 // -----------------------------------------------------------------------
 
 using Newtonsoft.Json;
-using Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-using Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist;
-using Org.Sdmxsource.Sdmx.Util.Date;
 using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -44,7 +38,6 @@ using NUnit.Framework;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
 using Org.Sdmxsource.Sdmx.Api.Engine;
-using Org.Sdmxsource.Sdmx.Api.Factory;
 using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
 using Org.Sdmxsource.Sdmx.Api.Model;
 using Org.Sdmxsource.Sdmx.Api.Model.Data;

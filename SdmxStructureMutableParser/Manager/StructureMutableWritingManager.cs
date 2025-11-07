@@ -21,8 +21,6 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-using System.Xml;
-
 using Estat.Sri.SdmxStructureMutableParser.Factory;
 
 using Org.Sdmxsource.Sdmx.Structureparser.Manager;

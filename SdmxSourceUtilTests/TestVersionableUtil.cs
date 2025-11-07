@@ -22,7 +22,6 @@
 // </copyright>
 // -----------------------------------------------------------------------
 using NUnit.Framework;
-using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Util;
 
 namespace SdmxSourceUtilTests

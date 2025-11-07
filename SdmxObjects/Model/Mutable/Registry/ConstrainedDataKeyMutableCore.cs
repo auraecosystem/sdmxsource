@@ -23,13 +23,11 @@
 // -----------------------------------------------------------------------
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Linq;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Model.Data;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
 using Org.Sdmxsource.Util.Extensions;
 

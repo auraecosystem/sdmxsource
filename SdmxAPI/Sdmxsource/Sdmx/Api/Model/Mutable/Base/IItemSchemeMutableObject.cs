@@ -24,7 +24,6 @@
 
 
 using System.Collections.Generic;
-using Org.Sdmxsource.Sdmx.Api.Constants;
 
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
 {

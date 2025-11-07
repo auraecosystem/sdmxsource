@@ -22,7 +22,6 @@
 // </copyright>
 // -----------------------------------------------------------------------
 using System;
-using System.Text;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Translator;
 

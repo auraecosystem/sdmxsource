@@ -23,20 +23,15 @@
 // -----------------------------------------------------------------------
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Linq;
-using System.Security.Policy;
-using System.Text;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Sdmx.Api.Model.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Diff;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
 
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist

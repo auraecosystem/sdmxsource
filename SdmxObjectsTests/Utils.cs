@@ -38,8 +38,6 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Process;
-using Org.Sdmxsource.Sdmx.Api.Util;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;

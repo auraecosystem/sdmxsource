@@ -3,7 +3,6 @@
 using System;
 using System.Xml;
 using System.Xml.Schema;
-using System.Xml.Linq;
 using System.CodeDom;
 using System.CodeDom.Compiler;
 using Xml.Schema.Linq;
@@ -12,7 +11,6 @@ using System.IO;
 using System.Globalization;
 using Microsoft.CSharp;
 using System.Reflection;
-using System.Linq;
 
 namespace XObjectsGenerator
 {

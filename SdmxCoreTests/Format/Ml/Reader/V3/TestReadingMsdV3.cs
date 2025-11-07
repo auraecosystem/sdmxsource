@@ -24,7 +24,6 @@
 
 using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3;
 using Org.Sdmxsource.Sdmx.Api.Constants;
-using SdmxCoreTests.Format.Ml.Reader.Generic;
 using SdmxCoreTests.Format.Ml.Writer.Generic;
 
 namespace SdmxCoreTests.Format.Ml.Reader.V3

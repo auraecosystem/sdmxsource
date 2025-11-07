@@ -1,17 +1,10 @@
-using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using GuideTests.Chapter1;
 using NUnit.Framework;
 using Org.Sdmxsource.Sdmx.Api.Constants;
-using Org.Sdmxsource.Sdmx.Api.Model.Format;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
-using Org.Sdmxsource.Sdmx.Structureparser.Manager;
 using Org.Sdmxsource.Sdmx.Util.Objects.Container;
 using Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.Json.V2;
 using Org.Sdmxsource.Translator;

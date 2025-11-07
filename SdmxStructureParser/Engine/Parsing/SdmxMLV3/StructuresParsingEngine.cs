@@ -22,9 +22,7 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using System;
 using System.Collections.Generic;
-using System.Text;
 using System.Xml;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects;

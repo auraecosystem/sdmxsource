@@ -22,7 +22,6 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using System;
 using System.Xml;
 using Org.Sdmxsource.Sdmx.Util.Date;
 using Org.XmlUnit.Diff;

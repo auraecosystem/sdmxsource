@@ -25,8 +25,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Xml;
-
-using Estat.Sri.SdmxParseBase.Helper;
 using Estat.Sri.SdmxParseBase.Model;
 using Estat.Sri.SdmxXmlConstants;
 

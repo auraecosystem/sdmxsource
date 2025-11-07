@@ -29,7 +29,6 @@ using log4net;
 using Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure;
 using Org.Sdmxsource.Sdmx.Api.Builder;
 using Org.Sdmxsource.Sdmx.Api.Constants;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 using Org.Sdmxsource.Util;
 using Org.Sdmxsource.Util.Extensions;

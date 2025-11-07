@@ -23,10 +23,6 @@
 // -----------------------------------------------------------------------
 
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using NUnit.Framework;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
@@ -35,8 +31,6 @@ using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry;
 using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
 namespace SdmxObjectsTests

@@ -22,8 +22,6 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using System;
-
 namespace Sdmx.TestUtils.XmlRoundtripTests
 {
     /// <summary>

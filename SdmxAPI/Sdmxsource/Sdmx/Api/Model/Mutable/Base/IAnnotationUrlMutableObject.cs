@@ -22,8 +22,6 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using System;
-
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
 {
     /// <summary>

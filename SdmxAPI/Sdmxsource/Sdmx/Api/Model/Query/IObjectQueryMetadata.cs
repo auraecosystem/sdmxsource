@@ -21,8 +21,6 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-using Org.Sdmxsource.Sdmx.Api.Constants;
-
 namespace Org.Sdmxsource.Sdmx.Api.Model.Query
 {
     /// <summary>

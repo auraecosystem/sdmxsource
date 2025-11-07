@@ -43,7 +43,6 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 using Org.Sdmxsource.Sdmx.Api.Util;
 using Org.Sdmxsource.Sdmx.DataParser.Engine;
-using Org.Sdmxsource.Sdmx.DataParser.Engine.Csv;
 using Org.Sdmxsource.Sdmx.DataParser.Engine.Reader;
 using Org.Sdmxsource.Sdmx.DataParser.Factory;
 using Org.Sdmxsource.Sdmx.DataParser.Manager;

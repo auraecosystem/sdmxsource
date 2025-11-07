@@ -22,14 +22,10 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using System;
-using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference;
 using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-using SdmxCoreTests.TestUtils;
 
 namespace SdmxCoreTests.TestInstances
 {

@@ -23,7 +23,6 @@
 // -----------------------------------------------------------------------
 
 
-using System;
 using System.Collections.Generic;
 
 namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex

@@ -32,7 +32,6 @@ using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
 using global::Io.Sdmx.Utils.Core.Xml;
 using Org.Sdmxsource.Sdmx.Api.Constants;
-using System;
 
 namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Constraint
 {

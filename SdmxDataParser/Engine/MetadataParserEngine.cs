@@ -24,7 +24,6 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Text;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
@@ -32,7 +31,6 @@ using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
 using Org.Sdmx.Resources.SdmxMl.Schemas.V21.MetaData.Generic;
 using Org.Sdmxsource.Sdmx.Api.Engine;
 using Org.Sdmxsource.Sdmx.Api.Exception;
-using Org.Sdmxsource.Sdmx.Api.Model.Format;
 using Org.Sdmxsource.Sdmx.Api.Model.Header;
 using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;

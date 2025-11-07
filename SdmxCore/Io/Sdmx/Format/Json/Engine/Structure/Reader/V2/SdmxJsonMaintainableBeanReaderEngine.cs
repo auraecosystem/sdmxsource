@@ -11,7 +11,6 @@
  ******************************************************************************/
 
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-using SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader;
 /**
 * Any Reader implemented this interface will be assumed to be part of the official JSON format. This will automatically be picked up by the JsonStructureReaderFormatFactory
 *

@@ -54,7 +54,6 @@ using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
 
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects

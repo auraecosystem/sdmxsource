@@ -22,9 +22,7 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using System;
 using System.Collections.Generic;
-using System.Text;
 
 namespace Org.Sdmxsource.Sdmx.Api.Model.Query
 {

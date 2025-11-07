@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text;
 using NUnit.Framework;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Engine;
@@ -19,10 +18,6 @@ using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
-using Org.Sdmxsource.Sdmx.Structureparser.Workspace;
-using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
-using Org.Sdmxsource.Sdmx.Util.Date;
-using Org.Sdmxsource.Sdmx.Util.Objects.Container;
 using Org.Sdmxsource.Util.Io;
 
 namespace GuideTests.Workshop2024

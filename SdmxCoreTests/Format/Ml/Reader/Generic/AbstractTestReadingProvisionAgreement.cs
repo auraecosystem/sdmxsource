@@ -24,7 +24,6 @@
 
 using Io.Sdmx.Format.Ml.Api.Engine;
 using NUnit.Framework;
-using SdmxCoreTests.Format.Ml.Reader;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using SdmxCoreTests.TestInstances;
 

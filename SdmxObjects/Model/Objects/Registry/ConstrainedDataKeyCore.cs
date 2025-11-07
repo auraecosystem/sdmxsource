@@ -26,7 +26,6 @@ using System.Collections.Generic;
 using System.Linq;
 
 using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
 using Org.Sdmxsource.Sdmx.Api.Exception;

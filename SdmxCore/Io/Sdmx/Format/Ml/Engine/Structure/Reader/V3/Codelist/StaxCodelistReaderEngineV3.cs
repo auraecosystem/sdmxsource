@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using global::Io.Sdmx.Api.Singleton;
 using global::Io.Sdmx.Api.Xml;

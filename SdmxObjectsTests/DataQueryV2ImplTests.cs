@@ -1,16 +1,12 @@
-using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using NUnit.Framework;
 using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
 using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
 using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
 using static Org.Sdmxsource.Sdmx.Util.Extension.ReadableDataLocationExtension;

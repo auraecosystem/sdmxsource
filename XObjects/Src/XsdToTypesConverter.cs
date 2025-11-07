@@ -6,11 +6,8 @@ using System.Xml.Schema;
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Reflection;
 using System.Text;
-using System.Linq;
 // using Xml.Fxt;
-using System.Globalization;
 
 namespace Xml.Schema.Linq.CodeGen
 {

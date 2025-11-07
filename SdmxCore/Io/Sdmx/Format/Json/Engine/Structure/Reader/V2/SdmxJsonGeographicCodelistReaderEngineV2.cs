@@ -6,7 +6,6 @@ using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
-using SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2;
 using SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util;
 
 namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2

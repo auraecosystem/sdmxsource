@@ -35,7 +35,6 @@ using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Sdmx.Api.Factory;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects;
 using Org.Sdmxsource.Sdmx.Api.Util;
-using Org.Sdmxsource.Sdmx.Structureparser.Builder;
 using Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects;
 using Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects.sdmx30;
 using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;

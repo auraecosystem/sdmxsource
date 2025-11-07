@@ -31,7 +31,6 @@ using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-using Org.Sdmxsource.Util;
 using Org.Sdmxsource.Util.Extensions;
 
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme

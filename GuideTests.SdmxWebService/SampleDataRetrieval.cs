@@ -21,7 +21,6 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-using System.Threading.Tasks;
 using Chapter3WritingData;
 
 using Org.Sdmxsource.Sdmx.Api.Engine;

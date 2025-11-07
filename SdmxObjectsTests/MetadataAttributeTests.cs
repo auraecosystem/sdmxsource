@@ -22,16 +22,12 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using System;
 using System.Collections.Generic;
-using System.Text;
 using NUnit.Framework;
 using Org.Sdmxsource.Sdmx.Api.Constants;
-using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure;
 using Org.Sdmxsource.Sdmx.SdmxObjects.TestUtils;
 using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 

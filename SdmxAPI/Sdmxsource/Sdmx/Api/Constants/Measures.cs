@@ -23,7 +23,6 @@
 // -----------------------------------------------------------------------
 
 using System;
-using System.Text;
 using Org.Sdmxsource.Sdmx.Api.Exception;
 using System.Collections.Generic;
 

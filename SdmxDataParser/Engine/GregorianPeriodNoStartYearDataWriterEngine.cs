@@ -1,8 +1,5 @@
 using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
 using Org.Sdmxsource.Sdmx.Api.Engine;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
 
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 {

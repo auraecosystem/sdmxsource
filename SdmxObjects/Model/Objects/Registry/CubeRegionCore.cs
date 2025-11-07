@@ -25,7 +25,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;

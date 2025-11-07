@@ -1,5 +1,3 @@
-using NUnit.Framework;
-using SdmxCoreTests.TestUtils;
 using SdmxCoreTests.Format.Json.Reader.Generic;
 using SdmxCore.Io.Sdmx.Parsers;
 

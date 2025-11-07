@@ -1,7 +1,5 @@
-using System;
 using SdmxCore.Io.Sdmx.Parsers;
 using SdmxCoreTests.Format.Json.Reader.Generic;
-using SdmxCoreTests.TestUtils;
 
 namespace SdmxCoreTests.Format.Json.Reader.V2
 {

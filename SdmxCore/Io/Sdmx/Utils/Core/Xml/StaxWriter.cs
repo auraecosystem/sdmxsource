@@ -27,10 +27,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using System.Xml;
-using System.Xml.Linq;
 using Estat.Sri.SdmxXmlConstants;
-using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query;
 using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Util;
 

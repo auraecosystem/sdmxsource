@@ -24,7 +24,6 @@
 
 using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Text;
 using System.Xml.Linq;
@@ -46,7 +45,6 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 using Org.Sdmxsource.Sdmx.Api.Util;
 using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory;
 using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model;
-using Org.Sdmxsource.Sdmx.Structureparser.Builder.Query;
 using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
 using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
 using Org.Sdmxsource.Sdmx.Util.Objects.Container;

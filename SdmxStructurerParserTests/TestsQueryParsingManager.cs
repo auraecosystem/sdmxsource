@@ -32,7 +32,6 @@ using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
 using Org.Sdmxsource.Sdmx.Structureparser.Workspace;
-using Org.Sdmxsource.Sdmx.Util.Exception;
 using Org.Sdmxsource.Util.Io;
 
 namespace SdmxStructureParserTests

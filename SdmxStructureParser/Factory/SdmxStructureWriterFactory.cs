@@ -35,7 +35,6 @@ using Org.Sdmxsource.Sdmx.EdiParser.Manager;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
 using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V2;
 using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2;
-using Org.Sdmxsource.Sdmx.Structureparser.Engine;
 using Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing;
 using Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3;
 

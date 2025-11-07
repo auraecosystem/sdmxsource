@@ -21,17 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-using System;
 using System.Collections.Generic;
-using System.Text;
 using Io.Sdmx.Api.Xml;
 using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
 using Io.Sdmx.Format.Ml.Util;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
 
 namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util
 {

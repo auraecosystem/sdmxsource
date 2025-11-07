@@ -28,7 +28,6 @@ using System.Text;
 using System.Xml;
 
 using Estat.Sri.SdmxStructureMutableParser.Factory;
-using Estat.Sri.SdmxStructureMutableParser.Manager;
 using Estat.Sri.SdmxStructureMutableParser.Model;
 
 using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -36,11 +35,9 @@ using Org.Sdmxsource.Sdmx.Api.Manager.Output;
 using Org.Sdmxsource.Sdmx.Api.Model.Format;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
 using Org.Sdmxsource.Sdmx.Structureparser.Manager;
-using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
 
 namespace ReUsingExamples.Structure
 {
