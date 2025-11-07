@@ -1,12 +1,12 @@
 #!groovy
-
+  
 pipeline {
-  agent { 
-    docker { 
-      image 'mcr.microsoft.com/dotnet/sdk:8.0' 
+  agent {
+    docker {
+      image 'mcr.microsoft.com/dotnet/sdk:8.0'
       args '-v $NUGET_REPO/:$NUGET_REPO/ -v $NODEJS_INST:$NODEJS_INST -v $HOME/docker-config/gitconfig-docker:/.gitconfig -v $HOME/docker-config/dotnet-profile.sh:/.profile -v $HOME/.npm:/.npm'
     }
-  } 
+  }
   options {
      buildDiscarder(logRotator(artifactDaysToKeepStr: '10', artifactNumToKeepStr: '5', daysToKeepStr: '10', numToKeepStr: '5'))
   }
@@ -18,6 +18,8 @@ pipeline {
     choice(name: 'build_config', choices: ['Release', 'Debug'], description: 'Select build configuration')
     booleanParam(name: 'build_archive', defaultValue: false, description: 'Check to create the zip archive to be send to CIRCA')
     booleanParam(name: 'test', defaultValue: false, description: 'Run tests')
+    booleanParam(name: 'sonar_analysis', defaultValue: true, description: 'Run SonarQube code analysis')
+    booleanParam(name: 'sonar_quality_gate', defaultValue: false, description: 'Wait for SonarQube Quality Gate (will fail build if quality gate fails)')
   }
   environment {
     PROJ='CommonAPI.sln'
@@ -25,6 +27,9 @@ pipeline {
     DEBUG_TYPE="${params.build_config == 'Debug'? 'DebugType=portable': 'Optimize=true'}"
     DOTNET_CLI_HOME = "/tmp/DOTNET_CLI_HOME"
     BASH_ENV='/.profile'
+    // SonarQube project settings
+    SONAR_PROJECT_KEY = "${env.JOB_NAME.replaceAll('/', '_')}"
+    SONAR_PROJECT_NAME = "${env.JOB_NAME}"
   }
   tools {
  //   dotnetsdk 'dotnet8'
@@ -36,6 +41,44 @@ pipeline {
         dotnetClean(project: env.PROJ, configuration: env.CONFIG)
       }
     }
+    
+    stage ('Install SonarScanner') {
+      when {
+        expression { return params.sonar_analysis }
+      }
+      steps {
+        sh '''
+          echo "Current DOTNET_CLI_HOME: $DOTNET_CLI_HOME"
+          
+          # Set the tool installation path
+          TOOL_PATH="/tmp/DOTNET_CLI_HOME/.dotnet/tools"
+          
+          # Create the directory
+          mkdir -p "$TOOL_PATH"
+          
+          # Check if already installed
+          if [ -f "$TOOL_PATH/dotnet-sonarscanner" ]; then
+            echo "SonarScanner already installed at $TOOL_PATH"
+            "$TOOL_PATH/dotnet-sonarscanner" --version
+          else
+            echo "Installing SonarScanner to $TOOL_PATH..."
+            
+            # Install to specific tool path
+            dotnet tool install dotnet-sonarscanner --tool-path "$TOOL_PATH"
+            
+            # Verify installation
+            if [ -f "$TOOL_PATH/dotnet-sonarscanner" ]; then
+              echo "SonarScanner installed successfully"
+              "$TOOL_PATH/dotnet-sonarscanner" --version
+            else
+              echo "Installation failed"
+              exit 1
+            fi
+          fi
+        '''
+      }
+    }
+    
     stage ('Get tools') {
       steps {
         dir ('tools') {
@@ -52,19 +95,6 @@ pipeline {
         sh './tools/create-nuget-config.sh "$NUGET_REPO"'
       }
     }
-    /*
-    stage ('Create tag') {
-      when {
-        expression {return params.forceVersion }
-      }
-      steps {
-        withCredentials([gitUsernamePassword(credentialsId: 'citnet_user_with_token', gitToolName: 'Default')]) {
-             sh 'git fetch'
-             sh 'git checkout $BRANCH_NAME'
-             sh "./tools/tag_n_push.sh a b '${params.forceVersion}'"
-         }
-      }
-    }*/
     stage ('Increment version') {
       when {
         anyOf {
@@ -79,7 +109,7 @@ pipeline {
              sh 'git fetch'
              sh 'git checkout $BRANCH_NAME'
          }
-
+  
         script {
           env.OLD_COMMIT=sh(returnStdout: true, script: 'git rev-parse --verify HEAD')
           sh "./tools/update-deps.sh '${params.version_inc}' "
@@ -93,27 +123,110 @@ pipeline {
         }
       }
     }
-
+  
     stage ('Restore') {
       steps {
         dotnetRestore(project: env.PROJ)
       }
     }
+    
+    stage ('SonarQube Analysis - Begin') {
+      when {
+        expression { return params.sonar_analysis }
+      }
+      steps {
+        withSonarQubeEnv('sonarqube_token_temp') {
+          script {
+            // Determine version for SonarQube
+            def sonarVersion = env.NEW_VERSION ?: env.BUILD_NUMBER
+            def sonarBranch = env.BRANCH_NAME ?: 'main'
+            
+            // Build SonarScanner command using the installed tool
+            def sonarCommand = """
+              /tmp/DOTNET_CLI_HOME/.dotnet/tools/dotnet-sonarscanner begin \\
+                /k:"${env.SONAR_PROJECT_KEY}" \\
+                /n:"${env.SONAR_PROJECT_NAME}" \\
+                /v:"${sonarVersion}" \\
+                /d:sonar.branch.name="${sonarBranch}"
+            """
+            
+            // Add test coverage if tests are enabled
+            if (params.test) {
+              sonarCommand += """ \\
+                /d:sonar.cs.opencover.reportsPaths="**/TestResults/**/coverage.opencover.xml" \\
+                /d:sonar.cs.vstest.reportsPaths="**/TestResults/**/*.trx"
+              """
+            }
+            
+            // Add exclusions for common .NET patterns
+            sonarCommand += """ \\
+              /d:sonar.exclusions="**/bin/**,**/obj/**,**/packages/**,**/*.Designer.cs,**/*AssemblyInfo.cs" \\
+              /d:sonar.test.exclusions="**/*Test*/**,**/*Tests*/**"
+            """
+            
+            sh sonarCommand
+          }
+        }
+      }
+    }
+    
     stage('Build') {
       steps {
         dotnetBuild(project: env.PROJ, configuration: env.CONFIG, noRestore: true, propertiesString: env.DEBUG_TYPE)
       }
     }
+    
     stage('Test') {
       when {
           expression {return params.test }
       }
- 
       steps {
-        dotnetTest(project: env.PROJ, configuration: env.CONFIG, continueOnError:true, noBuild:true, unstableIfErrors: true, logger: "trx")
-        mstest testResultsFile:"**/*.trx", keepLongStdio: true
+        script {
+          if (params.sonar_analysis) {
+            // Run tests with coverage collection for SonarQube
+            sh """
+              dotnet test ${env.PROJ} \\
+                --configuration ${env.CONFIG} \\
+                --no-build \\
+                --collect:"XPlat Code Coverage" \\
+                --results-directory ./TestResults/ \\
+                --logger trx \\
+                --settings coverlet.runsettings || true
+            """
+          } else {
+            // Run tests without coverage (original behavior)
+            dotnetTest(project: env.PROJ, configuration: env.CONFIG, continueOnError:true, noBuild:true, unstableIfErrors: true, logger: "trx")
+          }
+        }
+        mstest testResultsFile:"*/*.trx", keepLongStdio: true
       }
     }
+    
+    stage ('SonarQube Analysis - End') {
+      when {
+        expression { return params.sonar_analysis }
+      }
+      steps {
+        withSonarQubeEnv('sonarqube_token_temp') {
+          sh '/tmp/DOTNET_CLI_HOME/.dotnet/tools/dotnet-sonarscanner end'
+        }
+      }
+    }
+    
+    stage ('SonarQube Quality Gate') {
+      when {
+        allOf {
+          expression { return params.sonar_analysis }
+          expression { return params.sonar_quality_gate }
+        }
+      }
+      steps {
+        timeout(time: 5, unit: 'MINUTES') {
+          waitForQualityGate abortPipeline: true
+        }
+      }
+    }
+    
     stage('Push nuget packages') {
       steps {
         dotnetNuGetPush (root: "*/bin/${params.build_config}/*.nupkg", noServiceEndpoint: true, source: env.NUGET_REPO)
@@ -143,12 +256,9 @@ pipeline {
         dir('workdir') {
           deleteDir()
         }
-        // TODO copy dependencies to lib
-        // needed only for cases were we create a zip file for circa
         sh 'npm install -g markdown-styles'
         sh './tools/create_archive.sh workdir workdir/package'
         archiveArtifacts(artifacts: 'workdir/src.tar.gz', onlyIfSuccessful: true)
-        // Remove if package doesn't need create zip files for circa
         script {
           env.VERSION_CUR=sh(returnStdout:true, script: './tools/get-version.sh current').trim();
           if (params.buildDate) {
@@ -165,6 +275,29 @@ pipeline {
           archiveArtifacts(artifacts: "sdmxsource.net_${env.VERSION_CUR}-${env.BUILD_DATE}.zip", onlyIfSuccessful: true)
         }
       }
+    }
+  }
+  
+  post {
+    success {
+      echo 'Pipeline completed successfully!'
+      script {
+        if (params.sonar_analysis) {
+          echo "SonarQube analysis completed successfully!"
+          echo "View results at: http://10.240.126.30:9000/"
+          echo "Project: ${env.SONAR_PROJECT_KEY}"
+        }
+      }
+    }
+    failure {
+      echo 'Pipeline failed!'
+    }
+    always {
+      sh '''
+        if [ -d "TestResults" ]; then
+          rm -rf TestResults
+        fi
+      '''
     }
   }
 }
