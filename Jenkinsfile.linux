@@ -143,7 +143,7 @@ pipeline {
             
             // Build SonarScanner command using the installed tool
             def sonarCommand = """
-              /tmp/DOTNET_CLI_HOME/.dotnet/tools/dotnet-sonarscanner begin \\
+             dotnet  /tmp/DOTNET_CLI_HOME/.dotnet/tools/dotnet-sonarscanner begin \\
                 /k:"${env.SONAR_PROJECT_KEY}" \\
                 /n:"${env.SONAR_PROJECT_NAME}" \\
                 /v:"${sonarVersion}" \\
@@ -208,7 +208,7 @@ pipeline {
       }
       steps {
         withSonarQubeEnv('sonarqube_token_temp') {
-          sh '/tmp/DOTNET_CLI_HOME/.dotnet/tools/dotnet-sonarscanner end'
+          sh 'dotnet /tmp/DOTNET_CLI_HOME/.dotnet/tools/dotnet-sonarscanner end'
         }
       }
     }
