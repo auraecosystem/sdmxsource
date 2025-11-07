@@ -142,13 +142,11 @@ pipeline {
             def sonarBranch = env.BRANCH_NAME ?: 'main'
             
             // Build SonarScanner command using the installed tool
-            def sonarCommand = """
-             dotnet  /tmp/DOTNET_CLI_HOME/.dotnet/tools/dotnet-sonarscanner begin \\
-                /k:"${env.SONAR_PROJECT_KEY}" \\
-                /n:"${env.SONAR_PROJECT_NAME}" \\
-                /v:"${sonarVersion}" \\
-                /d:sonar.branch.name="${sonarBranch}"
-            """
+            def sonarCommand = "dotnet  /tmp/DOTNET_CLI_HOME/.dotnet/tools/dotnet-sonarscanner begin /k:"${env.SONAR_PROJECT_KEY}" "+ 
+                "/n:"${env.SONAR_PROJECT_NAME}" " +
+                "/v:"${sonarVersion}" " +
+                "/d:sonar.branch.name="${sonarBranch}""
+            
             
             // Add test coverage if tests are enabled
             if (params.test) {
@@ -159,10 +157,10 @@ pipeline {
             }
             
             // Add exclusions for common .NET patterns
-            sonarCommand += """ \\
-              /d:sonar.exclusions="**/bin/**,**/obj/**,**/packages/**,**/*.Designer.cs,**/*AssemblyInfo.cs" \\
-              /d:sonar.test.exclusions="**/*Test*/**,**/*Tests*/**"
-            """
+            sonarCommand += " " +
+              "/d:sonar.exclusions=\"**/bin/**,**/obj/**,**/packages/**,**/*.Designer.cs,**/*AssemblyInfo.cs\" " +
+              "/d:sonar.test.exclusions=\"**/*Test*/**,**/*Tests*/**\""
+
             
             sh sonarCommand
           }
@@ -184,15 +182,8 @@ pipeline {
         script {
           if (params.sonar_analysis) {
             // Run tests with coverage collection for SonarQube
-            sh """
-              dotnet test ${env.PROJ} \\
-                --configuration ${env.CONFIG} \\
-                --no-build \\
-                --collect:"XPlat Code Coverage" \\
-                --results-directory ./TestResults/ \\
-                --logger trx \\
-                --settings coverlet.runsettings || true
-            """
+            sh "dotnet test ${env.PROJ} --configuration ${env.CONFIG} --no-build --collect:\"XPlat Code Coverage\" --results-directory ./TestResults/ --logger trx --settings coverlet.runsettings || true"
+
           } else {
             // Run tests without coverage (original behavior)
             dotnetTest(project: env.PROJ, configuration: env.CONFIG, continueOnError:true, noBuild:true, unstableIfErrors: true, logger: "trx")
@@ -207,10 +198,11 @@ pipeline {
         expression { return params.sonar_analysis }
       }
       steps {
-        withSonarQubeEnv('sonarqube_token_temp') {
-          sh 'dotnet /tmp/DOTNET_CLI_HOME/.dotnet/tools/dotnet-sonarscanner end'
-        }
-      }
+  withSonarQubeEnv('sonarqube_token_temp') {
+    sh "dotnet /tmp/DOTNET_CLI_HOME/.dotnet/tools/dotnet-sonarscanner end /d:sonar.token=\"${env.SONAR_AUTH_TOKEN}\""
+  }
+}
+
     }
     
     stage ('SonarQube Quality Gate') {
