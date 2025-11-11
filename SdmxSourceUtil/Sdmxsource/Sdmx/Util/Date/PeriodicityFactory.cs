@@ -36,7 +36,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <summary>
         ///     The time format to periodicities dictionary
         /// </summary>
-        private static readonly IDictionary<TimeFormatEnumType, IPeriodicity> _periodicities =
+        private static readonly Dictionary<TimeFormatEnumType, IPeriodicity> _periodicities =
             new Dictionary<TimeFormatEnumType, IPeriodicity>();
 
         /// <summary>

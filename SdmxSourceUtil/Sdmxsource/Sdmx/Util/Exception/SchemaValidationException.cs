@@ -42,7 +42,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
         /// <summary>
         ///     The _validation errors
         /// </summary>
-        private readonly IList<string> _validationErrors = new List<string>();
+        private readonly List<string> _validationErrors = new List<string>();
 
         /// <summary>
         /// Initializes a new instance of the <see cref="SchemaValidationException"/> class.

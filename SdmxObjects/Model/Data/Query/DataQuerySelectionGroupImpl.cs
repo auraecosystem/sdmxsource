@@ -50,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// <summary>
         ///     The _selection for concept.
         /// </summary>
-        private readonly IDictionary<string, IDataQuerySelection> _selectionForConcept;
+        private readonly Dictionary<string, IDataQuerySelection> _selectionForConcept;
 
         /// <summary>
         ///     The _selections.

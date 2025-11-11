@@ -43,12 +43,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <summary>
         ///     The _annotations.
         /// </summary>
-        private readonly IList<IAnnotation> _annotations;
+        private readonly List<IAnnotation> _annotations;
 
         /// <summary>
         ///     The _attribute map.
         /// </summary>
-        private readonly IDictionary<string, IKeyValue> _attributeMap;
+        private readonly Dictionary<string, IKeyValue> _attributeMap;
 
         /// <summary>
         ///     The _attributes.
@@ -88,7 +88,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <summary>
         ///     The _key map.
         /// </summary>
-        private readonly IDictionary<string, string> _keyMap;
+        private readonly Dictionary<string, string> _keyMap;
 
         /// <summary>
         ///     The _obs time.

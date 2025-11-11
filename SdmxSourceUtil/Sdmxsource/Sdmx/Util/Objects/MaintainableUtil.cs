@@ -329,7 +329,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
                 throw new ArgumentNullException("maintianables");
             }
 
-            ISet<T> returnSet = new HashSet<T>();
+            var returnSet = new HashSet<T>();
 
             string agencyId = null;
             string id = null;

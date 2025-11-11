@@ -57,8 +57,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
         public ICommonDataQuery BuildCommonDataQuery(RestDataQueryParams queryParams)
         {
 
-            IList<ICommonTimePeriodFilter> commonTimePeriodFilters = new List<ICommonTimePeriodFilter>();
-            IList<ITimeRange> lastUpdatedDateTimeRange = null;
+            var commonTimePeriodFilters = new List<ICommonTimePeriodFilter>();
+            List<ITimeRange> lastUpdatedDateTimeRange = null;
             if (queryParams.Request.UpdatedAfter != null)
             {
                 lastUpdatedDateTimeRange = new List<ITimeRange>();
@@ -112,8 +112,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
                 }
             }
 
-            IList<IComplexDataQuerySelectionGroup> complexDataQuerySelectionGroups = new List<IComplexDataQuerySelectionGroup>();
-            ISet<IComplexDataQuerySelection> selections = new HashSet<IComplexDataQuerySelection>();
+            var complexDataQuerySelectionGroups = new List<IComplexDataQuerySelectionGroup>();
+            var selections = new HashSet<IComplexDataQuerySelection>();
             if (queryParams.Request.QueryList.Count > 0)
             {
                 int i = 0;
@@ -170,7 +170,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
 
                     IComplexDataQuerySelectionGroup complexDataQuerySelectionGroup = complexDataQuerySelectionGroups[0];
 
-                    ISet<IComplexDataQuerySelection> complexSelections = new HashSet<IComplexDataQuerySelection>();
+                    var complexSelections = new HashSet<IComplexDataQuerySelection>();
 
                     // finalize dateFrom, dateTo before setting
                     ISdmxDate dateFrom = null;
@@ -333,7 +333,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
             return commonDataQueryBuilder.Build();
         }
 
-        private IList<IContentConstraintObject> GetAllowedContentConstraints(RestDataQueryParams queryParams)
+        private List<IContentConstraintObject> GetAllowedContentConstraints(RestDataQueryParams queryParams)
         {
 
             try
@@ -351,7 +351,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
                 if (sdmxObjects.ContentConstraintObjects != null && !sdmxObjects.ContentConstraintObjects.Any())
                 {
 
-                    IList<IContentConstraintObject> allowedContentConstraintObjects = new List<IContentConstraintObject>();
+                    var allowedContentConstraintObjects = new List<IContentConstraintObject>();
 
                     foreach (IContentConstraintObject contentConstraintObject in sdmxObjects.ContentConstraintObjects)
                     {
@@ -371,9 +371,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
             }
         }
 
-        private IComplexDataQuerySelection GetComplexDataQuerySelection(IList<string> constraintAttributeValues, string constraintAttributeId)
+        private ComplexDataQuerySelectionImpl GetComplexDataQuerySelection(IList<string> constraintAttributeValues, string constraintAttributeId)
         {
-            ISet<IComplexComponentValue> complexComponentValues = new HashSet<IComplexComponentValue>();
+            var complexComponentValues = new HashSet<IComplexComponentValue>();
 
             if (constraintAttributeValues != null)
             {

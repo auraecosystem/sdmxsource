@@ -314,7 +314,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                 throw new ArgumentException("Can not determine query type, as message is of type : " + messageType);
             }
 
-            IList<QueryMessageEnumType> returnList = new List<QueryMessageEnumType>();
+            var returnList = new List<QueryMessageEnumType>();
 
             using (Stream stream = sourceData.InputStream)
             using (XmlReader reader = XmlReader.Create(stream, new XmlReaderSettings { IgnoreComments = true, IgnoreWhitespace = true, IgnoreProcessingInstructions = true }))
@@ -597,7 +597,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
 
             char[] firstPortion;
             using (Stream stream = dataLocation.InputStream)
-            using (TextReader br = new StreamReader(stream))
+            using (var br = new StreamReader(stream))
             {
                 firstPortion = new char[100];
                 br.Read(firstPortion, 0, 10);
@@ -795,7 +795,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
         {
             char[] firstPortion;
             using (Stream stream = sourceData.InputStream)
-            using (TextReader br = new StreamReader(stream))
+            using (var br = new StreamReader(stream))
             {
                 firstPortion = new char[100];
                 br.Read(firstPortion, 0, 100);

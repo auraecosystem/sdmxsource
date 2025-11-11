@@ -591,7 +591,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common
 
                 //NOTE this method is based on old BaseDataQuery.validateQueryComponents();
 
-                ISet<string> componentIds = new HashSet<string>();
+                var componentIds = new HashSet<string>();
                 foreach (IComplexDataQuerySelectionGroup dqsg in commonDataQuery.SelectionGroups)
                 {
                     foreach (IComplexDataQuerySelection dqs in dqsg.Selections)
@@ -648,8 +648,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common
                 }
                 else if (!_dimensionAtObservation.Equals(Api.Constants.DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.All).Value))
                 {
-                    IList<IDataStructureObject> invalidStructures = new List<IDataStructureObject>();
-                    IList<IDataflowObject> invalidDataflows = new List<IDataflowObject>();
+                    var invalidStructures = new List<IDataStructureObject>();
+                    var invalidDataflows = new List<IDataflowObject>();
                     for (int i = 0; i < _dataStructures.Count; i++)
                     {
                         IDataStructureObject dataStructure = _dataStructures[i];

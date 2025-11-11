@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         /// <summary>
         ///     The _complex data query selection groups
         /// </summary>
-        private readonly IList<IComplexDataQuerySelectionGroup> _complexDataQuerySelectionGroups =
+        private readonly List<IComplexDataQuerySelectionGroup> _complexDataQuerySelectionGroups =
             new List<IComplexDataQuerySelectionGroup>();
 
         /// <summary>
@@ -861,7 +861,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         /// </returns>
         protected override ISet<string> GetQueryComponentIds()
         {
-            ISet<string> returnSet = new HashSet<string>();
+            var returnSet = new HashSet<string>();
             foreach (IComplexDataQuerySelectionGroup dqsg in SelectionGroups)
             {
                 foreach (IComplexDataQuerySelection dqs in dqsg.Selections)

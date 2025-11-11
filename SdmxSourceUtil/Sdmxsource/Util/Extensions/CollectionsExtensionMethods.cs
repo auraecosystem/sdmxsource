@@ -201,7 +201,7 @@ namespace Org.Sdmxsource.Util.Extensions
                 throw new ArgumentNullException("enumerable");
             }
 
-            ISet<T> hashSet = new HashSet<T>(comparer);
+            HashSet<T> hashSet = new HashSet<T>(comparer);
             return enumerable.Where(arg => !hashSet.Add(arg));
         }
 

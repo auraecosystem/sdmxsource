@@ -161,15 +161,15 @@ namespace Org.Sdmxsource.Sdmx.Sdmxobjects.Builder.Common.Availabledata
         }
 
         //TODO availability : if we keep this, then extract in util class this method which is similar code to RestCommonDataQueryBuilderV2.getSelectionsList
-        private IList<ISet<string>> GetSelectionsList(string key)
+        private List<ISet<string>> GetSelectionsList(string key)
         {
-            IList<ISet<string>> queryList = new List<ISet<string>>();
+            var queryList = new List<ISet<string>>();
             if (!key.Equals(All, StringComparison.OrdinalIgnoreCase) && !key.Equals(Wildcard))
             {
                 string[] split = Regex.Split(key, "\\.");
                 foreach (string currentKey in split)
                 {
-                    ISet<string> selectionsList = new HashSet<string>();
+                    HashSet<string> selectionsList = new HashSet<string>();
                     queryList.Add(selectionsList);
 
                     if (!ObjectUtil.ValidString(currentKey))
@@ -186,7 +186,7 @@ namespace Org.Sdmxsource.Sdmx.Sdmxobjects.Builder.Common.Availabledata
             return queryList;
         }
 
-        private IList<string> ProcessComponents(string componentIdsString)
+        private List<string> ProcessComponents(string componentIdsString)
         {
 
             if (componentIdsString == null || componentIdsString.Trim().Length == 0)

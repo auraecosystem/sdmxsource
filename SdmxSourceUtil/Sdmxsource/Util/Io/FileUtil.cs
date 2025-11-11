@@ -546,7 +546,7 @@ namespace Org.Sdmxsource.Util.Io
         /// <exception cref="IOException">An I/O error occurs. </exception>
         public static IList<string> GetAllLines(FileInfo f, Encoding charset)
         {
-            IList<string> lines = new List<string>();
+            var lines = new List<string>();
 
             using (Stream fs = ObtainInputStream(f))
             using (var sr = new StreamReader(fs, charset))
@@ -705,7 +705,7 @@ namespace Org.Sdmxsource.Util.Io
             using (var fr = new StreamReader(f.OpenWrite()))
             using (var ms = new MemoryStream())
             {
-                TextWriter tw = new StreamWriter(ms);
+                var tw = new StreamWriter(ms);
                 tw.WriteLine(fr.ReadToEnd());
                 ms.Flush();
                 tw.Close();
@@ -831,7 +831,7 @@ namespace Org.Sdmxsource.Util.Io
         /// <returns>
         ///     The <see cref="Stream" /> .
         /// </returns>
-        private static Stream ObtainInputStream(FileInfo file)
+        private static FileStream ObtainInputStream(FileInfo file)
         {
             // To prevent this method from waiting for ever (if the file is locked by another process)
             // create a time-out value. This is currently set to 3 minutes.

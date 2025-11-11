@@ -533,7 +533,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// <returns>
         ///     The <see cref="IMaintainableRefObject" /> .
         /// </returns>
-        private static IMaintainableRefObject GetDataflowReference(XmlReader parser)
+        private static MaintainableRefObjectImpl GetDataflowReference(XmlReader parser)
         {
             string dataflowAgencyId = null;
             string dataflowId = null;
@@ -570,7 +570,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             if (parser.GetAttribute("keyFamilyURI") != null)
             {
                 string dsdUri = parser.GetAttribute("keyFamilyURI");
-                IStructureReference dsdRef = new StructureReferenceImpl(dsdUri);
+                var dsdRef = new StructureReferenceImpl(dsdUri);
                 return dsdRef.MaintainableReference;
             }
 
