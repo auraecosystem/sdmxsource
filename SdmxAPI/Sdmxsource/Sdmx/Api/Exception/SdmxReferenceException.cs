@@ -65,7 +65,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         public SdmxReferenceException(IStructureReference referenceTo)
             : base(GetErrorString(null, referenceTo))
         {
-            this._referenceTo = referenceTo;
+            _referenceTo = referenceTo;
         }
 
         /// <summary>
@@ -77,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         public SdmxReferenceException(SysException innerException, IStructureReference referenceTo)
             : base(GetErrorString(null, referenceTo), innerException)
         {
-            this._referenceTo = referenceTo;
+            _referenceTo = referenceTo;
         }
 
         /// <summary>
@@ -93,8 +93,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         public SdmxReferenceException(IIdentifiableObject referencedFrom, IStructureReference referenceTo)
             : base(GetErrorString(referencedFrom, referenceTo))
         {
-            this._referencedFrom = referencedFrom;
-            this._referenceTo = referenceTo;
+            _referencedFrom = referencedFrom;
+            _referenceTo = referenceTo;
         }
 
         /// <summary>
@@ -144,8 +144,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         protected SdmxReferenceException(SerializationInfo info, StreamingContext context)
             : base(info, context)
         {
-            this._referencedFrom = (IIdentifiableObject)info.GetValue("_referencedFrom", typeof(IIdentifiableObject));
-            this._referenceTo = (IStructureReference)info.GetValue("_referenceTo", typeof(IStructureReference));
+            _referencedFrom = (IIdentifiableObject)info.GetValue("_referencedFrom", typeof(IIdentifiableObject));
+            _referenceTo = (IStructureReference)info.GetValue("_referenceTo", typeof(IStructureReference));
         }
 
         /// <summary>
@@ -155,7 +155,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         {
             get
             {
-                return this._referencedFrom;
+                return _referencedFrom;
             }
         }
 
@@ -166,7 +166,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         {
             get
             {
-                return this._referenceTo;
+                return _referenceTo;
             }
         }
 
@@ -197,8 +197,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         public override void GetObjectData(SerializationInfo info, StreamingContext context)
         {
             base.GetObjectData(info, context);
-            info.AddValue("_referenceTo", this._referenceTo);
-            info.AddValue("_referencedFrom", this._referencedFrom);
+            info.AddValue("_referenceTo", _referenceTo);
+            info.AddValue("_referencedFrom", _referencedFrom);
         }
 
         /// <summary>

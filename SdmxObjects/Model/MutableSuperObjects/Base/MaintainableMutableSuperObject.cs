@@ -48,9 +48,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
                 throw new ArgumentNullException("maintainable");
             }
 
-            this.AgencyId = maintainable.AgencyId;
-            this.Version = maintainable.Version;
-            this.IsFinal = maintainable.Final;
+            AgencyId = maintainable.AgencyId;
+            Version = maintainable.Version;
+            IsFinal = maintainable.Final;
         }
 
         /// <summary>
@@ -60,9 +60,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
         protected MaintainableMutableSuperObject([ValidatedNotNull]IMaintainableObject maintainable)
             : base(maintainable)
         {
-            this.AgencyId = maintainable.AgencyId;
-            this.Version = maintainable.Version;
-            this.IsFinal = maintainable.IsFinal.IsTrue;
+            AgencyId = maintainable.AgencyId;
+            Version = maintainable.Version;
+            IsFinal = maintainable.IsFinal.IsTrue;
         }
 
         /// <summary>

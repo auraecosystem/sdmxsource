@@ -37,7 +37,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Model
         {
             get
             {
-                return this.QueryStructureRequest != null;
+                return QueryStructureRequest != null;
             }
         }
 
@@ -48,7 +48,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Model
         {
             get
             {
-                return this.QueryStructureResponse != null;
+                return QueryStructureResponse != null;
             }
         }
 

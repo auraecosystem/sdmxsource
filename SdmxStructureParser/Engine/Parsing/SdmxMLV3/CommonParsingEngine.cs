@@ -218,7 +218,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
                 representation.MinOccurs = minOccurs.Value;
             }
 
-            ParseNext(reader, representation, this.ParseRepresentation, endTag);
+            ParseNext(reader, representation, ParseRepresentation, endTag);
             return representation;
         }
 
@@ -241,7 +241,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
                 reader.MoveToElement();
             }
             
-            ParseNext(reader, obj, this.ParseSentinel, endTag);
+            ParseNext(reader, obj, ParseSentinel, endTag);
 
             return obj;
         }

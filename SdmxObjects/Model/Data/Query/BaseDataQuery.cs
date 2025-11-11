@@ -88,12 +88,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         {
             get
             {
-                return this._dataflow;
+                return _dataflow;
             }
 
             set
             {
-                this._dataflow = value;
+                _dataflow = value;
             }
         }
 
@@ -107,12 +107,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         {
             get
             {
-                return this._dataStructure;
+                return _dataStructure;
             }
 
             set
             {
-                this._dataStructure = value;
+                _dataStructure = value;
             }
         }
 
@@ -126,12 +126,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         {
             get
             {
-                return this._dimensionAtObservation;
+                return _dimensionAtObservation;
             }
 
             protected set
             {
-                this._dimensionAtObservation = value;
+                _dimensionAtObservation = value;
             }
         }
 
@@ -145,12 +145,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         {
             get
             {
-                return this._firstNObs;
+                return _firstNObs;
             }
 
             set
             {
-                this._firstNObs = value;
+                _firstNObs = value;
             }
         }
 
@@ -164,12 +164,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         {
             get
             {
-                return this._lastNObs;
+                return _lastNObs;
             }
 
             set
             {
-                this._lastNObs = value;
+                _lastNObs = value;
             }
         }
 
@@ -255,18 +255,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// </exception>
         protected void ValidateQuery()
         {
-            if (this._dataflow == null)
+            if (_dataflow == null)
             {
                 throw new ArgumentException("Can not create DataQuery, Dataflow is required");
             }
 
-            if (this._dataStructure == null)
+            if (_dataStructure == null)
             {
                 throw new ArgumentException("Can not create DataQuery, DataStructure is required");
             }
 
-            this.ValidateQueryComponents();
-            this.ValidateDimensionAtObservation();
+            ValidateQueryComponents();
+            ValidateDimensionAtObservation();
         }
 
         /// <summary>
@@ -276,7 +276,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         {
             get
             {
-                return this._dataQueryDetail;
+                return _dataQueryDetail;
             }
         }
 
@@ -286,27 +286,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// </summary>
         protected void SetDataQueryDetail(DataQueryDetail dataQueryDetail)
         {
-            this._dataQueryDetail = dataQueryDetail ?? DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
+            _dataQueryDetail = dataQueryDetail ?? DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
 
-            if (this._dataQueryDetail == DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full))
+            if (_dataQueryDetail == DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full))
             {
-                this.Measures = Measures.GetFromEnum(MeasuresEnumType.All);
-                this.Attributes = Attributes.GetFromEnum(AttributesEnumType.Dsd);
+                Measures = Measures.GetFromEnum(MeasuresEnumType.All);
+                Attributes = Attributes.GetFromEnum(AttributesEnumType.Dsd);
             }
-            else if (this._dataQueryDetail == DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.DataOnly))
+            else if (_dataQueryDetail == DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.DataOnly))
             {
-                this.Measures = Measures.GetFromEnum(MeasuresEnumType.All);
-                this.Attributes = Attributes.GetFromEnum(AttributesEnumType.None);
+                Measures = Measures.GetFromEnum(MeasuresEnumType.All);
+                Attributes = Attributes.GetFromEnum(AttributesEnumType.None);
             }
-            else if (this._dataQueryDetail == DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.SeriesKeysOnly))
+            else if (_dataQueryDetail == DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.SeriesKeysOnly))
             {
-                this.Measures = Measures.GetFromEnum(MeasuresEnumType.None);
-                this.Attributes = Attributes.GetFromEnum(AttributesEnumType.None);
+                Measures = Measures.GetFromEnum(MeasuresEnumType.None);
+                Attributes = Attributes.GetFromEnum(AttributesEnumType.None);
             }
-            else if (this._dataQueryDetail == DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.NoData))
+            else if (_dataQueryDetail == DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.NoData))
             {
-                this.Measures = Measures.GetFromEnum(MeasuresEnumType.None);
-                this.Attributes = Attributes.GetFromEnum(AttributesEnumType.Dsd);
+                Measures = Measures.GetFromEnum(MeasuresEnumType.None);
+                Attributes = Attributes.GetFromEnum(AttributesEnumType.Dsd);
             }
         }
 
@@ -323,30 +323,30 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// </exception>
         private void ValidateDimensionAtObservation()
         {
-            if (this._dimensionAtObservation == null)
+            if (_dimensionAtObservation == null)
             {
-                if (this._dataStructure.TimeDimension != null)
+                if (_dataStructure.TimeDimension != null)
                 {
-                    this._dimensionAtObservation = this._dataStructure.TimeDimension.Id;
+                    _dimensionAtObservation = _dataStructure.TimeDimension.Id;
                 }
-                else if (this._dataStructure.GetDimensions(SdmxStructureEnumType.MeasureDimension).Count > 0)
+                else if (_dataStructure.GetDimensions(SdmxStructureEnumType.MeasureDimension).Count > 0)
                 {
-                    this._dimensionAtObservation =
-                        this._dataStructure.GetDimensions(SdmxStructureEnumType.MeasureDimension)[0].Id;
+                    _dimensionAtObservation =
+                        _dataStructure.GetDimensions(SdmxStructureEnumType.MeasureDimension)[0].Id;
                 }
                 else
                 {
-                    this._dimensionAtObservation = "AllDimensions";
+                    _dimensionAtObservation = "AllDimensions";
                 }
             }
-            else if (!this._dimensionAtObservation.Equals("AllDimensions"))
+            else if (!_dimensionAtObservation.Equals("AllDimensions"))
             {
-                IDimension dimension = this._dataStructure.GetDimension(this._dimensionAtObservation);
+                IDimension dimension = _dataStructure.GetDimension(_dimensionAtObservation);
                 if (dimension == null)
                 {
                     StringBuilder sb = new StringBuilder();
                     foreach (IDimension dim in
-                        this._dataStructure.GetDimensions(
+                        _dataStructure.GetDimensions(
                             SdmxStructureEnumType.Dimension, 
                             SdmxStructureEnumType.MeasureDimension, 
                             SdmxStructureEnumType.TimeDimension))
@@ -357,7 +357,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                     // Changed from ArgumentException in order for Web Service to produce the correct error (semantic).
                     // This is different than in SdmxSource Java where it throws the equivalent of ArgumentException. 
                     throw new SdmxSemmanticException(
-                        "Can not create DataQuery, The dimension at observation '" + this._dimensionAtObservation
+                        "Can not create DataQuery, The dimension at observation '" + _dimensionAtObservation
                         + "' is not included in the Dimension list of the DSD.  Allowed values are " + sb);
                 }
             }
@@ -372,12 +372,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// </exception>
         private void ValidateQueryComponents()
         {
-            foreach (string currentComponetId in this.GetQueryComponentIds())
+            foreach (string currentComponetId in GetQueryComponentIds())
             {
-                if (this._dataStructure.GetComponent(currentComponetId) == null)
+                if (_dataStructure.GetComponent(currentComponetId) == null)
                 {
                     throw new SdmxSemmanticException(
-                        "Data Structure '" + this._dataStructure.Urn + "' does not contain component with id: "
+                        "Data Structure '" + _dataStructure.Urn + "' does not contain component with id: "
                         + currentComponetId);
                 }
             }

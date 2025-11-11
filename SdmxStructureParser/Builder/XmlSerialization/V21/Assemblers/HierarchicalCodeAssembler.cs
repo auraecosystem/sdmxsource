@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                 assembleFrom = pair.Value;
 
                 // Populate it from inherited super
-                this.AssembleIdentifiable(assembleInto, assembleFrom);
+                AssembleIdentifiable(assembleInto, assembleFrom);
                 if (assembleFrom.CodelistAliasRef != null)
                 {
                     assembleInto.CodelistAliasRef = assembleFrom.CodelistAliasRef;
@@ -73,7 +73,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                     var codeRefType = new CodeRefType();
                     code.SetTypedRef(codeRefType);
 
-                    this.SetReference(codeRefType, crossReference);
+                    SetReference(codeRefType, crossReference);
                 }
 
                 // Children

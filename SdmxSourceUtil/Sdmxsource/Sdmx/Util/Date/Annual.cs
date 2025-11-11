@@ -79,7 +79,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         public Annual()
             : base(TimeFormatEnumType.Year)
         {
-            this._gesmesPeriod = new GesmesPeriod(this)
+            _gesmesPeriod = new GesmesPeriod(this)
                                      {
                                          DateFormat = EdiTimeFormat.Year, 
                                          RangeFormat = EdiTimeFormat.RangeYear, 
@@ -281,7 +281,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             if (isStrart)
             {
-               return this.ToString(time);
+               return ToString(time);
             }
 
             IFormatProvider fmt = CultureInfo.InvariantCulture;          

@@ -83,7 +83,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             V21Helper.SetHeader(regInterface);
             var registrationStatusType = new RegistrationStatusType();
             returnType.RegistrationStatus.Add(registrationStatusType);
-            this.AddStatus(registrationStatusType.StatusMessage = new StatusMessageType(), th);
+            AddStatus(registrationStatusType.StatusMessage = new StatusMessageType(), th);
             return responseType;
         }
 
@@ -112,7 +112,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
 
             foreach (KeyValuePair<IRegistrationObject, Exception> registration in response)
             {
-                this.ProcessResponse(returnType, registration.Key, registration.Value);
+                ProcessResponse(returnType, registration.Key, registration.Value);
             }
 
             return responseType;
@@ -140,7 +140,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             var statusMessageType = new StatusMessageType();
             registrationStatusType.StatusMessage = statusMessageType;
 
-            this.AddStatus(statusMessageType, exception);
+            AddStatus(statusMessageType, exception);
             var registrationType = new RegistrationType();
             registrationStatusType.Registration = registrationType;
             registrationType.id = registrationBean.Id;

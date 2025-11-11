@@ -51,22 +51,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
                 throw new ArgumentNullException("annotation");
             }
 
-            this.Title = annotation.Title;
+            Title = annotation.Title;
             if (annotation.Url != null)
             {
-                this.Url = annotation.Url;
+                Url = annotation.Url;
             }
 
-            this.Type = annotation.Type;
+            Type = annotation.Type;
 
             if (annotation.Urls != null)
             {
                 foreach (var url in annotation.Urls)
                 {
-                    this._urls.Add(new AnnotationUrlMutableCore(url.Locale, url.Uri.ToString()));
+                    _urls.Add(new AnnotationUrlMutableCore(url.Locale, url.Uri.ToString()));
                 }
             }
-            this.Value = annotation.Value;
+            Value = annotation.Value;
         }
 
         /// <summary>
@@ -81,18 +81,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
                 throw new ArgumentNullException("annotation");
             }
 
-            this.Title = annotation.Title;
+            Title = annotation.Title;
             if (annotation.Uri != null)
             {
-                this.Url = annotation.Uri;
+                Url = annotation.Uri;
             }
 
-            this.Type = annotation.Type;
+            Type = annotation.Type;
             if (annotation.Text != null)
             {
                 foreach (var text in annotation.Text)
                 {
-                    this.Texts.Add(new TextTypeWrapperMutableCore(text));
+                    Texts.Add(new TextTypeWrapperMutableCore(text));
                 }
             }
 
@@ -100,10 +100,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
             {
                 foreach (var url in annotation.Urls)
                 {
-                    this._urls.Add(new AnnotationUrlMutableCore(url));
+                    _urls.Add(new AnnotationUrlMutableCore(url));
                 }
             }
-            this.Value = annotation.Value;
+            Value = annotation.Value;
         }
 
         /// <summary>
@@ -111,7 +111,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
         /// </summary>
         public AnnotationMutableSuperObject()
         {
-            this.Texts = new List<ITextTypeWrapperMutableObject>();
+            Texts = new List<ITextTypeWrapperMutableObject>();
         }
 
         /// <summary>

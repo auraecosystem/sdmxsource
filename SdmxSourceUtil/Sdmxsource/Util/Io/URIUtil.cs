@@ -60,7 +60,7 @@ namespace Org.Sdmxsource.Util.Io
             // task.setRunnable(new FileDeleter());
             // } 
             // this.uriDirectory = uriDirectory;
-            this._fileBaseName = fileBaseName;
+            _fileBaseName = fileBaseName;
 
             // this.overwright = overwright;
         }
@@ -125,7 +125,7 @@ namespace Org.Sdmxsource.Util.Io
         /// </returns>
         public FileInfo GetFileFromStream(Stream stream)
         {
-            FileInfo outputFile = this.GetTempFile();
+            FileInfo outputFile = GetTempFile();
 
             StreamUtil.CopyStream(stream, outputFile.OpenWrite());
 
@@ -143,7 +143,7 @@ namespace Org.Sdmxsource.Util.Io
         /// </returns>
         public FileInfo GetFileFromUri(Uri sourceUri)
         {
-            return this.GetFileFromStream(URLUtil.GetInputStream(sourceUri));
+            return GetFileFromStream(URLUtil.GetInputStream(sourceUri));
         }
 
         /// <summary>
@@ -154,7 +154,7 @@ namespace Org.Sdmxsource.Util.Io
         /// </returns>
         public FileInfo GetTempFile()
         {
-            FileInfo f = FileUtil.CreateTemporaryFile(this._fileBaseName, "tmp");
+            FileInfo f = FileUtil.CreateTemporaryFile(_fileBaseName, "tmp");
             return f;
         }
 

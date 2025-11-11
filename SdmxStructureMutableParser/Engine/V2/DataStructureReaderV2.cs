@@ -72,7 +72,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         public DataStructureReaderV2(SdmxNamespaces namespaces, IBuilder<IStructureReference, ComponentRole> componentRoleBuilder)
             : base(namespaces)
         {
-            this._componentRoleBuilder = componentRoleBuilder;
+            _componentRoleBuilder = componentRoleBuilder;
         }
 
         /// <summary>
@@ -85,25 +85,25 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         {
             if (NameTableCache.IsElement(localname, ElementNameTable.KeyFamily))
             {
-                Debug.Assert(this._currentDsd != null, "_currentDsd is null", "Local name: {0}", localname);
-                if (this._currentDsd != null)
+                Debug.Assert(_currentDsd != null, "_currentDsd is null", "Local name: {0}", localname);
+                if (_currentDsd != null)
                 {
                     // do we have components attached to cross sectional levels ?
-                    if (IsCrossSectionalDsd(this._currentDsd))
+                    if (IsCrossSectionalDsd(_currentDsd))
                     {
-                        if (this._currentDsd.CrossSectionalMeasures.Count > 0)
+                        if (_currentDsd.CrossSectionalMeasures.Count > 0)
                         {
-                            DataStructureUtil.ConvertMeasureRepresentation(this._currentDsd);
+                            DataStructureUtil.ConvertMeasureRepresentation(_currentDsd);
                         }
 
-                        this.Structure.AddDataStructure(this._currentDsd);
+                        Structure.AddDataStructure(_currentDsd);
                     }
                     else
                     {
-                        this.Structure.AddDataStructure(_builder.Build(this._currentDsd));
+                        Structure.AddDataStructure(_builder.Build(_currentDsd));
                     }
 
-                    this._currentDsd = null;
+                    _currentDsd = null;
                 }
             }
         }
@@ -127,12 +127,12 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             if (NameTableCache.IsElement(localName, ElementNameTable.KeyFamily))
             {
                 var kf = new CrossSectionalDataStructureMutableCore();
-                ParseAttributes(kf, this.Attributes);
+                ParseAttributes(kf, Attributes);
 
                 //// NOTE this is handled at HandleEndElement because we need to decide if it will remain a XS DSD or should it be converted to a non XS (2.0) one.
                 //// parent.AddDataStructure(kf);
-                this._currentDsd = kf;
-                actions = this.AddNameableAction(kf, this.HandleChildElements);
+                _currentDsd = kf;
+                actions = AddNameableAction(kf, HandleChildElements);
             }
 
             return actions;
@@ -403,7 +403,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         {
             if (NameTableCache.IsElement(localName, ElementNameTable.TextFormat))
             {
-                parent.Representation = new RepresentationMutableCore { TextFormat = HandleTextFormat(this.Attributes) };
+                parent.Representation = new RepresentationMutableCore { TextFormat = HandleTextFormat(Attributes) };
 
                 //// TextFormatType has only attributes so we do not expect anything else.
                 return ElementActions.Empty;
@@ -430,9 +430,9 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             if (NameTableCache.IsElement(localName, ElementNameTable.Dimension))
             {
                 var dimension = new DimensionMutableCore();
-                ParseAttributes(parent, dimension, this.Attributes, this._componentRoleBuilder);
+                ParseAttributes(parent, dimension, Attributes, _componentRoleBuilder);
                 parent.AddDimension(dimension);
-                actions = this.BuildElementActions(dimension, this.HandleChildElements, DoNothing);
+                actions = BuildElementActions(dimension, HandleChildElements, DoNothing);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.TimeDimension))
             {
@@ -441,45 +441,45 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                                             TimeDimension = true, 
                                             Id = DimensionObject.TimeDimensionFixedId
                                         };
-                ParseAttributes(parent, timeDimension, this.Attributes, null);
+                ParseAttributes(parent, timeDimension, Attributes, null);
                 parent.AddDimension(timeDimension);
-                actions = this.BuildElementActions(timeDimension, this.HandleChildElements, DoNothing);
+                actions = BuildElementActions(timeDimension, HandleChildElements, DoNothing);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.PrimaryMeasure))
             {
                 var measure = new PrimaryMeasureMutableCore();
-                ParseComponentBaseAttributes(parent, measure, this.Attributes);
+                ParseComponentBaseAttributes(parent, measure, Attributes);
                 parent.PrimaryMeasure = measure;
-                actions = this.BuildElementActions(measure, this.HandleChildElements, DoNothing);
+                actions = BuildElementActions(measure, HandleChildElements, DoNothing);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.CrossSectionalMeasure))
             {
                 var measure = new CrossSectionalMeasureMutableCore();
-                ParseAttributes(parent, measure, this.Attributes);
+                ParseAttributes(parent, measure, Attributes);
                 parent.AddCrossSectionalMeasures(measure);
-                actions = this.BuildElementActions(measure, this.HandleChildElements, DoNothing);
+                actions = BuildElementActions(measure, HandleChildElements, DoNothing);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.Attribute))
             {
                 var attribute = new AttributeMutableCore();
-                ParseAttributes(parent, attribute, this.Attributes);
+                ParseAttributes(parent, attribute, Attributes);
                 parent.AddAttribute(attribute);
-                actions = this.BuildElementActions(attribute, this.HandleChildElements, this.HandleTextChildElement);
+                actions = BuildElementActions(attribute, HandleChildElements, HandleTextChildElement);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.Components))
             {
                 //// Component element contains the rest of elements so we use the same action again.
-                actions = this.BuildElementActions(parent, this.HandleChildElements, DoNothing);
+                actions = BuildElementActions(parent, HandleChildElements, DoNothing);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.Group))
             {
                 var groupMutableCore = new GroupMutableCore();
-                ParseAttributes(groupMutableCore, this.Attributes);
+                ParseAttributes(groupMutableCore, Attributes);
                 parent.AddGroup(groupMutableCore);
-                actions = this.BuildElementActions(
+                actions = BuildElementActions(
                     groupMutableCore, 
-                    this.HandleAnnotableChildElements, 
-                    this.HandleTextChildElement);
+                    HandleAnnotableChildElements, 
+                    HandleTextChildElement);
             }
 
             return actions;
@@ -500,20 +500,20 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             {
                 if (string.IsNullOrWhiteSpace(parent.AttachmentGroup))
                 {
-                    parent.AttachmentGroup = this.Text;
+                    parent.AttachmentGroup = Text;
                 }
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.AttachmentMeasure))
             {
                 IList<string> measureList;
                 string key = parent.ConceptRef.ChildReference.Id;
-                if (!this._currentDsd.AttributeToMeasureMap.TryGetValue(key, out measureList))
+                if (!_currentDsd.AttributeToMeasureMap.TryGetValue(key, out measureList))
                 {
                     measureList = new List<string>();
-                    this._currentDsd.AttributeToMeasureMap.Add(key, measureList);
+                    _currentDsd.AttributeToMeasureMap.Add(key, measureList);
                 }
 
-                measureList.Add(this.Text);
+                measureList.Add(Text);
             }
         }
 
@@ -530,7 +530,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         {
             if (NameTableCache.IsElement(localName, ElementNameTable.DimensionRef))
             {
-                parent.DimensionRef.Add(this.Text);
+                parent.DimensionRef.Add(Text);
             }
 
             //// NOTE SDMX v2  supported in Commo
@@ -585,7 +585,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             if (attachmentLevel == "Series")
             {
                 component.AttachmentLevel = AttributeAttachmentLevel.DimensionGroup;
-                foreach (IDimensionMutableObject dimension in this._currentDsd.Dimensions)
+                foreach (IDimensionMutableObject dimension in _currentDsd.Dimensions)
                 {
                     if (!dimension.TimeDimension)
                     {
@@ -616,7 +616,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 component.Id = "TIME_FORMAT";
             }
 
-            if (this._componentRoleBuilder != null)
+            if (_componentRoleBuilder != null)
             {
                 AddRole(component, attributes, _componentRoleBuilder, AttributeNameTable.isEntityAttribute, ComponentRole.Entity);
                 AddRole(component, attributes, _componentRoleBuilder, AttributeNameTable.isNonObservationalTimeAttribute, ComponentRole.NonObservationalTime);

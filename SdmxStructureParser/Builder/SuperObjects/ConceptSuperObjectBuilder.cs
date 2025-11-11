@@ -59,7 +59,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         /// <param name="codelistSuperBeanBuilder">The codelist super bean builder.</param>
         public ConceptSuperObjectBuilder(CodelistSuperBeanBuilder codelistSuperBeanBuilder)
         {
-            this._codelistSuperBeanBuilder = codelistSuperBeanBuilder;
+            _codelistSuperBeanBuilder = codelistSuperBeanBuilder;
         }
 
         /// <summary>
@@ -118,7 +118,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
                         throw new CrossReferenceException(buildFrom.CoreRepresentation.Representation);
                     }
 
-                    codelistSuperBean = this._codelistSuperBeanBuilder.Build(codelist);
+                    codelistSuperBean = _codelistSuperBeanBuilder.Build(codelist);
 
                     _log.Debug("codelist super bean built");
                     existingBeans.AddCodelist(codelistSuperBean);
@@ -134,7 +134,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         /// <param name="codelistSuperBeanBuilder">The codelist super bean builder.</param>
         public void SetCodelistSuperBeanBuilder(CodelistSuperBeanBuilder codelistSuperBeanBuilder)
         {
-            this._codelistSuperBeanBuilder = codelistSuperBeanBuilder;
+            _codelistSuperBeanBuilder = codelistSuperBeanBuilder;
         }
     }
 }

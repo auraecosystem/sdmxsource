@@ -44,8 +44,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Process
         public ProcessSuperObject(IProcessObject process, IList<IProcessStepSuperObject> processSteps)
             : base(process)
         {
-            this.Process = process;
-            this.ProcessSteps = processSteps;
+            Process = process;
+            ProcessSteps = processSteps;
         }
 
         /// <summary>
@@ -59,8 +59,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Process
             get
             {
                 ISet<IMaintainableObject> returnSet = base.CompositeObjects;
-                returnSet.Add(this.Process);
-                this.AddToSet(returnSet, this.ProcessSteps.ToList());
+                returnSet.Add(Process);
+                AddToSet(returnSet, ProcessSteps.ToList());
                 return returnSet;
             }
         }

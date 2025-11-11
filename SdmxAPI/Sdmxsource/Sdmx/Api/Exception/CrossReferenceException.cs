@@ -67,7 +67,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
                 throw new ArgumentNullException("crossReference");
             }
 
-            this._crossReference = crossReference;
+            _crossReference = crossReference;
         }
 
         /// <summary>
@@ -117,7 +117,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         protected CrossReferenceException(SerializationInfo info, StreamingContext context)
             : base(info, context)
         {
-            this._crossReference = (ICrossReference)info.GetValue("_crossReference", typeof(ICrossReference));
+            _crossReference = (ICrossReference)info.GetValue("_crossReference", typeof(ICrossReference));
         }
 
         /// <summary>
@@ -130,7 +130,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         {
             get
             {
-                return this._crossReference;
+                return _crossReference;
             }
         }
 
@@ -172,7 +172,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         public override void GetObjectData(SerializationInfo info, StreamingContext context)
         {
             base.GetObjectData(info, context);
-            info.AddValue("_crossReference", this._crossReference);
+            info.AddValue("_crossReference", _crossReference);
         }
 
         /// <summary>

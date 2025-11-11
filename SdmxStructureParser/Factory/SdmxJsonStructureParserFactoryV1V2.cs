@@ -86,7 +86,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         /// </summary>
         public SdmxJsonStructureParserFactoryV1V2()
         {
-            this._sdmxBeansJsonBuilder = new SdmxObjectsJsonV1Builder();
+            _sdmxBeansJsonBuilder = new SdmxObjectsJsonV1Builder();
         }
 
         /// <summary>
@@ -129,7 +129,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                     using (var sr = new StreamReader(dataLocation.InputStream))
                     using (var reader = new JsonTextReader(sr))
                     {
-                        return this._sdmxBeansJsonBuilder.Build((JObject)JToken.ReadFrom(reader)).UpdateSdmxStandard(schemaVersion.SdmxStandard);
+                        return _sdmxBeansJsonBuilder.Build((JObject)JToken.ReadFrom(reader)).UpdateSdmxStandard(schemaVersion.SdmxStandard);
                     }
                 }
                 catch (JsonException e)
@@ -168,7 +168,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         /// <returns>The <see cref="ISdmxObjects"/></returns>
         private ISdmxObjects ParseSdmxJsonStructureMessage(JObject message)
         {
-            return this._sdmxBeansJsonBuilder.Build(message);
+            return _sdmxBeansJsonBuilder.Build(message);
         }
     }
 }

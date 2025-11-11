@@ -90,17 +90,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             if (name != null)
             {
-                this._name = new List<ITextTypeWrapper>(name);
+                _name = new List<ITextTypeWrapper>(name);
             }
 
-            this._id = id;
+            _id = id;
             if (contacts != null)
             {
-                this._contacts = new List<IContact>(contacts);
+                _contacts = new List<IContact>(contacts);
             }
 
-            this._timeZone = timeZone;
-            this.Validate();
+            _timeZone = timeZone;
+            Validate();
         }
 
         /////////////////////////////////////////////////////////////////////////////////////////////////
@@ -122,13 +122,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
                 throw new ArgumentNullException("partyType");
             }
 
-            this._id = partyType.id;
+            _id = partyType.id;
 
             if (ObjectUtil.ValidCollection(partyType.Name))
             {
                 foreach (Name tt in partyType.Name)
                 {
-                    this._name.Add(new TextTypeWrapperImpl(tt, null));
+                    _name.Add(new TextTypeWrapperImpl(tt, null));
                 }
             }
 
@@ -136,11 +136,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             {
                 foreach (ContactType contactType in partyType.Contact)
                 {
-                    this._contacts.Add(new ContactCore(contactType));
+                    _contacts.Add(new ContactCore(contactType));
                 }
             }
 
-            this.Validate();
+            Validate();
         }
 
         /// <summary>
@@ -158,13 +158,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
                 throw new ArgumentNullException("senderType");
             }
 
-            this._id = senderType.id;
+            _id = senderType.id;
 
             if (ObjectUtil.ValidCollection(senderType.Name))
             {
                 foreach (Name tt in senderType.Name)
                 {
-                    this._name.Add(new TextTypeWrapperImpl(tt, null));
+                    _name.Add(new TextTypeWrapperImpl(tt, null));
                 }
             }
 
@@ -172,12 +172,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             {
                 foreach (ContactType contactType in senderType.Contact)
                 {
-                    this._contacts.Add(new ContactCore(contactType));
+                    _contacts.Add(new ContactCore(contactType));
                 }
             }
 
-            this._timeZone = senderType.Timezone;
-            this.Validate();
+            _timeZone = senderType.Timezone;
+            Validate();
         }
 
         /////////////////////////////////////////////////////////////////////////////////////////////////
@@ -199,12 +199,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
                 throw new ArgumentNullException("partyType");
             }
 
-            this._id = partyType.id;
+            _id = partyType.id;
             if (ObjectUtil.ValidCollection(partyType.Name))
             {
                 foreach (TextType tt in partyType.Name)
                 {
-                    this._name.Add(new TextTypeWrapperImpl(tt, null));
+                    _name.Add(new TextTypeWrapperImpl(tt, null));
                 }
             }
 
@@ -212,11 +212,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             {
                 foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message.ContactType contactType in partyType.Contact)
                 {
-                    this._contacts.Add(new ContactCore(contactType));
+                    _contacts.Add(new ContactCore(contactType));
                 }
             }
 
-            this.Validate();
+            Validate();
         }
 
         /////////////////////////////////////////////////////////////////////////////////////////////////
@@ -238,12 +238,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
                 throw new ArgumentNullException("partyType");
             }
 
-            this._id = partyType.id;
+            _id = partyType.id;
             if (ObjectUtil.ValidCollection(partyType.Name))
             {
                 foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType tt in partyType.Name)
                 {
-                    this._name.Add(new TextTypeWrapperImpl(tt, null));
+                    _name.Add(new TextTypeWrapperImpl(tt, null));
                 }
             }
 
@@ -251,11 +251,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             {
                 foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.ContactType contactType in partyType.Contact)
                 {
-                    this._contacts.Add(new ContactCore(contactType));
+                    _contacts.Add(new ContactCore(contactType));
                 }
             }
 
-            this.Validate();
+            Validate();
         }
 
         /// <summary>
@@ -263,8 +263,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// </summary>
         private PartyCore()
         {
-            this._name = new List<ITextTypeWrapper>();
-            this._contacts = new List<IContact>();
+            _name = new List<ITextTypeWrapper>();
+            _contacts = new List<IContact>();
         }
 
         /// <summary>
@@ -274,7 +274,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                return new List<IContact>(this._contacts);
+                return new List<IContact>(_contacts);
             }
         }
 
@@ -285,7 +285,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                return this._id;
+                return _id;
             }
         }
 
@@ -296,7 +296,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                return new List<ITextTypeWrapper>(this._name);
+                return new List<ITextTypeWrapper>(_name);
             }
         }
 
@@ -307,7 +307,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                return this._timeZone;
+                return _timeZone;
             }
         }
 
@@ -317,18 +317,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         public void Validate()
         {
-            if (string.IsNullOrWhiteSpace(this._id))
+            if (string.IsNullOrWhiteSpace(_id))
             {
                 throw new SdmxSemmanticException("Party missing mandatory id");
             }
 
-            if (this._timeZone != null)
+            if (_timeZone != null)
             {
                 // Pattern idPattern = ILOG.J2CsMapping.Text.Pattern.Compile("(\\+|\\-)(14:00|((0[0-9]|1[0-3]):[0-5][0-9]))");
-                if (!_timeZoneRegex.IsMatch(this._timeZone))
+                if (!_timeZoneRegex.IsMatch(_timeZone))
                 {
                     throw new SdmxSemmanticException(
-                        "Time zone '" + this._timeZone
+                        "Time zone '" + _timeZone
                         + "' is in an invalid format. Please ensure the format matches the pattern (\\+|\\-)(14:00|((0[0-9]|1[0-3]):[0-5][0-9]) example +12:30");
                 }
             }

@@ -42,8 +42,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
         /// <param name="versionPosition">The position of the wildcard in the semantic version.</param>
         public VersionWildcardCore(VersionQueryTypeEnum wildcardType, VersionPosition versionPosition)
         {
-            this._wildcardType = wildcardType;
-            this._versionPosition = versionPosition;
+            _wildcardType = wildcardType;
+            _versionPosition = versionPosition;
         }
 
         /// <inheritdoc/>
@@ -61,8 +61,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
             }
 
             var other = obj as VersionWildcardCore;
-            return Equals(this.WildcardType, other.WildcardType) &&
-                   Equals(this.WildcardPosition, other.WildcardPosition);
+            return Equals(WildcardType, other.WildcardType) &&
+                   Equals(WildcardPosition, other.WildcardPosition);
         }
 
         public override int GetHashCode()

@@ -123,9 +123,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject != null && sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject != null && sdmxObject.StructureType == StructureType)
             {
-                return this.DeepEqualsNameable((IDataConsumer)sdmxObject, includeFinalProperties);
+                return DeepEqualsNameable((IDataConsumer)sdmxObject, includeFinalProperties);
             }
 
             return false;
@@ -143,9 +143,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties,IDiffReport diffReport)
         {
-            if (sdmxObject != null && sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject != null && sdmxObject.StructureType == StructureType)
             {
-                return this.DeepEqualsNameable((IDataConsumer)sdmxObject, includeFinalProperties);
+                return DeepEqualsNameable((IDataConsumer)sdmxObject, includeFinalProperties);
             }
 
             return false;

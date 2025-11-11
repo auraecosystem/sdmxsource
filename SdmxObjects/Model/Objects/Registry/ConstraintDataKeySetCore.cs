@@ -62,14 +62,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 throw new ArgumentNullException("mutable");
             }
 
-            this._contstrainedKeys = new List<IConstrainedDataKey>();
+            _contstrainedKeys = new List<IConstrainedDataKey>();
 
             foreach (IConstrainedDataKeyMutableObject each in mutable.ConstrainedDataKeys)
             {
                 IConstrainedDataKey cdk = new ConstrainedDataKeyCore(each, this);
                 if (ObjectUtil.ValidCollection(cdk.KeyValues))
                 {
-                    this._contstrainedKeys.Add(cdk);
+                    _contstrainedKeys.Add(cdk);
                 }
             }
         }
@@ -96,7 +96,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 throw new ArgumentNullException("dataKeySetType");
             }
 
-            this._contstrainedKeys = new List<IConstrainedDataKey>();
+            _contstrainedKeys = new List<IConstrainedDataKey>();
             var dataKeyTypes = dataKeySetType.Key;
             if (dataKeyTypes != null)
             {
@@ -105,7 +105,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     IConstrainedDataKey cdk = new ConstrainedDataKeyCore(currentKey, this);
                     if (ObjectUtil.ValidCollection(cdk.KeyValues))
                     {
-                        this._contstrainedKeys.Add(cdk);
+                        _contstrainedKeys.Add(cdk);
                     }
                 }
             }
@@ -132,7 +132,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     IConstrainedDataKey cdk = new ConstrainedDataKeyCore(currentKey, this);
                     if (ObjectUtil.ValidCollection(cdk.KeyValues))
                     {
-                        this._contstrainedKeys.Add(cdk);
+                        _contstrainedKeys.Add(cdk);
                     }
                 }
             }
@@ -145,7 +145,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return new List<IConstrainedDataKey>(this._contstrainedKeys);
+                return new List<IConstrainedDataKey>(_contstrainedKeys);
             }
         }
 
@@ -166,10 +166,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var that = (IConstraintDataKeySet)sdmxObject;
-                if (!this.Equivalent(this._contstrainedKeys, that.ConstrainedDataKeys, includeFinalProperties))
+                if (!Equivalent(_contstrainedKeys, that.ConstrainedDataKeys, includeFinalProperties))
                 {
                     return false;
                 }
@@ -189,7 +189,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this._contstrainedKeys, composites);
+            AddToCompositeSet(_contstrainedKeys, composites);
             return composites;
         }
     }

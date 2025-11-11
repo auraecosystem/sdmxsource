@@ -72,17 +72,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                 assembleInto.Enumeration = itemSchemeRefType;
                 var schemeRefType = new ItemSchemeRefType();
                 itemSchemeRefType.SetTypedRef(schemeRefType);
-                this.SetReference(schemeRefType, assembleFrom.Representation);
+                SetReference(schemeRefType, assembleFrom.Representation);
                 if (assembleFrom.TextFormat != null)
                 {
                     var codededTextFormatType = new CodededTextFormatType();
-                    this._textFormatAssembler.Assemble(codededTextFormatType, assembleFrom.TextFormat);
+                    _textFormatAssembler.Assemble(codededTextFormatType, assembleFrom.TextFormat);
                     assembleInto.EnumerationFormat = codededTextFormatType;
                 }
             }
             else if (assembleFrom.TextFormat != null)
             {
-                this._textFormatAssembler.Assemble(assembleInto.AddNewTextFormatType(), assembleFrom.TextFormat);
+                _textFormatAssembler.Assemble(assembleInto.AddNewTextFormatType(), assembleFrom.TextFormat);
             }
         }
     }

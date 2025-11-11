@@ -56,7 +56,7 @@ namespace Estat.Sri.SdmxXmlConstants
         /// </summary>
         private NameTableCache()
         {
-            this._nameTable = new ConcurrentNameTable();
+            _nameTable = new ConcurrentNameTable();
             //this._nameTable.Add(elementNames[i])
             List<Tuple<string, int>> namesAndValues = new List<Tuple<string, int>>();
             foreach(int val in Enum.GetValues(typeof(ElementNameTable)))
@@ -70,7 +70,7 @@ namespace Estat.Sri.SdmxXmlConstants
             }
 
             namesAndValues.Sort((x, y) => x.Item2.CompareTo(y.Item2));
-            this._elementNameCache = namesAndValues.Select(x => x.Item1).ToArray();
+            _elementNameCache = namesAndValues.Select(x => x.Item1).ToArray();
             
         }
 
@@ -92,7 +92,7 @@ namespace Estat.Sri.SdmxXmlConstants
         {
             get
             {
-                return this._nameTable;
+                return _nameTable;
             }
         }
 

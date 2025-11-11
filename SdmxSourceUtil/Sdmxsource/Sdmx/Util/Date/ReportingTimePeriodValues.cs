@@ -77,8 +77,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// </param>
         public ReportingTimePeriodValues(string reportingPeriod, string reportingYearStartDateString)
         {
-            this._reportingPeriod = reportingPeriod;
-            this._reportingYearStartDateString = reportingYearStartDateString;
+            _reportingPeriod = reportingPeriod;
+            _reportingYearStartDateString = reportingYearStartDateString;
         }
 
         /// <summary>
@@ -89,7 +89,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// </value>
         public int PeriodValue
         {
-            get { return PeriodicityHelper.GetYearPeriod(this._reportingPeriod).Item2; }
+            get { return PeriodicityHelper.GetYearPeriod(_reportingPeriod).Item2; }
         }
 
         /// <summary>
@@ -102,20 +102,20 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             get
             {
-                if (this._reportingYearStartDate == null)
+                if (_reportingYearStartDate == null)
                 {
                     string utcOffset = string.Empty;
-                    if (this._reportingYearStartDateString.Length == _monthDayNoOffSetSize)
+                    if (_reportingYearStartDateString.Length == _monthDayNoOffSetSize)
                     {
                         utcOffset = "Z";
                     }
 
-                    var dateTime = XmlConvert.ToDateTimeOffset(this._reportingYearStartDateString + utcOffset);
+                    var dateTime = XmlConvert.ToDateTimeOffset(_reportingYearStartDateString + utcOffset);
                     var timeDuration = new TimeDuration(0, dateTime.Month, TimeSpan.FromDays(dateTime.Day));
-                    this._reportingYearStartDate = new DateTimeOffsetDuration(dateTime, timeDuration);
+                    _reportingYearStartDate = new DateTimeOffsetDuration(dateTime, timeDuration);
                 }
 
-                return this._reportingYearStartDate;
+                return _reportingYearStartDate;
             }
         }
 
@@ -129,7 +129,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             get
             {
-                return this._frequency ?? (this._frequency = DateUtil.GetTimeFormatOfDate(this._reportingPeriod));
+                return _frequency ?? (_frequency = DateUtil.GetTimeFormatOfDate(_reportingPeriod));
             }
         }
     }

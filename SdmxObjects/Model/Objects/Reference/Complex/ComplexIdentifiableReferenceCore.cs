@@ -128,8 +128,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
             {
                 throw new ArgumentNullException("value");
             }
-            this._id = value;
-            this._cascadeSelection = cascadeSelection;
+            _id = value;
+            _cascadeSelection = cascadeSelection;
         }
 
         /// <summary>
@@ -162,10 +162,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
             IComplexIdentifiableReferenceObject childReference)
             : base(structureType, annotationRef, nameRef, descriptionRef)
         {
-            this._id = id;
-            this._childReference = childReference;
+            _id = id;
+            _childReference = childReference;
             // in SDMX SOAP 2.1 this is controlled at higher level
-            this._cascadeSelection = CascadeSelection.False;
+            _cascadeSelection = CascadeSelection.False;
         }
 
         /// <summary>
@@ -175,7 +175,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return this._childReference;
+                return _childReference;
             }
         }
 
@@ -186,7 +186,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return this._id;
+                return _id;
             }
         }
 
@@ -197,7 +197,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return this._cascadeSelection;
+                return _cascadeSelection;
             }
         }
     }

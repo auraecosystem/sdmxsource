@@ -83,7 +83,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 
             // initialise fields
             var registryInfo = new RegistryInfo();
-            this.Read(registryInfo, reader);
+            Read(registryInfo, reader);
 
             return registryInfo;
         }
@@ -115,10 +115,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                     case XmlNodeType.Element:
                         object localName = reader.LocalName;
                         if (NameTableCache.IsElement(localName, ElementNameTable.RegistryInterface)
-                            && reader.NamespaceURI.Equals(this.Namespaces.Message.NS))
+                            && reader.NamespaceURI.Equals(Namespaces.Message.NS))
                         {
                             foundMessage = true;
-                            this.RegistryInterface.Header = this.ReadHeader(reader);
+                            RegistryInterface.Header = ReadHeader(reader);
                         }
 
                         break;
@@ -130,7 +130,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 return;
             }
 
-            base.ReadContents(reader, o => this.HandleTopLevel(this.RegistryInterface, o));
+            base.ReadContents(reader, o => HandleTopLevel(RegistryInterface, o));
         }
 
         // ///<summary>Handle Structure Child elements</summary>
@@ -163,22 +163,22 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             {
                 parent.QueryStructureRequest = new QueryStructureRequestInfo();
                 parent.QueryStructureRequest.ResolveReferences = Helper.TrySetFromAttribute(
-                    this.Attributes, 
+                    Attributes, 
                     AttributeNameTable.resolveReferences, 
                     parent.QueryStructureRequest.ResolveReferences);
                 parent.QueryStructureRequest.ReturnDetails = Helper.TrySetFromAttribute(
-                    this.Attributes, 
+                    Attributes, 
                     AttributeNameTable.returnDetails, 
                     parent.QueryStructureRequest.ReturnDetails);
-                var requestReaderV2 = new QueryStructureRequestReaderV2(this.Namespaces);
-                requestReaderV2.Read(parent, this.Reader);
+                var requestReaderV2 = new QueryStructureRequestReaderV2(Namespaces);
+                requestReaderV2.Read(parent, Reader);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.QueryStructureResponse))
             {
                 parent.QueryStructureResponse = new QueryStructureResponseInfo();
-                var responseReaderV2 = new QueryStructureResponseReaderV2(this.Namespaces);
-                responseReaderV2.ComponentRoleBuilder = this.ComponentRoleBuilder;
-                responseReaderV2.Read(parent, this.Reader);
+                var responseReaderV2 = new QueryStructureResponseReaderV2(Namespaces);
+                responseReaderV2.ComponentRoleBuilder = ComponentRoleBuilder;
+                responseReaderV2.Read(parent, Reader);
             }
 
             return null;

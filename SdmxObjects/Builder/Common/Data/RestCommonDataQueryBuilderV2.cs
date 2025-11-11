@@ -432,9 +432,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
 
                 if (updatedAfter != null)
                 {
-                    this.lastUpdated = new List<ITimeRange>();
+                    lastUpdated = new List<ITimeRange>();
                     ITimeRange timeRange = new SdmxObjects.Model.Objects.Reference.Complex.TimeRangeCore(false, updatedAfterDate, null, true, false);
-                    this.lastUpdated.Add(timeRange);
+                    lastUpdated.Add(timeRange);
                 }
             }
 
@@ -442,7 +442,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
             {
                 try
                 {
-                    this.lastNObs = int.Parse(maxObs);
+                    lastNObs = int.Parse(maxObs);
                 }
                 catch (FormatException)
                 {
@@ -454,7 +454,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
             {
                 try
                 {
-                    this.firstNObs = int.Parse(maxObs);
+                    firstNObs = int.Parse(maxObs);
                 }
                 catch (FormatException)
                 {
@@ -464,7 +464,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
 
             private void SetDimensionAtObservation(string dimatObs)
             {
-                this.dimensionAtObservation = dimatObs;
+                dimensionAtObservation = dimatObs;
             }
 
             private void SetIncludeHistory(string includeHistory)
@@ -570,8 +570,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
 
             internal Context(IList<IDataflowObject> dataflows, IList<IDataStructureObject> dataStructures)
             {
-                this._dataflows = dataflows;
-                this._dataStructures = dataStructures;
+                _dataflows = dataflows;
+                _dataStructures = dataStructures;
             }
 
             public IList<IDataflowObject> Dataflows => _dataflows;

@@ -120,9 +120,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
-                return this.DeepEqualsConstraint((IAttachmentConstraintObject)sdmxObject, includeFinalProperties,diffReport);
+                return DeepEqualsConstraint((IAttachmentConstraintObject)sdmxObject, includeFinalProperties,diffReport);
             }
 
             return false;

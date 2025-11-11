@@ -26,7 +26,7 @@ namespace Xml.Schema.Linq {
         }
         
         internal void StartFsm() {
-            if (this.ValidationStates != null) currentState = ValidationStates.Start;
+            if (ValidationStates != null) currentState = ValidationStates.Start;
         }
 
         internal int FsmMakeTransition(int prevState, XName inputSymbol, out XName matchingName, out WildCard matchingWildCard) {
@@ -89,13 +89,13 @@ namespace Xml.Schema.Linq {
         }
         
         private void FSMSetElement(XName name, object value, bool addToExisting, XmlSchemaDatatype datatype) {
-            XElement parentElement = this.GetUntyped();
+            XElement parentElement = GetUntyped();
             CheckXsiNil(parentElement);
             if (value == null) { //Delete existing node
                 DeleteChild(name);
             }
             else if (datatype != null) { //Simple typed element
-                XElement pos = this.GetElement(name);//Find out the matching element
+                XElement pos = GetElement(name);//Find out the matching element
                 if (pos == null) { //happens for incomplete content, or choice
                     parentElement.Add(new XElement(name, XTypedServices.GetXmlString(value, datatype, parentElement)));
                 }
@@ -109,7 +109,7 @@ namespace Xml.Schema.Linq {
             else { //Setting XTypedElement
                 XTypedElement xObj = value as XTypedElement;
                 XElement newElement = XTypedServices.GetXElement(xObj, name);
-                XElement pos = this.GetElement(name);//Find the matching element
+                XElement pos = GetElement(name);//Find the matching element
                 if (pos == null) {//happens for incomplete content, or choice
                     parentElement.Add(newElement);
                 }
@@ -123,7 +123,7 @@ namespace Xml.Schema.Linq {
         }
        
         protected IEnumerable<XElement> GetWildCards(WildCard requestingWildCard) {
-           IEnumerator<XElement> enumerator = this.GetUntyped().Elements().GetEnumerator();
+           IEnumerator<XElement> enumerator = GetUntyped().Elements().GetEnumerator();
            XElement elem = null;
            StartFsm();
 

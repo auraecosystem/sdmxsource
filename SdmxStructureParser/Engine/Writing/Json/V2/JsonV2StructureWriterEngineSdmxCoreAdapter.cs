@@ -51,8 +51,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.Json.V2
                 throw new ArgumentNullException(nameof(outputStream));
             }
             _outputStream = outputStream;
-            this._sdmxCoreStructureWriterEngine = SdmxJsonStructureWriterEngineV2.Instance;
-            this.selectedLanguage = sdmxStructureJsonFormat.Translator.SelectedLanguage.TwoLetterISOLanguageName;
+            _sdmxCoreStructureWriterEngine = SdmxJsonStructureWriterEngineV2.Instance;
+            selectedLanguage = sdmxStructureJsonFormat.Translator.SelectedLanguage.TwoLetterISOLanguageName;
         }
 
         public void WriteStructures(ISdmxObjects objects)

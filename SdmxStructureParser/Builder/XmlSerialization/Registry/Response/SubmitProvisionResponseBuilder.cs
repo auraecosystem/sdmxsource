@@ -57,7 +57,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// </summary>
         public SubmitProvisionResponseBuilder()
         {
-            this._submitProvisionResponseBuilderV2 = SubmitProvisionResponseBuilderV2.Instance;
+            _submitProvisionResponseBuilderV2 = SubmitProvisionResponseBuilderV2.Instance;
         }
 
         /// <summary>
@@ -83,9 +83,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             switch (schemaVersion)
             {
                 case SdmxSchemaEnumType.VersionTwo:
-                    return this._submitProvisionResponseBuilderV2.BuildErrorResponse(exception);
+                    return _submitProvisionResponseBuilderV2.BuildErrorResponse(exception);
                 case SdmxSchemaEnumType.VersionTwoPointOne:
-                    return this._v21Builder.BuildErrorResponse(exception, structureReference);
+                    return _v21Builder.BuildErrorResponse(exception, structureReference);
                 default:
                     throw new SdmxNotImplementedException(ExceptionCode.Unsupported, schemaVersion);
             }
@@ -111,11 +111,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             switch (schemaVersion)
             {
                 case SdmxSchemaEnumType.VersionTwo:
-                    return this._submitProvisionResponseBuilderV2.BuildResponse(response);
+                    return _submitProvisionResponseBuilderV2.BuildResponse(response);
                 case SdmxSchemaEnumType.VersionTwoPointOne:
                     ISdmxObjects beans = new SdmxObjectsImpl();
                     beans.AddIdentifiables(response);
-                    return this._v21Builder.BuildSuccessResponse(beans);
+                    return _v21Builder.BuildSuccessResponse(beans);
                 default:
                     throw new SdmxNotImplementedException(ExceptionCode.Unsupported, schemaVersion);
             }

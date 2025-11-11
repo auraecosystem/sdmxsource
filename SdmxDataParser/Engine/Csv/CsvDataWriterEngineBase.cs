@@ -57,10 +57,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         /// </summary>
         public CsvDataWriterEngineBase(Stream outStream, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, SdmxCsvOptions options, ITranslator translator)
         {
-            this.currentPosition = DataPosition.Dataset;
+            currentPosition = DataPosition.Dataset;
             this.superObjectRetrievalManager = superObjectRetrievalManager;
-            this._csvOptions = options;
-            this._translator = translator;
+            _csvOptions = options;
+            _translator = translator;
 
             var conf = new CsvConfiguration(options.UseCultureSpecificColumnAndDecimalSeparators ? translator.SelectedLanguage : translator.DefaultLanguage)
             {
@@ -74,7 +74,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             {
                 conf.Delimiter = options.Delimiter;
             }
-            this.csvWriter = new CsvWriter(new StreamWriter(outStream, options.Encoding), conf); 
+            csvWriter = new CsvWriter(new StreamWriter(outStream, options.Encoding), conf); 
             
         }
 
@@ -86,7 +86,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         /// </param>
         public void Close(params IFooterMessage[] footer)
         {
-            this.Dispose();
+            Dispose();
         }
 
         /// <summary>
@@ -94,15 +94,15 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         /// </summary>
         public void Dispose()
         {
-            if (this._isClosed)
+            if (_isClosed)
                 return;
 
-            this.FlushRow();
+            FlushRow();
 
-            if (this.csvWriter != null)
-                this.csvWriter.Dispose();
+            if (csvWriter != null)
+                csvWriter.Dispose();
 
-            this._isClosed = true;
+            _isClosed = true;
         }
 
         /// <summary>
@@ -140,15 +140,15 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         /// </param>
         public void StartSeries(params IAnnotation[] annotations)
         {
-            this.CheckClosed();
-            this.CheckDatasetStarted();
-            this.FlushRow();
-            this.ResetSeriesKey();
-            this.ResetGroupBuffer();
+            CheckClosed();
+            CheckDatasetStarted();
+            FlushRow();
+            ResetSeriesKey();
+            ResetGroupBuffer();
             _currentGroupKey = new Dictionary<string, string>();
             _currentMsdAttributes = new List<KeyValuePair<string, string>>();
 
-            this.currentPosition = DataPosition.SeriesKey;
+            currentPosition = DataPosition.SeriesKey;
         }
 
         /// <summary>
@@ -162,21 +162,21 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         /// </param>
         public void WriteSeriesKeyValue(string id, string valueRen)
         {
-            this.CheckClosed();
-            this.CheckDatasetStarted();
-            this.FlushRow();
+            CheckClosed();
+            CheckDatasetStarted();
+            FlushRow();
 
-            if(this.currentPosition >= DataPosition.Observation)
-                this.ResetSeriesKey();
+            if(currentPosition >= DataPosition.Observation)
+                ResetSeriesKey();
 
-            this.currentPosition = DataPosition.SeriesKey;
+            currentPosition = DataPosition.SeriesKey;
 
             Column column;
 
-            if (!this.columnMap.TryGetValue(this.GetDimId(id), out column))
+            if (!columnMap.TryGetValue(GetDimId(id), out column))
                 throw new InvalidOperationException("Invalid Dimension: " + id);
 
-            this.seriesBuffer[column.Index] = this.GetValue(valueRen, column);
+            seriesBuffer[column.Index] = GetValue(valueRen, column);
             _currentGroupKey.Add(id, valueRen);
         }
 
@@ -213,9 +213,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         /// </param>
         public void WriteGroupKeyValue(string id, string valueRen)
         {
-            this.CheckClosed();
-            this.CheckDatasetStarted();
-            this._currentGroupKey.Add(id, valueRen);
+            CheckClosed();
+            CheckDatasetStarted();
+            _currentGroupKey.Add(id, valueRen);
         }
         
         /// <summary>
@@ -232,14 +232,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         /// </param>
         public void WriteObservation(string obsConceptValue, string obsValue, params IAnnotation[] annotations)
         {
-            if (this.dimensionAtObservation.Equals(DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.All).Value))
+            if (dimensionAtObservation.Equals(DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.All).Value))
             {
                 throw new ArgumentException(
                     "Cannot write observation, as no observation concept id was given, and this is writing a flat dataset. "
                     + "Please use the method: writeObservation(String obsConceptId, String obsIdValue, String obsValue, AnnotationBean... annotations)");
             }
 
-            this.WriteObservation(this.dimensionAtObservation, obsConceptValue, obsValue, annotations);
+            WriteObservation(dimensionAtObservation, obsConceptValue, obsValue, annotations);
         }
 
         /// <summary>
@@ -276,7 +276,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         /// </param>
         public void WriteObservation(DateTime obsTime, string obsValue, TimeFormat sdmxSwTimeFormat, params IAnnotation[] annotations)
         {
-            this.WriteObservation(DateUtil.FormatDate(obsTime, sdmxSwTimeFormat), obsValue, annotations);
+            WriteObservation(DateUtil.FormatDate(obsTime, sdmxSwTimeFormat), obsValue, annotations);
         }
 
         #region protected methods
@@ -317,7 +317,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         /// <exception cref="System.InvalidOperationException">Data Writer has already been closed and cannot have any more information written to it!</exception>
         protected void CheckClosed()
         {
-            if (this._isClosed)
+            if (_isClosed)
             {
                 throw new InvalidOperationException("Data Writer has already been closed and cannot have any more information written to it!");
             }
@@ -325,7 +325,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
         protected void CheckDatasetStarted()
         {
-            if (!this.datasetStarted)
+            if (!datasetStarted)
             {
                 throw new InvalidOperationException("Dataset should be started first");
             }
@@ -353,22 +353,22 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 return isName ? string.Empty : value;
             }
 
-            if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Id)) ||
-                (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)) && !isName))
+            if (_csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Id)) ||
+                (_csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)) && !isName))
             {
                 return value;
             }
 
-            return column.GetCodeLabel(this.currentDsdSuperObject, this._translator, value, isName);
+            return column.GetCodeLabel(currentDsdSuperObject, _translator, value, isName);
         }
 
         protected string GetCultureSpecificValue(string value, Column column)
         {
-            if (this._csvOptions.UseCultureSpecificColumnAndDecimalSeparators &&
+            if (_csvOptions.UseCultureSpecificColumnAndDecimalSeparators &&
                 column.IsNumericTextType &&
-                !this._translator.DefaultLanguage.Equals(this._translator.SelectedLanguage) &&
+                !_translator.DefaultLanguage.Equals(_translator.SelectedLanguage) &&
                 value.IndexOfAny(_decimalSeparators) != -1 &&
-                decimal.TryParse(value, NumberStyles.Number, this._translator.DefaultLanguage, out var decimalValue))
+                decimal.TryParse(value, NumberStyles.Number, _translator.DefaultLanguage, out var decimalValue))
             {
                 return decimalValue.ToString(_translator.SelectedLanguage);
             }
@@ -378,22 +378,22 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
         protected void ResetDatasetBuffer()
         {
-            this.datasetBuffer = new string[this.datasetBuffer.Length];
+            datasetBuffer = new string[datasetBuffer.Length];
         }
 
         protected void ResetSeriesKey()
         {
-            this.seriesBuffer = new string[this.seriesBuffer.Length];
+            seriesBuffer = new string[seriesBuffer.Length];
         }
 
         protected void ResetObsBuffer()
         {
-            this.currentObsBuffer = new string[this.currentObsBuffer.Length];
+            currentObsBuffer = new string[currentObsBuffer.Length];
         }
 
         protected void ResetGroupBuffer()
         {
-            this.groupBuffer = new string[this.groupBuffer.Length];
+            groupBuffer = new string[groupBuffer.Length];
         }
 
         public virtual void WriteComplexAttributeValue(IKeyValue keyValue)
@@ -420,7 +420,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
         public virtual void WriteObservation(string obsConceptValue, params IAnnotation[] annotations)
         {
-            this.WriteObservation(obsConceptValue, null, annotations);
+            WriteObservation(obsConceptValue, null, annotations);
         }
 
         #endregion
@@ -437,27 +437,27 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
             public Column(string id, int index, bool isTimeDimension, bool isNumericTextType)
             {
-                this._id = id;
-                this.Index = index;
-                this.IsTimeDimension = isTimeDimension;
-                this.IsNumericTextType = isNumericTextType;
+                _id = id;
+                Index = index;
+                IsTimeDimension = isTimeDimension;
+                IsNumericTextType = isNumericTextType;
             }
 
             public string GetCodeLabel(IDataStructureSuperObject currentDsdSuperObject, ITranslator translator, string value, bool isName)
             {
-                if (!this._codelistInited)
+                if (!_codelistInited)
                 {
-                    var superObj = currentDsdSuperObject.GetComponentById(this._id);
-                    this._codelist = superObj.GetCodelist(true);
-                    this._codelistInited = true;
+                    var superObj = currentDsdSuperObject.GetComponentById(_id);
+                    _codelist = superObj.GetCodelist(true);
+                    _codelistInited = true;
                 }
 
-                if (this._codelist == null)
+                if (_codelist == null)
                 {
                     return isName ? string.Empty : value;
                 }
 
-                var code = this._codelist.GetCodeByValue(value);
+                var code = _codelist.GetCodeByValue(value);
 
                 if (code == null)
                 {

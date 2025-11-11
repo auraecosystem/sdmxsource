@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager.CrossReference
                 throw new ArgumentNullException("sdmxObjectRetrievalManager");
             }
 
-            this._sdmxObjectRetrievalManager = sdmxObjectRetrievalManager;
+            _sdmxObjectRetrievalManager = sdmxObjectRetrievalManager;
         }
 
         /// <summary>
@@ -80,8 +80,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager.CrossReference
             params SdmxStructureType[] structures)
         {
             return
-                this.GetCrossReferencedStructures(
-                    this._sdmxObjectRetrievalManager.GetMaintainableObject(structureReference), 
+                GetCrossReferencedStructures(
+                    _sdmxObjectRetrievalManager.GetMaintainableObject(structureReference), 
                     returnStub, 
                     structures);
         }
@@ -131,7 +131,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager.CrossReference
 
                 references.Add(crossReference.MaintainableReference);
 
-                IMaintainableObject maint = this._sdmxObjectRetrievalManager.GetMaintainableObject(
+                IMaintainableObject maint = _sdmxObjectRetrievalManager.GetMaintainableObject(
                     crossReference, 
                     returnStub, 
                     false);

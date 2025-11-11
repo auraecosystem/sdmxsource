@@ -40,7 +40,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Model
         /// </summary>
         public QueryStructureRequestInfo()
         {
-            this.ReturnDetails = true;
+            ReturnDetails = true;
         }
 
         /// <summary>
@@ -50,7 +50,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Model
         {
             get
             {
-                return this._references;
+                return _references;
             }
         }
 

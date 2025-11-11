@@ -138,9 +138,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
-                return this.DeepEqualsNameable((IDataProvider)sdmxObject, includeFinalProperties);
+                return DeepEqualsNameable((IDataProvider)sdmxObject, includeFinalProperties);
             }
 
             return false;
@@ -163,9 +163,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
-                return this.DeepEqualsNameable((IDataProvider)sdmxObject, includeFinalProperties);
+                return DeepEqualsNameable((IDataProvider)sdmxObject, includeFinalProperties);
             }
 
             return false;

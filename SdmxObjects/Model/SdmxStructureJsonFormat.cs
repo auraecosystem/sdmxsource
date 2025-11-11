@@ -99,8 +99,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
                 throw new ArgumentNullException("translator");
             }
 
-            this._requestedStructureType = requestedStructureType;
-            this._translator = translator;
+            _requestedStructureType = requestedStructureType;
+            _translator = translator;
         }
 
         /// <summary>
@@ -110,7 +110,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         {
             get
             {
-                return this._requestedStructureType;
+                return _requestedStructureType;
             }
         }
 
@@ -121,7 +121,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         {
             get
             {
-                return this._translator;
+                return _translator;
             }
         }
     }

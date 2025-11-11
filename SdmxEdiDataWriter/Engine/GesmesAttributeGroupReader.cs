@@ -72,31 +72,31 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
             while (count > 0)
             {
                 count--;
-                int dimensionCount = this.ReadInt32();
+                int dimensionCount = ReadInt32();
                 var dimensionValues = new string[dimensionCount];
                 for (int i = 0; i < dimensionValues.Length; i++)
                 {
-                    dimensionValues[i] = this.ReadString();
+                    dimensionValues[i] = ReadString();
                 }
 
-                int attributeCount = this.ReadInt32();
+                int attributeCount = ReadInt32();
                 if (attributeCount > 0)
                 {
-                    this._buffer.Length = 0;
-                    writer.Write(GesmesHelper.ArrSegment(this._buffer, dimensionCount, dimensionValues));
+                    _buffer.Length = 0;
+                    writer.Write(GesmesHelper.ArrSegment(_buffer, dimensionCount, dimensionValues));
                     segmentCount++;
 
                     for (int i = 0; i < attributeCount; i++)
                     {
-                        this._buffer.Length = 0;
-                        string name = this.ReadString();
-                        string value = this.ReadString();
+                        _buffer.Length = 0;
+                        string name = ReadString();
+                        string value = ReadString();
 
                         segmentCount += codedAttributes.ContainsKey(name)
-                                            ? GesmesHelper.CodedAttribute(this._buffer, name, value)
-                                            : GesmesHelper.UncodedAttribute(this._buffer, name, value);
+                                            ? GesmesHelper.CodedAttribute(_buffer, name, value)
+                                            : GesmesHelper.UncodedAttribute(_buffer, name, value);
 
-                        writer.Write(this._buffer);
+                        writer.Write(_buffer);
                     }
                 }
             }

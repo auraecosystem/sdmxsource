@@ -56,7 +56,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         public virtual void Assemble(OrganisationSchemeMapType assembleInto, IOrganisationSchemeMapObject assembleFrom)
         {
             // Populate it from inherited super
-            this.AssembleSchemeMap(assembleInto, assembleFrom);
+            AssembleSchemeMap(assembleInto, assembleFrom);
         }
 
         /// <summary>

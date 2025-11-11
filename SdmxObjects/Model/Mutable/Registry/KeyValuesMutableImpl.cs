@@ -76,8 +76,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         public KeyValuesMutableImpl()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.KeyValues))
         {
-            this._values = new List<string>();
-            this._cascadeList = new List<string>();
+            _values = new List<string>();
+            _cascadeList = new List<string>();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -99,16 +99,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
                 throw new ArgumentNullException("immutable");
             }
 
-            this._values = new List<string>(immutable.Values);
-            this._cascadeList = new List<string>();
-            this._id = immutable.Id;
-            this._removePrefix = immutable.IsRemovePrefix;
+            _values = new List<string>(immutable.Values);
+            _cascadeList = new List<string>();
+            _id = immutable.Id;
+            _removePrefix = immutable.IsRemovePrefix;
 
-            foreach (string each in this._values)
+            foreach (string each in _values)
             {
                 if (immutable.IsCascadeValue(each))
                 {
-                    this._cascadeList.Add(each);
+                    _cascadeList.Add(each);
                 }
 
                 ISdmxPeriod period = immutable.GetValidityPeriod(each);
@@ -135,7 +135,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
 
             if (immutable.TimeRange != null)
             {
-                this._timeRange = new TimeRangeMutableCore(immutable.TimeRange);
+                _timeRange = new TimeRangeMutableCore(immutable.TimeRange);
             }
         }
 
@@ -154,26 +154,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
                 throw new ArgumentNullException("keyValueType");
             }
 
-            this._values = new List<string>();
-            this._cascadeList = new List<string>();
+            _values = new List<string>();
+            _cascadeList = new List<string>();
 
-            this._id = keyValueType.id;
+            _id = keyValueType.id;
 
             if (keyValueType.Value != null)
             {
                 foreach (SimpleValueType dataKeyType in keyValueType.Value)
                 {
-                    this._values.Add(dataKeyType.TypedValue);
+                    _values.Add(dataKeyType.TypedValue);
                     if (dataKeyType.cascadeValues)
                     {
-                        this._cascadeList.Add(dataKeyType.TypedValue);
+                        _cascadeList.Add(dataKeyType.TypedValue);
                     }
                 }
             }
 
             if (keyValueType.TimeRange != null)
             {
-                this._timeRange = new TimeRangeMutableCore(keyValueType.TimeRange);
+                _timeRange = new TimeRangeMutableCore(keyValueType.TimeRange);
             }
         }
 
@@ -184,7 +184,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._cascadeList;
+                return _cascadeList;
             }
         }
 
@@ -195,12 +195,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._id;
+                return _id;
             }
 
             set
             {
-                this._id = value;
+                _id = value;
             }
         }
 
@@ -211,9 +211,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._values;
+                return _values;
             }
-            set { this._values = value; }
+            set { _values = value; }
         }
 
         /// <summary>
@@ -223,12 +223,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._timeRange;
+                return _timeRange;
             }
 
             set
             {
-                this._timeRange = value;
+                _timeRange = value;
             }
         }
 
@@ -249,12 +249,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// </param>
         public virtual void AddCascade(string value)
         {
-            if (this._cascadeList == null)
+            if (_cascadeList == null)
             {
-                this._cascadeList = new List<string>();
+                _cascadeList = new List<string>();
             }
 
-            this._cascadeList.Add(value);
+            _cascadeList.Add(value);
         }
 
         /// <summary>
@@ -265,14 +265,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// </param>
         public virtual void AddValue(string value)
         {
-            if (this._values == null)
+            if (_values == null)
             {
-                this._values = new List<string>();
+                _values = new List<string>();
             }
 
             if (value != null)
             {
-                this._values.Add(value);
+                _values.Add(value);
             }
         }
 
@@ -307,7 +307,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// </returns>
         public virtual bool IsCascadeValue(string value)
         {
-            return this._cascadeList.Contains(value);
+            return _cascadeList.Contains(value);
         }
 
         public IKeyValuesMutable SetValidity(string value, string validFrom, string validTo)

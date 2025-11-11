@@ -77,10 +77,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Model
             SdmxSchema outputSchemaVersion, 
             IDataStructureObject keyFamily)
         {
-            this._sourceData = sourceData;
-            this._outPutStream = outPutStream;
-            this._dataStructure = keyFamily;
-            this._outputSchemaVersion = outputSchemaVersion;
+            _sourceData = sourceData;
+            _outPutStream = outPutStream;
+            _dataStructure = keyFamily;
+            _outputSchemaVersion = outputSchemaVersion;
         }
 
         /// <summary>
@@ -90,7 +90,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Model
         {
             get
             {
-                return this._dataStructure;
+                return _dataStructure;
             }
         }
 
@@ -101,7 +101,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Model
         {
             get
             {
-                return this._outputSchemaVersion;
+                return _outputSchemaVersion;
             }
         }
 
@@ -112,7 +112,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Model
         {
             get
             {
-                return this._outPutStream;
+                return _outPutStream;
             }
         }
 
@@ -123,7 +123,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Model
         {
             get
             {
-                return this._sourceData;
+                return _sourceData;
             }
         }
     }

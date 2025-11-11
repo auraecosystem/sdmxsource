@@ -69,9 +69,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Base
         public TimeDuration(int years, int months, TimeSpan daysToSeconds)
             : this()
         {
-            this._years = years;
-            this._months = months;
-            this._daysToSeconds = daysToSeconds;
+            _years = years;
+            _months = months;
+            _daysToSeconds = daysToSeconds;
         }
 
         /// <summary>
@@ -81,7 +81,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Base
         {
             get
             {
-                return this._years;
+                return _years;
             }
         }
 
@@ -92,7 +92,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Base
         {
             get
             {
-                return this._months;
+                return _months;
             }
         }
 
@@ -103,7 +103,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Base
         {
             get
             {
-                return this._daysToSeconds.Days;
+                return _daysToSeconds.Days;
             }
         }
 
@@ -114,7 +114,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Base
         {
             get
             {
-                return this._daysToSeconds.Hours;
+                return _daysToSeconds.Hours;
             }
         }
 
@@ -125,7 +125,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Base
         {
             get
             {
-                return this._daysToSeconds.Minutes;
+                return _daysToSeconds.Minutes;
             }
         }
         
@@ -136,7 +136,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Base
         {
             get
             {
-                return this._daysToSeconds.Seconds;
+                return _daysToSeconds.Seconds;
             }
         }
 
@@ -147,7 +147,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Base
         {
             get
             {
-                return this._daysToSeconds.Milliseconds;
+                return _daysToSeconds.Milliseconds;
             }
         }
         
@@ -307,8 +307,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Base
         /// <returns>The <see cref="TimeSpan"/> representation</returns>
         public TimeSpan AsTimeSpan()
         {
-            var days = (365 * this._years) + (30 * this._months);
-            return this._daysToSeconds.Add(new TimeSpan(days, 0, 0));
+            var days = (365 * _years) + (30 * _months);
+            return _daysToSeconds.Add(new TimeSpan(days, 0, 0));
         }
 
         /// <inheritdoc />
@@ -316,19 +316,19 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Base
         {
             var sb = new StringBuilder();
             sb.Append("P");
-            if (this._years > 0)
+            if (_years > 0)
             {
-                sb.AppendFormat(CultureInfo.InvariantCulture, "{0}Y", this._years);
+                sb.AppendFormat(CultureInfo.InvariantCulture, "{0}Y", _years);
             }
 
-            if (this._months > 0)
+            if (_months > 0)
             {
-                sb.AppendFormat(CultureInfo.InvariantCulture, "{0}M", this._months);
+                sb.AppendFormat(CultureInfo.InvariantCulture, "{0}M", _months);
             }
 
-            if (this._daysToSeconds != TimeSpan.Zero)
+            if (_daysToSeconds != TimeSpan.Zero)
             {
-                var daysToSeconds = XmlConvert.ToString(this._daysToSeconds);
+                var daysToSeconds = XmlConvert.ToString(_daysToSeconds);
 
                 sb.Append(daysToSeconds.Substring(1));
             }
@@ -343,7 +343,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Base
         /// <returns><c>true</c> if the specified <see cref="TimeDuration" /> is equal to this instance; otherwise, <c>false</c>.</returns>
         public bool Equals(TimeDuration other)
         {
-            return this._years == other._years && this._months == other._months && this._daysToSeconds.Equals(other._daysToSeconds);
+            return _years == other._years && _months == other._months && _daysToSeconds.Equals(other._daysToSeconds);
         }
 
         /// <inheritdoc />
@@ -354,7 +354,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Base
                 return false;
             }
 
-            return obj is TimeDuration && this.Equals((TimeDuration)obj);
+            return obj is TimeDuration && Equals((TimeDuration)obj);
         }
 
         /// <inheritdoc />
@@ -362,9 +362,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Base
         {
             unchecked
             {
-                var hashCode = this._years;
-                hashCode = (hashCode * 397) ^ this._months;
-                hashCode = (hashCode * 397) ^ this._daysToSeconds.GetHashCode();
+                var hashCode = _years;
+                hashCode = (hashCode * 397) ^ _months;
+                hashCode = (hashCode * 397) ^ _daysToSeconds.GetHashCode();
                 return hashCode;
             }
         }

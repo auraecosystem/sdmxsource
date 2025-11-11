@@ -58,7 +58,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             }
 
             var builtObj = new MetadataflowType();
-            this.HandleMaintainableInformation(buildFrom, builtObj);
+            HandleMaintainableInformation(buildFrom, builtObj);
 
             if (ObjectUtil.ValidCollection(categorisations))
             {

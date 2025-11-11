@@ -69,8 +69,8 @@ namespace Estat.Sri.SdmxStructureMutableParser.Model
                 throw new ArgumentException("STRUCTURE_OUTPUT_FORMAT can not be null");
             }
 
-            this._structureFormat = structureFormat;
-            this._outputEncoding = encoding ?? new UTF8Encoding(false);
+            _structureFormat = structureFormat;
+            _outputEncoding = encoding ?? new UTF8Encoding(false);
         }
 
         /// <summary>
@@ -82,7 +82,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Model
         {
             get
             {
-                return this.ToString();
+                return ToString();
             }
         }
 
@@ -96,7 +96,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Model
         {
             get
             {
-                return this._structureFormat;
+                return _structureFormat;
             }
         }
 
@@ -110,7 +110,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Model
         {
             get
             {
-                return this._outputEncoding;
+                return _outputEncoding;
             }
         }
 
@@ -122,7 +122,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Model
         /// </returns>
         public override string ToString()
         {
-            return string.Format(CultureInfo.InvariantCulture, "SdmxStructureV2Format-{0};charSet={1}", this._structureFormat.EnumType, this._outputEncoding.WebName);
+            return string.Format(CultureInfo.InvariantCulture, "SdmxStructureV2Format-{0};charSet={1}", _structureFormat.EnumType, _outputEncoding.WebName);
         }
     }
 }

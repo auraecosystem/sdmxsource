@@ -144,16 +144,16 @@ namespace Estat.Sri.TabularWriters.Engine
                 throw new ArgumentNullException("table");
             }
 
-            this._connection = connection;
-            this._table = table;
+            _connection = connection;
+            _table = table;
 
-            if ((this._connection.State & ConnectionState.Open) != ConnectionState.Open)
+            if ((_connection.State & ConnectionState.Open) != ConnectionState.Open)
             {
-                this._connection.Open();
-                this._closeConnection = true;
+                _connection.Open();
+                _closeConnection = true;
             }
 
-            this._transaction = connection.BeginTransaction();
+            _transaction = connection.BeginTransaction();
         }
 
         /// <summary>
@@ -163,7 +163,7 @@ namespace Estat.Sri.TabularWriters.Engine
         {
             get
             {
-                return this._totalRecordsWritten;
+                return _totalRecordsWritten;
             }
         }
 
@@ -172,29 +172,29 @@ namespace Estat.Sri.TabularWriters.Engine
         /// </summary>
         public void Close()
         {
-            if (this._closed)
+            if (_closed)
             {
                 return;
             }
 
-            this._closed = true;
-            this.EndHeader();
+            _closed = true;
+            EndHeader();
 
-            if (this._command != null)
+            if (_command != null)
             {
-                if (this._startedData)
+                if (_startedData)
                 {
-                    this.EndRecord();
-                    this.Commit();
+                    EndRecord();
+                    Commit();
                 }
 
-                this._command.Dispose();
-                this._command = null;
+                _command.Dispose();
+                _command = null;
             }
 
-            if (this._closeConnection)
+            if (_closeConnection)
             {
-                this._connection.Close();
+                _connection.Close();
             }
         }
 
@@ -204,7 +204,7 @@ namespace Estat.Sri.TabularWriters.Engine
         /// <filterpriority>2</filterpriority>
         public void Dispose()
         {
-            this.Dispose(true);
+            Dispose(true);
             GC.SuppressFinalize(this);
         }
 
@@ -213,18 +213,18 @@ namespace Estat.Sri.TabularWriters.Engine
         /// </summary>
         public void StartColumns()
         {
-            this.CheckIfClosed();
-            if (this._startHeader)
+            CheckIfClosed();
+            if (_startHeader)
             {
                 throw new InvalidOperationException("Header already started.");
             }
 
-            if (this._startedData)
+            if (_startedData)
             {
                 throw new InvalidOperationException("Data entry has started.");
             }
 
-            this._startHeader = true;
+            _startHeader = true;
         }
 
         /// <summary>
@@ -232,13 +232,13 @@ namespace Estat.Sri.TabularWriters.Engine
         /// </summary>
         public void StartRecord()
         {
-            this.CheckIfClosed();
-            this.EndHeader();
-            this.EndRecord();
-            this._totalRecordsWritten++;
-            this._startedRecord = true;
-            this._startedData = true;
-            this._parameterIndex = 0;
+            CheckIfClosed();
+            EndHeader();
+            EndRecord();
+            _totalRecordsWritten++;
+            _startedRecord = true;
+            _startedData = true;
+            _parameterIndex = 0;
         }
 
         /// <summary>
@@ -254,7 +254,7 @@ namespace Estat.Sri.TabularWriters.Engine
         /// </remarks>
         public void WriteCellAttributeValue(string value)
         {
-            this.WriteCell(value);
+            WriteCell(value);
         }
 
         /// <summary>
@@ -269,7 +269,7 @@ namespace Estat.Sri.TabularWriters.Engine
         /// </remarks>
         public void WriteCellKeyValue(string value)
         {
-            this.WriteCell(value);
+            WriteCell(value);
         }
 
         /// <summary>
@@ -284,7 +284,7 @@ namespace Estat.Sri.TabularWriters.Engine
         /// </remarks>
         public void WriteCellMeasureValue(string value)
         {
-            this.WriteCell(value);
+            WriteCell(value);
         }
 
         /// <summary>
@@ -301,7 +301,7 @@ namespace Estat.Sri.TabularWriters.Engine
         /// </remarks>
         public void WriteColumnAttribute(string attribute)
         {
-            this.WriteHeader(attribute);
+            WriteHeader(attribute);
         }
 
         /// <summary>
@@ -316,7 +316,7 @@ namespace Estat.Sri.TabularWriters.Engine
         /// </remarks>
         public void WriteColumnKey(string key)
         {
-            this.WriteHeader(key);
+            WriteHeader(key);
         }
 
         /// <summary>
@@ -332,7 +332,7 @@ namespace Estat.Sri.TabularWriters.Engine
         /// </remarks>
         public void WriteColumnMeasure(string measure)
         {
-            this.WriteHeader(measure);
+            WriteHeader(measure);
         }
 
         /// <summary>
@@ -345,7 +345,7 @@ namespace Estat.Sri.TabularWriters.Engine
         {
             if (disposing)
             {
-                this.Close();
+                Close();
             }
         }
 
@@ -357,7 +357,7 @@ namespace Estat.Sri.TabularWriters.Engine
         /// </exception>
         private void CheckIfClosed()
         {
-            if (this._closed)
+            if (_closed)
             {
                 throw new InvalidOperationException("SqliteTabularWriter is closed.");
             }
@@ -368,10 +368,10 @@ namespace Estat.Sri.TabularWriters.Engine
         /// </summary>
         private void Commit()
         {
-            if (this._transaction != null)
+            if (_transaction != null)
             {
-                this._transaction.Commit();
-                this._transaction = null;
+                _transaction.Commit();
+                _transaction = null;
             }
         }
 
@@ -389,13 +389,13 @@ namespace Estat.Sri.TabularWriters.Engine
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Security", "CA2100:Review SQL queries for security vulnerabilities",  Justification = "Parameterized or DDL used")]
         private IDbCommand CreateCommand(string sql)
         {
-            if (this._transaction == null)
+            if (_transaction == null)
             {
-                this._transaction = this._connection.BeginTransaction();
+                _transaction = _connection.BeginTransaction();
             }
 
-            IDbCommand command = this._connection.CreateCommand();
-            command.Transaction = this._transaction;
+            IDbCommand command = _connection.CreateCommand();
+            command.Transaction = _transaction;
             command.CommandText = sql;
             return command;
         }
@@ -405,9 +405,9 @@ namespace Estat.Sri.TabularWriters.Engine
         /// </summary>
         private void CreateInsertCommand()
         {
-            var paramList = new List<string>(this._fieldList.Count);
+            var paramList = new List<string>(_fieldList.Count);
 
-            foreach (string field in this._fieldList)
+            foreach (string field in _fieldList)
             {
                 paramList.Add("@" + field);
             }
@@ -415,19 +415,19 @@ namespace Estat.Sri.TabularWriters.Engine
             string insert = string.Format(
                 CultureInfo.InvariantCulture, 
                 InsertIntoFormat3, 
-                this._table, 
-                string.Join(",", this._fieldList.ToArray()), 
+                _table, 
+                string.Join(",", _fieldList.ToArray()), 
                 string.Join(",", paramList.ToArray()));
 
-            this._command = this.CreateCommand(insert);
+            _command = CreateCommand(insert);
             foreach (string parameterName in paramList)
             {
-                IDbDataParameter parameter = this._command.CreateParameter();
+                IDbDataParameter parameter = _command.CreateParameter();
                 parameter.ParameterName = parameterName;
-                this._command.Parameters.Add(parameter);
+                _command.Parameters.Add(parameter);
             }
 
-            this._command.Prepare();
+            _command.Prepare();
         }
 
         /// <summary>
@@ -435,24 +435,24 @@ namespace Estat.Sri.TabularWriters.Engine
         /// </summary>
         private void CreateTable()
         {
-            if (this._fieldList.Count <= 0)
+            if (_fieldList.Count <= 0)
             {
                 return;
             }
 
-            string columnDefinition = string.Join(DefaultDataTypeComma, this._fieldList.ToArray()) + DefaultDataType;
+            string columnDefinition = string.Join(DefaultDataTypeComma, _fieldList.ToArray()) + DefaultDataType;
 
             string createTable = string.Format(
                 CultureInfo.InvariantCulture, 
                 CreateTableFormat2, 
-                this._table, 
+                _table, 
                 columnDefinition);
-            using (IDbCommand command = this.CreateCommand(createTable))
+            using (IDbCommand command = CreateCommand(createTable))
             {
                 command.ExecuteNonQuery();
             }
 
-            this.Commit();
+            Commit();
         }
 
         /// <summary>
@@ -460,10 +460,10 @@ namespace Estat.Sri.TabularWriters.Engine
         /// </summary>
         private void EndHeader()
         {
-            if (!this._startedData)
+            if (!_startedData)
             {
-                this.CreateTable();
-                this.CreateInsertCommand();
+                CreateTable();
+                CreateInsertCommand();
             }
         }
 
@@ -472,18 +472,18 @@ namespace Estat.Sri.TabularWriters.Engine
         /// </summary>
         private void EndRecord()
         {
-            if (!this._startedRecord)
+            if (!_startedRecord)
             {
                 return;
             }
 
-            if (this._parameterIndex != this._fieldList.Count)
+            if (_parameterIndex != _fieldList.Count)
             {
                 throw new InvalidOperationException("The number of WriteCell doesn't match the number of WriteHeader");
             }
 
-            this._command.ExecuteNonQuery();
-            this._startedRecord = false;
+            _command.ExecuteNonQuery();
+            _startedRecord = false;
         }
 
         /// <summary>
@@ -502,19 +502,19 @@ namespace Estat.Sri.TabularWriters.Engine
         /// </exception>
         private void WriteCell(string value)
         {
-            this.CheckIfClosed();
-            if (!this._startedRecord)
+            CheckIfClosed();
+            if (!_startedRecord)
             {
                 throw new InvalidOperationException("StartRecord was not called");
             }
 
-            if (this._parameterIndex >= this._fieldList.Count)
+            if (_parameterIndex >= _fieldList.Count)
             {
                 throw new InvalidOperationException("Cannot write more cells than header columns");
             }
 
-            ((DbParameter)this._command.Parameters[this._parameterIndex]).Value = value;
-            this._parameterIndex++;
+            ((DbParameter)_command.Parameters[_parameterIndex]).Value = value;
+            _parameterIndex++;
         }
 
         /// <summary>
@@ -529,18 +529,18 @@ namespace Estat.Sri.TabularWriters.Engine
         /// </remarks>
         private void WriteHeader(string header)
         {
-            this.CheckIfClosed();
-            if (!this._startHeader)
+            CheckIfClosed();
+            if (!_startHeader)
             {
                 throw new InvalidOperationException("Header not started.");
             }
 
-            if (this._startedData)
+            if (_startedData)
             {
                 throw new InvalidOperationException("Data entry has started.");
             }
 
-            this._fieldList.Add(header);
+            _fieldList.Add(header);
         }
     }
 }

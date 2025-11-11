@@ -186,8 +186,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private BaseDataFormat(BaseDataFormatEnumType node, string rootNode)
             : base(node)
         {
-            this._node = node;
-            this._rootNode = rootNode;
+            _node = node;
+            _rootNode = rootNode;
         }
 
         /// <summary>
@@ -208,7 +208,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._rootNode;
+                return _rootNode;
             }
         }
 
@@ -298,7 +298,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <filterpriority>2</filterpriority>
         public override string ToString()
         {
-            switch (this._node)
+            switch (_node)
             {
                 case BaseDataFormatEnumType.Generic:
                     return "Generic";
@@ -312,7 +312,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     return "Cross Sectional";
             }
 
-            return this._node.ToString();
+            return _node.ToString();
         }
     }
 }

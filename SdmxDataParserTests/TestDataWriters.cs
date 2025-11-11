@@ -537,11 +537,11 @@ namespace SdmxDataParserTests
                 XMLParser.ValidateXml(fileReadableDataLocation, fromEnum.SchemaVersion);
             }
 
-            int obsCount = this.GetObsCount(result, dataStructureObject);
+            int obsCount = GetObsCount(result, dataStructureObject);
             Assert.That(obsCount, Is.EqualTo(9));
 
-            using (var input = this._dataLocationFactory.GetReadableDataLocation(result))
-            using (var reader = this._dataReaderManager.GetDataReaderEngine(input, dataStructureObject, null))
+            using (var input = _dataLocationFactory.GetReadableDataLocation(result))
+            using (var reader = _dataReaderManager.GetDataReaderEngine(input, dataStructureObject, null))
             {
                 Assert.That(reader.MoveNextDataset(), Is.True);
                 Assert.That(reader.CurrentDatasetHeader.Action, Is.EqualTo(DatasetAction.GetFromEnum(DatasetActionEnumType.Replace)));
@@ -2317,8 +2317,8 @@ namespace SdmxDataParserTests
         private int GetObsCount(FileInfo result, IDataStructureObject dsd)
         {
             int obsCount = 0;
-            using (var readableLocation = this._dataLocationFactory.GetReadableDataLocation(result))
-            using (var reader = this._dataReaderManager.GetDataReaderEngine(readableLocation, dsd, null))
+            using (var readableLocation = _dataLocationFactory.GetReadableDataLocation(result))
+            using (var reader = _dataReaderManager.GetDataReaderEngine(readableLocation, dsd, null))
             {
                 while (reader.MoveNextDataset())
                 {

@@ -606,7 +606,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._valueLists;
+                return _valueLists;
             }
         }
 
@@ -1001,7 +1001,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             var valueList = identifiableMutableObject as IValueListMutableObject;
             if (valueList != null)
             {
-                this.AddValueList(valueList);
+                AddValueList(valueList);
             }
         }
 
@@ -1222,7 +1222,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (valueList != null)
             {
-                this._valueLists.Add(valueList);
+                _valueLists.Add(valueList);
             }
         }
         /// <summary>
@@ -1573,7 +1573,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <param name="valueList"></param>
         public void RemoveValueList(IValueListMutableObject valueList)
         {
-            this._valueLists.Remove(valueList);
+            _valueLists.Remove(valueList);
         }
         /// <summary>
         ///  The remove metadata provision agreement

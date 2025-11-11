@@ -53,9 +53,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         /// </summary>
         public DataAndMetadataSetMutableReferenceImpl()
         {
-            this._dataSetReference = null;
-            this._setId = null;
-            this._isIsDataSetReference = false;
+            _dataSetReference = null;
+            _setId = null;
+            _isIsDataSetReference = false;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -76,16 +76,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
                 throw new ArgumentNullException("immutable");
             }
 
-            this._dataSetReference = null;
-            this._setId = null;
-            this._isIsDataSetReference = false;
+            _dataSetReference = null;
+            _setId = null;
+            _isIsDataSetReference = false;
             if (immutable.DataSetReference != null)
             {
-                this._dataSetReference = immutable.DataSetReference.CreateMutableInstance();
+                _dataSetReference = immutable.DataSetReference.CreateMutableInstance();
             }
 
-            this._setId = immutable.SetId;
-            this._isIsDataSetReference = immutable.IsDataSetReference;
+            _setId = immutable.SetId;
+            _isIsDataSetReference = immutable.IsDataSetReference;
         }
 
         /// <summary>
@@ -95,12 +95,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         {
             get
             {
-                return this._dataSetReference;
+                return _dataSetReference;
             }
 
             set
             {
-                this._dataSetReference = value;
+                _dataSetReference = value;
             }
         }
 
@@ -111,12 +111,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         {
             get
             {
-                return this._isIsDataSetReference;
+                return _isIsDataSetReference;
             }
 
             set
             {
-                this._isIsDataSetReference = value;
+                _isIsDataSetReference = value;
             }
         }
 
@@ -127,12 +127,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         {
             get
             {
-                return this._setId;
+                return _setId;
             }
 
             set
             {
-                this._setId = value;
+                _setId = value;
             }
         }
     }

@@ -86,7 +86,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             var statusMessage = new StatusMessageType();
             queryResult.StatusMessage = statusMessage;
 
-            this.AddStatus(statusMessage, ex);
+            AddStatus(statusMessage, ex);
 
             return responseType;
         }
@@ -133,7 +133,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
 
                     var statusMessage1 = new StatusMessageType();
                     queryResult0.StatusMessage = statusMessage1;
-                    this.AddStatus(statusMessage1, null);
+                    AddStatus(statusMessage1, null);
 
                     queryResult0.timeSeriesMatch = false; // FUNC 1 - when is this true?  Also We need MetadataResult
 

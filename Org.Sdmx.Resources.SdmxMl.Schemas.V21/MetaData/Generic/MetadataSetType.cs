@@ -18,7 +18,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.MetaData.Generic
         {
             get
             {
-                XAttribute x = this.Attribute(XName.Get("publicationYear", ""));
+                XAttribute x = Attribute(XName.Get("publicationYear", ""));
                 if ((x == null))
                 {
                     return null;
@@ -27,7 +27,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.MetaData.Generic
             }
             set
             {
-                this.SetAttribute(XName.Get("publicationYear", ""), value, XmlSchemaType.GetBuiltInSimpleType(XmlTypeCode.GYear).Datatype);
+                SetAttribute(XName.Get("publicationYear", ""), value, XmlSchemaType.GetBuiltInSimpleType(XmlTypeCode.GYear).Datatype);
             }
         }
     }

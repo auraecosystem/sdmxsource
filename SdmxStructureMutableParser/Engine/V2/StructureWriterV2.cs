@@ -105,7 +105,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 throw new ArgumentException(Resources.ExcepteptionCannotWriteToStream, "stream");
             }
 
-            this._closeXmlWriter = true;
+            _closeXmlWriter = true;
         }
 
         /// <summary>
@@ -126,13 +126,13 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 throw new ArgumentNullException("structure");
             }
 
-            bool startNow = this.SdmxMLWriter.WriteState == WriteState.Start;
+            bool startNow = SdmxMLWriter.WriteState == WriteState.Start;
             if (startNow)
             {
-                this.WriteMessageTag(ElementNameTable.Structure);
+                WriteMessageTag(ElementNameTable.Structure);
 
                 // print message header
-                this.WriteMessageHeader(header);
+                WriteMessageHeader(header);
                 if (ToolIndicator != null)
                 {
                     SdmxMLWriter.WriteComment(ToolIndicator.GetComment());
@@ -158,57 +158,57 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             // write dataflows
             if (structure.Dataflows.Count > 0)
             {
-                var writer = new DataflowWriterV2(this.SdmxMLWriter, this.Namespaces);
-                writer.SetTopElementsNS(this.RootNamespace);
+                var writer = new DataflowWriterV2(SdmxMLWriter, Namespaces);
+                writer.SetTopElementsNS(RootNamespace);
                 writer.Write(structure);
             }
 
             // write category schemes
             if (structure.CategorySchemes.Count > 0)
             {
-                var writer = new CategorySchemeWriterV2(this.SdmxMLWriter, this.Namespaces);
-                writer.SetTopElementsNS(this.RootNamespace);
+                var writer = new CategorySchemeWriterV2(SdmxMLWriter, Namespaces);
+                writer.SetTopElementsNS(RootNamespace);
                 writer.Write(structure);
             }
 
             // write codelists
             if (structure.Codelists.Count > 0)
             {
-                var writer = new CodeListWriterV2(this.SdmxMLWriter, this.Namespaces);
-                writer.SetTopElementsNS(this.RootNamespace);
+                var writer = new CodeListWriterV2(SdmxMLWriter, Namespaces);
+                writer.SetTopElementsNS(RootNamespace);
                 writer.Write(structure);
             }
 
             // write HCL
             if (structure.HierarchicalCodelists.Count > 0)
             {
-                var writer = new HierarchicalCodeListWriterV2(this.SdmxMLWriter, this.Namespaces);
-                writer.SetTopElementsNS(this.RootNamespace);
+                var writer = new HierarchicalCodeListWriterV2(SdmxMLWriter, Namespaces);
+                writer.SetTopElementsNS(RootNamespace);
                 writer.Write(structure);
             }
 
             // write concept schemes
             if (structure.ConceptSchemes.Count > 0)
             {
-                var writer = new ConceptSchemeWriterV2(this.SdmxMLWriter, this.Namespaces);
-                writer.SetTopElementsNS(this.RootNamespace);
+                var writer = new ConceptSchemeWriterV2(SdmxMLWriter, Namespaces);
+                writer.SetTopElementsNS(RootNamespace);
                 writer.Write(structure);
             }
 
             // write key families
             if (structure.DataStructures.Count > 0)
             {
-                var writer = new DataStructureWriterV2(this.SdmxMLWriter, this.Namespaces);
-                writer.SetTopElementsNS(this.RootNamespace);
-                writer.ComponentRoleBuilder = this.ComponentRoleBuilder;
+                var writer = new DataStructureWriterV2(SdmxMLWriter, Namespaces);
+                writer.SetTopElementsNS(RootNamespace);
+                writer.ComponentRoleBuilder = ComponentRoleBuilder;
                 writer.Write(structure);
             }
 
             if (startNow)
             {
                 // close document
-                this.WriteEndElement();
-                this.WriteEndDocument();
+                WriteEndElement();
+                WriteEndDocument();
             }
         }
 
@@ -231,7 +231,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 
             IMutableObjects mutableObjects = new MutableObjectsImpl();
             mutableObjects.AddIdentifiable(maintainableObject.MutableInstance);
-            this.WriteStructure(mutableObjects, null);
+            WriteStructure(mutableObjects, null);
         }
 
         /// <summary>
@@ -250,7 +250,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 throw new ArgumentNullException("sdmxObjects");
             }
 
-            this.WriteStructure(sdmxObjects.MutableObjects, sdmxObjects.Header);
+            WriteStructure(sdmxObjects.MutableObjects, sdmxObjects.Header);
         }
 
         /// <summary>
@@ -261,9 +261,9 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </param>
         protected override void Dispose(bool managed)
         {
-            if (this._closeXmlWriter)
+            if (_closeXmlWriter)
             {
-                this.SdmxMLWriter.Close();
+                SdmxMLWriter.Close();
             }
         }
     }

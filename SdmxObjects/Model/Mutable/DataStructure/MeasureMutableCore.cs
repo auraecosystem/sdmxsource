@@ -60,12 +60,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
             {
                 foreach(var conceptRole in objTarget.ConceptRoles)
                 {
-                    this._conceptRoles.Add(conceptRole.CreateMutableInstance());
+                    _conceptRoles.Add(conceptRole.CreateMutableInstance());
                 }
             }
         }
 
         /// <inheritdoc/>
-        public IList<IStructureReference> ConceptRoles => this._conceptRoles;
+        public IList<IStructureReference> ConceptRoles => _conceptRoles;
     }
 }

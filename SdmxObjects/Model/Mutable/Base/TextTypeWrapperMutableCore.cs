@@ -78,7 +78,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         public TextTypeWrapperMutableCore(ITextTypeWrapper textType, IMutableObject parent):base(textType,parent)
         {
             _locale = textType.Locale;
-            this._valueren = textType.Value;
+            _valueren = textType.Value;
         }
 
         /// <summary>
@@ -89,8 +89,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         public TextTypeWrapperMutableCore(string locale, string value)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TextType))
         {
-            this._locale = locale;
-            this._valueren = value;
+            _locale = locale;
+            _valueren = value;
         }
 
         /// <summary>
@@ -102,8 +102,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         public TextTypeWrapperMutableCore(ITextTypeWrapper textType)
             : base(textType)
         {
-            this._locale = textType.Locale;
-            this._valueren = textType.Value;
+            _locale = textType.Locale;
+            _valueren = textType.Value;
         }
 
         /// <summary>
@@ -113,12 +113,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._locale;
+                return _locale;
             }
 
             set
             {
-                this._locale = value;
+                _locale = value;
             }
         }
 
@@ -129,12 +129,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._valueren;
+                return _valueren;
             }
 
             set
             {
-                this._valueren = value;
+                _valueren = value;
             }
         }
 
@@ -168,26 +168,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (string.IsNullOrWhiteSpace(this._locale))
+            if (string.IsNullOrWhiteSpace(_locale))
             {
                 // Default to english
-                this._locale = _defaultLocale;
+                _locale = _defaultLocale;
             }
             else 
             {
                 if (_locale.Length > 4)
                 {
                     // Java workaround
-                    this._locale = this._locale.Replace("_", "-");
+                    _locale = _locale.Replace("_", "-");
                 }
 
-                if (!LocaleConstants.ValidLocaleSet.Contains(this._locale))
+                if (!LocaleConstants.ValidLocaleSet.Contains(_locale))
                 {
-                    throw new SdmxSemmanticException("Illegal Locale: " + this._locale);
+                    throw new SdmxSemmanticException("Illegal Locale: " + _locale);
                 }
             }
 
-            if (string.IsNullOrWhiteSpace(this._valueren))
+            if (string.IsNullOrWhiteSpace(_valueren))
             {
                 throw new SdmxSemmanticException("Text Type can not have an empty string value");
             }
@@ -222,18 +222,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                 return true;   
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var that = (ITextTypeWrapper)sdmxObject;
-                if (!string.Equals(this._locale, that.Locale, StringComparison.OrdinalIgnoreCase))
+                if (!string.Equals(_locale, that.Locale, StringComparison.OrdinalIgnoreCase))
                 {
-                    report?.AddDiff(this, "Locale", this._locale, that.Locale);
+                    report?.AddDiff(this, "Locale", _locale, that.Locale);
                     return false;
                 }
 
-                if (!string.Equals(this._valueren, that.Value, StringComparison.Ordinal))
+                if (!string.Equals(_valueren, that.Value, StringComparison.Ordinal))
                 {
-                    report?.AddDiff(this, "Value", this._valueren, that.Value);
+                    report?.AddDiff(this, "Value", _valueren, that.Value);
                     return false;
                 }
 
@@ -251,15 +251,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         T ISdmxObject.GetParent<T>(bool includeThisInSearch)
         {
             Type type = typeof(T);
-            if (this._parent != null)
+            if (_parent != null)
             {
-                if (type.IsInstanceOfType(this._parent))
+                if (type.IsInstanceOfType(_parent))
                 {
-                    var returnObj = (T)this._parent;
+                    var returnObj = (T)_parent;
                     return returnObj;
                 }
 
-                return this._parent.GetParent<T>(false);
+                return _parent.GetParent<T>(false);
             }
 
             if (includeThisInSearch)
@@ -285,7 +285,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <returns></returns>
         public ITextTypeWrapper CreateImmutable(ISdmxObject parent)
         {
-            this._parent = parent;
+            _parent = parent;
             Validate();
             return this;
         }

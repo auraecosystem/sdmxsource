@@ -99,10 +99,10 @@ namespace Org.Sdmxsource.Util.Io
                 throw new ArgumentException("Input not an SDMX-ML file", "sdmxVersion");
             }
 
-            this._reader = reader;
-            this._messageType = messageType;
-            this._sdmxVersion = sdmxVersion;
-            this._registryType = registryType;
+            _reader = reader;
+            _messageType = messageType;
+            _sdmxVersion = sdmxVersion;
+            _registryType = registryType;
         }
 
         /// <summary>
@@ -128,31 +128,31 @@ namespace Org.Sdmxsource.Util.Io
             var xmlStream = readableDataLocation as ISdmxXmlStream;
             if (xmlStream != null)
             {
-                this._reader = xmlStream.Reader;
-                this._messageType = xmlStream.MessageType;
-                this._sdmxVersion = xmlStream.SdmxVersion;
-                this._registryType = xmlStream.RegistryType;
-                this._queryMessageTypes = xmlStream.QueryMessageTypes;
+                _reader = xmlStream.Reader;
+                _messageType = xmlStream.MessageType;
+                _sdmxVersion = xmlStream.SdmxVersion;
+                _registryType = xmlStream.RegistryType;
+                _queryMessageTypes = xmlStream.QueryMessageTypes;
             }
             else
             {
-                this._sdmxVersion = SdmxMessageUtil.GetSchemaVersion(readableDataLocation);
-                if (!SdmxSchema.GetFromEnum(this._sdmxVersion).IsXmlFormat())
+                _sdmxVersion = SdmxMessageUtil.GetSchemaVersion(readableDataLocation);
+                if (!SdmxSchema.GetFromEnum(_sdmxVersion).IsXmlFormat())
                 {
                     throw new ArgumentException("Input not an SDMX-ML file", "readableDataLocation");
                 }
 
-                this._messageType = SdmxMessageUtil.GetMessageType(readableDataLocation);
-                this._registryType = this._messageType != MessageEnumType.RegistryInterface
+                _messageType = SdmxMessageUtil.GetMessageType(readableDataLocation);
+                _registryType = _messageType != MessageEnumType.RegistryInterface
                                          ? RegistryMessageEnumType.Null
                                          : SdmxMessageUtil.GetRegistryMessageType(readableDataLocation);
-                if (this._messageType == MessageEnumType.Query)
+                if (_messageType == MessageEnumType.Query)
                 {
-                    this._queryMessageTypes = SdmxMessageUtil.GetQueryMessageTypes(readableDataLocation);
+                    _queryMessageTypes = SdmxMessageUtil.GetQueryMessageTypes(readableDataLocation);
                 }
 
-                this._reader = XMLParser.CreateSdmxMlReader(readableDataLocation.InputStream, this._sdmxVersion);
-                this.AddDisposable(this._reader);
+                _reader = XMLParser.CreateSdmxMlReader(readableDataLocation.InputStream, _sdmxVersion);
+                AddDisposable(_reader);
             }
         }
 
@@ -163,7 +163,7 @@ namespace Org.Sdmxsource.Util.Io
         {
             get
             {
-                return this._reader != null;
+                return _reader != null;
             }
         }
 
@@ -189,7 +189,7 @@ namespace Org.Sdmxsource.Util.Io
         {
             get
             {
-                return this._messageType;
+                return _messageType;
             }
         }
 
@@ -200,7 +200,7 @@ namespace Org.Sdmxsource.Util.Io
         {
             get
             {
-                return this._queryMessageTypes;
+                return _queryMessageTypes;
             }
         }
 
@@ -211,7 +211,7 @@ namespace Org.Sdmxsource.Util.Io
         {
             get
             {
-                return this._reader;
+                return _reader;
             }
         }
 
@@ -222,7 +222,7 @@ namespace Org.Sdmxsource.Util.Io
         {
             get
             {
-                return this._registryType;
+                return _registryType;
             }
         }
 
@@ -233,7 +233,7 @@ namespace Org.Sdmxsource.Util.Io
         {
             get
             {
-                return this._sdmxVersion;
+                return _sdmxVersion;
             }
         }
 

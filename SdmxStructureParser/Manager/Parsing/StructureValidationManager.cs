@@ -77,9 +77,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
             IStructureWriterManager structureWritingManager, 
             IReadableDataLocationFactory readableDataLocationFactory)
         {
-            this._structureParsingManager = structureParsingManager ?? new StructureParsingManager();
-            this._structureWritingManager = structureWritingManager ?? new StructureWriterManager();
-            this._readableDataLocationFactory = readableDataLocationFactory ?? new ReadableDataLocationFactory();
+            _structureParsingManager = structureParsingManager ?? new StructureParsingManager();
+            _structureWritingManager = structureWritingManager ?? new StructureWriterManager();
+            _readableDataLocationFactory = readableDataLocationFactory ?? new ReadableDataLocationFactory();
         }
 
         /// <summary>
@@ -91,8 +91,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         public StructureValidationManager(SdmxSchemaEnumType sdmxSchema)
             : base(sdmxSchema)
         {
-            this._structureWritingManager = new StructureWriterManager();
-            this._structureParsingManager = new StructureParsingManager(sdmxSchema);
+            _structureWritingManager = new StructureWriterManager();
+            _structureParsingManager = new StructureParsingManager(sdmxSchema);
         }
 
         /// <summary>
@@ -107,7 +107,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         {
             using (var memoryStream = new MemoryStream())
             {
-                this._structureWritingManager.WriteStructure(
+                _structureWritingManager.WriteStructure(
                     maintainableBean, 
                     null, 
                     new SdmxStructureFormat(_outputFormat), 
@@ -116,9 +116,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
 
                 using (
                     IReadableDataLocation dataLocation =
-                        this._readableDataLocationFactory.GetReadableDataLocation(memoryStream.ToArray()))
+                        _readableDataLocationFactory.GetReadableDataLocation(memoryStream.ToArray()))
                 {
-                    this._structureParsingManager.ParseStructures(dataLocation);
+                    _structureParsingManager.ParseStructures(dataLocation);
                 }
             }
         }

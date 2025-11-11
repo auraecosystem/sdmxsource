@@ -70,8 +70,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         public SdmxStructureWriterFactory(IBuilderFactory builderFactory)
         {
             builderFactory = builderFactory ?? new XmlBuilderFactoryV2();
-            this._structureXmlBuilderBean = new StructureXmlBuilder(builderFactory);
-            this._queryStructureResponseBuilderV2 = new QueryStructureResponseBuilderV2(builderFactory, this._structureXmlBuilderBean);
+            _structureXmlBuilderBean = new StructureXmlBuilder(builderFactory);
+            _queryStructureResponseBuilderV2 = new QueryStructureResponseBuilderV2(builderFactory, _structureXmlBuilderBean);
         }
 
         /// <summary>
@@ -118,12 +118,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
             {
                 if (!outputFormat.IsQueryResponse && !outputFormat.IsRegistryDocument)
                 {
-                    return this.GetObjectEngine(schemaVersion, writerConfig, sdmxStructureFormat.OutputEncoding);
+                    return GetObjectEngine(schemaVersion, writerConfig, sdmxStructureFormat.OutputEncoding);
                 }
 
                 if (outputFormat.EnumType == StructureOutputFormatEnumType.SdmxV2RegistryQueryResponseDocument)
                 {
-                    return new RegistryQueryResponseWriterEngineV2(outStream, this._queryStructureResponseBuilderV2) { Encoding = sdmxStructureFormat.OutputEncoding };
+                    return new RegistryQueryResponseWriterEngineV2(outStream, _queryStructureResponseBuilderV2) { Encoding = sdmxStructureFormat.OutputEncoding };
                 }
             }
 
@@ -132,12 +132,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
             {
                 if (!outputFormat.IsQueryResponse && !outputFormat.IsRegistryDocument)
                 {
-                    return this.GetObjectEngine(schemaVersion, sdmxXmlStructureFormat.Writer, writerConfig);
+                    return GetObjectEngine(schemaVersion, sdmxXmlStructureFormat.Writer, writerConfig);
                 }
 
                 if (outputFormat.EnumType == StructureOutputFormatEnumType.SdmxV2RegistryQueryResponseDocument)
                 {
-                    return new RegistryQueryResponseWriterEngineV2(sdmxXmlStructureFormat.Writer, this._queryStructureResponseBuilderV2);
+                    return new RegistryQueryResponseWriterEngineV2(sdmxXmlStructureFormat.Writer, _queryStructureResponseBuilderV2);
                 }
             }
 
@@ -161,7 +161,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                 case SdmxSchemaEnumType.VersionOne:
                     return new StructureWriterEngineV1(writer);
                 case SdmxSchemaEnumType.VersionTwo:
-                    return new StructureWriterEngineV2(writer, this._structureXmlBuilderBean);
+                    return new StructureWriterEngineV2(writer, _structureXmlBuilderBean);
                 case SdmxSchemaEnumType.VersionTwoPointOne:
                     return new StructureWriterEngineV21(writer);
                 case SdmxSchemaEnumType.VersionThree:
@@ -190,7 +190,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                 case SdmxSchemaEnumType.VersionOne:
                     return new StructureWriterEngineV1(writerConfig.GetOutputStream()) { Encoding = encoding };
                 case SdmxSchemaEnumType.VersionTwo:
-                    return new StructureWriterEngineV2(writerConfig.GetOutputStream(), this._structureXmlBuilderBean) { Encoding = encoding };
+                    return new StructureWriterEngineV2(writerConfig.GetOutputStream(), _structureXmlBuilderBean) { Encoding = encoding };
                 case SdmxSchemaEnumType.Edi:
                     return new StructureWriterEngineEdi(writerConfig.GetOutputStream(), new EdiParseManager());
                 case SdmxSchemaEnumType.VersionTwoPointOne:

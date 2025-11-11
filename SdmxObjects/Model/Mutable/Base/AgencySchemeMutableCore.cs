@@ -48,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             foreach (IAgency acy in agencyScheme.Items)
             {
-                this.AddItem(new AgencyMutableCore(acy));
+                AddItem(new AgencyMutableCore(acy));
             }
         }
 
@@ -82,7 +82,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             IAgencyMutableObject acy = new AgencyMutableCore();
             acy.Id = id;
             acy.AddName("en", name);
-            this.AddItem(acy);
+            AddItem(acy);
             return acy;
         }
     }

@@ -65,7 +65,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             AddCodelistRef(queryStructureRequests, returnList);
 
             AddConceptSchemeRef(queryStructureRequests, returnList);
-            this.AddDataflowRef(queryStructureRequests, returnList);
+            AddDataflowRef(queryStructureRequests, returnList);
 
             AddDataProviderRef(queryStructureRequests, returnList);
             AddHerarchicalCodelistRef(queryStructureRequests, returnList);
@@ -916,7 +916,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         {
             foreach (DataflowRefType refType1 in queryStructureRequests.DataflowRef)
             {
-                var structureReferenceImpl = this.BuildDataflowQuery(refType1);
+                var structureReferenceImpl = BuildDataflowQuery(refType1);
                 returnList.Add(structureReferenceImpl);
             }
         }

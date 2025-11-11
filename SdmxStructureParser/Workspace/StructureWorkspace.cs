@@ -145,12 +145,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
                 throw new ArgumentException("Cannot instantiate a StructureWorkspace with beans as a null reference.");
             }
 
-            this._sdmxObjects = sdmxObjects;
-            this._retrievalManager = retrievalManager;
-            this._retrieveCrossRefefences = retrieveCrossReferences;
-            this._retrieveAgencies = retrieveAgencies;
-            this._resolutionDepth = resolutionDepth4;
-            this.Init();
+            _sdmxObjects = sdmxObjects;
+            _retrievalManager = retrievalManager;
+            _retrieveCrossRefefences = retrieveCrossReferences;
+            _retrieveAgencies = retrieveAgencies;
+            _resolutionDepth = resolutionDepth4;
+            Init();
         }
 
         /// <summary>
@@ -170,9 +170,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
                 throw new ArgumentException("Cannot instantiate a StructureWorkspace with beans as a null reference.");
             }
 
-            this._sdmxObjects = sdmxObjects;
-            this._crossReferencedObjects = crossReferencedBeans1;
-            this.Init();
+            _sdmxObjects = sdmxObjects;
+            _crossReferencedObjects = crossReferencedBeans1;
+            Init();
         }
 
         /// <summary>
@@ -183,7 +183,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         {
             get
             {
-                return this._crossReferencedObjects;
+                return _crossReferencedObjects;
             }
         }
 
@@ -195,7 +195,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         {
             get
             {
-                return this._header;
+                return _header;
             }
         }
 
@@ -206,12 +206,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         {
             get
             {
-                if (this._superObjects == null)
+                if (_superObjects == null)
                 {
-                    this._superObjects = this._superBeansBuilder.Build(this._allSdmxObjects);
+                    _superObjects = _superBeansBuilder.Build(_allSdmxObjects);
                 }
 
-                return this._superObjects;
+                return _superObjects;
             }
         }
 
@@ -226,12 +226,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         /// </returns>
         public virtual ISdmxObjects GetStructureObjects(bool includeCrossReferences)
         {
-            if (includeCrossReferences && this._crossReferencedObjects != null)
+            if (includeCrossReferences && _crossReferencedObjects != null)
             {
-                return this._allSdmxObjects;
+                return _allSdmxObjects;
             }
 
-            return this._sdmxObjects;
+            return _sdmxObjects;
         }
 
         /// <summary>
@@ -257,14 +257,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
             for (int i = 0; i < query.Length; i++)
             {
                 IStructureReference currentQuery = query[i];
-                ISet<IMaintainableObject> maintainableForStructure = this._sdmxObjects.GetMaintainables(currentQuery.MaintainableStructureEnumType.EnumType);
+                ISet<IMaintainableObject> maintainableForStructure = _sdmxObjects.GetMaintainables(currentQuery.MaintainableStructureEnumType.EnumType);
                 ISet<IMaintainableObject> maintainableMatches = MaintainableUtil<IMaintainableObject>.FindMatches(maintainableForStructure, currentQuery);
                 maintainablesSubset.AddAll(maintainableMatches);
 
                 /* foreach */
                 foreach (IMaintainableObject currentMatch in maintainableMatches)
                 {
-                    ISet<IIdentifiableObject> identifiables = (this._crossReferencedObjects == null) ? (new HashSet<IIdentifiableObject>()) : this._crossReferencedObjects.GetOrDefault(currentMatch);
+                    ISet<IIdentifiableObject> identifiables = (_crossReferencedObjects == null) ? (new HashSet<IIdentifiableObject>()) : _crossReferencedObjects.GetOrDefault(currentMatch);
                     if (identifiables != null)
                     {
                         crossReferencedSubset.Add(currentMatch, identifiables);
@@ -272,7 +272,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
                 }
             }
 
-            ISdmxObjects beansSubset = new SdmxObjectsImpl(this._sdmxObjects.Header, maintainablesSubset);
+            ISdmxObjects beansSubset = new SdmxObjectsImpl(_sdmxObjects.Header, maintainablesSubset);
             return new StructureWorkspace(beansSubset, crossReferencedSubset);
         }
 
@@ -290,19 +290,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
                 throw new ArgumentNullException("workspace");
             }
 
-            this._allSdmxObjects = new SdmxObjectsImpl(this._allSdmxObjects, workspace.GetStructureObjects(true));
-            this._sdmxObjects = new SdmxObjectsImpl(this._sdmxObjects, workspace.GetStructureObjects(false));
-            this._superObjects = null;
+            _allSdmxObjects = new SdmxObjectsImpl(_allSdmxObjects, workspace.GetStructureObjects(true));
+            _sdmxObjects = new SdmxObjectsImpl(_sdmxObjects, workspace.GetStructureObjects(false));
+            _superObjects = null;
             IDictionary<IIdentifiableObject, ISet<IIdentifiableObject>> localCrossReferencedBeans = workspace.CrossReferences;
             if (localCrossReferencedBeans != null)
             {
                 foreach (var currentKey in localCrossReferencedBeans)
                 {
                     ISet<IIdentifiableObject> currentSet;
-                    if (!this._crossReferencedObjects.TryGetValue(currentKey.Key, out currentSet))
+                    if (!_crossReferencedObjects.TryGetValue(currentKey.Key, out currentSet))
                     {
                         currentSet = new HashSet<IIdentifiableObject>();
-                        this._crossReferencedObjects.Add(currentKey.Key, currentSet);
+                        _crossReferencedObjects.Add(currentKey.Key, currentSet);
                     }
 
                     currentSet.AddAll(currentKey.Value);
@@ -358,11 +358,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
             StructureOutputFormat output = StructureOutputFormat.GetFromEnum(outputFormat);
             if (includeCrossReferences)
             {
-                this._structureWritingManager.WriteStructures(this._allSdmxObjects, new SdmxStructureFormat(output), outputStream);
+                _structureWritingManager.WriteStructures(_allSdmxObjects, new SdmxStructureFormat(output), outputStream);
             }
             else
             {
-                this._structureWritingManager.WriteStructures(this._sdmxObjects, new SdmxStructureFormat(output), outputStream);
+                _structureWritingManager.WriteStructures(_sdmxObjects, new SdmxStructureFormat(output), outputStream);
             }
         }
 
@@ -371,22 +371,22 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         /// </summary>
         private void Init()
         {
-            if (this._retrieveCrossRefefences)
+            if (_retrieveCrossRefefences)
             {
                 ICrossReferenceResolverEngine crossRefResolver = new CrossReferenceResolverEngineCore();
-                this._crossReferencedObjects = crossRefResolver.ResolveReferences(this._sdmxObjects, this._retrieveAgencies, this._resolutionDepth, this._retrievalManager);
+                _crossReferencedObjects = crossRefResolver.ResolveReferences(_sdmxObjects, _retrieveAgencies, _resolutionDepth, _retrievalManager);
             }
 
-            this._allSdmxObjects = new SdmxObjectsImpl(this._sdmxObjects);
-            if (this._crossReferencedObjects != null)
+            _allSdmxObjects = new SdmxObjectsImpl(_sdmxObjects);
+            if (_crossReferencedObjects != null)
             {
                 /* foreach */
-                foreach (ISet<IIdentifiableObject> currentBeanSet in this._crossReferencedObjects.Values)
+                foreach (ISet<IIdentifiableObject> currentBeanSet in _crossReferencedObjects.Values)
                 {
                     /* foreach */
                     foreach (IIdentifiableObject currentBean in currentBeanSet)
                     {
-                        this._allSdmxObjects.AddIdentifiable(currentBean);
+                        _allSdmxObjects.AddIdentifiable(currentBean);
                     }
                 }
             }

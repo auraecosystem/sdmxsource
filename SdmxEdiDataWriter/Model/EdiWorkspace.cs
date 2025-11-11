@@ -109,16 +109,16 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
                 throw new ArgumentNullException("ediParseEngine");
             }
 
-            this._ediMetadata = ediParseEngine.ParseEDIMessage(ediDocument);
+            _ediMetadata = ediParseEngine.ParseEDIMessage(ediDocument);
             using (IFileReader fr = new FileReaderImpl(ediDocument, EdiConstants.EndOfLineRegEx, EdiConstants.CharsetEncoding))
             {
-                foreach (var documentPosition in this._ediMetadata.DocumentIndex)
+                foreach (var documentPosition in _ediMetadata.DocumentIndex)
                 {
                     int start = documentPosition.StartLine;
-                    this._writeableDataLocation = writeableDataLocationFactory.GetTemporaryWriteableDataLocation();
+                    _writeableDataLocation = writeableDataLocationFactory.GetTemporaryWriteableDataLocation();
                     using (
                         TextWriter osw = new StreamWriter(
-                            this._writeableDataLocation.OutputStream, 
+                            _writeableDataLocation.OutputStream, 
                             EdiConstants.CharsetEncoding))
                     {
                         while (fr.MoveNext())
@@ -147,11 +147,11 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
                     if (documentPosition.IsData)
                     {
                         IEdiDataDocument dataDocument = new EdiDataDocument(
-                            this._writeableDataLocation, 
+                            _writeableDataLocation, 
                             documentPosition, 
-                            this._ediMetadata);
-                        this._dataDocuments.Add(dataDocument);
-                        this._keyFamilyReferences.Add(
+                            _ediMetadata);
+                        _dataDocuments.Add(dataDocument);
+                        _keyFamilyReferences.Add(
                             dataDocument.DataReader.DataSetHeaderObject.DataStructureReference.StructureReference
                                 .MaintainableReference);
                     }
@@ -159,12 +159,12 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
                     {
                         ////IEdiStructureDocument doc = new EDIStructureDocumentImpl(wdl, documentPosition, this._ediMetadata);
                         ////this._beans.Add(doc.SdmxObjects);
-                        this._writeableDataLocation.Close();
+                        _writeableDataLocation.Close();
                     }
                 }
             }
 
-            this.CreateHeader();
+            CreateHeader();
         }
 
         /// <summary>
@@ -178,7 +178,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
             get
             {
                 IList<IDatasetHeader> returnList = new List<IDatasetHeader>();
-                foreach (var currentReader in this._dataDocuments)
+                foreach (var currentReader in _dataDocuments)
                 {
                     IEdiDataReader reader = currentReader.DataReader;
                     IDatasetHeader header = reader.DataSetHeaderObject;
@@ -199,7 +199,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
         {
             get
             {
-                return this._dataDocuments.Count > 0;
+                return _dataDocuments.Count > 0;
             }
         }
 
@@ -213,7 +213,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
         {
             get
             {
-                return this._beans.Count > 0;
+                return _beans.Count > 0;
             }
         }
 
@@ -227,7 +227,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
         {
             get
             {
-                return this._headerBean;
+                return _headerBean;
             }
         }
 
@@ -242,18 +242,18 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
         {
             get
             {
-                if (!this.HasStructures)
+                if (!HasStructures)
                 {
                     throw new SdmxNoResultsException("There are no structures within this Edi file.");
                 }
 
-                if (this._beans.Count == 1)
+                if (_beans.Count == 1)
                 {
-                    return this._beans[0];
+                    return _beans[0];
                 }
 
-                ISdmxObjects returnBeans = new SdmxObjectsImpl(this._headerBean);
-                foreach (var currentBeans in this._beans)
+                ISdmxObjects returnBeans = new SdmxObjectsImpl(_headerBean);
+                foreach (var currentBeans in _beans)
                 {
                     returnBeans.Merge(currentBeans);
                 }
@@ -272,7 +272,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
         {
             get
             {
-                return new List<ISdmxObjects>(this._beans);
+                return new List<ISdmxObjects>(_beans);
             }
         }
 
@@ -281,7 +281,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
         /// </summary>
         public void Dispose()
         {
-            this.Dispose(true);
+            Dispose(true);
             GC.SuppressFinalize(this);
         }
 
@@ -297,12 +297,12 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
         public IDataReaderEngine GetDataReader(ISdmxObjectRetrievalManager retrievalManager)
         {
             IList<IEdiDataReader> engines = new List<IEdiDataReader>();
-            foreach (var dataDocument in this._dataDocuments)
+            foreach (var dataDocument in _dataDocuments)
             {
                 engines.Add(dataDocument.DataReader);
             }
 
-            return new EdiDataReaderEngine(this._headerBean, retrievalManager, engines);
+            return new EdiDataReaderEngine(_headerBean, retrievalManager, engines);
         }
 
         /// <summary>
@@ -325,7 +325,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
                 throw new ArgumentNullException("keyFamily");
             }
 
-            if (!this.HasData)
+            if (!HasData)
             {
                 throw new ArgumentException("Attempting to read data from an Edi file that does not contain data");
             }
@@ -333,13 +333,13 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
             var keyFamilyRef = keyFamily.AsReference.MaintainableReference;
 
             // EDI has not versions so we should not check against a version.
-            if (!this._keyFamilyReferences.Any(o => EDIUtil.CheckEqualsWithNoVersion(o, keyFamilyRef)))
+            if (!_keyFamilyReferences.Any(o => EDIUtil.CheckEqualsWithNoVersion(o, keyFamilyRef)))
             {
                 return null;
             }
 
             IList<IEdiDataReader> engines = new List<IEdiDataReader>();
-            foreach (var dataDocument in this._dataDocuments)
+            foreach (var dataDocument in _dataDocuments)
             {
                 if (
                     EDIUtil.CheckEqualsWithNoVersion(
@@ -350,7 +350,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
                 }
             }
 
-            return new EdiDataReaderEngine(this._headerBean, dataflow, keyFamily, engines);
+            return new EdiDataReaderEngine(_headerBean, dataflow, keyFamily, engines);
         }
 
         /// <summary>
@@ -364,9 +364,9 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
         {
             if (managed)
             {
-                if (this._writeableDataLocation != null)
+                if (_writeableDataLocation != null)
                 {
-                    this._writeableDataLocation.Close();
+                    _writeableDataLocation.Close();
                 }
             }
         }
@@ -394,7 +394,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
             IList<IParty> receiver = new List<IParty>();
             IParty sender = null;
             ISet<string> allreceivers = new HashSet<string>();
-            foreach (var currentReader in this._dataDocuments)
+            foreach (var currentReader in _dataDocuments)
             {
                 IEdiDataReader reader = currentReader.DataReader;
                 IDatasetHeader header = reader.DataSetHeaderObject;
@@ -411,14 +411,14 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
             }
 
             // Possible BUG in SdmxSource.Java v1.1.4 variable structure is not used.
-            this._headerBean = new HeaderImpl(
-                this._ediMetadata.InterchangeReference, 
-                this._ediMetadata.DateOfPreparation, 
-                this._ediMetadata.ReportingBegin, 
-                this._ediMetadata.ReportingEnd, 
+            _headerBean = new HeaderImpl(
+                _ediMetadata.InterchangeReference, 
+                _ediMetadata.DateOfPreparation, 
+                _ediMetadata.ReportingBegin, 
+                _ediMetadata.ReportingEnd, 
                 receiver, 
                 sender, 
-                this._ediMetadata.IsTest);
+                _ediMetadata.IsTest);
         }
     }
 }

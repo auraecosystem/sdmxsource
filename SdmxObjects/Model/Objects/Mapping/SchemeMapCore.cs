@@ -71,12 +71,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             if (itemMutableObject.SourceRef != null)
             {
-                this._sourceRef = new CrossReferenceImpl(this, itemMutableObject.SourceRef);
+                _sourceRef = new CrossReferenceImpl(this, itemMutableObject.SourceRef);
             }
 
             if (itemMutableObject.TargetRef != null)
             {
-                this._targetRef = new CrossReferenceImpl(this, itemMutableObject.TargetRef);
+                _targetRef = new CrossReferenceImpl(this, itemMutableObject.TargetRef);
             }
         }
 
@@ -157,12 +157,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             get
             {
-                return this._sourceRef;
+                return _sourceRef;
             }
 
             set
             {
-                this._sourceRef = value;
+                _sourceRef = value;
             }
         }
 
@@ -173,12 +173,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             get
             {
-                return this._targetRef;
+                return _targetRef;
             }
 
             set
             {
-                this._targetRef = value;
+                _targetRef = value;
             }
         }
 
@@ -199,20 +199,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var that = (ISchemeMapObject)sdmxObject;
-                if (ObjectUtil.Equivalent(this._sourceRef, that.SourceRef))
+                if (ObjectUtil.Equivalent(_sourceRef, that.SourceRef))
                 {
                     return false;
                 }
 
-                if (ObjectUtil.Equivalent(this._targetRef, that.TargetRef))
+                if (ObjectUtil.Equivalent(_targetRef, that.TargetRef))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsNameable(that, includeFinalProperties);
+                return DeepEqualsNameable(that, includeFinalProperties);
             }
 
             return false;

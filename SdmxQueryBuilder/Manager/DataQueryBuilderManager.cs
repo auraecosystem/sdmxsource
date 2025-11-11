@@ -51,7 +51,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
         /// <param name="dataQueryFactory">The data query factory</param>
         public DataQueryBuilderManager(IToolIndicator toolIndicator, params IDataQueryFactory[] dataQueryFactory)
         {
-            this._dataDataQueryFactory = ObjectUtil.ValidArray(dataQueryFactory)
+            _dataDataQueryFactory = ObjectUtil.ValidArray(dataQueryFactory)
                                              ? dataQueryFactory
                                              : new IDataQueryFactory[] { new DataQueryFactory(toolIndicator) };
         }
@@ -62,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
         /// <param name="dataQueryFactory">The data query factory</param>
         public DataQueryBuilderManager(params IDataQueryFactory[] dataQueryFactory)
         {
-            this._dataDataQueryFactory = ObjectUtil.ValidArray(dataQueryFactory)
+            _dataDataQueryFactory = ObjectUtil.ValidArray(dataQueryFactory)
                                              ? dataQueryFactory
                                              : new IDataQueryFactory[] { new DataQueryFactory() };
         }
@@ -84,7 +84,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
         /// </returns>
         public T BuildDataQuery<T>(IDataQuery dataQuery, IDataQueryFormat<T> dataQueryFormat)
         {
-            foreach (var dataQueryFactory in this._dataDataQueryFactory)
+            foreach (var dataQueryFactory in _dataDataQueryFactory)
             {
                 var builder = dataQueryFactory.GetDataQueryBuilder(dataQueryFormat);
                 if (builder != null)

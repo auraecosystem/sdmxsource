@@ -54,12 +54,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Process
             IList<IProcessStepSuperObject> processSteps)
             : base(processStep)
         {
-            this.BuiltFrom = processStep;
-            this.Input = inputs;
-            this.Output = outputs;
-            this.Computation = computation;
-            this.Transitions = transitions;
-            this.ProcessSteps = processSteps;
+            BuiltFrom = processStep;
+            Input = inputs;
+            Output = outputs;
+            Computation = computation;
+            Transitions = transitions;
+            ProcessSteps = processSteps;
         }
 
         /// <summary>
@@ -78,11 +78,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Process
             get
             {
                 var returnSet = base.CompositeObjects;
-                returnSet.Add(this.BuiltFrom.MaintainableParent);
+                returnSet.Add(BuiltFrom.MaintainableParent);
 
-                this.AddToSet(returnSet, this.Input.ToList());
-                this.AddToSet(returnSet, this.Output.ToList());
-                this.AddToSet(returnSet, this.ProcessSteps.ToList());
+                AddToSet(returnSet, Input.ToList());
+                AddToSet(returnSet, Output.ToList());
+                AddToSet(returnSet, ProcessSteps.ToList());
                 return returnSet;
             }
         }

@@ -46,9 +46,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         {
             var builtObj = new TimeDimensionType();
 
-            if (this.HasAnnotations(buildFrom))
+            if (HasAnnotations(buildFrom))
             {
-                builtObj.Annotations = this.GetAnnotationsType(buildFrom);
+                builtObj.Annotations = GetAnnotationsType(buildFrom);
             }
 
             if (buildFrom.HasCodedRepresentation())
@@ -104,7 +104,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 if (buildFrom.Representation != null && buildFrom.Representation.TextFormat != null)
                 {
                     var textFormatType = new TextFormatType();
-                    this.PopulateTextFormatType(textFormatType, buildFrom.Representation.TextFormat);
+                    PopulateTextFormatType(textFormatType, buildFrom.Representation.TextFormat);
                     builtObj.TextFormat = textFormatType;
                 }
             }

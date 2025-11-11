@@ -64,10 +64,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         public InputOutputMutableCore(IInputOutputObject inputOutputObject)
             : base(inputOutputObject)
         {
-            this._localId = inputOutputObject.LocalId;
+            _localId = inputOutputObject.LocalId;
             if (inputOutputObject.StructureReference != null)
             {
-                this._structureReference = inputOutputObject.StructureReference.CreateMutableInstance();
+                _structureReference = inputOutputObject.StructureReference.CreateMutableInstance();
             }
         }
 
@@ -78,12 +78,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         {
             get
             {
-                return this._localId;
+                return _localId;
             }
 
             set
             {
-                this._localId = value;
+                _localId = value;
             }
         }
 
@@ -94,12 +94,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         {
             get
             {
-                return this._structureReference;
+                return _structureReference;
             }
 
             set
             {
-                this._structureReference = value;
+                _structureReference = value;
             }
         }
     }

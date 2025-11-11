@@ -79,10 +79,10 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
                 throw new ArgumentNullException("map");
             }
 
-            this._map = map;
+            _map = map;
 
-            this._dimensionValues = new string[map.Count];
-            this.Observation = new GesmesObservation();
+            _dimensionValues = new string[map.Count];
+            Observation = new GesmesObservation();
         }
 
         /// <summary>
@@ -92,7 +92,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         {
             get
             {
-                return this._dimensionValues;
+                return _dimensionValues;
             }
         }
 
@@ -103,7 +103,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         {
             get
             {
-                return this._dimensionValues.Length > 0 ? this._dimensionValues[0] : null;
+                return _dimensionValues.Length > 0 ? _dimensionValues[0] : null;
             }
         }
 
@@ -134,9 +134,9 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         public void AddDimensionValue(string dimension, string value)
         {
             int pos;
-            if (this._map.TryGetValue(dimension, out pos))
+            if (_map.TryGetValue(dimension, out pos))
             {
-                this._dimensionValues[pos] = value;
+                _dimensionValues[pos] = value;
             }
         }
 
@@ -145,16 +145,16 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         /// </summary>
         public void Clear()
         {
-            for (int i = 0; i < this._dimensionValues.Length; i++)
+            for (int i = 0; i < _dimensionValues.Length; i++)
             {
-                this._dimensionValues[i] = null;
+                _dimensionValues[i] = null;
             }
 
-            this.TimeFormat = null;
-            this.TimeFormatRange = null;
-            this._arrKeys.Length = 0;
-            this.ClearObservation();
-            this._observations.Clear();
+            TimeFormat = null;
+            TimeFormatRange = null;
+            _arrKeys.Length = 0;
+            ClearObservation();
+            _observations.Clear();
         }
 
         /// <summary>
@@ -162,7 +162,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         /// </summary>
         public void ClearObservation()
         {
-            this.Observation = new GesmesObservation();
+            Observation = new GesmesObservation();
         }
 
         /// <summary>
@@ -170,8 +170,8 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         /// </summary>
         public void PushObservation()
         {
-            this._observations.Add(this.Observation);
-            this.ClearObservation();
+            _observations.Add(Observation);
+            ClearObservation();
         }
 
         /// <summary>
@@ -182,11 +182,11 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         /// </param>
         public void StreamToGesmes(TextWriter gesmesWriter)
         {
-            this.WriteArrKeys(gesmesWriter);
-            gesmesWriter.Write(this.Observation.TimePeriod);
+            WriteArrKeys(gesmesWriter);
+            gesmesWriter.Write(Observation.TimePeriod);
             gesmesWriter.Write(_separatorColon);
-            gesmesWriter.Write(this.TimeFormat);
-            this.Observation.StreamToGesmes(gesmesWriter, _separatorColon);
+            gesmesWriter.Write(TimeFormat);
+            Observation.StreamToGesmes(gesmesWriter, _separatorColon);
             gesmesWriter.WriteLine(EdiConstants.EndTag);
         }
 
@@ -201,33 +201,33 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         /// </param>
         public void StreamToGesmesTimeRange(TextWriter gesmesWriter, GesmesPeriod gesmes)
         {
-            if (this._observations.Count == 0)
+            if (_observations.Count == 0)
             {
                 throw new InvalidOperationException(
                     " PushObservation must be used to add observations to ToTimeRangeArray");
             }
 
-            this.WriteArrKeys(gesmesWriter);
-            this._observations.Sort(
+            WriteArrKeys(gesmesWriter);
+            _observations.Sort(
                 (observation, observation1) => observation.TimePeriodValue.CompareTo(observation1.TimePeriodValue));
 
-            string minTimePeriod = this._observations[0].TimePeriod;
-            string maxTimePeriod = this._observations[this._observations.Count - 1].TimePeriod;
+            string minTimePeriod = _observations[0].TimePeriod;
+            string maxTimePeriod = _observations[_observations.Count - 1].TimePeriod;
 
             gesmesWriter.Write(minTimePeriod);
             gesmesWriter.Write(maxTimePeriod);
 
             gesmesWriter.Write(_separatorColon);
 
-            gesmesWriter.Write(this.TimeFormatRange);
+            gesmesWriter.Write(TimeFormatRange);
 
             string plusSeparator = EdiConstants.Plus.ToString(CultureInfo.InvariantCulture);
             string prefixSeparator = EdiConstants.Colon.ToString(CultureInfo.InvariantCulture);
-            int lastperiod = this._observations[0].TimePeriodValue;
+            int lastperiod = _observations[0].TimePeriodValue;
 
-            for (int i = 0; i < this._observations.Count; i++)
+            for (int i = 0; i < _observations.Count; i++)
             {
-                GesmesObservation observation = this._observations[i];
+                GesmesObservation observation = _observations[i];
                 int diff = gesmes.Diff(observation.TimePeriodValue, lastperiod);
                 if (diff > 1)
                 {
@@ -250,15 +250,15 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         /// </param>
         private void WriteArrKeys(TextWriter gesmesWriter)
         {
-            if (this._arrKeys.Length == 0)
+            if (_arrKeys.Length == 0)
             {
-                GesmesHelper.StartSegment(this._arrKeys, EdiConstants.ArrTag)
+                GesmesHelper.StartSegment(_arrKeys, EdiConstants.ArrTag)
                     .Append(EdiConstants.Plus)
-                    .Append(string.Join(_separatorColon, this._dimensionValues));
-                this._arrKeys.Append(_separatorColon);
+                    .Append(string.Join(_separatorColon, _dimensionValues));
+                _arrKeys.Append(_separatorColon);
             }
 
-            gesmesWriter.Write(this._arrKeys);
+            gesmesWriter.Write(_arrKeys);
         }
     }
 }

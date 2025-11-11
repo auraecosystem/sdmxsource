@@ -77,16 +77,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme
         {
             if (objTarget.CoreRepresentation != null)
             {
-                this._coreRepresentation = new RepresentationMutableCore(objTarget.CoreRepresentation);
+                _coreRepresentation = new RepresentationMutableCore(objTarget.CoreRepresentation);
             }
 
             if (objTarget.IsoConceptReference != null)
             {
-                this._isoConceptReference = objTarget.IsoConceptReference.CreateMutableInstance();
+                _isoConceptReference = objTarget.IsoConceptReference.CreateMutableInstance();
             }
 
-            this._parent = objTarget.ParentConcept;
-            this._parentAgency = objTarget.ParentAgency;
+            _parent = objTarget.ParentConcept;
+            _parentAgency = objTarget.ParentAgency;
         }
 
         /// <summary>
@@ -96,12 +96,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme
         {
             get
             {
-                return this._coreRepresentation;
+                return _coreRepresentation;
             }
 
             set
             {
-                this._coreRepresentation = value;
+                _coreRepresentation = value;
             }
         }
 
@@ -112,12 +112,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme
         {
             get
             {
-                return this._isoConceptReference;
+                return _isoConceptReference;
             }
 
             set
             {
-                this._isoConceptReference = value;
+                _isoConceptReference = value;
             }
         }
 
@@ -128,12 +128,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme
         {
             get
             {
-                return this._parentAgency;
+                return _parentAgency;
             }
 
             set
             {
-                this._parentAgency = value;
+                _parentAgency = value;
             }
         }
 
@@ -144,12 +144,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme
         {
             get
             {
-                return this._parent;
+                return _parent;
             }
 
             set
             {
-                this._parent = value;
+                _parent = value;
             }
         }
 

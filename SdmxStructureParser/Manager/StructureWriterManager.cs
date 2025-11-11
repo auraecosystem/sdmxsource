@@ -66,11 +66,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         {
             if (!ObjectUtil.ValidCollection<IStructureWriterFactory>(structureWriterFactory))
             {
-                this._structureWriterFactory = new List<IStructureWriterFactory> { new SdmxStructureWriterFactory() };
+                _structureWriterFactory = new List<IStructureWriterFactory> { new SdmxStructureWriterFactory() };
             }
             else
             {
-                this._structureWriterFactory = new List<IStructureWriterFactory>(structureWriterFactory);
+                _structureWriterFactory = new List<IStructureWriterFactory>(structureWriterFactory);
             }
         }
 
@@ -97,7 +97,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             Stream outputStream)
         {
             _log.DebugFormat("Write Structure '{0}' as {1}", sdmxObject, outputFormat);
-            using (var structureWritingEngine = this.GetStructureWritingEngine(outputFormat, outputStream))
+            using (var structureWritingEngine = GetStructureWritingEngine(outputFormat, outputStream))
             {
                 structureWritingEngine.WriteStructure(sdmxObject);
             }
@@ -123,7 +123,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         {
             _log.DebugFormat("Write Structures as {0}", outputFormat);
             StructureSdmxStandardUtil.UpdateAnnotationsForIncompatibleArtefacts(outputFormat, sdmxObjects);
-            this.GetStructureWritingEngine(outputFormat, outputStream).WriteStructures(sdmxObjects);
+            GetStructureWritingEngine(outputFormat, outputStream).WriteStructures(sdmxObjects);
         }
 
         /// <summary>
@@ -140,7 +140,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// </returns>
         private IStructureWriterEngine GetStructureWritingEngine(IStructureFormat outputFormat, Stream outputStream)
         {
-            foreach (var structureWriterFactory in this._structureWriterFactory)
+            foreach (var structureWriterFactory in _structureWriterFactory)
             {
                 IStructureWriterEngine engine = structureWriterFactory.GetStructureWriterEngine(
                     outputFormat, 

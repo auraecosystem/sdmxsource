@@ -145,7 +145,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private StructureQueryDetail(StructureQueryDetailEnumType enumType, string name)
             : base(enumType)
         {
-            this._value = name;
+            _value = name;
         }
 
         /// <summary>
@@ -166,7 +166,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._value;
+                return _value;
             }
         }
 
@@ -256,7 +256,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <returns> The <see cref="string" /> . </returns>
         public override string ToString()
         {
-            return this.Value;
+            return Value;
         }
     }
 }

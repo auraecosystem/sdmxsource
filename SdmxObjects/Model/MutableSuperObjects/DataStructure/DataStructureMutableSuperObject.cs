@@ -45,34 +45,34 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.DataStructur
         {
             if (keyFamily.Dimensions != null)
             {
-                this.Dimensions = new List<IDimensionMutableSuperObject>();
+                Dimensions = new List<IDimensionMutableSuperObject>();
                 foreach (var dimensionSuperObject in keyFamily.Dimensions)
                 {
-                    this.Dimensions.Add(new DimensionMutableSuperObject(dimensionSuperObject));
+                    Dimensions.Add(new DimensionMutableSuperObject(dimensionSuperObject));
                 }
             }
 
             if (keyFamily.Attributes != null)
             {
-                this.Attributes = new List<IAttributeMutableSuperObject>();
+                Attributes = new List<IAttributeMutableSuperObject>();
                 foreach (var attributeSuperObject in keyFamily.Attributes)
                 {
-                    this.Attributes.Add(new AttributeMutableSuperObject(attributeSuperObject));
+                    Attributes.Add(new AttributeMutableSuperObject(attributeSuperObject));
                 }
             }
 
             if (keyFamily.Groups != null)
             {
-                this.Groups = new List<IGroupMutableSuperObject>();
+                Groups = new List<IGroupMutableSuperObject>();
                 foreach (var group in keyFamily.Groups)
                 {
-                    this.Groups.Add(new GroupMutableSuperObject(group));
+                    Groups.Add(new GroupMutableSuperObject(group));
                 }
             }
 
             if (keyFamily.Measures != null)
             {
-                this._measures.AddRange(keyFamily.Measures.Select(m => new MeasureMutableSuperObject(m)));
+                _measures.AddRange(keyFamily.Measures.Select(m => new MeasureMutableSuperObject(m)));
             }
         }
 

@@ -47,7 +47,7 @@ namespace SdmxStructureParserTests
             var file = new FileInfo(response);
             using (var dataLocation = new FileReadableDataLocation(file))
             {
-                var responses = this._submitRegistrationResponseBuilder.Build(dataLocation);
+                var responses = _submitRegistrationResponseBuilder.Build(dataLocation);
                 var ri = responses.First();
                 Assert.That(ri.Registration.Id, Is.EqualTo(expectedId));
 

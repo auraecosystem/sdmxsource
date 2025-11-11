@@ -66,7 +66,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             switch (schemaVersion)
             {
                 case SdmxSchemaEnumType.VersionTwoPointOne:
-                    return this._v21Builder.BuildErrorResponse(subscription, th);
+                    return _v21Builder.BuildErrorResponse(subscription, th);
                 default:
                     throw new SdmxNotImplementedException(
                         ExceptionCode.Unsupported, 
@@ -93,7 +93,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             switch (schemaVersion)
             {
                 case SdmxSchemaEnumType.VersionTwoPointOne:
-                    return this._v21Builder.BuildSuccessResponse(notifications);
+                    return _v21Builder.BuildSuccessResponse(notifications);
                 default:
                     throw new SdmxNotImplementedException(
                         ExceptionCode.Unsupported, 

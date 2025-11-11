@@ -56,11 +56,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             IMaintainableObject maintainable, 
             IList<ICrossReferencingTree> referencingObjects)
         {
-            this._referencingObjects = new List<ICrossReferencingTree>();
-            this._maintainableObject = maintainable;
+            _referencingObjects = new List<ICrossReferencingTree>();
+            _maintainableObject = maintainable;
             if (referencingObjects != null)
             {
-                this._referencingObjects = referencingObjects;
+                _referencingObjects = referencingObjects;
             }
         }
 
@@ -71,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._maintainableObject;
+                return _maintainableObject;
             }
         }
 
@@ -82,7 +82,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return new List<ICrossReferencingTree>(this._referencingObjects);
+                return new List<ICrossReferencingTree>(_referencingObjects);
             }
         }
     }

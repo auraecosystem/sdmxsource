@@ -65,7 +65,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         public CodeMutableCore(ICode objTarget)
             : base(objTarget)
         {
-            this._parentCode = objTarget.ParentCode;
+            _parentCode = objTarget.ParentCode;
         }      
 
         /// <summary>
@@ -80,10 +80,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         public CodeMutableCore(ISdmxReader reader)
             : base(_codeType)
         {
-            this.BuildIdentifiableAttributes(reader);
+            BuildIdentifiableAttributes(reader);
 
             reader.MoveNextElement();
-            while (this.ProcessReader(reader))
+            while (ProcessReader(reader))
             {
                 reader.MoveNextElement();
             }
@@ -96,12 +96,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         {
             get
             {
-                return this._parentCode;
+                return _parentCode;
             }
 
             set
             {
-                this._parentCode = value;
+                _parentCode = value;
             }
         }
 
@@ -119,7 +119,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         /// </exception>
         private bool ProcessReader(ISdmxReader reader)
         {
-            if (this.ProcessReaderNameable(reader))
+            if (ProcessReaderNameable(reader))
             {
                 return true;
             }
@@ -132,7 +132,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
                     throw new SdmxSemmanticException("Expected 'Ref' as a child node of Parent");
                 }
 
-                this._parentCode = reader.GetAttributeValue("id", true);
+                _parentCode = reader.GetAttributeValue("id", true);
                 return true;
             }
 

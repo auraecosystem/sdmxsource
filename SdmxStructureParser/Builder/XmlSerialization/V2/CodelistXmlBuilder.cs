@@ -56,7 +56,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 throw new ArgumentNullException("builderFactory");
             }
 
-            this._codeXmlBuilder = builderFactory.GetBuilder<CodeType, ICode>();
+            _codeXmlBuilder = builderFactory.GetBuilder<CodeType, ICode>();
         }
 
         /// <summary>
@@ -65,7 +65,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <param name="codeXmlBuilder">The code XML builder.</param>
         public CodelistXmlBuilder(IBuilder<CodeType, ICode> codeXmlBuilder)
         {
-            this._codeXmlBuilder = codeXmlBuilder;
+            _codeXmlBuilder = codeXmlBuilder;
         }
 
         /// <summary>
@@ -135,18 +135,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             IList<ITextTypeWrapper> names = buildFrom.Names;
             if (ObjectUtil.ValidCollection(names))
             {
-                builtObj.Name = this.GetTextType(names);
+                builtObj.Name = GetTextType(names);
             }
 
             IList<ITextTypeWrapper> descriptions = buildFrom.Descriptions;
             if (ObjectUtil.ValidCollection(descriptions))
             {
-                builtObj.Description = this.GetTextType(descriptions);
+                builtObj.Description = GetTextType(descriptions);
             }
 
-            if (this.HasAnnotations(buildFrom))
+            if (HasAnnotations(buildFrom))
             {
-                builtObj.Annotations = this.GetAnnotationsType(buildFrom);
+                builtObj.Annotations = GetAnnotationsType(buildFrom);
             }
 
             if (buildFrom.IsExternalReference.IsSet())
@@ -161,7 +161,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 
             foreach (ICode code in buildFrom.Items)
             {
-                builtObj.Code.Add(this._codeXmlBuilder.Build(code));
+                builtObj.Code.Add(_codeXmlBuilder.Build(code));
             }
 
             ////int i = 0;

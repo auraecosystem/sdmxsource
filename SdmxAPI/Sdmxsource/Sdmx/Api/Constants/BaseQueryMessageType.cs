@@ -111,7 +111,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private BaseQueryMessageType(BaseQueryMessageEnumType enumType, string queryType)
             : base(enumType)
         {
-            this._queryType = queryType;
+            _queryType = queryType;
         }
 
         /// <summary>
@@ -136,7 +136,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._queryType;
+                return _queryType;
             }
         }
 

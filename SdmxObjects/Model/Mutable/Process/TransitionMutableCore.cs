@@ -59,7 +59,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         public TransitionMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Transition))
         {
-            this._conditions = new List<ITextTypeWrapperMutableObject>();
+            _conditions = new List<ITextTypeWrapperMutableObject>();
         }
 
         /// <summary>
@@ -71,17 +71,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         public TransitionMutableCore(ITransition transitionType)
             : base(transitionType)
         {
-            this._conditions = new List<ITextTypeWrapperMutableObject>();
-            this._targetStep = transitionType.TargetStep.Id;
+            _conditions = new List<ITextTypeWrapperMutableObject>();
+            _targetStep = transitionType.TargetStep.Id;
             if (transitionType.Condition != null)
             {
                 foreach (ITextTypeWrapper textTypeWrapper in transitionType.Condition)
                 {
-                    this._conditions.Add(new TextTypeWrapperMutableCore(textTypeWrapper));
+                    _conditions.Add(new TextTypeWrapperMutableCore(textTypeWrapper));
                 }
             }
 
-            this._localId = transitionType.LocalId;
+            _localId = transitionType.LocalId;
         }
 
         /// <summary>
@@ -91,7 +91,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         {
             get
             {
-                return this._conditions;
+                return _conditions;
             }
         }
 
@@ -102,12 +102,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         {
             get
             {
-                return this._localId;
+                return _localId;
             }
 
             set
             {
-                this._localId = value;
+                _localId = value;
             }
         }
 
@@ -118,12 +118,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         {
             get
             {
-                return this._targetStep;
+                return _targetStep;
             }
 
             set
             {
-                this._targetStep = value;
+                _targetStep = value;
             }
         }
     }

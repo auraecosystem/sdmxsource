@@ -55,8 +55,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         public CrossSectionalMeasureMutableCore(ICrossSectionalMeasure objTarget)
             : base(objTarget)
         {
-            this._measureDimension = objTarget.MeasureDimension;
-            this._code = objTarget.Code;
+            _measureDimension = objTarget.MeasureDimension;
+            _code = objTarget.Code;
         }
 
         /// <summary>
@@ -74,12 +74,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                return this._code;
+                return _code;
             }
 
             set
             {
-                this._code = value;
+                _code = value;
             }
         }
 
@@ -90,12 +90,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                return this._measureDimension;
+                return _measureDimension;
             }
 
             set
             {
-                this._measureDimension = value;
+                _measureDimension = value;
             }
         }
     }

@@ -83,34 +83,34 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             {
                 if (itemMutableObject.CategoryReference != null)
                 {
-                    this._categoryReference = new CrossReferenceImpl(this, itemMutableObject.CategoryReference);
+                    _categoryReference = new CrossReferenceImpl(this, itemMutableObject.CategoryReference);
                 }
 
                 if (itemMutableObject.StructureReference != null)
                 {
-                    this._structureReference = new CrossReferenceImpl(this, itemMutableObject.StructureReference);
+                    _structureReference = new CrossReferenceImpl(this, itemMutableObject.StructureReference);
                 }
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException ex1)
             {
-                throw new SdmxSemmanticException(ex1, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex1, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th1)
             {
-                throw new SdmxException(th1, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th1, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
         }
 
@@ -127,8 +127,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         public CategorisationObjectCore(CategorisationType cs)
             : base(cs, _sdmxStructure)
         {
-            this._structureReference = RefUtil.CreateReference(this, cs.Source);
-            this._categoryReference = RefUtil.CreateReference(this, cs.Target);
+            _structureReference = RefUtil.CreateReference(this, cs.Source);
+            _categoryReference = RefUtil.CreateReference(this, cs.Target);
         }
 
         /// <summary>
@@ -169,14 +169,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
 
             try
             {
-                this.AddNames(category.Names);
+                AddNames(category.Names);
                 if (mdf.URN != null)
                 {
-                    this._structureReference = new CrossReferenceImpl(this, mdf.URN);
+                    _structureReference = new CrossReferenceImpl(this, mdf.URN);
                 }
                 else
                 {
-                    this._structureReference = new CrossReferenceImpl(
+                    _structureReference = new CrossReferenceImpl(
                         this, 
                         mdf.AgencyID, 
                         mdf.MetadataflowID, 
@@ -184,29 +184,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                         SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow));
                 }
 
-                this._categoryReference = new CrossReferenceImpl(this, category.Urn);
-                this.GenerateId();
+                _categoryReference = new CrossReferenceImpl(this, category.Urn);
+                GenerateId();
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
         }
 
@@ -248,14 +248,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
 
             try
             {
-                this.AddNames(category.Names);
+                AddNames(category.Names);
                 if (df.URN != null)
                 {
-                    this._structureReference = new CrossReferenceImpl(this, df.URN);
+                    _structureReference = new CrossReferenceImpl(this, df.URN);
                 }
                 else
                 {
-                    this._structureReference = new CrossReferenceImpl(
+                    _structureReference = new CrossReferenceImpl(
                         this, 
                         df.AgencyID, 
                         df.DataflowID, 
@@ -263,29 +263,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                         SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
                 }
 
-                this._categoryReference = new CrossReferenceImpl(this, category.Urn);
-                this.GenerateId();
+                _categoryReference = new CrossReferenceImpl(this, category.Urn);
+                GenerateId();
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
         }
 
@@ -322,31 +322,31 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
 
             try
             {
-                this.AddNames(referencedFrom.Names);
-                this._structureReference = new CrossReferenceImpl(this, referencedFrom.Urn);
-                this._categoryReference = RefUtil.CreateCategoryRef(this, currentRef);
-                this.GenerateId();
+                AddNames(referencedFrom.Names);
+                _structureReference = new CrossReferenceImpl(this, referencedFrom.Urn);
+                _categoryReference = RefUtil.CreateCategoryRef(this, currentRef);
+                GenerateId();
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
         }
 
@@ -374,7 +374,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         {
             get
             {
-                return this._categoryReference;
+                return _categoryReference;
             }
         }
 
@@ -396,7 +396,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         {
             get
             {
-                return this._structureReference;
+                return _structureReference;
             }
         }
 
@@ -429,21 +429,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var retValue = true;
                 var that = (ICategorisationObject)sdmxObject;
-                if (!this.Equivalent(this._categoryReference, that.CategoryReference,diffReport))
+                if (!Equivalent(_categoryReference, that.CategoryReference,diffReport))
                 {
                     retValue = false;
                 }
 
-                if (!this.Equivalent(this._structureReference, that.StructureReference,diffReport))
+                if (!Equivalent(_structureReference, that.StructureReference,diffReport))
                 {
                     retValue = false;
                 }
 
-                return this.DeepEqualsMaintainable(that, includeFinalProperties, diffReport) && retValue;
+                return DeepEqualsMaintainable(that, includeFinalProperties, diffReport) && retValue;
             }
 
             return false;
@@ -490,11 +490,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// </summary>
         private void GenerateId()
         {
-            this.OriginalId = string.Format(
+            OriginalId = string.Format(
                 CultureInfo.InvariantCulture, 
                 "{0}_{1}", 
-                this._categoryReference.GetHashCode(), 
-                this._structureReference.GetHashCode());
+                _categoryReference.GetHashCode(), 
+                _structureReference.GetHashCode());
         }
 
         /// <summary>
@@ -503,21 +503,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (!this.IsExternalReference.IsTrue)
+            if (!IsExternalReference.IsTrue)
             {
-                if (this._structureReference == null)
+                if (_structureReference == null)
                 {
                     throw new SdmxSemmanticException(
                         ExceptionCode.ObjectMissingRequiredElement, 
-                        this.StructureType, 
+                        StructureType, 
                         "StructureReference");
                 }
 
-                if (this._categoryReference == null)
+                if (_categoryReference == null)
                 {
                     throw new SdmxSemmanticException(
                         ExceptionCode.ObjectMissingRequiredElement, 
-                        this.StructureType, 
+                        StructureType, 
                         "CategoryReference");
                 }
             }

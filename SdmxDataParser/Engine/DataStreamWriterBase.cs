@@ -153,12 +153,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             get
             {
-                return this._generatedFileComment;
+                return _generatedFileComment;
             }
 
             set
             {
-                this._generatedFileComment = value;
+                _generatedFileComment = value;
             }
         }
 
@@ -169,12 +169,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             get
             {
-                return this._namespace;
+                return _namespace;
             }
 
             set
             {
-                this._namespace = value;
+                _namespace = value;
             }
         }
 
@@ -185,12 +185,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             get
             {
-                return this._namespacePrefix;
+                return _namespacePrefix;
             }
 
             set
             {
-                this._namespacePrefix = value;
+                _namespacePrefix = value;
             }
         }
 
@@ -206,7 +206,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             get
             {
-                return this._defaultObs;
+                return _defaultObs;
             }
         }
 
@@ -217,7 +217,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             get
             {
-                return this._dimensionAtObservation;
+                return _dimensionAtObservation;
             }
         }
 
@@ -234,7 +234,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             get
             {
-                return this._isDeleteMessage;
+                return _isDeleteMessage;
             }
         }
 
@@ -245,12 +245,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             get
             {
-                return this._keyFamilyBean;
+                return _keyFamilyBean;
             }
 
             set
             {
-                this._keyFamilyBean = value;
+                _keyFamilyBean = value;
             }
         }
 
@@ -268,12 +268,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             get
             {
-                return this._startedDataSet;
+                return _startedDataSet;
             }
 
             set
             {
-                this._startedDataSet = value;
+                _startedDataSet = value;
             }
         }
 
@@ -312,44 +312,44 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 throw new ArgumentNullException("dataStructure");
             }
 
-            this._datasetHeader = header;
+            _datasetHeader = header;
 
-            this._componentIdMapping = new Dictionary<string, string>(StringComparer.Ordinal);
+            _componentIdMapping = new Dictionary<string, string>(StringComparer.Ordinal);
             foreach (IComponent currentComponent in dataStructure.Components)
             {
-                this._componentIdMapping[currentComponent.Id] = this.GetComponentId(currentComponent);
+                _componentIdMapping[currentComponent.Id] = GetComponentId(currentComponent);
             }
 
-            this._keyFamilyBean = dataStructure;
+            _keyFamilyBean = dataStructure;
 
-            if (!this._startedHeader)
+            if (!_startedHeader)
             {
-                this._dimensionAtObservation = this.GetDimensionAtObservation();
+                _dimensionAtObservation = GetDimensionAtObservation();
 
-                var headerWriter = new HeaderWriter(this.SdmxMLWriter, this.Namespaces, this.TargetSchema);
+                var headerWriter = new HeaderWriter(SdmxMLWriter, Namespaces, TargetSchema);
 
                 var artefactForHeader = GetHeaderStructure(dataflow, dataStructure, _datasetHeader);
-                this.WriteMessageTag(artefactForHeader);
+                WriteMessageTag(artefactForHeader);
 
                 if (IsHigherThanTwoPoinZero && artefactForHeader.StructureType.EnumType == SdmxStructureEnumType.Dataflow)
                 {
-                    headerWriter.WriteHeader(this._header, this._dimensionAtObservation, _datasetHeader?.DataStructureReference, dataflow);
+                    headerWriter.WriteHeader(_header, _dimensionAtObservation, _datasetHeader?.DataStructureReference, dataflow);
                 }
                 else
                 {
-                    headerWriter.WriteHeader(this._header, this._dimensionAtObservation, _datasetHeader?.DataStructureReference, dataStructure);
+                    headerWriter.WriteHeader(_header, _dimensionAtObservation, _datasetHeader?.DataStructureReference, dataStructure);
                 }
-                this.ParseAction(this._header);
-                if (this.IsDeleteMessage)
+                ParseAction(_header);
+                if (IsDeleteMessage)
                 {
-                    this._defaultObs = null;
+                    _defaultObs = null;
                 }
 
-                this._startedHeader = true;
+                _startedHeader = true;
             }
 
-            this.WriteFormatDataSet(header,dataflow);
-            this._startedDataSet = true;
+            WriteFormatDataSet(header,dataflow);
+            _startedDataSet = true;
         }
 
         /// <summary>
@@ -360,7 +360,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </param>
         public virtual void WriteHeader(IHeader header)
         {
-            this._header = header;
+            _header = header;
         }
 
         /// <summary>
@@ -378,14 +378,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         protected virtual NamespacePrefixPair BuildArtefactSpecificUrn(string namespacePrefix, IMaintainableObject artefactForHeader)
         {
             //// TODO if namespaces.UseEstatUrn is set we use the ESTAT Registry way.. 
-            if (this.DimensionAtObservation == null)
+            if (DimensionAtObservation == null)
             {
-                this.Namespaces.UseEstatUrn = true;
+                Namespaces.UseEstatUrn = true;
             }
 
-            if (this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwo && this.Namespaces.UseEstatUrn)
+            if (TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwo && Namespaces.UseEstatUrn)
             {
-                this._namespace = string.Format(
+                _namespace = string.Format(
                     CultureInfo.InvariantCulture, 
                     "{0}{1}:{2}:{3}:{4}",
                     artefactForHeader.StructureType.EnumType == SdmxStructureEnumType.Dsd
@@ -393,29 +393,29 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                     artefactForHeader.AgencyId,
                     artefactForHeader.Id,
                     artefactForHeader.Version, 
-                    GetDataFormat(this.DataFormatType));
+                    GetDataFormat(DataFormatType));
             }
             else if(IsHigherThanTwoPoinZero)
             {
                 // TODO explict measure possibly in a different implementation ?
-                this._namespace = string.Format(
+                _namespace = string.Format(
                     CultureInfo.InvariantCulture, 
                     "{0}:ObsLevelDim:{1}",
                     artefactForHeader.AsReference.TargetUrn, 
-                    this.DimensionAtObservation);
-                if (this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne
-                    && this._datasetHeader!= null 
-                    && this._datasetHeader.DataStructureReference.IsExplicitMeasures)
+                    DimensionAtObservation);
+                if (TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne
+                    && _datasetHeader!= null 
+                    && _datasetHeader.DataStructureReference.IsExplicitMeasures)
                 {
-                    this._namespace += ":explicit";
+                    _namespace += ":explicit";
                 }
             }
             else
             {
-                this.Namespace = artefactForHeader.Urn + ":compact";
+                Namespace = artefactForHeader.Urn + ":compact";
             }
 
-            return new NamespacePrefixPair(this._namespace, this._namespacePrefix);
+            return new NamespacePrefixPair(_namespace, _namespacePrefix);
         }
 
         /// <summary>
@@ -430,7 +430,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </exception>
         protected void CheckDataSet(string message)
         {
-            if (!this._startedDataSet)
+            if (!_startedDataSet)
             {
                 throw new InvalidOperationException(message);
             }
@@ -441,10 +441,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         protected void CloseMessageTag()
         {
-            if (this.StartedMessage)
+            if (StartedMessage)
             {
-                this.WriteEndElement();
-                this.WriteEndDocument();
+                WriteEndElement();
+                WriteEndDocument();
             }
         }
 
@@ -453,10 +453,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         protected virtual void EndDataSet()
         {
-            if (this._startedDataSet)
+            if (_startedDataSet)
             {
-                this.WriteEndElement();
-                this._startedDataSet = false;
+                WriteEndElement();
+                _startedDataSet = false;
             }
         }
 
@@ -472,13 +472,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </returns>
         protected string GetComponentId(string componentId)
         {
-            if (this.IsHigherThanTwoPoinZero)
+            if (IsHigherThanTwoPoinZero)
             {
                 return componentId;
             }
 
             string value;
-            if (this._componentIdMapping.TryGetValue(componentId, out value))
+            if (_componentIdMapping.TryGetValue(componentId, out value))
             {
                 return value;
             }
@@ -498,7 +498,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 return null;
             }
 
-            if (this.IsHigherThanTwoPoinZero)
+            if (IsHigherThanTwoPoinZero)
             {
                 return component.Id;
             }
@@ -518,11 +518,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         protected virtual string GetDimensionAtObservation()
         {
             string dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
-            if (this._datasetHeader != null && IsHigherThanTwoPoinZero
-                && (this._datasetHeader.DataStructureReference != null
-                    && !string.IsNullOrWhiteSpace(this._datasetHeader.DataStructureReference.DimensionAtObservation)))
+            if (_datasetHeader != null && IsHigherThanTwoPoinZero
+                && (_datasetHeader.DataStructureReference != null
+                    && !string.IsNullOrWhiteSpace(_datasetHeader.DataStructureReference.DimensionAtObservation)))
             {
-                dimensionAtObservation = this._datasetHeader.DataStructureReference.DimensionAtObservation;
+                dimensionAtObservation = _datasetHeader.DataStructureReference.DimensionAtObservation;
             }
 
             return dimensionAtObservation;
@@ -550,7 +550,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </param>
         protected void ParseAction(IHeader header)
         {
-            this._isDeleteMessage = header != null && header.Action != null
+            _isDeleteMessage = header != null && header.Action != null
                                     && header.Action.EnumType == DatasetActionEnumType.Delete;
         }
 
@@ -578,67 +578,67 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             // populate dataset header
             if (header != null)
             {
-                this.TryWriteAttribute(AttributeNameTable.publicationPeriod, header.PublicationPeriod);
+                TryWriteAttribute(AttributeNameTable.publicationPeriod, header.PublicationPeriod);
 
                 // PublicationYear seems to default to -1.
                 if (header.PublicationYear > 0)
                 {
-                    this.TryWriteAttribute(AttributeNameTable.publicationYear, header.PublicationYear);
+                    TryWriteAttribute(AttributeNameTable.publicationYear, header.PublicationYear);
                 }
 
                 if (header.ValidFrom > DateTime.MinValue)
                 {
-                    this.TryWriteAttribute(AttributeNameTable.validFromDate, header.ValidFrom.ToString("s", DateTimeFormatInfo.InvariantInfo));
+                    TryWriteAttribute(AttributeNameTable.validFromDate, header.ValidFrom.ToString("s", DateTimeFormatInfo.InvariantInfo));
                 }
 
                 if (header.ValidTo > DateTime.MinValue)
                 {
-                    this.TryWriteAttribute(AttributeNameTable.validToDate, header.ValidTo.ToString("s", DateTimeFormatInfo.InvariantInfo));
+                    TryWriteAttribute(AttributeNameTable.validToDate, header.ValidTo.ToString("s", DateTimeFormatInfo.InvariantInfo));
                 }
 
-                this.TryWriteAttribute(AttributeNameTable.action, header.Action.Action);
+                TryWriteAttribute(AttributeNameTable.action, header.Action.Action);
 
                 //// TODO MessageGroup support
             }
 
-            if (this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne)
+            if (TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne)
             {
-                string structureRef = GetRef(GetHeaderStructure(dataflow, this.KeyFamily, header));
-                switch (this.DataFormatType)
+                string structureRef = GetRef(GetHeaderStructure(dataflow, KeyFamily, header));
+                switch (DataFormatType)
                 {
                     case BaseDataFormatEnumType.Compact:
-                        this.WriteAttributeString(
-                            this.Namespaces.StructureSpecific21, 
+                        WriteAttributeString(
+                            Namespaces.StructureSpecific21, 
                             AttributeNameTable.dataScope, 
                             "DataStructure");
-                        this.WriteAttributeString(
-                            this.Namespaces.Xsi, 
+                        WriteAttributeString(
+                            Namespaces.Xsi, 
                             AttributeNameTable.type, 
-                            this.Namespaces.DataSetStructureSpecific.Prefix + ":DataSetType");
-                        this.WriteAttributeString(
-                            this.Namespaces.StructureSpecific21, 
+                            Namespaces.DataSetStructureSpecific.Prefix + ":DataSetType");
+                        WriteAttributeString(
+                            Namespaces.StructureSpecific21, 
                             AttributeNameTable.structureRef, 
                             structureRef);
                         break;
                     case BaseDataFormatEnumType.Generic:
-                        this.WriteAttributeString(AttributeNameTable.structureRef, structureRef);
+                        WriteAttributeString(AttributeNameTable.structureRef, structureRef);
                         break;
                 }
             }
-            else if (this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionThree)
+            else if (TargetSchema.EnumType == SdmxSchemaEnumType.VersionThree)
             {
-                string structureRef = GetRef(GetHeaderStructure(dataflow, this.KeyFamily, header).AsReference);
+                string structureRef = GetRef(GetHeaderStructure(dataflow, KeyFamily, header).AsReference);
                 // Removed for SDMX2-7483. When the writers are reformated to be format specific, remove if 'dataScope' is not wanted.
                 //this.WriteAttributeString(
                 //    this.Namespaces.StructureSpecific30,
                 //    AttributeNameTable.dataScope,
                 //    "DataStructure");
-                this.WriteAttributeString(
-                    this.Namespaces.Xsi,
+                WriteAttributeString(
+                    Namespaces.Xsi,
                     AttributeNameTable.type,
-                    this.Namespaces.DataSetStructureSpecific.Prefix + ":DataSetType");
-                this.WriteAttributeString(
-                    this.Namespaces.StructureSpecific30,
+                    Namespaces.DataSetStructureSpecific.Prefix + ":DataSetType");
+                WriteAttributeString(
+                    Namespaces.StructureSpecific30,
                     AttributeNameTable.structureRef,
                     structureRef);
 
@@ -673,7 +673,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         protected void WriteMessageTag(IMaintainableObject artefactForHeader)
         {
-            this.WriteMessageTag(this.MessageElement, artefactForHeader);
+            WriteMessageTag(MessageElement, artefactForHeader);
         }
 
         /// <summary>
@@ -698,75 +698,75 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             TryWriteStartDocument();
 
             // Generated File comment
-            if (!string.IsNullOrEmpty(this._generatedFileComment))
+            if (!string.IsNullOrEmpty(_generatedFileComment))
             {
-                this.SdmxMLWriter.WriteComment(this._generatedFileComment);
+                SdmxMLWriter.WriteComment(_generatedFileComment);
             }
 
             // <CompactData
-            this.WriteStartElement(this.Namespaces.Message, element);
-            this.StartedMessage = true;
+            WriteStartElement(Namespaces.Message, element);
+            StartedMessage = true;
 
             // xmlns="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/message"
-            if (this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne)
+            if (TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne)
             {
-                if (this.DataFormatType == BaseDataFormatEnumType.Compact)
+                if (DataFormatType == BaseDataFormatEnumType.Compact)
                 {
-                    this.WriteNamespaceDecl(this.Namespaces.StructureSpecific21);
+                    WriteNamespaceDecl(Namespaces.StructureSpecific21);
                 }
 
-                this.WriteNamespaceDecl(this.Namespaces.Footer);
+                WriteNamespaceDecl(Namespaces.Footer);
             }
 
-            if (this.IsThree)
+            if (IsThree)
             {
-                if (this.DataFormatType == BaseDataFormatEnumType.Compact)
+                if (DataFormatType == BaseDataFormatEnumType.Compact)
                 {
-                    this.WriteNamespaceDecl(this.Namespaces.StructureSpecific30);
+                    WriteNamespaceDecl(Namespaces.StructureSpecific30);
                 }
 
-                this.WriteNamespaceDecl(this.Namespaces.Footer);
+                WriteNamespaceDecl(Namespaces.Footer);
             }
 
-            if (string.IsNullOrEmpty(this._namespacePrefix))
+            if (string.IsNullOrEmpty(_namespacePrefix))
             {
-                this._namespacePrefix = string.Format(
+                _namespacePrefix = string.Format(
                     CultureInfo.InvariantCulture, 
                     "{0}{1}", 
                     PrefixConstants.DataSetStructureSpecific, 
-                    this._prefixCount);
-                this._prefixCount++;
+                    _prefixCount);
+                _prefixCount++;
             }
 
-            switch (this.DataFormatType)
+            switch (DataFormatType)
             {
                 case BaseDataFormatEnumType.Generic:
-                    this._dataSetNS = this.Namespaces.Generic;
+                    _dataSetNS = Namespaces.Generic;
                     break;
                 case BaseDataFormatEnumType.Compact:
                 case BaseDataFormatEnumType.CrossSectional:
-                    this._dataSetNS = this._namespace == null
-                                          ? this.BuildArtefactSpecificUrn(this._namespacePrefix, artefactForHeader)
-                                          : new NamespacePrefixPair(this._namespace, this._namespacePrefix);
-                    this.Namespaces.DataSetStructureSpecific = this._dataSetNS;
+                    _dataSetNS = _namespace == null
+                                          ? BuildArtefactSpecificUrn(_namespacePrefix, artefactForHeader)
+                                          : new NamespacePrefixPair(_namespace, _namespacePrefix);
+                    Namespaces.DataSetStructureSpecific = _dataSetNS;
                     break;
             }
 
             // We are trying to emulate Java behavior here.
-            this.WriteNamespaceDecl(this._dataSetNS);
+            WriteNamespaceDecl(_dataSetNS);
 
-            this.WriteNamespaceDecl(this.Namespaces.Message);
-            this.WriteNamespaceDecl(this.Namespaces.Common);
+            WriteNamespaceDecl(Namespaces.Message);
+            WriteNamespaceDecl(Namespaces.Common);
 
             // xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-            this.WriteNamespaceDecl(this.Namespaces.Xsi);
-            this.WriteNamespaceDecl(this.Namespaces.Xml);
+            WriteNamespaceDecl(Namespaces.Xsi);
+            WriteNamespaceDecl(Namespaces.Xml);
 
-            if (this.EnabledSchemaLocation)
+            if (EnabledSchemaLocation)
             {
                 // xsi:schemaLocation="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/message SDMXMessage.xsd">
-                string schemaLocation = this.Namespaces.SchemaLocation ?? string.Empty;
-                string structureSpecific = this.GetSchemaLocation(this.TargetSchema.EnumType);
+                string schemaLocation = Namespaces.SchemaLocation ?? string.Empty;
+                string structureSpecific = GetSchemaLocation(TargetSchema.EnumType);
                 if (!string.IsNullOrWhiteSpace(structureSpecific))
                 {
                     schemaLocation = string.Format(
@@ -778,7 +778,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
                 if (!string.IsNullOrWhiteSpace(schemaLocation))
                 {
-                    this.WriteAttributeString(this.Namespaces.Xsi, XmlConstants.SchemaLocation, schemaLocation);
+                    WriteAttributeString(Namespaces.Xsi, XmlConstants.SchemaLocation, schemaLocation);
                 }
             }
         }
@@ -908,8 +908,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <param name="dataflow">The dataflow.</param>
         protected void WriteDataflowValues(IDataflowObject dataflow)
         {
-            this.TryWriteAttribute(AttributeNameTable.dataflowID, dataflow.Id);
-            this.TryWriteAttribute(AttributeNameTable.dataflowAgencyID, dataflow.AgencyId);
+            TryWriteAttribute(AttributeNameTable.dataflowID, dataflow.Id);
+            TryWriteAttribute(AttributeNameTable.dataflowAgencyID, dataflow.AgencyId);
         }
     }
 }

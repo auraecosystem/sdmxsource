@@ -70,10 +70,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
             }
 
             ValidateRootElement(reader);
-            this.BuildMaintainableAttributes(reader);
+            BuildMaintainableAttributes(reader);
 
             reader.MoveNextElement();
-            while (this.ProcessReader(reader))
+            while (ProcessReader(reader))
             {
                 reader.MoveNextElement();
             }
@@ -104,13 +104,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
             {
                 foreach (ICode code in codelist.Items)
                 {
-                    this.AddItem(BuildMutableCode(code));
+                    AddItem(BuildMutableCode(code));
                 }
             }
 
             if (codelist.CodelistExtensions != null)
             {
-                this._codelistExtensions.AddRange(codelist.CodelistExtensions
+                _codelistExtensions.AddRange(codelist.CodelistExtensions
                     .Select(e => new CodelistInheritanceRuleMutableCore(e)));
             }
         }
@@ -127,7 +127,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         }
 
         /// <inheritdoc/>
-        public IList<ICodelistInheritanceRuleMutableObject> CodelistExtensions => this._codelistExtensions;
+        public IList<ICodelistInheritanceRuleMutableObject> CodelistExtensions => _codelistExtensions;
 
         /// <summary>
         ///     Creates an item and adds it to the scheme
@@ -142,7 +142,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
             ICodeMutableObject code = new CodeMutableCore();
             code.Id = id;
             code.AddName("en", name);
-            this.AddItem(code);
+            AddItem(code);
             return code;
         }
 
@@ -155,7 +155,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         /// </returns>
         public ICodeMutableObject GetCodeById(string id)
         {
-            return this.Items.FirstOrDefault(currentCode => currentCode.Id.Equals(id));
+            return Items.FirstOrDefault(currentCode => currentCode.Id.Equals(id));
         }
 
         /// <summary>
@@ -169,14 +169,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         /// </returns>
         protected internal bool ProcessReader(ISdmxReader reader)
         {
-            if (this.ProcessReaderNameable(reader))
+            if (ProcessReaderNameable(reader))
             {
                 return true;
             }
 
             if (reader.CurrentElement.Equals("Code"))
             {
-                this.ProcessCodes(reader);
+                ProcessCodes(reader);
             }
 
             return false;
@@ -225,7 +225,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
                 ////    // Remove console output
                 ////    ////Console.Out.WriteLine("HERE");
                 ////}
-                this.AddItem(newCode);
+                AddItem(newCode);
             }
         }
 
@@ -256,11 +256,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         /// <returns></returns>
         public ICodelistMutableObject AddInheritenceRules(ICodelistInheritanceRuleMutableObject rule)
         {
-            if (this._codelistExtensions == null)
+            if (_codelistExtensions == null)
             {
-                this._codelistExtensions = new List<ICodelistInheritanceRuleMutableObject>();
+                _codelistExtensions = new List<ICodelistInheritanceRuleMutableObject>();
             }
-            this._codelistExtensions.Add(rule);
+            _codelistExtensions.Add(rule);
             return this;
         }
     }

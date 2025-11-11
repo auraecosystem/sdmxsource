@@ -75,8 +75,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
         {
             Dictionary<string, XmlParsingConsumer<IConceptMutableObject>> consumerMap = new Dictionary<string, XmlParsingConsumer<IConceptMutableObject>>();
             consumerMap.Put("Parent", (b, r) => b.ParentConcept = ParseValue(r));
-            consumerMap.Put("CoreRepresentation", (b, r) => b.CoreRepresentation = this._representationParser(r, r.LocalName));
-            consumerMap.Put("ISOConceptReference", this._consumer);
+            consumerMap.Put("CoreRepresentation", (b, r) => b.CoreRepresentation = _representationParser(r, r.LocalName));
+            consumerMap.Put("ISOConceptReference", _consumer);
             return consumerMap;
         }
     }

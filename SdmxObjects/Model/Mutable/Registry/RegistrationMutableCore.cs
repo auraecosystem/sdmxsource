@@ -89,10 +89,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         public RegistrationMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Registration))
         {
-            this._indexTimeseries = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            this._indexDataset = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            this._indexAttributes = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            this._indexReportingPeriod = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            _indexTimeseries = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            _indexDataset = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            _indexAttributes = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            _indexReportingPeriod = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
         }
 
         /// <summary>
@@ -104,39 +104,39 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         public RegistrationMutableCore(IRegistrationObject registration)
             : base(registration)
         {
-            this._indexTimeseries = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            this._indexDataset = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            this._indexAttributes = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            this._indexReportingPeriod = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            _indexTimeseries = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            _indexDataset = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            _indexAttributes = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            _indexReportingPeriod = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             if (registration.DataSource != null)
             {
-                this._datasource = new DataSourceMutableCore(registration.DataSource);
+                _datasource = new DataSourceMutableCore(registration.DataSource);
             }
 
             if (registration.LastUpdated != null)
             {
-                this._lastUpdated = registration.LastUpdated.Date;
+                _lastUpdated = registration.LastUpdated.Date;
             }
 
             if (registration.ValidFrom != null)
             {
-                this._validFrom = registration.ValidFrom.Date;
+                _validFrom = registration.ValidFrom.Date;
             }
 
             if (registration.ValidTo != null)
             {
-                this._validTo = registration.ValidTo.Date;
+                _validTo = registration.ValidTo.Date;
             }
 
             if (registration.ProvisionAgreementRef != null)
             {
-                this._provisionAgreementRef = registration.ProvisionAgreementRef.CreateMutableInstance();
+                _provisionAgreementRef = registration.ProvisionAgreementRef.CreateMutableInstance();
             }
 
-            this._indexTimeseries = registration.IndexTimeseries;
-            this._indexDataset = registration.IndexDataset;
-            this._indexAttributes = registration.IndexAttribtues;
-            this._indexReportingPeriod = registration.IndexReportingPeriod;
+            _indexTimeseries = registration.IndexTimeseries;
+            _indexDataset = registration.IndexDataset;
+            _indexAttributes = registration.IndexAttribtues;
+            _indexReportingPeriod = registration.IndexReportingPeriod;
         }
 
         /// <summary>
@@ -146,12 +146,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._datasource;
+                return _datasource;
             }
 
             set
             {
-                this._datasource = value;
+                _datasource = value;
             }
         }
 
@@ -173,12 +173,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._indexAttributes;
+                return _indexAttributes;
             }
 
             set
             {
-                this._indexAttributes = value;
+                _indexAttributes = value;
             }
         }
 
@@ -189,12 +189,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._indexDataset;
+                return _indexDataset;
             }
 
             set
             {
-                this._indexDataset = value;
+                _indexDataset = value;
             }
         }
 
@@ -205,12 +205,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._indexReportingPeriod;
+                return _indexReportingPeriod;
             }
 
             set
             {
-                this._indexReportingPeriod = value;
+                _indexReportingPeriod = value;
             }
         }
 
@@ -221,12 +221,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._indexTimeseries;
+                return _indexTimeseries;
             }
 
             set
             {
-                this._indexTimeseries = value;
+                _indexTimeseries = value;
             }
         }
 
@@ -237,12 +237,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._lastUpdated;
+                return _lastUpdated;
             }
 
             set
             {
-                this._lastUpdated = value;
+                _lastUpdated = value;
             }
         }
 
@@ -253,12 +253,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._provisionAgreementRef;
+                return _provisionAgreementRef;
             }
 
             set
             {
-                this._provisionAgreementRef = value;
+                _provisionAgreementRef = value;
             }
         }
 
@@ -269,12 +269,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._validFrom;
+                return _validFrom;
             }
 
             set
             {
-                this._validFrom = value;
+                _validFrom = value;
             }
         }
 
@@ -285,12 +285,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._validTo;
+                return _validTo;
             }
 
             set
             {
-                this._validTo = value;
+                _validTo = value;
             }
         }
     }

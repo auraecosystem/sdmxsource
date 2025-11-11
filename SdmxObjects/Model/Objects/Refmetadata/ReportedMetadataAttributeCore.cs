@@ -52,18 +52,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Refmetadata
         {
             if (ObjectUtil.ValidString(sdmxObject.Value))
             {
-                this.value = sdmxObject.Value;
+                value = sdmxObject.Value;
             }
             if (sdmxObject.StructuredValues != null)
             {
-                this.structuredValue = new TextTypeCore("structuredvalue", sdmxObject.StructuredValues, this);
+                structuredValue = new TextTypeCore("structuredvalue", sdmxObject.StructuredValues, this);
             }
             if (ObjectUtil.ValidCollection(sdmxObject.Attributes))
             {
-                this.attributes = new List<IReportedMetadataAttributeObject>(sdmxObject.Attributes.Count);
+                attributes = new List<IReportedMetadataAttributeObject>(sdmxObject.Attributes.Count);
                 foreach (IReportedMetadataAttributeMutableObject currentAttr in sdmxObject.Attributes)
                 {
-                    this.attributes.Add(new ReportedMetadataAttributeCore(this, currentAttr));
+                    attributes.Add(new ReportedMetadataAttributeCore(this, currentAttr));
                 }
             }
             try
@@ -94,11 +94,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Refmetadata
             }
             if (attributes == null)
             {
-                this.attributes = new List<IReportedMetadataAttributeObject>();
+                attributes = new List<IReportedMetadataAttributeObject>();
             }
             else
             {
-                this.attributes = new List<IReportedMetadataAttributeObject>(attributes);
+                attributes = new List<IReportedMetadataAttributeObject>(attributes);
             }
         }
 
@@ -112,15 +112,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Refmetadata
             {
                 return false;
             }
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 IReportedMetadataAttributeObject that = (IReportedMetadataAttributeObject)sdmxObject;
                 bool returnVal = true;
-                if (!base.Equivalent(this.StructuredValue, that.StructuredValue, includeFinalProperties, diff))
+                if (!base.Equivalent(StructuredValue, that.StructuredValue, includeFinalProperties, diff))
                 {
                     returnVal = false;
                 }
-                if (!base.Equivalent(this.Value, that.Value, "value", diff))
+                if (!base.Equivalent(Value, that.Value, "value", diff))
                 {
                     returnVal = false;
                 }
@@ -136,7 +136,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Refmetadata
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            base.AddToCompositeSet(this.Attributes, composites);
+            base.AddToCompositeSet(Attributes, composites);
             return composites;
         }
 
@@ -158,7 +158,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Refmetadata
             }            
         }
        
-        public string Value => this.value;
+        public string Value => value;
             
         public ITextTypeObject StructuredValue => structuredValue;
           

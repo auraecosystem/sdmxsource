@@ -1887,10 +1887,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private SdmxStructureType(SdmxStructureEnumType enumType, string structureType)
             : base(enumType)
         {
-            this._structureType = structureType;
-            if (this._structureType.Equals("Any"))
+            _structureType = structureType;
+            if (_structureType.Equals("Any"))
             {
-                this._urnPrefix = "urn:sdmx:org.sdmx.infomodel.base.Any=";
+                _urnPrefix = "urn:sdmx:org.sdmx.infomodel.base.Any=";
             }
         }
 
@@ -1918,7 +1918,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             string type)
             : this(enumType, maintainableType, null, null, urnPackage, urnClass, type)
         {
-            this._urnPackage = urnPackage;
+            _urnPackage = urnPackage;
         }
 
         /// <summary>
@@ -1941,10 +1941,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             string type)
             : this(enumType, urnPackage, urnClass, type, SdmxStructureEnumType.Null)
         {
-            this._maintainableType = maintainableType;
-            this._version2Class = version2Class;
-            this._version2Package = version2Package;
-            this._version2UrnPrefix = UrnInfomodelPrefix + version2Package + "." + version2Class + "=";
+            _maintainableType = maintainableType;
+            _version2Class = version2Class;
+            _version2Package = version2Package;
+            _version2UrnPrefix = UrnInfomodelPrefix + version2Package + "." + version2Class + "=";
         }
 
         /// <summary>
@@ -2005,14 +2005,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             string fixedId)
             : base(enumType)
         {
-            this._urnPackage = urnPackage;
-            this._urnClass = urnClass;
-            this._structureType = structureType;
-            this._isMaintainable = parentStructureType == SdmxStructureEnumType.Null;
-            this._parentStructureEnumType = parentStructureType;
-            this._isIdentifiable = true;
-            this._fixedId = fixedId;
-            this._urnPrefix = UrnInfomodelPrefix + urnPackage + "." + urnClass + "=";
+            _urnPackage = urnPackage;
+            _urnClass = urnClass;
+            _structureType = structureType;
+            _isMaintainable = parentStructureType == SdmxStructureEnumType.Null;
+            _parentStructureEnumType = parentStructureType;
+            _isIdentifiable = true;
+            _fixedId = fixedId;
+            _urnPrefix = UrnInfomodelPrefix + urnPackage + "." + urnClass + "=";
         }
 
         /// <summary>
@@ -2045,7 +2045,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             bool isIdentifiable)
             : this(enumType, urnPackage, urnClass, structureType, parentStructureType)
         {
-            this._isIdentifiable = isIdentifiable;
+            _isIdentifiable = isIdentifiable;
         }
 
         /// <summary>
@@ -2077,7 +2077,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._fixedId;
+                return _fixedId;
             }
         }
 
@@ -2091,7 +2091,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._fixedId != null;
+                return _fixedId != null;
             }
         }
 
@@ -2102,7 +2102,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._isIdentifiable;
+                return _isIdentifiable;
             }
         }
 
@@ -2114,7 +2114,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             get
             {
                 // make sure the interface is implemented
-                return this._isMaintainable && this._maintainableType != null;
+                return _isMaintainable && _maintainableType != null;
             }
         }
 
@@ -2128,7 +2128,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                var maintainableType = this.MaintainableStructureType;
+                var maintainableType = MaintainableStructureType;
                 return maintainableType == null ? null : maintainableType._maintainableType;
             }
         }
@@ -2165,7 +2165,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                SdmxStructureType currentParent = this.ParentStructureType;
+                SdmxStructureType currentParent = ParentStructureType;
                 int i = 0;
                 if (currentParent != null)
                 {
@@ -2188,13 +2188,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             get
             {
                 SdmxStructureType parentType;
-                if (this._parentStructureEnumType != SdmxStructureEnumType.Null && this._parentStructureType == null
-                    && _instances.TryGetValue(this._parentStructureEnumType, out parentType))
+                if (_parentStructureEnumType != SdmxStructureEnumType.Null && _parentStructureType == null
+                    && _instances.TryGetValue(_parentStructureEnumType, out parentType))
                 {
-                    this._parentStructureType = parentType;
+                    _parentStructureType = parentType;
                 }
 
-                return this._parentStructureType;
+                return _parentStructureType;
             }
         }
 
@@ -2209,7 +2209,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._structureType;
+                return _structureType;
             }
         }
 
@@ -2220,7 +2220,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._urnClass;
+                return _urnClass;
             }
         }
 
@@ -2231,7 +2231,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._urnPackage;
+                return _urnPackage;
             }
         }
 
@@ -2242,7 +2242,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._urnPrefix;
+                return _urnPrefix;
             }
         }
 
@@ -2253,7 +2253,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._version2Class;
+                return _version2Class;
             }
         }
 
@@ -2264,7 +2264,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._version2Package;
+                return _version2Package;
             }
         }
 
@@ -2275,7 +2275,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._version2UrnPrefix;
+                return _version2UrnPrefix;
             }
         }
 
@@ -2504,7 +2504,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 version = DefaultVersion;
             }
 
-            switch (this.EnumType)
+            switch (EnumType)
             {
                 case SdmxStructureEnumType.AgencyScheme:
                 case SdmxStructureEnumType.Agency:
@@ -2522,7 +2522,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
 
             if (identifiableIds != null && identifiableIds.Length > 0)
             {
-                if (this.IsMaintainable)
+                if (IsMaintainable)
                 {
                     throw new ArgumentException(
                         "Generate maintainable URN given too many args (given identifiable ids) ");
@@ -2531,12 +2531,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             string returnString = string.Format(
                 CultureInfo.InvariantCulture,
                 "{0}{1}:{2}({3})",
-                this._urnPrefix,
+                _urnPrefix,
                 agencyId,
                 maintainableId,
                 version);
 
-            if (!this.IsMaintainable)
+            if (!IsMaintainable)
             {
                 if (identifiableIds == null || identifiableIds.Length == 0)
                 {
@@ -2565,7 +2565,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <filterpriority>2</filterpriority>
         public override string ToString()
         {
-            return this._structureType;
+            return _structureType;
         }
 
         /* !!! */

@@ -67,7 +67,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 foreach (var conceptRole in itemMutableObject.ConceptRoles)
                 {
-                    this._conceptRoles.Add(new CrossReferenceImpl(this, conceptRole));
+                    _conceptRoles.Add(new CrossReferenceImpl(this, conceptRole));
                 }
             }
         }
@@ -88,7 +88,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         public MeasureCore(PrimaryMeasureType primaryMeasure, IMeasureList parent)
             : base(primaryMeasure, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.PrimaryMeasure), parent)
         {
-            this.Validate();
+            Validate();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -122,7 +122,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 primaryMeasure.PassNoNull("primaryMeasure").conceptRef,
                 parent)
         {
-            this.Validate();
+            Validate();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -143,15 +143,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             IMeasureList parent)
             : base(primaryMeasure, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.PrimaryMeasure), primaryMeasure.PassNoNull("primaryMeasure").Annotations, null, primaryMeasure.PassNoNull("primaryMeasure").concept, parent)
         {
-            this.Validate();
+            Validate();
         }
 
         public MeasureCore(IPrimaryMeasureMutableObject itemMutableObject, IMeasureList parent)
             : base(itemMutableObject, parent)
         {
-            this.Validate();
+            Validate();
             // For backwards compatibility
-            this.StructureType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.PrimaryMeasure);
+            StructureType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.PrimaryMeasure);
         }
 
         /// <summary>
@@ -171,7 +171,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 IMeasure that = (IMeasure)sdmxObject;
                
@@ -180,14 +180,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     return false;
                 }
 
-                return this.DeepEqualsComponent(that, includeFinalProperties);
+                return DeepEqualsComponent(that, includeFinalProperties);
             }
 
             return false;
         }
 
         /// <inheritdoc/>
-        public IList<ICrossReference> ConceptRoles => this._conceptRoles;
+        public IList<ICrossReference> ConceptRoles => _conceptRoles;
 
         /// <summary>
         ///     The get parent ids.
@@ -201,7 +201,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         protected internal override IList<string> GetParentIds(bool includeDifferentTypes)
         {
             IList<string> returnList = new List<string>();
-            returnList.Add(this.Id);
+            returnList.Add(Id);
             return returnList;
         }
 
@@ -239,20 +239,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
         private void Validate()
         {
-            this.OriginalId = PrimaryMeasure.FixedId;
+            OriginalId = PrimaryMeasure.FixedId;
         }
 
         /// <inheritdoc/>
         public IMeasure ToSDMX3Measure()
         {
-            if (this.StructureType.EnumType == SdmxStructureEnumType.Measure)
+            if (StructureType.EnumType == SdmxStructureEnumType.Measure)
             {
                 return this;
             }
 
             MeasureMutableCore mutableObject = new MeasureMutableCore(this);
             mutableObject.StructureType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Measure);
-            return new MeasureCore(mutableObject, (IMeasureList) this.Parent);
+            return new MeasureCore(mutableObject, (IMeasureList) Parent);
         }
     }
 }

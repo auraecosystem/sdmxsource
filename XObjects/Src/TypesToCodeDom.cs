@@ -259,7 +259,7 @@ namespace Xml.Schema.Linq.CodeGen
         {
             if (codeNamespace != null)
             {
-                LocalSymbolTable lst = new LocalSymbolTable(this.settings);
+                LocalSymbolTable lst = new LocalSymbolTable(settings);
 
                 CodeTypeDeclaration xroot = CodeDomHelper.CreateTypeDeclaration(rootName, null);
 

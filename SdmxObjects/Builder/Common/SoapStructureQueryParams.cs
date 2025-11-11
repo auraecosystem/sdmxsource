@@ -40,8 +40,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common
             {
                 throw new ArgumentNullException(nameof(request));
             }
-            this._request = request;
-            this._structureOutputFormat = structureOutputFormat;
+            _request = request;
+            _structureOutputFormat = structureOutputFormat;
         }
 
         public Stream Request()

@@ -84,7 +84,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         public RestAvailabilityQuery(string restString, IDictionary<string, string> queryParameter)
             : base(restString, queryParameter)
         {
-            this._dataQuery = DataQuery as IRestDataQueryV2;
+            _dataQuery = DataQuery as IRestDataQueryV2;
             QueryMetadata = new AvailabilityQueryMetadataCore(Path.ToArray());
             _structureReferenceIterator = new StructureReferenceIteratorCore(_structureReferences);
         }
@@ -95,13 +95,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// Gets the dataflow reference.
         /// If the <see cref="StartFlowRefIterator"/> is run, this property will change its value in every iteration.
         /// </summary>
-        public override IStructureReference FlowRef => this._structureReferenceIterator.Current;
+        public override IStructureReference FlowRef => _structureReferenceIterator.Current;
 
         /// <inheritdoc />
         public IObjectQueryMetadata QueryMetadata { get; }
 
         /// <inheritdoc />
-        public IList<ComponentFilter> ComponentFilters => this._dataQuery.ComponentFilters;
+        public IList<ComponentFilter> ComponentFilters => _dataQuery.ComponentFilters;
 
         /// <summary>
         /// Get the context of the query. 
@@ -109,7 +109,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </summary>
         public SdmxStructureType Context => _contextHolder ?? _structureReferences.FirstOrDefault()?.MaintainableStructureEnumType;
 
-        public IList<ICommonTimePeriodFilter> TimeFilters => this._dataQuery?.TimeFilters;
+        public IList<ICommonTimePeriodFilter> TimeFilters => _dataQuery?.TimeFilters;
 
         #endregion properties
 
@@ -155,13 +155,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     foreach (string version in versions)
                     {
                         string versionVal = version;
-                        if (this._versionWildcards.Contains(version))
+                        if (_versionWildcards.Contains(version))
                         {
                             // the new wildcards will not pass the validation.
                             // the information will be passed in the Metadata property.
                             versionVal = WildCard;
                         }
-                        this._structureReferences.Add(new StructureReferenceImpl(agencyId, id, versionVal, _contextHolder));
+                        _structureReferences.Add(new StructureReferenceImpl(agencyId, id, versionVal, _contextHolder));
                     }
                 }
             }

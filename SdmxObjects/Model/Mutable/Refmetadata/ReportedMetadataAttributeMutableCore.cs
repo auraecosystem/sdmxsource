@@ -47,14 +47,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Refmetadata
         public ReportedMetadataAttributeMutableCore(IReportedMetadataAttributeObject sdmxObject, IReportedMetadataSetMutableObject parent) : base(sdmxObject)
         {
 
-            this.value = sdmxObject.Value;
+            value = sdmxObject.Value;
             if (sdmxObject.StructuredValue != null)
             {
-                this.structuredValues = new TextTypeMutableCore(sdmxObject.StructuredValue, this);
+                structuredValues = new TextTypeMutableCore(sdmxObject.StructuredValue, this);
             }
         }
 
-        public string Value => this.value;
+        public string Value => value;
 
         public IReportedMetadataAttributeMutableObject SetValue(string value)
         {
@@ -62,15 +62,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Refmetadata
             return this;
         }
 
-        public ITextTypeMutableObject StructuredValues => this.structuredValues;
+        public ITextTypeMutableObject StructuredValues => structuredValues;
 
         public IReportedMetadataAttributeMutableObject SetStructuredValues(ITextTypeMutableObject values)
         {
-            this.structuredValues = values;
+            structuredValues = values;
             return this;
         }
     
-        public IList<IReportedMetadataAttributeMutableObject> Attributes => this.attributes;
+        public IList<IReportedMetadataAttributeMutableObject> Attributes => attributes;
              
         public IReportedMetadataAttributeMutableObject SetAttributes(IList<IReportedMetadataAttributeMutableObject> attributes)
         {
@@ -80,21 +80,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Refmetadata
       
         public IReportedMetadataAttributeMutableObject AddAttribute(IReportedMetadataAttributeMutableObject attribute)
         {
-            if (this.attributes == null)
+            if (attributes == null)
             {
-                this.attributes = new List<IReportedMetadataAttributeMutableObject>();
+                attributes = new List<IReportedMetadataAttributeMutableObject>();
             }
-            this.attributes.Add(attribute);
+            attributes.Add(attribute);
             return this;
         }
       
         public IReportedMetadataAttributeMutableObject AddStructuredValue(string locale, string text)
         {
-            if (this.structuredValues == null)
+            if (structuredValues == null)
             {
-                this.structuredValues = new TextTypeMutableCore();
+                structuredValues = new TextTypeMutableCore();
             }
-            this.structuredValues.AddText(new TextTypeWrapperMutableCore(locale, text));
+            structuredValues.AddText(new TextTypeWrapperMutableCore(locale, text));
             return this;
         }
 

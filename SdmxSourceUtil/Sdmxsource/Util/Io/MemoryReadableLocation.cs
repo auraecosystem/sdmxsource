@@ -59,8 +59,8 @@ namespace Org.Sdmxsource.Util.Io
         /// </param>
         public MemoryReadableLocation(byte[] buffer, string name)
         {
-            this._buffer = buffer;
-            this.Name = name;
+            _buffer = buffer;
+            Name = name;
         }
 
         /// <summary>
@@ -75,7 +75,7 @@ namespace Org.Sdmxsource.Util.Io
                 throw new ArgumentNullException("uriStr", "Can not create StreamSourceData - uriStr can not be null");
             }
 
-            this.Name = uriStr;
+            Name = uriStr;
             Uri uri = new Uri(uriStr);
             if (!uri.IsFile)
             {
@@ -96,8 +96,8 @@ namespace Org.Sdmxsource.Util.Io
         {
             get
             {
-                var memoryStream = new MemoryStream(this._buffer);
-                this.AddDisposable(memoryStream);
+                var memoryStream = new MemoryStream(_buffer);
+                AddDisposable(memoryStream);
                 return memoryStream;
             }
         }

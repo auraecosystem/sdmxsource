@@ -47,7 +47,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         /// <param name="processStepSuperBeanBuilder">The process step super bean builder.</param>
         public ProcessSuperObjectBuilder(ProcessStepSuperBeanBuilder processStepSuperBeanBuilder)
         {
-            this._processStepSuperBeanBuilder = processStepSuperBeanBuilder;
+            _processStepSuperBeanBuilder = processStepSuperBeanBuilder;
         }
 
         /// <summary>
@@ -74,7 +74,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 
             var steps =
                 buildFrom.ProcessSteps.Select(
-                    processStepSuperObject => this._processStepSuperBeanBuilder.Build(processStepSuperObject, retrievalManager)).ToList();
+                    processStepSuperObject => _processStepSuperBeanBuilder.Build(processStepSuperObject, retrievalManager)).ToList();
 
             return new ProcessSuperObject(buildFrom, steps);
         }

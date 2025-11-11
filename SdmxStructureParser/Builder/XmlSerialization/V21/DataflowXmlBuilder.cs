@@ -49,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             var builtObj = new DataflowType();
 
             // Populate it from inherited super
-            this.AssembleMaintainable(builtObj, buildFrom);
+            AssembleMaintainable(builtObj, buildFrom);
 
             // Populate it using this class's specifics
             if (buildFrom.DataStructureRef != null)
@@ -59,7 +59,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 dataStructureReferenceType.SetTypedRef(dataStructureRefType);
                 builtObj.SetStructure(dataStructureReferenceType);
 
-                this.SetReference(dataStructureRefType, buildFrom.DataStructureRef);
+                SetReference(dataStructureRefType, buildFrom.DataStructureRef);
             }
 
             return builtObj;

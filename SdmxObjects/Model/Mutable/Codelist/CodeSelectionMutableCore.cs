@@ -57,18 +57,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
                 throw new ArgumentNullException(nameof(immutableObj));
             }
 
-            this._memberValues.AddRange(immutableObj.MemberValues.Select(v => new MemberValueMutableCore(v)));
-            this._isInclusive = immutableObj.IsInclusive;
+            _memberValues.AddRange(immutableObj.MemberValues.Select(v => new MemberValueMutableCore(v)));
+            _isInclusive = immutableObj.IsInclusive;
         }
 
         /// <inheritdoc/>
         public bool IsInclusive
         {
-            get => this._isInclusive;
-            set => this._isInclusive = value;
+            get => _isInclusive;
+            set => _isInclusive = value;
         }
 
         /// <inheritdoc/>
-        public IList<IMemberValueMutableObject> MemberValues => this._memberValues;
+        public IList<IMemberValueMutableObject> MemberValues => _memberValues;
     }
 }

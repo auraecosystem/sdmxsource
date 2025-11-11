@@ -53,7 +53,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         /// <param name="codelistSuperBeanBuilder">The codelist super bean builder.</param>
         public ConceptSchemeSuperObjectBuilder(CodelistSuperBeanBuilder codelistSuperBeanBuilder)
         {
-            this._codelistSuperBeanBuilder = codelistSuperBeanBuilder;
+            _codelistSuperBeanBuilder = codelistSuperBeanBuilder;
         }
 
         /// <summary>
@@ -103,7 +103,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
                         if (retrievalManager != null)
                         {
                             var codelist = retrievalManager.GetIdentifiableObject<ICodelistObject>(codelistRef);
-                            codelistSuperBean = this._codelistSuperBeanBuilder.Build(codelist);
+                            codelistSuperBean = _codelistSuperBeanBuilder.Build(codelist);
                         }
 
                         if (codelistSuperBean == null)
@@ -127,7 +127,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         /// <param name="codelistSuperBeanBuilder">The codelist super bean builder.</param>
         public void SetCodelistSuperBeanBuilder(CodelistSuperBeanBuilder codelistSuperBeanBuilder)
         {
-            this._codelistSuperBeanBuilder = codelistSuperBeanBuilder;
+            _codelistSuperBeanBuilder = codelistSuperBeanBuilder;
         }
     }
 }

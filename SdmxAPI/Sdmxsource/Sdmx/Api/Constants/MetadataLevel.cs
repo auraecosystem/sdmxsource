@@ -80,7 +80,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private MetadataLevel(MetadataLevelEnumType enumType, string headerParam)
             : base(enumType)
         {
-            this._headerParam = headerParam;
+            _headerParam = headerParam;
         }
 
         /// <summary>
@@ -94,7 +94,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <value>
         ///     The value.
         /// </value>
-        public string HeaderParam => this._headerParam;
+        public string HeaderParam => _headerParam;
 
         /// <summary>
         ///     Gets the instance of <see cref="MetadataLevel" /> mapped to <paramref name="enumType" />

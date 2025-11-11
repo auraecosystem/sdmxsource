@@ -136,8 +136,8 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
             /// </param>
             public EDIStructureParserEngine(IReadableDataLocation sourceData)
             {
-                this._ediReader = new EdiReader(sourceData);
-                this._twoLetterIsoLanguageName = CultureInfo.GetCultureInfo("en").TwoLetterISOLanguageName;
+                _ediReader = new EdiReader(sourceData);
+                _twoLetterIsoLanguageName = CultureInfo.GetCultureInfo("en").TwoLetterISOLanguageName;
             }
 
             /// <summary>
@@ -150,11 +150,11 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
             {
                 try
                 {
-                    return this.ValidateMessage();
+                    return ValidateMessage();
                 }
                 finally
                 {
-                    this._ediReader.Close();
+                    _ediReader.Close();
                 }
             }
 
@@ -163,7 +163,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
             /// </summary>
             public void Dispose()
             {
-                this.Dispose(true);
+                Dispose(true);
             }
 
             /// <summary>
@@ -174,9 +174,9 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
             /// </exception>
             private void AssertMoveNext()
             {
-                if (!this._ediReader.MoveNext())
+                if (!_ediReader.MoveNext())
                 {
-                    throw new SdmxSyntaxException("Unexpected end of file" + this._ediReader.CurrentLine);
+                    throw new SdmxSyntaxException("Unexpected end of file" + _ediReader.CurrentLine);
                 }
             }
 
@@ -185,34 +185,34 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
             /// </summary>
             private void DetermineDatasetMetadata()
             {
-                this.ReadNextLine();
-                EDIUtil.AssertPrefix(this._ediReader, EdiPrefix.DataStart, true);
-                this._datasetId = this._ediReader.CurrentLine;
+                ReadNextLine();
+                EDIUtil.AssertPrefix(_ediReader, EdiPrefix.DataStart, true);
+                _datasetId = _ediReader.CurrentLine;
 
-                this.AssertMoveNext();
-                EDIUtil.AssertPrefix(this._ediReader, EdiPrefix.DatasetAction, true);
-                if (this._ediReader.CurrentLine.Equals("6"))
+                AssertMoveNext();
+                EDIUtil.AssertPrefix(_ediReader, EdiPrefix.DatasetAction, true);
+                if (_ediReader.CurrentLine.Equals("6"))
                 {
-                    this._datasetAction = DatasetActionEnumType.Delete;
+                    _datasetAction = DatasetActionEnumType.Delete;
                 }
-                else if (this._ediReader.CurrentLine.Equals("7"))
+                else if (_ediReader.CurrentLine.Equals("7"))
                 {
-                    this._datasetAction = DatasetActionEnumType.Replace;
+                    _datasetAction = DatasetActionEnumType.Replace;
                 }
                 else
                 {
                     throw new SdmxSyntaxException(
-                        "Unknown Edi-Ts Dataset Action value : " + this._ediReader.CurrentLine);
+                        "Unknown Edi-Ts Dataset Action value : " + _ediReader.CurrentLine);
                 }
 
-                this.AssertMoveNext();
+                AssertMoveNext();
 
                 // Sort out the dates
-                this._reportingBegin = default(DateTime);
-                this._reportingEnd = default(DateTime);
+                _reportingBegin = default(DateTime);
+                _reportingEnd = default(DateTime);
 
-                EDIUtil.AssertPrefix(this._ediReader, EdiPrefix.DatasetDatetime, true);
-                string currentLine = this._ediReader.CurrentLine;
+                EDIUtil.AssertPrefix(_ediReader, EdiPrefix.DatasetDatetime, true);
+                string currentLine = _ediReader.CurrentLine;
                 if (!currentLine.StartsWith("242:", StringComparison.Ordinal))
                 {
                     throw new SdmxSyntaxException(
@@ -220,7 +220,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                         + EdiPrefix.DatasetDatetime + "242:' but did not find '242:'");
                 }
 
-                if (this._ediReader.CurrentLine.Length <= 4)
+                if (_ediReader.CurrentLine.Length <= 4)
                 {
                     throw new SdmxSyntaxException(
                         "Could not parse dataset preparation date '" + currentLine
@@ -231,7 +231,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                 var df = new DateFormat("yyyyMMddHHmm:ssF"); // .SSSz
                 try
                 {
-                    this._datasetPreperation = df.Parse(datePart);
+                    _datasetPreperation = df.Parse(datePart);
                 }
                 catch (FormatException e)
                 {
@@ -241,10 +241,10 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                         e);
                 }
 
-                this.AssertMoveNext();
-                if (EDIUtil.AssertPrefix(this._ediReader, EdiPrefix.DatasetDatetime, false))
+                AssertMoveNext();
+                if (EDIUtil.AssertPrefix(_ediReader, EdiPrefix.DatasetDatetime, false))
                 {
-                    currentLine = this._ediReader.CurrentLine;
+                    currentLine = _ediReader.CurrentLine;
                     if (!currentLine.StartsWith("Z02:", StringComparison.Ordinal))
                     {
                         throw new SdmxSyntaxException(
@@ -252,7 +252,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                             + EdiPrefix.DatasetDatetime + "242:' but did not find 'Z02:'");
                     }
 
-                    if (this._ediReader.CurrentLine.Length <= 4)
+                    if (_ediReader.CurrentLine.Length <= 4)
                     {
                         throw new SdmxSyntaxException(
                             "Could not parse dataset preparation date '" + currentLine
@@ -267,34 +267,34 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                     EdiTimeFormat timeFormat = EdiTimeFormatExtension.ParseString(timeFormatString);
                     datePart = currentLine.Substring(4, dateFormatStart - 4);
 
-                    this._reportingBegin = timeFormat.ParseDate(datePart);
+                    _reportingBegin = timeFormat.ParseDate(datePart);
                     if (timeFormat.IsRange())
                     {
-                        this._reportingEnd = timeFormat.ParseEndDate(datePart);
+                        _reportingEnd = timeFormat.ParseEndDate(datePart);
                     }
                     else
                     {
-                        this._reportingEnd = this._reportingBegin;
+                        _reportingEnd = _reportingBegin;
                     }
 
-                    this._reportingPeriod = this._reportingBegin;
-                    this._reportingEnd = DateUtil.MoveToEndofPeriod(this._reportingEnd, timeFormat.GetSdmxTimeFormat());
+                    _reportingPeriod = _reportingBegin;
+                    _reportingEnd = DateUtil.MoveToEndofPeriod(_reportingEnd, timeFormat.GetSdmxTimeFormat());
                 }
                 else
                 {
-                    this._ediReader.MoveBackLine();
+                    _ediReader.MoveBackLine();
                 }
 
-                this.AssertMoveNext();
-                EDIUtil.AssertPrefix(this._ediReader, EdiPrefix.DsdReference, true);
-                this._keyFamilyIdentifier = this._ediReader.CurrentLine;
+                AssertMoveNext();
+                EDIUtil.AssertPrefix(_ediReader, EdiPrefix.DsdReference, true);
+                _keyFamilyIdentifier = _ediReader.CurrentLine;
 
-                this.AssertMoveNext();
-                EDIUtil.AssertPrefix(this._ediReader, EdiPrefix.DatasetSendMethod, true);
+                AssertMoveNext();
+                EDIUtil.AssertPrefix(_ediReader, EdiPrefix.DatasetSendMethod, true);
 
-                this.AssertMoveNext();
-                EDIUtil.AssertPrefix(this._ediReader, EdiPrefix.DatasetMissingValueSymbol, true);
-                this._missingValue = this._ediReader.CurrentLine;
+                AssertMoveNext();
+                EDIUtil.AssertPrefix(_ediReader, EdiPrefix.DatasetMissingValueSymbol, true);
+                _missingValue = _ediReader.CurrentLine;
             }
 
             /// <summary>
@@ -319,9 +319,9 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
             private IParty ProcessMessageSender()
             {
                 // Seventh Line is the sending agency
-                this.ReadNextLine();
-                EDIUtil.AssertPrefix(this._ediReader, EdiPrefix.SendingAgency, true);
-                string sendingAgency = this._currentLine;
+                ReadNextLine();
+                EDIUtil.AssertPrefix(_ediReader, EdiPrefix.SendingAgency, true);
+                string sendingAgency = _currentLine;
 
                 //// this.ReadNextLine();
                 IList<ITextTypeWrapper> partyNames = new List<ITextTypeWrapper>();
@@ -351,14 +351,14 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                 IList<string> uri = null;
                 IList<string> x400 = null;
 
-                while (this._ediReader.MoveNext())
+                while (_ediReader.MoveNext())
                 {
-                    if (EDIUtil.AssertPrefix(this._ediReader, EdiPrefix.MessageIdProvidedBySender, false))
+                    if (EDIUtil.AssertPrefix(_ediReader, EdiPrefix.MessageIdProvidedBySender, false))
                     {
-                        string sendersMessageId = this._ediReader.CurrentLine;
-                        partyNames.Add(new TextTypeWrapperImpl(this._twoLetterIsoLanguageName, sendersMessageId, null));
+                        string sendersMessageId = _ediReader.CurrentLine;
+                        partyNames.Add(new TextTypeWrapperImpl(_twoLetterIsoLanguageName, sendersMessageId, null));
                     }
-                    else if (this._ediReader.LineType == EdiPrefix.ContactInformation)
+                    else if (_ediReader.LineType == EdiPrefix.ContactInformation)
                     {
                         contactInfoCount++;
                         if (contactInfoCount > 3)
@@ -383,7 +383,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                         x400 = new List<string>();
                         communicationChannellInfoCount = 0; // reset the communication channel count
 
-                        string ediCurrentLine = this._ediReader.CurrentLine;
+                        string ediCurrentLine = _ediReader.CurrentLine;
                         string[] contactInfoSplit = EDIUtil.SplitOnPlus(ediCurrentLine, 2);
 
                         string contactRoleTxt = contactInfoSplit[0];
@@ -413,10 +413,10 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                                 + ediCurrentLine);
                         }
 
-                        contactName.Add(new TextTypeWrapperImpl(this._twoLetterIsoLanguageName, contactNameTxt, null));
-                        contactRole.Add(new TextTypeWrapperImpl(this._twoLetterIsoLanguageName, contactRoleTxt, null));
+                        contactName.Add(new TextTypeWrapperImpl(_twoLetterIsoLanguageName, contactNameTxt, null));
+                        contactRole.Add(new TextTypeWrapperImpl(_twoLetterIsoLanguageName, contactRoleTxt, null));
                     }
-                    else if (this._ediReader.LineType == EdiPrefix.CommunicationNumber)
+                    else if (_ediReader.LineType == EdiPrefix.CommunicationNumber)
                     {
                         // We do not expect to see contact phone numbers before we have hit the contact information segment defining who the contact is
                         if (contactInfoCount == 0)
@@ -434,7 +434,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                                 "Edi Message can not contain more then 5 Com+ segments per Cta+ segment (communication number)");
                         }
 
-                        string ediCurrentLine = this._ediReader.CurrentLine;
+                        string ediCurrentLine = _ediReader.CurrentLine;
 
                         string[] numberChannelSplit = EDIUtil.SplitOnColon(ediCurrentLine, 2);
                         string communicationNumber = numberChannelSplit[0];
@@ -483,7 +483,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                                 new ContactCore(contactName, contactRole, null, email, fax, telephone, uri, x400));
                         }
 
-                        this._ediReader.MoveBackLine();
+                        _ediReader.MoveBackLine();
                         return new PartyCore(partyNames, sendingAgency, contacts, null);
                     }
                 }
@@ -497,8 +497,8 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
             /// <returns>true if the current line exists; otherwise false.</returns>
             private bool ReadNextLine()
             {
-                this._currentLine = this._ediReader.NextLine;
-                return this._currentLine != null;
+                _currentLine = _ediReader.NextLine;
+                return _currentLine != null;
             }
 
             /// <summary>
@@ -530,19 +530,19 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
             private IEdiMetadata ValidateMessage()
             {
                 // First line in the message start prefix
-                this.ReadNextLine();
+                ReadNextLine();
 
-                if (!this._ediReader.LineType.IsMessageStart())
+                if (!_ediReader.LineType.IsMessageStart())
                 {
                     throw new SdmxSyntaxException("Edi Message expected first line UNA:+.? '");
                 }
 
                 // Second line is the interchange header
-                this.ReadNextLine();
-                EDIUtil.AssertPrefix(this._ediReader, EdiPrefix.InterchangeHeader, true);
+                ReadNextLine();
+                EDIUtil.AssertPrefix(_ediReader, EdiPrefix.InterchangeHeader, true);
 
                 // Current line something like:  UNOC:3+5B0+AT2+120614:2345+IREF003063++GESMES/TS'
-                string[] interchangeHeaderSplitOnPlus = EDIUtil.SplitOnPlus(this._currentLine);
+                string[] interchangeHeaderSplitOnPlus = EDIUtil.SplitOnPlus(_currentLine);
 
                 bool isTest;
                 if (interchangeHeaderSplitOnPlus.Length == 7)
@@ -610,20 +610,20 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                 }
 
                 // Third line is the message identification
-                this.ReadNextLine();
+                ReadNextLine();
 
                 IEdiMetadata metadata = new EdiMetadata(
                     revieverIdentification, 
                     prepDate, 
                     interchangeMessageRef, 
                     appReference, 
-                    this._reportingBegin, 
-                    this._reportingEnd, 
+                    _reportingBegin, 
+                    _reportingEnd, 
                     isTest);
-                int messageIdentifications = this.ValidateMessageInterchangeHeader(metadata, 1);
-                EDIUtil.AssertPrefix(this._ediReader, EdiPrefix.EndMessage, true);
+                int messageIdentifications = ValidateMessageInterchangeHeader(metadata, 1);
+                EDIUtil.AssertPrefix(_ediReader, EdiPrefix.EndMessage, true);
 
-                string[] endMessageSplit = EDIUtil.SplitOnPlus(this._currentLine, 2);
+                string[] endMessageSplit = EDIUtil.SplitOnPlus(_currentLine, 2);
                 int numLines = EDIUtil.ParseStringAsInt(endMessageSplit[0]);
                 if (messageIdentifications != numLines)
                 {
@@ -658,9 +658,9 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
             /// </returns>
             private int ValidateMessageInterchangeHeader(IEdiMetadata metadata, int currentnum)
             {
-                int segmentStart = this._ediReader.LineNumber;
-                EDIUtil.AssertPrefix(this._ediReader, EdiPrefix.MessageIdentification, true);
-                string[] splitOnPlus = EDIUtil.SplitOnPlus(this._currentLine, 2);
+                int segmentStart = _ediReader.LineNumber;
+                EDIUtil.AssertPrefix(_ediReader, EdiPrefix.MessageIdentification, true);
+                string[] splitOnPlus = EDIUtil.SplitOnPlus(_currentLine, 2);
                 string messageIdentification = splitOnPlus[0];
 
                 if (!splitOnPlus[1].Equals("GESMES:2:1:E6"))
@@ -668,42 +668,42 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                     throw new ArgumentException("Expecting GESMES:2:1:E6 but was " + splitOnPlus[1]);
                 }
 
-                this.ReadNextLine();
-                EDIUtil.AssertPrefix(this._ediReader, EdiPrefix.MessageFunction, true);
-                MessageFunction messageFunction = MessageFunctionExtension.GetFromEdiStr(this._currentLine);
+                ReadNextLine();
+                EDIUtil.AssertPrefix(_ediReader, EdiPrefix.MessageFunction, true);
+                MessageFunction messageFunction = MessageFunctionExtension.GetFromEdiStr(_currentLine);
 
                 // Fifth Line is the message agency
-                this.ReadNextLine();
-                EDIUtil.AssertPrefix(this._ediReader, EdiPrefix.MessageAgency, true);
-                string messageAgency = this._currentLine;
+                ReadNextLine();
+                EDIUtil.AssertPrefix(_ediReader, EdiPrefix.MessageAgency, true);
+                string messageAgency = _currentLine;
 
                 // Sixth Line is the receiving agency
-                this.ReadNextLine();
-                EDIUtil.AssertPrefix(this._ediReader, EdiPrefix.ReceivingAgency, true);
-                string recievingAgency = this._currentLine;
+                ReadNextLine();
+                EDIUtil.AssertPrefix(_ediReader, EdiPrefix.ReceivingAgency, true);
+                string recievingAgency = _currentLine;
 
-                IParty sendingAgency = this.ProcessMessageSender();
+                IParty sendingAgency = ProcessMessageSender();
 
-                int documentStart = this._ediReader.LineNumber;
+                int documentStart = _ediReader.LineNumber;
                 if (messageFunction.IsData())
                 {
-                    this.DetermineDatasetMetadata();
-                    metadata.ReportingBegin = this._reportingBegin;
-                    metadata.ReportingEnd = this._reportingEnd;
+                    DetermineDatasetMetadata();
+                    metadata.ReportingBegin = _reportingBegin;
+                    metadata.ReportingEnd = _reportingEnd;
                 }
 
                 bool inRecursive = false;
                 IList<IKeyValue> datasetAttributes = new List<IKeyValue>();
-                while (this._currentLine != null)
+                while (_currentLine != null)
                 {
                     try
                     {
-                        this.ReadNextLine();
+                        ReadNextLine();
                         if (!messageFunction.IsData())
                         {
-                            if (this._ediReader.LineType.IsDataSegment())
+                            if (_ediReader.LineType.IsDataSegment())
                             {
-                                documentStart = this._ediReader.LineNumber + 1;
+                                documentStart = _ediReader.LineNumber + 1;
                                 throw new SdmxSyntaxException(
                                     "Message function is " + messageFunction.GetEdiString()
                                     + " but message contains a data segment. Line number : " + documentStart);
@@ -711,7 +711,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                         }
                         else if (!messageFunction.IsStructure())
                         {
-                            if (this._ediReader.LineType.IsStructureSegment())
+                            if (_ediReader.LineType.IsStructureSegment())
                             {
                                 throw new SdmxSyntaxException(
                                     "Message function is " + messageFunction.GetEdiString()
@@ -722,52 +722,52 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                         // Check For Any Dataset Attributes And Store Them
                         if (messageFunction.IsData())
                         {
-                            if (this._ediReader.LineType == EdiPrefix.DatasetAttributeScope)
+                            if (_ediReader.LineType == EdiPrefix.DatasetAttributeScope)
                             {
-                                int scope = int.Parse(this._ediReader.CurrentLine, CultureInfo.InvariantCulture);
+                                int scope = int.Parse(_ediReader.CurrentLine, CultureInfo.InvariantCulture);
 
                                 // 1 = dataset, 4=mix of dimensions, 5=observation
                                 if (scope == 1)
                                 {
-                                    this.ReadNextLine();
-                                    EDIUtil.AssertPrefix(this._ediReader, EdiPrefix.DatasetDataAttribute, true);
+                                    ReadNextLine();
+                                    EDIUtil.AssertPrefix(_ediReader, EdiPrefix.DatasetDataAttribute, true);
                                     while (true)
                                     {
-                                        this.ReadNextLine();
-                                        if (this._ediReader.LineType != EdiPrefix.DatasetAttributeCoded
-                                            && this._ediReader.LineType != EdiPrefix.DatasetAttributeUncoded)
+                                        ReadNextLine();
+                                        if (_ediReader.LineType != EdiPrefix.DatasetAttributeCoded
+                                            && _ediReader.LineType != EdiPrefix.DatasetAttributeUncoded)
                                         {
-                                            this._ediReader.MoveBackLine();
+                                            _ediReader.MoveBackLine();
                                             break;
                                         }
 
-                                        string attributeConceptId = this._ediReader.CurrentLine;
+                                        string attributeConceptId = _ediReader.CurrentLine;
                                         string attributeValue = null;
-                                        if (this._ediReader.LineType == EdiPrefix.DatasetAttributeCoded)
+                                        if (_ediReader.LineType == EdiPrefix.DatasetAttributeCoded)
                                         {
                                             // Move to the code value Line
-                                            this.AssertMoveNext();
+                                            AssertMoveNext();
 
                                             // If the current line is the attribute value then store it, otherwise
-                                            if (EDIUtil.AssertPrefix(this._ediReader, EdiPrefix.CodeValue, false))
+                                            if (EDIUtil.AssertPrefix(_ediReader, EdiPrefix.CodeValue, false))
                                             {
-                                                attributeValue = this._ediReader.CurrentLine;
+                                                attributeValue = _ediReader.CurrentLine;
                                             }
                                             else
                                             {
-                                                this._ediReader.MoveBackLine();
+                                                _ediReader.MoveBackLine();
                                             }
                                         }
-                                        else if (this._ediReader.LineType == EdiPrefix.DatasetAttributeUncoded)
+                                        else if (_ediReader.LineType == EdiPrefix.DatasetAttributeUncoded)
                                         {
                                             string compositeValue = string.Empty;
                                             while (true)
                                             {
                                                 // Move to the next line and see if it is Free Text
-                                                this.AssertMoveNext();
-                                                if (EDIUtil.AssertPrefix(this._ediReader, EdiPrefix.String, false))
+                                                AssertMoveNext();
+                                                if (EDIUtil.AssertPrefix(_ediReader, EdiPrefix.String, false))
                                                 {
-                                                    compositeValue += this._ediReader.ParseTextString();
+                                                    compositeValue += _ediReader.ParseTextString();
                                                 }
                                                 else
                                                 {
@@ -776,7 +776,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                                             }
 
                                             attributeValue = compositeValue;
-                                            this._ediReader.MoveBackLine();
+                                            _ediReader.MoveBackLine();
                                         }
 
                                         datasetAttributes.Add(new KeyValueImpl(attributeValue, attributeConceptId));
@@ -785,17 +785,17 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                             }
                         }
 
-                        if (this._ediReader.LineType.IsEndMessageAdministration())
+                        if (_ediReader.LineType.IsEndMessageAdministration())
                         {
-                            if (this._ediReader.IsBackLine)
+                            if (_ediReader.IsBackLine)
                             {
-                                this._ediReader.MoveNext();
+                                _ediReader.MoveNext();
                             }
 
-                            string[] splitMessAdminOnPlus = EDIUtil.SplitOnPlus(this._currentLine, 2);
+                            string[] splitMessAdminOnPlus = EDIUtil.SplitOnPlus(_currentLine, 2);
                             string numLinesString = splitMessAdminOnPlus[0];
                             int numLines = EDIUtil.ParseStringAsInt(numLinesString);
-                            int segmentCount = this._ediReader.LineNumber - segmentStart + 1;
+                            int segmentCount = _ediReader.LineNumber - segmentStart + 1;
                             if (segmentCount != numLines)
                             {
                                 throw new SdmxSemmanticException(
@@ -805,17 +805,17 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
 
                             IEdiDocumentPosition documentPosition = new EdiDocumentPosition(
                                 documentStart, 
-                                this._ediReader.LineNumber, 
+                                _ediReader.LineNumber, 
                                 messageFunction.IsStructure(), 
-                                this._datasetId, 
+                                _datasetId, 
                                 messageAgency, 
                                 sendingAgency, 
                                 recievingAgency, 
-                                this._datasetAction, 
-                                this._keyFamilyIdentifier, 
-                                this._missingValue, 
-                                this._datasetPreperation, 
-                                this._reportingPeriod, 
+                                _datasetAction, 
+                                _keyFamilyIdentifier, 
+                                _missingValue, 
+                                _datasetPreperation, 
+                                _reportingPeriod, 
                                 datasetAttributes);
                             metadata.AddDocumentIndex(documentPosition);
 
@@ -828,11 +828,11 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                             }
 
                             // Either we have another message identification or an end message
-                            this.ReadNextLine();
-                            if (this._ediReader.LineType.IsMessageIdentification())
+                            ReadNextLine();
+                            if (_ediReader.LineType.IsMessageIdentification())
                             {
                                 inRecursive = true;
-                                return this.ValidateMessageInterchangeHeader(metadata, ++currentnum);
+                                return ValidateMessageInterchangeHeader(metadata, ++currentnum);
                             }
 
                             return currentnum;
@@ -864,9 +864,9 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
             {
                 if (disposed)
                 {
-                    if (this._ediReader != null)
+                    if (_ediReader != null)
                     {
-                        this._ediReader.Dispose();
+                        _ediReader.Dispose();
                     }
                 }
             }

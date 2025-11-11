@@ -65,7 +65,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             var subscriptionType = new SubscriptionType();
 
             // 1. Set organisation reference
-            var xref = this.SetOrganisationReference(buildFrom, subscriptionType);
+            var xref = SetOrganisationReference(buildFrom, subscriptionType);
 
             // TODO HACK this needs testing compare with Java output. Similar method is used in Java 0.9.1
             // try to add XSD namespace of AgencyRefType
@@ -86,7 +86,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             SetValidityPeriod(buildFrom, subscriptionType);
 
             // 5. Build Subscription Events
-            this.BuildSubscriptionEvents(buildFrom, subscriptionType);
+            BuildSubscriptionEvents(buildFrom, subscriptionType);
 
             return subscriptionType;
         }
@@ -408,7 +408,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                             dataRegistrationEventsType.Category.Add(catRef);
                             var categoryRefType = new CategoryRefType();
                             catRef.SetTypedRef(categoryRefType);
-                            this.SetReference(categoryRefType, structureReference);
+                            SetReference(categoryRefType, structureReference);
                         }
 
                         break;
@@ -418,7 +418,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                             var provisionAgreementRefType = new ProvisionAgreementRefType();
                             provisionRef.SetTypedRef(provisionAgreementRefType);
                             dataRegistrationEventsType.ProvisionAgreement.Add(provisionRef);
-                            this.SetReference(provisionAgreementRefType, structureReference);
+                            SetReference(provisionAgreementRefType, structureReference);
                         }
 
                         break;
@@ -429,7 +429,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                             var refType = new DataProviderRefType();
                             providerRef.SetTypedRef(refType);
 
-                            this.SetReference(refType, structureReference);
+                            SetReference(refType, structureReference);
                         }
 
                         break;
@@ -478,17 +478,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                     case SdmxStructureEnumType.Category:
                         var catRef = new CategoryReferenceType();
                         metadatadataRegistrationEventsType.Category.Add(catRef);
-                        this.SetReference(catRef.SetTypedRef(new CategoryRefType()), structureReference);
+                        SetReference(catRef.SetTypedRef(new CategoryRefType()), structureReference);
                         break;
                     case SdmxStructureEnumType.ProvisionAgreement:
                         var provisionRef = new ProvisionAgreementReferenceType();
                         metadatadataRegistrationEventsType.ProvisionAgreement.Add(provisionRef);
-                        this.SetReference(provisionRef.SetTypedRef(new ProvisionAgreementRefType()), structureReference);
+                        SetReference(provisionRef.SetTypedRef(new ProvisionAgreementRefType()), structureReference);
                         break;
                     case SdmxStructureEnumType.DataProvider:
                         var providerRef = new DataProviderReferenceType();
                         metadatadataRegistrationEventsType.DataProvider.Add(providerRef);
-                        this.SetReference(providerRef.SetTypedRef(new DataProviderRefType()), structureReference);
+                        SetReference(providerRef.SetTypedRef(new DataProviderRefType()), structureReference);
 
                         break;
                     case SdmxStructureEnumType.MetadataFlow:
@@ -524,10 +524,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             switch (buildFrom.SubscriptionType)
             {
                 case SubscriptionEnumType.DataRegistration:
-                    this.BuildDataSubscription(eventSelector, structureReferences);
+                    BuildDataSubscription(eventSelector, structureReferences);
                     break;
                 case SubscriptionEnumType.MetadataRegistration:
-                    this.BuildMetadataSubscription(eventSelector, structureReferences);
+                    BuildMetadataSubscription(eventSelector, structureReferences);
                     break;
                 case SubscriptionEnumType.Structure:
                     BuildStructureSubscription(eventSelector, structureReferences);
@@ -548,7 +548,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             var xref = new OrganisationRefType();
             orfRef.SetTypedRef(xref);
 
-            this.SetReference(xref, buildFrom.Owner);
+            SetReference(xref, buildFrom.Owner);
             return xref;
         }
     }

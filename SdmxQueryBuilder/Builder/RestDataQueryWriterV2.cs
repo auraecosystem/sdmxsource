@@ -47,7 +47,7 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Builder
 
         public RestDataQueryWriterV2(StringBuilder stringBuilder)
         {
-            this._stringBuilder = stringBuilder ?? throw new ArgumentNullException(nameof(stringBuilder));
+            _stringBuilder = stringBuilder ?? throw new ArgumentNullException(nameof(stringBuilder));
 
         }
 

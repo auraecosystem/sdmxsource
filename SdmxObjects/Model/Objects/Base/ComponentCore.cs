@@ -93,18 +93,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 throw new ArgumentNullException("itemMutableObject");
             }
-            this._usage = itemMutableObject.Usage;
+            _usage = itemMutableObject.Usage;
             try
             {
                 if (itemMutableObject.Representation != null)
                 {
-                    this.LocalRepresentation = new RepresentationCore(itemMutableObject.Representation, this);
+                    LocalRepresentation = new RepresentationCore(itemMutableObject.Representation, this);
                 }
                 _representedObject = new RepresentedObjectCore(LocalRepresentation);//can accept null
 
                 if (itemMutableObject.ConceptRef != null)
                 {
-                    this._conceptRef = new CrossReferenceImpl(this, itemMutableObject.ConceptRef);
+                    _conceptRef = new CrossReferenceImpl(this, itemMutableObject.ConceptRef);
                 }
             }
             catch (Exception th)
@@ -114,7 +114,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             if (validateComponentAttributes)
             {
-                this.ValidateComponentAttributes();
+                ValidateComponentAttributes();
             }
         }
 
@@ -145,17 +145,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             if (representation != null)
             {
-                this.LocalRepresentation = new RepresentationCore(representation, this);
+                LocalRepresentation = new RepresentationCore(representation, this);
             }
             _representedObject = new RepresentedObjectCore(LocalRepresentation);//can accept null
 
             if (createdFrom.ConceptIdentity != null)
             {
-                this._conceptRef = RefUtil.CreateReference(this, createdFrom.ConceptIdentity);
+                _conceptRef = RefUtil.CreateReference(this, createdFrom.ConceptIdentity);
             }
 
             // FUNC 2.1 put in Concept Identifity = conceptRef
-            this.ValidateComponentAttributes();
+            ValidateComponentAttributes();
         }
 
         /// <summary>
@@ -187,19 +187,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             var simpleDataStructureRepresentationType = createdFrom.GetTypedLocalRepresentation<SimpleDataStructureRepresentationType>();
             if (simpleDataStructureRepresentationType != null)
             {
-                this.LocalRepresentation = new RepresentationCore(simpleDataStructureRepresentationType, this);
+                LocalRepresentation = new RepresentationCore(simpleDataStructureRepresentationType, this);
             }
             _representedObject = new RepresentedObjectCore(LocalRepresentation);//can accept null
 
             if (createdFrom.ConceptIdentity != null)
             {
-                this._conceptRef = RefUtil.CreateReference(this, createdFrom.ConceptIdentity);
+                _conceptRef = RefUtil.CreateReference(this, createdFrom.ConceptIdentity);
             }
 
             // FUNC 2.1 put in Concept Identifity = conceptRef
             if (shouldValidate)
             {
-                this.ValidateComponentAttributes();
+                ValidateComponentAttributes();
             }
         }
 
@@ -268,7 +268,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             if (string.IsNullOrWhiteSpace(conceptAgency))
             {
-                conceptAgency = this.MaintainableParent.AgencyId;
+                conceptAgency = MaintainableParent.AgencyId;
             }
 
             if (textFormat != null || ObjectUtil.ValidOneString(codelistAgency, codelistId, codelistVersion))
@@ -277,16 +277,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 {
                     if (string.IsNullOrWhiteSpace(codelistAgency))
                     {
-                        codelistAgency = this.MaintainableParent.AgencyId;
+                        codelistAgency = MaintainableParent.AgencyId;
                     }
                 }
 
-                this.LocalRepresentation = new RepresentationCore(textFormat, codelistAgency, codelistId, codelistVersion, this);
+                LocalRepresentation = new RepresentationCore(textFormat, codelistAgency, codelistId, codelistVersion, this);
             }
             _representedObject = new RepresentedObjectCore(LocalRepresentation);//can accept null
 
-            this._conceptRef = ConceptRefUtil.BuildConceptRef(this, conceptSchemeAgency, conceptSchemeId, conceptSchemeVersion, conceptAgency, conceptId);
-            this.ValidateComponentAttributes();
+            _conceptRef = ConceptRefUtil.BuildConceptRef(this, conceptSchemeAgency, conceptSchemeId, conceptSchemeVersion, conceptAgency, conceptId);
+            ValidateComponentAttributes();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -330,18 +330,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             if (!string.IsNullOrWhiteSpace(codelistId))
             {
-                this.LocalRepresentation = new RepresentationCore(codelistId, this);
+                LocalRepresentation = new RepresentationCore(codelistId, this);
             }
             _representedObject = new RepresentedObjectCore(LocalRepresentation);//can accept null
 
-            this._conceptRef = new CrossReferenceImpl(
+            _conceptRef = new CrossReferenceImpl(
                 this, 
-                this.MaintainableParent.AgencyId, 
+                MaintainableParent.AgencyId, 
                 ConceptSchemeObject.DefaultSchemeVersion, 
                 ConceptSchemeObject.DefaultSchemeVersion, 
                 SdmxStructureEnumType.Concept, 
                 conceptId);
-            this.ValidateComponentAttributes();
+            ValidateComponentAttributes();
         }
 
         /// <summary>
@@ -351,7 +351,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._conceptRef;
+                return _conceptRef;
             }
         }
 
@@ -364,7 +364,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this.BuildComponentId();
+                return BuildComponentId();
             }
         }
 
@@ -375,12 +375,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._localRepresentation;
+                return _localRepresentation;
             }
 
             protected set // assume this will change in the constructor only ?
             {
-                this._localRepresentation = value;
+                _localRepresentation = value;
                 _representedObject = new RepresentedObjectCore(_localRepresentation);
             }
         }
@@ -391,7 +391,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         public virtual IRepresentation Representation => _representedObject.Representation;
 
         /// <inheritdoc/>
-        public UsageType? Usage => this._usage;
+        public UsageType? Usage => _usage;
 
         /// <inheritdoc/>
         public bool Mandatory => Usage == UsageType.Mandatory;
@@ -438,23 +438,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return false;
             }
 
-            if (this._usage != component.Usage)
+            if (_usage != component.Usage)
             {
                 return false;
             }
 
-            if (!this.Equivalent(this._conceptRef, component.ConceptRef))
+            if (!Equivalent(_conceptRef, component.ConceptRef))
             {
                 return false;
             }
 
-            if (!this.Equivalent(this.LocalRepresentation, component.Representation, includeFinalProperties))
+            if (!Equivalent(LocalRepresentation, component.Representation, includeFinalProperties))
             {
                 return false;
             }
 
 
-            return this.DeepEqualsIdentifiable(component, includeFinalProperties);
+            return DeepEqualsIdentifiable(component, includeFinalProperties);
         }
 
         /// <summary>
@@ -463,7 +463,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         protected internal void ValidateComponentAttributes()
         {
-            this.ValidateComponetReference();
+            ValidateComponetReference();
             base.ValidateId(false);
         }
 
@@ -487,7 +487,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             var composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this.LocalRepresentation, composites);
+            AddToCompositeSet(LocalRepresentation, composites);
             return composites;
         }
 
@@ -503,16 +503,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </exception>
         protected void ValidateComponetReference()
         {
-            if (this._conceptRef == null)
+            if (_conceptRef == null)
             {
-                throw new SdmxSemmanticException(ExceptionCode.ObjectMissingRequiredAttribute, this.StructureType.GetType(), "conceptRef");
+                throw new SdmxSemmanticException(ExceptionCode.ObjectMissingRequiredAttribute, StructureType.GetType(), "conceptRef");
             }
 
-            if (this._conceptRef.TargetReference != SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Concept))
+            if (_conceptRef.TargetReference != SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Concept))
             {
                 throw new SdmxSemmanticException(
                     "Component reference is invalid, expected " + SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Concept).GetType() + " reference, got "
-                    + this._conceptRef.TargetReference.GetType() + " reference");
+                    + _conceptRef.TargetReference.GetType() + " reference");
             }
         }
 
@@ -528,9 +528,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return base.Id;
             }
 
-            if (this._conceptRef != null)
+            if (_conceptRef != null)
             {
-                return this._conceptRef.ChildReference.Id;
+                return _conceptRef.ChildReference.Id;
             }
 
             throw new SdmxSemmanticException("Id not set for component");

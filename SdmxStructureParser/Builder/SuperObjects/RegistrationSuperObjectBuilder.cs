@@ -50,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         /// <param name="provisionSuperObjectBuilder">The provision super object builder.</param>
         public RegistrationSuperObjectBuilder(ProvisionSuperObjectBuilder provisionSuperObjectBuilder)
         {
-            this._provisionSuperObjectBuilder = provisionSuperObjectBuilder;
+            _provisionSuperObjectBuilder = provisionSuperObjectBuilder;
         }
 
         /// <summary>
@@ -103,7 +103,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
                     throw new CrossReferenceException(buildFrom.ProvisionAgreementRef);
                 }
 
-                    provisionSuperBean = this._provisionSuperObjectBuilder.Build(provision, retrievalManager, existingBeans);
+                    provisionSuperBean = _provisionSuperObjectBuilder.Build(provision, retrievalManager, existingBeans);
                 existingBeans.AddProvision(provisionSuperBean);
             }
 

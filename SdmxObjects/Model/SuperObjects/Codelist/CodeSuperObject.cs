@@ -56,17 +56,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
             }
 
             IList<ICode> childCodes;
-            this.Children = new List<ICodeSuperObject>();
+            Children = new List<ICodeSuperObject>();
             if (codeChildMap.TryGetValue(code, out childCodes))
             {
                 foreach (var childCode in childCodes)
                 {
                     var child = new CodeSuperObject(codelist, childCode, codeChildMap, this);
-                    this.Children.Add(child);
+                    Children.Add(child);
                 }
             }
 
-            this.Parent = parent;
+            Parent = parent;
         }
 
         /// <summary>
@@ -105,7 +105,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
         /// </returns>
         public bool HasChildren()
         {
-            return this.Children != null && this.Children.Count > 0;
+            return Children != null && Children.Count > 0;
         }
 
         /// <summary>
@@ -116,7 +116,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
         /// </returns>
         public bool HasParent()
         {
-            return this.Parent != null;
+            return Parent != null;
         }
     }
 }

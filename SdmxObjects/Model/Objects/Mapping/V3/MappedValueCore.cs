@@ -52,15 +52,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
 
         public MappedValueCore(IMappedValueMutableObject createdFrom, IMappedRelationshipObject parent) : base(createdFrom, parent)
         {
-            this._value = createdFrom.Value;
-            this._isRegEx = createdFrom.RegEx;
+            _value = createdFrom.Value;
+            _isRegEx = createdFrom.RegEx;
             if (createdFrom.StartIndex > 0)
             {
-                this._startIndex = createdFrom.StartIndex;
+                _startIndex = createdFrom.StartIndex;
             }
             if (createdFrom.EndIndex > 0)
             {
-                this._endIndex = createdFrom.EndIndex;
+                _endIndex = createdFrom.EndIndex;
             }
 
         }
@@ -99,11 +99,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
             {
                 if (diffReport != null)
                 {
-                    diffReport.AddDiff(this, "MappedValue", this.ToString(), null);
+                    diffReport.AddDiff(this, "MappedValue", ToString(), null);
                 }
                 return false;
             }
-            return this.Equals(sdmxObject, diffReport);
+            return Equals(sdmxObject, diffReport);
         }
        
         protected override ISet<ISdmxObject> GetCompositesInternal()
@@ -153,7 +153,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
   
         public string ToString()
         {
-            return this.Value + "+" + this.StartIndex + "+" + this.EndIndex + "+" + this._isRegEx;
+            return Value + "+" + StartIndex + "+" + EndIndex + "+" + _isRegEx;
         }
     }
 

@@ -212,7 +212,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private MessageType(MessageEnumType enumType, string nodeName)
             : base(enumType)
         {
-            this._nodeName = nodeName;
+            _nodeName = nodeName;
         }
 
         /// <summary>
@@ -233,7 +233,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._nodeName;
+                return _nodeName;
             }
         }
 

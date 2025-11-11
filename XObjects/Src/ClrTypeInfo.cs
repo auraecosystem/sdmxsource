@@ -385,8 +385,8 @@ namespace Xml.Schema.Linq.CodeGen {
             bool anonymousType, 
             bool setVariety)
         {
-            this.typeName = name;
-            this.typeNs = ns;
+            typeName = name;
+            typeNs = ns;
             this.schemaObject = schemaObject;
             
             XmlSchemaType schemaType = schemaObject as XmlSchemaType;
@@ -425,7 +425,7 @@ namespace Xml.Schema.Linq.CodeGen {
             {
                 typeRefFlags |= ClrTypeRefFlags.IsLocalType;
             }
-            this.typeRefOrigin = SchemaOrigin.Fragment;
+            typeRefOrigin = SchemaOrigin.Fragment;
         }
 
         private void SetVariety(XmlSchemaDatatype datatype) {
@@ -548,7 +548,7 @@ namespace Xml.Schema.Linq.CodeGen {
             string parentTypeClrNs, 
             Dictionary<XmlSchemaObject, string> nameMappings)
         {
-            Debug.Assert(this.IsSimpleType);
+            Debug.Assert(IsSimpleType);
             string clrTypeName = null;
             XmlSchemaObject key = schemaObject;
             if (IsTypeRef) 
@@ -626,19 +626,19 @@ namespace Xml.Schema.Linq.CodeGen {
         
         internal bool IsStar {
             get {
-                return this.occursInSchema == Occurs.ZeroOrMore;
+                return occursInSchema == Occurs.ZeroOrMore;
             }
         }
 
         internal bool IsPlus {
             get {
-                return this.occursInSchema == Occurs.OneOrMore;
+                return occursInSchema == Occurs.OneOrMore;
             }
         }
 
         internal bool IsQMark {
             get {
-                return this.occursInSchema == Occurs.ZeroOrOne;
+                return occursInSchema == Occurs.ZeroOrOne;
             }
         }
         
@@ -681,9 +681,9 @@ namespace Xml.Schema.Linq.CodeGen {
         GroupingFlags groupingFlags;
 
         internal GroupingInfo(ContentModelType cmType, Occurs occursInSchema) {
-            this.contentModelType = cmType;
+            contentModelType = cmType;
             this.occursInSchema = occursInSchema;
-            this.contentType = ContentType.Grouping;
+            contentType = ContentType.Grouping;
             if ((int)occursInSchema > (int)Occurs.ZeroOrOne) {
                 groupingFlags |= GroupingFlags.Repeating;
             }

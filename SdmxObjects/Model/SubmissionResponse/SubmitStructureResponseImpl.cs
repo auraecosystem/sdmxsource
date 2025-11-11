@@ -59,14 +59,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SubmissionResponse
         /// </exception>
         public SubmitStructureResponseImpl(IStructureReference structureReference, IErrorList errorList)
         {
-            this._structureReference = structureReference;
-            this._errorList = errorList;
+            _structureReference = structureReference;
+            _errorList = errorList;
             if (structureReference != null && structureReference.TargetUrn == null)
             {
                 throw new ArgumentException("SubmitStructureResponseImpl expects a complete IStructureReference");
             }
 
-            if (!this.IsError)
+            if (!IsError)
             {
                 if (structureReference == null)
                 {
@@ -82,7 +82,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SubmissionResponse
         {
             get
             {
-                return this._errorList;
+                return _errorList;
             }
         }
 
@@ -93,7 +93,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SubmissionResponse
         {
             get
             {
-                return this._errorList != null && !this._errorList.Warning;
+                return _errorList != null && !_errorList.Warning;
             }
         }
 
@@ -104,7 +104,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SubmissionResponse
         {
             get
             {
-                return this._structureReference;
+                return _structureReference;
             }
         }
     }

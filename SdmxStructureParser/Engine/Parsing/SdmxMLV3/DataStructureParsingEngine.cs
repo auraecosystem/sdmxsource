@@ -129,7 +129,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
         private IGroupMutableObject ParseGroup(XmlReader reader)
         {
             IGroupMutableObject groupMutableBean = new GroupMutableCore();
-            ParseIdentifiableNext(reader, groupMutableBean, this.ParseStartGroup());
+            ParseIdentifiableNext(reader, groupMutableBean, ParseStartGroup());
             return groupMutableBean;
         }
 
@@ -191,7 +191,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
             });
             consumerMap.Put("MeasureList", (bean, reader) => {
                 bean.MeasureList = new MeasureListMutableCore();
-                ParseAnnotableNext(reader, bean.MeasureList, this.ParseMeasureList());
+                ParseAnnotableNext(reader, bean.MeasureList, ParseMeasureList());
             });
 
             ParseNext(r, b, consumerMap);

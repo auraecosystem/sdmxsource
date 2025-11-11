@@ -49,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         public virtual void Assemble(CodelistMapType assembleInto, ICodelistMapObject assembleFrom)
         {
             // Populate it from inherited super
-            this.AssembleMap(assembleInto, assembleFrom);
+            AssembleMap(assembleInto, assembleFrom);
 
             // Child maps
             foreach (IItemMap eachMapBean in assembleFrom.Items)

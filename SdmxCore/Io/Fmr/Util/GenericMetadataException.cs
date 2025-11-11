@@ -43,14 +43,14 @@ namespace Io.Fmr.Validation.Util
         public void SetFilename(string filepath)
         {
             FileInfo f = new FileInfo(filepath);
-            this._filename = f.Name;
+            _filename = f.Name;
         }
 
         public string Filename => _filename;     
      
         public string ReportName 
         {
-            set => this._reportName = value + "Error-" + this._filename + ".json"; 
+            set => _reportName = value + "Error-" + _filename + ".json"; 
             get => _reportName;
         }
        
@@ -63,7 +63,7 @@ namespace Io.Fmr.Validation.Util
             get
             {
                 List<string> errorMessages = new List<string>();
-                foreach (var entry in this._exceptions)
+                foreach (var entry in _exceptions)
                 {
                     errorMessages.Add(entry.Message);
                 }
@@ -89,7 +89,7 @@ namespace Io.Fmr.Validation.Util
 
         public void WriteError(string label)
         {
-            _reportError[label] = this.Errors;
+            _reportError[label] = Errors;
             ReportName = label;
             MetadataValidationReportWriter report = new MetadataValidationReportWriter();
             try

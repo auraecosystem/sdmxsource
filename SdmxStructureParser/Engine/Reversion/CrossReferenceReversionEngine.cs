@@ -160,66 +160,66 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
                     break;
                 case SdmxStructureEnumType.Categorisation:
                     return
-                        this.categorisationCrossReferenceUpdaterEngine.UpdateReferences(
+                        categorisationCrossReferenceUpdaterEngine.UpdateReferences(
                             (ICategorisationObject)maintianable, 
                             updateReferences, 
                             newVersionNumber);
                 case SdmxStructureEnumType.ConceptScheme:
                     return
-                        this.conceptSchemeCrossReferenceUpdaterEngine.UpdateReferences(
+                        conceptSchemeCrossReferenceUpdaterEngine.UpdateReferences(
                             (IConceptSchemeObject)maintianable, 
                             updateReferences, 
                             newVersionNumber);
                 case SdmxStructureEnumType.ContentConstraint:
                     break;
                 case SdmxStructureEnumType.Dataflow:
-                    return this.dataflowCrossReferenceUpdaterEngine.UpdateReferences(
+                    return dataflowCrossReferenceUpdaterEngine.UpdateReferences(
                         (IDataflowObject)maintianable, 
                         updateReferences, 
                         newVersionNumber);
                 case SdmxStructureEnumType.Dsd:
                     return
-                        this.dataStructureCrossReferenceUpdaterEngine.UpdateReferences(
+                        dataStructureCrossReferenceUpdaterEngine.UpdateReferences(
                             (IDataStructureObject)maintianable, 
                             updateReferences, 
                             newVersionNumber);
                 case SdmxStructureEnumType.HierarchicalCodelist:
                     return
-                        this.hierarchicCodelistCrossReferenceUpdaterEngine.UpdateReferences(
+                        hierarchicCodelistCrossReferenceUpdaterEngine.UpdateReferences(
                             (IHierarchicalCodelistObject)maintianable, 
                             updateReferences, 
                             newVersionNumber);
                 case SdmxStructureEnumType.MetadataFlow:
-                    return this.metadataflowCrossReferenceUpdaterEngine.UpdateReferences(
+                    return metadataflowCrossReferenceUpdaterEngine.UpdateReferences(
                         (IMetadataFlow)maintianable, 
                         updateReferences, 
                         newVersionNumber);
                 case SdmxStructureEnumType.Msd:
                     return
-                        this.metadataStructureCrossReferenceUpdaterEngine.UpdateReferences(
+                        metadataStructureCrossReferenceUpdaterEngine.UpdateReferences(
                             (IMetadataStructureDefinitionObject)maintianable, 
                             updateReferences, 
                             newVersionNumber);
                 case SdmxStructureEnumType.Process:
-                    return this.processCrossReferenceUpdater.UpdateReferences(
+                    return processCrossReferenceUpdater.UpdateReferences(
                         (IProcessObject)maintianable, 
                         updateReferences, 
                         newVersionNumber);
                 case SdmxStructureEnumType.ProvisionAgreement:
                     return
-                        this.provisionCrossReferenceUpdaterEngine.UpdateReferences(
+                        provisionCrossReferenceUpdaterEngine.UpdateReferences(
                             (IProvisionAgreementObject)maintianable, 
                             updateReferences, 
                             newVersionNumber);
                 case SdmxStructureEnumType.ReportingTaxonomy:
                     return
-                        this.reportingTaxonomyBeanCrossReferenceUpdaterEngine.UpdateReferences(
+                        reportingTaxonomyBeanCrossReferenceUpdaterEngine.UpdateReferences(
                             (IReportingTaxonomyObject)maintianable, 
                             updateReferences, 
                             newVersionNumber);
                 case SdmxStructureEnumType.StructureSet:
                     return
-                        this.structureSetCrossReferenceUpdaterEngine.UpdateReferences(
+                        structureSetCrossReferenceUpdaterEngine.UpdateReferences(
                             (IStructureSetObject)maintianable, 
                             updateReferences, 
                             newVersionNumber);

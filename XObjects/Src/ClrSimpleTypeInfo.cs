@@ -14,7 +14,7 @@ namespace Xml.Schema.Linq.CodeGen {
         internal ClrSimpleTypeInfo(XmlSchemaType innerType)
         {
              this.innerType = innerType;
-             this.variety = innerType.Datatype.Variety;
+             variety = innerType.Datatype.Variety;
         }
          
         internal CompiledFacets RestrictionFacets

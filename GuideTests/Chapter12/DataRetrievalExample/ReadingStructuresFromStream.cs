@@ -50,20 +50,20 @@ namespace GuideTests.Chapter12.DataRetrievalExample
 
             // Step 2. Implementing a helper class that parses DSD, Dataflow and writes datasets.
             // 1)	Call the method getXmlWriter
-            XmlWriter xmlWriter = this.getXmlWriter(output);
+            XmlWriter xmlWriter = getXmlWriter(output);
 
             // 2)	Obtain IDataWriterEngine
             IDataWriterEngine compactWriter = new CompactDataWriterEngine(xmlWriter, SdmxSchema.GetFromEnum(schema));
 
             // 3)	Read a structure file from a stream
-            this.spm = new StructureParsingManager();
+            spm = new StructureParsingManager();
             ISdmxObjects structureObjects = new SdmxObjectsImpl();
 
             using (FileStream stream = File.Open(structureFile, FileMode.Open, FileAccess.Read))
             {
                 using (IReadableDataLocation rdl = new ReadableDataLocationTmp(stream))
                 {
-                    IStructureWorkspace structureWorkspace = this.spm.ParseStructures(rdl);
+                    IStructureWorkspace structureWorkspace = spm.ParseStructures(rdl);
                     structureObjects = structureWorkspace.GetStructureObjects(false);
                 }
             }

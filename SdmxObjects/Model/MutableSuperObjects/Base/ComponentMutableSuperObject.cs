@@ -44,12 +44,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
         {
             if (componentBean.GetCodelist(false) != null)
             {
-                this.CodelistObject = new CodelistMutableSuperObject(componentBean.GetCodelist(false));
+                CodelistObject = new CodelistMutableSuperObject(componentBean.GetCodelist(false));
             }
 
             if (componentBean.Concept != null)
             {
-                this.ConceptSuperObject = new ConceptMutableSuperObject(componentBean.Concept);
+                ConceptSuperObject = new ConceptMutableSuperObject(componentBean.Concept);
             }
         }
 

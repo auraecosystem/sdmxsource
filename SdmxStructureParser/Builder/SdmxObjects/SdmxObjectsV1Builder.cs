@@ -68,11 +68,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             StructureType structures = structuresDoc.Content;
             var beans = new SdmxObjectsImpl(new HeaderImpl(structures.Header));
 
-            this.BuildCodelists(structures, beans, urns);
+            BuildCodelists(structures, beans, urns);
 
-            this.BuildConcepts(structures, beans, urns);
+            BuildConcepts(structures, beans, urns);
 
-            this.BuildKeyfamilies(structures, beans, urns);
+            BuildKeyfamilies(structures, beans, urns);
 
             return beans;
         }
@@ -92,7 +92,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 {
                     try
                     {
-                        this.AddIfNotDuplicateURN(beans, urns, new DataStructureObjectCore(currentType2));
+                        AddIfNotDuplicateURN(beans, urns, new DataStructureObjectCore(currentType2));
                     }
                     catch (Exception th3)
                     {
@@ -131,7 +131,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             {
                 try
                 {
-                    this.AddIfNotDuplicateURN(beans, urns, new ConceptSchemeObjectCore(currentConceptAgency.Key, currentConceptAgency.Value));
+                    AddIfNotDuplicateURN(beans, urns, new ConceptSchemeObjectCore(currentConceptAgency.Key, currentConceptAgency.Value));
                 }
                 catch (Exception th1)
                 {
@@ -160,7 +160,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 {
                     try
                     {
-                        this.AddIfNotDuplicateURN(beans, urns, new CodelistObjectCore(currentType));
+                        AddIfNotDuplicateURN(beans, urns, new CodelistObjectCore(currentType));
                     }
                     catch (Exception th)
                     {

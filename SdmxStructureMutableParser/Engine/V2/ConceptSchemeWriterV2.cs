@@ -68,7 +68,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 throw new ArgumentNullException("structure");
             }
 
-            this.WriteConcepts(structure.ConceptSchemes);
+            WriteConcepts(structure.ConceptSchemes);
         }
 
         /// <summary>
@@ -79,14 +79,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </param>
         private void WriteConcept(IConceptMutableObject item)
         {
-            this.WriteStartElement(this.DefaultPrefix, ElementNameTable.Concept);
-            this.WriteIdentifiableArtefactAttributes(item);
+            WriteStartElement(DefaultPrefix, ElementNameTable.Concept);
+            WriteIdentifiableArtefactAttributes(item);
 
             ////TryWriteAttribute(AttributeNameTable.version, item.Version);
             ////TryWriteAttribute(AttributeNameTable.validFrom, (item).ValidFrom);
             ////TryWriteAttribute(AttributeNameTable.validTo, (item).ValidTo);
-            this.TryWriteAttribute(AttributeNameTable.parent, item.ParentConcept);
-            this.TryWriteAttribute(AttributeNameTable.parentAgency, item.ParentAgency);
+            TryWriteAttribute(AttributeNameTable.parent, item.ParentConcept);
+            TryWriteAttribute(AttributeNameTable.parentAgency, item.ParentAgency);
 
             IStructureReference representation = null;
             ITextFormatMutableObject textFormat = null;
@@ -98,25 +98,25 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 
             if (representation != null)
             {
-                this.TryWriteAttribute(
+                TryWriteAttribute(
                     AttributeNameTable.coreRepresentation, 
                     representation.MaintainableReference.MaintainableId);
-                this.TryWriteAttribute(
+                TryWriteAttribute(
                     AttributeNameTable.coreRepresentationAgency, 
                     representation.MaintainableReference.AgencyId);
 
                 ////TryWriteAttribute(AttributeNameTable.coreRepresentationVersion, item.CoreRepresentation.Representation.MaintainableReference.Version);
             }
 
-            this.WriteIdentifiableArtefactContent(item);
+            WriteIdentifiableArtefactContent(item);
 
             if (textFormat != null)
             {
-                this.WriteTextFormat(textFormat);
+                WriteTextFormat(textFormat);
             }
 
-            this.WriteAnnotations(ElementNameTable.Annotations, item.Annotations);
-            this.WriteEndElement();
+            WriteAnnotations(ElementNameTable.Annotations, item.Annotations);
+            WriteEndElement();
         }
 
         /// <summary>
@@ -127,20 +127,20 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </param>
         private void WriteConcepts(IEnumerable<IConceptSchemeMutableObject> conceptSchemes)
         {
-            this.WriteStartElement(this.RootNamespace, ElementNameTable.Concepts);
+            WriteStartElement(RootNamespace, ElementNameTable.Concepts);
             foreach (IConceptSchemeMutableObject itemScheme in conceptSchemes)
             {
-                this.WriteMaintainableArtefact(ElementNameTable.ConceptScheme, itemScheme);
+                WriteMaintainableArtefact(ElementNameTable.ConceptScheme, itemScheme);
                 foreach (IConceptMutableObject item in itemScheme.Items)
                 {
-                    this.WriteConcept(item);
+                    WriteConcept(item);
                 }
 
-                this.WriteAnnotations(ElementNameTable.Annotations, itemScheme.Annotations);
-                this.WriteEndElement();
+                WriteAnnotations(ElementNameTable.Annotations, itemScheme.Annotations);
+                WriteEndElement();
             }
 
-            this.WriteEndElement();
+            WriteEndElement();
         }
     }
 }

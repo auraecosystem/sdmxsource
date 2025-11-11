@@ -78,8 +78,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                 throw new ArgumentNullException("retrievalManager");
             }
 
-            this._externalReferenceRetrievalManager = externalReferenceRetrievalManager;
-            this.RetrievalManager = retrievalManager;
+            _externalReferenceRetrievalManager = externalReferenceRetrievalManager;
+            RetrievalManager = retrievalManager;
         }
 
         /// <summary>
@@ -92,12 +92,12 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         {
             get
             {
-                return this._retrievalManager;
+                return _retrievalManager;
             }
 
             set
             {
-                this._retrievalManager = value;
+                _retrievalManager = value;
             }
         }
 
@@ -138,7 +138,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                 AgencyScheme.FixedVersion, 
                 SdmxStructureEnumType.AgencyScheme);
 
-            var agencyScheme = this.GetIdentifiableObject<IAgencyScheme>(structureReference);
+            var agencyScheme = GetIdentifiableObject<IAgencyScheme>(structureReference);
             return agencyScheme != null ? agencyScheme.Items.FirstOrDefault(agency => agency.Id.Equals(agencyId)) : null;
         }
 
@@ -157,7 +157,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <exception cref="SdmxNoResultsException">if the maintainable could not be resolved from the given endpoint</exception>
         public IIdentifiableObject GetIdentifiableObject(ICrossReference crossReference)
         {
-            var identifiableObject = this.GetIdentifiableObject((IStructureReference)crossReference);
+            var identifiableObject = GetIdentifiableObject((IStructureReference)crossReference);
             if (identifiableObject != null)
             {
                 return identifiableObject;
@@ -186,7 +186,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <exception cref="SdmxNoResultsException">if the maintainable could not be resolved from the given endpoint</exception>
         public T GetIdentifiableObject<T>(ICrossReference crossReference)
         {
-            var identifiable = this.GetIdentifiableObject(crossReference);
+            var identifiable = GetIdentifiableObject(crossReference);
             if (identifiable is T)
             {
                 return (T)identifiable;
@@ -215,7 +215,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <exception cref="SdmxNoResultsException">if the maintainable could not be resolved from the given endpoint</exception>
         public T GetIdentifiableObject<T>(IStructureReference crossReference)
         {
-            var identifiable = this.GetIdentifiableObject(crossReference);
+            var identifiable = GetIdentifiableObject(crossReference);
             if (identifiable == null)
             {
                 return default(T);
@@ -249,7 +249,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                 throw new ArgumentNullException("crossReference");
             }
 
-            IMaintainableObject maintainable = this.RetrievalManager.GetMaintainableObject(crossReference);
+            IMaintainableObject maintainable = RetrievalManager.GetMaintainableObject(crossReference);
             if (maintainable == null)
             {
                 return null;
@@ -257,9 +257,9 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
 
             if (maintainable.IsExternalReference.IsTrue)
             {
-                if (this._externalReferenceRetrievalManager != null)
+                if (_externalReferenceRetrievalManager != null)
                 {
-                    maintainable = this._externalReferenceRetrievalManager.ResolveFullStructure(maintainable);
+                    maintainable = _externalReferenceRetrievalManager.ResolveFullStructure(maintainable);
                 }
             }
 
@@ -303,7 +303,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             }
 
             var maintainableObjects =
-                this.RetrievalManager.GetMaintainableObjects<T>(
+                RetrievalManager.GetMaintainableObjects<T>(
                     structureReference.MaintainableStructureEnumType.MaintainableInterface, 
                     structureReference.MaintainableReference);
             if (structureReference.TargetReference.IsMaintainable)

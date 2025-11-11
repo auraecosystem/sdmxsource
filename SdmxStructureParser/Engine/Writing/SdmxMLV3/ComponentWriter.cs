@@ -34,12 +34,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
 
         internal ComponentWriter(IdentifiableWriter identifiableWriter)
         {
-            this._identifiableWriter = identifiableWriter;
+            _identifiableWriter = identifiableWriter;
         }
 
         public void Write(IComponent componentObject, XmlWriter writer)
         {
-            this._identifiableWriter.Write(componentObject, writer);
+            _identifiableWriter.Write(componentObject, writer);
             if (componentObject.ConceptRef != null) 
             {
                 writer.WriteStartElement("ConceptIdentity", SdmxConstants.StructureNs300);

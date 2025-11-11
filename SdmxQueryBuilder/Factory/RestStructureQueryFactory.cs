@@ -54,7 +54,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
         {
             if (format is RestQueryFormat)
             {
-                return (IStructureQueryBuilder<T>)this._structureQueryBuilderRest;
+                return (IStructureQueryBuilder<T>)_structureQueryBuilderRest;
             }
 
             return null;

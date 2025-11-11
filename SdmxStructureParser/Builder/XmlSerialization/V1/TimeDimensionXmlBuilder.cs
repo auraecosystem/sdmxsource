@@ -77,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
             if (buildFrom.Representation != null && buildFrom.Representation.TextFormat != null)
             {
                 var textFormatType = new TextFormatType();
-                this.PopulateTextFormatType(textFormatType, buildFrom.Representation.TextFormat);
+                PopulateTextFormatType(textFormatType, buildFrom.Representation.TextFormat);
                 builtObj.TextFormat = textFormatType;
             }
 

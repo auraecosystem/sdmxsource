@@ -81,19 +81,19 @@ namespace Io.Sdmx.Utils.Sdmx.Xs
             {
                 throw new ArgumentException("urn can not be null");
             }
-            this._urn = urn;
-            this._shortUrn = urn.Split('=')[0];
-            this._sRef = new StructureReferenceImpl(urn);
+            _urn = urn;
+            _shortUrn = urn.Split('=')[0];
+            _sRef = new StructureReferenceImpl(urn);
         }
 
         public string GetURN()
         {
-            return this._urn;
+            return _urn;
         }
 
         public override IStructureReference StructureReference => _sRef;
 
-        public string ShortURN => this._shortUrn;
+        public string ShortURN => _shortUrn;
 
         public IVersionRef Version
         {
@@ -121,7 +121,7 @@ namespace Io.Sdmx.Utils.Sdmx.Xs
             if (obj is IURN)
             {
                 IURN that = (IURN)obj;
-                if (!ObjectUtil.Equivalent(this.GetURN(), that.GetURN()))
+                if (!ObjectUtil.Equivalent(GetURN(), that.GetURN()))
                 {
                     return false;
                 }
@@ -132,7 +132,7 @@ namespace Io.Sdmx.Utils.Sdmx.Xs
 
         public override string ToString()
         {
-            return this.GetURN();
+            return GetURN();
         }
     }
 }

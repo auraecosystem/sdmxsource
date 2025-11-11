@@ -27,7 +27,7 @@ namespace SdmxDataParserTests
         /// </summary>
         public TestDataReaderForStructureSpecificData()
         {
-            this._factory = new ReadableDataLocationFactory();
+            _factory = new ReadableDataLocationFactory();
         }
 
         [TestCase(@"tests/v30/samples/Data - Simple Data Attributes/ECB_EXR.xml", @"tests/v30/samples/Dataflow/dataflow.xml", @"tests/v30/samples/Data Structure Definition/EXR.xml")]
@@ -47,7 +47,7 @@ namespace SdmxDataParserTests
 
        
 
-            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            using (var sourceData = _factory.GetReadableDataLocation(new FileInfo(file)))
             using (var dataReaderEngine = new CompactDataReaderEngine(sourceData, retrievalManager, null, null))
             {
                 Assert.NotNull(dataReaderEngine.Header);
@@ -114,7 +114,7 @@ namespace SdmxDataParserTests
 
 
 
-            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            using (var sourceData = _factory.GetReadableDataLocation(new FileInfo(file)))
             using (var dataReaderEngine = new CompactDataReaderEngine(sourceData, retrievalManager, null, null))
             {
                 Assert.NotNull(dataReaderEngine.Header);
@@ -181,7 +181,7 @@ namespace SdmxDataParserTests
                 structures.Merge(structureWorkspaceDataflow.GetStructureObjects(false));
                 retrievalManager.SaveStructures(structures);
             }
-            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            using (var sourceData = _factory.GetReadableDataLocation(new FileInfo(file)))
             using (var dataReaderEngine = new SdmxDataReaderFactory(new DataInformationManager(), null).GetDataReaderEngine(sourceData, retrievalManager))
             {
                 Assert.NotNull(dataReaderEngine);
@@ -243,7 +243,7 @@ namespace SdmxDataParserTests
                 retrievalManager.SaveStructures(structures);
             }
 
-            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            using (var sourceData = _factory.GetReadableDataLocation(new FileInfo(file)))
             using (var dataReaderEngine = new CompactDataReaderEngine(sourceData, retrievalManager, null, null))
             {
                 Assert.NotNull(dataReaderEngine.Header);

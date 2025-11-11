@@ -79,7 +79,7 @@ namespace SdmxDataParserTests
         /// </summary>
         public TestCrossDataReader()
         {
-            this._factory = new ReadableDataLocationFactory();
+            _factory = new ReadableDataLocationFactory();
         }
 
         #endregion
@@ -305,7 +305,7 @@ namespace SdmxDataParserTests
             WriteCrossDataNoTime(fileInfo.ToString(), crossSectionalDataStructureObject);
             IReportedDateEngine reportedDateEngine = new ReportedDateEngine();
             var sdmxDataReaderFactory = new SdmxDataReaderFactory(new DataInformationManager(new FixedConceptEngine(), reportedDateEngine), null);
-            using (var sourceData = this._factory.GetReadableDataLocation(fileInfo))
+            using (var sourceData = _factory.GetReadableDataLocation(fileInfo))
             using (var dataReaderEngine = sdmxDataReaderFactory.GetDataReaderEngine(sourceData, crossSectionalDataStructureObject, null))
             {
                 Assert.NotNull(dataReaderEngine);
@@ -338,7 +338,7 @@ namespace SdmxDataParserTests
             WriteCrossDataNoTimeFlat(fileInfo.ToString(), crossSectionalDataStructureObject);
             IReportedDateEngine reportedDateEngine = new ReportedDateEngine();
             var sdmxDataReaderFactory = new SdmxDataReaderFactory(new DataInformationManager(new FixedConceptEngine(), reportedDateEngine), null);
-            using (var sourceData = this._factory.GetReadableDataLocation(fileInfo))
+            using (var sourceData = _factory.GetReadableDataLocation(fileInfo))
             using (var dataReaderEngine = sdmxDataReaderFactory.GetDataReaderEngine(sourceData, crossSectionalDataStructureObject, null))
             {
                 Assert.NotNull(dataReaderEngine);
@@ -373,7 +373,7 @@ namespace SdmxDataParserTests
             WriteCrossData(fileInfo.ToString(), crossSectionalDataStructureObject, null, null, SdmxSchema.GetFromEnum(SdmxSchemaEnumType.VersionTwo));
             IReportedDateEngine reportedDateEngine = new ReportedDateEngine();
             var sdmxDataReaderFactory = new SdmxDataReaderFactory(new DataInformationManager(new FixedConceptEngine(), reportedDateEngine), null);
-            using (var sourceData = this._factory.GetReadableDataLocation(fileInfo))
+            using (var sourceData = _factory.GetReadableDataLocation(fileInfo))
             using (var dataReaderEngine = sdmxDataReaderFactory.GetDataReaderEngine(sourceData, crossSectionalDataStructureObject, null))
             {
                 Assert.NotNull(dataReaderEngine);
@@ -402,7 +402,7 @@ namespace SdmxDataParserTests
             WriteCrossData(fileInfo.ToString(), crossSectionalDataStructureObject,sdmxObjects.Dataflows.First(), null, SdmxSchema.GetFromEnum(SdmxSchemaEnumType.VersionTwo));
             IReportedDateEngine reportedDateEngine = new ReportedDateEngine();
             var sdmxDataReaderFactory = new SdmxDataReaderFactory(new DataInformationManager(new FixedConceptEngine(), reportedDateEngine), null);
-            using (var sourceData = this._factory.GetReadableDataLocation(fileInfo))
+            using (var sourceData = _factory.GetReadableDataLocation(fileInfo))
             using (var dataReaderEngine = sdmxDataReaderFactory.GetDataReaderEngine(sourceData, crossSectionalDataStructureObject, null))
             {
                 Assert.NotNull(dataReaderEngine);
@@ -437,7 +437,7 @@ namespace SdmxDataParserTests
             WriteCrossData(fileInfo.ToString(), crossSectionalDataStructureObject, null, null, SdmxSchema.GetFromEnum(SdmxSchemaEnumType.VersionTwo));
             IReportedDateEngine reportedDateEngine = new ReportedDateEngine();
             var sdmxDataReaderFactory = new SdmxDataReaderFactory(new DataInformationManager(new FixedConceptEngine(), reportedDateEngine), null);
-            using (var sourceData = this._factory.GetReadableDataLocation(fileInfo))
+            using (var sourceData = _factory.GetReadableDataLocation(fileInfo))
             using (var dataReaderEngine = sdmxDataReaderFactory.GetDataReaderEngine(sourceData, crossSectionalDataStructureObject, null))
             {
                 Assert.NotNull(dataReaderEngine);
@@ -468,7 +468,7 @@ namespace SdmxDataParserTests
             WriteCrossDataNoTimeMeasure(fileInfo.ToString(), crossSectionalDataStructureObject);
             IReportedDateEngine reportedDateEngine = new ReportedDateEngine();
             var sdmxDataReaderFactory = new SdmxDataReaderFactory(new DataInformationManager(new FixedConceptEngine(), reportedDateEngine), null);
-            using (var sourceData = this._factory.GetReadableDataLocation(fileInfo))
+            using (var sourceData = _factory.GetReadableDataLocation(fileInfo))
             using (var dataReaderEngine = sdmxDataReaderFactory.GetDataReaderEngine(sourceData, crossSectionalDataStructureObject, null))
             {
                 Assert.NotNull(dataReaderEngine);
@@ -500,7 +500,7 @@ namespace SdmxDataParserTests
             WriteCrossDataNoTime(fileInfo.ToString(), dsd);
             IDataReaderManager manager = new DataReaderManager();
             IList<IDictionary<string, string>> dataSetStoreList = new List<IDictionary<string, string>>();
-            using (var sourceData = this._factory.GetReadableDataLocation(fileInfo))
+            using (var sourceData = _factory.GetReadableDataLocation(fileInfo))
             using (var compact = manager.GetDataReaderEngine(sourceData, dsd, null))
             {
                 var obsCount = 0;
@@ -554,7 +554,7 @@ namespace SdmxDataParserTests
             WriteCrossDataNoTimeFlat(fileInfo.ToString(), crossSectionalDataStructureObject);
             IDataReaderManager manager = new DataReaderManager();
             IList<IDictionary<string, string>> dataSetStoreList = new List<IDictionary<string, string>>();
-            using (var sourceData = this._factory.GetReadableDataLocation(fileInfo))
+            using (var sourceData = _factory.GetReadableDataLocation(fileInfo))
             using (var compact = manager.GetDataReaderEngine(sourceData, crossSectionalDataStructureObject, null))
             {
                 var obsCount = 0;
@@ -609,7 +609,7 @@ namespace SdmxDataParserTests
             WriteCrossDataNoTimeMeasure(fileInfo.ToString(), crossSectionalDataStructureObject);
             IDataReaderManager manager = new DataReaderManager();
             IList<IDictionary<string, string>> dataSetStoreList = new List<IDictionary<string, string>>();
-            using (var sourceData = this._factory.GetReadableDataLocation(fileInfo))
+            using (var sourceData = _factory.GetReadableDataLocation(fileInfo))
             using (var compact = manager.GetDataReaderEngine(sourceData, crossSectionalDataStructureObject, null))
             {
                 while (compact.MoveNextKeyable())

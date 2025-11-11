@@ -64,8 +64,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
                 throw new ArgumentException("ErrorListCore requires error message to be provided");
             }
 
-            this._errorMessages = errorMessages;
-            this._isWarning = isWarning;
+            _errorMessages = errorMessages;
+            _isWarning = isWarning;
         }
 
         /// <summary>
@@ -75,7 +75,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         {
             get
             {
-                return new List<string>(this._errorMessages);
+                return new List<string>(_errorMessages);
             }
         }
 
@@ -86,7 +86,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         {
             get
             {
-                return this._isWarning;
+                return _isWarning;
             }
         }
     }

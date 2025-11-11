@@ -54,10 +54,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         public TargetSuperObject(ITarget builtFrom, IIdentifiableRetrievalManager retrievalManager)
             : base(builtFrom)
         {
-            this._builtFrom = builtFrom;
+            _builtFrom = builtFrom;
             foreach (IReferenceValue rvbean in builtFrom.ReferenceValues)
             {
-                this._referenceValues.Add(new ReferenceValueSuperObject(rvbean, retrievalManager));
+                _referenceValues.Add(new ReferenceValueSuperObject(rvbean, retrievalManager));
             }
         }
 
@@ -71,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return this._builtFrom;
+                return _builtFrom;
             }
         }
 
@@ -87,9 +87,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
             {
                 ISet<IMaintainableObject> returnSet = base.CompositeObjects;
 
-                if (this._referenceValues != null)
+                if (_referenceValues != null)
                 {
-                    foreach (IReferenceValueSuperObject referenceValue in this._referenceValues)
+                    foreach (IReferenceValueSuperObject referenceValue in _referenceValues)
                     {
                         foreach (IMaintainableObject co in referenceValue.CompositeObjects)
                         {
@@ -109,7 +109,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return this._builtFrom.Id;
+                return _builtFrom.Id;
             }
         }
 
@@ -120,7 +120,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return new List<IReferenceValueSuperObject>(this._referenceValues);
+                return new List<IReferenceValueSuperObject>(_referenceValues);
             }
         }
     }

@@ -169,7 +169,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         public GenericDataWriterEngine(Stream writer, SdmxSchema schema, Encoding encoding)
             : this(XmlWriter.Create(writer, new XmlWriterSettings { Encoding = encoding }), schema)
         {
-            this._closeXmlWriter = true;
+            _closeXmlWriter = true;
         }
 
         /// <summary>
@@ -184,19 +184,19 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         public GenericDataWriterEngine(XmlWriter writer, SdmxSchema schema)
             : base(writer, schema)
         {
-            if (this.IsThree)
+            if (IsThree)
             {
                 throw new SdmxException("Generic data writer is not used for SDMX schema 3.0.0.");
             }
-            if (this.IsHigherThanTwoPoinZero)
+            if (IsHigherThanTwoPoinZero)
             {
-                this._conceptAttribute = AttributeNameTable.id;
-                this._writeObservationMethod = this.WriteObservation21;
+                _conceptAttribute = AttributeNameTable.id;
+                _writeObservationMethod = WriteObservation21;
             }
             else
             {
-                this._conceptAttribute = AttributeNameTable.concept;
-                this._writeObservationMethod = this.WriteObservation20;
+                _conceptAttribute = AttributeNameTable.concept;
+                _writeObservationMethod = WriteObservation20;
             }
         }
 
@@ -215,19 +215,19 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         public GenericDataWriterEngine(XmlWriter writer, SdmxNamespaces namespaces, SdmxSchema schema)
             : base(writer, namespaces, schema)
         {
-            if (this.IsThree)
+            if (IsThree)
             {
                 throw new SdmxException("Generic data writer is not used for SDMX schema 3.0.0.");
             }
-            if (this.IsHigherThanTwoPoinZero)
+            if (IsHigherThanTwoPoinZero)
             {
-                this._conceptAttribute = AttributeNameTable.id;
-                this._writeObservationMethod = this.WriteObservation21;
+                _conceptAttribute = AttributeNameTable.id;
+                _writeObservationMethod = WriteObservation21;
             }
             else
             {
-                this._conceptAttribute = AttributeNameTable.concept;
-                this._writeObservationMethod = this.WriteObservation20;
+                _conceptAttribute = AttributeNameTable.concept;
+                _writeObservationMethod = WriteObservation20;
             }
         }
 
@@ -238,7 +238,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             get
             {
-                return this._totalGroupsWritten;
+                return _totalGroupsWritten;
             }
         }
 
@@ -249,7 +249,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             get
             {
-                return this._totalObservationsWritten;
+                return _totalObservationsWritten;
             }
         }
 
@@ -260,7 +260,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             get
             {
-                return this._totalSeriesWritten;
+                return _totalSeriesWritten;
             }
         }
 
@@ -282,7 +282,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             get
             {
-                return this.Namespaces.Generic;
+                return Namespaces.Generic;
             }
         }
 
@@ -315,18 +315,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             params IAnnotation[] annotations)
         {
             base.StartDataset(dataflow, dsd, header, annotations);
-            if (this.IsHigherThanTwoPoinZero)
+            if (IsHigherThanTwoPoinZero)
             {
-                this.WriteAnnotations(ElementNameTable.Annotations, annotations);
+                WriteAnnotations(ElementNameTable.Annotations, annotations);
             }
             else
             {
-                this._datasetAnnotations = annotations;
+                _datasetAnnotations = annotations;
             }
 
-            if (this.IsFlat)
+            if (IsFlat)
             {
-                this._writeObservationMethod = this.WriteObservation21Flat;
+                _writeObservationMethod = WriteObservation21Flat;
             }
         }
 
@@ -353,28 +353,28 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         public override void StartGroup(string groupId, params IAnnotation[] annotations)
         {
             base.StartGroup(groupId, annotations);
-            if (this._startedSeries)
+            if (_startedSeries)
             {
                 throw new InvalidOperationException(Resources.ErrorStartGroupAfterStartSeries);
             }
 
-            this.EndAttribute();
-            this.EndKey();
-            this.EndGroup();
+            EndAttribute();
+            EndKey();
+            EndGroup();
 
-            this.WriteStartElement(this.Namespaces.Generic, ElementNameTable.Group);
+            WriteStartElement(Namespaces.Generic, ElementNameTable.Group);
             string type = !string.IsNullOrEmpty(groupId) ? groupId : "Sibling";
-            this.WriteAttributeString(AttributeNameTable.type, type);
-            this._totalGroupsWritten++;
-            this._startedGroup = true;
+            WriteAttributeString(AttributeNameTable.type, type);
+            _totalGroupsWritten++;
+            _startedGroup = true;
 
-            if (this.IsHigherThanTwoPoinZero)
+            if (IsHigherThanTwoPoinZero)
             {
-                this.WriteAnnotations(ElementNameTable.Annotations, annotations);
+                WriteAnnotations(ElementNameTable.Annotations, annotations);
             }
             else
             {
-                this._groupAnnotations = annotations;
+                _groupAnnotations = annotations;
             }
         }
 
@@ -388,34 +388,34 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         public override void StartSeries(params IAnnotation[] annotations)
         {
             base.StartSeries(annotations);
-            this.EndAttribute();
-            this.EndKey();
-            this.EndGroup();
-            this.EndObservation();
-            this.EndSeries();
-            this._seriesAnnotations = null;
-            if (this.IsFlat)
+            EndAttribute();
+            EndKey();
+            EndGroup();
+            EndObservation();
+            EndSeries();
+            _seriesAnnotations = null;
+            if (IsFlat)
             {
-                this._componentVals.Clear();
-                this._attributes.Clear();
-                this._seriesAnnotations = annotations;
+                _componentVals.Clear();
+                _attributes.Clear();
+                _seriesAnnotations = annotations;
             }
             else
             {
                 // <generic:Series>
-                this.WriteStartElement(this.Namespaces.Generic, ElementNameTable.Series);
-                this._totalSeriesWritten++;
-                if (this.IsHigherThanTwoPoinZero)
+                WriteStartElement(Namespaces.Generic, ElementNameTable.Series);
+                _totalSeriesWritten++;
+                if (IsHigherThanTwoPoinZero)
                 {
-                    this.WriteAnnotations(ElementNameTable.Annotations, annotations);
+                    WriteAnnotations(ElementNameTable.Annotations, annotations);
                 }
                 else
                 {
-                    this._seriesAnnotations = annotations;
+                    _seriesAnnotations = annotations;
                 }
             }
 
-            this._startedSeries = true;
+            _startedSeries = true;
         }
 
         /// <summary>
@@ -429,17 +429,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </param>
         public override void WriteAttributeValue(string attribute, string valueRen)
         {
-            attribute = this.GetComponentId(attribute);
+            attribute = GetComponentId(attribute);
             base.WriteAttributeValue(attribute, valueRen);
-            this.EndKey();
-            if (this.IsFlat && this._startedSeries && !this._startedObservation)
+            EndKey();
+            if (IsFlat && _startedSeries && !_startedObservation)
             {
-                this._attributes.Add(new KeyValuePair<string, string>(attribute, valueRen));
+                _attributes.Add(new KeyValuePair<string, string>(attribute, valueRen));
             }
             else
             {
-                this.StartAttribute();
-                this.WriteConceptValue(attribute, valueRen);
+                StartAttribute();
+                WriteConceptValue(attribute, valueRen);
             }
         }
 
@@ -454,12 +454,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </param>
         public override void WriteGroupKeyValue(string key, string valueRen)
         {
-            key = this.GetComponentId(key);
+            key = GetComponentId(key);
             base.WriteGroupKeyValue(key, valueRen);
-            if (this._startedGroup)
+            if (_startedGroup)
             {
-                this.StartKey(ElementNameTable.GroupKey);
-                this.WriteConceptValue(key, valueRen);
+                StartKey(ElementNameTable.GroupKey);
+                WriteConceptValue(key, valueRen);
             }
             else
             {
@@ -480,17 +480,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <exception cref="ArgumentException">Can not write observation, as no observation concept id was given, and this is writing a flat dataset. Please use the method: <c>WriteObservation(string observationConceptId, string obsConceptValue, string primaryMeasureValue, params IAnnotation[] annotations)</c></exception>
         public override void WriteObservation(string obsConceptValue, string obsValue, params IAnnotation[] annotations)
         {
-            if (this.IsFlat)
+            if (IsFlat)
             {
                 throw new ArgumentException(
                     "Can not write observation, as no observation concept id was given, and this is writing a flat dataset. Please use the method: WriteObservation(string observationConceptId, string obsConceptValue, string primaryMeasureValue, params IAnnotation[] annotations)");
             }
 
-            string obsConcept = this.IsHigherThanTwoPoinZero
-                                    ? this._dimensionAtObservation
-                                    : ConceptRefUtil.GetConceptId(this.KeyFamily.TimeDimension.ConceptRef);
+            string obsConcept = IsHigherThanTwoPoinZero
+                                    ? _dimensionAtObservation
+                                    : ConceptRefUtil.GetConceptId(KeyFamily.TimeDimension.ConceptRef);
 
-            this.WriteObservation(obsConcept, obsConceptValue, obsValue, annotations);
+            WriteObservation(obsConcept, obsConceptValue, obsValue, annotations);
         }
 
         /// <summary>
@@ -515,7 +515,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             string primaryMeasureValue, 
             params IAnnotation[] annotations)
         {
-            observationConceptId = this.GetComponentId(observationConceptId);
+            observationConceptId = GetComponentId(observationConceptId);
             if (observationConceptId == null)
             {
                 throw new ArgumentNullException("observationConceptId");
@@ -523,20 +523,20 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
             base.WriteObservation(observationConceptId, obsConceptValue, primaryMeasureValue, annotations);
 
-            this.EndAttribute();
-            this.EndKey();
-            this.EndObservation();
+            EndAttribute();
+            EndKey();
+            EndObservation();
 
-            this.WriteStartElement(this.Namespaces.Generic, ElementNameTable.Obs);
+            WriteStartElement(Namespaces.Generic, ElementNameTable.Obs);
 
-            string obsValue = string.IsNullOrEmpty(primaryMeasureValue) ? this.DefaultObs : primaryMeasureValue;
+            string obsValue = string.IsNullOrEmpty(primaryMeasureValue) ? DefaultObs : primaryMeasureValue;
 
-            if (this.IsHigherThanTwoPoinZero)
+            if (IsHigherThanTwoPoinZero)
             {
                 var mergedSeriesObsAnnotations = new List<IAnnotation>();
-                if (this._seriesAnnotations != null && this.IsFlat)
+                if (_seriesAnnotations != null && IsFlat)
                 {
-                    mergedSeriesObsAnnotations.AddRange(this._seriesAnnotations);
+                    mergedSeriesObsAnnotations.AddRange(_seriesAnnotations);
                 }
 
                 if (annotations != null)
@@ -544,26 +544,26 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                     mergedSeriesObsAnnotations.AddRange(annotations);
                 }
 
-                this.WriteAnnotations(ElementNameTable.Annotations, mergedSeriesObsAnnotations.ToArray());
+                WriteAnnotations(ElementNameTable.Annotations, mergedSeriesObsAnnotations.ToArray());
             }
             else
             {
-                this._obsAnnotations = annotations;
+                _obsAnnotations = annotations;
             }
 
-            this._writeObservationMethod(observationConceptId, obsConceptValue);
+            _writeObservationMethod(observationConceptId, obsConceptValue);
 
             if (!string.IsNullOrEmpty(obsValue))
             {
                 // <generic:ObsValue value="3.14"/>
-                this.WriteStartElement(this.Namespaces.Generic, ElementNameTable.ObsValue);
-                this.WriteAttributeString(AttributeNameTable.value, obsValue);
-                this.WriteEndElement();
+                WriteStartElement(Namespaces.Generic, ElementNameTable.ObsValue);
+                WriteAttributeString(AttributeNameTable.value, obsValue);
+                WriteEndElement();
             }
 
-            this.WriteAttributes();
-            this._startedObservation = true;
-            this._totalObservationsWritten++;
+            WriteAttributes();
+            _startedObservation = true;
+            _totalObservationsWritten++;
         }
 
         /// <summary>
@@ -577,21 +577,21 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </param>
         public override void WriteSeriesKeyValue(string key, string value)
         {
-            key = this.GetComponentId(key);
+            key = GetComponentId(key);
             base.WriteSeriesKeyValue(key, value);
-            if (this.IsFlat)
+            if (IsFlat)
             {
-                this._componentVals.Add(new KeyValuePair<string, string>(key, value));
+                _componentVals.Add(new KeyValuePair<string, string>(key, value));
             }
             else
             {
-                if (!this._startedSeries)
+                if (!_startedSeries)
                 {
-                    this.StartSeries();
+                    StartSeries();
                 }
 
-                this.StartKey(ElementNameTable.SeriesKey);
-                this.WriteConceptValue(key, value);
+                StartKey(ElementNameTable.SeriesKey);
+                WriteConceptValue(key, value);
             }
         }
 
@@ -604,30 +604,30 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </param>
         protected override void Dispose(bool disposable)
         {
-            if (!this._disposed)
+            if (!_disposed)
             {
                 if (disposable)
                 {
-                    this.EndKey();
-                    this.EndAttribute();
-                    this.EndGroup();
-                    this.EndObservation();
-                    this.EndSeries();
-                    this.EndDataSet();
-                    if (this.IsHigherThanTwoPoinZero)
+                    EndKey();
+                    EndAttribute();
+                    EndGroup();
+                    EndObservation();
+                    EndSeries();
+                    EndDataSet();
+                    if (IsHigherThanTwoPoinZero)
                     {
-                        this.WriteFooter(this.FooterMessage);
+                        WriteFooter(FooterMessage);
                     }
 
-                    this.CloseMessageTag();
+                    CloseMessageTag();
 
-                    if (this._closeXmlWriter)
+                    if (_closeXmlWriter)
                     {
-                        this.SdmxMLWriter.Close();
+                        SdmxMLWriter.Close();
                     }
                 }
 
-                this._disposed = true;
+                _disposed = true;
             }
 
             base.Dispose(disposable);
@@ -638,16 +638,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         protected override void EndDataSet()
         {
-            if (!this.IsHigherThanTwoPoinZero)
+            if (!IsHigherThanTwoPoinZero)
             {
-                this.WriteAnnotations(ElementNameTable.Annotations, this._datasetAnnotations);
-                this._datasetAnnotations = null;
+                WriteAnnotations(ElementNameTable.Annotations, _datasetAnnotations);
+                _datasetAnnotations = null;
             }
 
             base.EndDataSet();
-            if (this._startedDataSet)
+            if (_startedDataSet)
             {
-                this._startedDataSet = false;
+                _startedDataSet = false;
             }
         }
 
@@ -660,29 +660,29 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <param name="dataflow"></param>
         protected override void WriteFormatDataSet(IDatasetHeader header, IDataflowObject dataflow)
         {
-            if (this._startedDataSet)
+            if (_startedDataSet)
             {
-                this.EndKey();
-                this.EndAttribute();
-                this.EndGroup();
-                this.EndObservation();
-                this.EndSeries();
-                this.EndDataSet();
+                EndKey();
+                EndAttribute();
+                EndGroup();
+                EndObservation();
+                EndSeries();
+                EndDataSet();
             }
 
-            this._datasetHeader = header;
+            _datasetHeader = header;
 
-            this._dimensionAtObservation = this.GetDimensionAtObservation();
+            _dimensionAtObservation = GetDimensionAtObservation();
 
-            this.WriteStartElement(this.Namespaces.Message, ElementNameTable.DataSet);
-            this.WriteDataSetHeader(header, dataflow);
+            WriteStartElement(Namespaces.Message, ElementNameTable.DataSet);
+            WriteDataSetHeader(header, dataflow);
 
-            if (this.TargetSchema.EnumType != SdmxSchemaEnumType.VersionTwoPointOne)
+            if (TargetSchema.EnumType != SdmxSchemaEnumType.VersionTwoPointOne)
             {
-                this.TryToWriteElement(this.Namespaces.Generic, ElementNameTable.KeyFamilyRef, this.KeyFamily.Id);
+                TryToWriteElement(Namespaces.Generic, ElementNameTable.KeyFamilyRef, KeyFamily.Id);
             }
 
-            this._startedDataSet = true;
+            _startedDataSet = true;
         }
 
         /// <summary>
@@ -690,13 +690,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         private void EndAttribute()
         {
-            if (!this._startedAttributes)
+            if (!_startedAttributes)
             {
                 return;
             }
 
-            this.WriteEndElement();
-            this._startedAttributes = false;
+            WriteEndElement();
+            _startedAttributes = false;
         }
         
         /// <summary>
@@ -704,10 +704,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         private void WriteAttributes()
         {
-            foreach (var attribute in this._attributes)
+            foreach (var attribute in _attributes)
             {
-                this.StartAttribute();
-                this.WriteConceptValue(attribute.Key, attribute.Value);
+                StartAttribute();
+                WriteConceptValue(attribute.Key, attribute.Value);
             }
         }
 
@@ -716,16 +716,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         private void EndGroup()
         {
-            if (this._startedGroup)
+            if (_startedGroup)
             {
-                if (!this.IsHigherThanTwoPoinZero)
+                if (!IsHigherThanTwoPoinZero)
                 {
-                    this.WriteAnnotations(ElementNameTable.Annotations, this._groupAnnotations);
-                    this._groupAnnotations = null;
+                    WriteAnnotations(ElementNameTable.Annotations, _groupAnnotations);
+                    _groupAnnotations = null;
                 }
 
-                this.WriteEndElement();
-                this._startedGroup = false;
+                WriteEndElement();
+                _startedGroup = false;
             }
         }
 
@@ -734,13 +734,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         private void EndKey()
         {
-            if (!this._startedKey)
+            if (!_startedKey)
             {
                 return;
             }
 
-            this.WriteEndElement();
-            this._startedKey = false;
+            WriteEndElement();
+            _startedKey = false;
         }
 
         /// <summary>
@@ -748,16 +748,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         private void EndObservation()
         {
-            if (this._startedObservation)
+            if (_startedObservation)
             {
-                if (!this.IsHigherThanTwoPoinZero)
+                if (!IsHigherThanTwoPoinZero)
                 {
-                    this.WriteAnnotations(ElementNameTable.Annotations, this._obsAnnotations);
-                    this._obsAnnotations = null;
+                    WriteAnnotations(ElementNameTable.Annotations, _obsAnnotations);
+                    _obsAnnotations = null;
                 }
 
-                this.WriteEndElement();
-                this._startedObservation = false;
+                WriteEndElement();
+                _startedObservation = false;
             }
         }
 
@@ -771,17 +771,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 return;
             }
 
-            if (this._startedSeries)
+            if (_startedSeries)
             {
-                if (!this.IsHigherThanTwoPoinZero)
+                if (!IsHigherThanTwoPoinZero)
                 {
-                    this.WriteAnnotations(ElementNameTable.Annotations, this._seriesAnnotations);
-                    this._seriesAnnotations = null;
+                    WriteAnnotations(ElementNameTable.Annotations, _seriesAnnotations);
+                    _seriesAnnotations = null;
                 }
 
                 // in which case close it
-                this.WriteEndElement();
-                this._startedSeries = false;
+                WriteEndElement();
+                _startedSeries = false;
             }
         }
 
@@ -790,14 +790,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         private void StartAttribute()
         {
-            if (this._startedAttributes)
+            if (_startedAttributes)
             {
                 return;
             }
 
             // <generic:GroupKey>
-            this.WriteStartElement(this.Namespaces.Generic, ElementNameTable.Attributes);
-            this._startedAttributes = true;
+            WriteStartElement(Namespaces.Generic, ElementNameTable.Attributes);
+            _startedAttributes = true;
         }
 
         /// <summary>
@@ -810,14 +810,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </param>
         private void StartKey(ElementNameTable keyTag)
         {
-            if (this._startedKey)
+            if (_startedKey)
             {
                 return;
             }
 
             // <generic:GroupKey>
-            this.WriteStartElement(this.Namespaces.Generic, keyTag);
-            this._startedKey = true;
+            WriteStartElement(Namespaces.Generic, keyTag);
+            _startedKey = true;
         }
 
         /// <summary>
@@ -831,12 +831,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </param>
         private void WriteConceptValue(string concept, string value)
         {
-            this.WriteStartElement(this.Namespaces.Generic, ElementNameTable.Value);
+            WriteStartElement(Namespaces.Generic, ElementNameTable.Value);
 
-            this.WriteAttributeString(this._conceptAttribute, concept);
-            this.WriteAttributeString(AttributeNameTable.value, value);
+            WriteAttributeString(_conceptAttribute, concept);
+            WriteAttributeString(AttributeNameTable.value, value);
 
-            this.WriteEndElement();
+            WriteEndElement();
         }
 
         /// <summary>
@@ -848,13 +848,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <param name="obsConceptValue">The observation concept value.</param>
         private void WriteObservation20(string obsConcept, string obsConceptValue)
         {
-            if (!this._startedSeries)
+            if (!_startedSeries)
             {
                 throw new InvalidOperationException(Resources.ErrorStartSeriesNotCalled);
             }
 
             // <generic:Time>2000-01</generic:Time>
-            this.WriteElement(this.Namespaces.Generic, ElementNameTable.Time, obsConceptValue);
+            WriteElement(Namespaces.Generic, ElementNameTable.Time, obsConceptValue);
         }
 
         /// <summary>
@@ -864,14 +864,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <param name="obsConceptValue">The observation concept value.</param>
         private void WriteObservation21(string obsConcept, string obsConceptValue)
         {
-            this.WriteStartElement(this.Namespaces.Generic, ElementNameTable.ObsDimension);
+            WriteStartElement(Namespaces.Generic, ElementNameTable.ObsDimension);
 
-            if (this.IsCrossSectional)
+            if (IsCrossSectional)
             {
-                this.WriteAttributeString(AttributeNameTable.id, obsConcept);
+                WriteAttributeString(AttributeNameTable.id, obsConcept);
             }
-            this.WriteAttributeString(AttributeNameTable.value, obsConceptValue);
-            this.WriteEndElement();
+            WriteAttributeString(AttributeNameTable.value, obsConceptValue);
+            WriteEndElement();
         }
 
         /// <summary>
@@ -884,23 +884,23 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <param name="obsConceptValue">The observation concept value.</param>
         private void WriteObservation21Flat(string obsConcept, string obsConceptValue)
         {
-            this.WriteStartElement(this.Namespaces.Generic, ElementNameTable.ObsKey);
+            WriteStartElement(Namespaces.Generic, ElementNameTable.ObsKey);
 
-            this.WriteStartElement(this.Namespaces.Generic, ElementNameTable.Value);
-            this.WriteAttributeString(AttributeNameTable.id, obsConcept);
-            this.WriteAttributeString(AttributeNameTable.value, obsConceptValue);
+            WriteStartElement(Namespaces.Generic, ElementNameTable.Value);
+            WriteAttributeString(AttributeNameTable.id, obsConcept);
+            WriteAttributeString(AttributeNameTable.value, obsConceptValue);
 
-            this.WriteEndElement(); // END Value
+            WriteEndElement(); // END Value
 
-            foreach (var componentId in this._componentVals)
+            foreach (var componentId in _componentVals)
             {
-                this.WriteStartElement(this.Namespaces.Generic, ElementNameTable.Value);
-                this.WriteAttributeString(AttributeNameTable.id, componentId.Key);
-                this.WriteAttributeString(AttributeNameTable.value, componentId.Value);
-                this.WriteEndElement(); // END Value
+                WriteStartElement(Namespaces.Generic, ElementNameTable.Value);
+                WriteAttributeString(AttributeNameTable.id, componentId.Key);
+                WriteAttributeString(AttributeNameTable.value, componentId.Value);
+                WriteEndElement(); // END Value
             }
 
-            this.WriteEndElement(); // END ObsKey
+            WriteEndElement(); // END ObsKey
         }
     }
 }

@@ -75,7 +75,7 @@ namespace Org.Sdmxsource.Util.Text
                 throw new ArgumentNullException("reader");
             }
 
-            this._reader = reader;
+            _reader = reader;
         }
 
         /// <summary>
@@ -97,7 +97,7 @@ namespace Org.Sdmxsource.Util.Text
                 throw new ArgumentNullException("stream");
             }
 
-            this._reader = new StreamReader(stream, charset ?? Encoding.UTF8, true);
+            _reader = new StreamReader(stream, charset ?? Encoding.UTF8, true);
         }
 
         /// <summary>
@@ -105,7 +105,7 @@ namespace Org.Sdmxsource.Util.Text
         /// </summary>
         public void Close()
         {
-            this.Dispose();
+            Dispose();
         }
 
         /// <summary>
@@ -113,7 +113,7 @@ namespace Org.Sdmxsource.Util.Text
         /// </summary>
         public void Dispose()
         {
-            this.Dispose(true);
+            Dispose(true);
             GC.SuppressFinalize(this);
         }
 
@@ -125,39 +125,39 @@ namespace Org.Sdmxsource.Util.Text
         {
             int len;
             var buffer = new char[4096];
-            while (this._tokens.Count == 0 && (len = this._reader.Read(buffer, 0, buffer.Length)) > 0)
+            while (_tokens.Count == 0 && (len = _reader.Read(buffer, 0, buffer.Length)) > 0)
             {
                 var input = new string(buffer, 0, len);
                 int lastPos = 0;
-                foreach (Match match in this._pattern.Matches(input))
+                foreach (Match match in _pattern.Matches(input))
                 {
                     int pos = match.Index;
                     string token = input.Substring(lastPos, pos - lastPos);
                     lastPos = pos + 1;
-                    if (this._remainder.Length > 0)
+                    if (_remainder.Length > 0)
                     {
-                        token = this._remainder + token;
-                        this._remainder.Clear();
+                        token = _remainder + token;
+                        _remainder.Clear();
                     }
 
-                    this._tokens.Enqueue(token);
+                    _tokens.Enqueue(token);
                 }
 
                 if (lastPos < input.Length)
                 {
-                    this._remainder.Append(input.Substring(lastPos));
+                    _remainder.Append(input.Substring(lastPos));
                 }
             }
 
-            if (this._tokens.Count > 0)
+            if (_tokens.Count > 0)
             {
                 return true;
             }
 
-            if (this._remainder.Length > 0)
+            if (_remainder.Length > 0)
             {
-                this._tokens.Enqueue(this._remainder.ToString());
-                this._remainder.Clear();
+                _tokens.Enqueue(_remainder.ToString());
+                _remainder.Clear();
                 return true;
             }
 
@@ -170,7 +170,7 @@ namespace Org.Sdmxsource.Util.Text
         /// <returns>The next token.</returns>
         public string Next()
         {
-            return this._tokens.Dequeue();
+            return _tokens.Dequeue();
         }
 
         /// <summary>
@@ -184,7 +184,7 @@ namespace Org.Sdmxsource.Util.Text
         /// </returns>
         public Scanner UseDelimiter(string pattern)
         {
-            this._pattern = new Regex(pattern, RegexOptions.Compiled | RegexOptions.CultureInvariant);
+            _pattern = new Regex(pattern, RegexOptions.Compiled | RegexOptions.CultureInvariant);
             return this;
         }
 
@@ -197,17 +197,17 @@ namespace Org.Sdmxsource.Util.Text
         /// </param>
         protected virtual void Dispose(bool managed)
         {
-            if (this._disposed)
+            if (_disposed)
             {
                 return;
             }
 
             if (managed)
             {
-                this._reader.Dispose();
+                _reader.Dispose();
             }
 
-            this._disposed = true;
+            _disposed = true;
         }
     }
 }

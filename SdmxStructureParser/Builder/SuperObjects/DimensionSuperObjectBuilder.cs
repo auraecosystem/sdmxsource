@@ -59,14 +59,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
                 existingBeans = new UtilSuperObjects();
             }
 
-            var concept = this.GetConcept(buildFrom, retrievalManager, existingBeans);
+            var concept = GetConcept(buildFrom, retrievalManager, existingBeans);
             if (buildFrom.MeasureDimension)
             {
                 // IMPORTANT - THIS NEEDS TO GET THE CONCEPT SCHEME IF IT HAS ONE
                 return new DimensionSuperObject(buildFrom, null, concept);
             }
 
-            var codelist = this.GetCodelist(buildFrom, retrievalManager, existingBeans);
+            var codelist = GetCodelist(buildFrom, retrievalManager, existingBeans);
             return new DimensionSuperObject(buildFrom, codelist, concept);
         }
     }

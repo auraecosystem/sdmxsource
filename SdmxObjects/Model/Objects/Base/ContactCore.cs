@@ -107,34 +107,34 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         public ContactCore(IContactMutableObject mutableBean, ISdmxObject parent)
             : base(mutableBean, parent)
         {
-            this._id = mutableBean.Id;
-            this.CopyTextTypes(this._name, mutableBean.Names);
-            this.CopyTextTypes(this._role, mutableBean.Roles);
-            this.CopyTextTypes(this._departments, mutableBean.Departments);
+            _id = mutableBean.Id;
+            CopyTextTypes(_name, mutableBean.Names);
+            CopyTextTypes(_role, mutableBean.Roles);
+            CopyTextTypes(_departments, mutableBean.Departments);
 
             if (mutableBean.Email != null)
             {
-                this._email = new List<string>(mutableBean.Email);
+                _email = new List<string>(mutableBean.Email);
             }
 
             if (mutableBean.Telephone != null)
             {
-                this._telephone = new List<string>(mutableBean.Telephone);
+                _telephone = new List<string>(mutableBean.Telephone);
             }
 
             if (mutableBean.Fax != null)
             {
-                this._fax = new List<string>(mutableBean.Fax);
+                _fax = new List<string>(mutableBean.Fax);
             }
 
             if (mutableBean.Uri != null)
             {
-                this._uri = new List<string>(mutableBean.Uri);
+                _uri = new List<string>(mutableBean.Uri);
             }
 
             if (mutableBean.X400 != null)
             {
-                this._x400 = new List<string>(mutableBean.X400);
+                _x400 = new List<string>(mutableBean.X400);
             }
         }
 
@@ -162,42 +162,42 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             if (name != null)
             {
-                this._name = new List<ITextTypeWrapper>(name);
+                _name = new List<ITextTypeWrapper>(name);
             }
 
             if (role != null)
             {
-                this._role = new List<ITextTypeWrapper>(role);
+                _role = new List<ITextTypeWrapper>(role);
             }
 
             if (departments != null)
             {
-                this._departments = new List<ITextTypeWrapper>(departments);
+                _departments = new List<ITextTypeWrapper>(departments);
             }
 
             if (email != null)
             {
-                this._email = new List<string>(email);
+                _email = new List<string>(email);
             }
 
             if (fax != null)
             {
-                this._fax = new List<string>(fax);
+                _fax = new List<string>(fax);
             }
 
             if (telephone != null)
             {
-                this._telephone = new List<string>(telephone);
+                _telephone = new List<string>(telephone);
             }
 
             if (uri != null)
             {
-                this._uri = new List<string>(uri);
+                _uri = new List<string>(uri);
             }
 
             if (x400 != null)
             {
-                this._x400 = new List<string>(x400);
+                _x400 = new List<string>(x400);
             }
         }
 
@@ -218,25 +218,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 foreach (TextType tt in contactType.Department)
                 {
-                    this._departments.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
+                    _departments.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
                 }
             }
 
             if (ObjectUtil.ValidCollection(contactType.Email))
             {
-                this._email = new List<string>(contactType.Email);
+                _email = new List<string>(contactType.Email);
             }
 
             if (ObjectUtil.ValidCollection(contactType.Fax))
             {
-                this._fax = new List<string>(contactType.Fax);
+                _fax = new List<string>(contactType.Fax);
             }
 
             if (ObjectUtil.ValidCollection(contactType.Name))
             {
                 foreach (Name tt in contactType.Name)
                 {
-                    this._name.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
+                    _name.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
                 }
             }
 
@@ -244,23 +244,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 foreach (TextType tt in contactType.Role)
                 {
-                    this._role.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
+                    _role.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
                 }
             }
 
             if (ObjectUtil.ValidCollection(contactType.Telephone))
             {
-                this._telephone = new List<string>(contactType.Telephone);
+                _telephone = new List<string>(contactType.Telephone);
             }
 
             if (ObjectUtil.ValidCollection(contactType.URI))
             {
-                this._uri = new List<string>(contactType.URI.Select(x => x.ToString()).ToList());
+                _uri = new List<string>(contactType.URI.Select(x => x.ToString()).ToList());
             }
 
             if (ObjectUtil.ValidCollection(contactType.X400))
             {
-                this._x400 = new List<string>(contactType.X400);
+                _x400 = new List<string>(contactType.X400);
             }
         }
 
@@ -282,25 +282,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 foreach (TextType tt in contactType.Department)
                 {
-                    this._departments.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
+                    _departments.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
                 }
             }
 
             if (ObjectUtil.ValidCollection(contactType.Email))
             {
-                this._email = new List<string>(contactType.Email);
+                _email = new List<string>(contactType.Email);
             }
 
             if (ObjectUtil.ValidCollection(contactType.Fax))
             {
-                this._fax = new List<string>(contactType.Fax);
+                _fax = new List<string>(contactType.Fax);
             }
 
             if (ObjectUtil.ValidCollection(contactType.Name))
             {
                 foreach (Name tt in contactType.Name)
                 {
-                    this._name.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
+                    _name.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
                 }
             }
 
@@ -308,23 +308,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 foreach (TextType tt in contactType.Role)
                 {
-                    this._role.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
+                    _role.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
                 }
             }
 
             if (ObjectUtil.ValidCollection(contactType.Telephone))
             {
-                this._telephone = new List<string>(contactType.Telephone);
+                _telephone = new List<string>(contactType.Telephone);
             }
 
             if (ObjectUtil.ValidCollection(contactType.URI))
             {
-                this._uri = new List<string>(contactType.URI.Select(x => x.ToString()).ToList());
+                _uri = new List<string>(contactType.URI.Select(x => x.ToString()).ToList());
             }
 
             if (ObjectUtil.ValidCollection(contactType.X400))
             {
-                this._x400 = new List<string>(contactType.X400);
+                _x400 = new List<string>(contactType.X400);
             }
         }
 
@@ -348,19 +348,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     // Only add departments that are non-null
                     if (ObjectUtil.ValidString(tt.TypedValue))
                     {
-                        this._departments.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
+                        _departments.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
                     }
                 }
             }
 
             if (ObjectUtil.ValidCollection(contactType.Email))
             {
-                this._email = new List<string>(contactType.Email);
+                _email = new List<string>(contactType.Email);
             }
 
             if (ObjectUtil.ValidCollection(contactType.Fax))
             {
-                this._fax = new List<string>(contactType.Fax);
+                _fax = new List<string>(contactType.Fax);
             }
 
             if (ObjectUtil.ValidCollection(contactType.Name))
@@ -370,7 +370,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     // Only add names that are non-null
                     if (ObjectUtil.ValidString(tt.TypedValue))
                     {
-                        this._name.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
+                        _name.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
                     }
                 }
             }
@@ -382,24 +382,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     // Only add roles that are non-null 
                     if (ObjectUtil.ValidString(tt.TypedValue))
                     {
-                        this._role.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
+                        _role.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
                     }
                 }
             }
 
             if (ObjectUtil.ValidCollection(contactType.Telephone))
             {
-                this._telephone = new List<string>(contactType.Telephone);
+                _telephone = new List<string>(contactType.Telephone);
             }
 
             if (ObjectUtil.ValidCollection(contactType.URI))
             {
-                this._uri = new List<string>(contactType.URI.Select(x => x.ToString()).ToList());
+                _uri = new List<string>(contactType.URI.Select(x => x.ToString()).ToList());
             }
 
             if (ObjectUtil.ValidCollection(contactType.X400))
             {
-                this._x400 = new List<string>(contactType.X400);
+                _x400 = new List<string>(contactType.X400);
             }
         }
 
@@ -420,25 +420,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType tt in contactType.Department)
                 {
-                    this._departments.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
+                    _departments.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
                 }
             }
 
             if (ObjectUtil.ValidCollection(contactType.Email))
             {
-                this._email = new List<string>(contactType.Email);
+                _email = new List<string>(contactType.Email);
             }
 
             if (ObjectUtil.ValidCollection(contactType.Fax))
             {
-                this._fax = new List<string>(contactType.Fax);
+                _fax = new List<string>(contactType.Fax);
             }
 
             if (ObjectUtil.ValidCollection(contactType.Name))
             {
                 foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType tt in contactType.Name)
                 {
-                    this._name.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
+                    _name.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
                 }
             }
 
@@ -446,23 +446,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType tt in contactType.Role)
                 {
-                    this._role.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
+                    _role.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
                 }
             }
 
             if (ObjectUtil.ValidCollection(contactType.Telephone))
             {
-                this._telephone = new List<string>(contactType.Telephone);
+                _telephone = new List<string>(contactType.Telephone);
             }
 
             if (ObjectUtil.ValidCollection(contactType.URI))
             {
-                this._uri = new List<string>(contactType.URI.Select(x => x.ToString()).ToList());
+                _uri = new List<string>(contactType.URI.Select(x => x.ToString()).ToList());
             }
 
             if (ObjectUtil.ValidCollection(contactType.X400))
             {
-                this._x400 = new List<string>(contactType.X400);
+                _x400 = new List<string>(contactType.X400);
             }
         }
 
@@ -473,7 +473,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return new List<ITextTypeWrapper>(this._departments);
+                return new List<ITextTypeWrapper>(_departments);
             }
         }
 
@@ -484,7 +484,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return new List<string>(this._email);
+                return new List<string>(_email);
             }
         }
 
@@ -495,7 +495,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return new List<string>(this._fax);
+                return new List<string>(_fax);
             }
         }
 
@@ -506,7 +506,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._id;
+                return _id;
             }
         }
 
@@ -517,7 +517,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return new List<ITextTypeWrapper>(this._name);
+                return new List<ITextTypeWrapper>(_name);
             }
         }
 
@@ -528,7 +528,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return new List<ITextTypeWrapper>(this._role);
+                return new List<ITextTypeWrapper>(_role);
             }
         }
 
@@ -539,7 +539,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return new List<string>(this._telephone);
+                return new List<string>(_telephone);
             }
         }
 
@@ -550,7 +550,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return new List<string>(this._uri);
+                return new List<string>(_uri);
             }
         }
 
@@ -561,7 +561,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return new List<string>(this._x400);
+                return new List<string>(_x400);
             }
         }
 
@@ -578,42 +578,42 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             var contact = sdmxObject as IContact;
             if (contact != null)
             {
-                if (!this.Equivalent(contact.Departments, this._departments, includeFinalProperties))
+                if (!Equivalent(contact.Departments, _departments, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(contact.Name, this._name, includeFinalProperties))
+                if (!Equivalent(contact.Name, _name, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(contact.Role, this._role, includeFinalProperties))
+                if (!Equivalent(contact.Role, _role, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.EquivalentCollection(contact.Email, this._email))
+                if (!ObjectUtil.EquivalentCollection(contact.Email, _email))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.EquivalentCollection(contact.Fax, this._fax))
+                if (!ObjectUtil.EquivalentCollection(contact.Fax, _fax))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.EquivalentCollection(contact.Uri, this._uri))
+                if (!ObjectUtil.EquivalentCollection(contact.Uri, _uri))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.EquivalentCollection(contact.X400, this._x400))
+                if (!ObjectUtil.EquivalentCollection(contact.X400, _x400))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.EquivalentCollection(contact.Telephone, this._telephone))
+                if (!ObjectUtil.EquivalentCollection(contact.Telephone, _telephone))
                 {
                     return false;
                 }
@@ -631,9 +631,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = new HashSet<ISdmxObject>();
-            this.AddToCompositeSet(this._name, composites);
-            this.AddToCompositeSet(this._role, composites);
-            this.AddToCompositeSet(this._departments, composites);
+            AddToCompositeSet(_name, composites);
+            AddToCompositeSet(_role, composites);
+            AddToCompositeSet(_departments, composites);
             return composites;
         }
 

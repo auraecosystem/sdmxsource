@@ -53,14 +53,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         {
             if (factories == null || factories.Length == 0)
             {
-                this._factories = new IDataReaderFactory[]
+                _factories = new IDataReaderFactory[]
                                     {
                                        new SdmxDataReaderFactory(new DataInformationManager(), new EdiParseManager()) 
                                     };
             }
             else
             {
-                this._factories = factories;
+                _factories = factories;
             }
         }
 
@@ -89,7 +89,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
             IDataflowObject dataflowObject,
             IMetadataStructureDefinitionObject msd = null)
         {
-            foreach (var currentFactory in this._factories)
+            foreach (var currentFactory in _factories)
             {
                 IDataReaderEngine dre = currentFactory.GetDataReaderEngine(sourceData, dsd, dataflowObject, msd);
                 if (dre != null)
@@ -118,7 +118,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
             IReadableDataLocation sourceData, 
             ISdmxObjectRetrievalManager retrievalManager)
         {
-            foreach (var currentFactory in this._factories)
+            foreach (var currentFactory in _factories)
             {
                 IDataReaderEngine dre = currentFactory.GetDataReaderEngine(sourceData, retrievalManager);
                 if (dre != null)

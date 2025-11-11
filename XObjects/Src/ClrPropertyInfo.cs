@@ -35,9 +35,9 @@ namespace Xml.Schema.Linq.CodeGen {
         protected List<ClrAnnotation> annotations;
                        
         public ClrBasePropertyInfo() {
-            this.IsVirtual = false;
-            this.isOverride = false;
-            this.returnType = null;
+            IsVirtual = false;
+            isOverride = false;
+            returnType = null;
             annotations = new List<ClrAnnotation>();
         }
 
@@ -148,19 +148,19 @@ namespace Xml.Schema.Linq.CodeGen {
 
         internal bool IsVirtual {
             get {
-                return this.isVirtual;
+                return isVirtual;
             }
             set {
-                this.isVirtual = value;
+                isVirtual = value;
             }
         }
 
         internal bool IsOverride {
             get {
-                return this.isOverride;
+                return isOverride;
             }
             set {
-                this.isOverride = value;
+                isOverride = value;
             }
         }
 
@@ -227,9 +227,9 @@ namespace Xml.Schema.Linq.CodeGen {
         internal ClrWildCardPropertyInfo(string ns, string targetNs, bool addToType, Occurs schemaOccurs) {
             namespaces = ns;
             targetNamespace = targetNs;
-            this.contentType = ContentType.WildCardProperty;
-            this.addToTypeDef = addToType;
-            this.occursInSchema = schemaOccurs;
+            contentType = ContentType.WildCardProperty;
+            addToTypeDef = addToType;
+            occursInSchema = schemaOccurs;
 
         }
                 
@@ -274,7 +274,7 @@ namespace Xml.Schema.Linq.CodeGen {
         CodeCommentStatementCollection codeCommentStatementCollection;
         
         public ClrWrappingPropertyInfo() {
-            this.contentType = ContentType.Property;
+            contentType = ContentType.Property;
         }
 
         public void Init(CodeMemberProperty property) {
@@ -299,13 +299,13 @@ namespace Xml.Schema.Linq.CodeGen {
         }
 
         internal override CodeMemberProperty AddToType(CodeTypeDeclaration typeDecl, List<ClrAnnotation> annotations) {
-            CodeMemberProperty wrapperProperty = CodeDomHelper.CreateProperty(this.returnType, this.hasSet);
+            CodeMemberProperty wrapperProperty = CodeDomHelper.CreateProperty(returnType, hasSet);
             wrapperProperty.Name = CheckPropertyName(typeDecl.Name);
-            wrapperProperty.Attributes = this.wrappedPropertyAttributes;
+            wrapperProperty.Attributes = wrappedPropertyAttributes;
 
             AddGetStatements(wrapperProperty.GetStatements);
             
-            if (this.hasSet) {
+            if (hasSet) {
                AddSetStatements(wrapperProperty.SetStatements);
             }
 
@@ -316,10 +316,10 @@ namespace Xml.Schema.Linq.CodeGen {
         }
 
         private string CheckPropertyName(string className) {
-            if (this.propertyName.Equals(className)) { //This can happen as property names are checked against the wrapped complex type name and not against the global element name
-                return this.propertyName + propertySuffixIndex.ToString(CultureInfo.InvariantCulture.NumberFormat);
+            if (propertyName.Equals(className)) { //This can happen as property names are checked against the wrapped complex type name and not against the global element name
+                return propertyName + propertySuffixIndex.ToString(CultureInfo.InvariantCulture.NumberFormat);
             }
-            return this.propertyName;
+            return propertyName;
         }
         
         private void AddGetStatements(CodeStatementCollection getStatements) {
@@ -327,8 +327,8 @@ namespace Xml.Schema.Linq.CodeGen {
                (new CodePropertyReferenceExpression(
                         new CodeFieldReferenceExpression(
                             new CodeThisReferenceExpression(),
-                            this.wrappedFieldName),
-                        this.propertyName)));
+                            wrappedFieldName),
+                        propertyName)));
          }
 
         private void AddSetStatements(CodeStatementCollection setStatements) {
@@ -336,8 +336,8 @@ namespace Xml.Schema.Linq.CodeGen {
             new CodePropertyReferenceExpression(
                 new CodeFieldReferenceExpression(
                     new CodeThisReferenceExpression(),
-                    this.wrappedFieldName),
-                this.propertyName),
+                    wrappedFieldName),
+                propertyName),
             CodeDomHelper.SetValue()));
     
 
@@ -382,30 +382,30 @@ namespace Xml.Schema.Linq.CodeGen {
             string schemaName, 
             Occurs occursInSchema)
         {
-            this.contentType = ContentType.Property;
+            contentType = ContentType.Property;
             this.propertyName = propertyName;
             this.propertyNs = propertyNs;
             this.schemaName = schemaName;
-            this.hasSet = true;
-            this.returnType = null;
-            this.clrTypeName = null;
+            hasSet = true;
+            returnType = null;
+            clrTypeName = null;
             this.occursInSchema = occursInSchema;
             if (this.occursInSchema > Occurs.ZeroOrOne) 
             {
-                this.propertyFlags |= PropertyFlags.IsList;
+                propertyFlags |= PropertyFlags.IsList;
             }
-            if (this.IsOptional) 
+            if (IsOptional) 
             {
-                this.propertyFlags |= PropertyFlags.IsNullable;
+                propertyFlags |= PropertyFlags.IsNullable;
             }
             XNameGetExpression();
         }
 
         internal void Reset() {
-            this.returnType = null;
-            this.clrTypeName = null;
-            this.fixedDefaultValue = null;
-            this.propertyFlags = PropertyFlags.None;
+            returnType = null;
+            clrTypeName = null;
+            fixedDefaultValue = null;
+            propertyFlags = PropertyFlags.None;
         }
 
         internal Type unionDefaultType;
@@ -515,19 +515,19 @@ namespace Xml.Schema.Linq.CodeGen {
         
         internal override bool IsSchemaList {
             get {
-                return this.typeRef.IsSchemaList;
+                return typeRef.IsSchemaList;
             }
         }
 
         internal override bool IsUnion {
             get {
-                return this.typeRef.IsUnion;
+                return typeRef.IsUnion;
             }
         }
 
         internal bool Validation {
             get {
-                return this.typeRef.Validate && !IsRef;
+                return typeRef.Validate && !IsRef;
             }
         }
 
@@ -643,14 +643,14 @@ namespace Xml.Schema.Linq.CodeGen {
             Dictionary<XmlSchemaObject, string> nameMappings)
         {
             string refTypeName = null;
-            this.clrTypeName = typeRef.GetClrFullTypeName(
+            clrTypeName = typeRef.GetClrFullTypeName(
                 currentNamespace, nameMappings, out refTypeName);
             if (Validation || IsUnion) 
             { 
-                this.simpleTypeClrTypeName = typeRef.GetSimpleTypeClrTypeDefName(
+                simpleTypeClrTypeName = typeRef.GetSimpleTypeClrTypeDefName(
                     currentNamespace, nameMappings);
             }
-            this.parentTypeFullName = clrFullTypeName;
+            parentTypeFullName = clrFullTypeName;
         }
 
         internal void SetPropertyAttributes(CodeMemberProperty clrProperty) 
@@ -729,7 +729,7 @@ namespace Xml.Schema.Linq.CodeGen {
                 contentModelExpression != null && 
                 propertyOrigin == SchemaOrigin.Element);
 
-            if (this.IsSubstitutionHead) 
+            if (IsSubstitutionHead) 
             { 
                 //Need to add member names to content model
                 CodeExpression[] substParams = new CodeExpression[
@@ -843,7 +843,7 @@ namespace Xml.Schema.Linq.CodeGen {
             CodeMethodInvokeExpression methodCall = null;
             string setMethodName = "Set";
             bool isUnion = 
-                this.IsUnion && propertyOrigin != SchemaOrigin.Element;
+                IsUnion && propertyOrigin != SchemaOrigin.Element;
             if (!IsRef && IsSchemaList) 
             {
                 setMethodName = string.Concat(setMethodName, "List");
@@ -882,7 +882,7 @@ namespace Xml.Schema.Linq.CodeGen {
                         CodeDomHelper.This(), 
                         setMethodName,
                         CodeDomHelper.SetValue(), 
-                        new CodePrimitiveExpression(this.propertyName), 
+                        new CodePrimitiveExpression(propertyName), 
                         CodeDomHelper.This(), 
                         xNameGetExpression, 
                         GetSimpleTypeClassExpression());                            
@@ -893,7 +893,7 @@ namespace Xml.Schema.Linq.CodeGen {
                         CodeDomHelper.This(), 
                         setMethodName, 
                         CodeDomHelper.SetValue(),
-                        new CodePrimitiveExpression(this.propertyName), 
+                        new CodePrimitiveExpression(propertyName), 
                         CodeDomHelper.This(),
                         GetSimpleTypeClassExpression());
                 }
@@ -957,7 +957,7 @@ namespace Xml.Schema.Linq.CodeGen {
                 getStatements.Add(
                     new CodeMethodReturnStatement(
                         new CodeFieldReferenceExpression(null,
-                        NameGenerator.ChangeClrName(this.propertyName, NameOptions.MakeFixedValueField)
+                        NameGenerator.ChangeClrName(propertyName, NameOptions.MakeFixedValueField)
                        ))
                 );
                 return;
@@ -1058,7 +1058,7 @@ namespace Xml.Schema.Linq.CodeGen {
                         new CodeFieldReferenceExpression(
                             null,
                             NameGenerator.ChangeClrName(
-                                this.propertyName, 
+                                propertyName, 
                                 NameOptions.MakeFixedValueField)))
                 );
                 return;
@@ -1110,7 +1110,7 @@ namespace Xml.Schema.Linq.CodeGen {
                             new CodeFieldReferenceExpression(
                                 null,
                                 NameGenerator.ChangeClrName(
-                                    this.propertyName, 
+                                    propertyName, 
                                     NameOptions.MakeDefaultValueField)));
                     }
                 }
@@ -1123,7 +1123,7 @@ namespace Xml.Schema.Linq.CodeGen {
 
         private void CheckOccurrence(CodeStatementCollection getStatements) 
         {
-            Debug.Assert(!this.IsList);
+            Debug.Assert(!IsList);
             CodeStatement returnStatement = null;
             if (IsNullable && DefaultValue == null) 
             {
@@ -1137,11 +1137,11 @@ namespace Xml.Schema.Linq.CodeGen {
             }
             else if (VerifyRequired) 
             {
-                Debug.Assert(this.occursInSchema == Occurs.One);
+                Debug.Assert(occursInSchema == Occurs.One);
                 string origin = 
-                    this.propertyOrigin == SchemaOrigin.Element ? 
+                    propertyOrigin == SchemaOrigin.Element ? 
                         "Element" : 
-                    this.propertyOrigin == SchemaOrigin.Attribute ? 
+                    propertyOrigin == SchemaOrigin.Attribute ? 
                         "Attribute":
                     // otherwise
                         null;
@@ -1221,7 +1221,7 @@ namespace Xml.Schema.Linq.CodeGen {
                 }
             }
             
-            if (this.IsSubstitutionHead) {
+            if (IsSubstitutionHead) {
                 paramCount += substitutionMembers.Count;
                 typeParam = CodeDomHelper.SingletonTypeManager();
             }
@@ -1243,7 +1243,7 @@ namespace Xml.Schema.Linq.CodeGen {
             if (nameOrValue != null) {
                 listParameters[paramIndex++] = nameOrValue;
             }
-            if (this.IsSubstitutionHead) {
+            if (IsSubstitutionHead) {
                 foreach(XmlSchemaElement elem in substitutionMembers) {
                     listParameters[paramIndex++] = CodeDomHelper.XNameGetExpression(elem.QualifiedName.Name, elem.QualifiedName.Namespace);
                 }
@@ -1256,12 +1256,12 @@ namespace Xml.Schema.Linq.CodeGen {
                 if (FixedValue != null)
                 {
                     listParameters[paramIndex++] = new CodeFieldReferenceExpression(null,
-                                                      NameGenerator.ChangeClrName(this.propertyName, NameOptions.MakeFixedValueField));
+                                                      NameGenerator.ChangeClrName(propertyName, NameOptions.MakeFixedValueField));
                 }
                 else
                 {
                     listParameters[paramIndex++] = new CodeFieldReferenceExpression(null,
-                                  NameGenerator.ChangeClrName(this.propertyName, NameOptions.MakeDefaultValueField));
+                                  NameGenerator.ChangeClrName(propertyName, NameOptions.MakeDefaultValueField));
                 }
             }
             return listParameters;
@@ -1278,24 +1278,24 @@ namespace Xml.Schema.Linq.CodeGen {
 
         protected CodeExpression GetSimpleTypeClassExpression() 
         {
-            Debug.Assert(this.simpleTypeClrTypeName != null);
+            Debug.Assert(simpleTypeClrTypeName != null);
             // Debug.Assert(this.simpleTypeClrTypeName != string.Empty);
 
             return 
                 CodeDomHelper.CreateFieldReference(
-                    this.simpleTypeClrTypeName, Constants.SimpleTypeDefInnerType);
+                    simpleTypeClrTypeName, Constants.SimpleTypeDefInnerType);
         }
 
         private void XNameGetExpression() {
             CodeExpression xNameExp = new CodePrimitiveExpression(schemaName);
             CodeExpression xNsExp;
             xNsExp = new CodePrimitiveExpression(propertyNs);
-            this.xNameGetExpression = CodeDomHelper.XNameGetExpression(xNameExp, xNsExp);
+            xNameGetExpression = CodeDomHelper.XNameGetExpression(xNameExp, xNsExp);
         }
 
         internal void SetFixedDefaultValue(ClrWrapperTypeInfo typeInfo) {
-            this.FixedValue = typeInfo.FixedValue;
-            this.DefaultValue = typeInfo.DefaultValue;
+            FixedValue = typeInfo.FixedValue;
+            DefaultValue = typeInfo.DefaultValue;
         }
 
         protected void CreateFixedDefaultValue(CodeTypeDeclaration typeDecl)
@@ -1305,7 +1305,7 @@ namespace Xml.Schema.Linq.CodeGen {
                 //Add Fixed/Default value wrapping field
                 CodeMemberField fixedOrDefaultField = null;
                 CodeTypeReference returnType = ReturnType;
-                if(this.unionDefaultType != null)
+                if(unionDefaultType != null)
                 {
                     returnType = new CodeTypeReference(unionDefaultType.ToString());
                 }
@@ -1331,7 +1331,7 @@ namespace Xml.Schema.Linq.CodeGen {
             if (FixedValue != null) {
                 CodeExpression fixedValueExpr =
                     new CodeFieldReferenceExpression(null,
-                       NameGenerator.ChangeClrName(this.propertyName, NameOptions.MakeFixedValueField));
+                       NameGenerator.ChangeClrName(propertyName, NameOptions.MakeFixedValueField));
                 setStatements.Add(
                     new CodeConditionStatement(
                             CodeDomHelper.CreateMethodCall(
@@ -1352,7 +1352,7 @@ namespace Xml.Schema.Linq.CodeGen {
         }
                 
         internal virtual void InsertDefaultFixedValueInDefaultCtor(CodeConstructor ctor) {
-            if (this.FixedValue != null) {
+            if (FixedValue != null) {
                 ctor.Statements.Add(
                       new CodeAssignStatement(
                             CodeDomHelper.CreateFieldReference(null, propertyName),

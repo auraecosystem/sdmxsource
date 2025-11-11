@@ -56,12 +56,12 @@ namespace SdmxDataParserTests
                     CultureInfo.GetCultureInfo("en")
                 },
                 CultureInfo.GetCultureInfo("en"));
-            this._dataflow = objects.Dataflows.First();
-            this._dataStructure = objects.DataStructures.First();
+            _dataflow = objects.Dataflows.First();
+            _dataStructure = objects.DataStructures.First();
             var superObjects = new SuperObjectsBuilder().Build(objects);
             var superStructure = superObjects.DataStructures.First();
             superObjectRetrievalManage.Setup(x => x.GetDataStructureSuperObject(It.IsAny<IMaintainableRefObject>())).Returns(superStructure);
-            this._csvWriter = new CsvDataWriterEngine(_outputStream, superObjectRetrievalManage.Object, new SdmxCsvOptions(null, null, true), translator);
+            _csvWriter = new CsvDataWriterEngine(_outputStream, superObjectRetrievalManage.Object, new SdmxCsvOptions(null, null, true), translator);
         }
         [TearDown]
         public void TearDown()
@@ -75,109 +75,109 @@ namespace SdmxDataParserTests
         [Test]
         public void TestGroups()
         {
-            this._csvWriter.StartDataset(this._dataflow,this._dataStructure, null, null);
-            this._csvWriter.StartGroup("Siblings", null);
-            this._csvWriter.WriteGroupKeyValue("REF_AREA", "IT");
-            this._csvWriter.WriteGroupKeyValue("ADJUSTMENT", "W");
-            this._csvWriter.WriteGroupKeyValue("STS_INDICATOR", "PROD");
-            this._csvWriter.WriteGroupKeyValue("STS_ACTIVITY", "NS0020");
-            this._csvWriter.WriteGroupKeyValue("STS_INSTITUTION", "1");
-            this._csvWriter.WriteGroupKeyValue("STS_BASE_YEAR", "2000");
-            this._csvWriter.WriteAttributeValue("TITLE", "Testing compare contains with slash in it");
-            this._csvWriter.WriteAttributeValue("UNIT_MULT", "0");
+            _csvWriter.StartDataset(_dataflow,_dataStructure, null, null);
+            _csvWriter.StartGroup("Siblings", null);
+            _csvWriter.WriteGroupKeyValue("REF_AREA", "IT");
+            _csvWriter.WriteGroupKeyValue("ADJUSTMENT", "W");
+            _csvWriter.WriteGroupKeyValue("STS_INDICATOR", "PROD");
+            _csvWriter.WriteGroupKeyValue("STS_ACTIVITY", "NS0020");
+            _csvWriter.WriteGroupKeyValue("STS_INSTITUTION", "1");
+            _csvWriter.WriteGroupKeyValue("STS_BASE_YEAR", "2000");
+            _csvWriter.WriteAttributeValue("TITLE", "Testing compare contains with slash in it");
+            _csvWriter.WriteAttributeValue("UNIT_MULT", "0");
 
-            this._csvWriter.StartGroup("Siblings", null);
-            this._csvWriter.WriteGroupKeyValue("REF_AREA", "IT");
-            this._csvWriter.WriteGroupKeyValue("ADJUSTMENT", "W");
-            this._csvWriter.WriteGroupKeyValue("STS_INDICATOR", "PROD");
-            this._csvWriter.WriteGroupKeyValue("STS_ACTIVITY", "NS0030");
-            this._csvWriter.WriteGroupKeyValue("STS_INSTITUTION", "1");
-            this._csvWriter.WriteGroupKeyValue("STS_BASE_YEAR", "2000");
-            this._csvWriter.WriteAttributeValue("TITLE", "Testing compare contains with star in it");
-            this._csvWriter.WriteAttributeValue("UNIT_MULT", "1");
+            _csvWriter.StartGroup("Siblings", null);
+            _csvWriter.WriteGroupKeyValue("REF_AREA", "IT");
+            _csvWriter.WriteGroupKeyValue("ADJUSTMENT", "W");
+            _csvWriter.WriteGroupKeyValue("STS_INDICATOR", "PROD");
+            _csvWriter.WriteGroupKeyValue("STS_ACTIVITY", "NS0030");
+            _csvWriter.WriteGroupKeyValue("STS_INSTITUTION", "1");
+            _csvWriter.WriteGroupKeyValue("STS_BASE_YEAR", "2000");
+            _csvWriter.WriteAttributeValue("TITLE", "Testing compare contains with star in it");
+            _csvWriter.WriteAttributeValue("UNIT_MULT", "1");
 
-            this._csvWriter.StartGroup("Mitsos", null);
-            this._csvWriter.WriteGroupKeyValue("REF_AREA", "IT");
-            this._csvWriter.WriteGroupKeyValue("STS_INDICATOR", "PROD");
-            this._csvWriter.WriteGroupKeyValue("STS_ACTIVITY", "NS0020");
-            this._csvWriter.WriteAttributeValue("UNIT", "PCI");
-            this._csvWriter.WriteAttributeValue("DECIMALS", "3");
+            _csvWriter.StartGroup("Mitsos", null);
+            _csvWriter.WriteGroupKeyValue("REF_AREA", "IT");
+            _csvWriter.WriteGroupKeyValue("STS_INDICATOR", "PROD");
+            _csvWriter.WriteGroupKeyValue("STS_ACTIVITY", "NS0020");
+            _csvWriter.WriteAttributeValue("UNIT", "PCI");
+            _csvWriter.WriteAttributeValue("DECIMALS", "3");
 
-            this._csvWriter.StartGroup("Mitsos", null);
-            this._csvWriter.WriteGroupKeyValue("REF_AREA", "IT");
-            this._csvWriter.WriteGroupKeyValue("STS_INDICATOR", "PROD");
-            this._csvWriter.WriteGroupKeyValue("STS_ACTIVITY", "NS0030");
-            this._csvWriter.WriteAttributeValue("UNIT", "PC");
-            this._csvWriter.WriteAttributeValue("DECIMALS", "2");
+            _csvWriter.StartGroup("Mitsos", null);
+            _csvWriter.WriteGroupKeyValue("REF_AREA", "IT");
+            _csvWriter.WriteGroupKeyValue("STS_INDICATOR", "PROD");
+            _csvWriter.WriteGroupKeyValue("STS_ACTIVITY", "NS0030");
+            _csvWriter.WriteAttributeValue("UNIT", "PC");
+            _csvWriter.WriteAttributeValue("DECIMALS", "2");
 
-            this._csvWriter.StartSeries(null);
+            _csvWriter.StartSeries(null);
 
-            this._csvWriter.WriteSeriesKeyValue("FREQ", "M");
-            this._csvWriter.WriteSeriesKeyValue("REF_AREA", "IT");
-            this._csvWriter.WriteSeriesKeyValue("ADJUSTMENT", "W");
-            this._csvWriter.WriteSeriesKeyValue("STS_INDICATOR", "PROD");
-            this._csvWriter.WriteSeriesKeyValue("STS_ACTIVITY", "NS0020");
-            this._csvWriter.WriteSeriesKeyValue("STS_INSTITUTION", "1");
-            this._csvWriter.WriteSeriesKeyValue("STS_BASE_YEAR", "2000");
+            _csvWriter.WriteSeriesKeyValue("FREQ", "M");
+            _csvWriter.WriteSeriesKeyValue("REF_AREA", "IT");
+            _csvWriter.WriteSeriesKeyValue("ADJUSTMENT", "W");
+            _csvWriter.WriteSeriesKeyValue("STS_INDICATOR", "PROD");
+            _csvWriter.WriteSeriesKeyValue("STS_ACTIVITY", "NS0020");
+            _csvWriter.WriteSeriesKeyValue("STS_INSTITUTION", "1");
+            _csvWriter.WriteSeriesKeyValue("STS_BASE_YEAR", "2000");
            
-            this._csvWriter.WriteAttributeValue("AVAILABILITY", "B");
-            this._csvWriter.WriteAttributeValue("TIME_FORMAT", "P1M");
+            _csvWriter.WriteAttributeValue("AVAILABILITY", "B");
+            _csvWriter.WriteAttributeValue("TIME_FORMAT", "P1M");
 
            
-            this._csvWriter.WriteObservation("2005-08", "1.53");
-            this._csvWriter.WriteAttributeValue("OBS_STATUS", "A");
-            this._csvWriter.WriteAttributeValue("OBS_CONF", "F");
+            _csvWriter.WriteObservation("2005-08", "1.53");
+            _csvWriter.WriteAttributeValue("OBS_STATUS", "A");
+            _csvWriter.WriteAttributeValue("OBS_CONF", "F");
 
-            this._csvWriter.WriteObservation("2005-12", "1.54");
-            this._csvWriter.WriteAttributeValue("OBS_STATUS", "A");
-            this._csvWriter.WriteAttributeValue("OBS_CONF", "F");
+            _csvWriter.WriteObservation("2005-12", "1.54");
+            _csvWriter.WriteAttributeValue("OBS_STATUS", "A");
+            _csvWriter.WriteAttributeValue("OBS_CONF", "F");
 
-            this._csvWriter.WriteObservation("2005-01", "1.51");
-            this._csvWriter.WriteAttributeValue("OBS_STATUS", "A");
-            this._csvWriter.WriteAttributeValue("OBS_CONF", "F");
+            _csvWriter.WriteObservation("2005-01", "1.51");
+            _csvWriter.WriteAttributeValue("OBS_STATUS", "A");
+            _csvWriter.WriteAttributeValue("OBS_CONF", "F");
 
-            this._csvWriter.WriteObservation("2005-03", "1.52");
-            this._csvWriter.WriteAttributeValue("OBS_STATUS", "A");
-            this._csvWriter.WriteAttributeValue("OBS_CONF", "F");
+            _csvWriter.WriteObservation("2005-03", "1.52");
+            _csvWriter.WriteAttributeValue("OBS_STATUS", "A");
+            _csvWriter.WriteAttributeValue("OBS_CONF", "F");
 
-            this._csvWriter.WriteObservation("2006-01", "1.61");
-            this._csvWriter.WriteAttributeValue("OBS_STATUS", "A");
-            this._csvWriter.WriteAttributeValue("OBS_CONF", "F");
-            this._csvWriter.StartSeries(null);
+            _csvWriter.WriteObservation("2006-01", "1.61");
+            _csvWriter.WriteAttributeValue("OBS_STATUS", "A");
+            _csvWriter.WriteAttributeValue("OBS_CONF", "F");
+            _csvWriter.StartSeries(null);
 
-            this._csvWriter.WriteSeriesKeyValue("FREQ", "M");
-            this._csvWriter.WriteSeriesKeyValue("REF_AREA", "IT");
-            this._csvWriter.WriteSeriesKeyValue("ADJUSTMENT", "W");
-            this._csvWriter.WriteSeriesKeyValue("STS_INDICATOR", "PROD");
-            this._csvWriter.WriteSeriesKeyValue("STS_ACTIVITY", "NS0030");
-            this._csvWriter.WriteSeriesKeyValue("STS_INSTITUTION", "1");
-            this._csvWriter.WriteSeriesKeyValue("STS_BASE_YEAR", "2000");
+            _csvWriter.WriteSeriesKeyValue("FREQ", "M");
+            _csvWriter.WriteSeriesKeyValue("REF_AREA", "IT");
+            _csvWriter.WriteSeriesKeyValue("ADJUSTMENT", "W");
+            _csvWriter.WriteSeriesKeyValue("STS_INDICATOR", "PROD");
+            _csvWriter.WriteSeriesKeyValue("STS_ACTIVITY", "NS0030");
+            _csvWriter.WriteSeriesKeyValue("STS_INSTITUTION", "1");
+            _csvWriter.WriteSeriesKeyValue("STS_BASE_YEAR", "2000");
 
-            this._csvWriter.WriteAttributeValue("AVAILABILITY", "B");
-            this._csvWriter.WriteAttributeValue("TIME_FORMAT", "P1M");
+            _csvWriter.WriteAttributeValue("AVAILABILITY", "B");
+            _csvWriter.WriteAttributeValue("TIME_FORMAT", "P1M");
 
 
-            this._csvWriter.WriteObservation("2005-04", "1.52");
-            this._csvWriter.WriteAttributeValue("OBS_STATUS", "A");
-            this._csvWriter.WriteAttributeValue("OBS_CONF", "C");
+            _csvWriter.WriteObservation("2005-04", "1.52");
+            _csvWriter.WriteAttributeValue("OBS_STATUS", "A");
+            _csvWriter.WriteAttributeValue("OBS_CONF", "C");
 
-            this._csvWriter.WriteObservation("2005-02", "1.51");
-            this._csvWriter.WriteAttributeValue("OBS_STATUS", "A");
-            this._csvWriter.WriteAttributeValue("OBS_CONF", "F");
+            _csvWriter.WriteObservation("2005-02", "1.51");
+            _csvWriter.WriteAttributeValue("OBS_STATUS", "A");
+            _csvWriter.WriteAttributeValue("OBS_CONF", "F");
 
-            this._csvWriter.WriteObservation("2005-05", "1.53");
-            this._csvWriter.WriteAttributeValue("OBS_STATUS", "A");
-            this._csvWriter.WriteAttributeValue("OBS_CONF", "C");
+            _csvWriter.WriteObservation("2005-05", "1.53");
+            _csvWriter.WriteAttributeValue("OBS_STATUS", "A");
+            _csvWriter.WriteAttributeValue("OBS_CONF", "C");
 
-            this._csvWriter.WriteObservation("2005-10", "1.54");
-            this._csvWriter.WriteAttributeValue("OBS_STATUS", "A");
-            this._csvWriter.WriteAttributeValue("OBS_CONF", "C");
+            _csvWriter.WriteObservation("2005-10", "1.54");
+            _csvWriter.WriteAttributeValue("OBS_STATUS", "A");
+            _csvWriter.WriteAttributeValue("OBS_CONF", "C");
 
-            this._csvWriter.WriteObservation("2006-02", "1.61");
-            this._csvWriter.WriteAttributeValue("OBS_STATUS", "A");
-            this._csvWriter.WriteAttributeValue("OBS_CONF", "F");
+            _csvWriter.WriteObservation("2006-02", "1.61");
+            _csvWriter.WriteAttributeValue("OBS_STATUS", "A");
+            _csvWriter.WriteAttributeValue("OBS_CONF", "F");
             
-            this._csvWriter.Dispose();
+            _csvWriter.Dispose();
             var lines = new List<string>();
             using (var file = new StreamReader("Output.csv"))
             { 

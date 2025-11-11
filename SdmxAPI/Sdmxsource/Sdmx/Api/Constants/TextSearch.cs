@@ -146,7 +146,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private TextSearch(TextSearchEnumType enumType, string ope)
             : base(enumType)
         {
-            this._operator = ope;
+            _operator = ope;
         }
 
         /// <summary>
@@ -167,7 +167,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._operator;
+                return _operator;
             }
         }
 

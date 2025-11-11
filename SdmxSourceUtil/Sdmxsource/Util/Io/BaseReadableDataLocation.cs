@@ -61,7 +61,7 @@ namespace Org.Sdmxsource.Util.Io
         /// </summary>
         public void Close()
         {
-            this.Dispose();
+            Dispose();
         }
 
         /// <summary>
@@ -70,7 +70,7 @@ namespace Org.Sdmxsource.Util.Io
         /// <filterpriority>2</filterpriority>
         public void Dispose()
         {
-            this.Dispose(true);
+            Dispose(true);
             GC.SuppressFinalize(this);
         }
 
@@ -82,7 +82,7 @@ namespace Org.Sdmxsource.Util.Io
         /// </param>
         protected void AddDisposable(IDisposable disposable)
         {
-            this._disposables.Enqueue(disposable);
+            _disposables.Enqueue(disposable);
         }
 
         /// <summary>
@@ -96,10 +96,10 @@ namespace Org.Sdmxsource.Util.Io
         {
             if (dispose)
             {
-                while (this._disposables.Count > 0)
+                while (_disposables.Count > 0)
                 {
                     IDisposable disposable;
-                    if (this._disposables.TryDequeue(out disposable))
+                    if (_disposables.TryDequeue(out disposable))
                     {
                         disposable.Dispose();
                     }

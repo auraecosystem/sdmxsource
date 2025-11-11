@@ -53,7 +53,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                 throw new ArgumentNullException("sdmxObjectRetrievalManager");
             }
 
-            this._sdmxObjectRetrievalManager = sdmxObjectRetrievalManager;
+            _sdmxObjectRetrievalManager = sdmxObjectRetrievalManager;
         }
 
         /// <summary>
@@ -63,7 +63,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         {
             get
             {
-                return this._sdmxObjectRetrievalManager;
+                return _sdmxObjectRetrievalManager;
             }
         }
     }

@@ -94,11 +94,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization
 
             ////XMLParser.ValidateXml(buildFrom, schemaVersion);
             RegistryMessageEnumType message = SdmxMessageUtil.GetRegistryMessageType(buildFrom);
-            if (message != this.ExpectedMessageType.EnumType)
+            if (message != ExpectedMessageType.EnumType)
             {
                 string type = RegistryMessageType.GetFromEnum(message).RegistryType;
                 throw new SdmxSemmanticException(
-                    "Expected '" + this.ExpectedMessageType.RegistryType + "' message, got " + type);
+                    "Expected '" + ExpectedMessageType.RegistryType + "' message, got " + type);
             }
 
             switch (schemaVersion)
@@ -116,7 +116,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization
                         }
                     }
 
-                    return this.BuildInternal(rid);
+                    return BuildInternal(rid);
             }
 
             throw new SdmxNotImplementedException(schemaVersion);

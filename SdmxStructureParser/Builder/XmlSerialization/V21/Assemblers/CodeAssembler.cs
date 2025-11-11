@@ -44,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         public virtual void Assemble(CodeType assembleInto, ICode assembleFrom)
         {
             // Populate it from inherited super
-            this.AssembleNameable(assembleInto, assembleFrom);
+            AssembleNameable(assembleInto, assembleFrom);
 
             // Populate it using this class's specifics
             string value = assembleFrom.ParentCode;

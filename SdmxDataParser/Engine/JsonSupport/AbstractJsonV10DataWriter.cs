@@ -105,12 +105,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         protected AbstractJsonV10DataWriter(JsonGenerator jsonGenerator, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, ITranslator translator) : base(superObjectRetrievalManager)
         {
-            this._codelistItemOrderMap = new Dictionary<string, Dictionary<string, Tuple<ICode, int>>>();
-            this._annotations = new List<IAnnotation>();
-            this._errors = new List<IFooterMessage>();
-            this._missingCodelistCodes = new HashSet<string>();
-            this.JsonGenerator = jsonGenerator;
-            this.Translator = translator;
+            _codelistItemOrderMap = new Dictionary<string, Dictionary<string, Tuple<ICode, int>>>();
+            _annotations = new List<IAnnotation>();
+            _errors = new List<IFooterMessage>();
+            _missingCodelistCodes = new HashSet<string>();
+            JsonGenerator = jsonGenerator;
+            Translator = translator;
             
             _groupAttributeValues = new Dictionary<string, Dictionary<string, Tuple<string, IList<IKeyValue>>>>();
 
@@ -155,17 +155,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         public override void StartDataset(IDataflowObject dataflow, IDataStructureObject dsd, IDatasetHeader header, params IAnnotation[] annotations)
         {
-            if (!this.jsonDatasetHeaderWritten)
+            if (!jsonDatasetHeaderWritten)
             {
-                this.JsonGenerator.WriteObjectFieldStart("data");
+                JsonGenerator.WriteObjectFieldStart("data");
 
                 if (!jsonDatasetHeaderWritten)
                 {
                     _log.Debug("[dataSets]");
-                    this.JsonGenerator.WriteArrayFieldStart("dataSets");
+                    JsonGenerator.WriteArrayFieldStart("dataSets");
                 }
 
-                this.jsonDatasetHeaderWritten = true;
+                jsonDatasetHeaderWritten = true;
             }
 
             base.StartDataset(dataflow, dsd, header, null);
@@ -190,7 +190,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             isPrimaryMeasureStringType = measureTextType == null || nonStringTypes.All(t => t != measureTextType);
 
-            this.WriteJsonDataSet(header, MergeStructureAnnotations(dataflow?.Annotations, dsd.Annotations));
+            WriteJsonDataSet(header, MergeStructureAnnotations(dataflow?.Annotations, dsd.Annotations));
         }
 
         /// <summary>
@@ -225,44 +225,44 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             }
 
             _log.Debug("{}");
-            this.JsonGenerator.WriteStartObject();
-            this.JsonGenerator.WriteStringField("id", component.Id);
+            JsonGenerator.WriteStartObject();
+            JsonGenerator.WriteStringField("id", component.Id);
 
             WriteLocalizedText("name", "names", component.Concept.Names, true);
 
             if (position >= 0)
             {
-                this.JsonGenerator.WriteNumberField("keyPosition", position);
+                JsonGenerator.WriteNumberField("keyPosition", position);
             }
 
             var isTime = component.Id.Equals(DimensionObject.TimeDimensionFixedId);
 
-            this.JsonGenerator.WriteArrayFieldStart("roles");
-            this.JsonGenerator.WriteString(component.Concept.Id);
-            this.JsonGenerator.WriteEndArray();
+            JsonGenerator.WriteArrayFieldStart("roles");
+            JsonGenerator.WriteString(component.Concept.Id);
+            JsonGenerator.WriteEndArray();
 
             var attribute = component as IAttributeSuperObject;
 
             if (attribute != null)
             {
-                this.JsonGenerator.WriteObjectFieldStart("relationship");
+                JsonGenerator.WriteObjectFieldStart("relationship");
                 
 
                 if (attribute.AttachmentLevel == AttributeAttachmentLevel.DataSet)
                 {
-                    this.JsonGenerator.WriteObjectFieldStart("none");
-                    this.JsonGenerator.WriteEndObject();
+                    JsonGenerator.WriteObjectFieldStart("none");
+                    JsonGenerator.WriteEndObject();
                 }
                 else if (attribute.AttachmentLevel == AttributeAttachmentLevel.DimensionGroup)
                 {
-                    this.JsonGenerator.WriteArrayFieldStart("dimensions");
+                    JsonGenerator.WriteArrayFieldStart("dimensions");
 
                     foreach (var dimension in attribute.DimensionReferences)
                     {
-                        this.JsonGenerator.WriteString(dimension);
+                        JsonGenerator.WriteString(dimension);
                     }
 
-                    this.JsonGenerator.WriteEndArray();
+                    JsonGenerator.WriteEndArray();
                 }
                 else if (attribute.AttachmentLevel == AttributeAttachmentLevel.Group)
                 {                    
@@ -279,41 +279,41 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                         throw new ArgumentException($"Missing Group ({attribute.AttachmentGroup}) of attribute {attribute.BuiltFrom.GetFullIdPath(true)}");
                     }
 
-                    this.JsonGenerator.WriteArrayFieldStart("dimensions");
+                    JsonGenerator.WriteArrayFieldStart("dimensions");
 
                     foreach (var dimension in group.DimensionRefs)
                     {
-                        this.JsonGenerator.WriteString(dimension);
+                        JsonGenerator.WriteString(dimension);
                     }
 
-                    this.JsonGenerator.WriteEndArray();
+                    JsonGenerator.WriteEndArray();
                 }
                 else if (attribute.AttachmentLevel == AttributeAttachmentLevel.Observation)
                 {
-                    this.JsonGenerator.WriteStringField("primaryMeasure", attribute.PrimaryMeasureReference);
+                    JsonGenerator.WriteStringField("primaryMeasure", attribute.PrimaryMeasureReference);
                 }
 
-                this.JsonGenerator.WriteEndObject();
+                JsonGenerator.WriteEndObject();
             }
 
             _log.Debug("[values]");
-            this.JsonGenerator.WriteArrayFieldStart("values");
-            var allCodes = this.GetReportedValues(component.Id);
+            JsonGenerator.WriteArrayFieldStart("values");
+            var allCodes = GetReportedValues(component.Id);
 
             foreach (var currentCode in allCodes)
             {
                 _log.Debug("{}");
-                this.JsonGenerator.WriteStartObject();
+                JsonGenerator.WriteStartObject();
                 var id = currentCode;
 
                 if (isTime)
                 {
                     var start = DateUtil.FormatDate(DateUtil.FormatDate(currentCode, true), TimeFormatEnumType.DateTime);
                     var end = DateUtil.FormatDate(DateUtil.FormatDate(currentCode, false), TimeFormatEnumType.DateTime);
-                    this.JsonGenerator.WriteStringField("start", start);
-                    this.JsonGenerator.WriteStringField("end", end);
-                    this.JsonGenerator.WriteStringField("id", id);
-                    this.WriteLocalizedText("name", "names", currentCode);
+                    JsonGenerator.WriteStringField("start", start);
+                    JsonGenerator.WriteStringField("end", end);
+                    JsonGenerator.WriteStringField("id", id);
+                    WriteLocalizedText("name", "names", currentCode);
                 }
                 else
                 {
@@ -322,62 +322,62 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
                     if (code != null)
                     {
-                        this.JsonGenerator.WriteStringField("id", code.Item1.Id);
-                        this.JsonGenerator.WriteNumberField("order", code.Item2);
+                        JsonGenerator.WriteStringField("id", code.Item1.Id);
+                        JsonGenerator.WriteNumberField("order", code.Item2);
                         WriteLocalizedText("name", "names", code.Item1.Names, true);
 
                         if (!string.IsNullOrEmpty(code.Item1.ParentCode))
                         {
-                            this.JsonGenerator.WriteStringField("parent", code.Item1.ParentCode);
+                            JsonGenerator.WriteStringField("parent", code.Item1.ParentCode);
                         }
 
                         if (ObjectUtil.ValidCollection(code.Item1.Annotations))
                         {
-                            this.JsonGenerator.WriteArrayFieldStart("annotations");
-                            this.WriteAnnotationReferences(code.Item1.Annotations);
-                            this.JsonGenerator.WriteEndArray();
+                            JsonGenerator.WriteArrayFieldStart("annotations");
+                            WriteAnnotationReferences(code.Item1.Annotations);
+                            JsonGenerator.WriteEndArray();
                         }
                     }
                     else
                     {
-                        this.JsonGenerator.WriteStringField("id", currentCode);
+                        JsonGenerator.WriteStringField("id", currentCode);
                         WriteLocalizedText("name", "names", currentCode);
 
                         if (codelist != null &&
                             !string.IsNullOrEmpty(currentCode) &&
-                            !this._missingCodelistCodes.Contains(codelist + currentCode) &&
+                            !_missingCodelistCodes.Contains(codelist + currentCode) &&
                             SpecialDimensionValue.Values.All(x => !x.DimensionValue.Equals(currentCode, StringComparison.OrdinalIgnoreCase)))
                         {
-                            this._missingCodelistCodes.Add(codelist + currentCode);
-                            this._errors.Add(new FooterMessageCore("409", Severity.Error, new TextTypeWrapperImpl("en", $"Could not find code '{currentCode}' in codelist '{codelist}'", null)));
+                            _missingCodelistCodes.Add(codelist + currentCode);
+                            _errors.Add(new FooterMessageCore("409", Severity.Error, new TextTypeWrapperImpl("en", $"Could not find code '{currentCode}' in codelist '{codelist}'", null)));
                         }
                     }
                 }
 
                 _log.Debug("{/}");
-                this.JsonGenerator.WriteEndObject();
+                JsonGenerator.WriteEndObject();
             }
 
             _log.Debug("[/values]");
-            this.JsonGenerator.WriteEndArray();
+            JsonGenerator.WriteEndArray();
 
             // Component annotations
 
             if (component.HasAnnotations() || component.Concept.HasAnnotations())
             {
-                this.JsonGenerator.WriteArrayFieldStart("annotations");
+                JsonGenerator.WriteArrayFieldStart("annotations");
 
                 if(component.HasAnnotations())
-                    this.WriteAnnotationReferences(component.BuiltFrom.Annotations);
+                    WriteAnnotationReferences(component.BuiltFrom.Annotations);
 
                 if (component.Concept.HasAnnotations())
-                    this.WriteAnnotationReferences(component.Concept.BuiltFrom.Annotations);
+                    WriteAnnotationReferences(component.Concept.BuiltFrom.Annotations);
 
-                this.JsonGenerator.WriteEndArray();
+                JsonGenerator.WriteEndArray();
             }
 
             _log.Debug("{/}");
-            this.JsonGenerator.WriteEndObject();
+            JsonGenerator.WriteEndObject();
         }
 
         private Tuple<ICode, int> FindCodelistItemByValue(ICodelistSuperObject codelist, string code)
@@ -410,25 +410,25 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             base.WriteDatasetAttributes(datasetAttributes);
 
             _log.Debug("[attributes]");
-            this.JsonGenerator.WriteArrayFieldStart("attributes");
+            JsonGenerator.WriteArrayFieldStart("attributes");
 
-            foreach (var attr in this.CurrentDsdSuperObject.DatasetAttributes)
+            foreach (var attr in CurrentDsdSuperObject.DatasetAttributes)
             {
                 var currentKeyValue = datasetAttributes.FirstOrDefault(a => attr.Id == a.Concept);
 
                 if (currentKeyValue == null || string.IsNullOrWhiteSpace(currentKeyValue.Code))
                 {
-                    this.JsonGenerator.WriteNull();
+                    JsonGenerator.WriteNull();
                 }
                 else
                 {
-                    var reportedIndex = this.GetReportedIndex(currentKeyValue.Concept, currentKeyValue.Code);
-                    this.JsonGenerator.WriteNumber(reportedIndex);
+                    var reportedIndex = GetReportedIndex(currentKeyValue.Concept, currentKeyValue.Code);
+                    JsonGenerator.WriteNumber(reportedIndex);
                 }
             }
 
             _log.Debug("[/attributes]");
-            this.JsonGenerator.WriteEndArray();
+            JsonGenerator.WriteEndArray();
         }
 
         /// <summary>
@@ -444,18 +444,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         {
             if (observationValue == null || (observationValue.Length == 0 && !isPrimaryMeasureStringType))
             {
-                this.JsonGenerator.WriteNull();
+                JsonGenerator.WriteNull();
                 return;
             }
 
             if (isPrimaryMeasureStringType || observationValue.Equals(SdmxConstants.MissingDataValue, StringComparison.OrdinalIgnoreCase))
             {
-                this.JsonGenerator.WriteString(observationValue);
+                JsonGenerator.WriteString(observationValue);
                 return;
             }
 
             // numeric observation
-            this.JsonGenerator.WriteRawValue(observationValue.Replace(',', '.'));
+            JsonGenerator.WriteRawValue(observationValue.Replace(',', '.'));
         }
 
         /// <summary>
@@ -496,19 +496,19 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             var sb = new StringBuilder();
             var delimiter = string.Empty;
 
-            foreach (var kv in key.Key.OrderBy(x=>this._dimensionOrder[x.Concept]))
+            foreach (var kv in key.Key.OrderBy(x=>_dimensionOrder[x.Concept]))
             {
-                var currentIndex = this.GetReportedIndex(kv.Concept, kv.Code);
+                var currentIndex = GetReportedIndex(kv.Concept, kv.Code);
                 sb.Append(delimiter + currentIndex);
                 delimiter = ":";
             }
 
-            if (this.CurrentKey != null)
+            if (CurrentKey != null)
             {
-                this.PrevKey = this.CurrentKey;
+                PrevKey = CurrentKey;
             }
 
-            this.CurrentKey = sb.ToString();
+            CurrentKey = sb.ToString();
         }
 
         /// <summary>
@@ -604,21 +604,21 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         protected void WriteStructure()
         {
             _log.Debug("{structure}");
-            this.JsonGenerator.WriteObjectFieldStart("structure");
+            JsonGenerator.WriteObjectFieldStart("structure");
 
-            var maint = this.Dataflow ?? (IMaintainableObject)this.CurrentDsdSuperObject.BuiltFrom;
+            var maint = Dataflow ?? (IMaintainableObject)CurrentDsdSuperObject.BuiltFrom;
 
             WriteLocalizedText("name", "names", maint.Names, true);
             WriteLocalizedText("description", "descriptions", maint.Descriptions);
 
-            this.WriteStructureDimensions();
-            this.WriteAttributes();
-            this.WriteAnnotations();
+            WriteStructureDimensions();
+            WriteAttributes();
+            WriteAnnotations();
 
             _log.Debug("{/structure}");
-            this.JsonGenerator.WriteEndObject();
+            JsonGenerator.WriteEndObject();
 
-            this.JsonGenerator.WriteEndObject(); //NB: Assuming that WriteStructure is the last method call in Close method
+            JsonGenerator.WriteEndObject(); //NB: Assuming that WriteStructure is the last method call in Close method
         }
 
         /// <summary>
@@ -724,14 +724,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         protected void WriteStructureDimensions()
         {
             _log.Debug("{dimensions}");
-            this.JsonGenerator.WriteObjectFieldStart("dimensions");
+            JsonGenerator.WriteObjectFieldStart("dimensions");
 
-            this.WriteDimensionsDataset();
-            this.WriteDimensionsSeries();
-            this.WriteDimensionsObservation();
+            WriteDimensionsDataset();
+            WriteDimensionsSeries();
+            WriteDimensionsObservation();
 
             _log.Debug("{/dimensions}");
-            this.JsonGenerator.WriteEndObject();
+            JsonGenerator.WriteEndObject();
         }
 
         /// <summary>
@@ -742,11 +742,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         {
             foreach (var annotation in annotations)
             {
-                if (!this._annotations.Contains(annotation))
-                    this._annotations.Add(annotation);
+                if (!_annotations.Contains(annotation))
+                    _annotations.Add(annotation);
 
-                var idx = this._annotations.IndexOf(annotation);
-                this.JsonGenerator.WriteNumber(idx);
+                var idx = _annotations.IndexOf(annotation);
+                JsonGenerator.WriteNumber(idx);
             }
         }
 
@@ -760,32 +760,32 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         private void WriteAnnotation(IAnnotation annotation)
         {
             _log.Debug("{}");
-            this.JsonGenerator.WriteStartObject();
+            JsonGenerator.WriteStartObject();
 
             if (annotation.Id != null)
             {
-                this.JsonGenerator.WriteStringField("id", annotation.Id);
+                JsonGenerator.WriteStringField("id", annotation.Id);
             }
 
             if (annotation.Title != null)
             {
-                this.JsonGenerator.WriteStringField("title", annotation.Title);
+                JsonGenerator.WriteStringField("title", annotation.Title);
             }
 
             if (annotation.Type != null)
             {
-                this.JsonGenerator.WriteStringField("type", annotation.Type);
+                JsonGenerator.WriteStringField("type", annotation.Type);
             }
 
             if (annotation.Uri != null)
             {
-                this.JsonGenerator.WriteStringField("uri", annotation.Uri.ToString());
+                JsonGenerator.WriteStringField("uri", annotation.Uri.ToString());
             }
 
             WriteLocalizedText("text", "texts", annotation.Text);
 
             _log.Debug("{/}");
-            this.JsonGenerator.WriteEndObject();
+            JsonGenerator.WriteEndObject();
         }
 
         /// <summary>
@@ -793,100 +793,100 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </summary>
         private void WriteAnnotations()
         {
-            this.JsonGenerator.WriteArrayFieldStart("annotations");
+            JsonGenerator.WriteArrayFieldStart("annotations");
 
-            if (this._annotations != null)
+            if (_annotations != null)
             {
-                foreach (var annotation in this._annotations)
+                foreach (var annotation in _annotations)
                 {
-                    this.WriteAnnotation(annotation);
+                    WriteAnnotation(annotation);
                 }
             }
 
-            this.JsonGenerator.WriteEndArray();
+            JsonGenerator.WriteEndArray();
         }
 
         protected override void CloseDataSet(bool force)
         {
-            if (!this.jsonDatasetStarted)
+            if (!jsonDatasetStarted)
             {
                 return;
             }
 
-            this.CloseSeries();
+            CloseSeries();
 
             // Close previous Dataset JSON object
-            this.JsonGenerator.WriteEnd();
+            JsonGenerator.WriteEnd();
 
-            this.PrevKey = null;
-            this.CurrentKey = null;
+            PrevKey = null;
+            CurrentKey = null;
 
-            this.jsonDatasetStarted = false;
+            jsonDatasetStarted = false;
         }
 
         private void WriteJsonDataSet(IDatasetHeader datasetHeader, IList<IAnnotation> annotations)
         {
             _log.Debug("{}");
-            this.JsonGenerator.WriteStartObject();
+            JsonGenerator.WriteStartObject();
 
-            this.jsonDatasetStarted = true;
+            jsonDatasetStarted = true;
 
-            this.JsonGenerator.WriteStringField("action", (datasetHeader?.Action ?? DatasetActionEnumType.Information).Action);
+            JsonGenerator.WriteStringField("action", (datasetHeader?.Action ?? DatasetActionEnumType.Information).Action);
 
             if (datasetHeader != null)
             {
                 if (datasetHeader.ReportingBeginDate != default(DateTime))
                 {
-                    this.JsonGenerator.WriteStringField("reportingBegin", DateUtil.FormatDate(datasetHeader.ReportingBeginDate));
+                    JsonGenerator.WriteStringField("reportingBegin", DateUtil.FormatDate(datasetHeader.ReportingBeginDate));
                 }
 
                 if (datasetHeader.ReportingEndDate != default(DateTime))
                 {
-                    this.JsonGenerator.WriteStringField("reportingEnd", DateUtil.FormatDate(datasetHeader.ReportingEndDate));
+                    JsonGenerator.WriteStringField("reportingEnd", DateUtil.FormatDate(datasetHeader.ReportingEndDate));
                 }
 
                 if (datasetHeader.ValidFrom != default(DateTime))
                 {
-                    this.JsonGenerator.WriteStringField("validFrom", DateUtil.FormatDate(datasetHeader.ValidFrom));
+                    JsonGenerator.WriteStringField("validFrom", DateUtil.FormatDate(datasetHeader.ValidFrom));
                 }
 
                 if (datasetHeader.ValidTo != default(DateTime))
                 {
-                    this.JsonGenerator.WriteStringField("validTo", DateUtil.FormatDate(datasetHeader.ValidTo));
+                    JsonGenerator.WriteStringField("validTo", DateUtil.FormatDate(datasetHeader.ValidTo));
                 }
 
                 if (datasetHeader.PublicationYear > 0)
                 {
-                    this.JsonGenerator.WriteNumberField("publicationYear", datasetHeader.PublicationYear);
+                    JsonGenerator.WriteNumberField("publicationYear", datasetHeader.PublicationYear);
                 }
 
                 if (ObjectUtil.ValidString(datasetHeader.PublicationPeriod))
                 {
-                    this.JsonGenerator.WriteStringField("publicationPeriod", datasetHeader.PublicationPeriod);
+                    JsonGenerator.WriteStringField("publicationPeriod", datasetHeader.PublicationPeriod);
                 }
 
                 if (datasetHeader.DataStructureReference != null)
                 {
-                    this.JsonGenerator.WriteArrayFieldStart("links");
+                    JsonGenerator.WriteArrayFieldStart("links");
 
-                    this.JsonGenerator.WriteStartObject();
+                    JsonGenerator.WriteStartObject();
 
-                    this.JsonGenerator.WriteStringField("urn", datasetHeader.DataStructureReference.StructureReference.TargetUrn.ToString());
-                    this.JsonGenerator.WriteStringField("rel", datasetHeader.DataStructureReference.StructureReference.TargetReference.UrnClass);
+                    JsonGenerator.WriteStringField("urn", datasetHeader.DataStructureReference.StructureReference.TargetUrn.ToString());
+                    JsonGenerator.WriteStringField("rel", datasetHeader.DataStructureReference.StructureReference.TargetReference.UrnClass);
 
-                    this.JsonGenerator.WriteEndObject();
+                    JsonGenerator.WriteEndObject();
 
-                    this.JsonGenerator.WriteEndArray();
+                    JsonGenerator.WriteEndArray();
                 }
             }
 
             if (ObjectUtil.ValidCollection(annotations))
             {
                 _log.Debug("[annotations]");
-                this.JsonGenerator.WriteArrayFieldStart("annotations");
-                this.WriteAnnotationReferences(annotations);
+                JsonGenerator.WriteArrayFieldStart("annotations");
+                WriteAnnotationReferences(annotations);
                 _log.Debug("[/annotations]");
-                this.JsonGenerator.WriteEndArray();
+                JsonGenerator.WriteEndArray();
             }
         }
 
@@ -927,17 +927,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         {
             _log.Debug("{errors}");
 
-            this.JsonGenerator.WriteArrayFieldStart("errors");
+            JsonGenerator.WriteArrayFieldStart("errors");
 
-            if (this._errors != null)
+            if (_errors != null)
             {
-                foreach (var errorMessage in this._errors)
+                foreach (var errorMessage in _errors)
                 {
-                    this.WriteError(errorMessage);
+                    WriteError(errorMessage);
                 }
             }
 
-            this.JsonGenerator.WriteEndArray();
+            JsonGenerator.WriteEndArray();
         }
 
         /// <summary>
@@ -947,17 +947,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         private void WriteError(IFooterMessage footerMessage)
         {
             _log.Debug("{error}");
-            this.JsonGenerator.WriteStartObject();
+            JsonGenerator.WriteStartObject();
 
             if (footerMessage.Code != null)
             {
-                this.JsonGenerator.WriteStringField("code", footerMessage.Code);
+                JsonGenerator.WriteStringField("code", footerMessage.Code);
             }
 
             WriteLocalizedText("title", "titles", footerMessage.FooterText);
 
             _log.Debug("{/error}");
-            this.JsonGenerator.WriteEndObject();
+            JsonGenerator.WriteEndObject();
         }
     }
 }

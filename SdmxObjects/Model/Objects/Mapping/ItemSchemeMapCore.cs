@@ -73,12 +73,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 throw new ArgumentNullException("itemMutableObject");
             }
 
-            this._items = new List<IItemMap>();
+            _items = new List<IItemMap>();
             if (itemMutableObject.Items != null)
             {
                 foreach (IItemMapMutableObject item in itemMutableObject.Items)
                 {
-                    this._items.Add(new ItemMapCore(item, this));
+                    _items.Add(new ItemMapCore(item, this));
                 }
             }
         }
@@ -111,7 +111,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 throw new ArgumentNullException("createdFrom");
             }
 
-            this._items = new List<IItemMap>();
+            _items = new List<IItemMap>();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -162,7 +162,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 throw new ArgumentNullException("createdFrom");
             }
 
-            this._items = new List<IItemMap>();
+            _items = new List<IItemMap>();
         }
 
         /// <summary>
@@ -172,7 +172,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             get
             {
-                return new List<IItemMap>(this._items);
+                return new List<IItemMap>(_items);
             }
         }
 
@@ -193,15 +193,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var that = (IItemSchemeMapObject)sdmxObject;
-                if (!this.Equivalent(this._items, that.Items, includeFinalProperties))
+                if (!Equivalent(_items, that.Items, includeFinalProperties))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsNameable(that, includeFinalProperties);
+                return DeepEqualsNameable(that, includeFinalProperties);
             }
 
             return false;
@@ -215,7 +215,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// </param>
         protected void AddInternalItem(IItemMap item)
         {
-            this._items.Add(item);
+            _items.Add(item);
         }
 
         /// <summary>
@@ -227,7 +227,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this._items, composites);
+            AddToCompositeSet(_items, composites);
             return composites;
         }
     }

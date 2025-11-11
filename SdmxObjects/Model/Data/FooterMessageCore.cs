@@ -64,8 +64,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// </exception>
         public FooterMessageCore(string code, Severity severity, ITextTypeWrapper textType)
         {
-            this._code = code;
-            this._severity = severity;
+            _code = code;
+            _severity = severity;
             if (code == null)
             {
                 throw new ArgumentException("FooterMessage - Code is mandatory");
@@ -76,8 +76,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
                 throw new ArgumentException("FooterMessage - At least on e text is required");
             }
 
-            this._footerText = new List<ITextTypeWrapper>();
-            this._footerText.Add(textType);
+            _footerText = new List<ITextTypeWrapper>();
+            _footerText.Add(textType);
         }
 
         /// <summary>
@@ -93,9 +93,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// </exception>
         public FooterMessageCore(string code, Severity severity, IList<ITextTypeWrapper> textType)
         {
-            this._code = code;
-            this._severity = severity;
-            this._footerText = textType;
+            _code = code;
+            _severity = severity;
+            _footerText = textType;
             if (code == null)
             {
                 throw new ArgumentException("FooterMessage - Code is mandatory");
@@ -114,7 +114,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         {
             get
             {
-                return this._code;
+                return _code;
             }
         }
 
@@ -125,7 +125,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         {
             get
             {
-                return this._footerText;
+                return _footerText;
             }
         }
 
@@ -136,7 +136,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         {
             get
             {
-                return this._severity;
+                return _severity;
             }
         }
     }

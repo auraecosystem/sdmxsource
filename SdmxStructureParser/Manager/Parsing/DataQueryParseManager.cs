@@ -108,12 +108,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                 throw new ArgumentNullException("dataQueryLocation");
             }
 
-            this._log.Debug("DataParseManagerImpl.buildComplexDataQuery");
+            _log.Debug("DataParseManagerImpl.buildComplexDataQuery");
 
             SdmxSchemaEnumType schemaVersion = SdmxMessageUtil.GetSchemaVersion(dataQueryLocation);
-            LoggingUtil.Debug(this._log, "Schema Version Determined to be : " + schemaVersion);
+            LoggingUtil.Debug(_log, "Schema Version Determined to be : " + schemaVersion);
             XMLParser.ValidateXml(dataQueryLocation, schemaVersion);
-            this._log.Debug("XML VALID");
+            _log.Debug("XML VALID");
 
             using (Stream inputStream = dataQueryLocation.InputStream)
             using (var textReader = new StreamReader(inputStream))
@@ -133,7 +133,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                         if (queryMessageType.Equals(QueryMessageEnumType.GenericDataQuery))
                         {
                             GenericDataQuery queryV21 = GenericDataQuery.Load(textReader);
-                            return this._dataQueryBuilder.BuildComplexDataQuery(
+                            return _dataQueryBuilder.BuildComplexDataQuery(
                                 queryV21.Content.BaseDataQueryType, 
                                 beanRetrievalManager);
                         }
@@ -141,7 +141,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                         if (queryMessageType.Equals(QueryMessageEnumType.GenericTimeseriesDataQuery))
                         {
                             GenericTimeSeriesDataQuery queryV21 = GenericTimeSeriesDataQuery.Load(textReader);
-                            return this._dataQueryBuilder.BuildComplexDataQuery(
+                            return _dataQueryBuilder.BuildComplexDataQuery(
                                 queryV21.Content.BaseDataQueryType, 
                                 beanRetrievalManager);
                         }
@@ -149,7 +149,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                         if (queryMessageType.Equals(QueryMessageEnumType.StructureSpecificDataQuery))
                         {
                             StructureSpecificDataQuery queryV21 = StructureSpecificDataQuery.Load(textReader);
-                            return this._dataQueryBuilder.BuildComplexDataQuery(
+                            return _dataQueryBuilder.BuildComplexDataQuery(
                                 queryV21.Content.BaseDataQueryType, 
                                 beanRetrievalManager);
                         }
@@ -158,7 +158,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                             // if (queryMessageType.Equals(QueryMessageEnumType.StructureSpecificTimeSeriesDataQuery))
                             StructureSpecificTimeSeriesDataQuery queryV21 =
                                 StructureSpecificTimeSeriesDataQuery.Load(textReader);
-                            return this._dataQueryBuilder.BuildComplexDataQuery(
+                            return _dataQueryBuilder.BuildComplexDataQuery(
                                 queryV21.Content.BaseDataQueryType, 
                                 beanRetrievalManager);
                         }
@@ -187,15 +187,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
             IReadableDataLocation dataQueryLocation, 
             ISdmxObjectRetrievalManager beanRetrievalManager)
         {
-            this._log.Debug("DataParseManagerImpl.buildDataQuery");
+            _log.Debug("DataParseManagerImpl.buildDataQuery");
             SdmxSchemaEnumType schemaVersion = SdmxMessageUtil.GetSchemaVersion(dataQueryLocation);
-            LoggingUtil.Debug(this._log, "Schema Version Determined to be : " + schemaVersion);
+            LoggingUtil.Debug(_log, "Schema Version Determined to be : " + schemaVersion);
             XMLParser.ValidateXml(dataQueryLocation, schemaVersion);
-            this._log.Debug("XML VALID");
+            _log.Debug("XML VALID");
             using (ISdmxXmlStream xmlStream = new SdmxXmlStream(dataQueryLocation))
             {
-                LoggingUtil.Debug(this._log, "Schema Version Determined to be : " + xmlStream.SdmxVersion);
-                return this.BuildDataQuery(xmlStream, beanRetrievalManager);
+                LoggingUtil.Debug(_log, "Schema Version Determined to be : " + xmlStream.SdmxVersion);
+                return BuildDataQuery(xmlStream, beanRetrievalManager);
             }
         }
 
@@ -226,17 +226,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                 throw new ArgumentException("ISdmxXmlStream doesnt have a Reader", "dataQueryLocation");
             }
 
-            this._log.Debug("DataParseManagerImpl.buildDataQuery");
+            _log.Debug("DataParseManagerImpl.buildDataQuery");
 
             switch (dataQueryLocation.SdmxVersion)
             {
                 case SdmxSchemaEnumType.VersionOne:
                     QueryMessage queryV1 = MessageFactory.Load<QueryMessage, QueryMessageType>(dataQueryLocation.Reader);
-                    return this._dataQueryBuilder.BuildDataQuery(queryV1.Query, beanRetrievalManager);
+                    return _dataQueryBuilder.BuildDataQuery(queryV1.Query, beanRetrievalManager);
                 case SdmxSchemaEnumType.VersionTwo:
                     Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message.QueryMessage queryV2 =
                         Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message.QueryMessage.Load(dataQueryLocation.Reader);
-                    return this._dataQueryBuilder.BuildDataQuery(queryV2.Query, beanRetrievalManager);
+                    return _dataQueryBuilder.BuildDataQuery(queryV2.Query, beanRetrievalManager);
                 case SdmxSchemaEnumType.VersionTwoPointOne:
                     throw new ArgumentException(
                         "Build Data Query concerns sdmx messages of schema version 1.0 and 2.0 ");

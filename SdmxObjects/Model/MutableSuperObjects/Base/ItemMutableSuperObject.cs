@@ -50,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
                 throw new ArgumentNullException("item");
             }
 
-            this.ItemScheme = itemScheme;
+            ItemScheme = itemScheme;
         }
 
         /// <summary>

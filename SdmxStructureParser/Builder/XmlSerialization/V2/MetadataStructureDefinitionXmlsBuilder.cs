@@ -60,7 +60,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 throw new ArgumentNullException("builderFactory");
             }
 
-            this._reportStructureXmlBuilder = builderFactory.GetBuilder<ReportStructureType, IReportStructure>();
+            _reportStructureXmlBuilder = builderFactory.GetBuilder<ReportStructureType, IReportStructure>();
         }
 
         /// <summary>
@@ -69,7 +69,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <param name="reportStructureXmlBuilder">The report structure XML builder.</param>
         public MetadataStructureDefinitionXmlsBuilder(IBuilder<ReportStructureType, IReportStructure> reportStructureXmlBuilder)
         {
-            this._reportStructureXmlBuilder = reportStructureXmlBuilder ?? new ReportStructureXmlBuilder();
+            _reportStructureXmlBuilder = reportStructureXmlBuilder ?? new ReportStructureXmlBuilder();
         }
 
         /// <summary>
@@ -99,7 +99,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             }
 
             var builtObj = new MetadataStructureDefinitionType();
-            this.HandleMaintainableInformation(buildFrom, builtObj);
+            HandleMaintainableInformation(buildFrom, builtObj);
             if (ObjectUtil.ValidCollection(buildFrom.MetadataTargets))
             {
                 TargetIdentifiersType targetIdentifiers = new TargetIdentifiersType();
@@ -122,27 +122,27 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                         candidateFullTarget = metadataTarget;
                     }
 
-                    partialTargets[i] = this.BuildPartialTargetIdentifier(metadataTarget);
+                    partialTargets[i] = BuildPartialTargetIdentifier(metadataTarget);
                 }
 
                 targetIdentifiers.PartialTargetIdentifier.AddAll(partialTargets);
                 targetIdentifiers.PartialTargetIdentifier.RemoveAt(fullTargetPosition);
                 targetIdentifiers.FullTargetIdentifier = new FullTargetIdentifierType();
-                this.PopulateFullTargetIdentifier(candidateFullTarget, targetIdentifiers.FullTargetIdentifier);
+                PopulateFullTargetIdentifier(candidateFullTarget, targetIdentifiers.FullTargetIdentifier);
             }
 
             if (ObjectUtil.ValidCollection(buildFrom.ReportStructures))
             {
                 foreach (var reportStructure in buildFrom.ReportStructures)
                 {
-                    builtObj.ReportStructure.Add(this._reportStructureXmlBuilder.Build(reportStructure));
+                    builtObj.ReportStructure.Add(_reportStructureXmlBuilder.Build(reportStructure));
                 }
             }
 
             // needs to be last in .NET
-            if (this.HasAnnotations(buildFrom))
+            if (HasAnnotations(buildFrom))
             {
-                builtObj.Annotations = this.GetAnnotationsType(buildFrom);
+                builtObj.Annotations = GetAnnotationsType(buildFrom);
             }
 
             return builtObj;
@@ -173,7 +173,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             }
 
             var textType = new TextType();
-            this.SetDefaultText(textType);
+            SetDefaultText(textType);
             builtObj.Name.Add(textType);
 
             if (buildFrom.ReferencedStructureType != null)
@@ -209,9 +209,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             }
 
             // needs to be last in .NET
-            if (this.HasAnnotations(buildFrom))
+            if (HasAnnotations(buildFrom))
             {
-                builtObj.Annotations = this.GetAnnotationsType(buildFrom);
+                builtObj.Annotations = GetAnnotationsType(buildFrom);
             }
 
             return builtObj;
@@ -243,7 +243,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             }
 
             var textType = new TextType();
-            this.SetDefaultText(textType);
+            SetDefaultText(textType);
             builtObj.Name.Add(textType);
 
             if (ObjectUtil.ValidCollection(buildFrom.IdentifiableTarget))
@@ -255,9 +255,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             }
 
             // needs to be last in .NET
-            if (this.HasAnnotations(buildFrom))
+            if (HasAnnotations(buildFrom))
             {
-                builtObj.Annotations = this.GetAnnotationsType(buildFrom);
+                builtObj.Annotations = GetAnnotationsType(buildFrom);
             }
 
             return builtObj;
@@ -286,21 +286,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             }
 
             var textType = new TextType();
-            this.SetDefaultText(textType);
+            SetDefaultText(textType);
             builtObj.Name.Add(textType);
 
             if (ObjectUtil.ValidCollection(buildFrom.IdentifiableTarget))
             {
                 foreach (var identifiableTarget in buildFrom.IdentifiableTarget)
                 {
-                    builtObj.IdentifierComponent.Add(this.BuildIdentifierComponent(identifiableTarget));
+                    builtObj.IdentifierComponent.Add(BuildIdentifierComponent(identifiableTarget));
                 }
             }
 
             // needs to be last in .NET
-            if (this.HasAnnotations(buildFrom))
+            if (HasAnnotations(buildFrom))
             {
-                builtObj.Annotations = this.GetAnnotationsType(buildFrom);
+                builtObj.Annotations = GetAnnotationsType(buildFrom);
             }
         }
     }

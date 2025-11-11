@@ -72,17 +72,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
             // DO NOT SET EMPTY STRINGS
             if (!string.IsNullOrWhiteSpace(agencyId))
             {
-                this._agencyId = agencyId;
+                _agencyId = agencyId;
             }
 
             if (!string.IsNullOrWhiteSpace(id))
             {
-                this._id = id;
+                _id = id;
             }
 
             if (!string.IsNullOrWhiteSpace(version))
             {
-                this._version = version;
+                _version = version;
             }
         }
 
@@ -93,12 +93,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         {
             get
             {
-                return this._agencyId;
+                return _agencyId;
             }
 
             set
             {
-                this._agencyId = !string.IsNullOrWhiteSpace(value) ? value : null;
+                _agencyId = !string.IsNullOrWhiteSpace(value) ? value : null;
             }
         }
 
@@ -109,12 +109,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         {
             get
             {
-                return this._id;
+                return _id;
             }
 
             set
             {
-                this._id = !string.IsNullOrWhiteSpace(value) ? value : null;
+                _id = !string.IsNullOrWhiteSpace(value) ? value : null;
             }
         }
 
@@ -125,12 +125,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         {
             get
             {
-                return this._version;
+                return _version;
             }
 
             set
             {
-                this._version = !string.IsNullOrWhiteSpace(value) ? value : null;
+                _version = !string.IsNullOrWhiteSpace(value) ? value : null;
             }
         }
 
@@ -155,8 +155,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
                 return false;
             }
 
-            return string.Equals(this._agencyId, that.AgencyId) && string.Equals(this._id, that.MaintainableId)
-                   && string.Equals(this._version, that.Version);
+            return string.Equals(_agencyId, that.AgencyId) && string.Equals(_id, that.MaintainableId)
+                   && string.Equals(_version, that.Version);
         }
 
         /// <summary>
@@ -168,7 +168,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// <filterpriority>2</filterpriority>
         public override int GetHashCode()
         {
-            return this.ToString().GetHashCode();
+            return ToString().GetHashCode();
         }
 
         /// <summary>
@@ -179,7 +179,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// </returns>
         public virtual bool HasAgencyId()
         {
-            return !string.IsNullOrWhiteSpace(this._agencyId);
+            return !string.IsNullOrWhiteSpace(_agencyId);
         }
 
         /// <summary>
@@ -190,7 +190,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// </returns>
         public virtual bool HasMaintainableId()
         {
-            return !string.IsNullOrWhiteSpace(this._id);
+            return !string.IsNullOrWhiteSpace(_id);
         }
 
         /// <summary>
@@ -201,7 +201,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// </returns>
         public virtual bool HasVersion()
         {
-            return !string.IsNullOrWhiteSpace(this._version);
+            return !string.IsNullOrWhiteSpace(_version);
         }
 
         /// <summary>
@@ -215,21 +215,21 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         {
             string returnString = string.Empty;
             string concat = string.Empty;
-            if (this._agencyId != null)
+            if (_agencyId != null)
             {
-                returnString += "agency: " + this._agencyId;
+                returnString += "agency: " + _agencyId;
                 concat = ", ";
             }
 
-            if (this._id != null)
+            if (_id != null)
             {
-                returnString += concat + "id: " + this._id;
+                returnString += concat + "id: " + _id;
                 concat = ", ";
             }
 
-            if (this._version != null)
+            if (_version != null)
             {
-                returnString += concat + "version: " + this._version;
+                returnString += concat + "version: " + _version;
             }
 
             if (returnString.Length > 0)

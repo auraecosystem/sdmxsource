@@ -46,7 +46,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         public void AssembleMaintainable([ValidatedNotNull]MaintainableType builtObj, [ValidatedNotNull] IMaintainableObject buildFrom)
         {
             // Populate it from inherited super
-            this.AssembleNameable(builtObj, buildFrom);
+            AssembleNameable(builtObj, buildFrom);
 
             // Populate it using this class's specifics
             string str1 = buildFrom.AgencyId;

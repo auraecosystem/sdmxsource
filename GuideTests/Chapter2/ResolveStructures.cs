@@ -49,25 +49,25 @@ namespace GuideTests.Chapter2
 		
 		public ResolveStructures()
 		{
-			this._structureParsingManager = new StructureParsingManager();
-            this._dataLocationFactory = new ReadableDataLocationFactory();
+			_structureParsingManager = new StructureParsingManager();
+            _dataLocationFactory = new ReadableDataLocationFactory();
 		}
 		
 		public void Resolve(FileInfo codelistsConceptsFile, FileInfo dsdFile) 
         {
 		    ISdmxObjectRetrievalManager retManager;
-		    using (IReadableDataLocation codelistRdl = this._dataLocationFactory.GetReadableDataLocation(codelistsConceptsFile))
+		    using (IReadableDataLocation codelistRdl = _dataLocationFactory.GetReadableDataLocation(codelistsConceptsFile))
 		    {
-		        retManager = new InMemoryRetrievalManager(codelistRdl, this._structureParsingManager, null);
+		        retManager = new InMemoryRetrievalManager(codelistRdl, _structureParsingManager, null);
 		    }
 
 		    Console.WriteLine("In memory objects built!!!");
 
 		    IStructureWorkspace workspace;
-		    using (IReadableDataLocation dsdRdl = this._dataLocationFactory.GetReadableDataLocation(dsdFile))
+		    using (IReadableDataLocation dsdRdl = _dataLocationFactory.GetReadableDataLocation(dsdFile))
 		    {
 		        ResolutionSettings settings = new ResolutionSettings(ResolveExternalSetting.Resolve, ResolveCrossReferences.ResolveExcludeAgencies);
-		        workspace = this._structureParsingManager.ParseStructures(dsdRdl, settings, retManager);
+		        workspace = _structureParsingManager.ParseStructures(dsdRdl, settings, retManager);
 		    }
 
 		    ISdmxObjects sdmxObjects = workspace.GetStructureObjects(true);

@@ -86,17 +86,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
                 && (itemMutableObject.CoreRepresentation.TextFormat != null
                     || itemMutableObject.CoreRepresentation.Representation != null))
             {
-                this._coreRepresentation = new RepresentationCore(itemMutableObject.CoreRepresentation, this);
+                _coreRepresentation = new RepresentationCore(itemMutableObject.CoreRepresentation, this);
             }
             _representedObject = new RepresentedObjectCore(_coreRepresentation);//can accept null
 
             if (itemMutableObject.IsoConceptReference != null)
             {
-                this._isoConceptReference = new CrossReferenceImpl(this, itemMutableObject.IsoConceptReference);
+                _isoConceptReference = new CrossReferenceImpl(this, itemMutableObject.IsoConceptReference);
             }
 
-            this._parentConcept = itemMutableObject.ParentConcept;
-            this._parentAgency = itemMutableObject.ParentAgency;
+            _parentConcept = itemMutableObject.ParentConcept;
+            _parentAgency = itemMutableObject.ParentAgency;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -117,13 +117,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         {
             if (concept.CoreRepresentation != null)
             {
-                this._coreRepresentation = new RepresentationCore(concept.CoreRepresentation, this);
+                _coreRepresentation = new RepresentationCore(concept.CoreRepresentation, this);
             }
             _representedObject = new RepresentedObjectCore(_coreRepresentation);//can accept null
 
             if (concept.ISOConceptReference != null)
             {
-                this._isoConceptReference = new CrossReferenceImpl(
+                _isoConceptReference = new CrossReferenceImpl(
                     this, 
                     concept.ISOConceptReference.ConceptAgency, 
                     concept.ISOConceptReference.ConceptSchemeID, 
@@ -138,13 +138,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
                 if (ObjectUtil.ValidCollection(localItemReferenceType.URN))
                 {
                     IStructureReference structureReference = new StructureReferenceImpl(localItemReferenceType.URN[0]);
-                    this._parentConcept = structureReference.ChildReference.Id;
-                    this._parentAgency = structureReference.MaintainableReference.AgencyId;
+                    _parentConcept = structureReference.ChildReference.Id;
+                    _parentAgency = structureReference.MaintainableReference.AgencyId;
                 }
                 else
                 {
-                    this._parentConcept = localItemReferenceType.GetTypedRef<LocalConceptRefType>().id;
-                    this._parentAgency = this.MaintainableParent.AgencyId;
+                    _parentConcept = localItemReferenceType.GetTypedRef<LocalConceptRefType>().id;
+                    _parentAgency = MaintainableParent.AgencyId;
                 }
             }
         }
@@ -192,7 +192,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
                 string representationVersion = concept.CoreRepresentationVersionEstat
                                                ?? MaintainableObject.DefaultVersion;
 
-                this._coreRepresentation = new RepresentationCore(
+                _coreRepresentation = new RepresentationCore(
                     concept.TextFormat, 
                     representationAgency, 
                     concept.coreRepresentation, 
@@ -201,12 +201,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
             }
             else if (concept.TextFormat != null)
             {
-                this._coreRepresentation = new RepresentationCore(concept.TextFormat, null, null, null, this);
+                _coreRepresentation = new RepresentationCore(concept.TextFormat, null, null, null, this);
             }
             _representedObject = new RepresentedObjectCore(_coreRepresentation);//can accept null
 
-            this._parentConcept = concept.parent;
-            this._parentAgency = concept.parentAgency;
+            _parentConcept = concept.parent;
+            _parentAgency = concept.parentAgency;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -244,7 +244,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         {
             get
             {
-                return this._coreRepresentation;
+                return _coreRepresentation;
             }
         }
 
@@ -255,7 +255,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         {
             get
             {
-                return this._isoConceptReference;
+                return _isoConceptReference;
             }
         }
 
@@ -266,7 +266,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         {
             get
             {
-                return this._parentAgency;
+                return _parentAgency;
             }
         }
 
@@ -277,7 +277,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         {
             get
             {
-                return this._parentConcept;
+                return _parentConcept;
             }
         }
 
@@ -302,7 +302,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
             {
                 if (_childCodes == null)
                 {
-                    _childCodes = ((IConceptSchemeObject)MaintainableParent).Items.Where(c => this.Id.Equals(c.ParentConcept)).ToArray();
+                    _childCodes = ((IConceptSchemeObject)MaintainableParent).Items.Where(c => Id.Equals(c.ParentConcept)).ToArray();
                 }
 
                 // TODO use ReadOnly to avoid copying
@@ -355,32 +355,32 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var that = (IConceptObject)sdmxObject;
                 bool returnVal = true;
-                if (!base.Equivalent(this._parentConcept, that.ParentConcept, "Parent Concept", diff))
+                if (!base.Equivalent(_parentConcept, that.ParentConcept, "Parent Concept", diff))
                 {
                     returnVal = false;
                 }
                 
 
-                if (!base.Equivalent(this._parentAgency, that.ParentAgency, "Parent Agency", diff))
+                if (!base.Equivalent(_parentAgency, that.ParentAgency, "Parent Agency", diff))
                 {
                     returnVal = false;
                 }
 
-                if (!base.Equivalent(this._isoConceptReference, that.IsoConceptReference, "ISO Concept Reference", diff))
+                if (!base.Equivalent(_isoConceptReference, that.IsoConceptReference, "ISO Concept Reference", diff))
                 {
                     returnVal = false;
                 }
 
-                if (!base.Equivalent(this._coreRepresentation, that.Representation, includeFinalProperties,diff))
+                if (!base.Equivalent(_coreRepresentation, that.Representation, includeFinalProperties,diff))
                 {
                     returnVal = false;
                 }
 
-                return this.DeepEqualsNameable(that, includeFinalProperties) && returnVal;
+                return DeepEqualsNameable(that, includeFinalProperties) && returnVal;
             }
 
             return false;
@@ -407,7 +407,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this._coreRepresentation, composites);
+            AddToCompositeSet(_coreRepresentation, composites);
             return composites;
         }
 

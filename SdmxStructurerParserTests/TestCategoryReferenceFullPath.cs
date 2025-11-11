@@ -81,7 +81,7 @@ namespace SdmxStructureParserTests
 
             using (var stream = file.Create())
             {
-                this._writerManager.WriteStructure(categorisation.ImmutableInstance, new HeaderImpl("TEST_ID", "ZZ9"), new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument)), stream);
+                _writerManager.WriteStructure(categorisation.ImmutableInstance, new HeaderImpl("TEST_ID", "ZZ9"), new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument)), stream);
                 stream.Flush();
             }
 
@@ -103,7 +103,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/Structure/esms.xml")]
         public void TestParsingXmlWithCategoryFullPath(string file)
         {
-            var sdmxObjects = new FileInfo(file).GetSdmxObjects(this._parsingManager);
+            var sdmxObjects = new FileInfo(file).GetSdmxObjects(_parsingManager);
             Assert.That(sdmxObjects.Categorisations, Is.Not.Empty);
             foreach (var categorisationObject in sdmxObjects.Categorisations)
             {

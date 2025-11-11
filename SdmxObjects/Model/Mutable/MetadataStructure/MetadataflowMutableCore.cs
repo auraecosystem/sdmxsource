@@ -61,7 +61,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         {
             if (objTarget.MetadataStructureRef != null)
             {
-                this._metadataStructureRef = objTarget.MetadataStructureRef.CreateMutableInstance();
+                _metadataStructureRef = objTarget.MetadataStructureRef.CreateMutableInstance();
             }
         }
 
@@ -83,12 +83,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         {
             get
             {
-                return this._metadataStructureRef;
+                return _metadataStructureRef;
             }
 
             set
             {
-                this._metadataStructureRef = value;
+                _metadataStructureRef = value;
             }
         }
     }

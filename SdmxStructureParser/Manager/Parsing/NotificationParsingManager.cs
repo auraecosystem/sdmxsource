@@ -88,7 +88,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
             LoggingUtil.Debug(_log, "Parse Structure request, for xml at location: " + dataLocation);
             INotificationEvent notificationEvent;
 
-            SdmxSchemaEnumType schemaVersion = this.GetSchemaVersion(dataLocation);
+            SdmxSchemaEnumType schemaVersion = GetSchemaVersion(dataLocation);
             LoggingUtil.Debug(_log, "Schema Version Determined to be : " + schemaVersion);
 
             ////XMLParser.ValidateXml(dataLocation, schemaVersion);

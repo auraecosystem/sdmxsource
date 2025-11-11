@@ -75,8 +75,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// <param name="structureParsingManager">The structure parsing manager.</param>
         public ExternalReferenceManager(IReadableDataLocationFactory readableDataLocationFactory, IStructureParsingManager structureParsingManager)
         {
-            this._readableDataLocationFactory = readableDataLocationFactory ?? new ReadableDataLocationFactory();
-            this._structureParsingManager = structureParsingManager ?? new StructureParsingManager(this);
+            _readableDataLocationFactory = readableDataLocationFactory ?? new ReadableDataLocationFactory();
+            _structureParsingManager = structureParsingManager ?? new StructureParsingManager(this);
         }
 
         /// <summary>
@@ -110,7 +110,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
                 return returnBeans;
             }
 
-            this.ResolveBeans(structures.GetAllMaintainables(), returnBeans, isLienient);
+            ResolveBeans(structures.GetAllMaintainables(), returnBeans, isLienient);
             _log.DebugFormat("Number of External References={0}", returnBeans.GetAllMaintainables().Count);
             if (isSubstitute)
             {
@@ -209,8 +209,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
                 }
                 else
                 {
-                    IReadableDataLocation dataLocation = this._readableDataLocationFactory.GetReadableDataLocation(urlLocation);
-                    IStructureWorkspace sw = this._structureParsingManager.ParseStructures(
+                    IReadableDataLocation dataLocation = _readableDataLocationFactory.GetReadableDataLocation(urlLocation);
+                    IStructureWorkspace sw = _structureParsingManager.ParseStructures(
                         dataLocation, 
                         _retriervalSettings, 
                         null);
@@ -266,7 +266,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             {
                 if (currentBean.IsExternalReference.IsTrue)
                 {
-                    ISdmxObjects retrievedStructures = this.Resolve(currentBean, isLenient);
+                    ISdmxObjects retrievedStructures = Resolve(currentBean, isLenient);
 
                     // CHECK THERE WAS SOMETHING RETURNED
                     if (retrievedStructures != null)

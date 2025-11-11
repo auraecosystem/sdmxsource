@@ -260,9 +260,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             int httpRestErrorCode)
             : base(enumType)
         {
-            this._clientErrorCode = clientErrorCode;
-            this._errorString = errorString;
-            this._httpRestErrorCode = httpRestErrorCode;
+            _clientErrorCode = clientErrorCode;
+            _errorString = errorString;
+            _httpRestErrorCode = httpRestErrorCode;
         }
 
         /// <summary>
@@ -283,7 +283,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._clientErrorCode;
+                return _clientErrorCode;
             }
         }
 
@@ -294,7 +294,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._errorString;
+                return _errorString;
             }
         }
 
@@ -305,7 +305,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._httpRestErrorCode;
+                return _httpRestErrorCode;
             }
         }
 

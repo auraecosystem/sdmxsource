@@ -46,10 +46,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
             IList<ICodelistObject> referencedCodelists)
             : base(hcl)
         {
-            this.Hierarchies = new HashSet<IHierarchySuperObject<IHierarchicalCodelistSuperObject>>();
+            Hierarchies = new HashSet<IHierarchySuperObject<IHierarchicalCodelistSuperObject>>();
             foreach (var hierarchy in hcl.Hierarchies)
             {
-                this.Hierarchies.Add(new HierarchySuperObject(hierarchy, this, referencedCodelists));
+                Hierarchies.Add(new HierarchySuperObject(hierarchy, this, referencedCodelists));
             }
         }
 
@@ -64,7 +64,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
             get
             {
                 var returnSet = base.CompositeObjects;
-                foreach (var hierarchySuperObject in this.Hierarchies)
+                foreach (var hierarchySuperObject in Hierarchies)
                 {
                     returnSet.AddAll(hierarchySuperObject.CompositeObjects);
                 }

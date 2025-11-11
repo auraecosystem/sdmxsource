@@ -92,9 +92,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 throw new ArgumentNullException("mutable");
             }
 
-            this._values = new List<string>();
-            this._caseCadeList = new List<string>();
-            this._id = mutable.Id;
+            _values = new List<string>();
+            _caseCadeList = new List<string>();
+            _id = mutable.Id;
             _removePrefix = mutable.IsRemovePrefix;
             ISet<string> ensureUnique = new HashSet<string>(StringComparer.Ordinal);
             foreach(var value in mutable.KeyValues)
@@ -102,18 +102,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 // ISet.Add returns true if the item doesn't exist already in the Set
                 if (ensureUnique.Add(value))
                 {
-                    this._values.Add(value);
+                    _values.Add(value);
                 }
             }
 
             foreach (string value in mutable.Cascade)
             {
-                this._caseCadeList.Add(value);
+                _caseCadeList.Add(value);
             }
 
             if (mutable.TimeRange != null)
             {
-                this._timeRange = new TimeRangeCore(mutable.TimeRange, this);
+                _timeRange = new TimeRangeCore(mutable.TimeRange, this);
             }
 
             if (mutable.KeyValues != null)
@@ -153,7 +153,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 }
             }
 
-            this.Validate();
+            Validate();
         }
 
         /// <summary>
@@ -190,10 +190,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 throw new ArgumentNullException("keyValueType");
             }
 
-            this._values = new List<string>();
-            this._caseCadeList = new List<string>();
+            _values = new List<string>();
+            _caseCadeList = new List<string>();
 
-            this._id = keyValueType.id;
+            _id = keyValueType.id;
 
             if (keyValueType.Value != null)
             {
@@ -204,10 +204,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     // ISet.Add returns true if the item doesn't exist already in the Set
                     if (CheckDuplicates(ensureUnique,dataKeyType))
                     {
-                        this._values.Add(dataKeyType.TypedValue);
+                        _values.Add(dataKeyType.TypedValue);
                         if (dataKeyType.cascadeValues)
                         {
-                            this._caseCadeList.Add(dataKeyType.TypedValue);
+                            _caseCadeList.Add(dataKeyType.TypedValue);
                         }
                     }
                 }
@@ -215,17 +215,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             if (keyValueType.TimeRange != null)
             {
-                this._timeRange = new TimeRangeCore(keyValueType.TimeRange, this);
+                _timeRange = new TimeRangeCore(keyValueType.TimeRange, this);
             }
 
-            this.Validate();
+            Validate();
         }
 
         private bool CheckDuplicates(ISet<string> ensureUnique,SimpleValueType dataKeyType)
         {
             if (!ensureUnique.Add(dataKeyType.TypedValue)) 
             {
-                this._warnings.Add($"Duplicate cube value {dataKeyType.TypedValue}");
+                _warnings.Add($"Duplicate cube value {dataKeyType.TypedValue}");
                 return false; 
             }
             return true;
@@ -241,7 +241,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return new List<string>(this._caseCadeList);
+                return new List<string>(_caseCadeList);
             }
         }
 
@@ -251,7 +251,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             get
             {
                 List<string> cascade = new List<string>(_caseCadeList);
-                cascade.RemoveAll(this._values.Contains);
+                cascade.RemoveAll(_values.Contains);
                 return cascade;
             }
         }
@@ -263,7 +263,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this._id;
+                return _id;
             }
         }
 
@@ -274,7 +274,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this._timeRange;
+                return _timeRange;
             }
         }
 
@@ -285,7 +285,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return new List<string>(this._values);
+                return new List<string>(_values);
             }
         }
 
@@ -327,31 +327,31 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var that = (IKeyValues)sdmxObject;
-                this._values.Sort();
-                var toSort = this.Values.ToList();
+                _values.Sort();
+                var toSort = Values.ToList();
                 toSort.Sort();
-                if (!ObjectUtil.EquivalentCollection(this._values, toSort))
+                if (!ObjectUtil.EquivalentCollection(_values, toSort))
                 {
                     return false;
                 }
 
-                foreach (string currentValue in this._values)
+                foreach (string currentValue in _values)
                 {
-                    if (that.IsCascadeValue(currentValue) != this.IsCascadeValue(currentValue))
+                    if (that.IsCascadeValue(currentValue) != IsCascadeValue(currentValue))
                     {
                         return false;
                     }
                 }
 
-                if (!ObjectUtil.Equivalent(this._id, that.Id))
+                if (!ObjectUtil.Equivalent(_id, that.Id))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this._timeRange, that.TimeRange, includeFinalProperties))
+                if (!Equivalent(_timeRange, that.TimeRange, includeFinalProperties))
                 {
                     return false;
                 }
@@ -373,7 +373,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// </returns>
         public virtual bool IsCascadeValue(string value)
         {
-            return this._caseCadeList.Contains(value);
+            return _caseCadeList.Contains(value);
         }
 
         /// <summary>
@@ -385,7 +385,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this._timeRange, composites);
+            AddToCompositeSet(_timeRange, composites);
             return composites;
         }
 
@@ -395,7 +395,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <exception cref="SdmxSemmanticException">KeyValues requires an id</exception>
         private void Validate()
         {
-            if (!ObjectUtil.ValidString(this._id))
+            if (!ObjectUtil.ValidString(_id))
             {
                 throw new SdmxSemmanticException("KeyValues requires an id");
             }
@@ -411,7 +411,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// </summary>
         public IList<string> Warnings
         {
-            get { return this._warnings; }
+            get { return _warnings; }
         }
     }
 }

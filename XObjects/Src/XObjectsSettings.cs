@@ -18,7 +18,7 @@ namespace Xml.Schema.Linq
 
         public LinqToXsdSettings(bool nameMangler2) 
         {
-            this.NameMangler2 = nameMangler2;
+            NameMangler2 = nameMangler2;
             namespaceMapping = new Dictionary<string, string>();
         }
 
@@ -51,7 +51,7 @@ namespace Xml.Schema.Linq
                 return clrNamespace;
             }
             clrNamespace = NameGenerator.
-                MakeValidCLRNamespace(xmlNamespace, this.NameMangler2);
+                MakeValidCLRNamespace(xmlNamespace, NameMangler2);
             namespaceMapping.Add(xmlNamespace, clrNamespace);
             return clrNamespace;
         }

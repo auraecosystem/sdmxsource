@@ -80,29 +80,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             IMetadataAttributeMutableObject itemMutableObject)
             : base(itemMutableObject, parent)
         {
-            this._metadataAttributes = new List<IMetadataAttributeObject>();
-            this._presentational = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            _metadataAttributes = new List<IMetadataAttributeObject>();
+            _presentational = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             try
             {
                 if (itemMutableObject.MetadataAttributes != null)
                 {
                     foreach (IMetadataAttributeMutableObject currentMa in itemMutableObject.MetadataAttributes)
                     {
-                        this._metadataAttributes.Add(new MetadataAttributeObjectCore(this, currentMa));
+                        _metadataAttributes.Add(new MetadataAttributeObjectCore(this, currentMa));
                     }
                 }
 
                 if (itemMutableObject.MinOccurs != null)
                 {
-                    this._minOccurs = itemMutableObject.MinOccurs;
+                    _minOccurs = itemMutableObject.MinOccurs;
                 }
 
                 if (itemMutableObject.MaxOccurs != null)
                 {
-                    this._maxOccurs = itemMutableObject.MaxOccurs;
+                    _maxOccurs = itemMutableObject.MaxOccurs;
                 }
 
-                this._presentational = itemMutableObject.Presentational;
+                _presentational = itemMutableObject.Presentational;
             }
             catch (Exception th)
             {
@@ -111,7 +111,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -138,9 +138,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         public MetadataAttributeObjectCore(MetadataAttributeType metadataAttribute, IIdentifiableObject parent)
             : base(metadataAttribute, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataAttribute), parent)
         {
-            this._metadataAttributes = new List<IMetadataAttributeObject>();
-            this._presentational = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            this._minOccurs = (metadataAttribute.minOccurs < int.MaxValue)
+            _metadataAttributes = new List<IMetadataAttributeObject>();
+            _presentational = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            _minOccurs = (metadataAttribute.minOccurs < int.MaxValue)
                                  ? decimal.ToInt32(metadataAttribute.minOccurs)
                                  : (int?)null;
 
@@ -149,35 +149,35 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                 long res;
                 if (long.TryParse(metadataAttribute.maxOccurs.ToString(), out res))
                 {
-                    this._maxOccurs = Convert.ToInt32(res);
+                    _maxOccurs = Convert.ToInt32(res);
                 }
                 else
                 {
-                    this._maxOccurs = null; // unbounded 
+                    _maxOccurs = null; // unbounded 
                 }
             }
             else
             {
                 // default value and null currently means unbounded
-                this._maxOccurs = 1; 
+                _maxOccurs = 1; 
             }
 
             if (metadataAttribute.isPresentational)
             {
-                this._presentational = TertiaryBool.ParseBoolean(metadataAttribute.isPresentational);
+                _presentational = TertiaryBool.ParseBoolean(metadataAttribute.isPresentational);
             }
 
             if (metadataAttribute.MetadataAttribute != null)
             {
                 foreach (MetadataAttribute currentMaType in metadataAttribute.MetadataAttribute)
                 {
-                    this._metadataAttributes.Add(new MetadataAttributeObjectCore(currentMaType.Content, this));
+                    _metadataAttributes.Add(new MetadataAttributeObjectCore(currentMaType.Content, this));
                 }
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -219,19 +219,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                 metadataAttribute.PassNoNull("metadataAttribute").conceptRef, 
                 parent)
         {
-            this._metadataAttributes = new List<IMetadataAttributeObject>();
-            this._presentational = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            _metadataAttributes = new List<IMetadataAttributeObject>();
+            _presentational = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
 
             if (metadataAttribute.usageStatus != null)
             {
                 if (metadataAttribute.usageStatus == UsageStatusTypeConstants.Mandatory)
                 {
-                    this._minOccurs = 1;
-                    this._maxOccurs = 1;
+                    _minOccurs = 1;
+                    _maxOccurs = 1;
                 }
                 else
                 {
-                    this._minOccurs = 0;
+                    _minOccurs = 0;
                 }
             }
 
@@ -240,13 +240,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                 foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.MetadataAttributeType currentMa in
                     metadataAttribute.MetadataAttribute)
                 {
-                    this._metadataAttributes.Add(new MetadataAttributeObjectCore(this, currentMa));
+                    _metadataAttributes.Add(new MetadataAttributeObjectCore(this, currentMa));
                 }
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -261,7 +261,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             get
             {
-                return this._maxOccurs;
+                return _maxOccurs;
             }
         }
 
@@ -272,7 +272,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <summary>
         ///     Gets the metadata attributes.
         /// </summary>
-        public virtual IList<IMetadataAttributeObject> MetadataAttributes => new List<IMetadataAttributeObject>(this._metadataAttributes);
+        public virtual IList<IMetadataAttributeObject> MetadataAttributes => new List<IMetadataAttributeObject>(_metadataAttributes);
 
         /// <summary>
         ///     Gets the min occurs.
@@ -281,7 +281,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             get
             {
-                return this._minOccurs;
+                return _minOccurs;
             }
         }
 
@@ -292,7 +292,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             get
             {
-                return this._presentational;
+                return _presentational;
             }
         }
 
@@ -308,30 +308,30 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject != null && sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject != null && sdmxObject.StructureType == StructureType)
             {
                 var that = (IMetadataAttributeObject)sdmxObject;
-                if (!this.Equivalent(this._metadataAttributes, that.MetadataAttributes, includeFinalProperties))
+                if (!Equivalent(_metadataAttributes, that.MetadataAttributes, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._minOccurs, that.MinOccurs))
+                if (!ObjectUtil.Equivalent(_minOccurs, that.MinOccurs))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._maxOccurs, that.MaxOccurs))
+                if (!ObjectUtil.Equivalent(_maxOccurs, that.MaxOccurs))
                 {
                     return false;
                 }
 
-                if (!this._presentational.IsTrue && that.Presentational.IsTrue)
+                if (!_presentational.IsTrue && that.Presentational.IsTrue)
                 {
                     return false;
                 }
 
-                return this.DeepEqualsComponent(that, includeFinalProperties);
+                return DeepEqualsComponent(that, includeFinalProperties);
             }
 
             return false;
@@ -343,11 +343,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         protected internal void Validate()
         {
-            if (this._metadataAttributes != null)
+            if (_metadataAttributes != null)
             {
                 ISet<string> conceptIds = new HashSet<string>();
 
-                foreach (IMetadataAttributeObject metadataAttribute in this._metadataAttributes)
+                foreach (IMetadataAttributeObject metadataAttribute in _metadataAttributes)
                 {
                     if (metadataAttribute.ConceptRef == null)
                     {
@@ -364,13 +364,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                 }
             }
 
-            if (this._minOccurs != null && this._maxOccurs != null)
+            if (_minOccurs != null && _maxOccurs != null)
             {
-                if (this._minOccurs.Value.CompareTo(this._maxOccurs.Value) > 0)
+                if (_minOccurs.Value.CompareTo(_maxOccurs.Value) > 0)
                 {
                     throw new SdmxSemmanticException(
-                        "Max Occurs '" + this._maxOccurs + "' can not be a lower value then Min Occurs '"
-                        + this._minOccurs
+                        "Max Occurs '" + _maxOccurs + "' can not be a lower value then Min Occurs '"
+                        + _minOccurs
                         + "'.  Please note the abscence of Max Occurs defaults to value of 1 - specify the value as 'unbounded' is this is not the case.");
                 }
             }
@@ -385,7 +385,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this._metadataAttributes, composites);
+            AddToCompositeSet(_metadataAttributes, composites);
             return composites;
         }
 

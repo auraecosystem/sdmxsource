@@ -72,8 +72,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme
                 throw new ArgumentNullException("representations");
             }
 
-            this._conceptSchemeBean = conceptSchemeType;
-            this._concepts = new HashSet<IConceptSuperObject>();
+            _conceptSchemeBean = conceptSchemeType;
+            _concepts = new HashSet<IConceptSuperObject>();
             if (conceptSchemeType.Items != null)
             {
                 foreach (IConceptObject currentConcept in conceptSchemeType.Items)
@@ -81,7 +81,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme
                     ICodelistSuperObject codelistSuperObject;
                     representations.TryGetValue(currentConcept, out codelistSuperObject);
                     IConceptSuperObject concept = new ConceptSuperObject(currentConcept, codelistSuperObject);
-                    this._concepts.Add(concept);
+                    _concepts.Add(concept);
                 }
             }
         }
@@ -96,7 +96,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme
         {
             get
             {
-                return this._conceptSchemeBean;
+                return _conceptSchemeBean;
             }
         }
 
@@ -111,8 +111,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme
             get
             {
                 ISet<IMaintainableObject> returnSet = base.CompositeObjects;
-                returnSet.Add(this._conceptSchemeBean);
-                foreach (IConceptSuperObject concept in this._concepts)
+                returnSet.Add(_conceptSchemeBean);
+                foreach (IConceptSuperObject concept in _concepts)
                 {
                     foreach (IMaintainableObject obconcept in concept.CompositeObjects)
                     {
@@ -134,20 +134,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme
         {
             get
             {
-                return new HashSet<IConceptSuperObject>(this._concepts);
+                return new HashSet<IConceptSuperObject>(_concepts);
             }
         }
 
         /// <inheritdoc/>
         public IConceptSuperObject GetItemById(string id)
         {
-            if (this._itemMap == null)
+            if (_itemMap == null)
             {
                 Dictionary<string, IConceptSuperObject> itemMap = Concepts.ToDictionary(k => k.Id, StringComparer.Ordinal);
                 _itemMap = itemMap;
             }
 
-            return this._itemMap.TryGetValue(id, out  var item) ? item : null;
+            return _itemMap.TryGetValue(id, out  var item) ? item : null;
         }
     }
 }

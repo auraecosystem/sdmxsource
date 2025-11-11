@@ -41,7 +41,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.DataStructur
         {
             if (dataflow.DataStructure != null)
             {
-                this.DataStructure = new DataStructureMutableSuperObject(dataflow.DataStructure);
+                DataStructure = new DataStructureMutableSuperObject(dataflow.DataStructure);
             }
         }
 

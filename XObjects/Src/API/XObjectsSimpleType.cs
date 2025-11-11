@@ -16,7 +16,7 @@ namespace Xml.Schema.Linq
             //Set value with validation
             object typedValue = null;
             SimpleTypeValidator matchingType = null;
-            Exception e = typeDef.TryParseValue(value, XTypedServices.NameTable, new XNamespaceResolver(this.GetUntyped()), out matchingType, out typedValue);
+            Exception e = typeDef.TryParseValue(value, XTypedServices.NameTable, new XNamespaceResolver(GetUntyped()), out matchingType, out typedValue);
 
             if (e == null)
             {
@@ -34,7 +34,7 @@ namespace Xml.Schema.Linq
             //Set value after validation
             object typedValue = null;
             SimpleTypeValidator matchingType = null;
-            Exception e = typeDef.TryParseValue(value, XTypedServices.NameTable, new XNamespaceResolver(this.GetUntyped()), out matchingType, out typedValue);
+            Exception e = typeDef.TryParseValue(value, XTypedServices.NameTable, new XNamespaceResolver(GetUntyped()), out matchingType, out typedValue);
 
             if (e == null)
             {
@@ -54,7 +54,7 @@ namespace Xml.Schema.Linq
 
             object typedValue = null;
             SimpleTypeValidator matchingType = null;
-            Exception e = simpleType.TryParseValue(value, XTypedServices.NameTable, new XNamespaceResolver(this.GetUntyped()), out matchingType, out typedValue);
+            Exception e = simpleType.TryParseValue(value, XTypedServices.NameTable, new XNamespaceResolver(GetUntyped()), out matchingType, out typedValue);
 
             if (e == null)
             {
@@ -179,7 +179,7 @@ namespace Xml.Schema.Linq
             object typedValue;
             SimpleTypeValidator matchingType = null;
 
-            Exception e = typeDef.TryParseValue(value, XTypedServices.NameTable, new XNamespaceResolver(this.GetUntyped()), out matchingType, out typedValue);
+            Exception e = typeDef.TryParseValue(value, XTypedServices.NameTable, new XNamespaceResolver(GetUntyped()), out matchingType, out typedValue);
 
             if (e == null)
             {
@@ -195,7 +195,7 @@ namespace Xml.Schema.Linq
         protected void SetListValue(object value, XmlSchemaDatatype datatype)
         {
             string strValue = ListSimpleTypeValidator.ToString(value);
-            XElement element = this.GetUntyped();
+            XElement element = GetUntyped();
             element.Value = strValue;
 
         }
@@ -207,7 +207,7 @@ namespace Xml.Schema.Linq
         {
             object typedValue;
             SimpleTypeValidator matchingType = null;
-            Exception e = typeDef.TryParseValue(value, XTypedServices.NameTable, new XNamespaceResolver(this.Untyped), out matchingType, out typedValue);
+            Exception e = typeDef.TryParseValue(value, XTypedServices.NameTable, new XNamespaceResolver(Untyped), out matchingType, out typedValue);
 
             if (e != null)
             {
@@ -235,7 +235,7 @@ namespace Xml.Schema.Linq
         {
             object typedValue;
             SimpleTypeValidator matchingType = null;
-            Exception e = typeDef.TryParseValue(value, XTypedServices.NameTable, new XNamespaceResolver(this.Untyped), out matchingType, out typedValue);
+            Exception e = typeDef.TryParseValue(value, XTypedServices.NameTable, new XNamespaceResolver(Untyped), out matchingType, out typedValue);
 
             if (e != null)
             {

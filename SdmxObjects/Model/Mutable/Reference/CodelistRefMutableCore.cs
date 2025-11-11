@@ -64,8 +64,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         public CodelistRefMutableCore(ICodelistRef codelistRef)
             : base(codelistRef)
         {
-            this._alias = codelistRef.Alias;
-            this._structureReference = codelistRef.CodelistReference.CreateMutableInstance();
+            _alias = codelistRef.Alias;
+            _structureReference = codelistRef.CodelistReference.CreateMutableInstance();
         }
 
         /// <summary>
@@ -75,12 +75,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         {
             get
             {
-                return this._alias;
+                return _alias;
             }
 
             set
             {
-                this._alias = value;
+                _alias = value;
             }
         }
 
@@ -91,12 +91,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         {
             get
             {
-                return this._structureReference;
+                return _structureReference;
             }
 
             set
             {
-                this._structureReference = value;
+                _structureReference = value;
             }
         }
     }

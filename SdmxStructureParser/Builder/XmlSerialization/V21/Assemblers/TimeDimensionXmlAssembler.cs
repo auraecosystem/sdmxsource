@@ -48,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         /// </param>
         public virtual void Assemble(TimeDimensionType assembleInto, IDimension assembleFrom)
         {
-            this._componentAssembler.AssembleComponent(assembleInto, assembleFrom);
+            _componentAssembler.AssembleComponent(assembleInto, assembleFrom);
             assembleInto.position = assembleFrom.Position;
         }
     }

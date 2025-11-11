@@ -82,12 +82,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 throw new ArgumentNullException("builderFactory");
             }
 
-            this._attributeXmlBuilder = builderFactory.GetBuilder<AttributeType, IAttributeObject>();
-            this._crossSectionalXmlBuilder = builderFactory.GetBuilder<CrossSectionalMeasureType, ICrossSectionalMeasure>();
-            this._dimensionXmlBuilder = builderFactory.GetBuilder<DimensionType, IDimension>();
-            this._groupXmlsBuilder = builderFactory.GetBuilder<GroupType, IGroup>();
-            this._primaryMeasureXmlBuilder = builderFactory.GetBuilder<PrimaryMeasureType, IPrimaryMeasure>();
-            this._timeDimensionXmlBuilder = builderFactory.GetBuilder<TimeDimensionType, IDimension>();
+            _attributeXmlBuilder = builderFactory.GetBuilder<AttributeType, IAttributeObject>();
+            _crossSectionalXmlBuilder = builderFactory.GetBuilder<CrossSectionalMeasureType, ICrossSectionalMeasure>();
+            _dimensionXmlBuilder = builderFactory.GetBuilder<DimensionType, IDimension>();
+            _groupXmlsBuilder = builderFactory.GetBuilder<GroupType, IGroup>();
+            _primaryMeasureXmlBuilder = builderFactory.GetBuilder<PrimaryMeasureType, IPrimaryMeasure>();
+            _timeDimensionXmlBuilder = builderFactory.GetBuilder<TimeDimensionType, IDimension>();
         }
 
         /// <summary>
@@ -108,7 +108,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             }
 
             var builtObj = new KeyFamilyType();
-            this.HandleMaintainableInformation(buildFrom, builtObj);
+            HandleMaintainableInformation(buildFrom, builtObj);
 
             ComponentsType componentsType = new ComponentsType();
             if (buildFrom.PrimaryMeasure != null)
@@ -121,24 +121,24 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             List<IComponent> crossSectionalAttachSection = new List<IComponent>();
             List<IComponent> crossSectionalAttachObservation = new List<IComponent>();
 
-            var crossSectionalDataStructureObject = this.PopulateCrossSectionalInfo(buildFrom, crossSectionalAttachDataSet, crossSectionalAttachGroup, crossSectionalAttachSection, crossSectionalAttachObservation, componentsType);
+            var crossSectionalDataStructureObject = PopulateCrossSectionalInfo(buildFrom, crossSectionalAttachDataSet, crossSectionalAttachGroup, crossSectionalAttachSection, crossSectionalAttachObservation, componentsType);
 
             IList<IDimension> currentDims = buildFrom.GetDimensions(
                 SdmxStructureEnumType.Dimension, 
                 SdmxStructureEnumType.MeasureDimension);
-            this.HandleDimensions(currentDims, crossSectionalDataStructureObject, crossSectionalAttachDataSet, crossSectionalAttachGroup, crossSectionalAttachSection, crossSectionalAttachObservation, componentsType);
+            HandleDimensions(currentDims, crossSectionalDataStructureObject, crossSectionalAttachDataSet, crossSectionalAttachGroup, crossSectionalAttachSection, crossSectionalAttachObservation, componentsType);
 
-            this.HandleTimeDimension(buildFrom, crossSectionalAttachDataSet, crossSectionalAttachGroup, crossSectionalAttachSection, crossSectionalAttachObservation, componentsType);
+            HandleTimeDimension(buildFrom, crossSectionalAttachDataSet, crossSectionalAttachGroup, crossSectionalAttachSection, crossSectionalAttachObservation, componentsType);
 
             IList<IGroup> currentGroups = buildFrom.Groups;
-            this.HandleGroups(currentGroups, componentsType);
+            HandleGroups(currentGroups, componentsType);
 
             if (buildFrom.PrimaryMeasure != null)
             {
-                componentsType.PrimaryMeasure = this._primaryMeasureXmlBuilder.Build(buildFrom.PrimaryMeasure);
+                componentsType.PrimaryMeasure = _primaryMeasureXmlBuilder.Build(buildFrom.PrimaryMeasure);
             }
 
-            this.HandleAttributes(buildFrom, crossSectionalAttachDataSet, crossSectionalAttachGroup, crossSectionalAttachSection, crossSectionalAttachObservation, crossSectionalDataStructureObject, componentsType);
+            HandleAttributes(buildFrom, crossSectionalAttachDataSet, crossSectionalAttachGroup, crossSectionalAttachSection, crossSectionalAttachObservation, crossSectionalDataStructureObject, componentsType);
 
             return builtObj;
         }
@@ -168,7 +168,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 /* foreach */
                 foreach (IAttributeObject currentAttr in currentAttrs)
                 {
-                    AttributeType newAttribute = this._attributeXmlBuilder.Build(currentAttr);
+                    AttributeType newAttribute = _attributeXmlBuilder.Build(currentAttr);
 
                     if (currentAttr.AttachmentLevel == AttributeAttachmentLevel.DimensionGroup)
                     {
@@ -231,7 +231,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             {
                 foreach (IGroup currentGroup in currentGroups)
                 {
-                    componentsType.Group.Add(this._groupXmlsBuilder.Build(currentGroup));
+                    componentsType.Group.Add(_groupXmlsBuilder.Build(currentGroup));
                 }
             }
         }
@@ -255,7 +255,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         {
             if (buildFrom.TimeDimension != null)
             {
-                TimeDimensionType newDimension0 = this._timeDimensionXmlBuilder.Build(buildFrom.TimeDimension);
+                TimeDimensionType newDimension0 = _timeDimensionXmlBuilder.Build(buildFrom.TimeDimension);
                 if (crossSectionalAttachDataSet.Contains(buildFrom.TimeDimension))
                 {
                     newDimension0.crossSectionalAttachDataSet = true;
@@ -304,7 +304,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 /* foreach */
                 foreach (IDimension currentDim in currentDims)
                 {
-                    DimensionType newDimension = this._dimensionXmlBuilder.Build(currentDim);
+                    DimensionType newDimension = _dimensionXmlBuilder.Build(currentDim);
                     if (crossSectionalDataStructureObject != null && currentDim.MeasureDimension)
                     {
                         ICrossReference xsRef = crossSectionalDataStructureObject.GetCodelistForMeasureDimension(currentDim.Id);
@@ -366,7 +366,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 
                 foreach (ICrossSectionalMeasure currentMeasure in crossSectionalDataStructureObject.CrossSectionalMeasures)
                 {
-                    componentsType.CrossSectionalMeasure.Add(this._crossSectionalXmlBuilder.Build(currentMeasure));
+                    componentsType.CrossSectionalMeasure.Add(_crossSectionalXmlBuilder.Build(currentMeasure));
                 }
             }
 

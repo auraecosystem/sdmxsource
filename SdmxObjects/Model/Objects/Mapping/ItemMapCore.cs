@@ -62,9 +62,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         public ItemMapCore(IItemMapMutableObject itemMapMutableObject, ISdmxStructure parent)
             : base(itemMapMutableObject, parent)
         {
-            this._sourceId = itemMapMutableObject.SourceId;
-            this._targetId = itemMapMutableObject.TargetId;
-            this.Validate();
+            _sourceId = itemMapMutableObject.SourceId;
+            _targetId = itemMapMutableObject.TargetId;
+            Validate();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -86,9 +86,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         public ItemMapCore(string id, string target, ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ItemMap), parent)
         {
-            this._sourceId = id;
-            this._targetId = target;
-            this.Validate();
+            _sourceId = id;
+            _targetId = target;
+            Validate();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -114,9 +114,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         public ItemMapCore(string alias, string id, string target, ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ItemMap), parent)
         {
-            this._sourceId = id;
-            this._targetId = target;
-            this.Validate();
+            _sourceId = id;
+            _targetId = target;
+            Validate();
         }
 
         /// <summary>
@@ -126,7 +126,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             get
             {
-                return this._sourceId;
+                return _sourceId;
             }
         }
 
@@ -137,7 +137,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             get
             {
-                return this._targetId;
+                return _targetId;
             }
         }
 
@@ -158,15 +158,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var that = (IItemMap)sdmxObject;
-                if (!ObjectUtil.Equivalent(this._sourceId, that.SourceId))
+                if (!ObjectUtil.Equivalent(_sourceId, that.SourceId))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._targetId, that.TargetId))
+                if (!ObjectUtil.Equivalent(_targetId, that.TargetId))
                 {
                     return false;
                 }
@@ -183,18 +183,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         protected internal void Validate()
         {
-            if (string.IsNullOrWhiteSpace(this._sourceId))
+            if (string.IsNullOrWhiteSpace(_sourceId))
             {
                 throw new SdmxSemmanticException(ExceptionCode.ObjectMissingRequiredElement, "ItemMap", "Source Id");
             }
 
-            if (string.IsNullOrWhiteSpace(this._targetId))
+            if (string.IsNullOrWhiteSpace(_targetId))
             {
                 throw new SdmxSemmanticException(ExceptionCode.ObjectMissingRequiredElement, "ItemMap", "Target Id");
             }
 
-            this._sourceId = ValidationUtil.CleanAndValidateId(this._sourceId, true);
-            this._targetId = ValidationUtil.CleanAndValidateId(this._targetId, true);
+            _sourceId = ValidationUtil.CleanAndValidateId(_sourceId, true);
+            _targetId = ValidationUtil.CleanAndValidateId(_targetId, true);
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////

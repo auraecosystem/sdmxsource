@@ -54,13 +54,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Valuelist
 
         public ValueListObjectCore(IValueListMutableObject sdmxObject) : base(sdmxObject)
         {
-            this._partial = sdmxObject.Partial;
+            _partial = sdmxObject.Partial;
             if (sdmxObject.Items != null)
             {
                 int i = 1;
                 foreach (IValueItemMutableObject currentItem in sdmxObject.Items)
                 {
-                    this.AddInternalItem(new ValueItemObjectCore(currentItem, this, i));
+                    AddInternalItem(new ValueItemObjectCore(currentItem, this, i));
                     i++;
                 }
             }
@@ -70,11 +70,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Valuelist
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
         }
 
@@ -96,7 +96,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Valuelist
                     return -1;
                 }
                 idMinLength = int.MaxValue;
-                foreach (IValueItemObject currentCode in this.Items)
+                foreach (IValueItemObject currentCode in Items)
                 {
                     int codeLength = currentCode.Id.Length;
                     idMinLength = Math.Min(idMinLength, codeLength);
@@ -113,7 +113,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Valuelist
                 {
                     return -1;
                 }
-                foreach (IValueItemObject currentCode in this.Items)
+                foreach (IValueItemObject currentCode in Items)
                 {
                     int codeLength = currentCode.Id.Length;
                     idMaxLength = Math.Max(idMaxLength, codeLength);
@@ -136,7 +136,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Valuelist
                 return false;
             }
 
-            if (sdmxObject.StructureType != this.StructureType)
+            if (sdmxObject.StructureType != StructureType)
             {
                 return false;
             }
@@ -146,7 +146,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Valuelist
             {
                 returnVal = false;
             }
-            if (!base.Equivalent(this.IsPartial, that.IsPartial, "Is Partial", diff))
+            if (!base.Equivalent(IsPartial, that.IsPartial, "Is Partial", diff))
             {
                 returnVal = false;
             }
@@ -158,16 +158,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Valuelist
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         private void Validate()
         {
-            this.byId = new Dictionary<string, IValueItemObject>();
+            byId = new Dictionary<string, IValueItemObject>();
             foreach (IValueItemObject currentItem in Items)
             {
                 string itemId = currentItem.Id;
-                if (this.byId.ContainsKey(itemId))
+                if (byId.ContainsKey(itemId))
                 {
                     string errorMsg = "Item '" + itemId + "' appears multiple times in the Value IList";
                     throw new SdmxSemmanticException(errorMsg);
                 }
-                this.byId.Add(itemId, currentItem);
+                byId.Add(itemId, currentItem);
             }
         }
 
@@ -200,11 +200,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Valuelist
                     //Nothing to Filter
                     return this;
                 }
-                vlMutable = this.MutableInstance;
+                vlMutable = MutableInstance;
                 vlMutable.Partial = true;
                 return (IValueListObject)vlMutable.ImmutableInstance;
             }
-            vlMutable = this.MutableInstance;
+            vlMutable = MutableInstance;
 
             IList<IValueItemMutableObject> toKeep = new List<IValueItemMutableObject>();
             

@@ -57,8 +57,8 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         public GesmesKeyMap(IDataStructureObject keyFamily)
             : base(StringComparer.Ordinal)
         {
-            this._keyFamily = keyFamily;
-            var dimensions = new List<IDimension>(this._keyFamily.DimensionList.Dimensions);
+            _keyFamily = keyFamily;
+            var dimensions = new List<IDimension>(_keyFamily.DimensionList.Dimensions);
             dimensions.Sort(
                 (x, y) =>
                     {
@@ -124,7 +124,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
                 string conceptId = ConceptRefUtil.GetConceptId(dimension.ConceptRef);
                 if (!dimension.TimeDimension)
                 {
-                    this.Add(conceptId, i);
+                    Add(conceptId, i);
                 }
             }
         }

@@ -59,15 +59,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         public ReportPeriodTargetMutableCore(IReportPeriodTarget objTarget)
             : base(objTarget)
         {
-            this._textType = objTarget.TextType;
+            _textType = objTarget.TextType;
             if (objTarget.StartTime != null)
             {
-                this._startTime = objTarget.StartTime.Date;
+                _startTime = objTarget.StartTime.Date;
             }
 
             if (objTarget.EndTime != null)
             {
-                this._startTime = objTarget.EndTime.Date;
+                _startTime = objTarget.EndTime.Date;
             }
         }
 
@@ -86,12 +86,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         {
             get
             {
-                return this._endTime;
+                return _endTime;
             }
 
             set
             {
-                this._endTime = value;
+                _endTime = value;
             }
         }
 
@@ -102,12 +102,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         {
             get
             {
-                return this._startTime;
+                return _startTime;
             }
 
             set
             {
-                this._startTime = value;
+                _startTime = value;
             }
         }
 
@@ -118,12 +118,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         {
             get
             {
-                return this._textType;
+                return _textType;
             }
 
             set
             {
-                this._textType = value;
+                _textType = value;
             }
         }
     }

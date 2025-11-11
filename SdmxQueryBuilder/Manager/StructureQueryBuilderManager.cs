@@ -49,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
         /// <param name="structureQueryFactories">The structure query factory.</param>
         public StructureQueryBuilderManager(params IStructureQueryFactory[] structureQueryFactories)
         {
-            this._structureQueryFactories = ObjectUtil.ValidArray(structureQueryFactories)
+            _structureQueryFactories = ObjectUtil.ValidArray(structureQueryFactories)
                                                 ? structureQueryFactories
                                                 : new IStructureQueryFactory[] { new RestStructureQueryFactory() };
         }
@@ -73,7 +73,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
             IRestStructureQuery structureQuery, 
             IStructureQueryFormat<T> structureQueryFormat)
         {
-            foreach (var structureQueryFactory in this._structureQueryFactories)
+            foreach (var structureQueryFactory in _structureQueryFactories)
             {
                 var builder = structureQueryFactory.GetStructureQueryBuilder(structureQueryFormat);
                 if (builder != null)

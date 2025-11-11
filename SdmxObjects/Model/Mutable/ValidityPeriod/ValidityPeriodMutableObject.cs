@@ -65,11 +65,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ValidityPeriod
             {
                 if (validityPeriod.GetStartPeriod() != null)
                 {
-                    this.startDate = validityPeriod.GetStartPeriod().Date;
+                    startDate = validityPeriod.GetStartPeriod().Date;
                 }
                 if (validityPeriod.GetEndPeriod() != null)
                 {
-                    this.endDate = validityPeriod.GetEndPeriod().Date;
+                    endDate = validityPeriod.GetEndPeriod().Date;
                 }
             }
         }
@@ -199,7 +199,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ValidityPeriod
 
             if (type.Equals("FR_VALIDITY_PERIOD"))
             {
-                this.ProcessValidityPeriodAnnotations(addAnnotation);
+                ProcessValidityPeriodAnnotations(addAnnotation);
             }
             return addAnnotation;
         }

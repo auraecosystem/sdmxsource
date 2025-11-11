@@ -76,9 +76,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
             params object[] args)
             : base(innerException, null, null, args)
         {
-            this._action = action;
-            this._isQuery = isQuery;
-            this._artifact = artifact;
+            _action = action;
+            _isQuery = isQuery;
+            _artifact = artifact;
         }
 
         /// <summary>
@@ -139,7 +139,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
         {
             get
             {
-                return this._action;
+                return _action;
             }
         }
 
@@ -150,7 +150,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
         {
             get
             {
-                return this._artifact;
+                return _artifact;
             }
         }
 
@@ -172,7 +172,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
         {
             get
             {
-                return this._isQuery;
+                return _isQuery;
             }
         }
 
@@ -198,9 +198,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
             }
 
             base.GetObjectData(info, context);
-            info.AddValue("_isQuery", this._isQuery);
-            info.AddValue("_action", this._action);
-            info.AddValue("_artifact", this._artifact);
+            info.AddValue("_isQuery", _isQuery);
+            info.AddValue("_action", _action);
+            info.AddValue("_artifact", _artifact);
         }
     }
 }

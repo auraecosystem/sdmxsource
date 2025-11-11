@@ -57,7 +57,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
 
         public AbstractStaxStructureReaderEngineV3(string startNode)
         {
-            this._startNode = startNode;
+            _startNode = startNode;
         }
 
         /// <summary> 

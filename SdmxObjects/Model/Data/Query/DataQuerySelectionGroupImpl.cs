@@ -75,10 +75,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// </exception>
         public DataQuerySelectionGroupImpl(ISet<IDataQuerySelection> selections, ISdmxDate dateFrom, ISdmxDate dateTo)
         {
-            this._selections = new HashSet<IDataQuerySelection>();
-            this._selectionForConcept = new Dictionary<string, IDataQuerySelection>();
-            this._dateFrom = dateFrom;
-            this._dateTo = dateTo;
+            _selections = new HashSet<IDataQuerySelection>();
+            _selectionForConcept = new Dictionary<string, IDataQuerySelection>();
+            _dateFrom = dateFrom;
+            _dateTo = dateTo;
 
             // NPE defence. If the selections are null, then exit this method.
             if (selections == null)
@@ -86,18 +86,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                 return;
             }
 
-            this._selections = selections;
+            _selections = selections;
 
             // Add each of the Dimensions Selections to the selection concept map. 
             foreach (IDataQuerySelection dimSel in selections)
             {
-                if (this._selectionForConcept.ContainsKey(dimSel.ComponentId))
+                if (_selectionForConcept.ContainsKey(dimSel.ComponentId))
                 {
                     // TODO Does this require a exception, or can the code selections be merged?
                     throw new ArgumentException("Duplicate concept");
                 }
 
-                this._selectionForConcept.Add(dimSel.ComponentId, dimSel);
+                _selectionForConcept.Add(dimSel.ComponentId, dimSel);
             }
         }
 
@@ -108,11 +108,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         {
             get
             {
-                return this._dateFrom;
+                return _dateFrom;
             }
             set
             {
-                this._dateFrom = value;
+                _dateFrom = value;
             }
         }
 
@@ -123,11 +123,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         {
             get
             {
-                return this._dateTo;
+                return _dateTo;
             }
             set
             {
-                this._dateTo = value;
+                _dateTo = value;
             }
         }
 
@@ -138,7 +138,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         {
             get
             {
-                return new HashSet<IDataQuerySelection>(this._selections);
+                return new HashSet<IDataQuerySelection>(_selections);
             }
         }
 
@@ -149,7 +149,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         {
             get
             {
-                return this._selections;
+                return _selections;
             } 
         }
 
@@ -165,7 +165,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         public virtual IDataQuerySelection GetSelectionsForConcept(string dimensionId)
         {
             IDataQuerySelection selection;
-            if (dimensionId == null || !this._selectionForConcept.TryGetValue(dimensionId, out selection))
+            if (dimensionId == null || !_selectionForConcept.TryGetValue(dimensionId, out selection))
             {
                 return null;
             }
@@ -184,7 +184,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// </returns>
         public virtual bool HasSelectionForConcept(string dimensionId)
         {
-            return dimensionId != null && this._selectionForConcept.ContainsKey(dimensionId);
+            return dimensionId != null && _selectionForConcept.ContainsKey(dimensionId);
         }
 
         /// <summary>
@@ -195,7 +195,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         {
             var sb = new StringBuilder();
             string concat = string.Empty;
-            foreach (IDataQuerySelection dqs in this._selections)
+            foreach (IDataQuerySelection dqs in _selections)
             {
                 sb.AppendFormat(CultureInfo.InvariantCulture, "{0}{1} = (", concat, dqs.ComponentId);
                 concat = string.Empty;
@@ -210,19 +210,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                 concat = " AND ";
             }
 
-            if (this._dateFrom != null)
+            if (_dateFrom != null)
             {
                 sb.AppendFormat(
                     CultureInfo.InvariantCulture, 
                     "{0} Date >= {1}", 
                     concat, 
-                    this._dateFrom.DateInSdmxFormat);
+                    _dateFrom.DateInSdmxFormat);
                 concat = " AND ";
             }
 
-            if (this._dateTo != null)
+            if (_dateTo != null)
             {
-                sb.AppendFormat(CultureInfo.InvariantCulture, "{0} Date <= {1}", concat, this._dateTo.DateInSdmxFormat);
+                sb.AppendFormat(CultureInfo.InvariantCulture, "{0} Date <= {1}", concat, _dateTo.DateInSdmxFormat);
             }
 
             return sb.ToString();

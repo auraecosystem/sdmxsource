@@ -88,9 +88,9 @@ namespace GuideTests.Chapter4
         /// </param>
         public Chapter4ReadingData(IDataReaderManager dataReaderManager, IReadableDataLocationFactory rdlFactory, IStructureParsingManager structureParsingManager)
         {
-            this._dataReaderManager = dataReaderManager;
-            this._rdlFactory = rdlFactory;
-            this._structureParsingManager = structureParsingManager;
+            _dataReaderManager = dataReaderManager;
+            _rdlFactory = rdlFactory;
+            _structureParsingManager = structureParsingManager;
             _dataReaderWriterTransform = new DataReaderWriterTransform();
         }
 
@@ -118,9 +118,9 @@ namespace GuideTests.Chapter4
         private void Transform(FileInfo structureFile,FileInfo dataFile)
         { 
             IStructureWorkspace workspace;
-             using (IReadableDataLocation rdl = this._rdlFactory.GetReadableDataLocation(structureFile))
+             using (IReadableDataLocation rdl = _rdlFactory.GetReadableDataLocation(structureFile))
             {
-                workspace = this._structureParsingManager.ParseStructures(rdl);
+                workspace = _structureParsingManager.ParseStructures(rdl);
             }
 
             ISdmxObjects beans = workspace.GetStructureObjects(false);
@@ -153,17 +153,17 @@ namespace GuideTests.Chapter4
         {
             // Parse Structures into ISdmxObjects and build a SdmxBeanRetrievalManager
             IStructureWorkspace workspace;
-            using (IReadableDataLocation rdl = this._rdlFactory.GetReadableDataLocation(structureFile))
+            using (IReadableDataLocation rdl = _rdlFactory.GetReadableDataLocation(structureFile))
             {
-                workspace = this._structureParsingManager.ParseStructures(rdl);
+                workspace = _structureParsingManager.ParseStructures(rdl);
             }
 
             ISdmxObjects beans = workspace.GetStructureObjects(false);
             ISdmxObjectRetrievalManager retreivalManager = new InMemoryRetrievalManager(beans);
 
             // Get the DataLocation, and from this the DataReaderEngine
-            using (IReadableDataLocation dataLocation = this._rdlFactory.GetReadableDataLocation(dataFile))
-            using (IDataReaderEngine dre = this._dataReaderManager.GetDataReaderEngine(dataLocation, retreivalManager))
+            using (IReadableDataLocation dataLocation = _rdlFactory.GetReadableDataLocation(dataFile))
+            using (IDataReaderEngine dre = _dataReaderManager.GetDataReaderEngine(dataLocation, retreivalManager))
             {
                 while (dre.MoveNextDataset())
                 {

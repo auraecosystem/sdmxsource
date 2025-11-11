@@ -61,7 +61,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// </returns>
         public T GetTypedLocalRepresentation<T>() where T : RepresentationType
         {
-            XElement x = this.GetElement(_referenceName);
+            XElement x = GetElement(_referenceName);
             return XTypedServices.ToXTypedElement<T>(x, LinqToXsdTypeManager.Instance);
         }
 
@@ -85,7 +85,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// </param>
         public void SetTypedLocalRepresentation<T>(T value) where T : RepresentationType
         {
-            this.SetElement(_referenceName, value);
+            SetElement(_referenceName, value);
         }
     }
 }

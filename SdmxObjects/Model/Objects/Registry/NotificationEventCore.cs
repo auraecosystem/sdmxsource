@@ -88,18 +88,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 throw new ArgumentNullException("notification");
             }
 
-            this._eventTime = notification.EventTime; // TODO: True param DateUtil
-            this._objectUrn = notification.ObjectURN;
-            this._subscriptionUrn = notification.SubscriptionURN;
-            this._action = (DatasetAction)Enum.Parse(typeof(DatasetAction), notification.EventAction.ToUpperInvariant());
+            _eventTime = notification.EventTime; // TODO: True param DateUtil
+            _objectUrn = notification.ObjectURN;
+            _subscriptionUrn = notification.SubscriptionURN;
+            _action = (DatasetAction)Enum.Parse(typeof(DatasetAction), notification.EventAction.ToUpperInvariant());
             if (notification.RegistrationEvent != null)
             {
-                this._registration = new RegistrationObjectCore(notification.RegistrationEvent.Registration);
+                _registration = new RegistrationObjectCore(notification.RegistrationEvent.Registration);
             }
             else
             {
-                this._objects = new SdmxObjectsImpl();
-                this.BuildObjects(notification);
+                _objects = new SdmxObjectsImpl();
+                BuildObjects(notification);
             }
         }
 
@@ -121,13 +121,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 throw new ArgumentNullException("notification");
             }
 
-            this._eventTime = notification.EventTime;
-            this._objectUrn = notification.ObjectURN;
-            this._subscriptionUrn = notification.SubscriptionURN;
-            this._action = (DatasetAction)Enum.Parse(typeof(DatasetAction), notification.EventAction.ToUpperInvariant());
+            _eventTime = notification.EventTime;
+            _objectUrn = notification.ObjectURN;
+            _subscriptionUrn = notification.SubscriptionURN;
+            _action = (DatasetAction)Enum.Parse(typeof(DatasetAction), notification.EventAction.ToUpperInvariant());
             if (notification.RegistrationEvent != null)
             {
-                this._registration = new RegistrationObjectCore(notification.RegistrationEvent.Registration);
+                _registration = new RegistrationObjectCore(notification.RegistrationEvent.Registration);
             }
         }
 
@@ -138,7 +138,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this._action;
+                return _action;
             }
         }
 
@@ -149,7 +149,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this._eventTime;
+                return _eventTime;
             }
         }
 
@@ -160,7 +160,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this._objects;
+                return _objects;
             }
         }
 
@@ -171,7 +171,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this._objectUrn;
+                return _objectUrn;
             }
         }
 
@@ -182,7 +182,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this._registration;
+                return _registration;
             }
         }
 
@@ -193,7 +193,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this._subscriptionUrn;
+                return _subscriptionUrn;
             }
         }
 
@@ -211,7 +211,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 foreach (CategorisationType type in structures.Categorisations.Categorisation)
                 {
-                    this._objects.AddCategorisation(new CategorisationObjectCore(type));
+                    _objects.AddCategorisation(new CategorisationObjectCore(type));
                 }
             }
 
@@ -219,7 +219,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 foreach (CategorySchemeType type0 in structures.CategorySchemes.CategoryScheme)
                 {
-                    this._objects.AddCategoryScheme(new CategorySchemeObjectCore(type0));
+                    _objects.AddCategoryScheme(new CategorySchemeObjectCore(type0));
                 }
             }
 
@@ -227,7 +227,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 foreach (CodelistType type1 in structures.Codelists.Codelist)
                 {
-                    this._objects.AddCodelist(new CodelistObjectCore(type1));
+                    _objects.AddCodelist(new CodelistObjectCore(type1));
                 }
             }
 
@@ -235,7 +235,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 foreach (ConceptSchemeType type2 in structures.Concepts.ConceptScheme)
                 {
-                    this._objects.AddConceptScheme(new ConceptSchemeObjectCore(type2));
+                    _objects.AddConceptScheme(new ConceptSchemeObjectCore(type2));
                 }
             }
 
@@ -243,12 +243,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 foreach (AttachmentConstraintType type3 in structures.Constraints.AttachmentConstraint)
                 {
-                    this._objects.AddAttachmentConstraint(new AttachmentConstraintObjectCore(type3));
+                    _objects.AddAttachmentConstraint(new AttachmentConstraintObjectCore(type3));
                 }
 
                 foreach (ContentConstraintType type4 in structures.Constraints.ContentConstraint)
                 {
-                    this._objects.AddContentConstraintObject(new ContentConstraintObjectCore(type4));
+                    _objects.AddContentConstraintObject(new ContentConstraintObjectCore(type4));
                 }
             }
 
@@ -256,7 +256,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 foreach (DataflowType type5 in structures.Dataflows.Dataflow)
                 {
-                    this._objects.AddDataflow(new DataflowObjectCore(type5));
+                    _objects.AddDataflow(new DataflowObjectCore(type5));
                 }
             }
 
@@ -264,7 +264,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 foreach (DataStructureType type6 in structures.DataStructures.DataStructure)
                 {
-                    this._objects.AddDataStructure(new DataStructureObjectCore(type6));
+                    _objects.AddDataStructure(new DataStructureObjectCore(type6));
                 }
             }
 
@@ -272,7 +272,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 foreach (HierarchicalCodelistType type7 in structures.HierarchicalCodelists.HierarchicalCodelist)
                 {
-                    this._objects.AddHierarchicalCodelist(new HierarchicalCodelistObjectCore(type7));
+                    _objects.AddHierarchicalCodelist(new HierarchicalCodelistObjectCore(type7));
                 }
             }
 
@@ -280,7 +280,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 foreach (MetadataflowType type8 in structures.Metadataflows.Metadataflow)
                 {
-                    this._objects.AddMetadataFlow(new MetadataflowObjectCore(type8));
+                    _objects.AddMetadataFlow(new MetadataflowObjectCore(type8));
                 }
             }
 
@@ -288,7 +288,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 foreach (MetadataStructureType type9 in structures.MetadataStructures.MetadataStructure)
                 {
-                    this._objects.AddMetadataStructure(new MetadataStructureDefinitionObjectCore(type9));
+                    _objects.AddMetadataStructure(new MetadataStructureDefinitionObjectCore(type9));
                 }
             }
 
@@ -296,22 +296,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 foreach (AgencySchemeType type10 in structures.OrganisationSchemes.AgencyScheme)
                 {
-                    this._objects.AddAgencyScheme(new AgencySchemeCore(type10));
+                    _objects.AddAgencyScheme(new AgencySchemeCore(type10));
                 }
 
                 foreach (DataConsumerSchemeType type11 in structures.OrganisationSchemes.DataConsumerScheme)
                 {
-                    this._objects.AddDataConsumerScheme(new DataConsumerSchemeCore(type11));
+                    _objects.AddDataConsumerScheme(new DataConsumerSchemeCore(type11));
                 }
 
                 foreach (DataProviderSchemeType type12 in structures.OrganisationSchemes.DataProviderScheme)
                 {
-                    this._objects.AddDataProviderScheme(new DataProviderSchemeCore(type12));
+                    _objects.AddDataProviderScheme(new DataProviderSchemeCore(type12));
                 }
 
                 foreach (OrganisationUnitSchemeType type13 in structures.OrganisationSchemes.OrganisationUnitScheme)
                 {
-                    this._objects.AddOrganisationUnitScheme(new OrganisationUnitSchemeObjectCore(type13));
+                    _objects.AddOrganisationUnitScheme(new OrganisationUnitSchemeObjectCore(type13));
                 }
             }
 
@@ -319,7 +319,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 foreach (ProcessType type14 in structures.Processes.Process)
                 {
-                    this._objects.AddProcess(new ProcessObjectCore(type14));
+                    _objects.AddProcess(new ProcessObjectCore(type14));
                 }
             }
 
@@ -327,7 +327,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 foreach (ProvisionAgreementType type15 in structures.ProvisionAgreements.ProvisionAgreement)
                 {
-                    this._objects.AddProvisionAgreement(new ProvisionAgreementObjectCore(type15));
+                    _objects.AddProvisionAgreement(new ProvisionAgreementObjectCore(type15));
                 }
             }
 
@@ -335,7 +335,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 foreach (ReportingTaxonomyType type16 in structures.ReportingTaxonomies.ReportingTaxonomy)
                 {
-                    this._objects.AddReportingTaxonomy(new ReportingTaxonomyObjectCore(type16));
+                    _objects.AddReportingTaxonomy(new ReportingTaxonomyObjectCore(type16));
                 }
             }
 
@@ -343,7 +343,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 foreach (StructureSetType type17 in structures.StructureSets.StructureSet)
                 {
-                    this._objects.AddStructureSet(new StructureSetObjectCore(type17));
+                    _objects.AddStructureSet(new StructureSetObjectCore(type17));
                 }
             }
         }

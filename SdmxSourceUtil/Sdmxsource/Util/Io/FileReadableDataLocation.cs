@@ -53,7 +53,7 @@ namespace Org.Sdmxsource.Util.Io
                 throw new ArgumentNullException("fileName");
             }
 
-            this._file = new FileInfo(fileName);
+            _file = new FileInfo(fileName);
         }
 
         /// <summary>
@@ -73,7 +73,7 @@ namespace Org.Sdmxsource.Util.Io
                 throw new ArgumentNullException("file");
             }
 
-            this._file = file;
+            _file = file;
         }
 
         /// <summary>
@@ -84,8 +84,8 @@ namespace Org.Sdmxsource.Util.Io
         {
             get
             {
-                FileStream fileStream = this._file.OpenRead();
-                this.AddDisposable(fileStream);
+                FileStream fileStream = _file.OpenRead();
+                AddDisposable(fileStream);
                 return fileStream;
             }
         }

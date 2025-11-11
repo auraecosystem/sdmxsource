@@ -80,9 +80,9 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Manager
             IEdiParseEngine parseEngine, 
             IEdiStructureWriterEngine ediStructureEngine)
         {
-            this._ediStructureEngine = ediStructureEngine;
-            this._writeableDataLocationFactory = writeableDataLocationFactory ?? new WriteableDataLocationFactory();
-            this._ediParseEngine = parseEngine ?? new EdiParseEngine();
+            _ediStructureEngine = ediStructureEngine;
+            _writeableDataLocationFactory = writeableDataLocationFactory ?? new WriteableDataLocationFactory();
+            _ediParseEngine = parseEngine ?? new EdiParseEngine();
         }
 
         /// <summary>
@@ -97,7 +97,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Manager
         /// </returns>
         public IEdiWorkspace ParseEdiMessage(IReadableDataLocation ediMessageLocation)
         {
-            return new EdiWorkspace(ediMessageLocation, this._writeableDataLocationFactory, this._ediParseEngine);
+            return new EdiWorkspace(ediMessageLocation, _writeableDataLocationFactory, _ediParseEngine);
         }
 
         /// <summary>
@@ -111,7 +111,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Manager
         /// </param>
         public void WriteToEdi(ISdmxObjects objects, Stream output)
         {
-            if (this._ediStructureEngine == null)
+            if (_ediStructureEngine == null)
             {
                 throw new SdmxNotImplementedException("IEdiStructureWriterEngine not provided.");
             }
@@ -119,7 +119,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Manager
             // Check that what is being written is supported by EDI
             ValidateSupport(objects);
 
-            this._ediStructureEngine.WriteToEDI(objects, output);
+            _ediStructureEngine.WriteToEDI(objects, output);
         }
 
         /// <summary>

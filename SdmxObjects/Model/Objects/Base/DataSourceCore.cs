@@ -83,12 +83,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         public DataSourceCore(IDataSourceMutableObject datasource, ISdmxStructure parent)
             : base(datasource, parent)
         {
-            this._dataUrl = datasource.DataUrl;
-            this._wsdlUrl = datasource.WSDLUrl;
-            this._isRestDatasource = datasource.RESTDatasource;
-            this._isSimpleDatasource = datasource.SimpleDatasource;
-            this._isWebServiceDatasource = datasource.WebServiceDatasource;
-            this.Validate();
+            _dataUrl = datasource.DataUrl;
+            _wsdlUrl = datasource.WSDLUrl;
+            _isRestDatasource = datasource.RESTDatasource;
+            _isSimpleDatasource = datasource.SimpleDatasource;
+            _isWebServiceDatasource = datasource.WebServiceDatasource;
+            Validate();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -115,22 +115,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             if (datasource.SimpleDatasource != null)
             {
-                this._isSimpleDatasource = true;
-                this._dataUrl = datasource.SimpleDatasource;
+                _isSimpleDatasource = true;
+                _dataUrl = datasource.SimpleDatasource;
             }
             else
             {
                 if (datasource.QueryableDatasource != null)
                 {
-                    this._isSimpleDatasource = false;
-                    this._isRestDatasource = datasource.QueryableDatasource.isRESTDatasource;
-                    this._isWebServiceDatasource = datasource.QueryableDatasource.isWebServiceDatasource;
-                    this._dataUrl = datasource.QueryableDatasource.DataUrl;
-                    this._wsdlUrl = datasource.QueryableDatasource.WSDLUrl;
+                    _isSimpleDatasource = false;
+                    _isRestDatasource = datasource.QueryableDatasource.isRESTDatasource;
+                    _isWebServiceDatasource = datasource.QueryableDatasource.isWebServiceDatasource;
+                    _dataUrl = datasource.QueryableDatasource.DataUrl;
+                    _wsdlUrl = datasource.QueryableDatasource.WSDLUrl;
                 }
             }
 
-            this.Validate();
+            Validate();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -155,13 +155,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ArgumentNullException("datasource");
             }
             
-            this._isSimpleDatasource = false;
-            this._isRestDatasource = datasource.isRESTDatasource;
-            this._isWebServiceDatasource = datasource.isWebServiceDatasource;
-            this._dataUrl = datasource.DataURL;
-            this._wsdlUrl = datasource.WSDLURL;
-            this._wadlUrl = datasource.WADLURL;
-            this.Validate();
+            _isSimpleDatasource = false;
+            _isRestDatasource = datasource.isRESTDatasource;
+            _isWebServiceDatasource = datasource.isWebServiceDatasource;
+            _dataUrl = datasource.DataURL;
+            _wsdlUrl = datasource.WSDLURL;
+            _wadlUrl = datasource.WADLURL;
+            Validate();
         }
 
         /// <summary>
@@ -184,13 +184,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ArgumentNullException("datasource");
             }
 
-            this._isSimpleDatasource = false;
-            this._isRestDatasource = datasource.isRESTDatasource;
-            this._isWebServiceDatasource = datasource.isWebServiceDatasource;
-            this._dataUrl = datasource.DataURL;
-            this._wsdlUrl = datasource.WSDLURL;
-            this._wadlUrl = datasource.WADLURL;
-            this.Validate();
+            _isSimpleDatasource = false;
+            _isRestDatasource = datasource.isRESTDatasource;
+            _isWebServiceDatasource = datasource.isWebServiceDatasource;
+            _dataUrl = datasource.DataURL;
+            _wsdlUrl = datasource.WSDLURL;
+            _wadlUrl = datasource.WADLURL;
+            Validate();
         }
 
         /// <summary>
@@ -205,9 +205,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         public DataSourceCore(string simpleDatasoruce, ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Datasource), parent)
         {
-            this._isSimpleDatasource = true;
-            this._dataUrl = GetUrl(simpleDatasoruce);
-            this.Validate();
+            _isSimpleDatasource = true;
+            _dataUrl = GetUrl(simpleDatasoruce);
+            Validate();
         }
 
         /// <summary>
@@ -217,7 +217,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._dataUrl;
+                return _dataUrl;
             }
         }
 
@@ -228,7 +228,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._isRestDatasource;
+                return _isRestDatasource;
             }
         }
 
@@ -239,7 +239,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._isSimpleDatasource;
+                return _isSimpleDatasource;
             }
         }
 
@@ -250,7 +250,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._wadlUrl;
+                return _wadlUrl;
             }
         }
 
@@ -261,7 +261,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._isWebServiceDatasource;
+                return _isWebServiceDatasource;
             }
         }
 
@@ -272,7 +272,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._wsdlUrl;
+                return _wsdlUrl;
             }
         }
 
@@ -302,36 +302,36 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var that = (IDataSource)sdmxObject;
 
-                if (!ObjectUtil.Equivalent(this._dataUrl, that.DataUrl))
+                if (!ObjectUtil.Equivalent(_dataUrl, that.DataUrl))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._wsdlUrl, that.WsdlUrl))
+                if (!ObjectUtil.Equivalent(_wsdlUrl, that.WsdlUrl))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._wadlUrl, that.WadlUrl))
+                if (!ObjectUtil.Equivalent(_wadlUrl, that.WadlUrl))
                 {
                     return false;
                 }
 
-                if (this._isRestDatasource != that.RESTDatasource)
+                if (_isRestDatasource != that.RESTDatasource)
                 {
                     return false;
                 }
 
-                if (this._isSimpleDatasource != that.SimpleDatasource)
+                if (_isSimpleDatasource != that.SimpleDatasource)
                 {
                     return false;
                 }
 
-                if (this._isWebServiceDatasource != that.WebServiceDatasource)
+                if (_isWebServiceDatasource != that.WebServiceDatasource)
                 {
                     return false;
                 }
@@ -348,7 +348,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         protected internal void Validate()
         {
-            if (this._dataUrl == null)
+            if (_dataUrl == null)
             {
                 throw new SdmxSemmanticException(ExceptionCode.ObjectMissingRequiredAttribute, "DataSource", "Uri");
             }
@@ -357,9 +357,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             // the constraint will be attached to a provision and a queryable datasource - but the queryable datasource will have the following two attributes set
             // isWebServiceDatasource="false" isRESTDatasource="false"
             // This can be inferred by a system that the datasource is simple
-            if (this.Parent.StructureType.EnumType != SdmxStructureEnumType.ContentConstraintAttachment)
+            if (Parent.StructureType.EnumType != SdmxStructureEnumType.ContentConstraintAttachment)
             {
-                if (!this._isRestDatasource && !this._isWebServiceDatasource && !this._isSimpleDatasource)
+                if (!_isRestDatasource && !_isWebServiceDatasource && !_isSimpleDatasource)
                 {
                     throw new SdmxSemmanticException(
                         "Registration against a queryable source must either be a REST datasource or a web service datasource");

@@ -69,7 +69,7 @@ internal class SeriesKeyBuilder : IKeyBuilder
         {
             throw new ArgumentNullException(nameof(dimensionKeyValue));
         }
-        this._componentsValues[dimensionKeyValue.Concept] = dimensionKeyValue;
+        _componentsValues[dimensionKeyValue.Concept] = dimensionKeyValue;
         return this;
     }
 
@@ -80,7 +80,7 @@ internal class SeriesKeyBuilder : IKeyBuilder
             throw new ArgumentNullException(nameof(attributeKeyValue));
         }
 
-        this._componentsValues[attributeKeyValue.Concept] = attributeKeyValue;
+        _componentsValues[attributeKeyValue.Concept] = attributeKeyValue;
         return this;
     }
 
@@ -93,7 +93,7 @@ internal class SeriesKeyBuilder : IKeyBuilder
     {
         if (ObjectUtil.ValidArray(annotations))
         {
-            this._annotations = annotations;
+            _annotations = annotations;
         }
         
         return this;

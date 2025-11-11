@@ -69,8 +69,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         /// </param>
         public QueryWorkspace(IStructureReference structureReference, bool resolveReferences0)
         {
-            this._simpleStructureQueries = new List<IStructureReference> { structureReference };
-            this._resolveReferences = resolveReferences0;
+            _simpleStructureQueries = new List<IStructureReference> { structureReference };
+            _resolveReferences = resolveReferences0;
         }
 
         /// <summary>
@@ -81,7 +81,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         /// </param>
         public QueryWorkspace(IComplexStructureQuery complexStructureQuery)
         {
-            this._complexStructureQuery = complexStructureQuery;
+            _complexStructureQuery = complexStructureQuery;
         }
 
         /// <summary>
@@ -105,10 +105,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
             IList<IStructureReference> structureReferences, 
             bool resolveReferences2)
         {
-            this._provisionReferences = provisionReferences0;
-            this._registrationReferences = registrationReferences1;
-            this._simpleStructureQueries = structureReferences;
-            this._resolveReferences = resolveReferences2;
+            _provisionReferences = provisionReferences0;
+            _registrationReferences = registrationReferences1;
+            _simpleStructureQueries = structureReferences;
+            _resolveReferences = resolveReferences2;
         }
 
         /// <summary>
@@ -119,7 +119,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         {
             get
             {
-                return this._complexStructureQuery;
+                return _complexStructureQuery;
             }
         }
 
@@ -130,7 +130,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         {
             get
             {
-                return this._provisionReferences;
+                return _provisionReferences;
             }
         }
 
@@ -141,7 +141,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         {
             get
             {
-                return this._registrationReferences;
+                return _registrationReferences;
             }
         }
 
@@ -152,7 +152,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         {
             get
             {
-                return this._resolveReferences;
+                return _resolveReferences;
             }
         }
 
@@ -163,7 +163,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         {
             get
             {
-                return this._simpleStructureQueries;
+                return _simpleStructureQueries;
             }
         }
 
@@ -175,7 +175,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         /// </returns>
         public virtual bool HasProvisionQueries()
         {
-            return this._provisionReferences != null;
+            return _provisionReferences != null;
         }
 
         /// <summary>
@@ -186,7 +186,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         /// </returns>
         public virtual bool HasRegistrationQueries()
         {
-            return this._registrationReferences != null;
+            return _registrationReferences != null;
         }
 
         /// <summary>
@@ -197,7 +197,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         /// </returns>
         public virtual bool HasStructureQueries()
         {
-            return this._simpleStructureQueries != null && this._simpleStructureQueries.Count > 0;
+            return _simpleStructureQueries != null && _simpleStructureQueries.Count > 0;
         }
     }
 }

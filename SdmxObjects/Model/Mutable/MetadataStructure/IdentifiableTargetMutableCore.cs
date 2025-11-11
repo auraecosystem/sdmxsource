@@ -47,7 +47,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         public IdentifiableTargetMutableCore(IIdentifiableTarget objTarget)
             : base(objTarget)
         {
-            this._referencedStructureType = objTarget.ReferencedStructureType;
+            _referencedStructureType = objTarget.ReferencedStructureType;
         }
 
         /// <summary>
@@ -65,12 +65,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         {
             get
             {
-                return this._referencedStructureType;
+                return _referencedStructureType;
             }
 
             set
             {
-                this._referencedStructureType = value;
+                _referencedStructureType = value;
             }
         }
     }

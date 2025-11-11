@@ -60,7 +60,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         /// <param name="dataflowSuperObjectBuilder">The dataflow super object builder.</param>
         public ProvisionSuperObjectBuilder(DataflowSuperObjectBuilder dataflowSuperObjectBuilder)
         {
-            this._dataflowSuperObjectBuilder = dataflowSuperObjectBuilder;
+            _dataflowSuperObjectBuilder = dataflowSuperObjectBuilder;
         }
 
         /// <summary>
@@ -119,7 +119,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
                     throw new CrossReferenceException(buildFrom.StructureUseage);
                 }
 
-                dataflowSuperBean = this._dataflowSuperObjectBuilder.Build(dataflow, retrievalManager, existingBeans);
+                dataflowSuperBean = _dataflowSuperObjectBuilder.Build(dataflow, retrievalManager, existingBeans);
                 existingBeans.AddDataflow(dataflowSuperBean);
             }
 

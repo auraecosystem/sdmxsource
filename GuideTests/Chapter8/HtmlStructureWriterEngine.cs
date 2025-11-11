@@ -35,8 +35,8 @@ namespace GuideTests.Chapter8
 
         public HtmlStructureWriterEngine(Stream stream)
         {
-            this._writer = new StreamWriter(stream);
-            this.PrintHtmlTable();
+            _writer = new StreamWriter(stream);
+            PrintHtmlTable();
         }
 
         public void WriteStructure(IMaintainableObject maintainableObject)
@@ -57,39 +57,39 @@ namespace GuideTests.Chapter8
 
         public void Dispose()
         {
-           this.Dispose(true); 
+           Dispose(true); 
         }
 
         protected virtual void Dispose(bool managed)
         {
             if (managed)
             {
-                this._writer.Dispose();
+                _writer.Dispose();
             }
         }
 	
         private void Close()
         {
-            this._writer.WriteLine("</table>");
-            this._writer.Close();
+            _writer.WriteLine("</table>");
+            _writer.Close();
         }
 
         private void PrintMaintainable(IMaintainableObject maintainableObject)
         {
-            this._writer.WriteLine("<tr><td>{0}</td>", maintainableObject.AgencyId);
-            this._writer.WriteLine("<td>{0}</td>", maintainableObject.StructureType.StructureType);
-            this._writer.WriteLine("<td>{0}</td>", maintainableObject.Name);
-            this._writer.WriteLine("<td>{0}</td>", maintainableObject.IdentifiableComposites.Count);
-            this._writer.WriteLine("</tr>");
+            _writer.WriteLine("<tr><td>{0}</td>", maintainableObject.AgencyId);
+            _writer.WriteLine("<td>{0}</td>", maintainableObject.StructureType.StructureType);
+            _writer.WriteLine("<td>{0}</td>", maintainableObject.Name);
+            _writer.WriteLine("<td>{0}</td>", maintainableObject.IdentifiableComposites.Count);
+            _writer.WriteLine("</tr>");
         }
 
         private void PrintHtmlTable()
         {
-            this._writer.WriteLine("<table border='1' width='100%' id='output'>");
-            this._writer.WriteLine("<th>Agency Id</th>");
-            this._writer.WriteLine("<th>Structure Type</th>");
-            this._writer.WriteLine("<th>Structure Name</th>");
-            this._writer.WriteLine("<th># Identifiable Composites</th>");
+            _writer.WriteLine("<table border='1' width='100%' id='output'>");
+            _writer.WriteLine("<th>Agency Id</th>");
+            _writer.WriteLine("<th>Structure Type</th>");
+            _writer.WriteLine("<th>Structure Name</th>");
+            _writer.WriteLine("<th># Identifiable Composites</th>");
         }
     }
 }

@@ -85,7 +85,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             bool isServiceUrl)
             : base(agencyScheme, actualLocation, isServiceUrl)
         {
-            this._isPartial = agencyScheme.Partial;
+            _isPartial = agencyScheme.Partial;
         }
 
         /// <summary>
@@ -96,7 +96,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         protected internal ItemSchemeObjectCore(IItemSchemeMutableObject<TItemMutable> itemMutableObject)
             : base(itemMutableObject)
         {
-            this._isPartial = itemMutableObject.IsPartial;
+            _isPartial = itemMutableObject.IsPartial;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -116,7 +116,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ArgumentNullException("createdFrom");
             }
 
-            this._isPartial = createdFrom.isPartial;
+            _isPartial = createdFrom.isPartial;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -173,7 +173,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ArgumentNullException("createdFrom");
             }
 
-            this._items = new List<TItem>();
+            _items = new List<TItem>();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -209,7 +209,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ArgumentNullException("createdFrom");
             }
 
-            this._items = new List<TItem>();
+            _items = new List<TItem>();
         }
 
         /// <summary>
@@ -254,7 +254,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 isExternalReference, 
                 annotationsType)
         {
-            this._items = new List<TItem>();
+            _items = new List<TItem>();
         }
 
         /// <summary>
@@ -264,12 +264,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                if (this._items == null)
+                if (_items == null)
                 {
                     return Array.Empty<TItem>();
                 }
 
-                return new ReadOnlyCollection<TItem>(this._items);
+                return new ReadOnlyCollection<TItem>(_items);
             }
         }
 
@@ -282,7 +282,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._isPartial;
+                return _isPartial;
             }
         }
 
@@ -293,7 +293,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this.MutableInstance;
+                return MutableInstance;
             }
         }
 
@@ -308,13 +308,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         public virtual IItemSchemeObject<TItem> FilterItems(ICollection<string> filterIds, bool isKeepSet)
         {
             IItemSchemeMutableObject<IItemMutableObject> mutableScheme =
-                (IItemSchemeMutableObject<IItemMutableObject>)this.MutableInstance;
+                (IItemSchemeMutableObject<IItemMutableObject>)MutableInstance;
 
             ICollection<string> removeSet = null;
             if (isKeepSet)
             {
                 ISet<string> itemsInScheme = new HashSet<string>();
-                foreach (TItem item in this.Items)
+                foreach (TItem item in Items)
                 {
                     itemsInScheme.Add(item.Id);
                 }
@@ -361,17 +361,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return false;
             }
             bool returnVal = true;
-            if (!this.Equivalent(itemSchemeObject.Items, this.Items, includeFinalProperties,name,diff))
+            if (!Equivalent(itemSchemeObject.Items, Items, includeFinalProperties,name,diff))
             {
                 returnVal = false;
             }
 
-            if (!this.Equivalent(this._isPartial,itemSchemeObject.Partial,"IsPartial",diff))
+            if (!Equivalent(_isPartial,itemSchemeObject.Partial,"IsPartial",diff))
             {
                 returnVal = false;
             }
 
-            return this.DeepEqualsMaintainable(itemSchemeObject, includeFinalProperties,diff) && returnVal;
+            return DeepEqualsMaintainable(itemSchemeObject, includeFinalProperties,diff) && returnVal;
         }
 
         /// <summary>
@@ -382,13 +382,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </param>
         protected void AddInternalItem(TItem item)
         {
-            this._items.Add(item);
+            _items.Add(item);
         }
 
         /// <summary>
         /// Get direct access to the internal item list
         /// </summary>
-        protected IList<TItem> InternalItems => this._items;
+        protected IList<TItem> InternalItems => _items;
 
         /// <summary>
         ///     Get composites internal.
@@ -397,7 +397,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this._items, composites);
+            AddToCompositeSet(_items, composites);
             return composites;
         }
     }

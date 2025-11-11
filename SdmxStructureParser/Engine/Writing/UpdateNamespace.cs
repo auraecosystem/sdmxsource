@@ -57,9 +57,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             }
             
             //We traverse the root in order to find all namespaces used
-            this.ExtractNamespaces(root);
+            ExtractNamespaces(root);
             //We add the namespaces used as attributes to the root node.
-            foreach (var ns in this._namespaces)
+            foreach (var ns in _namespaces)
             {
                 var prefix = ns.NamespaceName.Split('/').Last();
                 if (root.Attributes().All(x => x.Value != ns.NamespaceName))
@@ -73,10 +73,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         {
             if (!string.IsNullOrWhiteSpace(e.Name.NamespaceName))
             {
-                if (!this._namespaces.Contains(e.Name.NamespaceName))
+                if (!_namespaces.Contains(e.Name.NamespaceName))
                 {
                     XNamespace xmlNamespace = e.Name.NamespaceName;
-                    this._namespaces.Add(xmlNamespace);
+                    _namespaces.Add(xmlNamespace);
                 }
             }
             foreach (var node in e.Nodes())
@@ -84,7 +84,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 var element = node as XElement;
                 if (element != null)
                 {
-                    this.ExtractNamespaces(element);
+                    ExtractNamespaces(element);
                 }
             }
         }

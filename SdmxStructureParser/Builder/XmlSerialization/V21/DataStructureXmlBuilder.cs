@@ -101,7 +101,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         {
             var builtObj = new DataStructureType();
             var normalizedDataStructure = AddDefaultTimeDimensionTextFormat(NormalizeForSdmxV21(buildFrom));
-            this.AssembleMaintainable(builtObj, normalizedDataStructure);
+            AssembleMaintainable(builtObj, normalizedDataStructure);
 
             DataStructureComponents components = null;
 
@@ -112,7 +112,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 builtObj.DataStructureComponents = components;
                 var dimensionList = new DimensionList();
                 components.DimensionList = dimensionList;
-                this.ProcessDimensionList(dimensionList.Content, normalizedDataStructure.DimensionList);
+                ProcessDimensionList(dimensionList.Content, normalizedDataStructure.DimensionList);
             }
 
             if (ObjectUtil.ValidCollection(normalizedDataStructure.Groups))
@@ -128,7 +128,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 {
                     var item = new Group();
                     components.Group.Add(item);
-                    this._groupXmlAssembler.Assemble(item.Content, currentGroup);
+                    _groupXmlAssembler.Assemble(item.Content, currentGroup);
                 }
             }
 
@@ -143,7 +143,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 var contents = new AttributeListType();
                 components.AttributeList = new AttributeList(contents);
 
-                this.ProcessAttributeList(contents, normalizedDataStructure.AttributeList);
+                ProcessAttributeList(contents, normalizedDataStructure.AttributeList);
             }
 
             if (normalizedDataStructure.PrimaryMeasure != null)
@@ -156,7 +156,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 
                 var content = new MeasureListType();
                 components.MeasureList = new MeasureList(content);
-                this.ProcessMeasureList(content, normalizedDataStructure.MeasureList);
+                ProcessMeasureList(content, normalizedDataStructure.MeasureList);
             }
 
             return builtObj;
@@ -252,7 +252,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         /// </param>
         private void ProcessAttributeList(AttributeListType attributeListType, IAttributeList attributeList)
         {
-            this.AssembleIdentifiable(attributeListType, attributeList);
+            AssembleIdentifiable(attributeListType, attributeList);
             if (attributeList.Attributes != null)
             {
                 /* foreach */
@@ -260,7 +260,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 {
                     var content = new AttributeType();
                     attributeListType.Attribute.Add(new Attribute(content));
-                    this._attributeXmlAssembler.Assemble(content, currentAttribute);
+                    _attributeXmlAssembler.Assemble(content, currentAttribute);
                 }
             }
         }
@@ -276,7 +276,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         /// </param>
         private void ProcessDimensionList(DimensionListType dimensionListType, IDimensionList dimensionList)
         {
-            this.AssembleIdentifiable(dimensionListType, dimensionList);
+            AssembleIdentifiable(dimensionListType, dimensionList);
             if (dimensionList.Dimensions != null)
             {
                 /* foreach */
@@ -286,19 +286,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                     {
                         var content = new MeasureDimensionType();
                         dimensionListType.MeasureDimension.Add(new MeasureDimension(content));
-                        this._measureDimensionXmlAssembler.Assemble(content, currentDimension);
+                        _measureDimensionXmlAssembler.Assemble(content, currentDimension);
                     }
                     else if (currentDimension.TimeDimension)
                     {
                         var content = new TimeDimensionType();
                         dimensionListType.TimeDimension.Add(new TimeDimension(content));
-                        this._timeDimensionXmlAssembler.Assemble(content, currentDimension);
+                        _timeDimensionXmlAssembler.Assemble(content, currentDimension);
                     }
                     else
                     {
                         var content = new DimensionType();
                         dimensionListType.Dimension.Add(new Dimension(content));
-                        this._dimensionXmlAssembler.Assemble(content, currentDimension);
+                        _dimensionXmlAssembler.Assemble(content, currentDimension);
                     }
                 }
             }
@@ -315,12 +315,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         /// </param>
         private void ProcessMeasureList(MeasureListType measureListType, IMeasureList measureList)
         {
-            this.AssembleIdentifiable(measureListType, measureList);
+            AssembleIdentifiable(measureListType, measureList);
             if (measureList.PrimaryMeasure != null)
             {
                 var content = new PrimaryMeasureType();
                 measureListType.Component.Add(new PrimaryMeasure(content));
-                this._primaryMeasureXmlAssembler.Assemble(content, measureList.PrimaryMeasure);
+                _primaryMeasureXmlAssembler.Assemble(content, measureList.PrimaryMeasure);
             }
         }
     }

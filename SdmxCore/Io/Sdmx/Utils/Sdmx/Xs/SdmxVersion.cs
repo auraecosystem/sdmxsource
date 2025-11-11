@@ -70,11 +70,11 @@ namespace Io.Sdmx.Utils.Sdmx.Xs
 
         private SdmxVersion(string version)
         {
-            this._version = version;
+            _version = version;
             string[] splitSuffix = version.Split("-".ToCharArray(), 2);
             if (splitSuffix.Length > 1)
             {
-                this._suffix = splitSuffix[1];
+                _suffix = splitSuffix[1];
             }
             string[] versionParts = splitSuffix[0].Split('.');
             if (versionParts.Length > 3)
@@ -101,22 +101,22 @@ namespace Io.Sdmx.Utils.Sdmx.Xs
 
         public int CompareTo(ISdmxVersion that)
         {
-            int i = this._major - that.Major;
+            int i = _major - that.Major;
             if (i == 0)
             {
-                i = this._minor - that.Minor;
+                i = _minor - that.Minor;
             }
             if (i == 0)
             {
-                i = this._patch - that.Patch;
+                i = _patch - that.Patch;
             }
             if (i == 0)
             {
-                if (this._suffix != null)
+                if (_suffix != null)
                 {
                     if (that.Suffix != null)
                     {
-                        return this._suffix.CompareTo(that.Suffix);
+                        return _suffix.CompareTo(that.Suffix);
                     }
                     return -1;
                 }
@@ -130,7 +130,7 @@ namespace Io.Sdmx.Utils.Sdmx.Xs
 
         public bool IsLater(ISdmxVersion that)
         {
-            return this.CompareTo(that) > 0;
+            return CompareTo(that) > 0;
         }
 
         public bool IsStable()
@@ -170,7 +170,7 @@ namespace Io.Sdmx.Utils.Sdmx.Xs
             if (obj is SdmxVersion)
             {
                 SdmxVersion that = (SdmxVersion)obj;
-                return this._version.Equals(that._version);
+                return _version.Equals(that._version);
             }
             return false;
         }

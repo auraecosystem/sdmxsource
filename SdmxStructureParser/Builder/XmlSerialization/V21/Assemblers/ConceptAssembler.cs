@@ -50,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         public virtual void Assemble(ConceptType assembleInto, IConceptObject assembleFrom)
         {
             // Populate it from inherited super
-            this.AssembleNameable(assembleInto, assembleFrom);
+            AssembleNameable(assembleInto, assembleFrom);
 
             string parentConcept = assembleFrom.ParentConcept;
             if (!string.IsNullOrWhiteSpace(parentConcept))

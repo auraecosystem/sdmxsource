@@ -47,10 +47,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             }
 
             // TODO AgencyId should be full agency
-            this.BuiltFrom = maintainable;
-            this.AgencyId = maintainable.AgencyId;
-            this.Version = maintainable.Version;
-            this.Final = maintainable.IsFinal != null && maintainable.IsFinal.IsTrue;
+            BuiltFrom = maintainable;
+            AgencyId = maintainable.AgencyId;
+            Version = maintainable.Version;
+            Final = maintainable.IsFinal != null && maintainable.IsFinal.IsTrue;
         }
 
         /// <summary>

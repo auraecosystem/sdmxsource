@@ -110,19 +110,19 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             {
                 foreach (IMaintainableSuperObject currentMaintainable in maintainables)
                 {
-                    this._categorySchemes.AddIfOfType(currentMaintainable);
-                    this._codelists.AddIfOfType(currentMaintainable);
-                    this._conceptSchemes.AddIfOfType(currentMaintainable);
-                    this._dataflows.AddIfOfType(currentMaintainable);
-                    this._hcls.AddIfOfType(currentMaintainable);
-                    this._dataStructures.AddIfOfType(currentMaintainable);
+                    _categorySchemes.AddIfOfType(currentMaintainable);
+                    _codelists.AddIfOfType(currentMaintainable);
+                    _conceptSchemes.AddIfOfType(currentMaintainable);
+                    _dataflows.AddIfOfType(currentMaintainable);
+                    _hcls.AddIfOfType(currentMaintainable);
+                    _dataStructures.AddIfOfType(currentMaintainable);
                     if (currentMaintainable.BuiltFrom.StructureType == SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ProvisionAgreement))
                     {
-                        this._provisionAgreement.AddIfOfType(currentMaintainable);
+                        _provisionAgreement.AddIfOfType(currentMaintainable);
                     }
 
-                    this._processes.AddIfOfType(currentMaintainable);
-                    this._registrations.AddIfOfType(currentMaintainable);
+                    _processes.AddIfOfType(currentMaintainable);
+                    _registrations.AddIfOfType(currentMaintainable);
                 }
             }
         }
@@ -139,15 +139,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             {
                 foreach (ISuperObjects currentObjectBase in superObjects)
                 {
-                    this._categorySchemes.UnionWith(currentObjectBase.CategorySchemes);
-                    this._codelists.UnionWith(currentObjectBase.Codelists);
-                    this._conceptSchemes.UnionWith(currentObjectBase.ConceptSchemes);
-                    this._dataflows.UnionWith(currentObjectBase.Dataflows);
-                    this._hcls.UnionWith(currentObjectBase.HierarchicalCodelists);
-                    this._dataStructures.UnionWith(currentObjectBase.DataStructures);
-                    this._provisionAgreement.UnionWith(currentObjectBase.Provisions);
-                    this._processes.UnionWith(currentObjectBase.Processes);
-                    this._registrations.UnionWith(currentObjectBase.Registartions);
+                    _categorySchemes.UnionWith(currentObjectBase.CategorySchemes);
+                    _codelists.UnionWith(currentObjectBase.Codelists);
+                    _conceptSchemes.UnionWith(currentObjectBase.ConceptSchemes);
+                    _dataflows.UnionWith(currentObjectBase.Dataflows);
+                    _hcls.UnionWith(currentObjectBase.HierarchicalCodelists);
+                    _dataStructures.UnionWith(currentObjectBase.DataStructures);
+                    _provisionAgreement.UnionWith(currentObjectBase.Provisions);
+                    _processes.UnionWith(currentObjectBase.Processes);
+                    _registrations.UnionWith(currentObjectBase.Registartions);
                 }
             }
         }
@@ -163,15 +163,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             {
                 ISet<IMaintainableSuperObject> returnSet = new HashSet<IMaintainableSuperObject>();
 
-                returnSet.UnionWith(this._categorySchemes);
-                returnSet.UnionWith(this._codelists);
-                returnSet.UnionWith(this._conceptSchemes);
-                returnSet.UnionWith(this._dataflows);
-                returnSet.UnionWith(this._hcls);
-                returnSet.UnionWith(this._dataStructures);
-                returnSet.UnionWith(this._provisionAgreement);
-                returnSet.UnionWith(this._processes);
-                returnSet.UnionWith(this._registrations);
+                returnSet.UnionWith(_categorySchemes);
+                returnSet.UnionWith(_codelists);
+                returnSet.UnionWith(_conceptSchemes);
+                returnSet.UnionWith(_dataflows);
+                returnSet.UnionWith(_hcls);
+                returnSet.UnionWith(_dataStructures);
+                returnSet.UnionWith(_provisionAgreement);
+                returnSet.UnionWith(_processes);
+                returnSet.UnionWith(_registrations);
 
                 return returnSet;
             }
@@ -186,7 +186,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return new HashSet<ICategorySchemeSuperObject>(this._categorySchemes);
+                return new HashSet<ICategorySchemeSuperObject>(_categorySchemes);
             }
         }
 
@@ -199,7 +199,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return new HashSet<ICodelistSuperObject>(this._codelists);
+                return new HashSet<ICodelistSuperObject>(_codelists);
             }
         }
 
@@ -212,7 +212,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return new HashSet<IConceptSchemeSuperObject>(this._conceptSchemes);
+                return new HashSet<IConceptSchemeSuperObject>(_conceptSchemes);
             }
         }
 
@@ -225,7 +225,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return new HashSet<IDataflowSuperObject>(this._dataflows);
+                return new HashSet<IDataflowSuperObject>(_dataflows);
             }
         }
 
@@ -238,7 +238,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return new HashSet<IDataStructureSuperObject>(this._dataStructures);
+                return new HashSet<IDataStructureSuperObject>(_dataStructures);
             }
         }
 
@@ -251,7 +251,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return new HashSet<IHierarchicalCodelistSuperObject>(this._hcls);
+                return new HashSet<IHierarchicalCodelistSuperObject>(_hcls);
             }
         }
 
@@ -264,7 +264,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return new HashSet<IProcessSuperObject>(this._processes);
+                return new HashSet<IProcessSuperObject>(_processes);
             }
         }
 
@@ -277,7 +277,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return new HashSet<IProvisionAgreementSuperObject>(this._provisionAgreement);
+                return new HashSet<IProvisionAgreementSuperObject>(_provisionAgreement);
             }
         }
 
@@ -290,7 +290,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return new HashSet<IRegistrationSuperObject>(this._registrations);
+                return new HashSet<IRegistrationSuperObject>(_registrations);
             }
         }
 
@@ -302,8 +302,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (categorySchemeObject != null)
             {
-                this._categorySchemes.Remove(categorySchemeObject);
-                this._categorySchemes.Add(categorySchemeObject);
+                _categorySchemes.Remove(categorySchemeObject);
+                _categorySchemes.Add(categorySchemeObject);
             }
         }
 
@@ -315,8 +315,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (codelistObject != null)
             {
-                this._codelists.Remove(codelistObject);
-                this._codelists.Add(codelistObject);
+                _codelists.Remove(codelistObject);
+                _codelists.Add(codelistObject);
             }
         }
 
@@ -328,8 +328,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (conceptSchemeObject != null)
             {
-                this._conceptSchemes.Remove(conceptSchemeObject);
-                this._conceptSchemes.Add(conceptSchemeObject);
+                _conceptSchemes.Remove(conceptSchemeObject);
+                _conceptSchemes.Add(conceptSchemeObject);
             }
         }
 
@@ -341,8 +341,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (dataflowObject != null)
             {
-                this._dataflows.Remove(dataflowObject);
-                this._dataflows.Add(dataflowObject);
+                _dataflows.Remove(dataflowObject);
+                _dataflows.Add(dataflowObject);
             }
         }
 
@@ -354,8 +354,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (dataStructureObject != null)
             {
-                this._dataStructures.Remove(dataStructureObject);
-                this._dataStructures.Add(dataStructureObject);
+                _dataStructures.Remove(dataStructureObject);
+                _dataStructures.Add(dataStructureObject);
             }
         }
 
@@ -367,8 +367,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (hierarchicalCodelistObject != null)
             {
-                this._hcls.Remove(hierarchicalCodelistObject);
-                this._hcls.Add(hierarchicalCodelistObject);
+                _hcls.Remove(hierarchicalCodelistObject);
+                _hcls.Add(hierarchicalCodelistObject);
             }
         }
 
@@ -389,39 +389,39 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             switch (maintainableObject.BuiltFrom.StructureType.EnumType)
             {
                 case SdmxStructureEnumType.CategoryScheme:
-                    this.AddCategoryScheme((ICategorySchemeSuperObject)maintainableObject);
+                    AddCategoryScheme((ICategorySchemeSuperObject)maintainableObject);
                     break;
 
                 case SdmxStructureEnumType.CodeList:
-                    this.AddCodelist((ICodelistSuperObject)maintainableObject);
+                    AddCodelist((ICodelistSuperObject)maintainableObject);
                     break;
 
                 case SdmxStructureEnumType.ConceptScheme:
-                    this.AddConceptScheme((IConceptSchemeSuperObject)maintainableObject);
+                    AddConceptScheme((IConceptSchemeSuperObject)maintainableObject);
                     break;
 
                 case SdmxStructureEnumType.Dataflow:
-                    this.AddDataflow((IDataflowSuperObject)maintainableObject);
+                    AddDataflow((IDataflowSuperObject)maintainableObject);
                     break;
 
                 case SdmxStructureEnumType.HierarchicalCodelist:
-                    this.AddHierarchicalCodelist((IHierarchicalCodelistSuperObject)maintainableObject);
+                    AddHierarchicalCodelist((IHierarchicalCodelistSuperObject)maintainableObject);
                     break;
 
                 case SdmxStructureEnumType.Dsd:
-                    this.AddDataStructure((IDataStructureSuperObject)maintainableObject);
+                    AddDataStructure((IDataStructureSuperObject)maintainableObject);
                     break;
 
                 case SdmxStructureEnumType.Process:
-                    this.AddProcess((IProcessSuperObject)maintainableObject);
+                    AddProcess((IProcessSuperObject)maintainableObject);
                     break;
 
                 case SdmxStructureEnumType.ProvisionAgreement:
-                    this.AddProvision((IProvisionAgreementSuperObject)maintainableObject);
+                    AddProvision((IProvisionAgreementSuperObject)maintainableObject);
                     break;
 
                 case SdmxStructureEnumType.Registration:
-                    this.AddRegistration((IRegistrationSuperObject)maintainableObject);
+                    AddRegistration((IRegistrationSuperObject)maintainableObject);
                     break;
 
                 default:
@@ -439,8 +439,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (processObject != null)
             {
-                this._processes.Remove(processObject);
-                this._processes.Add(processObject);
+                _processes.Remove(processObject);
+                _processes.Add(processObject);
             }
         }
 
@@ -452,8 +452,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (provisionAgreementObject != null)
             {
-                this._provisionAgreement.Remove(provisionAgreementObject);
-                this._provisionAgreement.Add(provisionAgreementObject);
+                _provisionAgreement.Remove(provisionAgreementObject);
+                _provisionAgreement.Add(provisionAgreementObject);
             }
         }
 
@@ -465,8 +465,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (registrationObject != null)
             {
-                this._registrations.Remove(registrationObject);
-                this._registrations.Add(registrationObject);
+                _registrations.Remove(registrationObject);
+                _registrations.Add(registrationObject);
             }
         }
 
@@ -484,7 +484,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
 
             foreach (IMaintainableSuperObject currentObjectBase in superObjects.AllMaintainables)
             {
-                this.AddMaintainable(currentObjectBase);
+                AddMaintainable(currentObjectBase);
             }
         }
 
@@ -494,7 +494,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <param name="categorySchemeObject">CategoryScheme Object </param>
         public void RemoveCategoryScheme(ICategorySchemeSuperObject categorySchemeObject)
         {
-            this._categorySchemes.Remove(categorySchemeObject);
+            _categorySchemes.Remove(categorySchemeObject);
         }
 
         /// <summary>
@@ -503,7 +503,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <param name="codelistObject">codelist Object </param>
         public void RemoveCodelist(ICodelistSuperObject codelistObject)
         {
-            this._codelists.Remove(codelistObject);
+            _codelists.Remove(codelistObject);
         }
 
         /// <summary>
@@ -512,7 +512,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <param name="conceptSchemeObject">ConceptScheme Object </param>
         public void RemoveConceptScheme(IConceptSchemeSuperObject conceptSchemeObject)
         {
-            this._conceptSchemes.Remove(conceptSchemeObject);
+            _conceptSchemes.Remove(conceptSchemeObject);
         }
 
         /// <summary>
@@ -521,7 +521,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <param name="dataflowObject"> Dataflow Object </param>
         public void RemoveDataflow(IDataflowSuperObject dataflowObject)
         {
-            this._dataflows.Remove(dataflowObject);
+            _dataflows.Remove(dataflowObject);
         }
 
         /// <summary>
@@ -530,7 +530,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <param name="dataStructureObject">DataStructure Object </param>
         public void RemoveDataStructure(IDataStructureSuperObject dataStructureObject)
         {
-            this._dataStructures.Remove(dataStructureObject);
+            _dataStructures.Remove(dataStructureObject);
         }
 
         /// <summary>
@@ -539,7 +539,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <param name="hierarchicalCodelistObject">HierarchicalCodelist Object </param>
         public void RemoveHierarchicalCodelist(IHierarchicalCodelistSuperObject hierarchicalCodelistObject)
         {
-            this._hcls.Remove(hierarchicalCodelistObject);
+            _hcls.Remove(hierarchicalCodelistObject);
         }
 
         /// <summary>
@@ -548,7 +548,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <param name="processObject">Process Object </param>
         public void RemoveProcess(IProcessSuperObject processObject)
         {
-            this._processes.Remove(processObject);
+            _processes.Remove(processObject);
         }
 
         /// <summary>
@@ -557,7 +557,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <param name="provisionAgreementObject">ProvisionAgreement Object </param>
         public void RemoveProvision(IProvisionAgreementSuperObject provisionAgreementObject)
         {
-            this._provisionAgreement.Remove(provisionAgreementObject);
+            _provisionAgreement.Remove(provisionAgreementObject);
         }
 
         /// <summary>
@@ -566,7 +566,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <param name="registrationObject">Registration Object </param>
         public void RemoveRegistration(IRegistrationSuperObject registrationObject)
         {
-            this._registrations.Remove(registrationObject);
+            _registrations.Remove(registrationObject);
         }
     }
 }

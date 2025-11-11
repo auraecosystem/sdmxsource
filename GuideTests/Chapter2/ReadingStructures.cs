@@ -44,16 +44,16 @@ namespace GuideTests.Chapter2
 
         public ReadingStructures()
         {
-            this._structureParsingManager = new StructureParsingManager();
-            this._dataLocationFactory = new ReadableDataLocationFactory();
+            _structureParsingManager = new StructureParsingManager();
+            _dataLocationFactory = new ReadableDataLocationFactory();
         }
 
         public void ReadStructures(FileInfo structureFile)
         {
             IStructureWorkspace workspace;
-            using (IReadableDataLocation rdl = this._dataLocationFactory.GetReadableDataLocation(structureFile))
+            using (IReadableDataLocation rdl = _dataLocationFactory.GetReadableDataLocation(structureFile))
             {
-                workspace = this._structureParsingManager.ParseStructures(rdl);
+                workspace = _structureParsingManager.ParseStructures(rdl);
             }
 
             ISdmxObjects sdmxObjects = workspace.GetStructureObjects(false);
@@ -70,7 +70,7 @@ namespace GuideTests.Chapter2
         public void ReadStructures(Stream stream)
         {
             IStructureWorkspace workspace;
-            using (IReadableDataLocation rdl = this._dataLocationFactory.GetReadableDataLocation(stream))
+            using (IReadableDataLocation rdl = _dataLocationFactory.GetReadableDataLocation(stream))
             {
                 // ...
             }

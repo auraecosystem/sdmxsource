@@ -48,7 +48,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         {
             get
             {
-                return this.GetTypedKey<MetadataKeyType>();
+                return GetTypedKey<MetadataKeyType>();
             }
         }
     }

@@ -64,14 +64,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         public DimensionListCore(IDimensionListMutableObject itemMutableObject, IDataStructureObject parent)
             : base(itemMutableObject, parent)
         {
-            this._dimensions = new List<IDimension>();
+            _dimensions = new List<IDimension>();
             if (itemMutableObject.Dimensions != null)
             {
                 int pos = 1;
 
                 foreach (IDimensionMutableObject currentDimension in itemMutableObject.Dimensions)
                 {
-                    this._dimensions.Add(new DimensionCore(currentDimension, pos, this));
+                    _dimensions.Add(new DimensionCore(currentDimension, pos, this));
                     pos++;
                 }
             }
@@ -96,13 +96,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         public DimensionListCore(DimensionListType dimensionList, IMaintainableObject parent)
             : base(dimensionList, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DimensionDescriptor), parent)
         {
-            this._dimensions = new List<IDimension>();
+            _dimensions = new List<IDimension>();
             int pos = 1;
             if (dimensionList.Dimension != null)
             {
                 foreach (Dimension dimension in dimensionList.Dimension)
                 {
-                    this._dimensions.Add(new DimensionCore(dimension.Content, this, pos));
+                    _dimensions.Add(new DimensionCore(dimension.Content, this, pos));
                     pos++;
                 }
             }
@@ -114,7 +114,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     throw new SdmxSemmanticException("Can not have more then one measure dimension");
                 }
 
-                this._dimensions.Add(new DimensionCore(dimensionList.MeasureDimension[0].Content, this, pos));
+                _dimensions.Add(new DimensionCore(dimensionList.MeasureDimension[0].Content, this, pos));
                 pos++;
             }
 
@@ -125,10 +125,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     throw new SdmxSemmanticException("Can not have more then one time dimension");
                 }
 
-                this._dimensions.Add(new DimensionCore(dimensionList.TimeDimension[0].Content, this, pos));
+                _dimensions.Add(new DimensionCore(dimensionList.TimeDimension[0].Content, this, pos));
             }
 
-            this.ValidateDimensionList();
+            ValidateDimensionList();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -182,7 +182,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 throw new ArgumentNullException("keyFamily");
             }
 
-            this._dimensions = new List<IDimension>();
+            _dimensions = new List<IDimension>();
             int pos = 1;
             ComponentsType components = keyFamily.Components;
             try
@@ -191,26 +191,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 {
                     foreach (DimensionType currentDimension in components.Dimension)
                     {
-                        this._dimensions.Add(new DimensionCore(currentDimension, this, pos, conceptRoleBuilder));
+                        _dimensions.Add(new DimensionCore(currentDimension, this, pos, conceptRoleBuilder));
                         pos++;
                     }
 
                     if (components.TimeDimension != null)
                     {
-                        this._dimensions.Add(new DimensionCore(components.TimeDimension, this, pos));
+                        _dimensions.Add(new DimensionCore(components.TimeDimension, this, pos));
                     }
                 }
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
 
-            this.ValidateDimensionList();
+            ValidateDimensionList();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -240,7 +240,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 throw new ArgumentNullException("keyFamily");
             }
 
-            this._dimensions = new List<IDimension>();
+            _dimensions = new List<IDimension>();
             Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.ComponentsType components = keyFamily.Components;
             int pos = 1;
             if (components != null)
@@ -248,17 +248,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.DimensionType currentDimension in
                     components.Dimension)
                 {
-                    this._dimensions.Add(new DimensionCore(currentDimension, this, pos));
+                    _dimensions.Add(new DimensionCore(currentDimension, this, pos));
                     pos++;
                 }
 
                 if (components.TimeDimension != null)
                 {
-                    this._dimensions.Add(new DimensionCore(components.TimeDimension, this, pos));
+                    _dimensions.Add(new DimensionCore(components.TimeDimension, this, pos));
                 }
             }
 
-            this.ValidateDimensionList();
+            ValidateDimensionList();
         }
 
         /// <summary>
@@ -268,7 +268,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                return new List<IDimension>(this._dimensions);
+                return new List<IDimension>(_dimensions);
             }
         }
 
@@ -305,15 +305,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var that = (IDimensionList)sdmxObject;
-                if (!this.Equivalent(this.Dimensions, that.Dimensions, includeFinalProperties))
+                if (!Equivalent(Dimensions, that.Dimensions, includeFinalProperties))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsIdentifiable(that, includeFinalProperties);
+                return DeepEqualsIdentifiable(that, includeFinalProperties);
             }
 
             return false;
@@ -328,7 +328,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this._dimensions, composites);
+            AddToCompositeSet(_dimensions, composites);
             return composites;
         }
 
@@ -343,7 +343,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
             ////((List<IDimension>)this._dimensions).Sort(); SDMXCONV-125 sorting changes the original position of Dimensions which is very important
 
-            foreach (IDimension dimension in this._dimensions)
+            foreach (IDimension dimension in _dimensions)
             {
                 if (idList.Contains(dimension.Id))
                 {

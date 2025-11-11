@@ -52,7 +52,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         protected AnnotableMutableCore(SdmxStructureType structureType)
             : base(structureType)
         {
-            this._annotations = new List<IAnnotationMutableObject>();
+            _annotations = new List<IAnnotationMutableObject>();
         }
 
         /// <summary>
@@ -70,12 +70,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                 throw new ArgumentNullException("objTarget");
             }
 
-            this._annotations = new List<IAnnotationMutableObject>();
+            _annotations = new List<IAnnotationMutableObject>();
             if (objTarget.Annotations != null)
             {
                 foreach (IAnnotation annotation in objTarget.Annotations)
                 {
-                    this._annotations.Add(new AnnotationMutableCore(annotation));
+                    _annotations.Add(new AnnotationMutableCore(annotation));
                 }
             }
         }
@@ -87,7 +87,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._annotations;
+                return _annotations;
             }
         }
 
@@ -101,10 +101,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             if (annotation == null)
             {
-                this._annotations = new List<IAnnotationMutableObject>();
+                _annotations = new List<IAnnotationMutableObject>();
             }
 
-            this._annotations.Add(annotation);
+            _annotations.Add(annotation);
         }
 
         /// <summary>
@@ -123,7 +123,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             mutable.Type = type;
 
             mutable.Uri = !string.IsNullOrEmpty(url) ? new Uri(url) : null;
-            this.AddAnnotation(mutable);
+            AddAnnotation(mutable);
             return mutable;
         }
 
@@ -148,7 +148,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                 reader.MoveNextElement();
                 while (reader.CurrentElement.Equals("Annotation"))
                 {
-                    this.AddAnnotation(new AnnotationMutableCore(reader));
+                    AddAnnotation(new AnnotationMutableCore(reader));
                 }
             }
 
@@ -163,7 +163,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         public ISet<IAnnotationMutableObject> GetAnnotationsByType(string type)
         {
             ISet<IAnnotationMutableObject> returnSet = new HashSet<IAnnotationMutableObject>();
-            foreach (IAnnotationMutableObject currentAnnotation in this._annotations)
+            foreach (IAnnotationMutableObject currentAnnotation in _annotations)
             {
                 if (currentAnnotation.Type != null && currentAnnotation.Type.Equals(type))
                 {

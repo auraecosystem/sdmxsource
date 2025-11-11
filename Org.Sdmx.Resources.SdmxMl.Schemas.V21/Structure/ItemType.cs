@@ -50,7 +50,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// <returns>The parent item of this item; otherwise null.</returns>
         public T GetTypedParent<T>() where T : LocalItemReferenceType
         {
-            XElement x = this.GetElement(_parentName);
+            XElement x = GetElement(_parentName);
             return XTypedServices.ToXTypedElement<T>(x, LinqToXsdTypeManager.Instance);
         }
 
@@ -61,7 +61,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// <param name="value">The value.</param>
         public void SetTypedParent<T>(T value) where T : LocalItemReferenceType
         {
-            this.SetElement(_parentName, value);
+            SetElement(_parentName, value);
         }
     }
 }

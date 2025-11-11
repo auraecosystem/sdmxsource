@@ -40,14 +40,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
         private readonly IDataQueryWriterFactory [] _writerFactories;
         public DataQueryWriterManager(params IDataQueryWriterFactory[] writerFactories)
         {
-            this._writerFactories = ObjectUtil.ValidArray(writerFactories)
+            _writerFactories = ObjectUtil.ValidArray(writerFactories)
                                              ? writerFactories
                                              : new IDataQueryWriterFactory[] { new RestDataQueryWriterFactoryV2() };
         }
 
         public void WriteDataQuery<T>(ICommonDataQuery dataQuery, IDataQueryWithWriterFormat<T> dataQueryWithWriterFormat)
         {
-            foreach (var writerFactory in this._writerFactories)
+            foreach (var writerFactory in _writerFactories)
             {
                 var dataQueryWriter = writerFactory.GetDataQueryWriter(dataQueryWithWriterFormat);
                 if (dataQueryWriter != null)

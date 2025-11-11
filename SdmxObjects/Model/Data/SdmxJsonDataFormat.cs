@@ -61,9 +61,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// </param>
         public SdmxJsonDataFormat(ISdmxSuperObjectRetrievalManager sdmxSuperObjectRetrievalManager,  DataType dataType,  ITranslator translator, ISdmxObjectRetrievalManager objectRetrievalManager=null) : base(dataType)
         {
-            this.SdmxSuperObjectRetrievalManager = sdmxSuperObjectRetrievalManager  ?? throw new ArgumentNullException(nameof(sdmxSuperObjectRetrievalManager));;
-            this._translator = translator ?? throw new ArgumentNullException(nameof(objectRetrievalManager));
-            this.SdmxObjectRetrievalManager = objectRetrievalManager;
+            SdmxSuperObjectRetrievalManager = sdmxSuperObjectRetrievalManager  ?? throw new ArgumentNullException(nameof(sdmxSuperObjectRetrievalManager));;
+            _translator = translator ?? throw new ArgumentNullException(nameof(objectRetrievalManager));
+            SdmxObjectRetrievalManager = objectRetrievalManager;
         }
 
         public ISdmxSuperObjectRetrievalManager SdmxSuperObjectRetrievalManager { get; }
@@ -80,7 +80,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         {
             get
             {
-                return this._translator;
+                return _translator;
             }
         }
     }

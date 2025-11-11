@@ -247,9 +247,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private TimeFormat(TimeFormatEnumType enumType, string frequencyCode, string readableCode, string isoDuration)
             : base(enumType)
         {
-            this._frequencyCode = frequencyCode;
-            this._readableCode = readableCode;
-            this._isoDuration = isoDuration;
+            _frequencyCode = frequencyCode;
+            _readableCode = readableCode;
+            _isoDuration = isoDuration;
         }
 
         /// <summary>
@@ -430,7 +430,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._frequencyCode;
+                return _frequencyCode;
             }
         }
 
@@ -441,7 +441,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._readableCode;
+                return _readableCode;
             }
         }
 
@@ -452,7 +452,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._isoDuration;
+                return _isoDuration;
             }
         }
 

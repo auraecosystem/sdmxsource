@@ -52,7 +52,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
                 throw new SdmxSemmanticException("Super Bean missing the required SDMXBean that it is built from");
             }
 
-            this._builtFrom = builtFrom;
+            _builtFrom = builtFrom;
         }
 
         /// <summary>
@@ -62,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         {
             get
             {
-                return this._builtFrom;
+                return _builtFrom;
             }
         }
 

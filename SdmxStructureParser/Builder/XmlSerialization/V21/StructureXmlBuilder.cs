@@ -173,7 +173,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             StructureHeaderType headerType;
             if (buildFrom.Header != null)
             {
-                headerType = this._structureHeaderXmlBuilder.Build(buildFrom.Header);
+                headerType = _structureHeaderXmlBuilder.Build(buildFrom.Header);
                 structureType.Header = headerType;
             }
             else
@@ -187,7 +187,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             var structures = new StructuresType();
             structureType.Structures = structures;
 
-            this.PopulateStructureType(buildFrom, structures);
+            PopulateStructureType(buildFrom, structures);
             return doc;
         }
 
@@ -213,49 +213,49 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 throw new ArgumentNullException("structures");
             }
 
-            this.PopulateOrganisationTypes(buildFrom, structures);
+            PopulateOrganisationTypes(buildFrom, structures);
 
             // CONSTRAINTS
-            this.PopulateConstraints(buildFrom, structures);
+            PopulateConstraints(buildFrom, structures);
 
             // DATAFLOWS
-            this.PopulateDataflows(buildFrom, structures);
+            PopulateDataflows(buildFrom, structures);
 
             // METADATAFLOWS
-            this.PopulateMetaDataflows(buildFrom, structures);
+            PopulateMetaDataflows(buildFrom, structures);
 
             // CATEGORY SCHEMES
-            this.PopulateCategorySchemes(buildFrom, structures);
+            PopulateCategorySchemes(buildFrom, structures);
 
             // CATEGORISATIONS
-            this.PopulateCategorisations(buildFrom, structures);
+            PopulateCategorisations(buildFrom, structures);
 
             // CODELISTS
-            this.PopulateCodelists(buildFrom, structures);
+            PopulateCodelists(buildFrom, structures);
 
             // HIERARCHICAL CODELISTS
-            this.PopulateHcl(buildFrom, structures);
+            PopulateHcl(buildFrom, structures);
 
             // CONCEPTS
-            this.PopulateConceptSchemes(buildFrom, structures);
+            PopulateConceptSchemes(buildFrom, structures);
 
             // METADATA STRUCTURE
-            this.PopulateMetadataStructures(buildFrom, structures);
+            PopulateMetadataStructures(buildFrom, structures);
 
             // DATA STRUCTURE
-            this.PopulateDataStructures(buildFrom, structures);
+            PopulateDataStructures(buildFrom, structures);
 
             // STRUCTURE SETS
-            this.PopulateStructureSets(buildFrom, structures);
+            PopulateStructureSets(buildFrom, structures);
 
             // REPORTING TAXONOMIES
-            this.PopulateReportingTaxonomies(buildFrom, structures);
+            PopulateReportingTaxonomies(buildFrom, structures);
 
             // PROCESSES
-            this.PopulateProcesses(buildFrom, structures);
+            PopulateProcesses(buildFrom, structures);
 
             // PROVISION AGREEMENTS
-            this.PopulateProvisionAgreements(buildFrom, structures);
+            PopulateProvisionAgreements(buildFrom, structures);
         }
 
         /// <summary>
@@ -288,7 +288,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 
                 foreach (ICategorisationObject categorisationBean in buildFrom.Categorisations)
                 {
-                    categorisations.Categorisation.Add(this._categorisationXmlBuilder.Build(categorisationBean));
+                    categorisations.Categorisation.Add(_categorisationXmlBuilder.Build(categorisationBean));
                 }
             }
         }
@@ -307,7 +307,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 
                 foreach (ICategorySchemeObject categorySchemeBean in buildFrom.CategorySchemes)
                 {
-                    catSchemesType.CategoryScheme.Add(this._categorySchemeXmlBuilderBean.Build(categorySchemeBean));
+                    catSchemesType.CategoryScheme.Add(_categorySchemeXmlBuilderBean.Build(categorySchemeBean));
                 }
             }
         }
@@ -327,7 +327,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 
                 foreach (ICodelistObject codelistBean in codelists)
                 {
-                    codelistsType.Codelist.Add(this._codelistXmlBuilderBean.Build(codelistBean));
+                    codelistsType.Codelist.Add(_codelistXmlBuilderBean.Build(codelistBean));
                 }
             }
         }
@@ -346,7 +346,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 
                 foreach (IConceptSchemeObject conceptSchemeBean in buildFrom.ConceptSchemes)
                 {
-                    conceptsType.ConceptScheme.Add(this._conceptSchemeXmlBuilderBean.Build(conceptSchemeBean));
+                    conceptsType.ConceptScheme.Add(_conceptSchemeXmlBuilderBean.Build(conceptSchemeBean));
                 }
             }
         }
@@ -365,12 +365,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 
                 foreach (IAttachmentConstraintObject currentBean in buildFrom.AttachmentConstraints)
                 {
-                    constraintsType.AttachmentConstraint.Add(this._attachmentConstraintXmlBuilder.Build(currentBean));
+                    constraintsType.AttachmentConstraint.Add(_attachmentConstraintXmlBuilder.Build(currentBean));
                 }
 
                 foreach (IContentConstraintObject currentBean in buildFrom.ContentConstraintObjects)
                 {
-                    constraintsType.ContentConstraint.Add(this._contentConstraintXmlBuilder.Build(currentBean));
+                    constraintsType.ContentConstraint.Add(_contentConstraintXmlBuilder.Build(currentBean));
                 }
             }
         }
@@ -389,7 +389,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 
                 foreach (IDataflowObject currentBean in buildFrom.Dataflows)
                 {
-                    dataflowsType.Dataflow.Add(this._dataflowXmlBuilderBean.Build(currentBean));
+                    dataflowsType.Dataflow.Add(_dataflowXmlBuilderBean.Build(currentBean));
                 }
             }
         }
@@ -408,7 +408,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 
                 foreach (IDataStructureObject currentBean in buildFrom.DataStructures)
                 {
-                    dataStructuresType.DataStructure.Add(this._dataStructureXmlBuilderBean.Build(currentBean));
+                    dataStructuresType.DataStructure.Add(_dataStructureXmlBuilderBean.Build(currentBean));
                 }
             }
         }
@@ -427,7 +427,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 
                 foreach (IHierarchicalCodelistObject currentBean in buildFrom.HierarchicalCodelists)
                 {
-                    hierarchicalCodelistsType.HierarchicalCodelist.Add(this._hierarchicalCodelistXmlBuilderBean.Build(currentBean));
+                    hierarchicalCodelistsType.HierarchicalCodelist.Add(_hierarchicalCodelistXmlBuilderBean.Build(currentBean));
                 }
             }
         }
@@ -446,7 +446,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 
                 foreach (IMetadataFlow currentBean in buildFrom.Metadataflows)
                 {
-                    metadataflowsType.Metadataflow.Add(this._metadataflowXmlBuilderBean.Build(currentBean));
+                    metadataflowsType.Metadataflow.Add(_metadataflowXmlBuilderBean.Build(currentBean));
                 }
             }
         }
@@ -465,7 +465,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 
                 foreach (IMetadataStructureDefinitionObject currentBean in buildFrom.MetadataStructures)
                 {
-                    msdsType.MetadataStructure.Add(this._metadataStructureXmlBuilderBean.Build(currentBean));
+                    msdsType.MetadataStructure.Add(_metadataStructureXmlBuilderBean.Build(currentBean));
                 }
             }
         }
@@ -484,7 +484,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 
                 foreach (IOrganisationUnitSchemeObject currentBean in buildFrom.OrganisationUnitSchemes)
                 {
-                    orgType.OrganisationUnitScheme.Add(this._organisationUnitSchemeXmlBuilder.Build(currentBean));
+                    orgType.OrganisationUnitScheme.Add(_organisationUnitSchemeXmlBuilder.Build(currentBean));
                 }
             }
 
@@ -498,7 +498,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 //// TODO check latest java code. Unused array in Java 0.9.1
                 foreach (IDataConsumerScheme currentBean2 in buildFrom.DataConsumerSchemes)
                 {
-                    orgType.DataConsumerScheme.Add(this._dataConsumerSchemeXmlBuilder.Build(currentBean2));
+                    orgType.DataConsumerScheme.Add(_dataConsumerSchemeXmlBuilder.Build(currentBean2));
                 }
             }
 
@@ -511,7 +511,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 
                 foreach (IDataProviderScheme currentBean3 in buildFrom.DataProviderSchemes)
                 {
-                    orgType.DataProviderScheme.Add(this._dataProviderSchemeXmlBuilder.Build(currentBean3));
+                    orgType.DataProviderScheme.Add(_dataProviderSchemeXmlBuilder.Build(currentBean3));
                 }
             }
 
@@ -524,7 +524,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 
                 foreach (IAgencyScheme currentBean4 in buildFrom.AgenciesSchemes)
                 {
-                    orgType.AgencyScheme.Add(this._agencySchemeXmlBuilder.Build(currentBean4));
+                    orgType.AgencyScheme.Add(_agencySchemeXmlBuilder.Build(currentBean4));
                 }
             }
         }
@@ -543,7 +543,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 
                 foreach (IProcessObject currentBean in buildFrom.Processes)
                 {
-                    processesType.Process.Add(this._processXmlBuilderBean.Build(currentBean));
+                    processesType.Process.Add(_processXmlBuilderBean.Build(currentBean));
                 }
             }
         }
@@ -562,7 +562,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 
                 foreach (IProvisionAgreementObject currentBean in buildFrom.ProvisionAgreements)
                 {
-                    provisionAgreementsType.ProvisionAgreement.Add(this._provisionAgreementXmlBuilder.Build(currentBean));
+                    provisionAgreementsType.ProvisionAgreement.Add(_provisionAgreementXmlBuilder.Build(currentBean));
                 }
             }
         }
@@ -581,7 +581,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 
                 foreach (IReportingTaxonomyObject currentBean in buildFrom.ReportingTaxonomys)
                 {
-                    reportingTaxonomiesType.ReportingTaxonomy.Add(this._reportingTaxonomyXmlBuilderBean.Build(currentBean));
+                    reportingTaxonomiesType.ReportingTaxonomy.Add(_reportingTaxonomyXmlBuilderBean.Build(currentBean));
                 }
             }
         }
@@ -600,7 +600,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 
                 foreach (IStructureSetObject currentBean in buildFrom.StructureSets)
                 {
-                    structureSetsType.StructureSet.Add(this._structureSetXmlBuilderBean.Build(currentBean));
+                    structureSetsType.StructureSet.Add(_structureSetXmlBuilderBean.Build(currentBean));
                 }
             }
         }

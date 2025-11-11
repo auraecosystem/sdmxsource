@@ -52,7 +52,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// </param>
         public DataWriterManager(params IDataWriterFactory[] factory)
         {
-            this._factory = ObjectUtil.ValidArray(factory)
+            _factory = ObjectUtil.ValidArray(factory)
                                 ? factory
                                 : new IDataWriterFactory[] { new DataWriterFactory() };
         }
@@ -71,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// </returns>
         public virtual IDataWriterEngine GetDataWriterEngine(IDataFormat dataFormat, Stream outPutStream)
         {
-            foreach (IDataWriterFactory dwf in this._factory)
+            foreach (IDataWriterFactory dwf in _factory)
             {
                 IDataWriterEngine dwe = dwf.GetDataWriterEngine(dataFormat, outPutStream);
                 if (dwe != null)

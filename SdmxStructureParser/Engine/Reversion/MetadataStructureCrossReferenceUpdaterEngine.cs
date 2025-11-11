@@ -79,7 +79,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
                         foreach (IIdentifiableTargetMutableObject identifiableTarget in
                             metadataTarget.IdentifiableTarget)
                         {
-                            this.UpdateRepresentationReference(identifiableTarget.Representation, updateReferences);
+                            UpdateRepresentationReference(identifiableTarget.Representation, updateReferences);
 
                             if (identifiableTarget.ConceptRef != null)
                             {
@@ -98,7 +98,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
             {
                 foreach (IReportStructureMutableObject rs in msdMutable.ReportStructures)
                 {
-                    this.UpdateMetadataAttributes(rs.MetadataAttributes, updateReferences);
+                    UpdateMetadataAttributes(rs.MetadataAttributes, updateReferences);
                 }
             }
 
@@ -122,7 +122,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
             {
                 foreach (IMetadataAttributeMutableObject currentMa in metadataAttributes)
                 {
-                    this.UpdateRepresentationReference(currentMa.Representation, updateReferences);
+                    UpdateRepresentationReference(currentMa.Representation, updateReferences);
 
                     if (currentMa.ConceptRef != null)
                     {

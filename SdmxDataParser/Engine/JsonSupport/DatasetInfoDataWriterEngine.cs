@@ -72,8 +72,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 throw new ArgumentException("Cannot construct DatasetInfoDataWriterEngine, missing required argument: ISdmxSuperObjectRetrievalManager");
             }
 
-            this.ObjectRetrievalManager = objectRetrievalManager;
-            this.SuperObjectRetrievalManager = superObjectRetrievalManager;
+            ObjectRetrievalManager = objectRetrievalManager;
+            SuperObjectRetrievalManager = superObjectRetrievalManager;
         }
 
         /// <summary>
@@ -104,7 +104,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </returns>
         public int GetReportedIndex(string concept, string code)
         {
-            return this.codesForComponentMap[concept].IndexOf(code);
+            return codesForComponentMap[concept].IndexOf(code);
         }
 
         /// <summary>
@@ -118,7 +118,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </returns>
         public IList<string> GetReportedValues(string componentId)
         {
-            return this.codesForComponentMap[componentId];
+            return codesForComponentMap[componentId];
         }
 
         /// <summary>
@@ -129,7 +129,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         {
             IDimensionSuperObject timeDimension = null;
 
-            foreach (var dimension in this.CurrentDsdSuperObject.Dimensions)
+            foreach (var dimension in CurrentDsdSuperObject.Dimensions)
             {
                 // Always write the Time Dimension at the end.
                 if (dimension.TimeDimension)
@@ -177,26 +177,26 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <param name="dsd"></param>
         protected override void InitDataset(IDataflowObject dataflow, IDataStructureObject dsd)
         {
-            this.codesForComponentMap = new Dictionary<string, IList<string>>();
+            codesForComponentMap = new Dictionary<string, IList<string>>();
             
-            this.CurrentDsdSuperObject = this.SuperObjectRetrievalManager.GetDataStructureSuperObject(dsd.AsReference.MaintainableReference);
-            this._dimensionOrder = this.DimensionsOrdered()
+            CurrentDsdSuperObject = SuperObjectRetrievalManager.GetDataStructureSuperObject(dsd.AsReference.MaintainableReference);
+            _dimensionOrder = DimensionsOrdered()
                 .Select((dim, index) => new KeyValuePair<string, int>(dim.Id, index))
                 .ToDictionary(kvp => kvp.Key, kvp => kvp.Value);
 
-            this.SetCurrentMsd(dsd);
+            SetCurrentMsd(dsd);
 
-            foreach (var currentComponent in this.CurrentDsdSuperObject.Components)
+            foreach (var currentComponent in CurrentDsdSuperObject.Components)
             {
-                if (!this.codesForComponentMap.ContainsKey(currentComponent.Id))
+                if (!codesForComponentMap.ContainsKey(currentComponent.Id))
                 {
-                    this.codesForComponentMap.Add(currentComponent.Id, new List<string>());
+                    codesForComponentMap.Add(currentComponent.Id, new List<string>());
                 }
             }
 
-            if (!this.codesForComponentMap.ContainsKey(DimensionObject.TimeDimensionFixedId))
+            if (!codesForComponentMap.ContainsKey(DimensionObject.TimeDimensionFixedId))
             {
-                this.codesForComponentMap.Add(DimensionObject.TimeDimensionFixedId, new List<string>());
+                codesForComponentMap.Add(DimensionObject.TimeDimensionFixedId, new List<string>());
             }
         }
 
@@ -211,7 +211,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         public override void WriteAttributeValue(string attributeId, string attributeValue)
         {           
-            this.StoreComponentValue(attributeId, attributeValue, false);
+            StoreComponentValue(attributeId, attributeValue, false);
             base.WriteAttributeValue(attributeId, attributeValue);
         }
 
@@ -232,7 +232,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         public override void WriteObservation(string observationConceptId, string obsIdValue, string obsValue, params IAnnotation[] annotations)
         {
-            this.StoreComponentValue(observationConceptId, obsIdValue, false);
+            StoreComponentValue(observationConceptId, obsIdValue, false);
             base.WriteObservation(observationConceptId, obsIdValue, obsValue, annotations);
         }
 
@@ -265,14 +265,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         public override void WriteSeriesKeyValue(string dimensionId, string dimensionValue)
         {
             base.WriteSeriesKeyValue(dimensionId, dimensionValue);
-            this.StoreComponentValue(dimensionId, dimensionValue, true);
+            StoreComponentValue(dimensionId, dimensionValue, true);
         }
 
         
         
         private void SetCurrentMsd(IDataStructureObject dsd)
         {
-            if (this.ObjectRetrievalManager == null)
+            if (ObjectRetrievalManager == null)
             {
                 return;
             }
@@ -297,7 +297,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                     "Can not read dataset, the data set references the MSD '" + msdAnnotation.Title + "' which could not be resolved");
             }
 
-            this.SetCurrentMsd(msd);
+            SetCurrentMsd(msd);
         }
 
         /// <summary>
@@ -306,7 +306,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <param name="msd"></param>
         protected virtual void SetCurrentMsd([ValidatedNotNull] IMetadataStructureDefinitionObject msd)
         {
-            this.CurrentMsdObject = msd ?? throw new ArgumentNullException(nameof(msd));
+            CurrentMsdObject = msd ?? throw new ArgumentNullException(nameof(msd));
         }
 
     }

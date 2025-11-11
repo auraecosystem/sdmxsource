@@ -367,7 +367,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
 
             public DescribedCube(ICubeRegionMutableObject cube)
             {
-                this._cube = cube;
+                _cube = cube;
             }
 
             public bool IsIncluded { get; set; }

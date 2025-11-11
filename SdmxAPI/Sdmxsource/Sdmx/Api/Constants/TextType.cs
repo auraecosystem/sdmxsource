@@ -481,9 +481,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private TextType(TextEnumType enumType, bool isValidTimeDimensionTextType, bool isNumericTextType = false, string sdmx21 = null)
             : base(enumType)
         {
-            this._isValidTimeDimensionTextType = isValidTimeDimensionTextType;
-            this._isNumericTextType = isNumericTextType;
-            this._sdmx21 = sdmx21;
+            _isValidTimeDimensionTextType = isValidTimeDimensionTextType;
+            _isNumericTextType = isNumericTextType;
+            _sdmx21 = sdmx21;
         }
 
         /// <summary>
@@ -504,7 +504,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._isValidTimeDimensionTextType;
+                return _isValidTimeDimensionTextType;
             }
         }
 
@@ -515,7 +515,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._isNumericTextType;
+                return _isNumericTextType;
             }
         }
 

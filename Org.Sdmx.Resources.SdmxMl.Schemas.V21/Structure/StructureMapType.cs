@@ -60,28 +60,28 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         {
             get
             {
-                if (this._componentMaps == null)
+                if (_componentMaps == null)
                 {
-                    this._componentMaps = new XTypedList<ComponentMapType>(
+                    _componentMaps = new XTypedList<ComponentMapType>(
                         this, 
                         LinqToXsdTypeManager.Instance, 
                         XName.Get("ComponentMap", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"));
                 }
 
-                return this._componentMaps;
+                return _componentMaps;
             }
 
             set
             {
                 if (value == null)
                 {
-                    this._componentMaps = null;
+                    _componentMaps = null;
                 }
                 else
                 {
-                    if (this._componentMaps == null)
+                    if (_componentMaps == null)
                     {
-                        this._componentMaps = XTypedList<ComponentMapType>.Initialize(
+                        _componentMaps = XTypedList<ComponentMapType>.Initialize(
                             this, 
                             LinqToXsdTypeManager.Instance, 
                             value, 
@@ -89,7 +89,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
                     }
                     else
                     {
-                        XTypedServices.SetList(this._componentMaps, value);
+                        XTypedServices.SetList(_componentMaps, value);
                     }
                 }
             }

@@ -117,7 +117,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private ComplexMaintainableQueryDetail(ComplexMaintainableQueryDetailEnumType enumType, string value)
             : base(enumType)
         {
-            this._value = value;
+            _value = value;
         }
 
         /// <summary>
@@ -138,7 +138,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._value;
+                return _value;
             }
         }
 

@@ -71,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         public virtual MetadataStructureType Build(IMetadataStructureDefinitionObject buildFrom)
         {
             var builtObj = new MetadataStructureType();
-            this.AssembleMaintainable(builtObj, buildFrom);
+            AssembleMaintainable(builtObj, buildFrom);
             if (ObjectUtil.ValidCollection(buildFrom.MetadataTargets)
                 || ObjectUtil.ValidCollection(buildFrom.ReportStructures))
             {
@@ -83,7 +83,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                     {
                         var metadataTarget = new MetadataTarget();
                         builtObj.MetadataStructureComponents.MetadataTarget.Add(metadataTarget);
-                        this.AssembleMetadataTargetType(metadataTarget.Content, currentMetadataTarget);
+                        AssembleMetadataTargetType(metadataTarget.Content, currentMetadataTarget);
                     }
                 }
 
@@ -94,7 +94,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                     {
                         var reportStructure = new ReportStructure();
                         builtObj.MetadataStructureComponents.ReportStructure.Add(reportStructure);
-                        this.AssembleReportStructure(reportStructure.Content, currentBean);
+                        AssembleReportStructure(reportStructure.Content, currentBean);
                     }
                 }
             }
@@ -113,7 +113,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         /// </param>
         private void AssembleConstraintContentTarget(ConstraintContentTargetType type, IIdentifiableObject bean)
         {
-            this.AssembleTarget<ConstraintRepresentationType, ConstraintTextFormatType>(
+            AssembleTarget<ConstraintRepresentationType, ConstraintTextFormatType>(
                 type, 
                 bean, 
                 DataTypeConstants.AttachmentConstraintReference);
@@ -130,7 +130,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         /// </param>
         private void AssembleDataSetTarget(DataSetTargetType type, IDataSetTarget bean)
         {
-            this.AssembleTarget<DataSetRepresentationType, DataSetTextFormatType>(
+            AssembleTarget<DataSetRepresentationType, DataSetTextFormatType>(
                 type, 
                 bean, 
                 DataTypeConstants.DataSetReference);
@@ -147,7 +147,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         /// </param>
         private void AssembleIdentifiableObjectTarget(IdentifiableObjectTargetType type, IIdentifiableTarget bean)
         {
-            this._componentAssembler.AssembleComponent(type, bean);
+            _componentAssembler.AssembleComponent(type, bean);
             type.objectType = XmlobjectsEnumUtil.BuildV21(bean.ReferencedStructureType);
         }
 
@@ -164,7 +164,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             KeyDescriptorValuesTargetType type, 
             IKeyDescriptorValuesTarget bean)
         {
-            this.AssembleTarget<KeyDescriptorValuesRepresentationType, KeyDescriptorValuesTextFormatType>(
+            AssembleTarget<KeyDescriptorValuesRepresentationType, KeyDescriptorValuesTextFormatType>(
                 type, 
                 bean, 
                 DataTypeConstants.KeyValues);
@@ -181,7 +181,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         /// </param>
         private void AssembleMetadataAttributes(MetadataAttributeType type, IMetadataAttributeObject bean)
         {
-            this._componentAssembler.AssembleComponent(type, bean);
+            _componentAssembler.AssembleComponent(type, bean);
             if (bean.MinOccurs != null)
             {
                 type.minOccurs = bean.MinOccurs.Value;
@@ -203,7 +203,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 
             if (bean.MetadataAttributes != null)
             {
-                this.AssembleMetadataAttributes(type, bean.MetadataAttributes);
+                AssembleMetadataAttributes(type, bean.MetadataAttributes);
             }
         }
 
@@ -225,7 +225,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             {
                 var metadataAttribute = new MetadataAttribute();
                 metadaAttributeType.MetadataAttribute.Add(metadataAttribute);
-                this.AssembleMetadataAttributes(metadataAttribute.Content, currentMa);
+                AssembleMetadataAttributes(metadataAttribute.Content, currentMa);
             }
         }
 
@@ -240,33 +240,33 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         /// </param>
         private void AssembleMetadataTargetType(MetadataTargetType type, IMetadataTarget bean)
         {
-            this.AssembleIdentifiable(type, bean);
+            AssembleIdentifiable(type, bean);
             if (bean.DataSetTarget != null)
             {
                 var content = new DataSetTargetType();
                 type.DataSetTarget.Add(new DataSetTarget(content));
-                this.AssembleDataSetTarget(content, bean.DataSetTarget);
+                AssembleDataSetTarget(content, bean.DataSetTarget);
             }
 
             if (bean.KeyDescriptorValuesTarget != null)
             {
                 var content = new KeyDescriptorValuesTargetType();
                 type.KeyDescriptorValuesTarget.Add(new KeyDescriptorValuesTarget(content));
-                this.AssembleKeyDescriptorValuesTarget(content, bean.KeyDescriptorValuesTarget);
+                AssembleKeyDescriptorValuesTarget(content, bean.KeyDescriptorValuesTarget);
             }
 
             if (bean.ReportPeriodTarget != null)
             {
                 var content = new ReportPeriodTargetType();
                 type.ReportPeriodTarget.Add(new ReportPeriodTarget(content));
-                this.AssembleReportPeriodTarget(content, bean.ReportPeriodTarget);
+                AssembleReportPeriodTarget(content, bean.ReportPeriodTarget);
             }
 
             if (bean.ConstraintContentTarget != null)
             {
                 var content = new ConstraintContentTargetType();
                 type.ConstraintContentTarget.Add(new ConstraintContentTarget(content));
-                this.AssembleConstraintContentTarget(content, bean.ConstraintContentTarget);
+                AssembleConstraintContentTarget(content, bean.ConstraintContentTarget);
             }
 
             if (bean.IdentifiableTarget != null)
@@ -276,7 +276,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 {
                     var content = new IdentifiableObjectTargetType();
                     type.IdentifiableObjectTarget.Add(new IdentifiableObjectTarget(content));
-                    this.AssembleIdentifiableObjectTarget(content, currentBean);
+                    AssembleIdentifiableObjectTarget(content, currentBean);
                 }
             }
         }
@@ -292,14 +292,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         /// </param>
         private void AssembleReportPeriodTarget(ReportPeriodTargetType type, IReportPeriodTarget bean)
         {
-            this.AssembleIdentifiable(type, bean);
+            AssembleIdentifiable(type, bean);
 
             var reportPeriodRepresentationType = new ReportPeriodRepresentationType();
             type.LocalRepresentation = reportPeriodRepresentationType;
             TextFormatType textFormatType = reportPeriodRepresentationType.AddNewTextFormatType();
             if (bean.TextType != null)
             {
-                textFormatType.textType = this._dataTypeBuilder.Build(bean.TextType);
+                textFormatType.textType = _dataTypeBuilder.Build(bean.TextType);
             }
 
             if (bean.StartTime != null)
@@ -324,7 +324,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         /// </param>
         private void AssembleReportStructure(ReportStructureType type, IReportStructure bean)
         {
-            this.AssembleIdentifiable(type, bean);
+            AssembleIdentifiable(type, bean);
             if (bean.MetadataAttributes != null)
             {
                 /* foreach */
@@ -332,7 +332,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 {
                     var content = new MetadataAttributeType();
                     type.Component.Add(new MetadataAttribute(content));
-                    this.AssembleMetadataAttributes(content, currentMa);
+                    AssembleMetadataAttributes(content, currentMa);
                 }
             }
 
@@ -369,7 +369,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         private void AssembleTarget<TR, TT>(ComponentType type, IIdentifiableObject bean, string dataType)
             where TR : RepresentationType, new() where TT : TextFormatType, new()
         {
-            this.AssembleIdentifiable(type, bean);
+            AssembleIdentifiable(type, bean);
             type.LocalRepresentation = new TR { TextFormat = new TT { textType = dataType } };
         }
     }

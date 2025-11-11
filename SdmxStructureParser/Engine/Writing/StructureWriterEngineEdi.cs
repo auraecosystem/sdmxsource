@@ -65,8 +65,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 throw new ArgumentNullException("ediParseManager");
             }
 
-            this._outputStream = outputStream;
-            this._ediParseManager = ediParseManager;
+            _outputStream = outputStream;
+            _ediParseManager = ediParseManager;
         }
 
         /// <summary>
@@ -79,7 +79,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         {
             ISdmxObjects beans = new SdmxObjectsImpl();
             beans.AddIdentifiable(bean);
-            this.WriteStructures(beans);
+            WriteStructures(beans);
         }
 
         /// <summary>
@@ -90,7 +90,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// </param>
         public void WriteStructures(ISdmxObjects beans)
         {
-            this._ediParseManager.WriteToEdi(beans, this._outputStream);
+            _ediParseManager.WriteToEdi(beans, _outputStream);
         }
 
         /// <summary>
@@ -98,7 +98,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// </summary>
         public void Dispose()
         {
-            this.Dispose(true);
+            Dispose(true);
             GC.SuppressFinalize(this);
         }
 

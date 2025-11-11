@@ -46,7 +46,7 @@ namespace Io.Sdmx.Im.Mutable.Metadatastructure
         {
             foreach (IStructureReference sRef in sdmxObject.Targets)
             {
-                this.AddTarget(sRef.CreateCopy());
+                AddTarget(sRef.CreateCopy());
             }
         }
 
@@ -58,11 +58,11 @@ namespace Io.Sdmx.Im.Mutable.Metadatastructure
 
         public void AddTarget(IStructureReference sRef)
         {
-            if (this._targets == null)
+            if (_targets == null)
             {
-                this._targets = new List<IStructureReference>();
+                _targets = new List<IStructureReference>();
             }
-            this._targets.Add(sRef);
+            _targets.Add(sRef);
         }
     }
 

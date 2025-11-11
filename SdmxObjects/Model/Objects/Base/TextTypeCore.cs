@@ -63,7 +63,7 @@ namespace Org.Sdmxsource.Sdmx.Sdmxobjects.Model.Objects.Base
                     }
                 }
             }
-            this._textTypes = new List<ITextTypeWrapper>(_textTypes).AsReadOnly();
+            _textTypes = new List<ITextTypeWrapper>(_textTypes).AsReadOnly();
             Validate();
         }
 
@@ -82,11 +82,11 @@ namespace Org.Sdmxsource.Sdmx.Sdmxobjects.Model.Objects.Base
             {
                 return false;
             }
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 ITextTypeObject that = (ITextTypeObject)sdmxObject;
                 bool returnVal = true;
-                if (!base.Equivalent(this._textTypes, that.Text, includeFinalProperties, property, diffReport))
+                if (!base.Equivalent(_textTypes, that.Text, includeFinalProperties, property, diffReport))
                 {
                     returnVal = false;
                 }

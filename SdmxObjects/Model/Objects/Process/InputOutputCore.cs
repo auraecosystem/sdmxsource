@@ -71,13 +71,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
                 throw new ArgumentNullException("mutableObject");
             }
 
-            this._localId = mutableObject.LocalId;
+            _localId = mutableObject.LocalId;
             if (mutableObject.StructureReference != null)
             {
-                this._structureReference = new CrossReferenceImpl(this, mutableObject.StructureReference);
+                _structureReference = new CrossReferenceImpl(this, mutableObject.StructureReference);
             }
 
-            this.Validate();
+            Validate();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -102,13 +102,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
                 throw new ArgumentNullException("xmlType");
             }
 
-            this._localId = xmlType.localID;
+            _localId = xmlType.localID;
             if (xmlType.ObjectReference != null)
             {
-                this._structureReference = RefUtil.CreateReference(this, xmlType.ObjectReference);
+                _structureReference = RefUtil.CreateReference(this, xmlType.ObjectReference);
             }
 
-            this.Validate();
+            Validate();
         }
 
         /// <summary>
@@ -118,7 +118,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         {
             get
             {
-                return this._localId;
+                return _localId;
             }
         }
 
@@ -129,7 +129,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         {
             get
             {
-                return this._structureReference;
+                return _structureReference;
             }
         }
 
@@ -150,20 +150,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var that = (IInputOutputObject)sdmxObject;
-                if (!this.Equivalent(this._structureReference, that.StructureReference))
+                if (!Equivalent(_structureReference, that.StructureReference))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._localId, that.LocalId))
+                if (!ObjectUtil.Equivalent(_localId, that.LocalId))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsInternalAnnotable(that, includeFinalProperties);
+                return DeepEqualsInternalAnnotable(that, includeFinalProperties);
             }
 
             return false;
@@ -175,7 +175,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (this._structureReference == null)
+            if (_structureReference == null)
             {
                 throw new SdmxSemmanticException("Input / Output sdmxObject, requires an Object Reference");
             }

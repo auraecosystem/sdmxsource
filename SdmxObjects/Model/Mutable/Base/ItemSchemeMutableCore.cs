@@ -66,8 +66,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         protected ItemSchemeMutableCore(IItemSchemeObject<TItem> objTarget)
             : base(objTarget)
         {
-            this._items = new List<TItemMutable>();
-            this._isPartial = objTarget.Partial;
+            _items = new List<TItemMutable>();
+            _isPartial = objTarget.Partial;
         }
 
         /// <summary>
@@ -79,7 +79,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         protected ItemSchemeMutableCore(SdmxStructureType structureType)
             : base(structureType)
         {
-            this._items = new List<TItemMutable>();
+            _items = new List<TItemMutable>();
         }
 
         /// <summary>
@@ -89,12 +89,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._isPartial;
+                return _isPartial;
             }
 
             set
             {
-                this._isPartial = value;
+                _isPartial = value;
             }
         }
 
@@ -105,7 +105,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._items;
+                return _items;
             }
         }
 
@@ -117,12 +117,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// </param>
         public void AddItem(TItemMutable item)
         {
-            if (this._items == null)
+            if (_items == null)
             {
-                this._items = new List<TItemMutable>();
+                _items = new List<TItemMutable>();
             }
 
-            this._items.Add(item);
+            _items.Add(item);
         }
 
         /// <summary>
@@ -131,19 +131,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <param name="item"></param>
         public void AddItem(IItemMutableObject item)
         {
-            if (this._items == null)
+            if (_items == null)
             {
-                this._items = new List<TItemMutable>();
+                _items = new List<TItemMutable>();
             }
 
-            this._items.Add((TItemMutable)item);
+            _items.Add((TItemMutable)item);
         }
 
         public void ClearItems()
         {
-            if (this._items != null)
+            if (_items != null)
             {
-                this._items.Clear();
+                _items.Clear();
             }
         }
 
@@ -177,10 +177,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// </returns>
         public virtual bool RemoveItem(string id)
         {
-            if (this._items != null && id != null)
+            if (_items != null && id != null)
             {
                 TItemMutable item = default(TItemMutable);
-                foreach (TItemMutable currentItem in this._items)
+                foreach (TItemMutable currentItem in _items)
                 {
                     if (currentItem.Id.Equals(id))
                     {
@@ -191,7 +191,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 
                 if (!EqualityComparer<TItemMutable>.Default.Equals(item, default(TItemMutable)))
                 {
-                    return this._items.Remove(item);
+                    return _items.Remove(item);
                 }
             }
 
@@ -204,7 +204,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <param name="list">The list.</param>
         public virtual void SetItems(IList<TItemMutable> list)
         {
-            this._items = list;
+            _items = list;
         }
     }
 }

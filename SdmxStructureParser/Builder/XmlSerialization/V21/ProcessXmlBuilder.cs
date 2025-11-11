@@ -53,14 +53,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             var builtObj = new ProcessType();
 
             // Populate it from inherited super
-            this.AssembleMaintainable(builtObj, buildFrom);
+            AssembleMaintainable(builtObj, buildFrom);
 
             // Populate it using this class's specifics
             foreach (IProcessStepObject eachProcessStepBean in buildFrom.ProcessSteps)
             {
                 var newProcessStepType = new ProcessStepType();
                 builtObj.ProcessStep.Add(newProcessStepType);
-                this._processStepAssemblerBean.Assemble(newProcessStepType, eachProcessStepBean);
+                _processStepAssemblerBean.Assemble(newProcessStepType, eachProcessStepBean);
             }
 
             return builtObj;

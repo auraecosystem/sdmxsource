@@ -79,33 +79,33 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             : base(hierarchy, parent)
         {
             // LEVELS MUST BE SET BEFORE ANYTHING ELSE
-            this._hasFormalLevels = hierarchy.FormalLevels;
+            _hasFormalLevels = hierarchy.FormalLevels;
             if (hierarchy.ChildLevel != null)
             {
-                this._level = new LevelCore(this, hierarchy.ChildLevel);
+                _level = new LevelCore(this, hierarchy.ChildLevel);
             }
 
-            this._codeRefs = new List<IHierarchicalCode>();
+            _codeRefs = new List<IHierarchicalCode>();
 
             if (hierarchy.HierarchicalCodeObjects != null)
             {
                 foreach (ICodeRefMutableObject currentCoderef in hierarchy.HierarchicalCodeObjects)
                 {
-                    this._codeRefs.Add(new HierarchicalCodeCore(currentCoderef, this));
+                    _codeRefs.Add(new HierarchicalCodeCore(currentCoderef, this));
                 }
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
         }
 
@@ -128,21 +128,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         public HierarchyCore(IHierarchicalCodelistObject parent, HierarchyType hierarchy)
             : base(hierarchy, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Hierarchy), parent)
         {
-            this._codeRefs = new List<IHierarchicalCode>();
+            _codeRefs = new List<IHierarchicalCode>();
 
             // LEVELS MUST BE SET BEFORE ANYTHING ELSE
-            this._hasFormalLevels = hierarchy.leveled;
+            _hasFormalLevels = hierarchy.leveled;
 
             if (hierarchy.Level != null)
             {
-                this._level = new LevelCore(this, hierarchy.Level);
+                _level = new LevelCore(this, hierarchy.Level);
             }
 
             if (hierarchy.HierarchicalCode != null)
             {
                 foreach (HierarchicalCodeType currentCoderef in hierarchy.HierarchicalCode)
                 {
-                    this._codeRefs.Add(new HierarchicalCodeCore(currentCoderef, this));
+                    _codeRefs.Add(new HierarchicalCodeCore(currentCoderef, this));
                 }
             }
 
@@ -150,22 +150,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             {
                 if (hierarchy.leveled)
                 {
-                    if (this._level == null)
+                    if (_level == null)
                     {
                         throw new SdmxSemmanticException(
                             "Hierarchy declares itself as levelled, but does not define any levels");
                     }
                 }
 
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
         }
 
@@ -198,7 +198,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 parent)
         {
             // LEVELS MUST BE SET BEFORE ANYTHING ELSE
-            this._codeRefs = new List<IHierarchicalCode>();
+            _codeRefs = new List<IHierarchicalCode>();
 
             if (ObjectUtil.ValidCollection(hierarchy.Level))
             {
@@ -231,29 +231,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                     }
                 }
 
-                this._level = new LevelCore(this, levelList, 0);
-                this._hasFormalLevels = true;
+                _level = new LevelCore(this, levelList, 0);
+                _hasFormalLevels = true;
             }
 
             if (hierarchy.CodeRef != null)
             {
                 foreach (CodeRefType currentCoderef in hierarchy.CodeRef)
                 {
-                    this._codeRefs.Add(new HierarchicalCodeCore(currentCoderef, this));
+                    _codeRefs.Add(new HierarchicalCodeCore(currentCoderef, this));
                 }
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
         }
 
@@ -264,7 +264,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         {
             get
             {
-                return new List<IHierarchicalCode>(this._codeRefs);
+                return new List<IHierarchicalCode>(_codeRefs);
             }
         }
 
@@ -275,7 +275,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         {
             get
             {
-                return this._level;
+                return _level;
             }
         }
 
@@ -321,25 +321,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var that = (IHierarchy)sdmxObject;
-                if (!this.Equivalent(this._codeRefs, that.HierarchicalCodeObjects, includeFinalProperties))
+                if (!Equivalent(_codeRefs, that.HierarchicalCodeObjects, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this._level, that.Level, includeFinalProperties))
+                if (!Equivalent(_level, that.Level, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (this._hasFormalLevels != that.HasFormalLevels())
+                if (_hasFormalLevels != that.HasFormalLevels())
                 {
                     return false;
                 }
 
-                return this.DeepEqualsNameable(that, includeFinalProperties);
+                return DeepEqualsNameable(that, includeFinalProperties);
             }
 
             return false;
@@ -356,7 +356,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// </returns>
         public virtual ILevelObject GetLevelAtPosition(int levelPos)
         {
-            ILevelObject currentLevel = this._level;
+            ILevelObject currentLevel = _level;
             for (int i = 1; i <= levelPos; i++)
             {
                 if (currentLevel == null)
@@ -391,7 +391,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <returns> The <see cref="bool" /> . </returns>
         public virtual bool HasFormalLevels()
         {
-            return this._hasFormalLevels;
+            return _hasFormalLevels;
         }
 
         /// <summary>
@@ -403,8 +403,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this._codeRefs, composites);
-            this.AddToCompositeSet(this._level, composites);
+            AddToCompositeSet(_codeRefs, composites);
+            AddToCompositeSet(_level, composites);
             return composites;
         }
 
@@ -414,14 +414,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (!ObjectUtil.ValidCollection(this._codeRefs))
+            if (!ObjectUtil.ValidCollection(_codeRefs))
             {
                 throw new SdmxSemmanticException("Hierarchy must contain at least one hierarchical code");
             }
 
-            if (this._hasFormalLevels)
+            if (_hasFormalLevels)
             {
-                this.ValidateHasLevel(this._codeRefs);
+                ValidateHasLevel(_codeRefs);
             }
         }
 
@@ -440,7 +440,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             {
                 foreach (IHierarchicalCode currentHCode in codeRefs0)
                 {
-                    this.ValidateHasLevel(currentHCode.CodeRefs);
+                    ValidateHasLevel(currentHCode.CodeRefs);
                     if (currentHCode.GetLevel(true) == null)
                     {
                         throw new SdmxSemmanticException(

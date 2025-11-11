@@ -55,8 +55,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
                 existingBeans = new UtilSuperObjects();
             }
 
-            var concept = this.GetConcept(buildFrom, retrievalManager, existingBeans);
-            var codelist = this.GetCodelist(buildFrom, retrievalManager, existingBeans);
+            var concept = GetConcept(buildFrom, retrievalManager, existingBeans);
+            var codelist = GetCodelist(buildFrom, retrievalManager, existingBeans);
 
             // TODO Hierarchical Codelist
             return new PrimaryMeasureSuperObject(buildFrom, codelist, concept);

@@ -52,15 +52,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         public virtual AgencySchemeType Build(IAgencyScheme buildFrom)
         {
             var returnType = new AgencySchemeType();
-            this.AssembleItemScheme(returnType, buildFrom);
+            AssembleItemScheme(returnType, buildFrom);
             if (buildFrom.Items != null)
             {
                 foreach (IAgency currentBean in buildFrom.Items)
                 {
                     var agencyType = new Agency();
                     returnType.Item.Add(agencyType);
-                    this.AssembleNameable(agencyType.Content, currentBean);
-                    this.organisationXmlAssembler.Assemble(agencyType, currentBean);
+                    AssembleNameable(agencyType.Content, currentBean);
+                    organisationXmlAssembler.Assemble(agencyType, currentBean);
                 }
             }
 

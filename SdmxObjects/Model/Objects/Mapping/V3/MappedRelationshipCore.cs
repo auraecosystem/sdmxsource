@@ -53,7 +53,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
             : base(sdmxObject, parent)
         {
             this.position = position;
-            this.StructureType = sdmxObject.StructureType ?? SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Any);
+            StructureType = sdmxObject.StructureType ?? SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Any);
             if (ObjectUtil.ValidString(sdmxObject.ValidFrom) || ObjectUtil.ValidString(sdmxObject.ValidTo))
             {
                 validityPeriod = new SdmxPeriodCore(sdmxObject.ValidFrom, sdmxObject.ValidTo);
@@ -64,20 +64,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
                 {
                     if (mappedValue != null)
                     {
-                        this.sourceValue.Add(new MappedValueCore(mappedValue, this));
+                        sourceValue.Add(new MappedValueCore(mappedValue, this));
                     }
                 }
             }
             if (sdmxObject.TargetValue != null)
             {
-                this.targetValue = new List<string>(sdmxObject.TargetValue);
+                targetValue = new List<string>(sdmxObject.TargetValue);
             }
             Validate();
         }
         
         public string GetKey()
         {
-            return this.ToString();
+            return ToString();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -90,8 +90,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
                 throw new SdmxSemmanticException("Mapped relationship missing source Value(s)");
             }
             //Target can be empty
-            this.sourceValue = new ReadOnlyCollection<IMappedValueObject>(this.sourceValue);
-            this.targetValue = new ReadOnlyCollection<string>(this.targetValue); 
+            sourceValue = new ReadOnlyCollection<IMappedValueObject>(sourceValue);
+            targetValue = new ReadOnlyCollection<string>(targetValue); 
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -103,7 +103,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
             {
                 return false;
             }
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 IMappedRelationshipObject that = (IMappedRelationshipObject)sdmxObject;
                 bool returnVal = true;

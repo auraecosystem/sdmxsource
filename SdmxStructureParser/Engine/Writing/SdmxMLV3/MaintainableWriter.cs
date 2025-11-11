@@ -47,7 +47,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
         protected MaintainableWriter(WriterConfig config, string root)
             : base(config)
         {
-            this._root = root;
+            _root = root;
         }
 
         /// <summary>

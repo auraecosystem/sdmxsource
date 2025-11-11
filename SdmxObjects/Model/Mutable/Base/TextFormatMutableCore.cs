@@ -122,28 +122,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         public TextFormatMutableCore(ITextFormat textFormat)
             : base(textFormat)
         {
-            this._textType = textFormat.TextType;
-            this._isSequence = textFormat.Sequence;
-            this._maxLength = textFormat.MaxLength;
-            this._minLength = textFormat.MinLength;
-            this._startValue = textFormat.StartValue;
-            this._endValue = textFormat.EndValue;
-            this._interval = textFormat.Interval;
-            this._maxValue = textFormat.MaxValue;
-            this._minValue = textFormat.MinValue;
-            this.StartTime = textFormat.StartTime;
-            this.EndTime = textFormat.EndTime;
-            this._isMultilingual = textFormat.Multilingual;
+            _textType = textFormat.TextType;
+            _isSequence = textFormat.Sequence;
+            _maxLength = textFormat.MaxLength;
+            _minLength = textFormat.MinLength;
+            _startValue = textFormat.StartValue;
+            _endValue = textFormat.EndValue;
+            _interval = textFormat.Interval;
+            _maxValue = textFormat.MaxValue;
+            _minValue = textFormat.MinValue;
+            StartTime = textFormat.StartTime;
+            EndTime = textFormat.EndTime;
+            _isMultilingual = textFormat.Multilingual;
             if (textFormat.TimeInterval != null)
             {
-                this._timeInterval = textFormat.TimeInterval;
+                _timeInterval = textFormat.TimeInterval;
             }
 
-            this._decimals = textFormat.Decimals;
-            this._pattern = textFormat.Pattern;
+            _decimals = textFormat.Decimals;
+            _pattern = textFormat.Pattern;
             if (textFormat.SentinelValues != null)
             {
-                this._sentinelValues.AddRange(textFormat.SentinelValues.Select(v => new SentinelValueMutableCore(v)));
+                _sentinelValues.AddRange(textFormat.SentinelValues.Select(v => new SentinelValueMutableCore(v)));
             }
         }
 
@@ -154,12 +154,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._decimals;
+                return _decimals;
             }
 
             set
             {
-                this._decimals = value;
+                _decimals = value;
             }
         }
 
@@ -176,12 +176,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._endValue;
+                return _endValue;
             }
 
             set
             {
-                this._endValue = value;
+                _endValue = value;
             }
         }
 
@@ -192,12 +192,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._interval;
+                return _interval;
             }
 
             set
             {
-                this._interval = value;
+                _interval = value;
             }
         }
 
@@ -208,12 +208,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._maxLength;
+                return _maxLength;
             }
 
             set
             {
-                this._maxLength = value;
+                _maxLength = value;
             }
         }
 
@@ -224,12 +224,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._maxValue;
+                return _maxValue;
             }
 
             set
             {
-                this._maxValue = value;
+                _maxValue = value;
             }
         }
 
@@ -240,12 +240,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._minLength;
+                return _minLength;
             }
 
             set
             {
-                this._minLength = value;
+                _minLength = value;
             }
         }
 
@@ -256,12 +256,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._minValue;
+                return _minValue;
             }
 
             set
             {
-                this._minValue = value;
+                _minValue = value;
             }
         }
 
@@ -272,17 +272,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._isMultilingual;
+                return _isMultilingual;
             }
 
             set
             {
-                this._isMultilingual = value;
+                _isMultilingual = value;
             }
         }
 
         /// <inheritdoc/>
-        public IList<ISentinelValueMutableObject> SentinelValues => this._sentinelValues;
+        public IList<ISentinelValueMutableObject> SentinelValues => _sentinelValues;
 
         /// <summary>
         ///     Gets or sets the pattern.
@@ -291,12 +291,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._pattern;
+                return _pattern;
             }
 
             set
             {
-                this._pattern = value;
+                _pattern = value;
             }
         }
 
@@ -307,12 +307,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._isSequence;
+                return _isSequence;
             }
 
             set
             {
-                this._isSequence = value;
+                _isSequence = value;
             }
         }
 
@@ -329,12 +329,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._startValue;
+                return _startValue;
             }
 
             set
             {
-                this._startValue = value;
+                _startValue = value;
             }
         }
 
@@ -345,12 +345,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._textType;
+                return _textType;
             }
 
             set
             {
-                this._textType = value;
+                _textType = value;
             }
         }
 
@@ -361,12 +361,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._timeInterval;
+                return _timeInterval;
             }
 
             set
             {
-                this._timeInterval = value;
+                _timeInterval = value;
             }
         }
     }

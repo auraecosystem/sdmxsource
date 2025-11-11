@@ -60,7 +60,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                 assembleFrom = pair.Value;
 
                 // Populate it from inherited super - NOTE downgraded to identifiable from nameable
-                this.AssembleNameable(assembleInto, assembleFrom);
+                AssembleNameable(assembleInto, assembleFrom);
                 if (ObjectUtil.ValidCollection(assembleFrom.StructuralMetadata))
                 {
                     /* foreach */
@@ -70,7 +70,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                         assembleInto.StructuralMetadata.Add(structureReferenceType);
                         var structureRefType = new StructureRefType();
                         structureReferenceType.SetTypedRef(structureRefType);
-                        this.SetReference(structureRefType, crossReference);
+                        SetReference(structureRefType, crossReference);
                     }
                 }
 
@@ -83,7 +83,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                         assembleInto.ProvisioningMetadata.Add(structureUsageReferenceType);
                         var structureUsageRefType = new StructureUsageRefType();
                         structureUsageReferenceType.SetTypedRef(structureUsageRefType);
-                        this.SetReference(structureUsageRefType, crossReference);
+                        SetReference(structureUsageRefType, crossReference);
                     }
                 }
 

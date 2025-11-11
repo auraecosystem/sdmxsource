@@ -66,12 +66,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         {
             if (level.HasChild())
             {
-                this._childLevel = new LevelMutableCore(level.ChildLevel);
+                _childLevel = new LevelMutableCore(level.ChildLevel);
             }
 
             if (level.CodingFormat != null)
             {
-                this._codingFormat = new TextFormatMutableCore(level.CodingFormat);
+                _codingFormat = new TextFormatMutableCore(level.CodingFormat);
             }
         }
 
@@ -82,12 +82,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         {
             get
             {
-                return this._childLevel;
+                return _childLevel;
             }
 
             set
             {
-                this._childLevel = value;
+                _childLevel = value;
             }
         }
 
@@ -98,12 +98,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         {
             get
             {
-                return this._codingFormat;
+                return _codingFormat;
             }
 
             set
             {
-                this._codingFormat = value;
+                _codingFormat = value;
             }
         }
     }

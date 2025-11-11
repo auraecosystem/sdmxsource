@@ -134,13 +134,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                var parent = this.MaintainableParent;
+                var parent = MaintainableParent;
                 if (parent.DefaultScheme)
                 {
-                    return this.Id;
+                    return Id;
                 }
 
-                return parent.AgencyId + "." + this.Id;
+                return parent.AgencyId + "." + Id;
             }
         }
 
@@ -179,12 +179,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             if (sdmxObject != null && sdmxObject.StructureType.EnumType == SdmxStructureEnumType.Agency)
             {
                 var that = (IAgency)sdmxObject;
-                if (!ObjectUtil.Equivalent(this.FullId, that.FullId))
+                if (!ObjectUtil.Equivalent(FullId, that.FullId))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that, includeFinalProperties);
+                return DeepEqualsInternal(that, includeFinalProperties);
             }
 
             return false;
@@ -202,13 +202,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             if (sdmxObject != null && sdmxObject.StructureType.EnumType == SdmxStructureEnumType.Agency)
             {
                 var that = (IAgency)sdmxObject;
-                if (!ObjectUtil.Equivalent(this.FullId, that.FullId))
+                if (!ObjectUtil.Equivalent(FullId, that.FullId))
                 {
-                    diff.AddDiff(sdmxObject, "FullId", this.FullId, that.FullId);
+                    diff.AddDiff(sdmxObject, "FullId", FullId, that.FullId);
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that, includeFinalProperties);
+                return DeepEqualsInternal(that, includeFinalProperties);
             }
 
             return false;

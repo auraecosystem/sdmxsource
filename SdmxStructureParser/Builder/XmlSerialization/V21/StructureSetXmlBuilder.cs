@@ -74,28 +74,28 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             var builtObj = new StructureSetType();
 
             // Populate it from inherited super
-            this.AssembleMaintainable(builtObj, buildFrom);
+            AssembleMaintainable(builtObj, buildFrom);
 
             // Populate it using this class's specifics
             foreach (IOrganisationSchemeMapObject eachOrganisationMapBean in buildFrom.OrganisationSchemeMapList)
             {
                 var newOrganisationSchemeMapType = new OrganisationSchemeMapType();
                 builtObj.OrganisationSchemeMap.Add(newOrganisationSchemeMapType);
-                this._organisationSchemeMapAssemblerBean.Assemble(newOrganisationSchemeMapType, eachOrganisationMapBean);
+                _organisationSchemeMapAssemblerBean.Assemble(newOrganisationSchemeMapType, eachOrganisationMapBean);
             }
 
             foreach (ICategorySchemeMapObject eachCategoryMapBean in buildFrom.CategorySchemeMapList)
             {
                 var newCategorySchemeMapType = new CategorySchemeMapType();
                 builtObj.CategorySchemeMap.Add(newCategorySchemeMapType);
-                this._categorySchemeMapAssemblerBean.Assemble(newCategorySchemeMapType, eachCategoryMapBean);
+                _categorySchemeMapAssemblerBean.Assemble(newCategorySchemeMapType, eachCategoryMapBean);
             }
 
             foreach (IConceptSchemeMapObject eachConceptMapBean in buildFrom.ConceptSchemeMapList)
             {
                 var newConceptSchemeMapType = new ConceptSchemeMapType();
                 builtObj.ConceptSchemeMap.Add(newConceptSchemeMapType);
-                this._conceptSchemeMapAssemblerBean.Assemble(newConceptSchemeMapType, eachConceptMapBean);
+                _conceptSchemeMapAssemblerBean.Assemble(newConceptSchemeMapType, eachConceptMapBean);
             }
 
             // TODO RSG REPORTING TAXONOMY MAP CURRENTLY NOT YET IN MODEL ###
@@ -103,7 +103,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             {
                 var newCodelistMapType = new CodelistMapType();
                 builtObj.CodelistMap.Add(newCodelistMapType);
-                this._codelistMapAssemblerBean.Assemble(newCodelistMapType, eachCodelistMapBean);
+                _codelistMapAssemblerBean.Assemble(newCodelistMapType, eachCodelistMapBean);
             }
 
             /* foreach */
@@ -111,7 +111,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             {
                 var newStructureMapType = new StructureMapType();
                 builtObj.StructureMap.Add(newStructureMapType);
-                this._structureMapAssemblerBean.Assemble(newStructureMapType, eachStructureMapBean);
+                _structureMapAssemblerBean.Assemble(newStructureMapType, eachStructureMapBean);
             }
 
             return builtObj;

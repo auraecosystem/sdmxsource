@@ -73,7 +73,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         public RESTStructureQueryCoreV2(IStructureReference structureReference)
             : base(structureReference)
         {
-            this.StructureReferences.Add(structureReference);
+            StructureReferences.Add(structureReference);
         }
 
         /// <summary>
@@ -110,7 +110,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <summary>
         ///     Gets the structure reference.
         /// </summary>
-        public override IStructureReference StructureReference => this._structureReferences.FirstOrDefault();
+        public override IStructureReference StructureReference => _structureReferences.FirstOrDefault();
 
         /// <summary>
         ///     Gets the structure references.
@@ -119,7 +119,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._structureReferences;
+                return _structureReferences;
             }
         }
 
@@ -132,7 +132,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            foreach (var structureReference in this._structureReferences)
+            foreach (var structureReference in _structureReferences)
             {
                 string line = "ref: " + structureReference + "-detail:" + StructureQueryMetadata.StructureQueryDetail
                    + "-references:" + structureReference + "-specific"
@@ -181,7 +181,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </param>
         protected override void ParserQueryString(string[] queryString)
         {
-            this.FormatQuery(queryString);
+            FormatQuery(queryString);
 
             if (queryString.Length < 1)
             {
@@ -227,7 +227,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                         {
                             versionVal = null;
                         }
-                        this._structureReferences.Add(new StructureReferenceImpl(agencyId, id, versionVal, structureTypeHolder));
+                        _structureReferences.Add(new StructureReferenceImpl(agencyId, id, versionVal, structureTypeHolder));
                     }
                 }
             }

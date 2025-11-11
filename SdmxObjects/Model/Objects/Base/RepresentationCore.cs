@@ -95,12 +95,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             if (representationMutableObject.TextFormat != null)
             {
-                this._textFormat = new TextFormatObjectCore(representationMutableObject.TextFormat, this);
+                _textFormat = new TextFormatObjectCore(representationMutableObject.TextFormat, this);
             }
 
             if (representationMutableObject.Representation != null)
             {
-                this._representation = new CrossReferenceImpl(this, representationMutableObject.Representation);
+                _representation = new CrossReferenceImpl(this, representationMutableObject.Representation);
             }
 
             if (representationMutableObject.MinOccurs.HasValue)
@@ -108,32 +108,32 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 var minOccursValue = representationMutableObject.MinOccurs.Value;
                 if (minOccursValue < 0)
                 {
-                    this._minOccurs = null;
+                    _minOccurs = null;
                 }
                 else
                 {
-                    this._minOccurs = minOccursValue;
+                    _minOccurs = minOccursValue;
                 }
             }
             else
             {
-                this._minOccurs = null;
+                _minOccurs = null;
             }
 
 
-            this._maxOccurs = representationMutableObject.MaxOccurs;
+            _maxOccurs = representationMutableObject.MaxOccurs;
 
             if (!(parent is IMetadataAttributeObject) && _representation == null
                 && _textFormat == null
-                && (this._minOccurs != null || this._maxOccurs != null) )
+                && (_minOccurs != null || _maxOccurs != null) )
             {
                 ITextFormatMutableObject impliedTextFormat = new TextFormatMutableCore();
                 impliedTextFormat.TextType = Api.Constants.TextType.GetFromEnum(TextEnumType.String);
-                this._textFormat = new TextFormatObjectCore(impliedTextFormat, this);
+                _textFormat = new TextFormatObjectCore(impliedTextFormat, this);
             }
 
 
-            this.Validate();
+            Validate();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -160,19 +160,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             if (conceptRepresentation.TextFormat != null)
             {
-                this._textFormat = new TextFormatObjectCore(conceptRepresentation.TextFormat, this);
+                _textFormat = new TextFormatObjectCore(conceptRepresentation.TextFormat, this);
             }
 
             if (conceptRepresentation.Enumeration != null)
             {
-                this._representation = RefUtil.CreateReference(this, conceptRepresentation.Enumeration);
+                _representation = RefUtil.CreateReference(this, conceptRepresentation.Enumeration);
                 if (conceptRepresentation.EnumerationFormat != null)
                 {
-                    this._textFormat = new TextFormatObjectCore(conceptRepresentation.EnumerationFormat, this);
+                    _textFormat = new TextFormatObjectCore(conceptRepresentation.EnumerationFormat, this);
                 }
             }
 
-            this.Validate();
+            Validate();
         }
 
         /// <summary>
@@ -195,7 +195,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             if (representationType.TextFormat != null)
             {
-                this._textFormat = new TextFormatObjectCore(representationType.TextFormat, this);
+                _textFormat = new TextFormatObjectCore(representationType.TextFormat, this);
             }
 
             ItemSchemeReferenceBaseType reference;
@@ -210,14 +210,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             if (reference != null)
             {
-                this._representation = RefUtil.CreateReference(this, reference);
+                _representation = RefUtil.CreateReference(this, reference);
                 if (representationType.EnumerationFormat != null)
                 {
-                    this._textFormat = new TextFormatObjectCore(representationType.EnumerationFormat, this);
+                    _textFormat = new TextFormatObjectCore(representationType.EnumerationFormat, this);
                 }
             }
 
-            this.Validate();
+            Validate();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -253,7 +253,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             if (textFormat0 != null)
             {
-                this._textFormat = new TextFormatObjectCore(textFormat0, this);
+                _textFormat = new TextFormatObjectCore(textFormat0, this);
             }
 
             if (parent == null)
@@ -265,7 +265,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 if (string.IsNullOrWhiteSpace(codelistAgency))
                 {
-                    codelistAgency = this.MaintainableParent.AgencyId;
+                    codelistAgency = MaintainableParent.AgencyId;
                 }
 
                 SdmxStructureType structureType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList);
@@ -281,7 +281,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     }
                 }
 
-                this._representation = new CrossReferenceImpl(
+                _representation = new CrossReferenceImpl(
                     this, 
                     codelistAgency, 
                     codelistId, 
@@ -289,7 +289,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     structureType);
             }
 
-            this.Validate();
+            Validate();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -315,7 +315,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             if (!string.IsNullOrWhiteSpace(codelistId))
             {
-                this._representation = new CrossReferenceImpl(
+                _representation = new CrossReferenceImpl(
                     this, 
                     parent.MaintainableParent.AgencyId, 
                     codelistId, 
@@ -323,7 +323,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList));
             }
 
-            this.Validate();
+            Validate();
         }
 
         /// <summary>
@@ -333,7 +333,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._representation;
+                return _representation;
             }
         }
 
@@ -344,15 +344,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._textFormat;
+                return _textFormat;
             }
         }
 
         /// <inheritdoc/>
-        public int? MinOccurs => this._minOccurs;
+        public int? MinOccurs => _minOccurs;
 
         /// <inheritdoc/>
-        public IOccurenceObject MaxOccurs => this._maxOccurs;
+        public IOccurenceObject MaxOccurs => _maxOccurs;
 
         /// <summary>
         ///     The deep equals.
@@ -372,26 +372,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var that = (IRepresentation)sdmxObject;
                 bool returnVal = true;
-                if (!this.Equivalent(this._representation, that.Representation, "Representation", diff))
+                if (!Equivalent(_representation, that.Representation, "Representation", diff))
                 {
                     returnVal = false;
                 }
-                if (!this.Equivalent(this._textFormat, that.TextFormat, includeFinalProperties,diff))
+                if (!Equivalent(_textFormat, that.TextFormat, includeFinalProperties,diff))
                 {
                     returnVal = false;
                 }
-                if (!Nullable<int>.Equals(this._minOccurs, that.MinOccurs))
+                if (!Nullable<int>.Equals(_minOccurs, that.MinOccurs))
                 {
-                    diff.AddDiff(this, "MinOccurs", this._minOccurs, that.MinOccurs);
+                    diff.AddDiff(this, "MinOccurs", _minOccurs, that.MinOccurs);
                     return false;
                 }
 
                 var maxOccurs = true;
-                if (this._maxOccurs == null)
+                if (_maxOccurs == null)
                 {
                     if (that.MaxOccurs != null)
                     {
@@ -402,7 +402,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 {
                     maxOccurs = false;
                 }
-                else if (this._maxOccurs.IsUnbounded)
+                else if (_maxOccurs.IsUnbounded)
                 {
                     if (!that.MaxOccurs.IsUnbounded)
                     {
@@ -413,14 +413,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 {
                     maxOccurs = false;
                 }
-                else if (that.MaxOccurs.Occurrences != this._maxOccurs.Occurrences) 
+                else if (that.MaxOccurs.Occurrences != _maxOccurs.Occurrences) 
                 {
                     maxOccurs = false;
                 }
 
                 if (!maxOccurs)
                 {
-                    diff.AddDiff(this, "MaxOccurs", this._maxOccurs, that.MaxOccurs);
+                    diff.AddDiff(this, "MaxOccurs", _maxOccurs, that.MaxOccurs);
                 }
 
                 return returnVal && maxOccurs; 
@@ -436,7 +436,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this._textFormat, composites);
+            AddToCompositeSet(_textFormat, composites);
             return composites;
         }
 
@@ -446,24 +446,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (this._representation == null && this._textFormat == null)
+            if (_representation == null && _textFormat == null)
             {
                 throw new SdmxSemmanticException("Representation must have a codelist reference or text format");
             }
 
-            if (this._maxOccurs == null)
+            if (_maxOccurs == null)
             {
-                this._maxOccurs = FiniteOccurenceObjectCore.DefaultValue;
+                _maxOccurs = FiniteOccurenceObjectCore.DefaultValue;
             }
 
-            if (!this._maxOccurs.IsUnbounded && this._minOccurs > this._maxOccurs.Occurrences)
+            if (!_maxOccurs.IsUnbounded && _minOccurs > _maxOccurs.Occurrences)
             {
                 throw new SdmxSemmanticException("minOccurs cannot be larger than maxOccurs");
             }
 
-            if (this._minOccurs > 1 || this._maxOccurs.IsUnbounded || this._maxOccurs.Occurrences > 1)
+            if (_minOccurs > 1 || _maxOccurs.IsUnbounded || _maxOccurs.Occurrences > 1)
             {
-                if (!(this.Parent is IMeasure) && !(this.Parent is IAttributeObject))
+                if (!(Parent is IMeasure) && !(Parent is IAttributeObject))
                 {
                     throw new SdmxSemmanticException("Array values supported only on Measure/Data Attributes");
                 }

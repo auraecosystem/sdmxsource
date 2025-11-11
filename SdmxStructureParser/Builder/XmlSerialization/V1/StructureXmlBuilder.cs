@@ -87,7 +87,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
             HeaderType headerType;
             if (buildFrom.Header != null)
             {
-                headerType = this._structureHeaderXmlBuilder.Build(buildFrom.Header);
+                headerType = _structureHeaderXmlBuilder.Build(buildFrom.Header);
                 returnType.Header = headerType;
             }
             else
@@ -107,7 +107,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
                 /* foreach */
                 foreach (ICodelistObject codelistBean in buildFrom.Codelists)
                 {
-                    codeListsType.CodeList.Add(this._codelistXmlBuilder.Build(codelistBean));
+                    codeListsType.CodeList.Add(_codelistXmlBuilder.Build(codelistBean));
                 }
             }
 
@@ -123,7 +123,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
                     /* foreach */
                     foreach (IConceptObject conceptBean in conceptSchemeBean.Items)
                     {
-                        conceptsType.Concept.Add(this._conceptXmlBuilder.Build(conceptBean));
+                        conceptsType.Concept.Add(_conceptXmlBuilder.Build(conceptBean));
                     }
                 }
             }
@@ -137,7 +137,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
                 /* foreach */
                 foreach (IDataStructureObject currentBean in buildFrom.DataStructures)
                 {
-                    keyFamiliesType.KeyFamily.Add(this._dataStructureXmlBuilder.Build(currentBean));
+                    keyFamiliesType.KeyFamily.Add(_dataStructureXmlBuilder.Build(currentBean));
                 }
             }
 
@@ -149,7 +149,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
 
                 foreach (IAgency agencyBean in buildFrom.Agencies)
                 {
-                    agencies.Agency.Add(this._agencyXmlBuilder.Build(agencyBean));
+                    agencies.Agency.Add(_agencyXmlBuilder.Build(agencyBean));
                 }
             }
 

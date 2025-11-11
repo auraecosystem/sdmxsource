@@ -62,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// </param>
         public ErrorWriterManager(params IErrorWriterFactory[] errorWriterFactory)
         {
-            this._errorWriterFactory = new List<IErrorWriterFactory>(errorWriterFactory ?? new[] { new SdmxErrorWriterFactory() });
+            _errorWriterFactory = new List<IErrorWriterFactory>(errorWriterFactory ?? new[] { new SdmxErrorWriterFactory() });
         }
 
         /// <summary>
@@ -75,7 +75,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// <exception cref="SdmxNotImplementedException">Could not write error out in format outputFormat</exception>
         public int WriteError(Exception ex, Stream outPutStream, IErrorFormat outputFormat)
         {
-            return this.GetErrorWriterEngine(outputFormat).WriteError(ex, outPutStream);
+            return GetErrorWriterEngine(outputFormat).WriteError(ex, outPutStream);
         }
 
         /// <summary>
@@ -86,7 +86,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// <exception cref="SdmxNotImplementedException">Could not write error out in format <paramref name="outputFormat"/></exception>
         private IErrorWriterEngine GetErrorWriterEngine(IErrorFormat outputFormat)
         {
-            foreach (var factory in this._errorWriterFactory)
+            foreach (var factory in _errorWriterFactory)
             {
                 IErrorWriterEngine engine = factory.GetErrorWriterEngine(outputFormat);
                 if (engine != null)

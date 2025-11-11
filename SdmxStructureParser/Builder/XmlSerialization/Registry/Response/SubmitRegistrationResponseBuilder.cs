@@ -63,7 +63,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// </summary>
         public SubmitRegistrationResponseBuilder()
         {
-            this._submitRegistrationResponseBuilderV2 = SubmitRegistrationResponseBuilderV2.Instance;
+            _submitRegistrationResponseBuilderV2 = SubmitRegistrationResponseBuilderV2.Instance;
         }
 
         /// <summary>
@@ -83,7 +83,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         {
             // FUNC ERROR CODE?
             // TODO use a constant for 1000
-            return this._errorResponseBuilder.BuildErrorResponse(exception, "1000");
+            return _errorResponseBuilder.BuildErrorResponse(exception, "1000");
         }
 
         /// <summary>
@@ -106,9 +106,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             switch (schemaVersion)
             {
                 case SdmxSchemaEnumType.VersionTwo:
-                    return this._submitRegistrationResponseBuilderV2.BuildResponse(responses);
+                    return _submitRegistrationResponseBuilderV2.BuildResponse(responses);
                 case SdmxSchemaEnumType.VersionTwoPointOne:
-                    return this._submitRegistrationResponseBuilderV21.BuildResponse(responses);
+                    return _submitRegistrationResponseBuilderV21.BuildResponse(responses);
                 default:
                     throw new SdmxNotImplementedException(ExceptionCode.Unsupported, schemaVersion);
             }

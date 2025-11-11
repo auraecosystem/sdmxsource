@@ -64,12 +64,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             IList<ITextTypeWrapper> collection = buildFrom.Names;
             if (ObjectUtil.ValidCollection(collection))
             {
-                builtObj.Description = this.GetTextType(collection);
+                builtObj.Description = GetTextType(collection);
             }
 
-            if (this.HasAnnotations(buildFrom))
+            if (HasAnnotations(buildFrom))
             {
-                builtObj.Annotations = this.GetAnnotationsType(buildFrom);
+                builtObj.Annotations = GetAnnotationsType(buildFrom);
             }
 
             string value = buildFrom.Id;

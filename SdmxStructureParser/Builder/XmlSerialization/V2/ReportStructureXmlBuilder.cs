@@ -64,7 +64,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 throw new ArgumentNullException("builderFactory");
             }
 
-            this._metadataAttributeXmlBuilder = builderFactory.GetBuilder<MetadataAttributeType, IMetadataAttributeObject>();
+            _metadataAttributeXmlBuilder = builderFactory.GetBuilder<MetadataAttributeType, IMetadataAttributeObject>();
         }
 
         /// <summary>
@@ -73,7 +73,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <param name="metadataAttributeXmlBuilder">The metadata attribute XML builder.</param>
         public ReportStructureXmlBuilder(IBuilder<MetadataAttributeType, IMetadataAttributeObject> metadataAttributeXmlBuilder)
         {
-            this._metadataAttributeXmlBuilder = metadataAttributeXmlBuilder ?? new MetadataAttributeXmlBuilder();
+            _metadataAttributeXmlBuilder = metadataAttributeXmlBuilder ?? new MetadataAttributeXmlBuilder();
         }
 
         /// <summary>
@@ -117,7 +117,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 
             var text = new TextType();
             builtObj.Name.Add(text);
-            this.SetDefaultText(text);
+            SetDefaultText(text);
 
             IList<IMetadataAttributeObject> metadataAttributes = buildFrom.MetadataAttributes;
             if (ObjectUtil.ValidCollection(metadataAttributes))
@@ -125,14 +125,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 /* foreach */
                 foreach (IMetadataAttributeObject currentMa in metadataAttributes)
                 {
-                    builtObj.MetadataAttribute.Add(this._metadataAttributeXmlBuilder.Build(currentMa));
+                    builtObj.MetadataAttribute.Add(_metadataAttributeXmlBuilder.Build(currentMa));
                 }
             }
 
             // needs to be last in .NET
-            if (this.HasAnnotations(buildFrom))
+            if (HasAnnotations(buildFrom))
             {
-                builtObj.Annotations = this.GetAnnotationsType(buildFrom);
+                builtObj.Annotations = GetAnnotationsType(buildFrom);
             }
 
             return builtObj;

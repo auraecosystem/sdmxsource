@@ -102,9 +102,9 @@ namespace Estat.Sri.SdmxParseBase.Engine
             }
 
             // initialise fields
-            this._elements.Clear();
-            this._headerObject = new HeaderMutable();
-            this._text = null;
+            _elements.Clear();
+            _headerObject = new HeaderMutable();
+            _text = null;
 
             // initialise local variables
             object parent = null;
@@ -120,24 +120,24 @@ namespace Estat.Sri.SdmxParseBase.Engine
                         {
                             bool isEmpty = reader.IsEmptyElement;
                             localName = reader.LocalName;
-                            if (this._elements.Count > 0)
+                            if (_elements.Count > 0)
                             {
-                                parent = this._elements.Peek();
+                                parent = _elements.Peek();
                             }
 
-                            this.Attributes.Clear();
+                            Attributes.Clear();
                             for (int i = 0; i < reader.AttributeCount; i++)
                             {
                                 // NOTE, reader moves to attribute
                                 reader.MoveToAttribute(i);
-                                this.Attributes.Add(reader.Name, reader.Value);
+                                Attributes.Add(reader.Name, reader.Value);
                             }
 
-                            this._lang = reader.XmlLang;
-                            object current = this.HandleElement(parent, localName);
+                            _lang = reader.XmlLang;
+                            object current = HandleElement(parent, localName);
                             if (!isEmpty)
                             {
-                                this._elements.Push(current);
+                                _elements.Push(current);
                             }
 
                             break;
@@ -145,30 +145,30 @@ namespace Estat.Sri.SdmxParseBase.Engine
 
                     case XmlNodeType.EndElement:
                         {
-                            if (this._elements.Count > 0)
+                            if (_elements.Count > 0)
                             {
-                                this._elements.Pop();
-                                if (this._text != null)
+                                _elements.Pop();
+                                if (_text != null)
                                 {
-                                    parent = this._elements.Peek();
+                                    parent = _elements.Peek();
                                     localName = reader.LocalName;
-                                    this.HandleElementEnd(parent, localName);
+                                    HandleElementEnd(parent, localName);
                                 }
                             }
 
-                            this._text = null;
+                            _text = null;
                             break;
                         }
 
                     case XmlNodeType.Text:
-                        this._text = reader.Value;
+                        _text = reader.Value;
                         break;
                 }
 
-                completed = this._elements.Count == 0;
+                completed = _elements.Count == 0;
             }
 
-            return this._headerObject.ImmutableInstance;
+            return _headerObject.ImmutableInstance;
         }
 
         /// <summary>
@@ -180,7 +180,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         private PartyMutable CreatePartyType()
         {
             var party = new PartyMutable();
-            party.Id = Helper.Helper.TrySetFromAttribute(this.Attributes, AttributeNameTable.id, party.Id);
+            party.Id = Helper.Helper.TrySetFromAttribute(Attributes, AttributeNameTable.id, party.Id);
             return party;
         }
 
@@ -205,15 +205,15 @@ namespace Estat.Sri.SdmxParseBase.Engine
 
             if (NameTableCache.IsElement(localName, ElementNameTable.Name))
             {
-                contact.AddName(new TextTypeWrapperMutableCore { Locale = this._lang, Value = this._text });
+                contact.AddName(new TextTypeWrapperMutableCore { Locale = _lang, Value = _text });
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.Department))
             {
-                contact.Departments.Add(new TextTypeWrapperMutableCore { Locale = this._lang, Value = this._text });
+                contact.Departments.Add(new TextTypeWrapperMutableCore { Locale = _lang, Value = _text });
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.Role))
             {
-                contact.AddRole(new TextTypeWrapperMutableCore { Locale = this._lang, Value = this._text });
+                contact.AddRole(new TextTypeWrapperMutableCore { Locale = _lang, Value = _text });
             }
             else
             {
@@ -223,19 +223,19 @@ namespace Estat.Sri.SdmxParseBase.Engine
                     switch (element)
                     {
                         case ElementNameTable.Telephone:
-                            contact.Telephone.Add(this._text);
+                            contact.Telephone.Add(_text);
                             break;
                         case ElementNameTable.Fax:
-                            contact.Fax.Add(this._text);
+                            contact.Fax.Add(_text);
                             break;
                         case ElementNameTable.X400:
-                            contact.X400.Add(this._text);
+                            contact.X400.Add(_text);
                             break;
                         case ElementNameTable.URI:
-                            contact.Uri.Add(this._text);
+                            contact.Uri.Add(_text);
                             break;
                         case ElementNameTable.Email:
-                            contact.Email.Add(this._text);
+                            contact.Email.Add(_text);
                             break;
                     }
                 }
@@ -261,14 +261,14 @@ namespace Estat.Sri.SdmxParseBase.Engine
             object current = null;
             if (NameTableCache.IsElement(localName, ElementNameTable.Receiver))
             {
-                PartyMutable party = this.CreatePartyType();
-                this._headerObject.Receiver.Add(party);
+                PartyMutable party = CreatePartyType();
+                _headerObject.Receiver.Add(party);
                 current = party;
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.Sender))
             {
-                PartyMutable party = this.CreatePartyType();
-                this._headerObject.Sender = party;
+                PartyMutable party = CreatePartyType();
+                _headerObject.Sender = party;
                 current = party;
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.Contact))
@@ -303,89 +303,89 @@ namespace Estat.Sri.SdmxParseBase.Engine
             {
                 if (NameTableCache.IsElement(localName, ElementNameTable.Name))
                 {
-                    partyType.Name.Add(new TextTypeWrapperImpl(this._lang, this._text, null));
+                    partyType.Name.Add(new TextTypeWrapperImpl(_lang, _text, null));
 
                     // TODO: check if sending null is correct
                 }
             }
-            else if (this.HandleChildText(parent as IContactMutableObject, localName))
+            else if (HandleChildText(parent as IContactMutableObject, localName))
             {
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.ID))
             {
-                this._headerObject.Id = this._text;
+                _headerObject.Id = _text;
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.Test))
             {
-                this._headerObject.Test = XmlConvert.ToBoolean(this._text);
+                _headerObject.Test = XmlConvert.ToBoolean(_text);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.Truncated))
             {
-                this._headerObject.AdditionalAttribtues.Add("Truncated", this._text);
+                _headerObject.AdditionalAttribtues.Add("Truncated", _text);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.Name))
             {
-                this._headerObject.Name.Add(new TextTypeWrapperImpl(this._lang, this._text, null));
+                _headerObject.Name.Add(new TextTypeWrapperImpl(_lang, _text, null));
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.Prepared))
             {
-                this._headerObject.Prepared = XmlConvert.ToDateTime(
-                    this._text, 
+                _headerObject.Prepared = XmlConvert.ToDateTime(
+                    _text, 
                     XmlDateTimeSerializationMode.RoundtripKind);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.KeyFamilyRef))
             {
                 //// TODO in writer they are not used like this
-                this._headerObject.AdditionalAttribtues.Add(
+                _headerObject.AdditionalAttribtues.Add(
                     NameTableCache.GetElementName(ElementNameTable.KeyFamilyRef), 
-                    this._text);
+                    _text);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.KeyFamilyAgency))
             {
                 //// TODO in writer they are not used like this
-                this._headerObject.AdditionalAttribtues.Add(
+                _headerObject.AdditionalAttribtues.Add(
                     NameTableCache.GetElementName(ElementNameTable.KeyFamilyAgency), 
-                    this._text);
+                    _text);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.DataSetAgency))
             {
-                this._headerObject.AdditionalAttribtues.Add(
+                _headerObject.AdditionalAttribtues.Add(
                     NameTableCache.GetElementName(ElementNameTable.DataSetAgency), 
-                    this._text);
+                    _text);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.DataSetID))
             {
-                this._headerObject.DatasetId = this._text;
+                _headerObject.DatasetId = _text;
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.DataSetAction))
             {
                 DatasetActionEnumType action;
-                if (Enum.TryParse(this._text, out action))
+                if (Enum.TryParse(_text, out action))
                 {
-                    this._headerObject.Action = DatasetAction.GetFromEnum(action);
+                    _headerObject.Action = DatasetAction.GetFromEnum(action);
                 }
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.Extracted))
             {
-                this._headerObject.Extracted = XmlConvert.ToDateTime(
-                    this._text, 
+                _headerObject.Extracted = XmlConvert.ToDateTime(
+                    _text, 
                     XmlDateTimeSerializationMode.RoundtripKind);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.ReportingBegin))
             {
-                this._headerObject.ReportingBegin = XmlConvert.ToDateTime(
-                    this._text, 
+                _headerObject.ReportingBegin = XmlConvert.ToDateTime(
+                    _text, 
                     XmlDateTimeSerializationMode.RoundtripKind);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.ReportingEnd))
             {
-                this._headerObject.ReportingEnd = XmlConvert.ToDateTime(
-                    this._text, 
+                _headerObject.ReportingEnd = XmlConvert.ToDateTime(
+                    _text, 
                     XmlDateTimeSerializationMode.RoundtripKind);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.Source))
             {
-                this._headerObject.Source.Add(new TextTypeWrapperImpl(this._lang, this._text, null));
+                _headerObject.Source.Add(new TextTypeWrapperImpl(_lang, _text, null));
             }
         }
 
@@ -433,7 +433,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             {
                 get
                 {
-                    return this._additionalAttributes;
+                    return _additionalAttributes;
                 }
             }
 
@@ -478,30 +478,30 @@ namespace Estat.Sri.SdmxParseBase.Engine
             {
                 get
                 {
-                    var receivers = (from party in this._receiver
+                    var receivers = (from party in _receiver
                                      let mutable = party as PartyMutable
                                      select mutable != null ? mutable.ImmutableInstance : party).ToArray();
-                    var partyMutable = this.Sender as PartyMutable;
+                    var partyMutable = Sender as PartyMutable;
                     var sender = partyMutable != null
                                      ? partyMutable.ImmutableInstance
-                                     : this.Sender;
+                                     : Sender;
                     return new HeaderImpl(
-                        this._additionalAttributes, 
-                        this._structureReferences, 
-                        this.DataProviderReference, 
-                        this.Action, 
-                        this.Id, 
-                        this.DatasetId, 
-                        this.EmbargoDate, 
-                        this.Extracted, 
-                        this.Prepared, 
-                        this.ReportingBegin, 
-                        this.ReportingEnd, 
-                        this._name, 
-                        this._source, 
+                        _additionalAttributes, 
+                        _structureReferences, 
+                        DataProviderReference, 
+                        Action, 
+                        Id, 
+                        DatasetId, 
+                        EmbargoDate, 
+                        Extracted, 
+                        Prepared, 
+                        ReportingBegin, 
+                        ReportingEnd, 
+                        _name, 
+                        _source, 
                         receivers, 
                         sender, 
-                        this.Test);
+                        Test);
                 }
             }
 
@@ -512,7 +512,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             {
                 get
                 {
-                    return this._name;
+                    return _name;
                 }
             }
 
@@ -528,7 +528,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             {
                 get
                 {
-                    return this._receiver;
+                    return _receiver;
                 }
             }
 
@@ -554,7 +554,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             {
                 get
                 {
-                    return this._source;
+                    return _source;
                 }
             }
 
@@ -570,7 +570,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             {
                 get
                 {
-                    return new Dictionary<string, string>(this._additionalAttributes);
+                    return new Dictionary<string, string>(_additionalAttributes);
                 }
             }
 
@@ -581,7 +581,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             {
                 get
                 {
-                    return new List<ITextTypeWrapper>(this._name);
+                    return new List<ITextTypeWrapper>(_name);
                 }
             }
 
@@ -592,7 +592,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             {
                 get
                 {
-                    return this._receiver.ToArray();
+                    return _receiver.ToArray();
                 }
             }
 
@@ -603,7 +603,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             {
                 get
                 {
-                    return new List<ITextTypeWrapper>(this._source);
+                    return new List<ITextTypeWrapper>(_source);
                 }
             }
 
@@ -614,7 +614,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             {
                 get
                 {
-                    return this._structureReferences.ToArray();
+                    return _structureReferences.ToArray();
                 }
             }
 
@@ -624,7 +624,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             /// <param name="name">The name.</param>
             public void AddName(ITextTypeWrapper name)
             {
-                this._name.Add(name);
+                _name.Add(name);
             }
 
             /// <summary>
@@ -633,7 +633,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             /// <param name="recevier">The receiver.</param>
             public void AddReciever(IParty recevier)
             {
-                this._receiver.Add(recevier);
+                _receiver.Add(recevier);
             }
 
             /// <summary>
@@ -642,7 +642,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             /// <param name="source">The source.</param>
             public void AddSource(ITextTypeWrapper source)
             {
-                this._source.Add(source);
+                _source.Add(source);
             }
 
             /// <summary>
@@ -651,7 +651,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             /// <param name="datasetStructureReference">The dataset structure reference.</param>
             public void AddStructure(IDatasetStructureReference datasetStructureReference)
             {
-                this._structureReferences.Add(datasetStructureReference);
+                _structureReferences.Add(datasetStructureReference);
             }
 
             /// <summary>
@@ -666,7 +666,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             public string GetAdditionalAttribtue(string headerField)
             {
                 string value;
-                if (this._additionalAttributes.TryGetValue(headerField, out value))
+                if (_additionalAttributes.TryGetValue(headerField, out value))
                 {
                     return value;
                 }
@@ -685,7 +685,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             /// </returns>
             public IDatasetStructureReference GetStructureById(string structureId)
             {
-                foreach (IDatasetStructureReference currentStructure in this._structureReferences)
+                foreach (IDatasetStructureReference currentStructure in _structureReferences)
                 {
                     if (currentStructure.Id.Equals(structureId))
                     {
@@ -707,7 +707,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             /// </returns>
             public bool HasAdditionalAttribute(string headerField)
             {
-                return this._additionalAttributes.ContainsKey(headerField);
+                return _additionalAttributes.ContainsKey(headerField);
             }
         }
 
@@ -738,7 +738,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             {
                 get
                 {
-                    return this._contacts;
+                    return _contacts;
                 }
             }
 
@@ -749,12 +749,12 @@ namespace Estat.Sri.SdmxParseBase.Engine
             {
                 get
                 {
-                    return this._id;
+                    return _id;
                 }
 
                 set
                 {
-                    this._id = value;
+                    _id = value;
                 }
             }
 
@@ -768,7 +768,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             {
                 get
                 {
-                    return new PartyCore(this._name, this._id, this._contacts, null);
+                    return new PartyCore(_name, _id, _contacts, null);
                 }
             }
 
@@ -779,7 +779,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             {
                 get
                 {
-                    return this._name;
+                    return _name;
                 }
             }
 
@@ -801,7 +801,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             {
                 get
                 {
-                    return this._contacts.ToArray();
+                    return _contacts.ToArray();
                 }
             }
 
@@ -812,7 +812,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             {
                 get
                 {
-                    return new List<ITextTypeWrapper>(this._name);
+                    return new List<ITextTypeWrapper>(_name);
                 }
             }
         }

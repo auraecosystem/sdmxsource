@@ -64,7 +64,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects.sdmx30
 
         public StructureDocumentParser(IReadableDataLocation dataLocation)
         {
-            this._dataLocation = dataLocation;
+            _dataLocation = dataLocation;
         }
 
         public ISdmxObjects Build()
@@ -72,12 +72,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects.sdmx30
             Reset();
             if (ProcessStructures())
             {
-                ISdmxObjects parse = this._structures.Parse(reader);
-                this._sdmxObjects.Merge(parse);
+                ISdmxObjects parse = _structures.Parse(reader);
+                _sdmxObjects.Merge(parse);
 
             }
             Close();
-            return this._sdmxObjects;
+            return _sdmxObjects;
         }
 
         public void Reset()
@@ -86,7 +86,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects.sdmx30
             {
                 _parserInputStream = _dataLocation.InputStream;
                 reader = XMLParser.CreateSdmxMlReader(_parserInputStream, SdmxSchemaEnumType.VersionThree);
-                this._headerObject = ProcessHeader();
+                _headerObject = ProcessHeader();
             }
             catch (XmlException e)
             {
@@ -356,11 +356,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects.sdmx30
                     throw new SystemException("Error trying to close reader : " + e);
                 }
             }
-            if (this._parserInputStream != null)
+            if (_parserInputStream != null)
             {
                 try
                 {
-                    this._parserInputStream.Close();
+                    _parserInputStream.Close();
                 }
                 catch (Exception e)
                 {
@@ -380,7 +380,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects.sdmx30
         /// <returns>bool If the Xml Element Structures was found or not</returns>
         private bool ProcessStructures()
         {
-            this._sdmxObjects = new SdmxObjectsImpl(this._headerObject);
+            _sdmxObjects = new SdmxObjectsImpl(_headerObject);
             while (reader.Read())
             {
                 var nodeType = reader.NodeType;

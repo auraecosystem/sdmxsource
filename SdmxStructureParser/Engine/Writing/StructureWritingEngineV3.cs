@@ -62,10 +62,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             {
                 throw new ArgumentNullException("OutputStream");
             }
-            this._config = config;
+            _config = config;
             try
             {
-                this._writer = CreateXMLStreamWriter(config.GetOutputStream());
+                _writer = CreateXMLStreamWriter(config.GetOutputStream());
             }
             catch (XmlException e)
             {
@@ -99,7 +99,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// <inheritdoc/>
         public void WriteStructures(ISdmxObjects objects)
         {
-            this.WriteStructures(objects, null, null);
+            WriteStructures(objects, null, null);
         }
 
         /// <inheritdoc/>
@@ -113,7 +113,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// <inheritdoc/>
         public void WriteStructure(IMaintainableObject obj)
         {
-            this.WriteStructure(obj, null, null);
+            WriteStructure(obj, null, null);
         }
 
         /// <inheritdoc/>
@@ -265,7 +265,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
         public void Dispose()
         {
-            this.Dispose(true);
+            Dispose(true);
         }
 
         protected void Dispose(bool managed)
@@ -274,7 +274,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             {
                 return;
             }
-            this._disposed = true;
+            _disposed = true;
             if (managed)
             {
                 Close();

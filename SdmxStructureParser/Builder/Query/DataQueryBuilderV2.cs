@@ -169,7 +169,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             /// </summary>
             public DataQueryProcessor()
             {
-                this._dataQuerySelectionGroups = new HashSet<IDataQuerySelectionGroup>();
+                _dataQuerySelectionGroups = new HashSet<IDataQuerySelectionGroup>();
             }
 
             /// <summary>
@@ -181,7 +181,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             public DataQueryProcessor(int defaultLimit)
                 : this()
             {
-                this._defaultLimit = defaultLimit;
+                _defaultLimit = defaultLimit;
             }
 
             /// <summary>
@@ -205,13 +205,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                     throw new ArgumentNullException("structureRetrievalManager");
                 }
 
-                this.ProcessDataWhere(dataWhereType);
-                this.ProcessAnd(dataWhereType.And);
+                ProcessDataWhere(dataWhereType);
+                ProcessAnd(dataWhereType.And);
 
                 IMaintainableRefObject flowRef = new MaintainableRefObjectImpl(
-                    this._agencyId, 
-                    this._dataflowId, 
-                    this._version);
+                    _agencyId, 
+                    _dataflowId, 
+                    _version);
                 IDataflowObject dataflow = structureRetrievalManager.GetMaintainableObject<IDataflowObject>(flowRef);
                 if (dataflow == null)
                 {
@@ -234,7 +234,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 }
 
                 var convertedDataQuerySelectionGroups = ConvertConceptIdToComponentId(
-                    this._dataQuerySelectionGroups, 
+                    _dataQuerySelectionGroups, 
                     dataStructureBean);
 
                 // FUNC Data Provider
@@ -242,7 +242,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                     dataStructureBean, 
                     null, 
                     null, 
-                    this._defaultLimit /* was null TODO */, 
+                    _defaultLimit /* was null TODO */, 
                     true, 
                     null, 
                     dataflow, 
@@ -412,7 +412,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             {
                 if (ObjectUtil.ValidCollection(selections) || dateFrom != null || dateTo != null)
                 {
-                    this._dataQuerySelectionGroups.Add(new DataQuerySelectionGroupImpl(selections, dateFrom, dateTo));
+                    _dataQuerySelectionGroups.Add(new DataQuerySelectionGroupImpl(selections, dateFrom, dateTo));
                 }
             }
 
@@ -467,14 +467,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                         }
                     }
 
-                    this.HandleAgencyID(andType);
+                    HandleAgencyID(andType);
 
-                    this.HandleDsd(andType);
+                    HandleDsd(andType);
 
-                    this.HandleDataflow(andType);
+                    HandleDataflow(andType);
 
-                    this.ProcessOr(andType.Or, selections);
-                    this.AddGroupIfSelectionsExist(selections, dateFrom, dateTo);
+                    ProcessOr(andType.Or, selections);
+                    AddGroupIfSelectionsExist(selections, dateFrom, dateTo);
                 }
             }
 
@@ -493,12 +493,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                         throw new SdmxNotImplementedException("Multiple Dataflow Ids not supported in an AND operation");
                     }
 
-                    if (this._dataflowId != null && !andType.Dataflow[0].Equals(this._dataflowId))
+                    if (_dataflowId != null && !andType.Dataflow[0].Equals(_dataflowId))
                     {
-                        throw new SdmxSemmanticException("Multiple Dataflow Ids not supported on DataWhere - got '" + this._dataflowId + "' and '" + andType.Dataflow[0] + "'");
+                        throw new SdmxSemmanticException("Multiple Dataflow Ids not supported on DataWhere - got '" + _dataflowId + "' and '" + andType.Dataflow[0] + "'");
                     }
 
-                    this._dataflowId = andType.Dataflow[0];
+                    _dataflowId = andType.Dataflow[0];
                 }
             }
 
@@ -518,12 +518,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                         throw new SdmxSemmanticException(ExceptionCode.QuerySelectionIllegalAndKeyfamily);
                     }
 
-                    if (this._keyFamilyId != null && !andType.KeyFamily[0].Equals(this._keyFamilyId))
+                    if (_keyFamilyId != null && !andType.KeyFamily[0].Equals(_keyFamilyId))
                     {
-                        throw new SdmxSemmanticException("Multiple Data Structure Ids not supported on DataWhere - got '" + this._keyFamilyId + "' and '" + andType.KeyFamily[0] + "'");
+                        throw new SdmxSemmanticException("Multiple Data Structure Ids not supported on DataWhere - got '" + _keyFamilyId + "' and '" + andType.KeyFamily[0] + "'");
                     }
 
-                    this._keyFamilyId = andType.KeyFamily[0];
+                    _keyFamilyId = andType.KeyFamily[0];
                 }
             }
 
@@ -543,12 +543,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                         throw new SdmxSemmanticException(ExceptionCode.QuerySelectionIllegalAndAgencyId);
                     }
 
-                    if (this._agencyId != null && !andType.AgencyID[0].Equals(this._agencyId))
+                    if (_agencyId != null && !andType.AgencyID[0].Equals(_agencyId))
                     {
-                        throw new SdmxSemmanticException("Multiple agency Ids not supported on DataWhere - got '" + this._agencyId + "' and '" + andType.AgencyID[0] + "'");
+                        throw new SdmxSemmanticException("Multiple agency Ids not supported on DataWhere - got '" + _agencyId + "' and '" + andType.AgencyID[0] + "'");
                     }
 
-                    this._agencyId = andType.AgencyID[0];
+                    _agencyId = andType.AgencyID[0];
                 }
             }
 
@@ -564,7 +564,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 {
                     foreach (AndType andType in andTypes)
                     {
-                        this.ProcessAnd(andType);
+                        ProcessAnd(andType);
                     }
                 }
             }
@@ -581,9 +581,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 ISdmxDate dateFrom = null;
                 ISdmxDate dateTo = null;
 
-                this._dataflowId = dataWhereType.Dataflow;
-                this._keyFamilyId = dataWhereType.KeyFamily;
-                this._version = dataWhereType.Version;
+                _dataflowId = dataWhereType.Dataflow;
+                _keyFamilyId = dataWhereType.KeyFamily;
+                _version = dataWhereType.Version;
 
                 if (dataWhereType.Time != null)
                 {
@@ -610,8 +610,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                     selections.Add(newSelection0);
                 }
 
-                this.ProcessOr(dataWhereType.Or, selections);
-                this.AddGroupIfSelectionsExist(selections, dateFrom, dateTo);
+                ProcessOr(dataWhereType.Or, selections);
+                AddGroupIfSelectionsExist(selections, dateFrom, dateTo);
             }
 
             /// <summary>
@@ -629,7 +629,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 {
                     foreach (OrType orType in orTypes)
                     {
-                        this.ProcessOr(orType, selections);
+                        ProcessOr(orType, selections);
                     }
                 }
             }
@@ -680,7 +680,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                             "Dataflow not supported in the IDataQuery.Or, please put in IDataQuery.And");
                     }
 
-                    this.ProcessAnd(orType.And);
+                    ProcessAnd(orType.And);
                 }
             }
         }
@@ -711,42 +711,42 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             /// </exception>
             public Time(TimeType timeType)
             {
-                this.DateFrom = null;
-                this.DateTo = null;
+                DateFrom = null;
+                DateTo = null;
                 if (timeType.Time != null)
                 {
-                    if (this.DateFrom != null)
+                    if (DateFrom != null)
                     {
                         throw new SdmxSemmanticException(ExceptionCode.QuerySelectionMultipleDateFrom);
                     }
 
-                    if (this.DateTo != null)
+                    if (DateTo != null)
                     {
                         throw new SdmxSemmanticException(ExceptionCode.QuerySelectionMultipleDateTo);
                     }
 
-                    this.DateFrom = ParseDate(timeType.Time);
-                    this.DateTo = ParseDate(timeType.Time);
+                    DateFrom = ParseDate(timeType.Time);
+                    DateTo = ParseDate(timeType.Time);
                 }
 
                 if (timeType.StartTime != null)
                 {
-                    if (this.DateFrom != null)
+                    if (DateFrom != null)
                     {
                         throw new SdmxSemmanticException(ExceptionCode.QuerySelectionMultipleDateFrom);
                     }
 
-                    this.DateFrom = ParseDate(timeType.StartTime);
+                    DateFrom = ParseDate(timeType.StartTime);
                 }
 
                 if (timeType.EndTime != null)
                 {
-                    if (this.DateTo != null)
+                    if (DateTo != null)
                     {
                         throw new SdmxSemmanticException(ExceptionCode.QuerySelectionMultipleDateTo);
                     }
 
-                    this.DateTo = ParseDate(timeType.EndTime);
+                    DateTo = ParseDate(timeType.EndTime);
                 }
             }
 

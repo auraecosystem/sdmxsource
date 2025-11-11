@@ -81,9 +81,9 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             if (NameTableCache.IsElement(localName, ElementNameTable.MetadataStructureDefinition))
             {
                 var codelist = new MetadataStructureDefinitionMutableCore();
-                ParseAttributes(codelist, this.Attributes);
+                ParseAttributes(codelist, Attributes);
                 parent.AddMetadataStructure(codelist);
-                actions = this.AddNameableAction(codelist, this.HandleChildElements);
+                actions = AddNameableAction(codelist, HandleChildElements);
             }
 
             return actions;
@@ -157,12 +157,12 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             ElementActions actions = null;
             if (NameTableCache.IsElement(localName, ElementNameTable.TargetIdentifiers))
             {
-                actions = this.BuildElementActions(parent, this.HandleChildElements, DoNothing);
+                actions = BuildElementActions(parent, HandleChildElements, DoNothing);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.ReportStructure))
             {
                 IReportStructureMutableObject reportStructure = new ReportStructureMutableCore();
-                ParseAttributes(reportStructure, this.Attributes);
+                ParseAttributes(reportStructure, Attributes);
                 parent.ReportStructures.Add(reportStructure);
                 string target = Helper.TrySetFromAttribute(Attributes, AttributeNameTable.target, (string)null);
                 if (target != null)
@@ -170,20 +170,20 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                     reportStructure.TargetMetadatas.Add(target);
                 }
 
-                actions = this.AddAnnotableAction(reportStructure, this.HandleChildElements, DoNothing);
+                actions = AddAnnotableAction(reportStructure, HandleChildElements, DoNothing);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.FullTargetIdentifier))
             {
                 var fullTarget = new MetadataTargetMutableCore();
-                ParseAttributes(fullTarget, this.Attributes);
+                ParseAttributes(fullTarget, Attributes);
 
                 parent.MetadataTargets.Add(fullTarget);
-                actions = this.AddAnnotableAction(fullTarget, this.HandleChildElements, DoNothing);
+                actions = AddAnnotableAction(fullTarget, HandleChildElements, DoNothing);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.PartialTargetIdentifier))
             {
                 var partialTarget = new MetadataTargetMutableCore();
-                ParseAttributes(partialTarget, this.Attributes);
+                ParseAttributes(partialTarget, Attributes);
                 if (!ObjectUtil.ValidCollection(parent.MetadataTargets))
                 {
                     throw new SdmxSyntaxException(
@@ -192,10 +192,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 
                 parent.MetadataTargets.Add(partialTarget);
                 var fullTarget = parent.MetadataTargets[0];
-                actions = this.AddAnnotableAction(
+                actions = AddAnnotableAction(
                     partialTarget, 
                     DoNothingComplex, 
-                    (core, o) => this.HandlePartialChildElement(core, fullTarget, o));
+                    (core, o) => HandlePartialChildElement(core, fullTarget, o));
             }
 
             return actions;
@@ -212,9 +212,9 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             if (ElementNameTable.MetadataAttribute.Is(elementLocalName))
             {
                 IMetadataAttributeMutableObject attribute = new MetadataAttributeMutableCore();
-                ParseAttributes(attribute, this.Attributes);
+                ParseAttributes(attribute, Attributes);
                 parent.MetadataAttributes.Add(attribute);
-                return this.AddAnnotableAction(attribute, this.HandleChildElements, DoNothing);
+                return AddAnnotableAction(attribute, HandleChildElements, DoNothing);
             }
 
             return null;
@@ -236,7 +236,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         {
             if (NameTableCache.IsElement(localName, ElementNameTable.TextFormat))
             {
-                parent.Representation = new RepresentationMutableCore { TextFormat = HandleTextFormat(this.Attributes) };
+                parent.Representation = new RepresentationMutableCore { TextFormat = HandleTextFormat(Attributes) };
 
                 //// TextFormatType has only attributes so we do not expect anything else.
                 return ElementActions.Empty;
@@ -245,9 +245,9 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             if (ElementNameTable.MetadataAttribute.Is(localName))
             {
                 IMetadataAttributeMutableObject attribute = new MetadataAttributeMutableCore();
-                ParseAttributes(attribute, this.Attributes);
+                ParseAttributes(attribute, Attributes);
                 parent.MetadataAttributes.Add(attribute);
-                return this.AddAnnotableAction(attribute, this.HandleChildElements, DoNothing);
+                return AddAnnotableAction(attribute, HandleChildElements, DoNothing);
             }
 
             return null;
@@ -265,11 +265,11 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             {
                 IIdentifiableTargetMutableObject identifiableTarget = new IdentifiableTargetMutableCore();
                 parent.IdentifiableTarget.Add(identifiableTarget);
-                ParseAttributes(identifiableTarget, this.Attributes);
-                return this.AddAnnotableAction(
+                ParseAttributes(identifiableTarget, Attributes);
+                return AddAnnotableAction(
                     identifiableTarget, 
-                    this.HandleChildElements, 
-                    this.HandleTextChildElement);
+                    HandleChildElements, 
+                    HandleTextChildElement);
             }
 
             return null;
@@ -286,19 +286,19 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             if (NameTableCache.IsElement(elementLocalName, ElementNameTable.RepresentationScheme))
             {
                 string id = Helper.TrySetFromAttribute(
-                    this.Attributes, 
+                    Attributes, 
                     AttributeNameTable.representationScheme, 
                     (string)null);
                 string agency = Helper.TrySetFromAttribute(
-                    this.Attributes, 
+                    Attributes, 
                     AttributeNameTable.representationSchemeAgency, 
                     (string)null);
                 string version = Helper.TrySetFromAttribute(
-                    this.Attributes, 
+                    Attributes, 
                     AttributeNameTable.representationSchemeVersion, 
                     (string)null);
                 string type = Helper.TrySetFromAttribute(
-                    this.Attributes, 
+                    Attributes, 
                     AttributeNameTable.representationSchemeType, 
                     (string)null);
                 var structureType = XmlobjectsEnumUtil.GetSdmxStructureTypeFromRepresentationSchemeTypeV20(type);
@@ -327,7 +327,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         {
             if (NameTableCache.IsElement(localName, ElementNameTable.IdentifierComponentRef))
             {
-                var identifierRef = this.Text;
+                var identifierRef = Text;
                 var identifiableTargetMutableObject =
                     fullTarget.IdentifiableTarget.FirstOrDefault(o => string.Equals(identifierRef, o.Id));
                 if (identifiableTargetMutableObject != null)
@@ -346,7 +346,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         {
             if (NameTableCache.IsElement(elementLocalName, ElementNameTable.TargetObjectClass))
             {
-                parent.ReferencedStructureType = XmlobjectsEnumUtil.GetSdmxStructureType(this.Text);
+                parent.ReferencedStructureType = XmlobjectsEnumUtil.GetSdmxStructureType(Text);
             }
         }
     }

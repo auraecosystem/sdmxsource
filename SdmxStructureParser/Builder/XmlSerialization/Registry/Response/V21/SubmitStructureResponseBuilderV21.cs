@@ -71,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             V21Helper.SetHeader(regInterface);
             var returnType = new SubmitStructureResponseType();
             regInterface.SubmitStructureResponse = returnType;
-            this.AddSubmissionResult(returnType, errorBean, exception);
+            AddSubmissionResult(returnType, errorBean, exception);
             return responseType;
         }
 
@@ -94,11 +94,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
 
             var responseType = new RegistryInterface();
             RegistryInterfaceType regInterface = responseType.Content;
-            regInterface.Header = this._headerXmlsBuilder.Build(beans.Header);
+            regInterface.Header = _headerXmlsBuilder.Build(beans.Header);
             var returnType = new SubmitStructureResponseType();
             regInterface.SubmitStructureResponse = returnType;
 
-            this.ProcessMaintainables(returnType, beans.GetAllMaintainables());
+            ProcessMaintainables(returnType, beans.GetAllMaintainables());
             return responseType;
         }
 
@@ -123,7 +123,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             returnType.SubmissionResult.Add(submissionResult);
             var statusMessageType = new StatusMessageType();
             submissionResult.StatusMessage = statusMessageType;
-            this.AddStatus(statusMessageType, exception);
+            AddStatus(statusMessageType, exception);
             var submittedStructure = new SubmittedStructureType();
             submissionResult.SubmittedStructure = submittedStructure;
             var refType = new MaintainableReferenceType();
@@ -172,7 +172,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         {
             foreach (IMaintainableObject maint in maintainableObjects)
             {
-                this.AddSubmissionResult(returnType, maint.AsReference, null);
+                AddSubmissionResult(returnType, maint.AsReference, null);
             }
         }
     }

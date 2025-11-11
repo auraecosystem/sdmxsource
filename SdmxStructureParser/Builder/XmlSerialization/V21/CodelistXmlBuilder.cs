@@ -67,7 +67,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             }
 
             // Populate it from inherited super
-            this.AssembleItemScheme(builtObj, buildFrom);
+            AssembleItemScheme(builtObj, buildFrom);
 
             // Populate it using this class's specifics
             IList<ICode> codes = buildFrom.Items;
@@ -77,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 {
                     var newCode = new Code();
                     builtObj.Item.Add(newCode);
-                    this._codeAssemblerBean.Assemble(newCode.Content, codeBean);
+                    _codeAssemblerBean.Assemble(newCode.Content, codeBean);
                 }
             }
 

@@ -47,8 +47,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
 
         public ComponentMapV3MutableCore(IComponentMapV3Object bean, IStructureMapV3Mutable parent) : base(bean)
         {
-            this.sourceComponents = new List<string>(bean.SourceComponents);
-            this.targetComponents = new List<string>(bean.TargetComponents);
+            sourceComponents = new List<string>(bean.SourceComponents);
+            targetComponents = new List<string>(bean.TargetComponents);
             if (bean.RepresentationMapRef != null)
             {
                 representationMapRef = new StructureReferenceImpl(bean.RepresentationMapRef.TargetUrn);
@@ -103,7 +103,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
 
         public IComponentMapV3MutableObject SetRepresentationMapRef(IStructureReference reference)
         {
-            this.representationMapRef = reference;
+            representationMapRef = reference;
             return this;
         }
     }

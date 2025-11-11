@@ -67,7 +67,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 throw new ArgumentNullException("structure");
             }
 
-            this.WriteCodeLists(structure.Codelists);
+            WriteCodeLists(structure.Codelists);
         }
 
         /// <summary>
@@ -78,19 +78,19 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </param>
         private void WriteCode(ICodeMutableObject item)
         {
-            this.WriteStartElement(this.DefaultPrefix, ElementNameTable.Code);
-            this.WriteAttributeString(AttributeNameTable.value, item.Id);
-            this.TryWriteAttribute(AttributeNameTable.urn, item.Urn);
-            this.TryWriteAttribute(AttributeNameTable.parentCode, item.ParentCode);
+            WriteStartElement(DefaultPrefix, ElementNameTable.Code);
+            WriteAttributeString(AttributeNameTable.value, item.Id);
+            TryWriteAttribute(AttributeNameTable.urn, item.Urn);
+            TryWriteAttribute(AttributeNameTable.parentCode, item.ParentCode);
 
             //// NOTE in SDMX 2.0 Code has only description. The Common API expects it to have Name. So we put Code description to Name.
             foreach (ITextTypeWrapperMutableObject textTypeBean in item.Names)
             {
-                this.WriteTextType(this.DefaultNS, textTypeBean, ElementNameTable.Description);
+                WriteTextType(DefaultNS, textTypeBean, ElementNameTable.Description);
             }
 
-            this.WriteAnnotations(ElementNameTable.Annotations, item.Annotations);
-            this.WriteEndElement();
+            WriteAnnotations(ElementNameTable.Annotations, item.Annotations);
+            WriteEndElement();
         }
 
         /// <summary>
@@ -101,20 +101,20 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </param>
         private void WriteCodeLists(IEnumerable<ICodelistMutableObject> codeLists)
         {
-            this.WriteStartElement(this.RootNamespace, ElementNameTable.CodeLists);
+            WriteStartElement(RootNamespace, ElementNameTable.CodeLists);
             foreach (ICodelistMutableObject codelist in codeLists)
             {
-                this.WriteMaintainableArtefact(ElementNameTable.CodeList, codelist);
+                WriteMaintainableArtefact(ElementNameTable.CodeList, codelist);
                 foreach (ICodeMutableObject code in codelist.Items)
                 {
-                    this.WriteCode(code);
+                    WriteCode(code);
                 }
 
-                this.WriteAnnotations(ElementNameTable.Annotations, codelist.Annotations);
-                this.WriteEndElement();
+                WriteAnnotations(ElementNameTable.Annotations, codelist.Annotations);
+                WriteEndElement();
             }
 
-            this.WriteEndElement();
+            WriteEndElement();
         }
     }
 }

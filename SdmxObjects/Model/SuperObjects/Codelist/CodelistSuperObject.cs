@@ -57,8 +57,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
             : base(codelist)
         {
             _log.Debug("Create Codelist Super Bean");
-            this.BuiltFrom = codelist;
-            this.Codes = new List<ICodeSuperObject>();
+            BuiltFrom = codelist;
+            Codes = new List<ICodeSuperObject>();
             var allCodes = codelist.Items;
             if (allCodes != null)
             {
@@ -92,12 +92,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
                         _log.DebugFormat("Create Top Level Code Super Bean: {0}", currentCode.Id);
                         var code = new CodeSuperObject(this, currentCode, codeChildMap, null);
                         _log.DebugFormat("Create Top Level Code Super Bean Created: {0}", currentCode.Id);
-                        this.Codes.Add(code);
+                        Codes.Add(code);
                     }
                 }
             }
 
-            this.BuildCodeValueMap(this.Codes);
+            BuildCodeValueMap(Codes);
         }
 
         /// <summary>
@@ -128,7 +128,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
             get
             {
                 var returnSet = base.CompositeObjects;
-                returnSet.Add(this.BuiltFrom);
+                returnSet.Add(BuiltFrom);
                 return returnSet;
             }
         }
@@ -162,10 +162,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
             {
                 if (currentCode.HasChildren())
                 {
-                    this.BuildCodeValueMap(currentCode.Children);
+                    BuildCodeValueMap(currentCode.Children);
                 }
 
-                this._codeValueMap.Add(currentCode.Id, currentCode);
+                _codeValueMap.Add(currentCode.Id, currentCode);
             }
         }
     }

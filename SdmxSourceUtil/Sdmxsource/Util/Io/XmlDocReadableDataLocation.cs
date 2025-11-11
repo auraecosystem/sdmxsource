@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Util.Io
                 throw new ArgumentNullException("document");
             }
 
-            this._document = Encoding.UTF8.GetBytes(document.OuterXml);
+            _document = Encoding.UTF8.GetBytes(document.OuterXml);
         }
 
         /// <summary>
@@ -67,8 +67,8 @@ namespace Org.Sdmxsource.Util.Io
         {
             get
             {
-                var stream = new MemoryStream(this._document);
-                this.AddDisposable(stream);
+                var stream = new MemoryStream(_document);
+                AddDisposable(stream);
                 return stream;
             }
         }

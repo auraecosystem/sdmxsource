@@ -51,7 +51,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </summary>
         public AgencyMetadataImpl()
         {
-            this._structureMap = new Dictionary<SdmxStructureEnumType, int>();
+            _structureMap = new Dictionary<SdmxStructureEnumType, int>();
         }
 
         /// <summary>
@@ -71,43 +71,43 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 throw new ArgumentNullException("objects");
             }
 
-            this._structureMap = new Dictionary<SdmxStructureEnumType, int>();
-            this._agencyId = agencyId;
-            this._structureMap.Add(
+            _structureMap = new Dictionary<SdmxStructureEnumType, int>();
+            _agencyId = agencyId;
+            _structureMap.Add(
                 SdmxStructureEnumType.AgencyScheme, 
                 objects.GetAgenciesScheme(agencyId) == null ? 0 : 1);
-            this._structureMap.Add(
+            _structureMap.Add(
                 SdmxStructureEnumType.AttachmentConstraint, 
                 objects.GetAttachmentConstraints(agencyId).Count);
-            this._structureMap.Add(
+            _structureMap.Add(
                 SdmxStructureEnumType.ContentConstraint, 
                 objects.GetContentConstraintObjects(agencyId).Count);
-            this._structureMap.Add(
+            _structureMap.Add(
                 SdmxStructureEnumType.DataProviderScheme, 
                 objects.GetDataProviderScheme(agencyId) == null ? 0 : 1);
-            this._structureMap.Add(
+            _structureMap.Add(
                 SdmxStructureEnumType.DataConsumerScheme, 
                 objects.GetDataConsumerScheme(agencyId) == null ? 0 : 1);
-            this._structureMap.Add(
+            _structureMap.Add(
                 SdmxStructureEnumType.OrganisationUnitScheme, 
                 objects.GetOrganisationUnitSchemes(agencyId).Count);
-            this._structureMap.Add(SdmxStructureEnumType.Categorisation, objects.GetCategorisations(agencyId).Count);
-            this._structureMap.Add(SdmxStructureEnumType.Dataflow, objects.GetDataflows(agencyId).Count);
-            this._structureMap.Add(SdmxStructureEnumType.MetadataFlow, objects.GetMetadataflows(agencyId).Count);
-            this._structureMap.Add(SdmxStructureEnumType.CategoryScheme, objects.GetCategorySchemes(agencyId).Count);
-            this._structureMap.Add(SdmxStructureEnumType.ConceptScheme, objects.GetConceptSchemes(agencyId).Count);
-            this._structureMap.Add(SdmxStructureEnumType.CodeList, objects.GetCodelists(agencyId).Count);
-            this._structureMap.Add(
+            _structureMap.Add(SdmxStructureEnumType.Categorisation, objects.GetCategorisations(agencyId).Count);
+            _structureMap.Add(SdmxStructureEnumType.Dataflow, objects.GetDataflows(agencyId).Count);
+            _structureMap.Add(SdmxStructureEnumType.MetadataFlow, objects.GetMetadataflows(agencyId).Count);
+            _structureMap.Add(SdmxStructureEnumType.CategoryScheme, objects.GetCategorySchemes(agencyId).Count);
+            _structureMap.Add(SdmxStructureEnumType.ConceptScheme, objects.GetConceptSchemes(agencyId).Count);
+            _structureMap.Add(SdmxStructureEnumType.CodeList, objects.GetCodelists(agencyId).Count);
+            _structureMap.Add(
                 SdmxStructureEnumType.HierarchicalCodelist, 
                 objects.GetHierarchicalCodelists(agencyId).Count);
-            this._structureMap.Add(SdmxStructureEnumType.Msd, objects.GetMetadataStructures(agencyId).Count);
-            this._structureMap.Add(SdmxStructureEnumType.Dsd, objects.GetDataStructures(agencyId).Count);
-            this._structureMap.Add(SdmxStructureEnumType.Process, objects.GetProcesses(agencyId).Count);
-            this._structureMap.Add(
+            _structureMap.Add(SdmxStructureEnumType.Msd, objects.GetMetadataStructures(agencyId).Count);
+            _structureMap.Add(SdmxStructureEnumType.Dsd, objects.GetDataStructures(agencyId).Count);
+            _structureMap.Add(SdmxStructureEnumType.Process, objects.GetProcesses(agencyId).Count);
+            _structureMap.Add(
                 SdmxStructureEnumType.ReportingTaxonomy, 
                 objects.GetReportingTaxonomys(agencyId).Count);
-            this._structureMap.Add(SdmxStructureEnumType.StructureSet, objects.GetStructureSets(agencyId).Count);
-            this._structureMap.Add(
+            _structureMap.Add(SdmxStructureEnumType.StructureSet, objects.GetStructureSets(agencyId).Count);
+            _structureMap.Add(
                 SdmxStructureEnumType.ProvisionAgreement, 
                 objects.GetProvisionAgreements(agencyId).Count);
         }
@@ -119,12 +119,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._agencyId;
+                return _agencyId;
             }
 
             set
             {
-                this._agencyId = value;
+                _agencyId = value;
             }
         }
 
@@ -135,12 +135,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMap.GetOrDefault(SdmxStructureEnumType.AgencyScheme);
+                return _structureMap.GetOrDefault(SdmxStructureEnumType.AgencyScheme);
             }
 
             set
             {
-                this._structureMap.Add(SdmxStructureEnumType.AgencyScheme, value);
+                _structureMap.Add(SdmxStructureEnumType.AgencyScheme, value);
             }
         }
 
@@ -151,12 +151,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMap.GetOrDefault(SdmxStructureEnumType.AttachmentConstraint);
+                return _structureMap.GetOrDefault(SdmxStructureEnumType.AttachmentConstraint);
             }
 
             set
             {
-                this._structureMap.Add(SdmxStructureEnumType.AttachmentConstraint, value);
+                _structureMap.Add(SdmxStructureEnumType.AttachmentConstraint, value);
             }
         }
 
@@ -167,12 +167,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMap.GetOrDefault(SdmxStructureEnumType.Categorisation);
+                return _structureMap.GetOrDefault(SdmxStructureEnumType.Categorisation);
             }
 
             set
             {
-                this._structureMap.Add(SdmxStructureEnumType.Categorisation, value);
+                _structureMap.Add(SdmxStructureEnumType.Categorisation, value);
             }
         }
 
@@ -183,12 +183,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMap.GetOrDefault(SdmxStructureEnumType.CategoryScheme);
+                return _structureMap.GetOrDefault(SdmxStructureEnumType.CategoryScheme);
             }
 
             set
             {
-                this._structureMap.Add(SdmxStructureEnumType.CategoryScheme, value);
+                _structureMap.Add(SdmxStructureEnumType.CategoryScheme, value);
             }
         }
 
@@ -199,12 +199,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMap.GetOrDefault(SdmxStructureEnumType.CodeList);
+                return _structureMap.GetOrDefault(SdmxStructureEnumType.CodeList);
             }
 
             set
             {
-                this._structureMap.Add(SdmxStructureEnumType.CodeList, value);
+                _structureMap.Add(SdmxStructureEnumType.CodeList, value);
             }
         }
 
@@ -215,12 +215,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMap.GetOrDefault(SdmxStructureEnumType.ConceptScheme);
+                return _structureMap.GetOrDefault(SdmxStructureEnumType.ConceptScheme);
             }
 
             set
             {
-                this._structureMap.Add(SdmxStructureEnumType.ConceptScheme, value);
+                _structureMap.Add(SdmxStructureEnumType.ConceptScheme, value);
             }
         }
 
@@ -231,12 +231,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMap.GetOrDefault(SdmxStructureEnumType.ContentConstraint);
+                return _structureMap.GetOrDefault(SdmxStructureEnumType.ContentConstraint);
             }
 
             set
             {
-                this._structureMap.Add(SdmxStructureEnumType.ContentConstraint, value);
+                _structureMap.Add(SdmxStructureEnumType.ContentConstraint, value);
             }
         }
 
@@ -247,12 +247,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMap.GetOrDefault(SdmxStructureEnumType.DataConsumerScheme);
+                return _structureMap.GetOrDefault(SdmxStructureEnumType.DataConsumerScheme);
             }
 
             set
             {
-                this._structureMap.Add(SdmxStructureEnumType.DataConsumerScheme, value);
+                _structureMap.Add(SdmxStructureEnumType.DataConsumerScheme, value);
             }
         }
 
@@ -263,12 +263,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMap.GetOrDefault(SdmxStructureEnumType.Dataflow);
+                return _structureMap.GetOrDefault(SdmxStructureEnumType.Dataflow);
             }
 
             set
             {
-                this._structureMap.Add(SdmxStructureEnumType.Dataflow, value);
+                _structureMap.Add(SdmxStructureEnumType.Dataflow, value);
             }
         }
 
@@ -279,12 +279,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMap.GetOrDefault(SdmxStructureEnumType.DataProviderScheme);
+                return _structureMap.GetOrDefault(SdmxStructureEnumType.DataProviderScheme);
             }
 
             set
             {
-                this._structureMap.Add(SdmxStructureEnumType.DataProviderScheme, value);
+                _structureMap.Add(SdmxStructureEnumType.DataProviderScheme, value);
             }
         }
 
@@ -295,12 +295,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMap.GetOrDefault(SdmxStructureEnumType.Dsd);
+                return _structureMap.GetOrDefault(SdmxStructureEnumType.Dsd);
             }
 
             set
             {
-                this._structureMap.Add(SdmxStructureEnumType.Dsd, value);
+                _structureMap.Add(SdmxStructureEnumType.Dsd, value);
             }
         }
 
@@ -311,12 +311,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMap.GetOrDefault(SdmxStructureEnumType.HierarchicalCodelist);
+                return _structureMap.GetOrDefault(SdmxStructureEnumType.HierarchicalCodelist);
             }
 
             set
             {
-                this._structureMap.Add(SdmxStructureEnumType.HierarchicalCodelist, value);
+                _structureMap.Add(SdmxStructureEnumType.HierarchicalCodelist, value);
             }
         }
 
@@ -330,7 +330,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 int i = 0;
                 foreach (SdmxStructureEnumType currentMaint in Enum.GetValues(typeof(SdmxStructureEnumType)))
                 {
-                    i += this.GetNumberOfMaintainables(currentMaint);
+                    i += GetNumberOfMaintainables(currentMaint);
                 }
 
                 return i;
@@ -350,12 +350,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMap.GetOrDefault(SdmxStructureEnumType.MetadataFlow);
+                return _structureMap.GetOrDefault(SdmxStructureEnumType.MetadataFlow);
             }
 
             set
             {
-                this._structureMap.Add(SdmxStructureEnumType.MetadataFlow, value);
+                _structureMap.Add(SdmxStructureEnumType.MetadataFlow, value);
             }
         }
 
@@ -366,12 +366,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMap.GetOrDefault(SdmxStructureEnumType.Msd);
+                return _structureMap.GetOrDefault(SdmxStructureEnumType.Msd);
             }
 
             set
             {
-                this._structureMap.Add(SdmxStructureEnumType.Msd, value);
+                _structureMap.Add(SdmxStructureEnumType.Msd, value);
             }
         }
 
@@ -382,12 +382,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMap.GetOrDefault(SdmxStructureEnumType.OrganisationUnitScheme);
+                return _structureMap.GetOrDefault(SdmxStructureEnumType.OrganisationUnitScheme);
             }
 
             set
             {
-                this._structureMap.Add(SdmxStructureEnumType.OrganisationUnitScheme, value);
+                _structureMap.Add(SdmxStructureEnumType.OrganisationUnitScheme, value);
             }
         }
 
@@ -398,12 +398,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMap.GetOrDefault(SdmxStructureEnumType.Process);
+                return _structureMap.GetOrDefault(SdmxStructureEnumType.Process);
             }
 
             set
             {
-                this._structureMap.Add(SdmxStructureEnumType.Process, value);
+                _structureMap.Add(SdmxStructureEnumType.Process, value);
             }
         }
 
@@ -414,12 +414,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMap.GetOrDefault(SdmxStructureEnumType.ProvisionAgreement);
+                return _structureMap.GetOrDefault(SdmxStructureEnumType.ProvisionAgreement);
             }
 
             set
             {
-                this._structureMap.Add(SdmxStructureEnumType.ProvisionAgreement, value);
+                _structureMap.Add(SdmxStructureEnumType.ProvisionAgreement, value);
             }
         }
 
@@ -430,12 +430,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMap.GetOrDefault(SdmxStructureEnumType.ReportingTaxonomy);
+                return _structureMap.GetOrDefault(SdmxStructureEnumType.ReportingTaxonomy);
             }
 
             set
             {
-                this._structureMap.Add(SdmxStructureEnumType.ReportingTaxonomy, value);
+                _structureMap.Add(SdmxStructureEnumType.ReportingTaxonomy, value);
             }
         }
 
@@ -446,12 +446,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMap.GetOrDefault(SdmxStructureEnumType.StructureSet);
+                return _structureMap.GetOrDefault(SdmxStructureEnumType.StructureSet);
             }
 
             set
             {
-                this._structureMap.Add(SdmxStructureEnumType.StructureSet, value);
+                _structureMap.Add(SdmxStructureEnumType.StructureSet, value);
             }
         }
 
@@ -466,9 +466,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public int GetNumberOfMaintainables(SdmxStructureEnumType structureType)
         {
-            if (this._structureMap.ContainsKey(structureType))
+            if (_structureMap.ContainsKey(structureType))
             {
-                return this._structureMap.GetOrDefault(structureType);
+                return _structureMap.GetOrDefault(structureType);
             }
 
             return 0;
@@ -481,7 +481,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <param name="num">The number.</param>
         public void SetStructure(SdmxStructureEnumType structureType, int num)
         {
-            this._structureMap.Add(structureType, num);
+            _structureMap.Add(structureType, num);
         }
     }
 }

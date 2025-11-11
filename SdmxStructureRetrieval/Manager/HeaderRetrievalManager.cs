@@ -47,7 +47,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         {
             get
             {
-                return new HeaderImpl("IDREF" + Guid.NewGuid(), this._senderId);
+                return new HeaderImpl("IDREF" + Guid.NewGuid(), _senderId);
             }
         }
 
@@ -58,12 +58,12 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         {
             get
             {
-                return this._senderId;
+                return _senderId;
             }
 
             set
             {
-                this._senderId = value;
+                _senderId = value;
             }
         }
     }

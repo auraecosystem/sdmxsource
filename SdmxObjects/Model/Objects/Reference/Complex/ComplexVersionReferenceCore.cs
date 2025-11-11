@@ -81,12 +81,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             if (returnLatest != null)
             {
-                this._returnLatest = returnLatest;
+                _returnLatest = returnLatest;
             }
 
-            this._version = version;
-            this._validFrom = validFrom;
-            this._validTo = validTo;
+            _version = version;
+            _validFrom = validFrom;
+            _validTo = validTo;
         }
 
         /// <summary>
@@ -117,7 +117,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             if (returnStable != null)
             {
-                this._returnStable = returnStable;
+                _returnStable = returnStable;
             }
         }
 
@@ -128,7 +128,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return this._returnLatest;
+                return _returnLatest;
             }
         }
 
@@ -139,7 +139,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return this._returnStable;
+                return _returnStable;
             }
         }
 
@@ -150,7 +150,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return this._version;
+                return _version;
             }
         }
 
@@ -161,7 +161,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return this._validFrom;
+                return _validFrom;
             }
         }
 
@@ -172,7 +172,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return this._validTo;
+                return _validTo;
             }
         }
     }

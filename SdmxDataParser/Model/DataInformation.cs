@@ -84,12 +84,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Model
 
                 while (dre.MoveNextObservation())
                 {
-                    this._observations++;
+                    _observations++;
                 }
             }
 
-            this._keys = keySet.Count;
-            this._groups = groupSet.Count;
+            _keys = keySet.Count;
+            _groups = groupSet.Count;
         }
 
         /// <summary>
@@ -99,7 +99,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Model
         {
             get
             {
-                return this._groups;
+                return _groups;
             }
         }
 
@@ -110,7 +110,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Model
         {
             get
             {
-                return this._observations;
+                return _observations;
             }
         }
 
@@ -121,7 +121,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Model
         {
             get
             {
-                return this._keys;
+                return _keys;
             }
         }
     }

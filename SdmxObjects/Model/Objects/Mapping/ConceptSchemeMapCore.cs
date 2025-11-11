@@ -67,7 +67,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -95,9 +95,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             : base(conMapType, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptSchemeMap), parent)
         {
             var source = conMapType.GetTypedSource<ConceptSchemeReferenceType>();
-            this.SourceRef = RefUtil.CreateReference(this, source);
+            SourceRef = RefUtil.CreateReference(this, source);
             var target = conMapType.GetTypedTarget<ConceptSchemeReferenceType>();
-            this.TargetRef = RefUtil.CreateReference(this, target);
+            TargetRef = RefUtil.CreateReference(this, target);
 
             if (conMapType.ItemAssociation != null)
             {
@@ -107,13 +107,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                         conMap.GetTypedSource<LocalConceptReferenceType>().GetTypedRef<LocalConceptRefType>().id, 
                         conMap.GetTypedTarget<LocalConceptReferenceType>().GetTypedRef<LocalConceptRefType>().id, 
                         this);
-                    this.AddInternalItem(item);
+                    AddInternalItem(item);
                 }
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -154,11 +154,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 if (conceptObject.ConceptSchemeRef.URN != null)
                 {
-                    this.SourceRef = new CrossReferenceImpl(this, conceptObject.ConceptSchemeRef.URN);
+                    SourceRef = new CrossReferenceImpl(this, conceptObject.ConceptSchemeRef.URN);
                 }
                 else
                 {
-                    this.SourceRef = new CrossReferenceImpl(
+                    SourceRef = new CrossReferenceImpl(
                         this, 
                         conceptObject.ConceptSchemeRef.AgencyID, 
                         conceptObject.ConceptSchemeRef.ConceptSchemeID, 
@@ -171,11 +171,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 if (conceptObject.TargetConceptSchemeRef.URN != null)
                 {
-                    this.TargetRef = new CrossReferenceImpl(this, conceptObject.TargetConceptSchemeRef.URN);
+                    TargetRef = new CrossReferenceImpl(this, conceptObject.TargetConceptSchemeRef.URN);
                 }
                 else
                 {
-                    this.TargetRef = new CrossReferenceImpl(
+                    TargetRef = new CrossReferenceImpl(
                         this, 
                         conceptObject.TargetConceptSchemeRef.AgencyID, 
                         conceptObject.TargetConceptSchemeRef.ConceptSchemeID, 
@@ -190,13 +190,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 foreach (ConceptMapType conMap in conceptObject.ConceptMap)
                 {
                     IItemMap item = new ItemMapCore(conMap.conceptAlias, conMap.ConceptID, conMap.TargetConceptID, this);
-                    this.AddInternalItem(item);
+                    AddInternalItem(item);
                 }
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -221,9 +221,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
-                return this.DeepEqualsNameable((IConceptSchemeMapObject)sdmxObject, includeFinalProperties);
+                return DeepEqualsNameable((IConceptSchemeMapObject)sdmxObject, includeFinalProperties);
             }
 
             return false;
@@ -235,27 +235,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         protected internal void Validate()
         {
-            if (this.SourceRef == null)
+            if (SourceRef == null)
             {
                 throw new SdmxSemmanticException(
                     ExceptionCode.ObjectMissingRequiredElement, 
-                    this.StructureType, 
+                    StructureType, 
                     "ConceptSchemeRef");
             }
 
-            if (this.TargetRef == null)
+            if (TargetRef == null)
             {
                 throw new SdmxSemmanticException(
                     ExceptionCode.ObjectMissingRequiredElement, 
-                    this.StructureType, 
+                    StructureType, 
                     "TargetConceptSchemeSchemeRef");
             }
 
-            if (this.Items == null)
+            if (Items == null)
             {
                 throw new SdmxSemmanticException(
                     ExceptionCode.ObjectMissingRequiredElement, 
-                    this.StructureType, 
+                    StructureType, 
                     "conceptMap");
             }
         }

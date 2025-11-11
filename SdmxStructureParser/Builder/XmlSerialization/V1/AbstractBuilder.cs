@@ -85,7 +85,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
             {
                 var annotation = new AnnotationType();
                 returnType.Annotation.Add(annotation);
-                annotation.AnnotationText = this.GetTextType(currentAnnotationBean.Text);
+                annotation.AnnotationText = GetTextType(currentAnnotationBean.Text);
                 annotation.AnnotationTitle = currentAnnotationBean.Title;
                 annotation.AnnotationType1 = currentAnnotationBean.Type;
                 if (currentAnnotationBean.Uri != null)
@@ -116,7 +116,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
             var textTypes = new TextType[textTypeWrappers.Count];
             for (int i = 0; i < textTypeWrappers.Count; i++)
             {
-                TextType tt = this.GetTextType(textTypeWrappers[i]);
+                TextType tt = GetTextType(textTypeWrappers[i]);
                 textTypes[i] = tt;
             }
 

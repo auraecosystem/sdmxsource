@@ -97,13 +97,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = this.GetElement(_headerXName);
+                XElement x = GetElement(_headerXName);
                 return (BasicHeaderType)x;
             }
 
             set
             {
-                this.SetElement(_headerXName, value);
+                SetElement(_headerXName, value);
             }
         }
 
@@ -117,13 +117,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = this.GetElement(_contentsXName);
+                XElement x = GetElement(_contentsXName);
                 return (Query.DataSchemaQueryType)x;
             }
 
             set
             {
-                this.SetElement(_contentsXName, value);
+                SetElement(_contentsXName, value);
             }
         }
 

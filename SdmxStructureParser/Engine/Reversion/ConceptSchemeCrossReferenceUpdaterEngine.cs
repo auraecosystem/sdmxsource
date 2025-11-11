@@ -71,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
 
             foreach (IConceptMutableObject concept in conceptScheme.Items)
             {
-                this.UpdateRepresentationReference(concept.CoreRepresentation, updateReferences);
+                UpdateRepresentationReference(concept.CoreRepresentation, updateReferences);
             }
 
             return conceptScheme.ImmutableInstance;

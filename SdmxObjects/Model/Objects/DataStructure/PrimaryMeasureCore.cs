@@ -61,7 +61,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         public PrimaryMeasureCore(IPrimaryMeasureMutableObject itemMutableObject, IMeasureList parent)
             : base(itemMutableObject, parent)
         {
-            this.Validate();
+            Validate();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -80,7 +80,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         public PrimaryMeasureCore(PrimaryMeasureType primaryMeasure, IMeasureList parent)
             : base(primaryMeasure, _primaryMeasureType, parent)
         {
-            this.Validate();
+            Validate();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -114,7 +114,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 primaryMeasure.PassNoNull("primaryMeasure").conceptRef, 
                 parent)
         {
-            this.Validate();
+            Validate();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -135,7 +135,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             IMeasureList parent)
             : base(primaryMeasure, _primaryMeasureType, primaryMeasure.PassNoNull("primaryMeasure").Annotations, null, primaryMeasure.PassNoNull("primaryMeasure").concept, parent)
         {
-            this.Validate();
+            Validate();
         }
 
         /// <summary>
@@ -160,9 +160,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
-                return this.DeepEqualsComponent((IPrimaryMeasure)sdmxObject, includeFinalProperties);
+                return DeepEqualsComponent((IPrimaryMeasure)sdmxObject, includeFinalProperties);
             }
 
             return false;
@@ -180,7 +180,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         protected internal override IList<string> GetParentIds(bool includeDifferentTypes)
         {
             IList<string> returnList = new List<string>();
-            returnList.Add(this.Id);
+            returnList.Add(Id);
             return returnList;
         }
 
@@ -221,7 +221,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </summary>
         private void Validate()
         {
-            this.OriginalId = PrimaryMeasure.FixedId;
+            OriginalId = PrimaryMeasure.FixedId;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////

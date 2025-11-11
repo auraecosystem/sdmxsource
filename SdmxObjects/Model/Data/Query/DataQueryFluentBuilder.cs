@@ -117,53 +117,53 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// </returns>
         public IDataQuery Build()
         {
-            if (this._dataQuerySelectionGroup != null)
+            if (_dataQuerySelectionGroup != null)
             {
                 return new DataQueryImpl(
-                    this._dataStructure, 
-                    this._lastUpdated, 
-                    this._dataQueryDetail, 
-                    this._maxObs ?? default(int), 
-                    this._orderAsc, 
-                    this._dataProviders, 
-                    this._dataflow, 
-                    this._dimensionAtObservation, 
-                    this._dataQuerySelectionGroup);
+                    _dataStructure, 
+                    _lastUpdated, 
+                    _dataQueryDetail, 
+                    _maxObs ?? default(int), 
+                    _orderAsc, 
+                    _dataProviders, 
+                    _dataflow, 
+                    _dimensionAtObservation, 
+                    _dataQuerySelectionGroup);
             }
 
-            if (this._firstNObs.HasValue)
+            if (_firstNObs.HasValue)
             {
                 return new DataQueryImpl(
-                    this._dataStructure, 
-                    this._lastUpdated, 
-                    this._dataQueryDetail, 
-                    this._firstNObs.Value, 
-                    this._lastNObs, 
-                    this._dataProviders, 
-                    this._dataflow, 
-                    this._dimensionAtObservation, 
-                    this._dataQuerySelections, 
-                    this._dateFrom, 
-                    this._dateTo);
+                    _dataStructure, 
+                    _lastUpdated, 
+                    _dataQueryDetail, 
+                    _firstNObs.Value, 
+                    _lastNObs, 
+                    _dataProviders, 
+                    _dataflow, 
+                    _dimensionAtObservation, 
+                    _dataQuerySelections, 
+                    _dateFrom, 
+                    _dateTo);
             }
 
-            if (this._maxObs.HasValue)
+            if (_maxObs.HasValue)
             {
                 return new DataQueryImpl(
-                    this._dataStructure, 
-                    this._lastUpdated, 
-                    this._dataQueryDetail, 
-                    this._maxObs.Value, 
-                    this._orderAsc, 
-                    this._dataProviders, 
-                    this._dataflow, 
-                    this._dimensionAtObservation, 
-                    this._dataQuerySelections, 
-                    this._dateFrom, 
-                    this._dateTo);
+                    _dataStructure, 
+                    _lastUpdated, 
+                    _dataQueryDetail, 
+                    _maxObs.Value, 
+                    _orderAsc, 
+                    _dataProviders, 
+                    _dataflow, 
+                    _dimensionAtObservation, 
+                    _dataQuerySelections, 
+                    _dateFrom, 
+                    _dateTo);
             }
 
-            return DataQueryImpl.BuildEmptyQuery(this._dataStructure, this._dataflow, this._dataQueryDetail);
+            return DataQueryImpl.BuildEmptyQuery(_dataStructure, _dataflow, _dataQueryDetail);
         }
 
         /// <summary>
@@ -176,8 +176,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// </returns>
         public IDataQueryFluentBuilder Initialize(IDataStructureObject dataStructure, IDataflowObject dataflow)
         {
-            this._dataStructure = dataStructure;
-            this._dataflow = dataflow;
+            _dataStructure = dataStructure;
+            _dataflow = dataflow;
             return this;
         }
 
@@ -190,7 +190,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// </returns>
         public IDataQueryFluentBuilder WithDataProviders(ISet<IDataProvider> dataProviders)
         {
-            this._dataProviders = dataProviders;
+            _dataProviders = dataProviders;
             return this;
         }
 
@@ -205,7 +205,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         {
             if (dataQueryDetail != null)
             {
-                this._dataQueryDetail = dataQueryDetail;
+                _dataQueryDetail = dataQueryDetail;
             }
 
             return this;
@@ -221,7 +221,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         public IDataQueryFluentBuilder WithDataQuerySelectionGroup(
             ICollection<IDataQuerySelectionGroup> dataQuerySelectionGroups)
         {
-            this._dataQuerySelectionGroup = dataQuerySelectionGroups;
+            _dataQuerySelectionGroup = dataQuerySelectionGroups;
             return this;
         }
 
@@ -234,7 +234,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// </returns>
         public IDataQueryFluentBuilder WithDataQuerySelections(ISet<IDataQuerySelection> dataQuerySelections)
         {
-            this._dataQuerySelections = dataQuerySelections;
+            _dataQuerySelections = dataQuerySelections;
             return this;
         }
 
@@ -247,7 +247,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// </returns>
         public IDataQueryFluentBuilder WithDateFrom(DateTime dateFrom)
         {
-            this._dateFrom = dateFrom;
+            _dateFrom = dateFrom;
             return this;
         }
 
@@ -260,7 +260,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// </returns>
         public IDataQueryFluentBuilder WithDateTo(DateTime dateTo)
         {
-            this._dateTo = dateTo;
+            _dateTo = dateTo;
             return this;
         }
 
@@ -273,7 +273,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// </returns>
         public IDataQueryFluentBuilder WithDimensionAtObservation(string dimensionAtObservation)
         {
-            this._dimensionAtObservation = dimensionAtObservation;
+            _dimensionAtObservation = dimensionAtObservation;
             return this;
         }
 
@@ -286,7 +286,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// </returns>
         public IDataQueryFluentBuilder WithFirstNObs(int firstNObs)
         {
-            this._firstNObs = firstNObs;
+            _firstNObs = firstNObs;
             return this;
         }
 
@@ -299,7 +299,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// </returns>
         public IDataQueryFluentBuilder WithLastNObs(int lastNObs)
         {
-            this._lastNObs = lastNObs;
+            _lastNObs = lastNObs;
             return this;
         }
 
@@ -312,7 +312,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// </returns>
         public IDataQueryFluentBuilder WithLastUpdated(ISdmxDate lastUpdated)
         {
-            this._lastUpdated = lastUpdated;
+            _lastUpdated = lastUpdated;
             return this;
         }
 
@@ -325,7 +325,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// </returns>
         public IDataQueryFluentBuilder WithMaxObservations(int maxObs)
         {
-            this._maxObs = maxObs;
+            _maxObs = maxObs;
             return this;
         }
 
@@ -338,7 +338,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// </returns>
         public IDataQueryFluentBuilder WithOrderAsc(bool orderAsc)
         {
-            this._orderAsc = orderAsc;
+            _orderAsc = orderAsc;
             return this;
         }
     }

@@ -95,20 +95,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                 throw new ArgumentNullException("annotation");
             }
 
-            this._id = annotation.Id;
-            this._title = annotation.Title;
-            this._type = annotation.Type;
-            this._value = annotation.Value;
+            _id = annotation.Id;
+            _title = annotation.Title;
+            _type = annotation.Type;
+            _value = annotation.Value;
             if (annotation.Uri != null)
             {
-                this._uri = annotation.Uri;
+                _uri = annotation.Uri;
             }
 
             if (annotation.Text != null)
             {
                 foreach (ITextTypeWrapper currentTextType in annotation.Text)
                 {
-                    this._text.Add(new TextTypeWrapperMutableCore(currentTextType));
+                    _text.Add(new TextTypeWrapperMutableCore(currentTextType));
                 }
             }
 
@@ -116,7 +116,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             {
                 foreach (IAnnotationURL currentUrl in annotation.Urls)
                 {
-                    this._urls.Add(new AnnotationUrlMutableCore(currentUrl));
+                    _urls.Add(new AnnotationUrlMutableCore(currentUrl));
                 }
             }
         }
@@ -136,10 +136,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                 throw new ArgumentNullException("reader");
             }
 
-            this._id = reader.GetAttributeValue("id", false);
+            _id = reader.GetAttributeValue("id", false);
 
             reader.MoveNextElement();
-            while (this.ProcessReader(reader))
+            while (ProcessReader(reader))
             {
                 reader.MoveNextElement();
             }
@@ -152,12 +152,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._id;
+                return _id;
             }
 
             set
             {
-                this._id = value;
+                _id = value;
             }
         }
 
@@ -168,7 +168,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._text;
+                return _text;
             }
         }
 
@@ -179,12 +179,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._title;
+                return _title;
             }
 
             set
             {
-                this._title = value;
+                _title = value;
             }
         }
 
@@ -195,12 +195,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._type;
+                return _type;
             }
 
             set
             {
-                this._type = value;
+                _type = value;
             }
         }
 
@@ -211,20 +211,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._uri;
+                return _uri;
             }
 
             set
             {
-                this._uri = value;
+                _uri = value;
             }
         }
 
         /// <inheritdoc/>
         public virtual string Value
         {
-            get => this._value;
-            set => this._value = value;
+            get => _value;
+            set => _value = value;
         }
 
         /// <summary>
@@ -235,18 +235,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <summary>
         ///     Gets the URLs.
         /// </summary>
-        public virtual IList<IAnnotationUrlMutableObject> Urls => this._urls;
+        public virtual IList<IAnnotationUrlMutableObject> Urls => _urls;
 
         /// <inheritdoc/>
         public virtual void AddUrl(IAnnotationUrlMutableObject annotationUrl)
         {
-            this._urls.Add(annotationUrl);
+            _urls.Add(annotationUrl);
         }
 
         /// <inheritdoc/>
         public virtual void AddUrl(string locale, Uri uri)
         {
-            this._urls.Add(new AnnotationUrlMutableCore(locale, uri.ToString()));
+            _urls.Add(new AnnotationUrlMutableCore(locale, uri.ToString()));
         }
 
         /// <summary>
@@ -257,12 +257,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// </param>
         public virtual void AddText(ITextTypeWrapperMutableObject textType)
         {
-            if (this._text == null)
+            if (_text == null)
             {
-                this._text = new List<ITextTypeWrapperMutableObject>();
+                _text = new List<ITextTypeWrapperMutableObject>();
             }
 
-            this._text.Add(textType);
+            _text.Add(textType);
         }
 
         /// <summary>
@@ -279,7 +279,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             ITextTypeWrapperMutableObject tt = new TextTypeWrapperMutableCore();
             tt.Locale = locale;
             tt.Value = textValue;
-            this._text.Add(tt);
+            _text.Add(tt);
         }
 
         /// <summary>
@@ -300,31 +300,31 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 
             if (reader.CurrentElement.Equals("AnnotationType"))
             {
-                this._type = reader.CurrentElementValue;
+                _type = reader.CurrentElementValue;
                 return true;
             }
 
             if (reader.CurrentElement.Equals("AnnotationTitle"))
             {
-                this._title = reader.CurrentElementValue;
+                _title = reader.CurrentElementValue;
                 return true;
             }
 
             if (reader.CurrentElement.Equals("AnnotationText"))
             {
-                this.AddText(reader.GetAttributeValue("lang", false), reader.CurrentElementValue);
+                AddText(reader.GetAttributeValue("lang", false), reader.CurrentElementValue);
                 return true;
             }
 
             if (reader.CurrentElement.Equals("AnnotationURL"))
             {
-                this._uri = new Uri(reader.CurrentElementValue);
+                _uri = new Uri(reader.CurrentElementValue);
                 return true;
             }
 
             if (reader.CurrentElement.Equals("AnnotationValue"))
             {
-                this._value = reader.CurrentElementValue;
+                _value = reader.CurrentElementValue;
                 return true;
             }
 

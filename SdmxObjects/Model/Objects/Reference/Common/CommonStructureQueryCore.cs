@@ -63,49 +63,49 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
         #region Interface implementation
 
         /// <inheritdoc/>
-        public StructureOutputFormat StructureOutputFormat => this._requestedFormat;
+        public StructureOutputFormat StructureOutputFormat => _requestedFormat;
 
         /// <inheritdoc/>
-        public CommonStructureQueryType QueryType => this._requestSource;
+        public CommonStructureQueryType QueryType => _requestSource;
 
         /// <inheritdoc/>
-        public StructureReferenceDetail References => this._references;
+        public StructureReferenceDetail References => _references;
 
         /// <inheritdoc/>
-        public IList<SdmxStructureType> SpecificReferences => this._specificReferences;
+        public IList<SdmxStructureType> SpecificReferences => _specificReferences;
 
         /// <inheritdoc/>
-        public bool HasSpecificAgencyId => this._hasSpecificAgencyId;
+        public bool HasSpecificAgencyId => _hasSpecificAgencyId;
 
         /// <inheritdoc/>
-        public bool HasSpecificMaintainableId => this._hasSpecificMaintainableId;
+        public bool HasSpecificMaintainableId => _hasSpecificMaintainableId;
 
         /// <inheritdoc/>
-        public IList<string> AgencyIds => new ReadOnlyCollection<string>(this._agencyIds);
+        public IList<string> AgencyIds => new ReadOnlyCollection<string>(_agencyIds);
 
         /// <inheritdoc/>
         public IList<string> MaintainableIds => new ReadOnlyCollection<string>(_maintainableIds);
 
         /// <inheritdoc/>
-        public IList<IVersionRequest> VersionRequests => new ReadOnlyCollection<IVersionRequest>(this._versionRequests);
+        public IList<IVersionRequest> VersionRequests => new ReadOnlyCollection<IVersionRequest>(_versionRequests);
 
         /// <inheritdoc/>
-        public ComplexStructureQueryDetail RequestedDetail => this._requestedDetail;
+        public ComplexStructureQueryDetail RequestedDetail => _requestedDetail;
 
         /// <inheritdoc/>
-        public IComplexAnnotationReference AnnotationReference => this._annotationReference;
+        public IComplexAnnotationReference AnnotationReference => _annotationReference;
 
         /// <inheritdoc/>
-        public IList<IComplexIdentifiableReferenceObject> SpecificItems => this._childReferences;
+        public IList<IComplexIdentifiableReferenceObject> SpecificItems => _childReferences;
 
         /// <inheritdoc/>
-        public SdmxStructureType MaintainableTarget => this._maintainableTarget;
+        public SdmxStructureType MaintainableTarget => _maintainableTarget;
 
         /// <inheritdoc/>
-        public ComplexMaintainableQueryDetail ReferencedDetail => this._referencedDetail;
+        public ComplexMaintainableQueryDetail ReferencedDetail => _referencedDetail;
 
         /// <inheritdoc/>
-        public CascadeSelection ItemCascade => this._itemCascade;
+        public CascadeSelection ItemCascade => _itemCascade;
 
         #endregion Interface implementation
 
@@ -117,42 +117,42 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
         /// <param name="proxy"></param>
         public CommonStructureQueryCore(ICommonStructureQuery proxy)
         {
-            this._hasSpecificMaintainableId = proxy.HasSpecificMaintainableId;
-            this._requestedDetail = proxy.RequestedDetail;
-            this._referencedDetail = proxy.ReferencedDetail;
-            this._annotationReference = proxy.AnnotationReference;
-            this._childReferences = proxy.SpecificItems;
-            this._versionRequests = proxy.VersionRequests;
-            this._maintainableIds = proxy.MaintainableIds;
-            this._agencyIds = proxy.AgencyIds;
-            this._specificReferences = proxy.SpecificReferences;
-            this._references = proxy.References;
-            this._requestedFormat = proxy.StructureOutputFormat;
-            this._requestSource = proxy.QueryType;
-            this._maintainableTarget = proxy.MaintainableTarget;
-            this._hasSpecificAgencyId = proxy.HasSpecificAgencyId;
-            this._itemCascade = proxy.ItemCascade;
+            _hasSpecificMaintainableId = proxy.HasSpecificMaintainableId;
+            _requestedDetail = proxy.RequestedDetail;
+            _referencedDetail = proxy.ReferencedDetail;
+            _annotationReference = proxy.AnnotationReference;
+            _childReferences = proxy.SpecificItems;
+            _versionRequests = proxy.VersionRequests;
+            _maintainableIds = proxy.MaintainableIds;
+            _agencyIds = proxy.AgencyIds;
+            _specificReferences = proxy.SpecificReferences;
+            _references = proxy.References;
+            _requestedFormat = proxy.StructureOutputFormat;
+            _requestSource = proxy.QueryType;
+            _maintainableTarget = proxy.MaintainableTarget;
+            _hasSpecificAgencyId = proxy.HasSpecificAgencyId;
+            _itemCascade = proxy.ItemCascade;
         }
 
         private CommonStructureQueryCore(Builder builder)
         {
-            this._hasSpecificMaintainableId = builder._hasSpecificMaintainableId;
-            this._complexAgencyId = builder._complexAgencyId;
-            this._complexMaintainableId = builder._complexMaintainableId;
-            this._requestedDetail = builder._requestedDetail;
-            this._referencedDetail = builder._referencedDetail;
-            this._annotationReference = builder._annotationReference;
-            this._childReferences = builder._childReferences;
-            this._versionRequests = builder._versionRequests;
-            this._maintainableIds = builder._maintainableIds;
-            this._agencyIds = builder._agencyIds;
-            this._specificReferences = builder._specificReferences;
-            this._references = builder._references;
-            this._requestedFormat = builder._requestedFormat;
-            this._requestSource = builder._requestSource;
-            this._maintainableTarget = builder._maintainableTarget;
-            this._hasSpecificAgencyId = builder._hasSpecificAgencyId;
-            this._itemCascade = builder._itemCascade;
+            _hasSpecificMaintainableId = builder._hasSpecificMaintainableId;
+            _complexAgencyId = builder._complexAgencyId;
+            _complexMaintainableId = builder._complexMaintainableId;
+            _requestedDetail = builder._requestedDetail;
+            _referencedDetail = builder._referencedDetail;
+            _annotationReference = builder._annotationReference;
+            _childReferences = builder._childReferences;
+            _versionRequests = builder._versionRequests;
+            _maintainableIds = builder._maintainableIds;
+            _agencyIds = builder._agencyIds;
+            _specificReferences = builder._specificReferences;
+            _references = builder._references;
+            _requestedFormat = builder._requestedFormat;
+            _requestSource = builder._requestSource;
+            _maintainableTarget = builder._maintainableTarget;
+            _hasSpecificAgencyId = builder._hasSpecificAgencyId;
+            _itemCascade = builder._itemCascade;
         }
 
         #endregion
@@ -182,8 +182,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
 
             private Builder(CommonStructureQueryType requestSource, StructureOutputFormat requestedFormat)
             {
-                this._requestSource = requestSource;
-                this._requestedFormat = requestedFormat;
+                _requestSource = requestSource;
+                _requestedFormat = requestedFormat;
             }
 
             /// <summary>
@@ -221,18 +221,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                     throw new ArgumentNullException(nameof(reference));
                 }
 
-                this.SetMaintainableTarget(reference.MaintainableStructureEnumType.EnumType);
+                SetMaintainableTarget(reference.MaintainableStructureEnumType.EnumType);
                 if (reference.HasAgencyId())
                 {
-                    this.SetAgencyIds(reference.AgencyId.Split(','));
+                    SetAgencyIds(reference.AgencyId.Split(','));
                 }
                 if (reference.HasMaintainableId())
                 {
-                    this.SetMaintainableIds(reference.MaintainableId.Split(','));
+                    SetMaintainableIds(reference.MaintainableId.Split(','));
                 }
                 if (reference.HasVersion())
                 {
-                    this.SetVersionRequests(reference.Version.Split(',').Select(v => new VersionRequestCore(v)).ToArray());
+                    SetVersionRequests(reference.Version.Split(',').Select(v => new VersionRequestCore(v)).ToArray());
                 }
 
                 return this;
@@ -251,18 +251,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                     throw new ArgumentNullException(nameof(mutableObject));
                 }
 
-                this.SetMaintainableTarget(mutableObject.StructureType);
+                SetMaintainableTarget(mutableObject.StructureType);
                 if (ObjectUtil.ValidString(mutableObject.AgencyId))
                 {
-                    this.SetAgencyIds(mutableObject.AgencyId.Split(','));
+                    SetAgencyIds(mutableObject.AgencyId.Split(','));
                 }
                 if (ObjectUtil.ValidString(mutableObject.Id))
                 {
-                    this.SetMaintainableIds(mutableObject.Id.Split(','));
+                    SetMaintainableIds(mutableObject.Id.Split(','));
                 }
                 if (ObjectUtil.ValidString(mutableObject.Version))
                 {
-                    this.SetVersionRequests(mutableObject.Version.Split(',').Select(v => new VersionRequestCore(v)).ToArray());
+                    SetVersionRequests(mutableObject.Version.Split(',').Select(v => new VersionRequestCore(v)).ToArray());
                 }
 
                 return this;
@@ -275,7 +275,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
             /// <returns></returns>
             public Builder SetComplexAgencyId(IComplexTextReference complexAgencyId)
             {
-                this._complexAgencyId = complexAgencyId;
+                _complexAgencyId = complexAgencyId;
                 return this;
             }
 
@@ -286,7 +286,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
             /// <returns></returns>
             public Builder SetComplexMaintainableId(IComplexTextReference complexMaintainableId)
             {
-                this._complexMaintainableId = complexMaintainableId;
+                _complexMaintainableId = complexMaintainableId;
                 return this;
             }
 
@@ -302,7 +302,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                 {
                     throw new ArgumentNullException(nameof(requestedDetail));
                 }
-                this._requestedDetail = requestedDetail;
+                _requestedDetail = requestedDetail;
                 return this;
             }
 
@@ -313,7 +313,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
             /// <returns></returns>
             public Builder SetRequestedDetail(ComplexStructureQueryDetailEnumType requestedDetail)
             {
-                this._requestedDetail = ComplexStructureQueryDetail.GetFromEnum(requestedDetail);
+                _requestedDetail = ComplexStructureQueryDetail.GetFromEnum(requestedDetail);
                 return this;
             }
 
@@ -329,7 +329,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                 {
                     throw new ArgumentNullException(nameof(referencedDetail));
                 }
-                this._referencedDetail = referencedDetail;
+                _referencedDetail = referencedDetail;
                 return this;
             }
 
@@ -340,7 +340,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
             /// <returns></returns>
             public Builder SetReferencedDetail(ComplexMaintainableQueryDetailEnumType referencedDetail)
             {
-                this._referencedDetail = ComplexMaintainableQueryDetail.GetFromEnum(referencedDetail);
+                _referencedDetail = ComplexMaintainableQueryDetail.GetFromEnum(referencedDetail);
                 return this;
             }
 
@@ -351,7 +351,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
             /// <returns></returns>
             public Builder SetAnnotationReference(IComplexAnnotationReference annotationReference)
             {
-                this._annotationReference = annotationReference;
+                _annotationReference = annotationReference;
                 return this;
             }
 
@@ -362,7 +362,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
             /// <returns></returns>
             public Builder SetChildReferences(params IComplexIdentifiableReferenceObject[] childReferences)
             {
-                this._childReferences = childReferences;
+                _childReferences = childReferences;
                 return this;
             }
 
@@ -383,7 +383,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                 {
                     throw new ArgumentException("empty list not allowed");
                 }
-                this._versionRequests = versionRequests;
+                _versionRequests = versionRequests;
                 return this;
             }
 
@@ -404,7 +404,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                 {
                     throw new ArgumentException("empty list not allowed");
                 }
-                this._maintainableIds = maintainableIds;
+                _maintainableIds = maintainableIds;
                 return this;
             }
 
@@ -425,7 +425,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                 {
                     throw new ArgumentException("empty list not allowed");
                 }
-                this._agencyIds = agencyIds;
+                _agencyIds = agencyIds;
                 return this;
             }
 
@@ -446,7 +446,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                 {
                     throw new ArgumentException("empty list not allowed");
                 }
-                this._specificReferences = specificReferences;
+                _specificReferences = specificReferences;
                 return this;
             }
 
@@ -467,7 +467,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                 {
                     throw new ArgumentException("empty list not allowed");
                 }
-                this._specificReferences = specificReferences.Select(r => SdmxStructureType.GetFromEnum(r)).ToList();
+                _specificReferences = specificReferences.Select(r => SdmxStructureType.GetFromEnum(r)).ToList();
                 return this;
             }
 
@@ -483,7 +483,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                 {
                     throw new ArgumentNullException(nameof(references));
                 }
-                this._references = references;
+                _references = references;
                 return this;
             }
 
@@ -494,7 +494,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
             /// <returns></returns>
             public Builder SetReferences(StructureReferenceDetailEnumType references)
             {
-                this._references = StructureReferenceDetail.GetFromEnum(references);
+                _references = StructureReferenceDetail.GetFromEnum(references);
                 return this;
             }
 
@@ -510,7 +510,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                 {
                     throw new ArgumentNullException(nameof(maintainableTarget));
                 }
-                this._maintainableTarget = maintainableTarget;
+                _maintainableTarget = maintainableTarget;
                 return this;
             }
 
@@ -521,7 +521,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
             /// <returns></returns>
             public Builder SetMaintainableTarget(SdmxStructureEnumType maintainableTarget)
             {
-                this._maintainableTarget = SdmxStructureType.GetFromEnum(maintainableTarget);
+                _maintainableTarget = SdmxStructureType.GetFromEnum(maintainableTarget);
                 return this;
             }
 
@@ -532,7 +532,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
             /// <returns></returns>
             public Builder SetItemCascade(CascadeSelection itemCascade)
             {
-                this._itemCascade = itemCascade;
+                _itemCascade = itemCascade;
                 return this;
             }
 
@@ -544,27 +544,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
             {
                 // has specific must be calculated always regardless of the common structure query type
                 // regardless also of whether it is built using complex or plain objects.
-                this._hasSpecificAgencyId = 
+                _hasSpecificAgencyId = 
                     !(!_agencyIds.Any() || _agencyIds[0].Equals("*")) ||
                     !(_complexAgencyId == null || _complexAgencyId.SearchParameter == null || _complexAgencyId.SearchParameter.Equals("*"));
-                this._hasSpecificMaintainableId = 
+                _hasSpecificMaintainableId = 
                     !(!_maintainableIds.Any() || _maintainableIds[0].Equals("*")) ||
                     !(_complexMaintainableId == null || _complexMaintainableId.SearchParameter == null || _complexMaintainableId.SearchParameter.Equals("*"));
 
                 // apply defaults based on the standard
-                if (this._referencedDetail == null) 
+                if (_referencedDetail == null) 
                 {
-                    this._referencedDetail = ComplexMaintainableQueryDetail.GetFromEnum(ComplexMaintainableQueryDetailEnumType.Full);
+                    _referencedDetail = ComplexMaintainableQueryDetail.GetFromEnum(ComplexMaintainableQueryDetailEnumType.Full);
                 }
 
-                if (this._requestedDetail == null) 
+                if (_requestedDetail == null) 
                 {
-                    this._requestedDetail = ComplexStructureQueryDetail.GetFromEnum(ComplexStructureQueryDetailEnumType.Full);
+                    _requestedDetail = ComplexStructureQueryDetail.GetFromEnum(ComplexStructureQueryDetailEnumType.Full);
                 }
 
-                if (this._references == null)
+                if (_references == null)
                 {
-                    this._references = StructureReferenceDetail.GetFromEnum(StructureReferenceDetailEnumType.None);
+                    _references = StructureReferenceDetail.GetFromEnum(StructureReferenceDetailEnumType.None);
                 }
 
 

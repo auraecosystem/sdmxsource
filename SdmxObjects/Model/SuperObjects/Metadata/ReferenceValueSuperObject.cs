@@ -72,15 +72,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
                 throw new ArgumentNullException("retrievalManager");
             }
 
-            this._builtFrom = builtFrom;
+            _builtFrom = builtFrom;
             if (builtFrom.IdentifiableReference != null)
             {
-                this._identifiableReference = retrievalManager.GetIdentifiableObject(builtFrom.IdentifiableReference);
+                _identifiableReference = retrievalManager.GetIdentifiableObject(builtFrom.IdentifiableReference);
             }
 
             if (builtFrom.ContentConstraintReference != null)
             {
-                this._contentConstraintReference =
+                _contentConstraintReference =
                     retrievalManager.GetIdentifiableObject<IContentConstraintObject>(
                         builtFrom.ContentConstraintReference);
             }
@@ -96,7 +96,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return this._builtFrom;
+                return _builtFrom;
             }
         }
 
@@ -111,14 +111,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
             get
             {
                 ISet<IMaintainableObject> returnSet = base.CompositeObjects;
-                if (this._identifiableReference != null)
+                if (_identifiableReference != null)
                 {
-                    returnSet.Add(this._identifiableReference.MaintainableParent);
+                    returnSet.Add(_identifiableReference.MaintainableParent);
                 }
 
-                if (this._contentConstraintReference != null)
+                if (_contentConstraintReference != null)
                 {
-                    returnSet.Add(this._contentConstraintReference);
+                    returnSet.Add(_contentConstraintReference);
                 }
 
                 return returnSet;
@@ -132,7 +132,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return this._contentConstraintReference;
+                return _contentConstraintReference;
             }
         }
 
@@ -144,7 +144,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return this._builtFrom.IsContentConstriantReference;
+                return _builtFrom.IsContentConstriantReference;
             }
         }
 
@@ -156,7 +156,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return this._builtFrom.DatakeyReference;
+                return _builtFrom.DatakeyReference;
             }
         }
 
@@ -167,7 +167,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return this._builtFrom.DataKeys;
+                return _builtFrom.DataKeys;
             }
         }
 
@@ -178,7 +178,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return this._builtFrom.DatasetId;
+                return _builtFrom.DatasetId;
             }
         }
 
@@ -190,7 +190,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return this._builtFrom.DatasetReference;
+                return _builtFrom.DatasetReference;
             }
         }
 
@@ -201,7 +201,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return this._builtFrom.Id;
+                return _builtFrom.Id;
             }
         }
 
@@ -212,7 +212,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return this._identifiableReference;
+                return _identifiableReference;
             }
         }
 
@@ -224,7 +224,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return this._builtFrom.IsIdentifiableReference;
+                return _builtFrom.IsIdentifiableReference;
             }
         }
     }

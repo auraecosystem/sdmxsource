@@ -48,13 +48,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.CategorySche
             ICategoryMutableSuperObject parent)
             : base(categopryScheme, cat)
         {
-            this.Parent = parent;
-            this.Children = new List<ICategoryMutableSuperObject>();
+            Parent = parent;
+            Children = new List<ICategoryMutableSuperObject>();
             if (cat.HasChildren())
             {
                 foreach (var child in cat.Children)
                 {
-                    this.Children.Add(new CategoryMutableSuperObject(categopryScheme, child, this));
+                    Children.Add(new CategoryMutableSuperObject(categopryScheme, child, this));
                 }
             }
         }
@@ -64,7 +64,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.CategorySche
         /// </summary>
         public CategoryMutableSuperObject()
         {
-            this.Children = new List<ICategoryMutableSuperObject>();
+            Children = new List<ICategoryMutableSuperObject>();
         }
 
         /// <summary>

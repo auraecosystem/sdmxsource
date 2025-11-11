@@ -50,10 +50,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
 
             if (superBean.Annotations != null)
             {
-                this.Annotations = new HashSet<IAnnotationMutableSuperObject>();
+                Annotations = new HashSet<IAnnotationMutableSuperObject>();
                 foreach (var annotation in superBean.Annotations)
                 {
-                    this.Annotations.Add(new AnnotationMutableSuperObject(annotation));
+                    Annotations.Add(new AnnotationMutableSuperObject(annotation));
                 }
             }
         }
@@ -72,10 +72,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
 
             if (superBean.Annotations != null)
             {
-                this.Annotations = new HashSet<IAnnotationMutableSuperObject>();
+                Annotations = new HashSet<IAnnotationMutableSuperObject>();
                 foreach (var annotationSuperObject in superBean.Annotations)
                 {
-                    this.Annotations.Add(new AnnotationMutableSuperObject(annotationSuperObject));
+                    Annotations.Add(new AnnotationMutableSuperObject(annotationSuperObject));
                 }
             }
         }

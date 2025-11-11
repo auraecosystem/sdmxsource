@@ -80,7 +80,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             returnType.RegistrationStatus.Add(registrationStatusType);
             registrationStatusType.StatusMessage = new StatusMessageType();
 
-            this.AddStatus(registrationStatusType.StatusMessage, exception);
+            AddStatus(registrationStatusType.StatusMessage, exception);
             return responseType;
         }
 
@@ -110,7 +110,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             /* foreach */
             foreach (KeyValuePair<IRegistrationObject, Exception> registration in response)
             {
-                this.ProcessResponse(returnType, registration.Key, registration.Value);
+                ProcessResponse(returnType, registration.Key, registration.Value);
             }
 
             return responseType;
@@ -136,12 +136,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             var registrationStatusType = new RegistrationStatusType();
             returnType.RegistrationStatus.Add(registrationStatusType);
             registrationStatusType.StatusMessage = new StatusMessageType();
-            this.AddStatus(registrationStatusType.StatusMessage, exception);
+            AddStatus(registrationStatusType.StatusMessage, exception);
             if (registration.DataSource != null)
             {
                 var datasourceType = new DatasourceType();
                 registrationStatusType.Datasource = datasourceType;
-                this.AddDatasource(registration.DataSource, datasourceType);
+                AddDatasource(registration.DataSource, datasourceType);
             }
 
             if (registration.ProvisionAgreementRef != null)

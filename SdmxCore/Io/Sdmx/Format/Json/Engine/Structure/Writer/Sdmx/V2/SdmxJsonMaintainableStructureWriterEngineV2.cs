@@ -40,7 +40,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
 
         protected SdmxJsonMaintainableStructureWriterEngineV2(SdmxStructureType sypportedType)
         {
-            this._supportedType = sypportedType;
+            _supportedType = sypportedType;
         }
 
         public void WriteStructure(JsonGenerator jsonGenerator, IExternalMaintainableLinks externalLinks, T maintainable)
@@ -92,6 +92,6 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             return maint;
         }
 
-        public SdmxStructureType SupportedType => this._supportedType;
+        public SdmxStructureType SupportedType => _supportedType;
     }
 }

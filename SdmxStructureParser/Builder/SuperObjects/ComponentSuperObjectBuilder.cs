@@ -75,8 +75,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
             ConceptSuperObjectBuilder conceptSuperObjectBuilder, 
             CodelistSuperBeanBuilder codelistSuperBeanBuilder)
         {
-            this._conceptSuperObjectBuilder = conceptSuperObjectBuilder;
-            this._codelistSuperBeanBuilder = codelistSuperBeanBuilder;
+            _conceptSuperObjectBuilder = conceptSuperObjectBuilder;
+            _codelistSuperBeanBuilder = codelistSuperBeanBuilder;
         }
 
         /// <summary>
@@ -124,7 +124,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
                     }
 
                     _log.DebugFormat("no existing super bean found build new : {0}", codelistBean.Urn);
-                    codelistSuperBean = this._codelistSuperBeanBuilder.Build(codelistBean);
+                    codelistSuperBean = _codelistSuperBeanBuilder.Build(codelistBean);
 
                     existingBeans.AddCodelist(codelistSuperBean);
                 }
@@ -188,7 +188,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
                 if (conceptSchemeBean != null)
                 {
                     // if it is not null build the concept scheme super object
-                    superBean = this._conceptSchemeSuperObjectBuilder.Build(conceptSchemeBean, retrievalManager, existingBeans);
+                    superBean = _conceptSchemeSuperObjectBuilder.Build(conceptSchemeBean, retrievalManager, existingBeans);
 
                     // and add it to the cache
                     existingBeans.AddConceptScheme(superBean);

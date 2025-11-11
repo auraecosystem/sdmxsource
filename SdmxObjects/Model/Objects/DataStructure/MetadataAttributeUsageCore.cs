@@ -60,16 +60,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 throw new NullReferenceException(nameof(bean.MetadataAttributeReference));
             }
-            this._metadataAttributeId = bean.MetadataAttributeReference;
-            this._attachmentLevel = bean.AttachmentLevel;
-            this._attachmentGroup = bean.AttachmentGroup;
+            _metadataAttributeId = bean.MetadataAttributeReference;
+            _attachmentLevel = bean.AttachmentLevel;
+            _attachmentGroup = bean.AttachmentGroup;
             if (bean.DimensionReferences != null)
             {
-                this._dimensionReference = new ReadOnlyCollection<string>(bean.DimensionReferences);
+                _dimensionReference = new ReadOnlyCollection<string>(bean.DimensionReferences);
             }
             else
             {
-                this._dimensionReference = new List<string>();
+                _dimensionReference = new List<string>();
             }
         }
 
@@ -88,29 +88,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 return false;
             }
-            if (bean.StructureType != this.StructureType)
+            if (bean.StructureType != StructureType)
             {
                 return false;
             }
 
             IMetadataAttributeUsage that = (IMetadataAttributeUsage)bean;
 
-            if (!this._metadataAttributeId.Equals(that.MetadataAttributeReference))
+            if (!_metadataAttributeId.Equals(that.MetadataAttributeReference))
             {
                 return false;
             }
 
-            if (!this._attachmentLevel.Equals(that.AttachmentLevel))
+            if (!_attachmentLevel.Equals(that.AttachmentLevel))
             {
                 return false;
             }
 
-            if (!this._attachmentGroup.Equals(that.AttachmentGroup))
+            if (!_attachmentGroup.Equals(that.AttachmentGroup))
             {
                 return false;
             }
 
-            if (!ObjectUtil.EquivalentCollection(this._dimensionReference, that.DimensionReferences))
+            if (!ObjectUtil.EquivalentCollection(_dimensionReference, that.DimensionReferences))
             {
                 return false;
             }
@@ -119,18 +119,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <inheritdoc/>
-        public string MetadataAttributeReference => this._metadataAttributeId;
+        public string MetadataAttributeReference => _metadataAttributeId;
 
         /// <inheritdoc/>
-        public IList<string> DimensionReferences => this._dimensionReference;
+        public IList<string> DimensionReferences => _dimensionReference;
 
         /// <inheritdoc/>
-        public string AttachmentGroup => this._attachmentGroup;
+        public string AttachmentGroup => _attachmentGroup;
 
         /// <inheritdoc/>
         public string PrimaryMeasureReference => null;
 
         /// <inheritdoc/>
-        public AttributeAttachmentLevel AttachmentLevel => this._attachmentLevel;
+        public AttributeAttachmentLevel AttachmentLevel => _attachmentLevel;
     }
 }

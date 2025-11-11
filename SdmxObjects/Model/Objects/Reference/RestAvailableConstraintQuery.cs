@@ -125,7 +125,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
             Path = UrnUtil.ExtractPathAndQueryParameters(reststring.Substring(dataIndex), queryParameter);
 
-            this._componentIds.AddRange(GetComponentIds(Path));
+            _componentIds.AddRange(GetComponentIds(Path));
 
             var referenceValue = GetReferenceValue(queryParameter);
             // all -> Any , none-> null, others expect to be codelist, conceptscheme, datastructure, dataflow
@@ -144,7 +144,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this.DataQuery.EndPeriod;
+                return DataQuery.EndPeriod;
             }
         }
 
@@ -153,7 +153,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this.DataQuery.FlowRef;
+                return DataQuery.FlowRef;
             }
         }
 
@@ -162,7 +162,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this.DataQuery.ProviderRef;
+                return DataQuery.ProviderRef;
             }
         }
 
@@ -171,7 +171,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this.DataQuery.QueryList;
+                return DataQuery.QueryList;
             }
         }
 
@@ -180,7 +180,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this.ToString();
+                return ToString();
             }
         }
 
@@ -189,7 +189,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this.DataQuery.StartPeriod;
+                return DataQuery.StartPeriod;
             }
         }
 
@@ -198,7 +198,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this.DataQuery.UpdatedAfter;
+                return DataQuery.UpdatedAfter;
             }
         }
 
@@ -207,7 +207,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._specificStructure;
+                return _specificStructure;
             }
         }
 
@@ -216,7 +216,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._componentIds.ToArray();
+                return _componentIds.ToArray();
             }
         }
 
@@ -239,20 +239,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
             path.Add(ResourceName);
 
-            IMaintainableRefObject flowRefMaint = this.FlowRef.MaintainableReference;
+            IMaintainableRefObject flowRefMaint = FlowRef.MaintainableReference;
             string flowAgency = flowRefMaint.AgencyId ?? WildCard;
             string flowId = flowRefMaint.MaintainableId ?? WildCard;
             string flowVersion = flowRefMaint.Version ?? WildCard;
             path.Add(flowAgency + "," + flowId + "," + flowVersion);
 
-            if (!ObjectUtil.ValidCollection(this.QueryList))
+            if (!ObjectUtil.ValidCollection(QueryList))
             {
                 path.Add(WildCard);
             }
             else
             {
                 List<string> dimensionValues = new List<string>();
-                foreach (ISet<string> currentQuery in this.QueryList)
+                foreach (ISet<string> currentQuery in QueryList)
                 {
                     dimensionValues.Add(string.Join("+", currentQuery));
 
@@ -261,53 +261,53 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 path.Add(string.Join(".", dimensionValues));
             }
 
-            if (this.DataQuery.ProviderRef == null)
+            if (DataQuery.ProviderRef == null)
             {
                 path.Add(WildCard);
             }
             else
             {
-                IMaintainableRefObject provRefMaint = this.DataQuery.ProviderRef.MaintainableReference;
+                IMaintainableRefObject provRefMaint = DataQuery.ProviderRef.MaintainableReference;
 
                 string provAgency = provRefMaint.AgencyId ?? WildCard;
-                string provId = (this.DataQuery.ProviderRef.ChildReference == null) ? WildCard : this.DataQuery.ProviderRef.ChildReference.Id;
+                string provId = (DataQuery.ProviderRef.ChildReference == null) ? WildCard : DataQuery.ProviderRef.ChildReference.Id;
                 path.Add(provAgency + "," + provId);
             }
 
-            if (!ObjectUtil.ValidCollection(this.ComponentIds))
+            if (!ObjectUtil.ValidCollection(ComponentIds))
             {
                 path.Add(WildCard);
             }
             else
             {
-                path.Add(string.Join("+", this.ComponentIds));
+                path.Add(string.Join("+", ComponentIds));
             }
 
             var queryParameters = new List<KeyValuePair<string, string>>();
-            if (this.StartPeriod != null)
+            if (StartPeriod != null)
             {
-                queryParameters.Add(new KeyValuePair<string, string>("startPeriod", this.StartPeriod.DateInSdmxFormat));
+                queryParameters.Add(new KeyValuePair<string, string>("startPeriod", StartPeriod.DateInSdmxFormat));
             }
 
-            if (this.EndPeriod != null)
+            if (EndPeriod != null)
             {
-                queryParameters.Add(new KeyValuePair<string, string>("endPeriod", this.EndPeriod.DateInSdmxFormat));
+                queryParameters.Add(new KeyValuePair<string, string>("endPeriod", EndPeriod.DateInSdmxFormat));
             }
 
-            if (this.UpdatedAfter != null)
+            if (UpdatedAfter != null)
             {
-                queryParameters.Add(new KeyValuePair<string, string>("updatedAfter", this.UpdatedAfter.DateInSdmxFormat));
+                queryParameters.Add(new KeyValuePair<string, string>("updatedAfter", UpdatedAfter.DateInSdmxFormat));
             }
 
-            if (this.SpecificStructureReference != null)
+            if (SpecificStructureReference != null)
             {
-                if (this.SpecificStructureReference.EnumType == SdmxStructureEnumType.Any)
+                if (SpecificStructureReference.EnumType == SdmxStructureEnumType.Any)
                 {
                     queryParameters.Add(new KeyValuePair<string, string>(ReferencesQueryParameter, WildCard));
                 }
                 else
                 {
-                    queryParameters.Add(new KeyValuePair<string, string>(ReferencesQueryParameter, this.SpecificStructureReference.UrnClass));
+                    queryParameters.Add(new KeyValuePair<string, string>(ReferencesQueryParameter, SpecificStructureReference.UrnClass));
                 }
             }
             else

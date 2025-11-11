@@ -41,14 +41,14 @@ namespace Org.Sdmxsource.Sdmx.Sdmxobjects.Model.Mutable.Base
         //NOTE SDMXSOURCE_SDMXCORE CHANGE: parent not used
         public TextTypeMutableCore(ITextTypeObject createdFrom, IMutableObject parent) : base(createdFrom)
         {
-            this.text = new List<ITextTypeWrapperMutableObject>();
+            text = new List<ITextTypeWrapperMutableObject>();
             foreach (ITextTypeWrapper ttWrapper in createdFrom.Text)
             {
-                this.text.Add(new TextTypeWrapperMutableCore(ttWrapper.Locale, ttWrapper.Value));
+                text.Add(new TextTypeWrapperMutableCore(ttWrapper.Locale, ttWrapper.Value));
             }
         }
       
-        public IList<ITextTypeWrapperMutableObject> Text => this.text;
+        public IList<ITextTypeWrapperMutableObject> Text => text;
        
         public void SetText(IList<ITextTypeWrapperMutableObject> text)
         {

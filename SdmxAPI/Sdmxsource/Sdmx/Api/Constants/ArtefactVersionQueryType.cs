@@ -85,7 +85,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private ArtefactVersionQueryType(ArtefactVersionQueryEnumType enumType, string versionType)
             : base(enumType)
         {
-            this._versionType = versionType;
+            _versionType = versionType;
         }
 
         /// <summary>
@@ -110,7 +110,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._versionType;
+                return _versionType;
             }
         }
 

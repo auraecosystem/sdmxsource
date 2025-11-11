@@ -73,9 +73,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                 throw new ArgumentNullException("type");
             }
 
-            this._id = type.id;
-            this._included = type.include;
-            this._keyValue = new KeyValueImpl(type.Value[0].TypedValue, type.id);
+            _id = type.id;
+            _included = type.include;
+            _keyValue = new KeyValueImpl(type.Value[0].TypedValue, type.id);
         }
 
         /// <summary>
@@ -86,7 +86,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return this._id;
+                return _id;
             }
         }
 
@@ -97,7 +97,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return this._included;
+                return _included;
             }
         }
 
@@ -108,7 +108,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return this._keyValue;
+                return _keyValue;
             }
         }
 
@@ -127,20 +127,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 IDataKey that = (IDataKey)sdmxObject;
-                if (this._included != that.Included)
+                if (_included != that.Included)
                 {
                     return false;
                 }
 
-                if (!Equals(this._keyValue, that.KeyValue))
+                if (!Equals(_keyValue, that.KeyValue))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that);
+                return DeepEqualsInternal(that);
             }
 
             return false;

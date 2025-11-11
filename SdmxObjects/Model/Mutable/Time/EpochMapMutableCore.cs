@@ -41,12 +41,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Time
         public EpochMapMutableCore(IEpochMapObject bean, IStructureMapV3Mutable parent) : base(bean, parent)
         {
             // Initialize properties from the provided bean
-            this.BasePeriod = bean.BasePeriod.DateInSdmxFormat;
-            this.EpochInterval = bean.EpochInterval;
-            this.SourceComponent = bean.SourceComponent;
-            this.TargetComponent = bean.TargetComponent;
-            this.OutputFrequencyId = bean.OutputFrequencyId;
-            this.OutputFrequencyDimId = bean.OutputFrequencyDimId;
+            BasePeriod = bean.BasePeriod.DateInSdmxFormat;
+            EpochInterval = bean.EpochInterval;
+            SourceComponent = bean.SourceComponent;
+            TargetComponent = bean.TargetComponent;
+            OutputFrequencyId = bean.OutputFrequencyId;
+            OutputFrequencyDimId = bean.OutputFrequencyDimId;
         }
     }
 

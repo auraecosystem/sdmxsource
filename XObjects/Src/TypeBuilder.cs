@@ -815,7 +815,7 @@ namespace Xml.Schema.Linq.CodeGen
         }
        
         internal override void CreateProperty(ClrBasePropertyInfo propertyInfo, List<ClrAnnotation> annotations) {
-            propertyInfo.AddToType(this.decl, annotations);
+            propertyInfo.AddToType(decl, annotations);
         }
     }
 
@@ -830,8 +830,8 @@ namespace Xml.Schema.Linq.CodeGen
 
         internal void Init(string innerTypeFullName, string innerTypeNs, TypeAttributes innerTypeAttributes) {
             base.InnerInit();
-            this.memberName = NameGenerator.ChangeClrName(Constants.CInnerTypePropertyName, NameOptions.MakeField);
-            this.innerTypeName = innerTypeFullName;
+            memberName = NameGenerator.ChangeClrName(Constants.CInnerTypePropertyName, NameOptions.MakeField);
+            innerTypeName = innerTypeFullName;
             this.innerTypeNs = innerTypeNs;
             this.innerTypeAttributes = innerTypeAttributes;
         }
@@ -903,7 +903,7 @@ namespace Xml.Schema.Linq.CodeGen
 
        
         internal override void CreateProperty(ClrBasePropertyInfo propertyInfo, List<ClrAnnotation> annotations) {
-            ((ClrWrappingPropertyInfo)propertyInfo).WrappedFieldName = this.memberName;
+            ((ClrWrappingPropertyInfo)propertyInfo).WrappedFieldName = memberName;
             propertyInfo.AddToType(decl, annotations);
         }
 

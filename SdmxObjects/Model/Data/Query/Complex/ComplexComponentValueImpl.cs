@@ -65,14 +65,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
                 throw new SdmxSemmanticException(ExceptionCode.QuerySelectionIllegalOperator);
             }
 
-            this._value = value;
+            _value = value;
             if (textOperator != null)
             {
-                this._textOperator = textOperator;
+                _textOperator = textOperator;
             }
             else
             {
-                this._textOperator = TextSearch.GetFromEnum(TextSearchEnumType.Equal);
+                _textOperator = TextSearch.GetFromEnum(TextSearchEnumType.Equal);
             }
         }
 
@@ -99,14 +99,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
                 throw new SdmxSemmanticException(ExceptionCode.QuerySelectionIllegalOperator);
             }
 
-            this._value = value;
+            _value = value;
             if (orderedOperator != null)
             {
-                this._orderedOperator = orderedOperator;
+                _orderedOperator = orderedOperator;
             }
             else
             {
-                this._orderedOperator = OrderedOperator.GetFromEnum(OrderedOperatorEnumType.Equal);
+                _orderedOperator = OrderedOperator.GetFromEnum(OrderedOperatorEnumType.Equal);
             }
         }
 
@@ -117,7 +117,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         {
             get
             {
-                return this._orderedOperator;
+                return _orderedOperator;
             }
         }
 
@@ -128,7 +128,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         {
             get
             {
-                return this._textOperator;
+                return _textOperator;
             }
         }
 
@@ -139,7 +139,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         {
             get
             {
-                return this._value;
+                return _value;
             }
         }
 
@@ -156,9 +156,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         public override bool Equals(object obj)
         {
             var value = obj as IComplexComponentValue;
-            return value != null && string.Equals(value.Value, this._value)
-                   && Equals(value.OrderedOperator, this._orderedOperator)
-                   && Equals(value.TextSearchOperator, this._textOperator);
+            return value != null && string.Equals(value.Value, _value)
+                   && Equals(value.OrderedOperator, _orderedOperator)
+                   && Equals(value.TextSearchOperator, _textOperator);
         }
 
         /// <summary>
@@ -170,7 +170,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         /// <filterpriority>2</filterpriority>
         public override int GetHashCode()
         {
-            return this.ToString().GetHashCode();
+            return ToString().GetHashCode();
         }
 
         /// <summary>
@@ -185,18 +185,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
             StringBuilder sb = new StringBuilder();
             sb.Append("Operator");
             sb.Append(" : ");
-            if (this._textOperator != null)
+            if (_textOperator != null)
             {
-                sb.Append(this._textOperator);
+                sb.Append(_textOperator);
             }
 
-            if (this._orderedOperator != null)
+            if (_orderedOperator != null)
             {
-                sb.Append(this._orderedOperator);
+                sb.Append(_orderedOperator);
             }
 
             sb.Append("applied upon ");
-            sb.Append(this._value);
+            sb.Append(_value);
             return sb.ToString();
         }
     }

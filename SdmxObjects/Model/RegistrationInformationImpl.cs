@@ -53,8 +53,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         /// </param>
         public RegistrationInformationImpl(DatasetAction action, IRegistrationObject registration)
         {
-            this._action = action;
-            this._registration = registration;
+            _action = action;
+            _registration = registration;
         }
 
         /// <summary>
@@ -64,7 +64,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         {
             get
             {
-                return this._registration;
+                return _registration;
             }
         }
 
@@ -75,7 +75,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         {
             get
             {
-                return this._action;
+                return _action;
             }
         }
     }

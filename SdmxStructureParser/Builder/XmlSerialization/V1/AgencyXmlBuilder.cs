@@ -77,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
             IList<ITextTypeWrapper> names = buildFrom.Names;
             if (ObjectUtil.ValidCollection(names))
             {
-                builtObj.Name = this.GetTextType(names);
+                builtObj.Name = GetTextType(names);
             }
 
             // FUNC Missing maintenance information

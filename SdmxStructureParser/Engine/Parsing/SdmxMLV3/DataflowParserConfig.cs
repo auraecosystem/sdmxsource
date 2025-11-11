@@ -50,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
         public Dictionary<string, XmlParsingConsumer<IDataflowMutableObject>> GetMaintainableTagMap()
         {
             Dictionary<string, XmlParsingConsumer<IDataflowMutableObject>> consumerMap = new Dictionary<string, XmlParsingConsumer<IDataflowMutableObject>>();
-            consumerMap.Put("Structure", (b, r) => b.DataStructureRef = this._consumer(r));
+            consumerMap.Put("Structure", (b, r) => b.DataStructureRef = _consumer(r));
 
             return consumerMap;
         }

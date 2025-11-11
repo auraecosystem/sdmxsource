@@ -89,11 +89,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
                 throw new ArgumentNullException("retrievalManager");
             }
 
-            this._builtFrom = builtFrom;
-            this._concept = retrievalManager.GetIdentifiableObject<IConceptObject>(correspondingMa.ConceptRef);
+            _builtFrom = builtFrom;
+            _concept = retrievalManager.GetIdentifiableObject<IConceptObject>(correspondingMa.ConceptRef);
             if (correspondingMa.HasCodedRepresentation())
             {
-                this._codelist =
+                _codelist =
                     retrievalManager.GetIdentifiableObject<ICodelistObject>(
                         correspondingMa.Representation.Representation);
             }
@@ -102,10 +102,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
             {
                 foreach (IReportedAttributeObject currentRa in builtFrom.ReportedAttributes)
                 {
-                    IMetadataAttributeObject mabean = this.GetMetadataAttributeForReportedAttribute(
+                    IMetadataAttributeObject mabean = GetMetadataAttributeForReportedAttribute(
                         currentRa, 
                         correspondingMa.                        MetadataAttributes);
-                    this._reportedAttributes.Add(new ReportedAttributeSuperObject(mabean, currentRa, retrievalManager));
+                    _reportedAttributes.Add(new ReportedAttributeSuperObject(mabean, currentRa, retrievalManager));
                 }
             }
         }
@@ -120,7 +120,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return this._builtFrom;
+                return _builtFrom;
             }
         }
 
@@ -131,7 +131,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return this._codelist;
+                return _codelist;
             }
         }
 
@@ -146,19 +146,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
             get
             {
                 ISet<IMaintainableObject> returnSet = base.CompositeObjects;
-                if (this._concept != null)
+                if (_concept != null)
                 {
-                    returnSet.Add(this._concept.MaintainableParent);
+                    returnSet.Add(_concept.MaintainableParent);
                 }
 
-                if (this._codelist != null)
+                if (_codelist != null)
                 {
-                    returnSet.Add(this._codelist);
+                    returnSet.Add(_codelist);
                 }
 
-                if (this._reportedAttributes != null)
+                if (_reportedAttributes != null)
                 {
-                    foreach (IReportedAttributeSuperObject reportedAttribute in this._reportedAttributes)
+                    foreach (IReportedAttributeSuperObject reportedAttribute in _reportedAttributes)
                     {
                         foreach (IMaintainableObject co in reportedAttribute.CompositeObjects)
                         {
@@ -178,7 +178,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return this._concept;
+                return _concept;
             }
         }
 
@@ -189,7 +189,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return this._codelist != null;
+                return _codelist != null;
             }
         }
 
@@ -204,7 +204,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return this._builtFrom.HasSimpleValue();
+                return _builtFrom.HasSimpleValue();
             }
         }
 
@@ -215,7 +215,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return this._builtFrom.Id;
+                return _builtFrom.Id;
             }
         }
 
@@ -226,7 +226,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return this._builtFrom.MetadataText;
+                return _builtFrom.MetadataText;
             }
         }
 
@@ -237,7 +237,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return this._builtFrom.Presentational;
+                return _builtFrom.Presentational;
             }
         }
 
@@ -248,7 +248,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return new List<IReportedAttributeSuperObject>(this._reportedAttributes);
+                return new List<IReportedAttributeSuperObject>(_reportedAttributes);
             }
         }
 
@@ -259,7 +259,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return this._builtFrom.SimpleValue;
+                return _builtFrom.SimpleValue;
             }
         }
 

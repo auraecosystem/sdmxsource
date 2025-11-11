@@ -78,19 +78,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
             // To use a proper IoC container or not. At one hand it may clean up the code and another hand it is a library and 
             // will add some dependency that will conflict with user dependencies like log4net does.
             // Also auto-registering has the problem of duplicate implementations of the same IBuilder. e.g. AgencySchemeXmlBuilder vs OrganisationSchemeXmlBuilder. 
-            this._map = new Dictionary<Tuple<Type, Type>, Func<IBuilderFactory, object>>();
-            this._categorisedMap = new Dictionary<Tuple<Type, Type>, Func<IBuilderFactory, object>>();
-            this.RegisterDsd();
-            this.RegisterOrganisation();
-            this.RegisterConcepts();
-            this.RegisterCodelists();
-            this.RegisterHeader();
-            this.RegisterMsd();
-            this.RegisterProcessType();
-            this.RegisterReportingTaxonomy();
-            this.RegisterStructureSet();
+            _map = new Dictionary<Tuple<Type, Type>, Func<IBuilderFactory, object>>();
+            _categorisedMap = new Dictionary<Tuple<Type, Type>, Func<IBuilderFactory, object>>();
+            RegisterDsd();
+            RegisterOrganisation();
+            RegisterConcepts();
+            RegisterCodelists();
+            RegisterHeader();
+            RegisterMsd();
+            RegisterProcessType();
+            RegisterReportingTaxonomy();
+            RegisterStructureSet();
 
-            this.RegisterCategorised();
+            RegisterCategorised();
         }
 
         /// <summary>
@@ -106,7 +106,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
             var sourceType = typeof(TSource);
             var targetType = typeof(TTarget);
             Func<IBuilderFactory, object> builder;
-            if (this._map.TryGetValue(Tuple.Create(targetType, sourceType), out builder))
+            if (_map.TryGetValue(Tuple.Create(targetType, sourceType), out builder))
             {
                 return (IBuilder<TTarget, TSource>)builder(this);
             }
@@ -127,7 +127,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
             var sourceType = typeof(TSource);
             var targetType = typeof(TTarget);
             Func<IBuilderFactory, object> builder;
-            if (this._categorisedMap.TryGetValue(Tuple.Create(targetType, sourceType), out builder))
+            if (_categorisedMap.TryGetValue(Tuple.Create(targetType, sourceType), out builder))
             {
                 return (ICategorisedBuilder<TTarget, TSource>)builder(this);
             }
@@ -158,7 +158,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
             }
 
             var key = Tuple.Create(typeof(TTarget), typeof(TSource));
-            this._map[key] = builder;
+            _map[key] = builder;
         }
 
         /// <summary>
@@ -184,7 +184,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
             }
 
             var key = Tuple.Create(typeof(TTarget), typeof(TSource));
-            this._categorisedMap[key] = builder;
+            _categorisedMap[key] = builder;
         }
 
         /// <summary>
@@ -192,9 +192,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         /// </summary>
         private void RegisterCategorised()
         {
-            this._categorisedMap.Add(Tuple.Create(typeof(DataflowType), typeof(IDataflowObject)), builderFactory => new DataflowXmlBuilder());
-            this._categorisedMap.Add(Tuple.Create(typeof(MetadataflowType), typeof(IMetadataFlow)), builderFactory => new MetadataflowXmlBuilder());
-            this._categorisedMap.Add(Tuple.Create(typeof(CategorySchemeType), typeof(ICategorySchemeObject)), builderFactory => new CategorySchemeXmlBuilder());
+            _categorisedMap.Add(Tuple.Create(typeof(DataflowType), typeof(IDataflowObject)), builderFactory => new DataflowXmlBuilder());
+            _categorisedMap.Add(Tuple.Create(typeof(MetadataflowType), typeof(IMetadataFlow)), builderFactory => new MetadataflowXmlBuilder());
+            _categorisedMap.Add(Tuple.Create(typeof(CategorySchemeType), typeof(ICategorySchemeObject)), builderFactory => new CategorySchemeXmlBuilder());
         }
 
         /// <summary>
@@ -202,9 +202,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         /// </summary>
         private void RegisterCodelists()
         {
-            this._map.Add(Tuple.Create(typeof(CodeType), typeof(ICode)), builderFactory => new CodeXmlBuilder());
-            this._map.Add(Tuple.Create(typeof(CodeListType), typeof(ICodelistObject)), builderFactory => new CodelistXmlBuilder(builderFactory));
-            this._map.Add(Tuple.Create(typeof(HierarchicalCodelistType), typeof(IHierarchicalCodelistObject)), builderFactory => new HierarchicalCodelistXmlBuilder());
+            _map.Add(Tuple.Create(typeof(CodeType), typeof(ICode)), builderFactory => new CodeXmlBuilder());
+            _map.Add(Tuple.Create(typeof(CodeListType), typeof(ICodelistObject)), builderFactory => new CodelistXmlBuilder(builderFactory));
+            _map.Add(Tuple.Create(typeof(HierarchicalCodelistType), typeof(IHierarchicalCodelistObject)), builderFactory => new HierarchicalCodelistXmlBuilder());
         }
 
         /// <summary>
@@ -212,8 +212,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         /// </summary>
         private void RegisterConcepts()
         {
-            this._map.Add(Tuple.Create(typeof(ConceptType), typeof(IConceptObject)), builderFactory => new ConceptXmlBuilder());
-            this._map.Add(Tuple.Create(typeof(ConceptSchemeType), typeof(IConceptSchemeObject)), builderFactory => new ConceptSchemeXmlBuilder(builderFactory));
+            _map.Add(Tuple.Create(typeof(ConceptType), typeof(IConceptObject)), builderFactory => new ConceptXmlBuilder());
+            _map.Add(Tuple.Create(typeof(ConceptSchemeType), typeof(IConceptSchemeObject)), builderFactory => new ConceptSchemeXmlBuilder(builderFactory));
         }
 
         /// <summary>
@@ -221,14 +221,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         /// </summary>
         private void RegisterDsd()
         {
-            this._map.Add(Tuple.Create(typeof(AttributeType), typeof(IAttributeObject)), builderFactory => new AttributeXmlBuilder(builderFactory));
-            this._map.Add(Tuple.Create(typeof(CrossSectionalMeasureType), typeof(ICrossSectionalMeasure)), builderFactory => new CrossSectionalMeasureXmlBuilder());
-            this._map.Add(Tuple.Create(typeof(DimensionType), typeof(IDimension)), builderFactory => new DimensionXmlBuilder(builderFactory));
-            this._map.Add(Tuple.Create(typeof(GroupType), typeof(IGroup)), builderFactory => new GroupXmlsBuilder());
-            this._map.Add(Tuple.Create(typeof(PrimaryMeasureType), typeof(IPrimaryMeasure)), builderFactory => new PrimaryMeasureXmlBuilder());
-            this._map.Add(Tuple.Create(typeof(TimeDimensionType), typeof(IDimension)), builderFactory => new TimeDimensionXmlBuilder());
-            this._map.Add(Tuple.Create(typeof(KeyFamilyType), typeof(IDataStructureObject)), builderFactory => new DataStructureXmlBuilder(builderFactory));
-            this._map.Add(Tuple.Create(typeof(ComponentRole), typeof(IStructureReference)), builderFactory => new Sdmxv2ConceptRoleBuilder());
+            _map.Add(Tuple.Create(typeof(AttributeType), typeof(IAttributeObject)), builderFactory => new AttributeXmlBuilder(builderFactory));
+            _map.Add(Tuple.Create(typeof(CrossSectionalMeasureType), typeof(ICrossSectionalMeasure)), builderFactory => new CrossSectionalMeasureXmlBuilder());
+            _map.Add(Tuple.Create(typeof(DimensionType), typeof(IDimension)), builderFactory => new DimensionXmlBuilder(builderFactory));
+            _map.Add(Tuple.Create(typeof(GroupType), typeof(IGroup)), builderFactory => new GroupXmlsBuilder());
+            _map.Add(Tuple.Create(typeof(PrimaryMeasureType), typeof(IPrimaryMeasure)), builderFactory => new PrimaryMeasureXmlBuilder());
+            _map.Add(Tuple.Create(typeof(TimeDimensionType), typeof(IDimension)), builderFactory => new TimeDimensionXmlBuilder());
+            _map.Add(Tuple.Create(typeof(KeyFamilyType), typeof(IDataStructureObject)), builderFactory => new DataStructureXmlBuilder(builderFactory));
+            _map.Add(Tuple.Create(typeof(ComponentRole), typeof(IStructureReference)), builderFactory => new Sdmxv2ConceptRoleBuilder());
         }
 
         /// <summary>
@@ -236,7 +236,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         /// </summary>
         private void RegisterHeader()
         {
-            this._map.Add(Tuple.Create(typeof(HeaderType), typeof(IHeader)), builderFactory => new StructureHeaderXmlBuilder());
+            _map.Add(Tuple.Create(typeof(HeaderType), typeof(IHeader)), builderFactory => new StructureHeaderXmlBuilder());
         }
 
         /// <summary>
@@ -244,9 +244,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         /// </summary>
         private void RegisterMsd()
         {
-            this._map.Add(Tuple.Create(typeof(MetadataAttributeType), typeof(IMetadataAttributeObject)), builderFactory => new MetadataAttributeXmlBuilder());
-            this._map.Add(Tuple.Create(typeof(ReportStructureType), typeof(IReportStructure)), builderFactory => new ReportStructureXmlBuilder(builderFactory));
-            this._map.Add(Tuple.Create(typeof(MetadataStructureDefinitionType), typeof(IMetadataStructureDefinitionObject)), builderFactory => new MetadataStructureDefinitionXmlsBuilder(builderFactory));
+            _map.Add(Tuple.Create(typeof(MetadataAttributeType), typeof(IMetadataAttributeObject)), builderFactory => new MetadataAttributeXmlBuilder());
+            _map.Add(Tuple.Create(typeof(ReportStructureType), typeof(IReportStructure)), builderFactory => new ReportStructureXmlBuilder(builderFactory));
+            _map.Add(Tuple.Create(typeof(MetadataStructureDefinitionType), typeof(IMetadataStructureDefinitionObject)), builderFactory => new MetadataStructureDefinitionXmlsBuilder(builderFactory));
         }
 
         /// <summary>
@@ -254,11 +254,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         /// </summary>
         private void RegisterOrganisation()
         {
-            this._map.Add(Tuple.Create(typeof(OrganisationType), typeof(IOrganisation)), builderFactory => new OrganisationRoleXmlBuilder());
-            this._map.Add(Tuple.Create(typeof(OrganisationSchemeType), typeof(IAgencyScheme)), builderFactory => new OrganisationSchemeXmlBuilder(builderFactory));
-            this._map.Add(Tuple.Create(typeof(OrganisationSchemeType), typeof(IDataConsumerScheme)), builderFactory => new OrganisationSchemeXmlBuilder(builderFactory));
-            this._map.Add(Tuple.Create(typeof(OrganisationSchemeType), typeof(IDataProviderScheme)), builderFactory => new OrganisationSchemeXmlBuilder(builderFactory));
-            this._map.Add(Tuple.Create(typeof(OrganisationSchemeType), typeof(IOrganisationUnitSchemeObject)), builderFactory => new OrganisationSchemeXmlBuilder(builderFactory));
+            _map.Add(Tuple.Create(typeof(OrganisationType), typeof(IOrganisation)), builderFactory => new OrganisationRoleXmlBuilder());
+            _map.Add(Tuple.Create(typeof(OrganisationSchemeType), typeof(IAgencyScheme)), builderFactory => new OrganisationSchemeXmlBuilder(builderFactory));
+            _map.Add(Tuple.Create(typeof(OrganisationSchemeType), typeof(IDataConsumerScheme)), builderFactory => new OrganisationSchemeXmlBuilder(builderFactory));
+            _map.Add(Tuple.Create(typeof(OrganisationSchemeType), typeof(IDataProviderScheme)), builderFactory => new OrganisationSchemeXmlBuilder(builderFactory));
+            _map.Add(Tuple.Create(typeof(OrganisationSchemeType), typeof(IOrganisationUnitSchemeObject)), builderFactory => new OrganisationSchemeXmlBuilder(builderFactory));
         }
 
         /// <summary>
@@ -266,7 +266,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         /// </summary>
         private void RegisterProcessType()
         {
-            this._map.Add(Tuple.Create(typeof(ProcessType), typeof(IProcessObject)), builderFactory => new ProcessXmlBuilder());
+            _map.Add(Tuple.Create(typeof(ProcessType), typeof(IProcessObject)), builderFactory => new ProcessXmlBuilder());
         }
 
         /// <summary>
@@ -274,7 +274,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         /// </summary>
         private void RegisterReportingTaxonomy()
         {
-            this._map.Add(Tuple.Create(typeof(ReportingTaxonomyType), typeof(IReportingTaxonomyObject)), builderFactory => new ReportingTaxonomyXmlBuilder());
+            _map.Add(Tuple.Create(typeof(ReportingTaxonomyType), typeof(IReportingTaxonomyObject)), builderFactory => new ReportingTaxonomyXmlBuilder());
         }
 
         /// <summary>
@@ -282,7 +282,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         /// </summary>
         private void RegisterStructureSet()
         {
-            this._map.Add(Tuple.Create(typeof(StructureSetType), typeof(IStructureSetObject)), builderFactory => new StructureSetXmlBuilder());
+            _map.Add(Tuple.Create(typeof(StructureSetType), typeof(IStructureSetObject)), builderFactory => new StructureSetXmlBuilder());
         }
     }
 }

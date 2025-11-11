@@ -232,8 +232,8 @@ namespace Sdmx.TestUtils.XmlRoundtripTests
 
         public RoundtripComparisonResult(bool isEqual, string resultstring)
         {
-            this._isEqual = isEqual;
-            this._resultstring = resultstring;
+            _isEqual = isEqual;
+            _resultstring = resultstring;
         }
 
         public bool IsEqual => _isEqual;

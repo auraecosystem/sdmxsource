@@ -238,7 +238,7 @@ namespace Org.Sdmxsource.Util
         /// </summary>
         public void Dispose()
         {
-            this.Dispose(true);
+            Dispose(true);
             GC.SuppressFinalize(this);
         }
 

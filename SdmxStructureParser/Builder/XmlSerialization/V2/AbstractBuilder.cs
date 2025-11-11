@@ -87,7 +87,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 IList<ITextTypeWrapper> text = currentAnnotationBean.Text;
                 if (ObjectUtil.ValidCollection(text))
                 {
-                    annotation.AnnotationText = this.GetTextType(text);
+                    annotation.AnnotationText = GetTextType(text);
                 }
 
                 string value = currentAnnotationBean.Title;
@@ -130,7 +130,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             var textTypes = new TextType[textTypeWrappers.Count];
             for (int i = 0; i < textTypeWrappers.Count; i++)
             {
-                TextType tt = this.GetTextType(textTypeWrappers[i]);
+                TextType tt = GetTextType(textTypeWrappers[i]);
                 textTypes[i] = tt;
             }
 
@@ -461,17 +461,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 
             if (ObjectUtil.ValidCollection(buildFrom.Names))
             {
-                builtObj.Name = this.GetTextType(buildFrom.Names);
+                builtObj.Name = GetTextType(buildFrom.Names);
             }
 
             if (ObjectUtil.ValidCollection(buildFrom.Descriptions))
             {
-                builtObj.Description = this.GetTextType(buildFrom.Descriptions);
+                builtObj.Description = GetTextType(buildFrom.Descriptions);
             }
 
-            if (this.HasAnnotations(buildFrom))
+            if (HasAnnotations(buildFrom))
             {
-                builtObj.Annotations = this.GetAnnotationsType(buildFrom);
+                builtObj.Annotations = GetAnnotationsType(buildFrom);
             }
 
             if (buildFrom.IsExternalReference.IsSet())

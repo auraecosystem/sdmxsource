@@ -46,8 +46,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Valuelist
         public ValueItemObjectCore(IValueItemMutableObject sdmxObject, IValueListObject parent, int poistion)
                 : base(sdmxObject, parent)
         {
-            this._id = sdmxObject.Id;
-            this._position = poistion;
+            _id = sdmxObject.Id;
+            _position = poistion;
             if (sdmxObject.Names != null)
             {
                 foreach (ITextTypeWrapperMutableObject mutable in sdmxObject.Names)
@@ -91,8 +91,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Valuelist
             {
                 throw new SdmxSemmanticException("Value Item missing name");
             }
-            this._name = new ReadOnlyCollection<ITextTypeWrapper>(_name);
-            this._description = new ReadOnlyCollection<ITextTypeWrapper>(_description);
+            _name = new ReadOnlyCollection<ITextTypeWrapper>(_name);
+            _description = new ReadOnlyCollection<ITextTypeWrapper>(_description);
 
         }
 

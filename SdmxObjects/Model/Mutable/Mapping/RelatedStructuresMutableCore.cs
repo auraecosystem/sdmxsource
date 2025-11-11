@@ -85,12 +85,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         public RelatedStructuresMutableCore(IRelatedStructures relStrucType)
             : base(relStrucType)
         {
-            this._keyFamilyRef = ConvertList(relStrucType.DataStructureRef);
-            this._metadataStructureRef = ConvertList(relStrucType.MetadataStructureRef);
-            this._conceptSchemeRef = ConvertList(relStrucType.ConceptSchemeRef);
-            this._categorySchemeRef = ConvertList(relStrucType.CategorySchemeRef);
-            this._orgSchemeRef = ConvertList(relStrucType.OrgSchemeRef);
-            this._hierCodelistRef = ConvertList(relStrucType.HierCodelistRef);
+            _keyFamilyRef = ConvertList(relStrucType.DataStructureRef);
+            _metadataStructureRef = ConvertList(relStrucType.MetadataStructureRef);
+            _conceptSchemeRef = ConvertList(relStrucType.ConceptSchemeRef);
+            _categorySchemeRef = ConvertList(relStrucType.CategorySchemeRef);
+            _orgSchemeRef = ConvertList(relStrucType.OrgSchemeRef);
+            _hierCodelistRef = ConvertList(relStrucType.HierCodelistRef);
         }
 
         /// <summary>
@@ -100,7 +100,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this._categorySchemeRef;
+                return _categorySchemeRef;
             }
         }
 
@@ -111,7 +111,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this._conceptSchemeRef;
+                return _conceptSchemeRef;
             }
         }
 
@@ -122,7 +122,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this._keyFamilyRef;
+                return _keyFamilyRef;
             }
         }
 
@@ -133,7 +133,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this._hierCodelistRef;
+                return _hierCodelistRef;
             }
         }
 
@@ -144,7 +144,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this._metadataStructureRef;
+                return _metadataStructureRef;
             }
         }
 
@@ -155,7 +155,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this._orgSchemeRef;
+                return _orgSchemeRef;
             }
         }
 

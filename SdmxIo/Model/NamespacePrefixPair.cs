@@ -56,8 +56,8 @@ namespace Estat.Sri.SdmxParseBase.Model
         /// </param>
         public NamespacePrefixPair(Uri ns, string prefix)
         {
-            this._namespace = ns != null ? ns.OriginalString : null;
-            this._prefix = prefix;
+            _namespace = ns != null ? ns.OriginalString : null;
+            _prefix = prefix;
         }
 
         /// <summary>
@@ -82,7 +82,7 @@ namespace Estat.Sri.SdmxParseBase.Model
         /// </param>
         public NamespacePrefixPair(string prefix)
         {
-            this._prefix = prefix;
+            _prefix = prefix;
         }
 
         /// <summary>
@@ -110,7 +110,7 @@ namespace Estat.Sri.SdmxParseBase.Model
         {
             get
             {
-                return this._namespace;
+                return _namespace;
             }
         }
 
@@ -121,7 +121,7 @@ namespace Estat.Sri.SdmxParseBase.Model
         {
             get
             {
-                return this._prefix;
+                return _prefix;
             }
         }
     }

@@ -81,7 +81,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             returnType.ProvisioningStatus.Add(statusType);
             var statusMessage = new StatusMessageType();
             statusType.StatusMessage = statusMessage;
-            this.AddStatus(statusMessage, exception);
+            AddStatus(statusMessage, exception);
             return responseType;
         }
 
@@ -110,7 +110,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
 
             foreach (IProvisionAgreementObject provisionAgreement in response)
             {
-                this.ProcessResponse(returnType, provisionAgreement);
+                ProcessResponse(returnType, provisionAgreement);
             }
 
             return responseType;
@@ -133,7 +133,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             returnType.ProvisioningStatus.Add(statusType);
             var statusMessage = new StatusMessageType();
             statusType.StatusMessage = statusMessage;
-            this.AddStatus(statusMessage, null);
+            AddStatus(statusMessage, null);
 
             var provRefType = new ProvisionAgreementRefType();
             statusType.ProvisionAgreementRef = provRefType;

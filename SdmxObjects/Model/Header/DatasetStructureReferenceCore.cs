@@ -74,10 +74,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// </param>
         public DatasetStructureReferenceCore(IStructureReference structureReference)
         {
-            this._dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
+            _dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
 
-            this._structureReference = structureReference;
-            this.Validate();
+            _structureReference = structureReference;
+            Validate();
         }
 
         /// <summary>
@@ -105,17 +105,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             Uri structureUrl3, 
             string dimensionAtObservation4)
         {
-            this._dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
-            this._id = id0;
-            this._structureReference = structureReference1;
-            this._serviceUrl = serviceUrl2;
-            this._structureUrl = structureUrl3;
+            _dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
+            _id = id0;
+            _structureReference = structureReference1;
+            _serviceUrl = serviceUrl2;
+            _structureUrl = structureUrl3;
             if (!string.IsNullOrWhiteSpace(dimensionAtObservation4))
             {
-                this._dimensionAtObservation = dimensionAtObservation4;
+                _dimensionAtObservation = dimensionAtObservation4;
             }
 
-            this.Validate();
+            Validate();
         }
 
         /// <summary>
@@ -135,18 +135,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             string dimensionAtObservation,
             bool isExplicitMeasures)
         {
-            this._dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
-            this._id = id;
-            this._structureReference = structureReference;
-            this._serviceUrl = serviceUrl;
-            this._structureUrl = structureUrl;
+            _dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
+            _id = id;
+            _structureReference = structureReference;
+            _serviceUrl = serviceUrl;
+            _structureUrl = structureUrl;
             if (!string.IsNullOrWhiteSpace(dimensionAtObservation))
             {
-                this._dimensionAtObservation = dimensionAtObservation;
+                _dimensionAtObservation = dimensionAtObservation;
             }
 
             IsExplicitMeasures = isExplicitMeasures;
-            this.Validate();
+            Validate();
         }
 
         // ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -173,25 +173,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
                 throw new ArgumentNullException("payloadSt");
             }
 
-            this._dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
+            _dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
             if (payloadSt.ProvisionAgrement != null)
             {
-                this._structureReference = RefUtil.CreateReference(payloadSt.ProvisionAgrement);
+                _structureReference = RefUtil.CreateReference(payloadSt.ProvisionAgrement);
             }
             else if (payloadSt.StructureUsage != null)
             {
-                this._structureReference = RefUtil.CreateReference(payloadSt.StructureUsage);
+                _structureReference = RefUtil.CreateReference(payloadSt.StructureUsage);
             }
             else if (payloadSt.Structure != null)
             {
-                this._structureReference = RefUtil.CreateReference(payloadSt.Structure);
+                _structureReference = RefUtil.CreateReference(payloadSt.Structure);
             }
 
-            this._id = payloadSt.structureID;
-            this._serviceUrl = payloadSt.serviceURL;
-            this._structureUrl = payloadSt.structureURL;
-            this._dimensionAtObservation = payloadSt.dimensionAtObservation.ToString();
-            this.Validate();
+            _id = payloadSt.structureID;
+            _serviceUrl = payloadSt.serviceURL;
+            _structureUrl = payloadSt.structureURL;
+            _dimensionAtObservation = payloadSt.dimensionAtObservation.ToString();
+            Validate();
         }
 
         /// <summary>
@@ -208,12 +208,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
                 throw new ArgumentNullException("payloadSt");
             }
             
-            this._dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
+            _dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
             var metadataStructureReferenceType =
                 payloadSt.MetadataStructureReferenceType.GetTypedRef<MetadataStructureRefType>();
             if (payloadSt.ProvisionAgrement != null)
             {
-                this._structureReference = new StructureReferenceImpl(
+                _structureReference = new StructureReferenceImpl(
                     metadataStructureReferenceType.agencyID, 
                     metadataStructureReferenceType.id, 
                     metadataStructureReferenceType.version, 
@@ -221,7 +221,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             }
             else if (payloadSt.StructureUsage != null)
             {
-                this._structureReference = new StructureReferenceImpl(
+                _structureReference = new StructureReferenceImpl(
                     metadataStructureReferenceType.agencyID, 
                     metadataStructureReferenceType.id, 
                     metadataStructureReferenceType.version, 
@@ -231,7 +231,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             {
                 if (metadataStructureReferenceType != null)
                 {
-                    this._structureReference = new StructureReferenceImpl(
+                    _structureReference = new StructureReferenceImpl(
                         metadataStructureReferenceType.agencyID, 
                         metadataStructureReferenceType.id, 
                         metadataStructureReferenceType.version, 
@@ -239,10 +239,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
                 }
             }
 
-            this._id = payloadSt.structureID;
-            this._serviceUrl = payloadSt.serviceURL;
-            this._structureUrl = payloadSt.structureURL;
-            this.Validate();
+            _id = payloadSt.structureID;
+            _serviceUrl = payloadSt.serviceURL;
+            _structureUrl = payloadSt.structureURL;
+            Validate();
         }
 
         /// <summary>
@@ -252,7 +252,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                return this._dimensionAtObservation;
+                return _dimensionAtObservation;
             }
         }
 
@@ -263,7 +263,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                return this._id;
+                return _id;
             }
         }
 
@@ -274,7 +274,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                return this._serviceUrl;
+                return _serviceUrl;
             }
         }
 
@@ -285,7 +285,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                return this._structureReference;
+                return _structureReference;
             }
         }
 
@@ -296,7 +296,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                return this._structureUrl;
+                return _structureUrl;
             }
         }
 
@@ -307,7 +307,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                return this._dimensionAtObservation.Equals(DimensionObject.TimeDimensionFixedId);
+                return _dimensionAtObservation.Equals(DimensionObject.TimeDimensionFixedId);
             }
         }
 
@@ -325,19 +325,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         public void Validate()
         {
-            if (string.IsNullOrWhiteSpace(this._id))
+            if (string.IsNullOrWhiteSpace(_id))
             {
-                this._id = Guid.NewGuid().ToString();
+                _id = Guid.NewGuid().ToString();
             }
 
-            if (this._structureReference == null)
+            if (_structureReference == null)
             {
                 throw new SdmxSemmanticException("Header 'CategorisationStructure' missing ObjectStructure Reference");
             }
 
-            if (this._dimensionAtObservation == null)
+            if (_dimensionAtObservation == null)
             {
-                this._dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
+                _dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
             }
         }
 

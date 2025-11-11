@@ -54,7 +54,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         public GroupMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Group))
         {
-            this._dimensionRef = new List<string>();
+            _dimensionRef = new List<string>();
         }
 
         /// <summary>
@@ -68,10 +68,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             if (objTarget.AttachmentConstraintRef != null)
             {
-                this._attachmentConstraintRef = objTarget.AttachmentConstraintRef;
+                _attachmentConstraintRef = objTarget.AttachmentConstraintRef;
             }
 
-            this._dimensionRef = objTarget.DimensionRefs;
+            _dimensionRef = objTarget.DimensionRefs;
         }
 
         /// <summary>
@@ -81,12 +81,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                return this._attachmentConstraintRef;
+                return _attachmentConstraintRef;
             }
 
             set
             {
-                this._attachmentConstraintRef = value;
+                _attachmentConstraintRef = value;
             }
         }
 
@@ -97,13 +97,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                return this._dimensionRef;
+                return _dimensionRef;
             }
         }
 
         public void AddDimensionRef(string dimensionRef)
         {
-            this._dimensionRef.Add(dimensionRef);
+            _dimensionRef.Add(dimensionRef);
         }
     }
 }

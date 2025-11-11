@@ -49,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             foreach (IDataProvider dataProvider in dataProviderScheme.Items)
             {
-                this.AddItem(new DataProviderMutableCore(dataProvider));
+                AddItem(new DataProviderMutableCore(dataProvider));
             }
         }
 
@@ -83,7 +83,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             IDataProviderMutableObject dataProviderMutableCore = new DataProviderMutableCore();
             dataProviderMutableCore.Id = id;
             dataProviderMutableCore.AddName("en", name);
-            this.AddItem(dataProviderMutableCore);
+            AddItem(dataProviderMutableCore);
             return dataProviderMutableCore;
         }
     }

@@ -46,7 +46,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         {
             var returnType = new AttachmentConstraintType();
 
-            this.Assemble(returnType, buildFrom);
+            Assemble(returnType, buildFrom);
 
             return returnType;
         }

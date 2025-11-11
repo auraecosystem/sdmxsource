@@ -42,12 +42,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.DataStructur
         public AttributeMutableSuperObject(IAttributeSuperObject attributeBean)
             : base(attributeBean)
         {
-            this.AttachmentMeasure = new List<string>();
+            AttachmentMeasure = new List<string>();
 
             // TODO Implement
-            this.AssignmentStatus = attributeBean.AssignmentStatus;
-            this.AttachmantLevel = attributeBean.AttachmentLevel;
-            this.IsMandatory = attributeBean.Mandatory;
+            AssignmentStatus = attributeBean.AssignmentStatus;
+            AttachmantLevel = attributeBean.AttachmentLevel;
+            IsMandatory = attributeBean.Mandatory;
         }
 
         /// <summary>
@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.DataStructur
         /// </summary>
         public AttributeMutableSuperObject()
         {
-            this.AttachmentMeasure = new List<string>();
+            AttachmentMeasure = new List<string>();
         }
 
         /// <summary>

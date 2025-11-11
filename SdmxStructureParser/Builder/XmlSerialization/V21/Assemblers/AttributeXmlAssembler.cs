@@ -51,7 +51,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         /// </param>
         public virtual void Assemble(AttributeType assembleInto, IAttributeObject assembleFrom)
         {
-            this._componentAssembler.AssembleComponent(assembleInto, assembleFrom);
+            _componentAssembler.AssembleComponent(assembleInto, assembleFrom);
 
             if (assembleFrom.ConceptRoles != null)
             {
@@ -61,7 +61,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                     assembleInto.ConceptRole.Add(conceptRef);
                     var conceptRefType = new ConceptRefType();
                     conceptRef.SetTypedRef(conceptRefType);
-                    this._componentAssembler.SetReference(conceptRefType, currentConceptRole);
+                    _componentAssembler.SetReference(conceptRefType, currentConceptRole);
                 }
             }
 

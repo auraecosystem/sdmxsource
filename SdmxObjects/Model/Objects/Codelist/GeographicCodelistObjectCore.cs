@@ -78,7 +78,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 {
                     foreach (var code in codelist.Items)
                     {
-                        this.AddInternalItem(new GeoFeatureSetCodeCore(this, code));
+                        AddInternalItem(new GeoFeatureSetCodeCore(this, code));
                     }
                 }
                 if (codelist.CodelistExtensions != null)
@@ -88,24 +88,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
 
             try
             {
-                this.ValidateGeoCL();
+                ValidateGeoCL();
             }
             catch (SdmxSemmanticException ex1)
             {
-                throw new SdmxSemmanticException(ex1, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex1, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th1)
             {
-                throw new SdmxException(th1, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th1, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
         }
 
@@ -155,7 +155,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         public bool IsGeoCodeList => true;
 
         /// <inheritdoc/>
-        public IList<ICodelistInheritanceRule> CodelistExtensions => new ReadOnlyCollection<ICodelistInheritanceRule>(this._codelistExtensions);
+        public IList<ICodelistInheritanceRule> CodelistExtensions => new ReadOnlyCollection<ICodelistInheritanceRule>(_codelistExtensions);
 
         public IGeographicCodelistObject RemovePrefix(string prefix)
         {
@@ -190,9 +190,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
 
             bool returnVal = true;
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
-                return this.DeepEqualsInternal((IGeographicCodelistObject)sdmxObject, includeFinalProperties, "Code", diff) && returnVal;
+                return DeepEqualsInternal((IGeographicCodelistObject)sdmxObject, includeFinalProperties, "Code", diff) && returnVal;
             }
 
             return false;
@@ -210,7 +210,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         public virtual IGeoFeatureSetCode GetCodeById(string id)
         {
             IGeoFeatureSetCode currentCode;
-            if (id != null && this._codeSet.TryGetValue(id, out currentCode))
+            if (id != null && _codeSet.TryGetValue(id, out currentCode))
             {
                 return currentCode;
             }
@@ -249,26 +249,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             // CHECK FOR DUPLICATION OF URN & ILLEGAL PARENTING
             var parentChildMap = new Dictionary<IGeoFeatureSetCode, HashSet<IGeoFeatureSetCode>>();
 
-            var duplicates = this.Items.Select(code => code.Id).GetDuplicates(StringComparer.Ordinal).FirstOrDefault();
+            var duplicates = Items.Select(code => code.Id).GetDuplicates(StringComparer.Ordinal).FirstOrDefault();
             if (duplicates != null)
             {
-                throw new SdmxSemmanticException(ExceptionCode.DuplicateUrn, this.Items.First(code => duplicates.Equals(code.Id)).Urn);
+                throw new SdmxSemmanticException(ExceptionCode.DuplicateUrn, Items.First(code => duplicates.Equals(code.Id)).Urn);
             }
          
             // NOT in Java. Added for performance reasons in .NET do not replace blindly in the next sync
-            this._codeSet = this.Items.ToDictionary(code => code.Id, StringComparer.Ordinal);
+            _codeSet = Items.ToDictionary(code => code.Id, StringComparer.Ordinal);
 
             // partial codelist might not have parent
-            if (this.Partial)
+            if (Partial)
             {
                 return;
             }
 
-            foreach (IGeoFeatureSetCode code in this.Items)
+            foreach (IGeoFeatureSetCode code in Items)
             {
                 if (!string.IsNullOrWhiteSpace(code.ParentCode))
                 {
-                    IGeoFeatureSetCode parentCode = GetCode(this._codeSet, code.ParentCode);
+                    IGeoFeatureSetCode parentCode = GetCode(_codeSet, code.ParentCode);
                     HashSet<IGeoFeatureSetCode> children;
 
                     if (!parentChildMap.TryGetValue(parentCode, out children))
@@ -342,7 +342,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            base.AddToCompositeSet(this._codelistExtensions, composites);
+            base.AddToCompositeSet(_codelistExtensions, composites);
             return composites;
         }
 

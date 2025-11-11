@@ -53,15 +53,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         public StructureMapV3MutableCore(IStructureMapV3Object structureMap)
             : base(structureMap)
         {
-            this._sourceRef = new StructureReferenceImpl(structureMap.SourceRef.TargetUrn);
-            this._targetRef = new StructureReferenceImpl(structureMap.TargetRef.TargetUrn);
-            this._timeFormatMapping = structureMap.TimeFormatMapping;          
+            _sourceRef = new StructureReferenceImpl(structureMap.SourceRef.TargetUrn);
+            _targetRef = new StructureReferenceImpl(structureMap.TargetRef.TargetUrn);
+            _timeFormatMapping = structureMap.TimeFormatMapping;          
             foreach (var compMap in structureMap.ComponentMaps)
             {
                 _componentMaps.Add(new ComponentMapV3MutableCore(compMap, this));
             }
-            this._fixedOutputs = new Dictionary<string, string>(structureMap.FixedOutputs);
-            this._fixedInputs = new Dictionary<string, string>(structureMap.FixedInputs);
+            _fixedOutputs = new Dictionary<string, string>(structureMap.FixedOutputs);
+            _fixedInputs = new Dictionary<string, string>(structureMap.FixedInputs);
             foreach (ITimePatternMapObject timePatternMapBean in structureMap.TimePatternMaps)
             {
                 _timePatternMaps.Add(new TimePatternMapMutableCore(timePatternMapBean, this));
@@ -102,7 +102,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
 
         public IStructureMapV3Mutable SetSourceRef(IStructureReference sourceRef)
         {
-            this._sourceRef = sourceRef;
+            _sourceRef = sourceRef;
             return this;
         }
 
@@ -110,7 +110,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
 
         public IStructureMapV3Mutable SetTargetRef(IStructureReference targetRef)
         {
-            this._targetRef = targetRef;
+            _targetRef = targetRef;
             return this;
         }
 
@@ -118,7 +118,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
 
         public IStructureMapV3Mutable SetTimeFormatMapping(IStructureReference timeFormatMapping)
         {
-            this._timeFormatMapping = timeFormatMapping;
+            _timeFormatMapping = timeFormatMapping;
             return this;
         }
 
@@ -161,7 +161,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
 
         public IStructureMapV3Mutable SetComponentMaps(List<IComponentMapV3MutableObject> componentMaps)
         {
-            this._componentMaps = componentMaps;
+            _componentMaps = componentMaps;
             return this;
         }
 

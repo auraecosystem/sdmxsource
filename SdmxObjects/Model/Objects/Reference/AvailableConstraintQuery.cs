@@ -76,7 +76,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             {
                 throw new ArgumentNullException(nameof(retrievalManger));
             }
-            this.RetrievalManger = retrievalManger;     
+            RetrievalManger = retrievalManger;     
 
             LastUpdatedDate = query.UpdatedAfter;
             DateFrom = query.StartPeriod;

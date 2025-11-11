@@ -59,12 +59,12 @@ namespace Estat.Sri.SdmxStructureMutableParser.Factory
         {
             get
             {
-                return this._componentRoleBuilder;
+                return _componentRoleBuilder;
             }
 
             set
             {
-                this._componentRoleBuilder = value;
+                _componentRoleBuilder = value;
             }
         }
 
@@ -111,12 +111,12 @@ namespace Estat.Sri.SdmxStructureMutableParser.Factory
             {
                 if (!outputFormat.IsQueryResponse && !outputFormat.IsRegistryDocument)
                 {
-                    return new StructureWriterV2(streamWriter, sdmxStructureV2Format.OutputEncoding, false) { ComponentRoleBuilder = this._componentRoleBuilder };
+                    return new StructureWriterV2(streamWriter, sdmxStructureV2Format.OutputEncoding, false) { ComponentRoleBuilder = _componentRoleBuilder };
                 }
 
                 if (outputFormat.EnumType == StructureOutputFormatEnumType.SdmxV2RegistryQueryResponseDocument)
                 {
-                    return new RegistryInterfaceWriterV2(streamWriter, sdmxStructureV2Format.OutputEncoding, false) { ComponentRoleBuilder = this._componentRoleBuilder };
+                    return new RegistryInterfaceWriterV2(streamWriter, sdmxStructureV2Format.OutputEncoding, false) { ComponentRoleBuilder = _componentRoleBuilder };
                 }
             }
 
@@ -125,12 +125,12 @@ namespace Estat.Sri.SdmxStructureMutableParser.Factory
             {
                 if (!outputFormat.IsQueryResponse && !outputFormat.IsRegistryDocument)
                 {
-                    return new StructureWriterV2(sdmxXmlStructureV2Format.Writer) { ComponentRoleBuilder = this._componentRoleBuilder };
+                    return new StructureWriterV2(sdmxXmlStructureV2Format.Writer) { ComponentRoleBuilder = _componentRoleBuilder };
                 }
 
                 if (outputFormat.EnumType == StructureOutputFormatEnumType.SdmxV2RegistryQueryResponseDocument)
                 {
-                    return new RegistryInterfaceWriterV2(sdmxXmlStructureV2Format.Writer) { ComponentRoleBuilder = this._componentRoleBuilder };
+                    return new RegistryInterfaceWriterV2(sdmxXmlStructureV2Format.Writer) { ComponentRoleBuilder = _componentRoleBuilder };
                 }
             }
 

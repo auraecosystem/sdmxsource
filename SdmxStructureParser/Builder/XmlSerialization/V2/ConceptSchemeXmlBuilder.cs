@@ -56,7 +56,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 throw new ArgumentNullException("builderFactory");
             }
 
-            this._conceptXmlBuilder = builderFactory.GetBuilder<ConceptType, IConceptObject>();
+            _conceptXmlBuilder = builderFactory.GetBuilder<ConceptType, IConceptObject>();
         }
 
         /// <summary>
@@ -65,7 +65,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <param name="conceptXmlBuilder">The concept XML builder.</param>
         public ConceptSchemeXmlBuilder(IBuilder<ConceptType, IConceptObject> conceptXmlBuilder)
         {
-            this._conceptXmlBuilder = conceptXmlBuilder;
+            _conceptXmlBuilder = conceptXmlBuilder;
         }
 
         /// <summary>
@@ -132,18 +132,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             IList<ITextTypeWrapper> names = buildFrom.Names;
             if (ObjectUtil.ValidCollection(names))
             {
-                builtObj.Name = this.GetTextType(names);
+                builtObj.Name = GetTextType(names);
             }
 
             IList<ITextTypeWrapper> descriptions = buildFrom.Descriptions;
             if (ObjectUtil.ValidCollection(descriptions))
             {
-                builtObj.Description = this.GetTextType(descriptions);
+                builtObj.Description = GetTextType(descriptions);
             }
 
-            if (this.HasAnnotations(buildFrom))
+            if (HasAnnotations(buildFrom))
             {
-                builtObj.Annotations = this.GetAnnotationsType(buildFrom);
+                builtObj.Annotations = GetAnnotationsType(buildFrom);
             }
 
             if (buildFrom.IsExternalReference.IsSet())
@@ -159,7 +159,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             /* foreach */
             foreach (IConceptObject categoryBean in buildFrom.Items)
             {
-                builtObj.Concept.Add(this._conceptXmlBuilder.Build(categoryBean));
+                builtObj.Concept.Add(_conceptXmlBuilder.Build(categoryBean));
             }
 
             return builtObj;

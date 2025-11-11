@@ -69,7 +69,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 foreach (IDataProviderMutableObject dataProviderMutableObject in itemMutableObject.Items)
                 {
-                    this.AddInternalItem(new DataProviderCore(dataProviderMutableObject, this));
+                    AddInternalItem(new DataProviderCore(dataProviderMutableObject, this));
                 }
             }
 
@@ -97,13 +97,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 foreach (DataProvider currentDataProvider in type.Organisation)
                 {
-                    this.AddInternalItem(new DataProviderCore(currentDataProvider.Content, this));
+                    AddInternalItem(new DataProviderCore(currentDataProvider.Content, this));
                 }
             }
 
             if (LOG.IsDebugEnabled)
             {
-                LOG.DebugFormat("IDataProviderScheme Built {0}", this.Urn);
+                LOG.DebugFormat("IDataProviderScheme Built {0}", Urn);
             }
         }
 
@@ -145,23 +145,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     {
                         foreach (OrganisationType dataProvider in dataProvidersType.DataProvider)
                         {
-                            this.AddInternalItem(new DataProviderCore(dataProvider, this));
+                            AddInternalItem(new DataProviderCore(dataProvider, this));
                         }
                     }
                 }
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
 
             if (LOG.IsDebugEnabled)
             {
-                LOG.DebugFormat("IDataProviderScheme Built {0}", this.Urn);
+                LOG.DebugFormat("IDataProviderScheme Built {0}", Urn);
             }
         }
 
@@ -237,9 +237,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
-                return this.DeepEqualsInternal((IDataProviderScheme)sdmxObject, includeFinalProperties, "Data Provider", diff);
+                return DeepEqualsInternal((IDataProviderScheme)sdmxObject, includeFinalProperties, "Data Provider", diff);
             }
 
             return false;

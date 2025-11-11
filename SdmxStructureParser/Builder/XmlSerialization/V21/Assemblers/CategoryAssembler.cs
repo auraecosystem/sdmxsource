@@ -42,7 +42,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         /// </param>
         public virtual void Assemble(CategoryType assembleInto, ICategoryObject assembleFrom)
         {
-            this.AssembleNameable(assembleInto, assembleFrom);
+            AssembleNameable(assembleInto, assembleFrom);
         }
     }
 }

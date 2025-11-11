@@ -95,7 +95,7 @@ namespace SdmxStructureParserTests
         public void TestWriteJsonFormatV10(string file)
         {
             //0: Read from xml file source
-            var sourceSdmxObjects = new FileInfo(file).GetSdmxObjects(this._parsingManager);
+            var sourceSdmxObjects = new FileInfo(file).GetSdmxObjects(_parsingManager);
 
             sourceSdmxObjects.Header.Sender = BuildSender();
 
@@ -126,7 +126,7 @@ namespace SdmxStructureParserTests
             }
             
             //Get the sdmx objects from the newly created JSON file
-            var jsonResultobjects = new FileInfo(outputFileName).GetSdmxObjects(this._parsingManager);
+            var jsonResultobjects = new FileInfo(outputFileName).GetSdmxObjects(_parsingManager);
 
             // dataflows
 
@@ -163,7 +163,7 @@ namespace SdmxStructureParserTests
         public void TestWriteJsonFormatV10WithBestMatchLanguageTranslator(string file)
         {
             //0: Read from xml file source
-            var sdmxObjects = new FileInfo(Path.Combine(TestContext.CurrentContext.TestDirectory, file)).GetSdmxObjects(this._parsingManager);
+            var sdmxObjects = new FileInfo(Path.Combine(TestContext.CurrentContext.TestDirectory, file)).GetSdmxObjects(_parsingManager);
 
             sdmxObjects.Header.Sender = BuildSender();
 

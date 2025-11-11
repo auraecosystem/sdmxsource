@@ -76,7 +76,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Regis
             /* foreach */
             foreach (IRegistrationObject currentRegistration in buildFrom)
             {
-                RegistrationType registrationType = this._registrationXmlBuilder.Build(currentRegistration);
+                RegistrationType registrationType = _registrationXmlBuilder.Build(currentRegistration);
                 var registrationRequest = new RegistrationRequestType();
                 submitRegistrationRequest.RegistrationRequest.Add(registrationRequest);
                 registrationRequest.Registration = registrationType;

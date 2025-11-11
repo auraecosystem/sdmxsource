@@ -78,7 +78,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ArgumentNullException("agencyScheme");
             }
 
-            this.ValidateOrganisationSchemeAttributes();
+            ValidateOrganisationSchemeAttributes();
         }
 
         /// <summary>
@@ -94,7 +94,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ArgumentNullException("itemMutableObject");
             }
 
-            this.ValidateOrganisationSchemeAttributes();
+            ValidateOrganisationSchemeAttributes();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -115,7 +115,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ArgumentNullException("createdFrom");
             }
 
-            this.ValidateOrganisationSchemeAttributes();
+            ValidateOrganisationSchemeAttributes();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -173,7 +173,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ArgumentNullException("createdFrom");
             }
 
-            this.ValidateOrganisationSchemeAttributes();
+            ValidateOrganisationSchemeAttributes();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -205,7 +205,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType annotationsType)
             : base(createdFrom, structureType, version, agencyId, id, uri, name, isExternalReference, annotationsType)
         {
-            this.ValidateOrganisationSchemeAttributes();
+            ValidateOrganisationSchemeAttributes();
         }
 
         /// <summary>
@@ -234,7 +234,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 // TODO: Redesign
                 return
                     (IOrganisationSchemeMutableObject<IOrganisationScheme<TItem>, IOrganisationMutableObject>)
-                    this.MutableInstance;
+                    MutableInstance;
             }
         }
 
@@ -244,7 +244,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         protected internal void ValidateOrganisationSchemeAttributes()
         {
-            if (this.IsFinal.IsTrue)
+            if (IsFinal.IsTrue)
             {
                 throw new SdmxSemmanticException("Organisation Schemes can not be set to final");
             }

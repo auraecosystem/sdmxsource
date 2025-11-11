@@ -68,12 +68,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             if (objTarget.StructureUseage != null)
             {
-                this._structureUseage = objTarget.StructureUseage.CreateMutableInstance();
+                _structureUseage = objTarget.StructureUseage.CreateMutableInstance();
             }
 
             if (objTarget.DataproviderRef != null)
             {
-                this._dataproviderRef = objTarget.DataproviderRef.CreateMutableInstance();
+                _dataproviderRef = objTarget.DataproviderRef.CreateMutableInstance();
             }
         }
 
@@ -84,12 +84,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._dataproviderRef;
+                return _dataproviderRef;
             }
 
             set
             {
-                this._dataproviderRef = value;
+                _dataproviderRef = value;
             }
         }
 
@@ -111,12 +111,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._structureUseage;
+                return _structureUseage;
             }
 
             set
             {
-                this._structureUseage = value;
+                _structureUseage = value;
             }
         }
     }

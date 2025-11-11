@@ -46,8 +46,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
             ISdmxObjectRetrievalManager retrievalManager, 
             ISuperObjects existingBeans)
         {
-            var codelistBean = this.GetCodelist(buildFrom, retrievalManager, existingBeans);
-            var conceptSuperBean = this.GetConcept(buildFrom, retrievalManager, existingBeans);
+            var codelistBean = GetCodelist(buildFrom, retrievalManager, existingBeans);
+            var conceptSuperBean = GetConcept(buildFrom, retrievalManager, existingBeans);
             return new AttributeSuperObject(buildFrom, codelistBean, conceptSuperBean);
         }
     }

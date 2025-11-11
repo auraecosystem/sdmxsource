@@ -67,10 +67,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         public DataQueryV2Impl(IRestDataQueryV2 dataQuery, ISdmxObjectRetrievalManager retrievalManager, bool applyContentConstraints = false)
             : base(dataQuery, retrievalManager, applyContentConstraints)
         {
-            this.DataQuery = dataQuery;
-            this._limit = dataQuery.Limit;
-            this._offset = dataQuery.OffSet;
-            this._sortFilters = dataQuery.SortFilters;
+            DataQuery = dataQuery;
+            _limit = dataQuery.Limit;
+            _offset = dataQuery.OffSet;
+            _sortFilters = dataQuery.SortFilters;
         }
 
         /// <summary>
@@ -79,12 +79,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         public IRestDataQueryV2 DataQuery { get; }
 
         /// <inheritdoc />
-        public IList<ComponentFilter> ComponentFilters => this.DataQuery.ComponentFilters;
+        public IList<ComponentFilter> ComponentFilters => DataQuery.ComponentFilters;
 
         /// <inheritdoc />
         public IDataQueryIterator StartIterator()
         {
-            return new DataQueryIteratorCore(SetStructureReferences, this.DataQuery);
+            return new DataQueryIteratorCore(SetStructureReferences, DataQuery);
         }
 
         /// <summary>

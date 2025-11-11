@@ -58,7 +58,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// <param name="errorResponseBuilder">The error response builder.</param>
         public ErrorWriterEngineV21(ErrorResponseBuilder errorResponseBuilder)
         {
-            this._errorResponseBuilder = errorResponseBuilder ?? new ErrorResponseBuilder();
+            _errorResponseBuilder = errorResponseBuilder ?? new ErrorResponseBuilder();
         }
 
         /// <summary>
@@ -82,13 +82,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             {
                 SdmxException sdmxEx = exception;
                 statusCode = sdmxEx.HttpRestErrorCode;
-                error = this._errorResponseBuilder.BuildErrorResponse(
+                error = _errorResponseBuilder.BuildErrorResponse(
                     exception, 
                     sdmxEx.SdmxErrorCode.ClientErrorCode.ToString(CultureInfo.InvariantCulture));
             }
             else
             {
-                error = this._errorResponseBuilder.BuildErrorResponse(ex, "500");
+                error = _errorResponseBuilder.BuildErrorResponse(ex, "500");
                 statusCode = 500;
             }
 

@@ -46,20 +46,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common
 
         public CommonTimePeriodBuilder EqualsTo(string period)
         {
-            this.startPeriodOperator = RESTQueryOperator.GetFromEnum(RESTQueryOperatorEnumType.Equals);
-            this.startPeriod = period ?? throw new ArgumentNullException(nameof(period));
-            this.endPeriod = null;
-            this.endPeriodOperator = null;
+            startPeriodOperator = RESTQueryOperator.GetFromEnum(RESTQueryOperatorEnumType.Equals);
+            startPeriod = period ?? throw new ArgumentNullException(nameof(period));
+            endPeriod = null;
+            endPeriodOperator = null;
             return this;
         }
         public CommonTimePeriodBuilder StartsAt(string period)
         {
-            this.startPeriod = period;
+            startPeriod = period;
             return this;
         }
         public CommonTimePeriodBuilder EndsAt(string period)
         {
-            this.endPeriod = period;
+            endPeriod = period;
             return this;
         }
 
@@ -67,13 +67,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common
         {
             if (ValidateOperator(restQueryOperator, false))
             {
-                this.startPeriod = period;
-                this.startPeriodOperator = RESTQueryOperator.GetFromEnum(restQueryOperator);
+                startPeriod = period;
+                startPeriodOperator = RESTQueryOperator.GetFromEnum(restQueryOperator);
             }
             else if (ValidateOperator(restQueryOperator, true))
             {
-                this.endPeriod = period;
-                this.endPeriodOperator = RESTQueryOperator.GetFromEnum(restQueryOperator);
+                endPeriod = period;
+                endPeriodOperator = RESTQueryOperator.GetFromEnum(restQueryOperator);
             }
             else
             {
@@ -92,7 +92,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common
 
             if (ValidateOperator(restQueryOperator, true))
             {
-                this.endPeriodOperator = restQueryOperator;
+                endPeriodOperator = restQueryOperator;
             }
             else
             {
@@ -105,7 +105,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common
         {
             if (ValidateOperator(restQueryOperator, false))
             {
-                this.startPeriodOperator = restQueryOperator;
+                startPeriodOperator = restQueryOperator;
             }
             else
             {
@@ -126,11 +126,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common
 
             if (!hasEndPeriod)
             {
-                this.endPeriodOperator = null;
+                endPeriodOperator = null;
             }
             if (!hasStartPeriod)
             {
-                this.startPeriodOperator = null;
+                startPeriodOperator = null;
             }
 
             if (startPeriodOperator == RESTQueryOperatorEnumType.Equals)
@@ -200,7 +200,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common
         {
             if (period != null)
             {
-                this.startPeriod = period.DateInSdmxFormat;
+                startPeriod = period.DateInSdmxFormat;
             }
 
             return this;
@@ -210,7 +210,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common
         {
             if (period != null)
             {
-                this.endPeriod = period.DateInSdmxFormat;
+                endPeriod = period.DateInSdmxFormat;
             }
 
             return this;

@@ -75,12 +75,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
 
             if (objTarget.SourceRef != null)
             {
-                this._sourceRef = objTarget.SourceRef.CreateMutableInstance();
+                _sourceRef = objTarget.SourceRef.CreateMutableInstance();
             }
 
             if (objTarget.TargetRef != null)
             {
-                this._targetRef = objTarget.TargetRef.CreateMutableInstance();
+                _targetRef = objTarget.TargetRef.CreateMutableInstance();
             }
         }
 
@@ -91,12 +91,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this._sourceRef;
+                return _sourceRef;
             }
 
             set
             {
-                this._sourceRef = value;
+                _sourceRef = value;
             }
         }
 
@@ -107,12 +107,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this._targetRef;
+                return _targetRef;
             }
 
             set
             {
-                this._targetRef = value;
+                _targetRef = value;
             }
         }
     }

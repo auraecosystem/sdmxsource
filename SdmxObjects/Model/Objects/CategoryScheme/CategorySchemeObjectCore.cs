@@ -75,30 +75,30 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                 {
                     foreach (ICategoryMutableObject currentcategory in categoryScheme.Items)
                     {
-                        this.AddInternalItem(new CategoryCore(this, currentcategory));
+                        AddInternalItem(new CategoryCore(this, currentcategory));
                     }
                 }
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException ex1)
             {
-                throw new SdmxSemmanticException(ex1, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex1, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th1)
             {
-                throw new SdmxException(th1, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th1, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
         }
 
@@ -126,29 +126,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             {
                 foreach (Category currentcategory in categoryScheme.Item)
                 {
-                    this.AddInternalItem(new CategoryCore(this, currentcategory.Content));
+                    AddInternalItem(new CategoryCore(this, currentcategory.Content));
                 }
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
         }
 
@@ -189,29 +189,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             {
                 foreach (CategoryType currentcategory in categoryScheme.Category)
                 {
-                    this.AddInternalItem(new CategoryCore(this, currentcategory));
+                    AddInternalItem(new CategoryCore(this, currentcategory));
                 }
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException ex1)
             {
-                throw new SdmxSemmanticException(ex1, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex1, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th1)
             {
-                throw new SdmxException(th1, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th1, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
         }
 
@@ -261,7 +261,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         {
             get
             {
-                return this.MutableInstance;
+                return MutableInstance;
             }
         }
 
@@ -283,9 +283,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
-                return this.DeepEqualsInternal((ICategorySchemeObject)sdmxObject, includeFinalProperties,"Category",diff);
+                return DeepEqualsInternal((ICategorySchemeObject)sdmxObject, includeFinalProperties,"Category",diff);
             }
 
             return false;
@@ -302,7 +302,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// </returns>
         public virtual ICategoryObject GetCategory(params string[] id)
         {
-            return this.GetCategory(this.Items, id, 0);
+            return GetCategory(Items, id, 0);
         }
 
         /// <summary>
@@ -377,7 +377,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         {
             string categoryId = ids[position];
 
-            ICategoryObject cat = this.GetCategory(categoryId, categories);
+            ICategoryObject cat = GetCategory(categoryId, categories);
             if (cat == null)
             {
                 return null;
@@ -386,7 +386,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             int newPos = ++position;
             if (ids.Length > newPos)
             {
-                return this.GetCategory(cat.Items, ids, newPos);
+                return GetCategory(cat.Items, ids, newPos);
             }
 
             return cat;
@@ -399,9 +399,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         private void Validate()
         {
             var urns = new HashSet<Uri>();
-            if (this.Items != null)
+            if (Items != null)
             {
-                foreach (ICategoryObject category in this.Items)
+                foreach (ICategoryObject category in Items)
                 {
                     if (urns.Contains(category.Urn))
                     {

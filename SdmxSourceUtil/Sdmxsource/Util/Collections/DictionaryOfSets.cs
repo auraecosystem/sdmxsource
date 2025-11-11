@@ -136,10 +136,10 @@ namespace Org.Sdmxsource.Util.Collections
         public void AddToSet(TKey key, TValue value)
         {
             ISet<TValue> set;
-            if (!this.TryGetValue(key, out set))
+            if (!TryGetValue(key, out set))
             {
                 set = new HashSet<TValue>();
-                this.Add(key, set);
+                Add(key, set);
             }
 
             set.Add(value);

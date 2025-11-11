@@ -52,7 +52,7 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Builder
             {
                 throw new ArgumentNullException(nameof(stringBuilder));
             }
-            this._stringBuilder = stringBuilder; 
+            _stringBuilder = stringBuilder; 
         }
 
         /// <summary> 

@@ -84,15 +84,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
             StructureReferenceDetail referenceDetail, 
             IList<SdmxStructureType> referenceSpecificStructures)
         {
-            this._returnMatchedArtefact = returnMatchedArtefact;
+            _returnMatchedArtefact = returnMatchedArtefact;
             if (queryDetail != null)
             {
-                this._queryDetail = queryDetail;
+                _queryDetail = queryDetail;
             }
 
             if (referencesQueryDetail != null)
             {
-                this._referencesQueryDetail = referencesQueryDetail;
+                _referencesQueryDetail = referencesQueryDetail;
             }
 
             if (referenceDetail == null)
@@ -100,8 +100,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
                 throw new SdmxSemmanticException("Reference Detail cannot be null.");
             }
 
-            this._referenceDetail = referenceDetail;
-            this._referenceSpecificStructures = referenceSpecificStructures;
+            _referenceDetail = referenceDetail;
+            _referenceSpecificStructures = referenceSpecificStructures;
         }
 
         /// <summary>
@@ -127,7 +127,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
                 referenceDetail, 
                 referenceSpecificStructures)
         {
-            this._processConstraints = processConstraints;
+            _processConstraints = processConstraints;
         }
 
         /// <summary>
@@ -139,7 +139,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return this._processConstraints;
+                return _processConstraints;
             }
         }
 
@@ -150,7 +150,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return this._referenceSpecificStructures;
+                return _referenceSpecificStructures;
             }
         }
 
@@ -161,7 +161,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return this._referencesQueryDetail;
+                return _referencesQueryDetail;
             }
         }
 
@@ -172,7 +172,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return this._queryDetail;
+                return _queryDetail;
             }
         }
 
@@ -183,7 +183,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return this._referenceDetail;
+                return _referenceDetail;
             }
         }
 
@@ -193,7 +193,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         /// <returns> The <see cref="bool" /> . </returns>
         public virtual bool IsReturnedMatchedArtefact()
         {
-            return this._returnMatchedArtefact;
+            return _returnMatchedArtefact;
         }
     }
 }

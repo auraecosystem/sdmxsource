@@ -151,23 +151,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// </param>
         public HeaderImpl(string id, string senderId)
         {
-            this._additionalAttributes = new Dictionary<string, string>();
-            this._name = new List<ITextTypeWrapper>();
-            this._source = new List<ITextTypeWrapper>();
-            this._receiver = new List<IParty>();
-            this._structureReferences = new List<IDatasetStructureReference>();
+            _additionalAttributes = new Dictionary<string, string>();
+            _name = new List<ITextTypeWrapper>();
+            _source = new List<ITextTypeWrapper>();
+            _receiver = new List<IParty>();
+            _structureReferences = new List<IDatasetStructureReference>();
 
             if (id == null)
             {
                 throw new ArgumentException("The ID may not be null");
             }
 
-            this._id = id;
+            _id = id;
             if (senderId != null)
             {
-                this._sender = new PartyCore(null, senderId, null, null);
+                _sender = new PartyCore(null, senderId, null, null);
             }
-            this._prepared = DateTime.Now;
+            _prepared = DateTime.Now;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -282,68 +282,68 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             IParty sender, 
             bool test)
         {
-            this._additionalAttributes = new Dictionary<string, string>();
-            this._name = new List<ITextTypeWrapper>();
-            this._source = new List<ITextTypeWrapper>();
-            this._receiver = new List<IParty>();
-            this._structureReferences = new List<IDatasetStructureReference>();
+            _additionalAttributes = new Dictionary<string, string>();
+            _name = new List<ITextTypeWrapper>();
+            _source = new List<ITextTypeWrapper>();
+            _receiver = new List<IParty>();
+            _structureReferences = new List<IDatasetStructureReference>();
             if (additionalAttributes != null)
             {
-                this._additionalAttributes = new Dictionary<string, string>(additionalAttributes);
+                _additionalAttributes = new Dictionary<string, string>(additionalAttributes);
             }
 
             if (structures != null)
             {
-                this._structureReferences = new List<IDatasetStructureReference>(structures);
+                _structureReferences = new List<IDatasetStructureReference>(structures);
             }
 
-            this._dataProviderReference = dataProviderReference;
-            this._datasetAction = datasetAction;
-            this._id = id;
-            this._datasetId = datasetId;
+            _dataProviderReference = dataProviderReference;
+            _datasetAction = datasetAction;
+            _id = id;
+            _datasetId = datasetId;
             if (embargoDate != null)
             {
-                this._embargoDate = embargoDate.Value;
+                _embargoDate = embargoDate.Value;
             }
 
             if (extracted != null)
             {
-                this._extracted = extracted.Value;
+                _extracted = extracted.Value;
             }
 
             if (prepared != null)
             {
-                this._prepared = prepared.Value;
+                _prepared = prepared.Value;
             }
 
             if (reportingBegin != null)
             {
-                this._reportingBegin = reportingBegin.Value;
+                _reportingBegin = reportingBegin.Value;
             }
 
             if (reportingEnd != null)
             {
-                this._reportingEnd = reportingEnd.Value;
+                _reportingEnd = reportingEnd.Value;
             }
 
             if (name != null)
             {
-                this._name = new List<ITextTypeWrapper>(name);
+                _name = new List<ITextTypeWrapper>(name);
             }
 
             if (source != null)
             {
-                this._source = new List<ITextTypeWrapper>(source);
+                _source = new List<ITextTypeWrapper>(source);
             }
 
             if (receiver != null)
             {
-                this._receiver = new List<IParty>(receiver);
+                _receiver = new List<IParty>(receiver);
             }
 
-            this._sender = sender;
-            this._test = test;
-            this.Validate();
+            _sender = sender;
+            _test = test;
+            Validate();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -364,77 +364,77 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
                 throw new ArgumentNullException("headerType");
             }
 
-            this._additionalAttributes = new Dictionary<string, string>();
-            this._name = new List<ITextTypeWrapper>();
-            this._source = new List<ITextTypeWrapper>();
-            this._receiver = new List<IParty>();
-            this._structureReferences = new List<IDatasetStructureReference>();
-            this._test = headerType.Test;
+            _additionalAttributes = new Dictionary<string, string>();
+            _name = new List<ITextTypeWrapper>();
+            _source = new List<ITextTypeWrapper>();
+            _receiver = new List<IParty>();
+            _structureReferences = new List<IDatasetStructureReference>();
+            _test = headerType.Test;
             if (headerType.DataProvider != null)
             {
-                this._dataProviderReference = RefUtil.CreateReference(headerType.DataProvider);
+                _dataProviderReference = RefUtil.CreateReference(headerType.DataProvider);
             }
 
-            this.BuildDataSetAction(headerType);
+            BuildDataSetAction(headerType);
 
             if (ObjectUtil.ValidCollection(headerType.DataSetID))
             {
-                this._datasetId = headerType.DataSetID[0];
+                _datasetId = headerType.DataSetID[0];
             }
 
-            this._id = headerType.ID;
+            _id = headerType.ID;
             if (headerType.EmbargoDate != null)
             {
-                this._embargoDate = headerType.EmbargoDate.Value;
+                _embargoDate = headerType.EmbargoDate.Value;
             }
 
             if (headerType.Extracted != null)
             {
-                this._extracted = headerType.Extracted;
+                _extracted = headerType.Extracted;
             }
 
             if (ObjectUtil.ValidCollection(headerType.Name))
             {
                 foreach (Name tt in headerType.Name)
                 {
-                    this._name.Add(new TextTypeWrapperImpl(tt, null));
+                    _name.Add(new TextTypeWrapperImpl(tt, null));
                 }
             }
 
             var prepared = headerType.Prepared as DateTime?;
             if (prepared != null)
             {
-                this._prepared = prepared;
+                _prepared = prepared;
             }
 
             if (ObjectUtil.ValidCollection(headerType.Receiver))
             {
                 foreach (PartyType party in headerType.Receiver)
                 {
-                    this._receiver.Add(new PartyCore(party));
+                    _receiver.Add(new PartyCore(party));
                 }
             }
 
             if (headerType.ReportingBegin != null)
             {
-                this._reportingBegin = DateUtil.FormatDate(headerType.ReportingBegin, true);
+                _reportingBegin = DateUtil.FormatDate(headerType.ReportingBegin, true);
             }
 
             if (headerType.ReportingEnd != null)
             {
-                this._reportingEnd = DateUtil.FormatDate(headerType.ReportingEnd, true);
+                _reportingEnd = DateUtil.FormatDate(headerType.ReportingEnd, true);
             }
 
             if (headerType.Sender != null)
             {
-                this._sender = new PartyCore(headerType.Sender);
+                _sender = new PartyCore(headerType.Sender);
             }
 
             if (ObjectUtil.ValidCollection(headerType.Source))
             {
                 foreach (TextType textType in headerType.Source)
                 {
-                    this._source.Add(new TextTypeWrapperImpl(textType, null));
+                    _source.Add(new TextTypeWrapperImpl(textType, null));
                 }
             }
 
@@ -443,11 +443,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             {
                 foreach (var payloadSt in payloadStructureTypes)
                 {
-                    this._structureReferences.Add(new DatasetStructureReferenceCore(payloadSt));
+                    _structureReferences.Add(new DatasetStructureReferenceCore(payloadSt));
                 }
             }
 
-            this.Validate();
+            Validate();
         }
 
         /// <summary>
@@ -464,77 +464,77 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
                 throw new ArgumentNullException("headerType");
             }
 
-            this._additionalAttributes = new Dictionary<string, string>();
-            this._name = new List<ITextTypeWrapper>();
-            this._source = new List<ITextTypeWrapper>();
-            this._receiver = new List<IParty>();
-            this._structureReferences = new List<IDatasetStructureReference>();
-            this._test = headerType.Test;
+            _additionalAttributes = new Dictionary<string, string>();
+            _name = new List<ITextTypeWrapper>();
+            _source = new List<ITextTypeWrapper>();
+            _receiver = new List<IParty>();
+            _structureReferences = new List<IDatasetStructureReference>();
+            _test = headerType.Test;
             if (headerType.DataProvider != null)
             {
-                this._dataProviderReference = RefUtil.CreateReference(headerType.DataProvider);
+                _dataProviderReference = RefUtil.CreateReference(headerType.DataProvider);
             }
 
-            this.BuildDataSetAction(headerType);
+            BuildDataSetAction(headerType);
 
             if (ObjectUtil.ValidCollection(headerType.DataSetID))
             {
-                this._datasetId = headerType.DataSetID[0];
+                _datasetId = headerType.DataSetID[0];
             }
 
-            this._id = headerType.ID;
+            _id = headerType.ID;
             if (headerType.EmbargoDate != null)
             {
-                this._embargoDate = headerType.EmbargoDate.Value;
+                _embargoDate = headerType.EmbargoDate.Value;
             }
 
             if (headerType.Extracted != null)
             {
-                this._extracted = headerType.Extracted;
+                _extracted = headerType.Extracted;
             }
 
             if (ObjectUtil.ValidCollection(headerType.Name))
             {
                 foreach (Name tt in headerType.Name)
                 {
-                    this._name.Add(new TextTypeWrapperImpl(tt, null));
+                    _name.Add(new TextTypeWrapperImpl(tt, null));
                 }
             }
 
             var prepared = headerType.Prepared as DateTime?;
             if (prepared != null)
             {
-                this._prepared = prepared;
+                _prepared = prepared;
             }
 
             if (ObjectUtil.ValidCollection(headerType.Receiver))
             {
                 foreach (PartyType party in headerType.Receiver)
                 {
-                    this._receiver.Add(new PartyCore(party));
+                    _receiver.Add(new PartyCore(party));
                 }
             }
 
             if (headerType.ReportingBegin != null)
             {
-                this._reportingBegin = DateUtil.FormatDate(headerType.ReportingBegin, true);
+                _reportingBegin = DateUtil.FormatDate(headerType.ReportingBegin, true);
             }
 
             if (headerType.ReportingEnd != null)
             {
-                this._reportingEnd = DateUtil.FormatDate(headerType.ReportingEnd, true);
+                _reportingEnd = DateUtil.FormatDate(headerType.ReportingEnd, true);
             }
 
             if (headerType.Sender != null)
             {
-                this._sender = new PartyCore(headerType.Sender);
+                _sender = new PartyCore(headerType.Sender);
             }
 
             if (ObjectUtil.ValidCollection(headerType.Source))
             {
                 foreach (TextType textType in headerType.Source)
                 {
-                    this._source.Add(new TextTypeWrapperImpl(textType, null));
+                    _source.Add(new TextTypeWrapperImpl(textType, null));
                 }
             }
 
@@ -542,11 +542,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             {
                 foreach (PayloadStructureType payloadSt in headerType.Structure)
                 {
-                    this._structureReferences.Add(new DatasetStructureReferenceCore(payloadSt));
+                    _structureReferences.Add(new DatasetStructureReferenceCore(payloadSt));
                 }
             }
 
-            this.Validate();
+            Validate();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -567,93 +567,93 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
                 throw new ArgumentNullException("headerType");
             }
 
-            this._additionalAttributes = new Dictionary<string, string>();
-            this._name = new List<ITextTypeWrapper>();
-            this._source = new List<ITextTypeWrapper>();
+            _additionalAttributes = new Dictionary<string, string>();
+            _name = new List<ITextTypeWrapper>();
+            _source = new List<ITextTypeWrapper>();
 
-            this._receiver = new List<IParty>();
-            this._structureReferences = new List<IDatasetStructureReference>();
-            this._test = headerType.Test;
+            _receiver = new List<IParty>();
+            _structureReferences = new List<IDatasetStructureReference>();
+            _test = headerType.Test;
 
             if (headerType.DataSetAction != null)
             {
                 switch (headerType.DataSetAction)
                 {
                     case Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.ActionTypeConstants.Append:
-                        this._datasetAction = DatasetAction.GetFromEnum(DatasetActionEnumType.Append);
+                        _datasetAction = DatasetAction.GetFromEnum(DatasetActionEnumType.Append);
                         break;
                     case Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.ActionTypeConstants.Replace:
-                        this._datasetAction = DatasetAction.GetFromEnum(DatasetActionEnumType.Replace);
+                        _datasetAction = DatasetAction.GetFromEnum(DatasetActionEnumType.Replace);
                         break;
                     case Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.ActionTypeConstants.Delete:
-                        this._datasetAction = DatasetAction.GetFromEnum(DatasetActionEnumType.Delete);
+                        _datasetAction = DatasetAction.GetFromEnum(DatasetActionEnumType.Delete);
                         break;
                 }
             }
 
-            this._id = headerType.ID;
-            this._datasetId = headerType.DataSetID;
+            _id = headerType.ID;
+            _datasetId = headerType.DataSetID;
             if (headerType.Extracted != null)
             {
-                this._extracted = headerType.Extracted;
+                _extracted = headerType.Extracted;
             }
 
             if (ObjectUtil.ValidCollection(headerType.Name))
             {
                 foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType tt in headerType.Name)
                 {
-                    this._name.Add(new TextTypeWrapperImpl(tt, null));
+                    _name.Add(new TextTypeWrapperImpl(tt, null));
                 }
             }
 
             var prepared = headerType.Prepared as DateTime?;
             if (prepared != null)
             {
-                this._prepared = prepared;
+                _prepared = prepared;
             }
 
             if (ObjectUtil.ValidCollection(headerType.Receiver))
             {
                 foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message.PartyType party in headerType.Receiver)
                 {
-                    this._receiver.Add(new PartyCore(party));
+                    _receiver.Add(new PartyCore(party));
                 }
             }
 
             if (headerType.ReportingBegin != null)
             {
-                this._reportingBegin = DateUtil.FormatDate(headerType.ReportingBegin, true);
+                _reportingBegin = DateUtil.FormatDate(headerType.ReportingBegin, true);
             }
 
             if (headerType.ReportingEnd != null)
             {
-                this._reportingEnd = DateUtil.FormatDate(headerType.ReportingEnd, true);
+                _reportingEnd = DateUtil.FormatDate(headerType.ReportingEnd, true);
             }
 
             if (ObjectUtil.ValidCollection(headerType.Sender))
             {
-                this._sender = new PartyCore(headerType.Sender[0]);
+                _sender = new PartyCore(headerType.Sender[0]);
             }
 
             if (ObjectUtil.ValidCollection(headerType.Source))
             {
                 foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType textType in headerType.Source)
                 {
-                    this._source.Add(new TextTypeWrapperImpl(textType, null));
+                    _source.Add(new TextTypeWrapperImpl(textType, null));
                 }
             }
 
             if (!string.IsNullOrWhiteSpace(headerType.KeyFamilyAgency))
             {
-                this._additionalAttributes.Add(ConstantHeader.DsdAgencyRef, headerType.KeyFamilyAgency);
+                _additionalAttributes.Add(ConstantHeader.DsdAgencyRef, headerType.KeyFamilyAgency);
             }
 
             if (!string.IsNullOrWhiteSpace(headerType.KeyFamilyRef))
             {
-                this._additionalAttributes.Add(ConstantHeader.DsdRef, headerType.KeyFamilyRef);
+                _additionalAttributes.Add(ConstantHeader.DsdRef, headerType.KeyFamilyRef);
             }
 
-            this.Validate();
+            Validate();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -674,88 +674,88 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
                 throw new ArgumentNullException("headerType");
             }
 
-            this._additionalAttributes = new Dictionary<string, string>();
-            this._name = new List<ITextTypeWrapper>();
-            this._source = new List<ITextTypeWrapper>();
-            this._receiver = new List<IParty>();
-            this._structureReferences = new List<IDatasetStructureReference>();
-            this._test = headerType.Test;
+            _additionalAttributes = new Dictionary<string, string>();
+            _name = new List<ITextTypeWrapper>();
+            _source = new List<ITextTypeWrapper>();
+            _receiver = new List<IParty>();
+            _structureReferences = new List<IDatasetStructureReference>();
+            _test = headerType.Test;
             if (headerType.DataSetAction != null)
             {
                 switch (headerType.DataSetAction)
                 {
                     case Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.ActionTypeConstants.Update:
-                        this._datasetAction = DatasetAction.GetFromEnum(DatasetActionEnumType.Replace);
+                        _datasetAction = DatasetAction.GetFromEnum(DatasetActionEnumType.Replace);
                         break;
                     case Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.ActionTypeConstants.Delete:
-                        this._datasetAction = DatasetAction.GetFromEnum(DatasetActionEnumType.Replace);
+                        _datasetAction = DatasetAction.GetFromEnum(DatasetActionEnumType.Replace);
                         break;
                 }
             }
 
-            this._id = headerType.ID;
-            this._datasetId = headerType.DataSetID;
+            _id = headerType.ID;
+            _datasetId = headerType.DataSetID;
             if (headerType.Extracted != null)
             {
-                this._extracted = headerType.Extracted;
+                _extracted = headerType.Extracted;
             }
 
             if (ObjectUtil.ValidCollection(headerType.Name))
             {
                 foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType tt in headerType.Name)
                 {
-                    this._name.Add(new TextTypeWrapperImpl(tt, null));
+                    _name.Add(new TextTypeWrapperImpl(tt, null));
                 }
             }
 
             var prepared = headerType.Prepared as DateTime?;
             if (prepared != null)
             {
-                this._prepared = prepared;
+                _prepared = prepared;
             }
 
             if (ObjectUtil.ValidCollection(headerType.Receiver))
             {
                 foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.PartyType party in headerType.Receiver)
                 {
-                    this._receiver.Add(new PartyCore(party));
+                    _receiver.Add(new PartyCore(party));
                 }
             }
 
             if (headerType.ReportingBegin != null)
             {
-                this._reportingBegin = DateUtil.FormatDate(headerType.ReportingBegin, true);
+                _reportingBegin = DateUtil.FormatDate(headerType.ReportingBegin, true);
             }
 
             if (headerType.ReportingEnd != null)
             {
-                this._reportingEnd = DateUtil.FormatDate(headerType.ReportingEnd, true);
+                _reportingEnd = DateUtil.FormatDate(headerType.ReportingEnd, true);
             }
 
             if (headerType.Sender != null)
             {
-                this._sender = new PartyCore(headerType.Sender);
+                _sender = new PartyCore(headerType.Sender);
             }
 
             if (ObjectUtil.ValidCollection(headerType.Source))
             {
                 foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType textType in headerType.Source)
                 {
-                    this._source.Add(new TextTypeWrapperImpl(textType, null));
+                    _source.Add(new TextTypeWrapperImpl(textType, null));
                 }
             }
 
             if (!string.IsNullOrWhiteSpace(headerType.KeyFamilyAgency))
             {
-                this._additionalAttributes.Add(ConstantHeader.DsdAgencyRef, headerType.KeyFamilyAgency);
+                _additionalAttributes.Add(ConstantHeader.DsdAgencyRef, headerType.KeyFamilyAgency);
             }
 
             if (!string.IsNullOrWhiteSpace(headerType.KeyFamilyRef))
             {
-                this._additionalAttributes.Add(ConstantHeader.DsdRef, headerType.KeyFamilyRef);
+                _additionalAttributes.Add(ConstantHeader.DsdRef, headerType.KeyFamilyRef);
             }
 
-            this.Validate();
+            Validate();
         }
 
         /// <summary>
@@ -765,12 +765,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                return this._datasetAction;
+                return _datasetAction;
             }
 
             set
             {
-                this._datasetAction = value;
+                _datasetAction = value;
             }
         }
 
@@ -781,7 +781,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                return new Dictionary<string, string>(this._additionalAttributes);
+                return new Dictionary<string, string>(_additionalAttributes);
             }
         }
 
@@ -798,7 +798,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                return this._dataProviderReference;
+                return _dataProviderReference;
             }
 
             set
@@ -819,7 +819,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
                     }
                 }
 
-                this._dataProviderReference = value;
+                _dataProviderReference = value;
             }
         }
 
@@ -830,12 +830,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                return this._datasetId;
+                return _datasetId;
             }
 
             set
             {
-                this._datasetId = value;
+                _datasetId = value;
             }
         }
 
@@ -846,7 +846,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                return this._embargoDate;
+                return _embargoDate;
             }
         }
 
@@ -857,7 +857,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                return this._extracted;
+                return _extracted;
             }
         }
 
@@ -868,13 +868,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                return this._id;
+                return _id;
             }
 
             set
             {
-                this._id = value;
-                this.Validate();
+                _id = value;
+                Validate();
             }
         }
 
@@ -885,7 +885,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                return new List<ITextTypeWrapper>(this._name);
+                return new List<ITextTypeWrapper>(_name);
             }
         }
 
@@ -896,7 +896,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                return this._prepared;
+                return _prepared;
             }
         }
 
@@ -907,7 +907,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                return new List<IParty>(this._receiver);
+                return new List<IParty>(_receiver);
             }
         }
 
@@ -918,12 +918,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                return this._reportingBegin;
+                return _reportingBegin;
             }
 
             set
             {
-                this._reportingBegin = value;
+                _reportingBegin = value;
             }
         }
 
@@ -934,9 +934,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                if (this._reportingEnd != null)
+                if (_reportingEnd != null)
                 {
-                    return this._reportingEnd;
+                    return _reportingEnd;
                 }
 
                 return null;
@@ -944,7 +944,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
 
             set
             {
-                this._reportingEnd = value;
+                _reportingEnd = value;
             }
         }
 
@@ -955,13 +955,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                return this._sender;
+                return _sender;
             }
 
             set
             {
-                this._sender = value;
-                this.Validate();
+                _sender = value;
+                Validate();
             }
         }
 
@@ -972,7 +972,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                return new List<ITextTypeWrapper>(this._source);
+                return new List<ITextTypeWrapper>(_source);
             }
         }
 
@@ -983,7 +983,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                return new List<IDatasetStructureReference>(this._structureReferences);
+                return new List<IDatasetStructureReference>(_structureReferences);
             }
         }
 
@@ -994,12 +994,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                return this._test;
+                return _test;
             }
 
             set
             {
-                this._test = value;
+                _test = value;
             }
         }
 
@@ -1009,7 +1009,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// <param name="name">The name.</param>
         public void AddName(ITextTypeWrapper name)
         {
-            this._name.Add(name);
+            _name.Add(name);
         }
 
         /// <summary>
@@ -1018,7 +1018,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// <param name="recevier">The receiver.</param>
         public void AddReciever(IParty recevier)
         {
-            this._receiver.Add(recevier);
+            _receiver.Add(recevier);
         }
 
         /// <summary>
@@ -1027,7 +1027,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// <param name="source">The source.</param>
         public void AddSource(ITextTypeWrapper source)
         {
-            this._source.Add(source);
+            _source.Add(source);
         }
 
         /// <summary>
@@ -1036,7 +1036,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// <param name="datasetStructureReference">The dataset structure reference.</param>
         public void AddStructure(IDatasetStructureReference datasetStructureReference)
         {
-            this._structureReferences.Add(datasetStructureReference);
+            _structureReferences.Add(datasetStructureReference);
         }
 
         /// <summary>
@@ -1050,7 +1050,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// </returns>
         public virtual string GetAdditionalAttribtue(string headerField)
         {
-            return this._additionalAttributes.GetOrDefault(headerField);
+            return _additionalAttributes.GetOrDefault(headerField);
         }
 
         /// <summary>
@@ -1064,7 +1064,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// </returns>
         public virtual IDatasetStructureReference GetStructureById(string structureId)
         {
-            foreach (IDatasetStructureReference currentStructure in this._structureReferences)
+            foreach (IDatasetStructureReference currentStructure in _structureReferences)
             {
                 if (currentStructure.Id.Equals(structureId))
                 {
@@ -1086,7 +1086,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// </returns>
         public virtual bool HasAdditionalAttribute(string headerField)
         {
-            return this._additionalAttributes.ContainsKey(headerField);
+            return _additionalAttributes.ContainsKey(headerField);
         }
 
         /// <summary>
@@ -1100,13 +1100,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
                 switch (headerType.DataSetAction)
                 {
                     case ActionTypeConstants.Append:
-                        this._datasetAction = DatasetAction.GetFromEnum(DatasetActionEnumType.Append);
+                        _datasetAction = DatasetAction.GetFromEnum(DatasetActionEnumType.Append);
                         break;
                     case ActionTypeConstants.Replace:
-                        this._datasetAction = DatasetAction.GetFromEnum(DatasetActionEnumType.Replace);
+                        _datasetAction = DatasetAction.GetFromEnum(DatasetActionEnumType.Replace);
                         break;
                     case ActionTypeConstants.Delete:
-                        this._datasetAction = DatasetAction.GetFromEnum(DatasetActionEnumType.Delete);
+                        _datasetAction = DatasetAction.GetFromEnum(DatasetActionEnumType.Delete);
                         break;
                 }
             }
@@ -1118,19 +1118,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (string.IsNullOrWhiteSpace(this._id))
+            if (string.IsNullOrWhiteSpace(_id))
             {
-                this._id = RandomUtil.GenerateRandomString();
+                _id = RandomUtil.GenerateRandomString();
             }
 
-            if (this._prepared == null)
+            if (_prepared == null)
             {
-                this._prepared = DateTime.Now;
+                _prepared = DateTime.Now;
             }
 
-            if (this._sender == null)
+            if (_sender == null)
             {
-                if (string.IsNullOrWhiteSpace(this._id))
+                if (string.IsNullOrWhiteSpace(_id))
                 {
                     throw new SdmxSemmanticException("Header missing sender");
                 }

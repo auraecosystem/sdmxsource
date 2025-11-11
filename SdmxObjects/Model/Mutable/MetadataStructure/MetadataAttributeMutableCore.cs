@@ -64,16 +64,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         public MetadataAttributeMutableCore(IMetadataAttributeObject objTarget)
             : base(objTarget)
         {
-            this._metadataAttributes = new List<IMetadataAttributeMutableObject>();
-            this._presentational = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            this._minOccurs = objTarget.MinOccurs;
-            this._maxOccurs = objTarget.MaxOccurs;
-            this._presentational = objTarget.Presentational;
+            _metadataAttributes = new List<IMetadataAttributeMutableObject>();
+            _presentational = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            _minOccurs = objTarget.MinOccurs;
+            _maxOccurs = objTarget.MaxOccurs;
+            _presentational = objTarget.Presentational;
             if (objTarget.MetadataAttributes != null)
             {
                 foreach (IMetadataAttributeObject currentMetadatAttribute in objTarget.MetadataAttributes)
                 {
-                    this._metadataAttributes.Add(new MetadataAttributeMutableCore(currentMetadatAttribute));
+                    _metadataAttributes.Add(new MetadataAttributeMutableCore(currentMetadatAttribute));
                 }
             }
         }
@@ -84,8 +84,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         public MetadataAttributeMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataAttribute))
         {
-            this._metadataAttributes = new List<IMetadataAttributeMutableObject>();
-            this._presentational = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            _metadataAttributes = new List<IMetadataAttributeMutableObject>();
+            _presentational = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
         }
 
         /// <summary>
@@ -95,12 +95,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         {
             get
             {
-                return this._maxOccurs;
+                return _maxOccurs;
             }
 
             set
             {
-                this._maxOccurs = value;
+                _maxOccurs = value;
             }
         }
 
@@ -111,11 +111,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         {
             get
             {
-                return this._metadataAttributes;
+                return _metadataAttributes;
             }
             set
             {
-                this._metadataAttributes = value;
+                _metadataAttributes = value;
             }
         }
 
@@ -126,12 +126,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         {
             get
             {
-                return this._minOccurs;
+                return _minOccurs;
             }
 
             set
             {
-                this._minOccurs = value;
+                _minOccurs = value;
             }
         }
 
@@ -142,12 +142,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         {
             get
             {
-                return this._presentational;
+                return _presentational;
             }
 
             set
             {
-                this._presentational = value;
+                _presentational = value;
             }
         }
         /// <summary>
@@ -156,7 +156,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         /// <returns></returns>
         public List<IMetadataAttributeMutableObject> GetMetadataAttributes()
         {
-            return this._metadataAttributes.ToList();
+            return _metadataAttributes.ToList();
         }
 
         /// <summary>
@@ -165,7 +165,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         /// <param name="metadataAttributes"></param>
         public void SetMetadataAttributes(List<IMetadataAttributeMutableObject> metadataAttributes)
         {
-            this._metadataAttributes = metadataAttributes;
+            _metadataAttributes = metadataAttributes;
         }
 
         /// <summary>
@@ -175,11 +175,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         /// <returns></returns>
         public IMetadataAttributeMutableObject AddMetadataAttributes(IMetadataAttributeMutableObject metadataAttributes)
         {
-            if (this._metadataAttributes == null)
+            if (_metadataAttributes == null)
             {
-                this._metadataAttributes = new List<IMetadataAttributeMutableObject>();
+                _metadataAttributes = new List<IMetadataAttributeMutableObject>();
             }
-            this._metadataAttributes.Add(metadataAttributes);
+            _metadataAttributes.Add(metadataAttributes);
             return metadataAttributes;
         }
     }

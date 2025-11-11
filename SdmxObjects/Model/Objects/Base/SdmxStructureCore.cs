@@ -59,8 +59,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         protected internal SdmxStructureCore(SdmxStructureType structureType, ISdmxStructure parent)
             : base(structureType, parent)
         {
-            this.StructureType = structureType;
-            this._parent = parent;
+            StructureType = structureType;
+            _parent = parent;
         }
 
         /// <summary>
@@ -72,8 +72,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         protected internal SdmxStructureCore([ValidatedNotNull]ISdmxStructure agencyScheme)
             : base(agencyScheme)
         {
-            this.StructureType = agencyScheme.StructureType;
-            this._parent = agencyScheme.Parent;
+            StructureType = agencyScheme.StructureType;
+            _parent = agencyScheme.Parent;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -98,7 +98,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ArgumentNullException("mutableObject");
             }
 
-            this._parent = parent;
+            _parent = parent;
         }
 
         /// <summary>
@@ -108,21 +108,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                if (this._identifiableComposites == null)
+                if (_identifiableComposites == null)
                 {
-                    this._identifiableComposites = new HashSet<IIdentifiableObject>();
+                    _identifiableComposites = new HashSet<IIdentifiableObject>();
 
-                    foreach (ISdmxObject currentComposite in this.Composites)
+                    foreach (ISdmxObject currentComposite in Composites)
                     {
                         if (currentComposite.StructureType.IsIdentifiable
                             && !currentComposite.StructureType.IsMaintainable)
                         {
-                            this._identifiableComposites.Add((IIdentifiableObject)currentComposite);
+                            _identifiableComposites.Add((IIdentifiableObject)currentComposite);
                         }
                     }
                 }
 
-                return new HashSet<IIdentifiableObject>(this._identifiableComposites);
+                return new HashSet<IIdentifiableObject>(_identifiableComposites);
             }
         }
 
@@ -133,7 +133,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                ISdmxObject currentParent = this.Parent;
+                ISdmxObject currentParent = Parent;
                 while (currentParent != null)
                 {
                     if (currentParent.StructureType.IsIdentifiable)
@@ -161,7 +161,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     return maintainableObject;
                 }
 
-                return this._parent.MaintainableParent;
+                return _parent.MaintainableParent;
             }
         }
 
@@ -172,7 +172,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._parent;
+                return _parent;
             }
         }
 

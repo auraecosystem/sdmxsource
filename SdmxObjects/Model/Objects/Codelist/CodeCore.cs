@@ -69,7 +69,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         public CodeCore(ICodelistObject parent, ICodeMutableObject itemMutableObject)
             : base(itemMutableObject, parent)
         {
-            this._parentCode = string.IsNullOrWhiteSpace(itemMutableObject.ParentCode)
+            _parentCode = string.IsNullOrWhiteSpace(itemMutableObject.ParentCode)
                                   ? null
                                   : itemMutableObject.ParentCode;
         }
@@ -112,7 +112,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             : base(code, _codeType, parent)
         {
             var parentItem = code.GetTypedParent<LocalCodeReferenceType>();
-            this._parentCode = (parentItem != null) ? parentItem.GetTypedRef<LocalCodeRefType>().id : null;
+            _parentCode = (parentItem != null) ? parentItem.GetTypedRef<LocalCodeRefType>().id : null;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -135,7 +135,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             // <str:Code value="aCode" parentCode="">
             // This can cause issues when manipulating the beans, so police the input by not setting the 
             // parentCode if it is an empty string.
-            this._parentCode = string.IsNullOrWhiteSpace(code.parentCode) ? null : code.parentCode;
+            _parentCode = string.IsNullOrWhiteSpace(code.parentCode) ? null : code.parentCode;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -163,7 +163,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         {
             get
             {
-                return this._parentCode;
+                return _parentCode;
             }
         }
 
@@ -176,7 +176,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 //this needs to be fixed for Hierarchical codelist
                 if (_childCodes == null)
                 {
-                    _childCodes = ((ICodelistObject)MaintainableParent).Items.Where(c => this.Id.Equals(c.ParentCode)).ToArray();
+                    _childCodes = ((ICodelistObject)MaintainableParent).Items.Where(c => Id.Equals(c.ParentCode)).ToArray();
                 }
 
                 //TODO use ReadOnly to avoid copying
@@ -201,15 +201,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var that = (ICode)sdmxObject;
-                if (!ObjectUtil.Equivalent(this._parentCode, that.ParentCode))
+                if (!ObjectUtil.Equivalent(_parentCode, that.ParentCode))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsNameable(that, includeFinalProperties);
+                return DeepEqualsNameable(that, includeFinalProperties);
             }
 
             return false;
@@ -222,16 +222,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var that = (ICode)sdmxObject;
-                if (!ObjectUtil.Equivalent(this._parentCode, that.ParentCode))
+                if (!ObjectUtil.Equivalent(_parentCode, that.ParentCode))
                 {
-                    diffReport.AddDiff(sdmxObject, "Parent Code", this._parentCode, that.ParentCode);
+                    diffReport.AddDiff(sdmxObject, "Parent Code", _parentCode, that.ParentCode);
                     return false;
                 }
 
-                return this.DeepEqualsNameable(that, includeFinalProperties);
+                return DeepEqualsNameable(that, includeFinalProperties);
             }
 
             return false;

@@ -65,7 +65,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
 
             var statusMessageType = new StatusMessageType();
             subscriptionStatus.StatusMessage = statusMessageType;
-            this.AddStatus(statusMessageType, exception);
+            AddStatus(statusMessageType, exception);
             return responseType;
         }
 
@@ -100,7 +100,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
                 var statusMessageType = new StatusMessageType();
                 subscriptionStatus.StatusMessage = statusMessageType;
 
-                this.AddStatus(statusMessageType, null);
+                AddStatus(statusMessageType, null);
 
                 subscriptionStatus.SubscriptionURN = currentNotification.Urn;
             }

@@ -84,35 +84,35 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 {
                     foreach (ICodeMutableObject code in codelist.Items)
                     {
-                        this.AddInternalItem(new CodeCore(this, code));
+                        AddInternalItem(new CodeCore(this, code));
                     }
                 }
                 if (codelist.CodelistExtensions != null)
                 {
-                    this._codelistExtensions.AddRange(codelist.CodelistExtensions
+                    _codelistExtensions.AddRange(codelist.CodelistExtensions
                         .Select(e => new CodelistInheritanceRuleCore(e, this)));
                 }
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException ex1)
             {
-                throw new SdmxSemmanticException(ex1, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex1, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th1)
             {
-                throw new SdmxException(th1, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th1, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
         }
 
@@ -171,29 +171,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             {
                 foreach (CodeType currentCode in codeList.Code)
                 {
-                    this.AddInternalItem(new CodeCore(this, currentCode));
+                    AddInternalItem(new CodeCore(this, currentCode));
                 }
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException ex1)
             {
-                throw new SdmxSemmanticException(ex1, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex1, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th1)
             {
-                throw new SdmxException(th1, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th1, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
         }
 
@@ -233,29 +233,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             {
                 foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.CodeType currentCode in codeList.Code)
                 {
-                    this.AddInternalItem(new CodeCore(this, currentCode));
+                    AddInternalItem(new CodeCore(this, currentCode));
                 }
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException ex1)
             {
-                throw new SdmxSemmanticException(ex1, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex1, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th1)
             {
-                throw new SdmxException(th1, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th1, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
         }
 
@@ -282,29 +282,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             {
                 foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.Code currentCode in codelist.Item)
                 {
-                    this.AddInternalItem(new CodeCore(this, currentCode.Content));
+                    AddInternalItem(new CodeCore(this, currentCode.Content));
                 }
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException ex1)
             {
-                throw new SdmxSemmanticException(ex1, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex1, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th1)
             {
-                throw new SdmxException(th1, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th1, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
         }
 
@@ -351,7 +351,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         public bool IsGeoCodelist => false;
 
         /// <inheritdoc/>
-        public IList<ICodelistInheritanceRule> CodelistExtensions => new ReadOnlyCollection<ICodelistInheritanceRule>(this._codelistExtensions);
+        public IList<ICodelistInheritanceRule> CodelistExtensions => new ReadOnlyCollection<ICodelistInheritanceRule>(_codelistExtensions);
 
         /// <summary>
         ///     The deep equals.
@@ -372,14 +372,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
 
             bool returnVal = true;
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
-                if (!this.Equivalent((sdmxObject as ICodelistObject).CodelistExtensions, this.CodelistExtensions, includeFinalProperties, "CodelistExtension", diff))
+                if (!Equivalent((sdmxObject as ICodelistObject).CodelistExtensions, CodelistExtensions, includeFinalProperties, "CodelistExtension", diff))
                 {
                     returnVal = false;
                 }
 
-                return this.DeepEqualsInternal((ICodelistObject)sdmxObject, includeFinalProperties,"Code", diff) && returnVal;
+                return DeepEqualsInternal((ICodelistObject)sdmxObject, includeFinalProperties,"Code", diff) && returnVal;
             }
 
             return false;
@@ -397,7 +397,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         public virtual ICode GetCodeById(string id)
         {
             ICode currentCode;
-            if (id != null && this._codeSet.TryGetValue(id, out currentCode))
+            if (id != null && _codeSet.TryGetValue(id, out currentCode))
             {
                 return currentCode;
             }
@@ -429,7 +429,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            base.AddToCompositeSet(this._codelistExtensions, composites);
+            base.AddToCompositeSet(_codelistExtensions, composites);
             return composites;
         }
 
@@ -530,7 +530,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 return;
             }
 
-            if (this.InternalItems != null)
+            if (InternalItems != null)
             {
 
                 // CHECK FOR DUPLICATION and build a dictionary
@@ -539,17 +539,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 
                 var parentChildMap = new Dictionary<ICode, HashSet<ICode>>();
                 // partial codelist might not have parent
-                if (this.Partial)
+                if (Partial)
                 {
                     return;
                 }
 
                 // CHECK FOR DUPLICATION OF URN & ILLEGAL PARENTING
-                foreach (ICode code in this.InternalItems)
+                foreach (ICode code in InternalItems)
                 {
                     if (!string.IsNullOrWhiteSpace(code.ParentCode))
                     {
-                        ICode parentCode = GetCode(this._codeSet, code.ParentCode);
+                        ICode parentCode = GetCode(_codeSet, code.ParentCode);
                         HashSet<ICode> children;
 
                         if (!parentChildMap.TryGetValue(parentCode, out children))
@@ -573,11 +573,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 
         private void CreateIdCodeDict()
         {
-            this._codeSet = new Dictionary<string, ICode>(Items.Count, StringComparer.Ordinal);
-            var items = this.InternalItems;
+            _codeSet = new Dictionary<string, ICode>(Items.Count, StringComparer.Ordinal);
+            var items = InternalItems;
             for (int i = 0; i < items.Count; i++)
             {
-                var code = this.InternalItems[i];
+                var code = InternalItems[i];
                 // Check for duplication
                 if (_codeSet.ContainsKey(code.Id))
                 {

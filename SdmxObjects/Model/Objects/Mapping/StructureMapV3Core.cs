@@ -60,44 +60,44 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             if (bean.SourceRef != null)
             {
-                this._sourceRef = new CrossReferenceImpl(this, bean.SourceRef);
+                _sourceRef = new CrossReferenceImpl(this, bean.SourceRef);
             }
             if (bean.TargetRef != null)
             {
-                this._targetRef = new CrossReferenceImpl(this, bean.TargetRef);
+                _targetRef = new CrossReferenceImpl(this, bean.TargetRef);
             }
             if (bean.TimeFormatMapping != null)
             {
-                this._timeFormatMapping = new CrossReferenceImpl(this, bean.TimeFormatMapping);
+                _timeFormatMapping = new CrossReferenceImpl(this, bean.TimeFormatMapping);
             }
             if (bean.ComponentMaps != null)
             {
                 foreach (var map in bean.ComponentMaps)
                 {
-                    this._componentMap.Add(new ComponentMapV3Core(map, this));
+                    _componentMap.Add(new ComponentMapV3Core(map, this));
                 }
             }
             if (bean.TimePatternMaps != null)
             {
                 foreach (var map in bean.TimePatternMaps)
                 {
-                    this._timePatternMap.Add(new TimePatternMapCore(map, this));
+                    _timePatternMap.Add(new TimePatternMapCore(map, this));
                 }
             }
             if (bean.EpochMap != null)
             {
                 foreach (var map in bean.EpochMap)
                 {
-                    this._epochMap.Add(new EpochMapCore(map, this));
+                    _epochMap.Add(new EpochMapCore(map, this));
                 }
             }
             if (bean.FixedOutputs != null)
             {
-                this._fixedOutputs = new Dictionary<string, string>(bean.FixedOutputs);
+                _fixedOutputs = new Dictionary<string, string>(bean.FixedOutputs);
             }
             if (bean.FixedInputs != null)
             {
-                this._fixedInputs = new Dictionary<string, string>(bean.FixedInputs);
+                _fixedInputs = new Dictionary<string, string>(bean.FixedInputs);
             }
             try
             {
@@ -116,7 +116,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         // Validation method
         private void Validate()
         {
-            if (!this.IsExternalReference.IsTrue)
+            if (!IsExternalReference.IsTrue)
             {
                 ValidateReference(_sourceRef);
                 ValidateReference(_targetRef);
@@ -169,7 +169,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 return false;
             }
-            if (bean.StructureType == this.StructureType)
+            if (bean.StructureType == StructureType)
             {
                 IStructureMapV3Object that = (IStructureMapV3Object)bean;
                 bool returnVal = true;
@@ -185,15 +185,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 {
                     returnVal = false;
                 }
-                if (!base.Equivalent(this.ComponentMaps, that.ComponentMaps, includeFinalProperties, nameof(ComponentMaps), diff))
+                if (!base.Equivalent(ComponentMaps, that.ComponentMaps, includeFinalProperties, nameof(ComponentMaps), diff))
                 {
                     returnVal = false;
                 }
-                if (!base.Equivalent(this.TimePatternMaps, that.TimePatternMaps, includeFinalProperties, nameof(TimePatternMaps), diff))
+                if (!base.Equivalent(TimePatternMaps, that.TimePatternMaps, includeFinalProperties, nameof(TimePatternMaps), diff))
                 {
                     returnVal = false;
                 }
-                if (!base.Equivalent(this.EpochMap, that.EpochMap, includeFinalProperties, nameof(EpochMap), diff))
+                if (!base.Equivalent(EpochMap, that.EpochMap, includeFinalProperties, nameof(EpochMap), diff))
                 {
                     returnVal = false;
                 }
@@ -254,40 +254,40 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <summary>
         /// <inheritdoc/>
         /// </summary>
-        public ICrossReference SourceRef => this._sourceRef;
+        public ICrossReference SourceRef => _sourceRef;
 
         /// <summary>
         /// <inheritdoc/>
         /// </summary>
-        public ICrossReference TargetRef => this._targetRef;
+        public ICrossReference TargetRef => _targetRef;
 
         /// <summary>
         /// <inheritdoc/>
         /// </summary>
-        public List<IComponentMapV3Object> ComponentMaps => this._componentMap;
+        public List<IComponentMapV3Object> ComponentMaps => _componentMap;
 
         /// <summary>
         /// <inheritdoc/>
         /// </summary>
-        public List<ITimePatternMapObject> TimePatternMaps => this._timePatternMap;
+        public List<ITimePatternMapObject> TimePatternMaps => _timePatternMap;
 
         /// <summary>
         /// <inheritdoc/>
         /// </summary>
-        public List<IEpochMapObject> EpochMap => this._epochMap;
+        public List<IEpochMapObject> EpochMap => _epochMap;
 
         /// <summary>
         /// <inheritdoc/>
         /// </summary>
-        public ICrossReference TimeFormatMapping => this._timeFormatMapping;
+        public ICrossReference TimeFormatMapping => _timeFormatMapping;
 
         /// <summary>
         /// <inheritdoc/>
         /// </summary>
-        public Dictionary<string, string> FixedOutputs => this._fixedOutputs;
+        public Dictionary<string, string> FixedOutputs => _fixedOutputs;
         /// <summary>
         /// <inheritdoc/>
         /// </summary>
-        public Dictionary<string, string> FixedInputs => this._fixedInputs;
+        public Dictionary<string, string> FixedInputs => _fixedInputs;
     }
 }

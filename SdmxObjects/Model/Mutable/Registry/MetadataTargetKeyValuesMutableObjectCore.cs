@@ -64,12 +64,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             foreach (ICrossReference crossRef in createdFrom.ObjectReferences)
             {
-                this._objectReferences.Add(new StructureReferenceImpl(crossRef.TargetUrn));
+                _objectReferences.Add(new StructureReferenceImpl(crossRef.TargetUrn));
             }
 
             foreach (IDataSetReference dsref in createdFrom.DatasetReferences)
             {
-                this._datasetReferences.Add(new DataSetReferenceMutableObjectCore(dsref));
+                _datasetReferences.Add(new DataSetReferenceMutableObjectCore(dsref));
             }
         }
 
@@ -83,7 +83,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._datasetReferences;
+                return _datasetReferences;
             }
         }
 
@@ -97,7 +97,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._objectReferences;
+                return _objectReferences;
             }
         }
 
@@ -107,7 +107,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <param name="reference">The reference.</param>
         public void AddDatasetReference(IDataSetReferenceMutableObject reference)
         {
-            this._datasetReferences.Add(reference);
+            _datasetReferences.Add(reference);
         }
 
         /// <summary>
@@ -116,7 +116,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <param name="sref">The reference.</param>
         public void AddObjectReference(IStructureReference sref)
         {
-            this._objectReferences.Add(sref);
+            _objectReferences.Add(sref);
         }
     }
 }

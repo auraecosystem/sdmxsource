@@ -91,7 +91,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private SpecialDimensionValue(SpecialDimensionValueEnumType enumType, string dimensionValue)
             : base(enumType)
         {
-            this._dimensionValue = dimensionValue;
+            _dimensionValue = dimensionValue;
         }
 
         /// <summary>
@@ -102,7 +102,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     Gets the dimension value.
         /// </summary>
-        public string DimensionValue => this._dimensionValue;
+        public string DimensionValue => _dimensionValue;
 
         /// <summary>
         ///     Gets the instance of <see cref="SpecialDimensionValue" /> mapped to <paramref name="enumType" />

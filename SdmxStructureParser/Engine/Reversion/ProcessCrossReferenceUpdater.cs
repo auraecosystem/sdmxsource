@@ -63,7 +63,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
 
             IProcessMutableObject processMutableBean = maintainable.MutableInstance;
             processMutableBean.Version = newVersionNumber;
-            this.UpdateProcessSteps(processMutableBean.ProcessSteps, updateReferences);
+            UpdateProcessSteps(processMutableBean.ProcessSteps, updateReferences);
             return processMutableBean.ImmutableInstance;
         }
 
@@ -110,9 +110,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
             {
                 foreach (IProcessStepMutableObject currentProcessStep in processSteps)
                 {
-                    this.UpdateProcessSteps(currentProcessStep.ProcessSteps, updateReferences);
-                    this.UpdateInputOutput(currentProcessStep.Input, updateReferences);
-                    this.UpdateInputOutput(currentProcessStep.Output, updateReferences);
+                    UpdateProcessSteps(currentProcessStep.ProcessSteps, updateReferences);
+                    UpdateInputOutput(currentProcessStep.Input, updateReferences);
+                    UpdateInputOutput(currentProcessStep.Output, updateReferences);
                 }
             }
         }

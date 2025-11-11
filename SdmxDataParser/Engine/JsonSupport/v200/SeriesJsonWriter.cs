@@ -61,7 +61,7 @@ internal class SeriesJsonWriter : IJsonWriter
         {
             _log.Debug("{series}");
             _status = SeriesWriterStatus.Started;
-            this._jsonGenerator.WriteObjectFieldStart("series");
+            _jsonGenerator.WriteObjectFieldStart("series");
         }
     }
 
@@ -75,13 +75,13 @@ internal class SeriesJsonWriter : IJsonWriter
             case SeriesWriterStatus.Started:
                 _log.Debug("{/series}");
                 _status = SeriesWriterStatus.Finished;
-                this._jsonGenerator.WriteEndObject();
+                _jsonGenerator.WriteEndObject();
                 break;
             case SeriesWriterStatus.OpenSeries:
                 CloseSubSection();
                 _log.Debug("{/series}");
                 _status = SeriesWriterStatus.Finished;
-                this._jsonGenerator.WriteEndObject();
+                _jsonGenerator.WriteEndObject();
                 break;
         }
     }
@@ -94,7 +94,7 @@ internal class SeriesJsonWriter : IJsonWriter
             return;
         }
         _log.Debug("{/aseries}");
-        this._jsonGenerator.WriteEndObject();
+        _jsonGenerator.WriteEndObject();
         _status = SeriesWriterStatus.Started;
     }
 
@@ -106,14 +106,14 @@ internal class SeriesJsonWriter : IJsonWriter
         }
         
         _log.Debug("{aseries}");
-        this._jsonGenerator.WriteObjectFieldStart(jsonKeyEntry.Key);
-        this._jsonGenerator.WriteArrayFieldStart("annotations");
+        _jsonGenerator.WriteObjectFieldStart(jsonKeyEntry.Key);
+        _jsonGenerator.WriteArrayFieldStart("annotations");
         CommonWriter.WriteAnnotationReferences(jsonKeyEntry.Annotations, _jsonGenerator);
-        this._jsonGenerator.WriteEndArray();
+        _jsonGenerator.WriteEndArray();
          
-        this._jsonGenerator.WriteArrayFieldStart("attributes");
+        _jsonGenerator.WriteArrayFieldStart("attributes");
         CommonWriter.WriteAttributes(_jsonGenerator, jsonKeyEntry.Attributes);
-        this._jsonGenerator.WriteEndArray();
+        _jsonGenerator.WriteEndArray();
         _status = SeriesWriterStatus.OpenSeries;
     }
 

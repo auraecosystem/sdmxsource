@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization
                 throw new ArgumentNullException("doc");
             }
 
-            if (this.schemaLocationWriter != null)
+            if (schemaLocationWriter != null)
             {
                 List<string> schemaUri = new List<string>();
                 switch (schemaVersion)
@@ -75,7 +75,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization
                             "Schema Version " + schemaVersion);
                 }
 
-                this.schemaLocationWriter.WriteSchemaLocation(doc.Untyped, schemaUri.ToArray());
+                schemaLocationWriter.WriteSchemaLocation(doc.Untyped, schemaUri.ToArray());
             }
         }
     }

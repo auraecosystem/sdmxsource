@@ -68,7 +68,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization
         /// </returns>
         internal override IList<ISubmitStructureResponse> BuildInternal(RegistryInterface registryInterface)
         {
-            return this._responseBuilderV21.Build(registryInterface);
+            return _responseBuilderV21.Build(registryInterface);
         }
     }
 }

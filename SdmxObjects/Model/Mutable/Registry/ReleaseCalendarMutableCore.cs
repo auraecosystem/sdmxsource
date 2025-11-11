@@ -72,9 +72,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         public ReleaseCalendarMutableCore(IReleaseCalendar immutable)
             : base(immutable)
         {
-            this._periodicity = immutable.Periodicity;
-            this._offset = immutable.Offset;
-            this._tolerance = immutable.Tolerance;
+            _periodicity = immutable.Periodicity;
+            _offset = immutable.Offset;
+            _tolerance = immutable.Tolerance;
         }
 
         /// <summary>
@@ -84,12 +84,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._offset;
+                return _offset;
             }
 
             set
             {
-                this._offset = value;
+                _offset = value;
             }
         }
 
@@ -100,12 +100,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._periodicity;
+                return _periodicity;
             }
 
             set
             {
-                this._periodicity = value;
+                _periodicity = value;
             }
         }
 
@@ -116,12 +116,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._tolerance;
+                return _tolerance;
             }
 
             set
             {
-                this._tolerance = value;
+                _tolerance = value;
             }
         }
     }

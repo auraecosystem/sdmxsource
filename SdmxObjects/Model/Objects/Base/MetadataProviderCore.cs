@@ -43,7 +43,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 return false;
             }
-            if (bean.StructureType == this.StructureType)
+            if (bean.StructureType == StructureType)
             {
                 return base.DeepEqualsInternal((IMetadataProvider)bean, includeFinalProperties, diff);
             }

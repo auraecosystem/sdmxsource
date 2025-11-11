@@ -70,11 +70,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <param name="sdmxObjectsV2StrucDocBuilder">The SDMX objects v2 structure document builder.</param>
         public SdmxObjectsBuilder(IBuilder<ISdmxObjects, Structure> sdmxObjectsV1Builder, IBuilder<ISdmxObjects, Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.Structure> sdmxObjectsV21Builder, IBuilder<ISdmxObjects, Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.RegistryInterface> sdmxObjectsV21RegBuilder, IBuilder<ISdmxObjects, RegistryInterface> sdmxObjectsV2RegDocBuilder, IBuilder<ISdmxObjects, Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message.Structure> sdmxObjectsV2StrucDocBuilder)
         {
-            this._sdmxObjectsV1Builder = sdmxObjectsV1Builder;
-            this._sdmxObjectsV21Builder = sdmxObjectsV21Builder;
-            this._sdmxObjectsV21RegBuilder = sdmxObjectsV21RegBuilder;
-            this._sdmxObjectsV2RegDocBuilder = sdmxObjectsV2RegDocBuilder;
-            this._sdmxObjectsV2StrucDocBuilder = sdmxObjectsV2StrucDocBuilder;
+            _sdmxObjectsV1Builder = sdmxObjectsV1Builder;
+            _sdmxObjectsV21Builder = sdmxObjectsV21Builder;
+            _sdmxObjectsV21RegBuilder = sdmxObjectsV21RegBuilder;
+            _sdmxObjectsV2RegDocBuilder = sdmxObjectsV2RegDocBuilder;
+            _sdmxObjectsV2StrucDocBuilder = sdmxObjectsV2StrucDocBuilder;
         }
 
         /// <summary>
@@ -82,11 +82,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// </summary>
         public SdmxObjectsBuilder()
         {
-            this._sdmxObjectsV2StrucDocBuilder = new SdmxObjectsV2StrucDocBuilder(new Sdmxv2ConceptRoleBuilder());
-            this._sdmxObjectsV2RegDocBuilder = new SdmxObjectsV2RegDocBuilder(new Sdmxv2ConceptRoleBuilder());
-            this._sdmxObjectsV21Builder = new SdmxObjectsV21Builder();
-            this._sdmxObjectsV21RegBuilder = new SdmxObjectsV21Builder();
-            this._sdmxObjectsV1Builder = new SdmxObjectsV1Builder();
+            _sdmxObjectsV2StrucDocBuilder = new SdmxObjectsV2StrucDocBuilder(new Sdmxv2ConceptRoleBuilder());
+            _sdmxObjectsV2RegDocBuilder = new SdmxObjectsV2RegDocBuilder(new Sdmxv2ConceptRoleBuilder());
+            _sdmxObjectsV21Builder = new SdmxObjectsV21Builder();
+            _sdmxObjectsV21RegBuilder = new SdmxObjectsV21Builder();
+            _sdmxObjectsV1Builder = new SdmxObjectsV1Builder();
         }
 
         /// <summary>
@@ -100,7 +100,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// </returns>
         public virtual ISdmxObjects Build(Structure structuresDoc)
         {
-            return this._sdmxObjectsV1Builder.Build(structuresDoc);
+            return _sdmxObjectsV1Builder.Build(structuresDoc);
         }
 
         /// <summary>
@@ -114,7 +114,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// </returns>
         public virtual ISdmxObjects Build(RegistryInterface rid)
         {
-            return this._sdmxObjectsV2RegDocBuilder.Build(rid);
+            return _sdmxObjectsV2RegDocBuilder.Build(rid);
         }
 
         /// <summary>
@@ -128,7 +128,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// </returns>
         public virtual ISdmxObjects Build(Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message.Structure structuresDoc)
         {
-            return this._sdmxObjectsV2StrucDocBuilder.Build(structuresDoc);
+            return _sdmxObjectsV2StrucDocBuilder.Build(structuresDoc);
         }
 
         /// <summary>
@@ -143,7 +143,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         public virtual ISdmxObjects Build(
             Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.RegistryInterface registryInterface)
         {
-            return this._sdmxObjectsV21RegBuilder.Build(registryInterface);
+            return _sdmxObjectsV21RegBuilder.Build(registryInterface);
         }
 
         /// <summary>
@@ -157,7 +157,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// </returns>
         public virtual ISdmxObjects Build(Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.Structure structuresDoc)
         {
-            return this._sdmxObjectsV21Builder.Build(structuresDoc);
+            return _sdmxObjectsV21Builder.Build(structuresDoc);
         }
     }
 }

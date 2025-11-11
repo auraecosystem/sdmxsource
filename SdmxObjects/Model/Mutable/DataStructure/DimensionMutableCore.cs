@@ -65,7 +65,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         public DimensionMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dimension))
         {
-            this._conceptRole = new List<IStructureReference>();
+            _conceptRole = new List<IStructureReference>();
         }
 
         /// <summary>
@@ -77,15 +77,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         public DimensionMutableCore(IDimension objTarget)
             : base(objTarget)
         {
-            this._conceptRole = new List<IStructureReference>();
-            this._measureDimension = objTarget.MeasureDimension;
-            this._frequencyDimension = objTarget.FrequencyDimension;
-            this._timeDimension = objTarget.TimeDimension;
+            _conceptRole = new List<IStructureReference>();
+            _measureDimension = objTarget.MeasureDimension;
+            _frequencyDimension = objTarget.FrequencyDimension;
+            _timeDimension = objTarget.TimeDimension;
             if (objTarget.ConceptRole != null)
             {
                 foreach (ICrossReference currentConceptRole in objTarget.ConceptRole)
                 {
-                    this._conceptRole.Add(currentConceptRole.CreateMutableInstance());
+                    _conceptRole.Add(currentConceptRole.CreateMutableInstance());
                 }
             }
         }
@@ -97,7 +97,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                return this._conceptRole;
+                return _conceptRole;
             }
         }
 
@@ -108,12 +108,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                return this._frequencyDimension;
+                return _frequencyDimension;
             }
 
             set
             {
-                this._frequencyDimension = value;
+                _frequencyDimension = value;
             }
         }
 
@@ -124,17 +124,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                return this._measureDimension;
+                return _measureDimension;
             }
 
             set
             {
                 if (value)
                 {
-                    this.StructureType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MeasureDimension);
+                    StructureType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MeasureDimension);
                 }
 
-                this._measureDimension = value;
+                _measureDimension = value;
             }
         }
 
@@ -145,17 +145,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                return this._timeDimension;
+                return _timeDimension;
             }
 
             set
             {
                 if (value)
                 {
-                    this.StructureType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TimeDimension);
+                    StructureType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TimeDimension);
                 }
 
-                this._timeDimension = value;
+                _timeDimension = value;
             }
         }
         /// <inheritdoc/>

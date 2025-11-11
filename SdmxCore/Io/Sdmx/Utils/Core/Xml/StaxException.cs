@@ -39,8 +39,8 @@ namespace Io.Sdmx.Utils.Core.Xml
 
         private StaxException(int lineNumber, int column, string str) : base(str)
         {
-            this._lineNumber = lineNumber;
-            this._column = column;
+            _lineNumber = lineNumber;
+            _column = column;
         }
 
         public int GetLineNumber()

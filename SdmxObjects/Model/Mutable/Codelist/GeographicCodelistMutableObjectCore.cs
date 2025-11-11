@@ -70,10 +70,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
             }
 
             ValidateRootElement(reader);
-            this.BuildMaintainableAttributes(reader);
+            BuildMaintainableAttributes(reader);
 
             reader.MoveNextElement();
-            while (this.ProcessReader(reader))
+            while (ProcessReader(reader))
             {
                 reader.MoveNextElement();
             }
@@ -98,13 +98,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
             {
                 foreach (IGeoFeatureSetCode code in codelist.Items)
                 {
-                    this.AddItem(new GeoFeatureSetCodeMutableCore(code));
+                    AddItem(new GeoFeatureSetCodeMutableCore(code));
                 }
             }
 
             if (codelist.CodelistExtensions != null)
             {
-                this._codelistExtensions.AddRange(codelist.CodelistExtensions
+                _codelistExtensions.AddRange(codelist.CodelistExtensions
                     .Select(e => new CodelistInheritanceRuleMutableCore(e)));
             }
         }
@@ -121,7 +121,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         }
       
         /// <inheritdoc/>
-        public IList<ICodelistInheritanceRuleMutableObject> CodelistExtensions => this._codelistExtensions;
+        public IList<ICodelistInheritanceRuleMutableObject> CodelistExtensions => _codelistExtensions;
 
         /// <summary>
         ///     Creates an item and adds it to the scheme
@@ -136,7 +136,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
             IGeoFeatureSetCodeMutableObject code = new GeoFeatureSetCodeMutableCore();
             code.Id = id;
             code.AddName("en", name);
-            this.AddItem(code);
+            AddItem(code);
             return code;
         }
 
@@ -149,7 +149,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         /// </returns>
         public IGeoFeatureSetCodeMutableObject GetCodeById(string id)
         {
-            return this.Items.FirstOrDefault(currentCode => currentCode.Id.Equals(id));
+            return Items.FirstOrDefault(currentCode => currentCode.Id.Equals(id));
         }
 
         public IGeoFeatureSetCodeMutableObject BuildMutableCode(ICode code)
@@ -168,14 +168,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         /// </returns>
         protected internal bool ProcessReader(ISdmxReader reader)
         {
-            if (this.ProcessReaderNameable(reader))
+            if (ProcessReaderNameable(reader))
             {
                 return true;
             }
 
             if (reader.CurrentElement.Equals("Code"))
             {
-                this.ProcessCodes(reader);
+                ProcessCodes(reader);
             }
 
             return false;
@@ -217,7 +217,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
                 ////    // Remove console output
                 ////    ////Console.Out.WriteLine("HERE");
                 ////}
-                this.AddItem(newCode);
+                AddItem(newCode);
             }
         }
     }

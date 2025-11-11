@@ -80,22 +80,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                 throw new ArgumentNullException("report");
             }
 
-            this._reportedAttributes = new List<IReportedAttributeObject>();
-            this._id = report.id;
+            _reportedAttributes = new List<IReportedAttributeObject>();
+            _id = report.id;
             if (report.Target != null)
             {
-                this._target = new TargetObjectCore(this, report.Target);
+                _target = new TargetObjectCore(this, report.Target);
             }
 
             if (report.AttributeSet != null)
             {
                 if (ObjectUtil.ValidCollection(report.AttributeSet.ReportedAttribute))
                 {
-                    this._reportedAttributes.Clear();
+                    _reportedAttributes.Clear();
 
                     foreach (ReportedAttributeType each in report.AttributeSet.ReportedAttribute)
                     {
-                        this._reportedAttributes.Add(new ReportedAttributeObjectObjectCore(this, each));
+                        _reportedAttributes.Add(new ReportedAttributeObjectObjectCore(this, each));
                     }
                 }
             }
@@ -110,11 +110,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                     annType.AnnotationType1 = itemAnnotation.AnnotationType1;
                     annType.AnnotationURL = itemAnnotation.AnnotationURL;
                     annType.id = itemAnnotation.id;
-                    this._annotations.Add(new AnnotationObjectCore(annType, null));
+                    _annotations.Add(new AnnotationObjectCore(annType, null));
                 }
             }
 
-            this.Validate();
+            Validate();
         }
 
         /// <summary>
@@ -124,7 +124,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return this._id;
+                return _id;
             }
         }
 
@@ -135,7 +135,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return new List<IReportedAttributeObject>(this._reportedAttributes);
+                return new List<IReportedAttributeObject>(_reportedAttributes);
             }
         }
 
@@ -146,7 +146,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return this._target;
+                return _target;
             }
         }
 
@@ -159,7 +159,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                foreach (IReferenceValue rv in this._target.ReferenceValues)
+                foreach (IReferenceValue rv in _target.ReferenceValues)
                 {
                     if (rv.TargetType == TargetType.Constraint)
                     {
@@ -179,7 +179,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                foreach (IReferenceValue rv in this._target.ReferenceValues)
+                foreach (IReferenceValue rv in _target.ReferenceValues)
                 {
                     if (rv.TargetType == TargetType.DataKey)
                     {
@@ -202,7 +202,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                foreach (IReferenceValue rv in this._target.ReferenceValues)
+                foreach (IReferenceValue rv in _target.ReferenceValues)
                 {
                     if (rv.TargetType == TargetType.Dataset)
                     {
@@ -223,7 +223,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                foreach (IReferenceValue rv in this._target.ReferenceValues)
+                foreach (IReferenceValue rv in _target.ReferenceValues)
                 {
                     if (rv.TargetType == TargetType.Identifiable)
                     {
@@ -244,7 +244,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                foreach (IReferenceValue rv in this._target.ReferenceValues)
+                foreach (IReferenceValue rv in _target.ReferenceValues)
                 {
                     if (rv.TargetType == TargetType.ReportPeriod)
                     {
@@ -264,7 +264,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             get
             {
                 ISet<TargetType> targets = new HashSet<TargetType>();
-                foreach (IReferenceValue rv in this._target.ReferenceValues)
+                foreach (IReferenceValue rv in _target.ReferenceValues)
                 {
                     targets.Add(rv.TargetType);
                 }
@@ -288,25 +288,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 IMetadataReport that = (IMetadataReport)sdmxObject;
-                if (!string.Equals(this._id, that.Id))
+                if (!string.Equals(_id, that.Id))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this._target, that.Target, includeFinalProperties))
+                if (!Equivalent(_target, that.Target, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this._reportedAttributes, that.ReportedAttributes, includeFinalProperties))
+                if (!Equivalent(_reportedAttributes, that.ReportedAttributes, includeFinalProperties))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that);
+                return DeepEqualsInternal(that);
             }
 
             return false;
@@ -319,8 +319,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = new HashSet<ISdmxObject>();
-            this.AddToCompositeSet(this._target, composites);
-            this.AddToCompositeSet(this._reportedAttributes, composites);
+            AddToCompositeSet(_target, composites);
+            AddToCompositeSet(_reportedAttributes, composites);
             return composites;
         }
 
@@ -331,7 +331,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return new List<IAnnotation>(this._annotations);
+                return new List<IAnnotation>(_annotations);
             }
         }
 
@@ -341,17 +341,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (string.IsNullOrWhiteSpace(this._id))
+            if (string.IsNullOrWhiteSpace(_id))
             {
                 throw new SdmxSemmanticException("Metadata Report must have an Id");
             }
 
-            if (this._target == null)
+            if (_target == null)
             {
                 throw new SdmxSemmanticException("Metadata Report must have a Target");
             }
 
-            if (!ObjectUtil.ValidCollection(this._reportedAttributes))
+            if (!ObjectUtil.ValidCollection(_reportedAttributes))
             {
                 throw new SdmxSemmanticException("Metadata Report must have at least one Reported Attribute");
             }

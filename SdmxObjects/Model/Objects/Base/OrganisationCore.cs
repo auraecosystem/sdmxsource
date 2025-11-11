@@ -66,7 +66,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             foreach (IContactMutableObject currentContact in organisationMutableObject.Contacts)
             {
-                this._contacts.Add(new ContactCore(currentContact, this));
+                _contacts.Add(new ContactCore(currentContact, this));
             }
         }
 
@@ -87,7 +87,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.ContactType contact in type.Contact)
             {
-                this._contacts.Add(new ContactCore(contact, this));
+                _contacts.Add(new ContactCore(contact, this));
             }
         }
 
@@ -152,7 +152,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return new List<IContact>(this._contacts);
+                return new List<IContact>(_contacts);
             }
         }
 
@@ -164,12 +164,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <returns>The internal equal</returns>
         public bool DeepEqualsInternal(IOrganisation organisation, bool includeFinalProperties)
         {
-            if (organisation == null || !this.Equivalent(this._contacts, organisation.Contacts, includeFinalProperties))
+            if (organisation == null || !Equivalent(_contacts, organisation.Contacts, includeFinalProperties))
             {
                 return false;
             }
 
-            return this.DeepEqualsNameable(organisation, includeFinalProperties);
+            return DeepEqualsNameable(organisation, includeFinalProperties);
         }
 
         /// <summary>
@@ -181,7 +181,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this._contacts, composites);
+            AddToCompositeSet(_contacts, composites);
             return composites;
         }
     }

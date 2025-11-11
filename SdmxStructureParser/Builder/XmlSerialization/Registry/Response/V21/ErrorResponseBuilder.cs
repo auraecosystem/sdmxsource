@@ -82,7 +82,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// </returns>
         public MessageError BuildErrorResponse(SdmxErrorCodeEnumType errorCode)
         {
-            return this.BuildErrorResponse(SdmxErrorCode.GetFromEnum(errorCode));
+            return BuildErrorResponse(SdmxErrorCode.GetFromEnum(errorCode));
         }
 
         /// <summary>

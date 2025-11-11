@@ -63,7 +63,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return true;
             }
 
-            return o != null && this.GetType() == o.GetType();
+            return o != null && GetType() == o.GetType();
         }
 
         /// <summary>
@@ -72,7 +72,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <returns></returns>
         public override int GetHashCode()
         {
-            return this.IsUnbounded.GetHashCode();
+            return IsUnbounded.GetHashCode();
         }
 
         /// <summary>

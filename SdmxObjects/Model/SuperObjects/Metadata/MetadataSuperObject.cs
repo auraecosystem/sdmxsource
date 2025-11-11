@@ -54,10 +54,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         public MetadataSuperObject(IMetadata builtFrom, IIdentifiableRetrievalManager retrievalManager)
             : base(builtFrom)
         {
-            this._builtFrom = builtFrom;
+            _builtFrom = builtFrom;
             foreach (IMetadataSet currentMs in builtFrom.MetadataSet)
             {
-                this._metadataSet.Add(new MetadataSetSuperObject(currentMs, retrievalManager));
+                _metadataSet.Add(new MetadataSetSuperObject(currentMs, retrievalManager));
             }
         }
 
@@ -71,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return this._builtFrom;
+                return _builtFrom;
             }
         }
 
@@ -86,9 +86,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
             get
             {
                 ISet<IMaintainableObject> returnSet = base.CompositeObjects;
-                if (this._metadataSet != null)
+                if (_metadataSet != null)
                 {
-                    foreach (IMetadataSetSuperObject mds in this._metadataSet)
+                    foreach (IMetadataSetSuperObject mds in _metadataSet)
                     {
                         foreach (IMaintainableObject co in mds.CompositeObjects)
                         {
@@ -108,7 +108,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return new List<IMetadataSetSuperObject>(this._metadataSet);
+                return new List<IMetadataSetSuperObject>(_metadataSet);
             }
         }
     }

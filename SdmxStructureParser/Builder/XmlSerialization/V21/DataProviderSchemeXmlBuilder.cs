@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         /// <param name="organisationXmlAssembler">The organisation XML assembler.</param>
         public DataProviderSchemeXmlBuilder(OrganisationXmlAssembler organisationXmlAssembler)
         {
-            this._organisationXmlAssembler = organisationXmlAssembler ?? new OrganisationXmlAssembler();
+            _organisationXmlAssembler = organisationXmlAssembler ?? new OrganisationXmlAssembler();
         }
 
         /// <summary>
@@ -82,7 +82,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 returnType.isPartial = true;
             }
 
-            this.AssembleItemScheme(returnType, buildFrom);
+            AssembleItemScheme(returnType, buildFrom);
             if (buildFrom.Items != null)
             {
                 /* foreach */
@@ -90,8 +90,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 {
                     var dataProviderType = new DataProvider();
                     returnType.Item.Add(dataProviderType);
-                    this.AssembleNameable(dataProviderType.Content, item);
-                    this._organisationXmlAssembler.Assemble(dataProviderType, item);
+                    AssembleNameable(dataProviderType.Content, item);
+                    _organisationXmlAssembler.Assemble(dataProviderType, item);
                 }
             }
 

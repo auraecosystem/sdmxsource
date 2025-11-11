@@ -65,11 +65,11 @@ namespace Org.Sdmxsource.Translator
                 throw new ArgumentNullException("defaultLanguage");
             }
 
-            this._defaultLanguage = defaultLanguage;
+            _defaultLanguage = defaultLanguage;
 
-            this.PreferredLanguages = preferredLanguages != null ? new List<CultureInfo>(preferredLanguages).AsReadOnly() : null;
+            PreferredLanguages = preferredLanguages != null ? new List<CultureInfo>(preferredLanguages).AsReadOnly() : null;
 
-            this.SelectedLanguage = this.GetSelectedLanguage(preferredLanguages, availableLanguages) ?? defaultLanguage;
+            SelectedLanguage = GetSelectedLanguage(preferredLanguages, availableLanguages) ?? defaultLanguage;
         }
 
         /// <summary>
@@ -129,8 +129,8 @@ namespace Org.Sdmxsource.Translator
                 return null;
             }
 
-            return textTypeWrapperList.FirstOrDefault(x => x.Locale.Equals(this.SelectedLanguage.TwoLetterISOLanguageName, StringComparison.OrdinalIgnoreCase))
-                ?? textTypeWrapperList.FirstOrDefault(x => x.Locale.Equals(this._defaultLanguage.TwoLetterISOLanguageName, StringComparison.OrdinalIgnoreCase));
+            return textTypeWrapperList.FirstOrDefault(x => x.Locale.Equals(SelectedLanguage.TwoLetterISOLanguageName, StringComparison.OrdinalIgnoreCase))
+                ?? textTypeWrapperList.FirstOrDefault(x => x.Locale.Equals(_defaultLanguage.TwoLetterISOLanguageName, StringComparison.OrdinalIgnoreCase));
         }
 
         /// <summary>
@@ -145,12 +145,12 @@ namespace Org.Sdmxsource.Translator
                 return default(KeyValuePair<string, string>);
             }
 
-            var selectedText = translationDictionary.FirstOrDefault(x => x.Key.Equals(this.SelectedLanguage));
+            var selectedText = translationDictionary.FirstOrDefault(x => x.Key.Equals(SelectedLanguage));
 
             //If label for selected language is missing, select default language
             if (selectedText.Equals(default(KeyValuePair<CultureInfo, string>)))
             {
-                selectedText = translationDictionary.FirstOrDefault(x => x.Key.Equals(this._defaultLanguage));
+                selectedText = translationDictionary.FirstOrDefault(x => x.Key.Equals(_defaultLanguage));
 
                 //If label for default language is missing, select default language
                 if (selectedText.Equals(default(KeyValuePair<CultureInfo, string>)))
@@ -213,7 +213,7 @@ namespace Org.Sdmxsource.Translator
         /// </returns>
         public string GetTranslation(IList<ITextTypeWrapper> textTypeWrapperList)
         {
-            return textTypeWrapperList == null ? string.Empty : this.GetTranslation(textTypeWrapperList.ToDictionary(x => CultureInfo.CreateSpecificCulture(x.Locale), y => y.Value));
+            return textTypeWrapperList == null ? string.Empty : GetTranslation(textTypeWrapperList.ToDictionary(x => CultureInfo.CreateSpecificCulture(x.Locale), y => y.Value));
         }
 
         /// <summary>
@@ -232,8 +232,8 @@ namespace Org.Sdmxsource.Translator
                 return string.Empty;
             }
 
-            var cultureInfo = translationDictionary.Keys.FirstOrDefault(x => x.TwoLetterISOLanguageName.Equals(this.SelectedLanguage.TwoLetterISOLanguageName, StringComparison.OrdinalIgnoreCase))
-                              ?? translationDictionary.Keys.FirstOrDefault(x => x.TwoLetterISOLanguageName.Equals(this._defaultLanguage.TwoLetterISOLanguageName, StringComparison.OrdinalIgnoreCase));
+            var cultureInfo = translationDictionary.Keys.FirstOrDefault(x => x.TwoLetterISOLanguageName.Equals(SelectedLanguage.TwoLetterISOLanguageName, StringComparison.OrdinalIgnoreCase))
+                              ?? translationDictionary.Keys.FirstOrDefault(x => x.TwoLetterISOLanguageName.Equals(_defaultLanguage.TwoLetterISOLanguageName, StringComparison.OrdinalIgnoreCase));
 
             return cultureInfo != null ? translationDictionary[cultureInfo] : string.Empty;
         }

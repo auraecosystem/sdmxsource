@@ -78,7 +78,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
                 foreach (IMappedRelationshipMutableObject mappeedRelationship in sdmxObject.MappedValues)
                 {
                     poisition++;
-                    this.mappedValues.Add(new MappedRelationshipCore(mappeedRelationship, poisition, this));
+                    mappedValues.Add(new MappedRelationshipCore(mappeedRelationship, poisition, this));
                 }
             }
             try
@@ -87,11 +87,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
         }
 
@@ -131,9 +131,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
                     throw new SdmxSemmanticException("Source Mapping expected " + targetSize + " target Item(s), " + mappedRelationship.TargetValue.Count + " defined");
                 }
             }
-            this.sourceRef = new ReadOnlyCollection<IRepresentationMapRefObject>(sourceRef);            
-            this.targetRef = new ReadOnlyCollection<IRepresentationMapRefObject>(targetRef);
-            this.mappedValues = new ReadOnlyCollection<IMappedRelationshipObject>(mappedValues);
+            sourceRef = new ReadOnlyCollection<IRepresentationMapRefObject>(sourceRef);            
+            targetRef = new ReadOnlyCollection<IRepresentationMapRefObject>(targetRef);
+            mappedValues = new ReadOnlyCollection<IMappedRelationshipObject>(mappedValues);
         }
 
 
@@ -146,7 +146,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
             {
                 return false;
             }
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 IRepresentationMapObject that = (IRepresentationMapObject)sdmxObject;
                 bool returnVal = true;
@@ -158,7 +158,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
                 {
                     returnVal = false;
                 }
-                if (!base.Equivalent(this.mappedValues, that.MappedValues, includeFinalProperties, RepresentationMapProperties.MappedValues.ToString(), diff))
+                if (!base.Equivalent(mappedValues, that.MappedValues, includeFinalProperties, RepresentationMapProperties.MappedValues.ToString(), diff))
                 {
                     returnVal = false;
                 }
@@ -174,7 +174,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
         protected override ISet<ICrossReference> GetCrossReferenceInternal()
         {
             ISet<ICrossReference> references = new HashSet<ICrossReference>();
-            foreach (IMappedRelationshipObject mappedRelationship in this.mappedValues)
+            foreach (IMappedRelationshipObject mappedRelationship in mappedValues)
             {
                 int sourceIdx = 0;
                 foreach (IMappedValueObject mappedValue in mappedRelationship.SourceValue)

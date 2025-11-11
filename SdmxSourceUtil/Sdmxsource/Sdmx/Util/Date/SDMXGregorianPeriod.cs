@@ -61,8 +61,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// </param>
         public SDMXGregorianPeriod(DateTimeOffset periodStart, TimeFormat frequency)
         {
-            this._periodStart = periodStart;
-            this._frequency = frequency;
+            _periodStart = periodStart;
+            _frequency = frequency;
         }
 
         /// <summary>
@@ -75,7 +75,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             get
             {
-                return this._frequency;
+                return _frequency;
             }
         }
 
@@ -89,7 +89,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             get
             {
-                return this._periodStart;
+                return _periodStart;
             }
         }
     }

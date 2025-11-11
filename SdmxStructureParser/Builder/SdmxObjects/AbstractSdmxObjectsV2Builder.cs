@@ -71,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <param name="conceptRoleBuilder">The concept role builder.</param>
         protected AbstractSdmxObjectsV2Builder(IBuilder<IStructureReference, ComponentRole> conceptRoleBuilder)
         {
-            this._conceptRoleBuilder = conceptRoleBuilder;
+            _conceptRoleBuilder = conceptRoleBuilder;
         }
 
         /// <summary>
@@ -118,7 +118,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     if (processingCatBean != null)
                     {
                         stack.Push(new KeyValuePair<IList<CategoryType>, IList<ICategoryObject>>(cat.Category, processingCatBean.Items));
-                        this.ProcessCategory(beans, cat, processingCatBean);
+                        ProcessCategory(beans, cat, processingCatBean);
                     }
                 }
             }
@@ -182,10 +182,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 foreach (CategorySchemeType currentType in catSchemes.CategoryScheme)
                 {
                     ICategorySchemeObject categorySchemeObject = new CategorySchemeObjectCore(currentType);
-                    this.AddIfNotDuplicateURN(beans, urns, categorySchemeObject);
+                    AddIfNotDuplicateURN(beans, urns, categorySchemeObject);
                     if (currentType.Category != null)
                     {
-                        this.ProcessCategory(beans, currentType.Category, categorySchemeObject.Items);
+                        ProcessCategory(beans, currentType.Category, categorySchemeObject.Items);
                     }
                 }
             }
@@ -208,7 +208,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 foreach (DataflowType currentType in dataflowsType.Dataflow)
                 {
                     IDataflowObject currentDataflow = new DataflowObjectCore(currentType);
-                    this.AddIfNotDuplicateURN(beans, urns, currentDataflow);
+                    AddIfNotDuplicateURN(beans, urns, currentDataflow);
 
                     // CATEGORISATIONS FROM DATAFLOWS
                     ProcessDataflowCategorisations(beans, currentType, currentDataflow);
@@ -234,7 +234,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 {
                     IMetadataFlow currentMetadataflow = new MetadataflowObjectCore(currentType);
 
-                    this.AddIfNotDuplicateURN(beans, urns, currentMetadataflow);
+                    AddIfNotDuplicateURN(beans, urns, currentMetadataflow);
 
                     // CATEGORISATIONS FROM METADATAFLOWS
                     if (currentType.CategoryRef != null)
@@ -261,7 +261,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 foreach (MetadataStructureDefinitionType currentType in
                     metadataStructureDefinitionsType.MetadataStructureDefinition)
                 {
-                    this.AddIfNotDuplicateURN(beans, urns, new MetadataStructureDefinitionObjectCore(currentType));
+                    AddIfNotDuplicateURN(beans, urns, new MetadataStructureDefinitionObjectCore(currentType));
                 }
             }
         }
@@ -287,7 +287,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             {
                 foreach (CodeListType currentType in structures.CodeList)
                 {
-                    this.AddIfNotDuplicateURN(beans, urns, new CodelistObjectCore(currentType));
+                    AddIfNotDuplicateURN(beans, urns, new CodelistObjectCore(currentType));
                 }
             }
         }
@@ -316,7 +316,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
 
             foreach (ConceptSchemeType currentType0 in structures.ConceptScheme)
             {
-                this.AddIfNotDuplicateURN(beans, urns, new ConceptSchemeObjectCore(currentType0));
+                AddIfNotDuplicateURN(beans, urns, new ConceptSchemeObjectCore(currentType0));
             }
 
             // CONCEPTS
@@ -337,7 +337,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
 
             foreach (KeyValuePair<string, IList<ConceptType>> currentConceptAgency in conceptAgencyMap)
             {
-                this.AddIfNotDuplicateURN(beans, urns, new ConceptSchemeObjectCore(currentConceptAgency.Value, currentConceptAgency.Key));
+                AddIfNotDuplicateURN(beans, urns, new ConceptSchemeObjectCore(currentConceptAgency.Value, currentConceptAgency.Key));
             }
         }
 
@@ -362,7 +362,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             {
                 foreach (HierarchicalCodelistType currentType4 in hierarchicalCodelistsType.HierarchicalCodelist)
                 {
-                    this.AddIfNotDuplicateURN(beans, urns, new HierarchicalCodelistObjectCore(currentType4));
+                    AddIfNotDuplicateURN(beans, urns, new HierarchicalCodelistObjectCore(currentType4));
                 }
             }
         }
@@ -392,13 +392,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     //// Please do not change unless you are sure.
                     if (CrossSectionalUtil.IsCrossSectional(currentType))
                     {
-                        var mutable = BuildCrossSectionalDataStructure(currentType, this._conceptRoleBuilder);
+                        var mutable = BuildCrossSectionalDataStructure(currentType, _conceptRoleBuilder);
 
-                        this.AddIfNotDuplicateURN(beans, urns, mutable.ImmutableInstance);
+                        AddIfNotDuplicateURN(beans, urns, mutable.ImmutableInstance);
                     }
                     else
                     {
-                        this.AddIfNotDuplicateURN(beans, urns, new DataStructureObjectCore(currentType, this._conceptRoleBuilder));
+                        AddIfNotDuplicateURN(beans, urns, new DataStructureObjectCore(currentType, _conceptRoleBuilder));
                     }
                 }
             }
@@ -428,17 +428,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 {
                     if (ObjectUtil.ValidCollection(currentType10.Agencies))
                     {
-                        this.AddIfNotDuplicateURN(beans, urns, new AgencySchemeCore(currentType10));
+                        AddIfNotDuplicateURN(beans, urns, new AgencySchemeCore(currentType10));
                     }
 
                     if (ObjectUtil.ValidCollection(currentType10.DataConsumers))
                     {
-                        this.AddIfNotDuplicateURN(beans, urns, new DataConsumerSchemeCore(currentType10));
+                        AddIfNotDuplicateURN(beans, urns, new DataConsumerSchemeCore(currentType10));
                     }
 
                     if (ObjectUtil.ValidCollection(currentType10.DataProviders))
                     {
-                            this.AddIfNotDuplicateURN(beans, urns, new DataProviderSchemeCore(currentType10));
+                            AddIfNotDuplicateURN(beans, urns, new DataProviderSchemeCore(currentType10));
                     }
 
                     // If the organisation scheme contains no elements, then this is an error
@@ -471,7 +471,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             {
                 foreach (ProcessType currentType14 in processesType.Process)
                 {
-                    this.AddIfNotDuplicateURN(beans, urns, new ProcessObjectCore(currentType14));
+                    AddIfNotDuplicateURN(beans, urns, new ProcessObjectCore(currentType14));
                 }
             }
         }
@@ -497,7 +497,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             {
                 foreach (ReportingTaxonomyType currentType16 in reportingTaxonomiesType.ReportingTaxonomy)
                 {
-                    this.AddIfNotDuplicateURN(beans, urns, new ReportingTaxonomyObjectCore(currentType16));
+                    AddIfNotDuplicateURN(beans, urns, new ReportingTaxonomyObjectCore(currentType16));
                 }
             }
         }
@@ -523,7 +523,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             {
                 foreach (StructureSetType currentType18 in structureSetsType.StructureSet)
                 {
-                    this.AddIfNotDuplicateURN(beans, urns, new StructureSetObjectCore(currentType18));
+                    AddIfNotDuplicateURN(beans, urns, new StructureSetObjectCore(currentType18));
                 }
             }
         }

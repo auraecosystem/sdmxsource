@@ -67,12 +67,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 string version = queryString[4];
                 if (version.Equals("~"))
                 {
-                    this.IsReturnLatest = true;
+                    IsReturnLatest = true;
                 }
                 else if (version.Equals("+"))
                 {
-                    this.IsReturnLatest = true;
-                    this.IsReturnStable = true;
+                    IsReturnLatest = true;
+                    IsReturnStable = true;
                 }
             }
         }

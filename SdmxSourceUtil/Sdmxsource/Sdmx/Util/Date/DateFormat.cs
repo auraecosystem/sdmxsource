@@ -53,8 +53,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// </param>
         public DateFormat(string formatString)
         {
-            this._invariantCulture = CultureInfo.InvariantCulture;
-            this._formatString = formatString;
+            _invariantCulture = CultureInfo.InvariantCulture;
+            _formatString = formatString;
         }
 
         /// <summary>
@@ -68,7 +68,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// </returns>
         public string Format(DateTime input)
         {
-            return input.ToString(this._formatString, this._invariantCulture);
+            return input.ToString(_formatString, _invariantCulture);
         }
 
         /// <summary>
@@ -84,8 +84,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             return DateTime.ParseExact(
                 input, 
-                this._formatString, 
-                this._invariantCulture, 
+                _formatString, 
+                _invariantCulture, 
                 DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal | DateTimeStyles.AllowWhiteSpaces);
         }
     }

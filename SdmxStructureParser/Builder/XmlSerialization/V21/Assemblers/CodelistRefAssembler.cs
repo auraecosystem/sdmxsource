@@ -63,7 +63,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
             {
                 var codelistRefType = new CodelistRefType();
                 assembleInto.SetTypedRef(codelistRefType);
-                this.SetReference(codelistRefType, codelistReference);
+                SetReference(codelistRefType, codelistReference);
             }
 
             // Populate it using this class's specifics

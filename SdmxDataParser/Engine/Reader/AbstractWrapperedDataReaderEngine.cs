@@ -58,7 +58,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 throw new ArgumentNullException("dataReaderEngine");
             }
 
-            this._dataReaderEngine = dataReaderEngine;
+            _dataReaderEngine = dataReaderEngine;
         }
 
         /// <summary>
@@ -70,7 +70,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._dataReaderEngine.CurrentDatasetHeader;
+                return _dataReaderEngine.CurrentDatasetHeader;
             }
         }
 
@@ -82,7 +82,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._dataReaderEngine.CurrentDatasetHeader?.Action;
+                return _dataReaderEngine.CurrentDatasetHeader?.Action;
             }
         }
 
@@ -95,7 +95,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._dataReaderEngine.CurrentKey;
+                return _dataReaderEngine.CurrentKey;
             }
         }
 
@@ -118,7 +118,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._dataReaderEngine.CurrentObservation;
+                return _dataReaderEngine.CurrentObservation;
             }
         }
 
@@ -133,7 +133,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._dataReaderEngine.Dataflow;
+                return _dataReaderEngine.Dataflow;
             }
         }
 
@@ -145,7 +145,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._dataReaderEngine.DatasetAttributes;
+                return _dataReaderEngine.DatasetAttributes;
             }
         }
 
@@ -159,7 +159,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._dataReaderEngine.DatasetPosition;
+                return _dataReaderEngine.DatasetPosition;
             }
         }
 
@@ -174,7 +174,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._dataReaderEngine.DataStructure;
+                return _dataReaderEngine.DataStructure;
             }
         }
 
@@ -187,7 +187,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._dataReaderEngine.Header;
+                return _dataReaderEngine.Header;
             }
         }
 
@@ -200,7 +200,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._dataReaderEngine.KeyablePosition;
+                return _dataReaderEngine.KeyablePosition;
             }
         }
 
@@ -214,7 +214,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._dataReaderEngine.ObsPosition;
+                return _dataReaderEngine.ObsPosition;
             }
         }
 
@@ -234,7 +234,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._dataReaderEngine.ProvisionAgreement;
+                return _dataReaderEngine.ProvisionAgreement;
             }
         }
 
@@ -243,7 +243,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </summary>
         public virtual void Close()
         {
-            this._dataReaderEngine.Close();
+            _dataReaderEngine.Close();
         }
 
         /// <summary>
@@ -254,7 +254,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </param>
         public virtual void CopyToOutputStream(Stream outputStream)
         {
-            this._dataReaderEngine.CopyToOutputStream(outputStream);
+            _dataReaderEngine.CopyToOutputStream(outputStream);
         }
 
         /// <summary>
@@ -265,7 +265,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </returns>
         public virtual IDataReaderEngine CreateCopy()
         {
-            return this._dataReaderEngine.CreateCopy();
+            return _dataReaderEngine.CreateCopy();
         }
 
         /// <summary>
@@ -273,7 +273,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </summary>
         public void Dispose()
         {
-            this.Dispose(true);
+            Dispose(true);
             GC.SuppressFinalize(this);
         }
 
@@ -285,7 +285,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </returns>
         public virtual bool MoveNextDataset()
         {
-            return this._dataReaderEngine.MoveNextDataset();
+            return _dataReaderEngine.MoveNextDataset();
         }
 
         /// <summary>
@@ -296,7 +296,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </returns>
         public virtual bool MoveNextKeyable()
         {
-            return this._dataReaderEngine.MoveNextKeyable();
+            return _dataReaderEngine.MoveNextKeyable();
         }
 
         /// <summary>
@@ -305,7 +305,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <returns> true if series has more observation values </returns>
         public virtual bool MoveNextObservation()
         {
-            return this._dataReaderEngine.MoveNextObservation();
+            return _dataReaderEngine.MoveNextObservation();
         }
 
         /// <summary>
@@ -314,7 +314,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </summary>
         public virtual void Reset()
         {
-            this._dataReaderEngine.Reset();
+            _dataReaderEngine.Reset();
         }
 
         /// <summary>
@@ -323,7 +323,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <param name="disposed"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
         protected virtual void Dispose(bool disposed)
         {
-            this._dataReaderEngine.Dispose();
+            _dataReaderEngine.Dispose();
             if (disposed)
             {
                 // do nothing

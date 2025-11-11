@@ -102,10 +102,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 if (structureSet.RelatedStructures != null)
                 {
-                    this._relatedStructures = new RelatedStructuresCore(structureSet.RelatedStructures, this);
+                    _relatedStructures = new RelatedStructuresCore(structureSet.RelatedStructures, this);
                 }
 
-                this.BuildLists(structureSet);
+                BuildLists(structureSet);
             }
             catch (Exception th)
             {
@@ -114,7 +114,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -123,7 +123,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
 
             if (_log.IsDebugEnabled)
             {
-                _log.DebugFormat("IStructureSetObject Built {0}", this.Urn);
+                _log.DebugFormat("IStructureSetObject Built {0}", Urn);
             }
         }
 
@@ -151,10 +151,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 if (structureSet.RelatedStructure != null)
                 {
-                    this._relatedStructures = new RelatedStructuresCore(structureSet.RelatedStructure, this);
+                    _relatedStructures = new RelatedStructuresCore(structureSet.RelatedStructure, this);
                 }
 
-                this.BuildLists(structureSet);
+                BuildLists(structureSet);
             }
             catch (Exception th)
             {
@@ -163,7 +163,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -172,7 +172,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
 
             if (_log.IsDebugEnabled)
             {
-                _log.DebugFormat("IStructureSetObject Built {0}", this.Urn);
+                _log.DebugFormat("IStructureSetObject Built {0}", Urn);
             }
         }
 
@@ -218,37 +218,37 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 if (structureSet.RelatedStructures != null)
                 {
-                    this._relatedStructures = new RelatedStructuresCore(structureSet.RelatedStructures, this);
+                    _relatedStructures = new RelatedStructuresCore(structureSet.RelatedStructures, this);
                 }
 
                 if (structureSet.StructureMap != null)
                 {
-                    this._structureMapList = new List<IStructureMapObject>();
-                    this._structureMapList.Add(new StructureMapCore(structureSet.StructureMap, this));
+                    _structureMapList = new List<IStructureMapObject>();
+                    _structureMapList.Add(new StructureMapCore(structureSet.StructureMap, this));
                 }
 
                 if (structureSet.CodelistMap != null)
                 {
-                    this._codelistMapList = new List<ICodelistMapObject>();
-                    this._codelistMapList.Add(new CodelistMapCore(structureSet.CodelistMap, this));
+                    _codelistMapList = new List<ICodelistMapObject>();
+                    _codelistMapList.Add(new CodelistMapCore(structureSet.CodelistMap, this));
                 }
 
                 if (structureSet.CategorySchemeMap != null)
                 {
-                    this._categorySchemeMapList = new List<ICategorySchemeMapObject>();
-                    this._categorySchemeMapList.Add(new CategorySchemeMapCore(structureSet.CategorySchemeMap, this));
+                    _categorySchemeMapList = new List<ICategorySchemeMapObject>();
+                    _categorySchemeMapList.Add(new CategorySchemeMapCore(structureSet.CategorySchemeMap, this));
                 }
 
                 if (structureSet.ConceptSchemeMap != null)
                 {
-                    this._conceptSchemeMapList = new List<IConceptSchemeMapObject>();
-                    this._conceptSchemeMapList.Add(new ConceptSchemeMapCore(structureSet.ConceptSchemeMap, this));
+                    _conceptSchemeMapList = new List<IConceptSchemeMapObject>();
+                    _conceptSchemeMapList.Add(new ConceptSchemeMapCore(structureSet.ConceptSchemeMap, this));
                 }
 
                 if (structureSet.OrganisationSchemeMap != null)
                 {
-                    this._organisationSchemeMapList = new List<IOrganisationSchemeMapObject>();
-                    this._organisationSchemeMapList.Add(new OrganisationSchemeMapCore(structureSet.OrganisationSchemeMap, this));
+                    _organisationSchemeMapList = new List<IOrganisationSchemeMapObject>();
+                    _organisationSchemeMapList.Add(new OrganisationSchemeMapCore(structureSet.OrganisationSchemeMap, this));
                 }
             }
             catch (Exception th)
@@ -258,7 +258,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -267,7 +267,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
 
             if (_log.IsDebugEnabled)
             {
-                _log.DebugFormat("IStructureSetObject Built {0}", this.Urn);
+                _log.DebugFormat("IStructureSetObject Built {0}", Urn);
             }
         }
 
@@ -298,7 +298,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 var list = new List<ICategorySchemeMapObject>();
 
-                foreach (ICategorySchemeMapObject each in this._categorySchemeMapList)
+                foreach (ICategorySchemeMapObject each in _categorySchemeMapList)
                 {
                     list.Add(each);
                 }
@@ -316,7 +316,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 var list = new List<ICodelistMapObject>();
 
-                foreach (ICodelistMapObject each in this._codelistMapList)
+                foreach (ICodelistMapObject each in _codelistMapList)
                 {
                     list.Add(each);
                 }
@@ -334,7 +334,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 var list = new List<IConceptSchemeMapObject>();
 
-                foreach (IConceptSchemeMapObject each in this._conceptSchemeMapList)
+                foreach (IConceptSchemeMapObject each in _conceptSchemeMapList)
                 {
                     list.Add(each);
                 }
@@ -361,7 +361,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             get
             {
-                return new List<IOrganisationSchemeMapObject>(this._organisationSchemeMapList);
+                return new List<IOrganisationSchemeMapObject>(_organisationSchemeMapList);
             }
         }
 
@@ -372,7 +372,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             get
             {
-                return this._relatedStructures;
+                return _relatedStructures;
             }
         }
 
@@ -385,7 +385,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 var list = new List<IStructureMapObject>();
 
-                foreach (IStructureMapObject each in this._structureMapList)
+                foreach (IStructureMapObject each in _structureMapList)
                 {
                     list.Add(each);
                 }
@@ -423,41 +423,41 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var retValue = true;
                 var that = (IStructureSetObject)sdmxObject;
-                if (!this.Equivalent(this._relatedStructures, that.RelatedStructures, includeFinalProperties, diffReport))
+                if (!Equivalent(_relatedStructures, that.RelatedStructures, includeFinalProperties, diffReport))
                 {
                     retValue = false;
                 }
 
-                if (!this.Equivalent(this._structureMapList, that.StructureMapList, includeFinalProperties, "StructureMapList", diffReport))
+                if (!Equivalent(_structureMapList, that.StructureMapList, includeFinalProperties, "StructureMapList", diffReport))
                 {
                     retValue = false;
                 }
 
-                if (!this.Equivalent(this._codelistMapList, that.CodelistMapList, includeFinalProperties, "CodelistMapList", diffReport))
+                if (!Equivalent(_codelistMapList, that.CodelistMapList, includeFinalProperties, "CodelistMapList", diffReport))
                 {
                     retValue = false;
                 }
 
-                if (!this.Equivalent(this._categorySchemeMapList, that.CategorySchemeMapList, includeFinalProperties, "CategorySchemeMapList", diffReport))
+                if (!Equivalent(_categorySchemeMapList, that.CategorySchemeMapList, includeFinalProperties, "CategorySchemeMapList", diffReport))
                 {
                     retValue = false;
                 }
 
-                if (!this.Equivalent(this._conceptSchemeMapList, that.ConceptSchemeMapList, includeFinalProperties, "ConceptSchemeMapList", diffReport))
+                if (!Equivalent(_conceptSchemeMapList, that.ConceptSchemeMapList, includeFinalProperties, "ConceptSchemeMapList", diffReport))
                 {
                     retValue = false;
                 }
 
-                if (!this.Equivalent(this._organisationSchemeMapList, that.OrganisationSchemeMapList, includeFinalProperties, "OrganisationSchemeMapList", diffReport))
+                if (!Equivalent(_organisationSchemeMapList, that.OrganisationSchemeMapList, includeFinalProperties, "OrganisationSchemeMapList", diffReport))
                 {
                     retValue = false;
                 }
 
-                return this.DeepEqualsMaintainable(that, includeFinalProperties,diffReport) && retValue;
+                return DeepEqualsMaintainable(that, includeFinalProperties,diffReport) && retValue;
             }
 
             return false;
@@ -489,12 +489,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this._relatedStructures, composites);
-            this.AddToCompositeSet(this._structureMapList, composites);
-            this.AddToCompositeSet(this._codelistMapList, composites);
-            this.AddToCompositeSet(this._categorySchemeMapList, composites);
-            this.AddToCompositeSet(this._conceptSchemeMapList, composites);
-            this.AddToCompositeSet(this._organisationSchemeMapList, composites);
+            AddToCompositeSet(_relatedStructures, composites);
+            AddToCompositeSet(_structureMapList, composites);
+            AddToCompositeSet(_codelistMapList, composites);
+            AddToCompositeSet(_categorySchemeMapList, composites);
+            AddToCompositeSet(_conceptSchemeMapList, composites);
+            AddToCompositeSet(_organisationSchemeMapList, composites);
             return composites;
         }
 
@@ -515,7 +515,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 foreach (IStructureMapMutableObject each in structureSet.StructureMapList)
                 {
-                    this._structureMapList.Add(new StructureMapCore(each, this));
+                    _structureMapList.Add(new StructureMapCore(each, this));
                 }
             }
 
@@ -523,7 +523,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 foreach (ICodelistMapMutableObject each0 in structureSet.CodelistMapList)
                 {
-                    this._codelistMapList.Add(new CodelistMapCore(each0, this));
+                    _codelistMapList.Add(new CodelistMapCore(each0, this));
                 }
             }
 
@@ -531,7 +531,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 foreach (ICategorySchemeMapMutableObject each1 in structureSet.CategorySchemeMapList)
                 {
-                    this._categorySchemeMapList.Add(new CategorySchemeMapCore(each1, this));
+                    _categorySchemeMapList.Add(new CategorySchemeMapCore(each1, this));
                 }
             }
 
@@ -539,7 +539,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 foreach (IConceptSchemeMapMutableObject each2 in structureSet.ConceptSchemeMapList)
                 {
-                    this._conceptSchemeMapList.Add(new ConceptSchemeMapCore(each2, this));
+                    _conceptSchemeMapList.Add(new ConceptSchemeMapCore(each2, this));
                 }
             }
 
@@ -547,7 +547,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 foreach (IOrganisationSchemeMapMutableObject each3 in structureSet.OrganisationSchemeMapList)
                 {
-                    this._organisationSchemeMapList.Add(new OrganisationSchemeMapCore(each3, this));
+                    _organisationSchemeMapList.Add(new OrganisationSchemeMapCore(each3, this));
                 }
             }
         }
@@ -562,7 +562,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 foreach (StructureMapType each in structureSet.StructureMap)
                 {
-                    this._structureMapList.Add(new StructureMapCore(each, this));
+                    _structureMapList.Add(new StructureMapCore(each, this));
                 }
             }
 
@@ -570,7 +570,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 foreach (CodelistMapType each0 in structureSet.CodelistMap)
                 {
-                    this._codelistMapList.Add(new CodelistMapCore(each0, this));
+                    _codelistMapList.Add(new CodelistMapCore(each0, this));
                 }
             }
 
@@ -578,7 +578,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 foreach (CategorySchemeMapType each1 in structureSet.CategorySchemeMap)
                 {
-                    this._categorySchemeMapList.Add(new CategorySchemeMapCore(each1, this));
+                    _categorySchemeMapList.Add(new CategorySchemeMapCore(each1, this));
                 }
             }
 
@@ -586,7 +586,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 foreach (ConceptSchemeMapType each2 in structureSet.ConceptSchemeMap)
                 {
-                    this._conceptSchemeMapList.Add(new ConceptSchemeMapCore(each2, this));
+                    _conceptSchemeMapList.Add(new ConceptSchemeMapCore(each2, this));
                 }
             }
 
@@ -594,7 +594,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 foreach (OrganisationSchemeMapType each3 in structureSet.OrganisationSchemeMap)
                 {
-                    this._organisationSchemeMapList.Add(new OrganisationSchemeMapCore(each3, this));
+                    _organisationSchemeMapList.Add(new OrganisationSchemeMapCore(each3, this));
                 }
             }
         }

@@ -60,7 +60,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme
             {
                 foreach (IConceptObject icurrent in conceptSchemeObject.Items)
                 {
-                    this.AddItem(new ConceptMutableCore(icurrent));
+                    AddItem(new ConceptMutableCore(icurrent));
                 }
             }
         }
@@ -89,7 +89,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme
             IConceptMutableObject concept = new ConceptMutableCore();
             concept.Id = id;
             concept.AddName("en", name);
-            this.AddItem(concept);
+            AddItem(concept);
             return concept;
         }
     }

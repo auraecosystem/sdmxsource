@@ -50,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <exception cref="ArgumentException">T must be an enumerated type</exception>
         protected BaseConstantType(T enumType)
         {
-            this._enumType = enumType;
+            _enumType = enumType;
             if (!typeof(T).IsEnum)
             {
                 throw new ArgumentException("T must be an enumerated type");
@@ -64,7 +64,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._enumType;
+                return _enumType;
             }
         }
 
@@ -84,7 +84,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <returns>The enumeration type</returns>
         public T ToEnumType()
         {
-            return this.EnumType;
+            return EnumType;
         }
     }
 }

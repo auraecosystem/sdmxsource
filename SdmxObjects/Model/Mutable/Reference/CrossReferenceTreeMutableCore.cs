@@ -51,7 +51,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         /// </summary>
         public CrossReferenceTreeMutableCore()
         {
-            this._referencingObjects = new List<ICrossReferenceTreeMutable>();
+            _referencingObjects = new List<ICrossReferenceTreeMutable>();
         }
 
         /// <summary>
@@ -84,20 +84,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
                 throw new ArgumentNullException("crossReferencingTree");
             }
 
-            this._referencingObjects = new List<ICrossReferenceTreeMutable>();
+            _referencingObjects = new List<ICrossReferenceTreeMutable>();
             if (serviceRetrievalManager != null)
             {
-                this._maintainableMutableObject =
+                _maintainableMutableObject =
                     serviceRetrievalManager.CreateStub(crossReferencingTree.Maintainable).MutableInstance;
             }
             else
             {
-                this._maintainableMutableObject = crossReferencingTree.Maintainable.MutableInstance;
+                _maintainableMutableObject = crossReferencingTree.Maintainable.MutableInstance;
             }
 
             foreach (ICrossReferencingTree currentChildReference in crossReferencingTree.ReferencingStructures)
             {
-                this._referencingObjects.Add(new CrossReferenceTreeMutableCore(currentChildReference));
+                _referencingObjects.Add(new CrossReferenceTreeMutableCore(currentChildReference));
             }
         }
 
@@ -111,12 +111,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         {
             get
             {
-                return this._maintainableMutableObject;
+                return _maintainableMutableObject;
             }
 
             set
             {
-                this._maintainableMutableObject = value;
+                _maintainableMutableObject = value;
             }
         }
 
@@ -130,7 +130,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         {
             get
             {
-                return this._referencingObjects;
+                return _referencingObjects;
             }
         }
     }

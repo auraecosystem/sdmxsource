@@ -54,7 +54,7 @@ namespace SdmxStructureRetrievalTests
         /// </summary>
         public TestInMemoryRetrievalManager()
         {
-            this._structureParsingManager = new StructureParsingManager();
+            _structureParsingManager = new StructureParsingManager();
         }
 
         /// <summary>
@@ -80,7 +80,7 @@ namespace SdmxStructureRetrievalTests
         [TestCase(@"tests/v21/structures.xml", "datastructure/SDMXSOURCE/WDI/ALL?references=children")]
         public void TestGetMaintainablesRest(string structureFilePath, string restQuery)
         {
-            ISdmxObjects objects = new FileInfo(structureFilePath).GetSdmxObjects(this._structureParsingManager);
+            ISdmxObjects objects = new FileInfo(structureFilePath).GetSdmxObjects(_structureParsingManager);
             var retrievalManager = new InMemoryRetrievalManager(objects);
             ISdmxObjects sdmxObjects = retrievalManager.GetMaintainables(new RESTStructureQueryCore(restQuery));
             Assert.NotNull(sdmxObjects);

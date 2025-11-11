@@ -111,9 +111,9 @@ namespace SdmxSourceUtilTests
             /// </param>
             public TestClass(int field1, ISet<string> field3, IList<string> field2)
             {
-                this._field1 = field1;
-                this._field3 = field3;
-                this.Field2 = field2;
+                _field1 = field1;
+                _field3 = field3;
+                Field2 = field2;
             }
 
             #endregion
@@ -127,12 +127,12 @@ namespace SdmxSourceUtilTests
             {
                 get
                 {
-                    return this._field1;
+                    return _field1;
                 }
 
                 set
                 {
-                    this._field1 = value;
+                    _field1 = value;
                 }
             }
 
@@ -148,12 +148,12 @@ namespace SdmxSourceUtilTests
             {
                 get
                 {
-                    return this._field3;
+                    return _field3;
                 }
 
                 set
                 {
-                    this._field3 = value;
+                    _field3 = value;
                 }
             }
 

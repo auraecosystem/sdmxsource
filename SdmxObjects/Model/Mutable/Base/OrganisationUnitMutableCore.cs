@@ -49,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         public OrganisationUnitMutableCore(IOrganisationUnit objTarget)
             : base(objTarget)
         {
-            this._parentUnit = objTarget.ParentUnit;
+            _parentUnit = objTarget.ParentUnit;
         }
 
         /// <summary>
@@ -67,12 +67,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._parentUnit;
+                return _parentUnit;
             }
 
             set
             {
-                this._parentUnit = value;
+                _parentUnit = value;
             }
         }
     }

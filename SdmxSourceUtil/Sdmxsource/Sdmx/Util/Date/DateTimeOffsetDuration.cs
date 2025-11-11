@@ -40,8 +40,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <param name="duration">The duration.</param>
         public DateTimeOffsetDuration(DateTimeOffset date, TimeDuration duration)
         {
-            this.Date = date;
-            this.Duration = duration;
+            Date = date;
+            Duration = duration;
         }
 
         /// <summary>

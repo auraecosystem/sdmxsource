@@ -67,9 +67,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Rest
             IDataWriterManager dataWriterManager, 
             ISdmxObjectRetrievalManager objectRetrievalManager)
         {
-            this._dataRetrievalWithWriter = dataRetrievalWithWriter;
-            this._dataWriterManager = dataWriterManager;
-            this._objectRetrievalManager = objectRetrievalManager;
+            _dataRetrievalWithWriter = dataRetrievalWithWriter;
+            _dataWriterManager = dataWriterManager;
+            _objectRetrievalManager = objectRetrievalManager;
         }
 
         /// <summary>
@@ -86,13 +86,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Rest
         /// </param>
         public void ExecuteQuery(IRestDataQuery dataQuery, IDataFormat dataFormat, Stream outPutStream)
         {
-            IDataQuery query = new DataQueryImpl(dataQuery, this._objectRetrievalManager);
+            IDataQuery query = new DataQueryImpl(dataQuery, _objectRetrievalManager);
             using (
-                IDataWriterEngine dataWriterEngine = this._dataWriterManager.GetDataWriterEngine(
+                IDataWriterEngine dataWriterEngine = _dataWriterManager.GetDataWriterEngine(
                     dataFormat, 
                     outPutStream))
             {
-                this._dataRetrievalWithWriter.GetData(query, dataWriterEngine);
+                _dataRetrievalWithWriter.GetData(query, dataWriterEngine);
             }
         }
     }

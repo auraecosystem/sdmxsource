@@ -48,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
         public DsdArtefactWriterEngine(WriterConfig config)
             : base(config, ROOT)
         {
-            this._componentWriter = new ComponentWriter(this);
+            _componentWriter = new ComponentWriter(this);
         }
 
         /// <summary>

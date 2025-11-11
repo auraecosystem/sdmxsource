@@ -83,12 +83,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// </summary>
         public CrossSectionalDataStructureMutableCore()
         {
-            this._crossSectionalMeasures = new List<ICrossSectionalMeasureMutableObject>();
-            this._crossSectionalAttachDataSet = new List<string>();
-            this._crossSectionalAttachGroup = new List<string>();
-            this._crossSectionalAttachSection = new List<string>();
-            this._crossSectionalAttachObservation = new List<string>();
-            this._attributeToMeasureMap = new DictionaryOfLists<string, string>(StringComparer.Ordinal);
+            _crossSectionalMeasures = new List<ICrossSectionalMeasureMutableObject>();
+            _crossSectionalAttachDataSet = new List<string>();
+            _crossSectionalAttachGroup = new List<string>();
+            _crossSectionalAttachSection = new List<string>();
+            _crossSectionalAttachObservation = new List<string>();
+            _attributeToMeasureMap = new DictionaryOfLists<string, string>(StringComparer.Ordinal);
         }
 
         /// <summary>
@@ -100,16 +100,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         public CrossSectionalDataStructureMutableCore(ICrossSectionalDataStructureObject objTarget)
             : base(objTarget)
         {
-            this._crossSectionalMeasures = new List<ICrossSectionalMeasureMutableObject>();
-            this._crossSectionalAttachDataSet = new List<string>();
-            this._crossSectionalAttachGroup = new List<string>();
-            this._crossSectionalAttachSection = new List<string>();
-            this._crossSectionalAttachObservation = new List<string>();
-            this._attributeToMeasureMap = new DictionaryOfLists<string, string>(StringComparer.Ordinal);
-            PopulateList(this._crossSectionalAttachDataSet, objTarget.GetCrossSectionalAttachDataSet(false));
-            PopulateList(this._crossSectionalAttachGroup, objTarget.GetCrossSectionalAttachGroup(false));
-            PopulateList(this._crossSectionalAttachObservation, objTarget.GetCrossSectionalAttachObservation());
-            PopulateList(this._crossSectionalAttachSection, objTarget.GetCrossSectionalAttachSection(false));
+            _crossSectionalMeasures = new List<ICrossSectionalMeasureMutableObject>();
+            _crossSectionalAttachDataSet = new List<string>();
+            _crossSectionalAttachGroup = new List<string>();
+            _crossSectionalAttachSection = new List<string>();
+            _crossSectionalAttachObservation = new List<string>();
+            _attributeToMeasureMap = new DictionaryOfLists<string, string>(StringComparer.Ordinal);
+            PopulateList(_crossSectionalAttachDataSet, objTarget.GetCrossSectionalAttachDataSet(false));
+            PopulateList(_crossSectionalAttachGroup, objTarget.GetCrossSectionalAttachGroup(false));
+            PopulateList(_crossSectionalAttachObservation, objTarget.GetCrossSectionalAttachObservation());
+            PopulateList(_crossSectionalAttachSection, objTarget.GetCrossSectionalAttachSection(false));
 
             foreach (IAttributeObject attribute in objTarget.Attributes)
             {
@@ -120,12 +120,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
                     measureIds.Add(xsMeasure.Id);
                 }
 
-                this._attributeToMeasureMap.Add(attribute.Id, measureIds);
+                _attributeToMeasureMap.Add(attribute.Id, measureIds);
             }
 
             foreach (ICrossSectionalMeasure measure in objTarget.CrossSectionalMeasures)
             {
-                this._crossSectionalMeasures.Add(new CrossSectionalMeasureMutableCore(measure));
+                _crossSectionalMeasures.Add(new CrossSectionalMeasureMutableCore(measure));
             }
 
             foreach (var dimension in objTarget.GetDimensions(SdmxStructureEnumType.MeasureDimension))
@@ -133,7 +133,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
                 var codelistForMeasureDimension = objTarget.GetCodelistForMeasureDimension(dimension.Id);
                 if (codelistForMeasureDimension != null)
                 {
-                    this._measureCodelistMapping[dimension.Id] = codelistForMeasureDimension.CreateMutableInstance();
+                    _measureCodelistMapping[dimension.Id] = codelistForMeasureDimension.CreateMutableInstance();
                 }
             }
         }
@@ -145,7 +145,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                return this._attributeToMeasureMap;
+                return _attributeToMeasureMap;
             }
         }
 
@@ -156,7 +156,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                return this._crossSectionalAttachDataSet;
+                return _crossSectionalAttachDataSet;
             }
         }
 
@@ -167,7 +167,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                return this._crossSectionalAttachGroup;
+                return _crossSectionalAttachGroup;
             }
         }
 
@@ -178,7 +178,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                return this._crossSectionalAttachObservation;
+                return _crossSectionalAttachObservation;
             }
         }
 
@@ -189,7 +189,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                return this._crossSectionalAttachSection;
+                return _crossSectionalAttachSection;
             }
         }
 
@@ -200,7 +200,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                return this._crossSectionalMeasures;
+                return _crossSectionalMeasures;
             }
         }
 
@@ -222,7 +222,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                return this._measureCodelistMapping;
+                return _measureCodelistMapping;
             }
         }
 
@@ -245,7 +245,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// </param>
         public void AddCrossSectionalAttachDataSet(string dimensionReference)
         {
-            this._crossSectionalAttachDataSet.Add(dimensionReference);
+            _crossSectionalAttachDataSet.Add(dimensionReference);
         }
 
         /// <summary>
@@ -256,7 +256,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// </param>
         public void AddCrossSectionalAttachGroup(string dimensionReference)
         {
-            this._crossSectionalAttachGroup.Add(dimensionReference);
+            _crossSectionalAttachGroup.Add(dimensionReference);
         }
 
         /// <summary>
@@ -267,7 +267,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// </param>
         public void AddCrossSectionalAttachObservation(string dimensionReference)
         {
-            this._crossSectionalAttachObservation.Add(dimensionReference);
+            _crossSectionalAttachObservation.Add(dimensionReference);
         }
 
         /// <summary>
@@ -278,7 +278,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// </param>
         public void AddCrossSectionalAttachSection(string dimensionReference)
         {
-            this._crossSectionalAttachSection.Add(dimensionReference);
+            _crossSectionalAttachSection.Add(dimensionReference);
         }
 
         /// <summary>
@@ -289,7 +289,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// </param>
         public void AddCrossSectionalMeasures(ICrossSectionalMeasureMutableObject crossSectionalMeasure)
         {
-            this._crossSectionalMeasures.Add(crossSectionalMeasure);
+            _crossSectionalMeasures.Add(crossSectionalMeasure);
         }
 
         /// <summary>

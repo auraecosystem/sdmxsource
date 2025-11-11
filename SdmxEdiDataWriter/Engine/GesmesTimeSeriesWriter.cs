@@ -210,9 +210,9 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                 throw new ArgumentNullException("writer");
             }
 
-            this._writer = new StreamWriter(writer);
-            this._closeTextWriter = true;
-            this._useTimeRange = useTimeRange;
+            _writer = new StreamWriter(writer);
+            _closeTextWriter = true;
+            _useTimeRange = useTimeRange;
         }
 
         /// <summary>
@@ -234,8 +234,8 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                 throw new ArgumentNullException("writer");
             }
 
-            this._writer = writer;
-            this._useTimeRange = useTimeRange;
+            _writer = writer;
+            _useTimeRange = useTimeRange;
         }
 
         /// <summary>
@@ -243,7 +243,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
         /// </summary>
         ~GesmesTimeSeriesWriter()
         {
-            this.Dispose(false);
+            Dispose(false);
         }
 
         /// <summary>
@@ -253,7 +253,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
         {
             get
             {
-                return this._totalGroupsWritten;
+                return _totalGroupsWritten;
             }
         }
 
@@ -264,7 +264,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
         {
             get
             {
-                return this._totalObservationsWritten;
+                return _totalObservationsWritten;
             }
         }
 
@@ -275,7 +275,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
         {
             get
             {
-                return this._totalSeriesWritten;
+                return _totalSeriesWritten;
             }
         }
 
@@ -285,7 +285,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
         /// <param name="messages">The messages.</param>
         public void Close(params IFooterMessage[] messages)
         {
-            this.Dispose();
+            Dispose();
         }
 
         /// <summary>
@@ -294,7 +294,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
         /// <filterpriority>2</filterpriority>
         public void Dispose()
         {
-            this.Dispose(true);
+            Dispose(true);
             GC.SuppressFinalize(this);
         }
 
@@ -327,25 +327,25 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                 throw new ArgumentNullException("dsd");
             }
 
-            this.SetupKeyFamily(dsd);
+            SetupKeyFamily(dsd);
 
-            if (this._header != null && this._header.Action != null)
+            if (_header != null && _header.Action != null)
             {
-                this.ParseAction(this._header.Action);
+                ParseAction(_header.Action);
             }
             else if (header != null)
             {
-                this.ParseAction(header.Action);
+                ParseAction(header.Action);
             }
             else
             {
-                this.ParseAction(null);
+                ParseAction(null);
             }
 
-            this._headerWriter = new GesmesHeaderWriter(this._writer, dsd, this._header);
-            this._headerWriter.WriteHeader(this._isDeleteMessage);
-            this._segmentCount = this._headerWriter.SegmentCount;
-            this.StartDataSet();
+            _headerWriter = new GesmesHeaderWriter(_writer, dsd, _header);
+            _headerWriter.WriteHeader(_isDeleteMessage);
+            _segmentCount = _headerWriter.SegmentCount;
+            StartDataSet();
         }
 
         /// <summary>
@@ -358,10 +358,10 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
         /// </param>
         public void StartGroup(string groupId, params IAnnotation[] annotations)
         {
-            this.EndGroup();
-            if (this._siblingGroups.ContainsKey(groupId))
+            EndGroup();
+            if (_siblingGroups.ContainsKey(groupId))
             {
-                this._startedGroup = true;
+                _startedGroup = true;
             }
         }
 
@@ -374,13 +374,13 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
         /// </param>
         public void StartSeries(params IAnnotation[] annotations)
         {
-            this.StartDataSet();
-            this.EndGroup();
+            StartDataSet();
+            EndGroup();
 
             // check if there is an already open series element
-            this.EndSeries();
+            EndSeries();
 
-            this._startedSeries = true;
+            _startedSeries = true;
         }
 
         /// <summary>
@@ -402,35 +402,35 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
 
             string escapedValue = GesmesHelper.EdiEscape(valueRen);
             GesmesAttributeGroup targetGroup = null;
-            if (this._startedObservation)
+            if (_startedObservation)
             {
                 switch (attribute)
                 {
                     case EdiConstants.ObsStatus:
-                        this._gesmesArrayCell.Observation.ObservationStatus = escapedValue;
+                        _gesmesArrayCell.Observation.ObservationStatus = escapedValue;
                         break;
                     case EdiConstants.ObsConf:
-                        this._gesmesArrayCell.Observation.ObservationConf = escapedValue;
+                        _gesmesArrayCell.Observation.ObservationConf = escapedValue;
                         break;
                     case EdiConstants.ObsPreBreak:
-                        this._gesmesArrayCell.Observation.ObservationPreBreak = escapedValue;
+                        _gesmesArrayCell.Observation.ObservationPreBreak = escapedValue;
                         break;
                     default:
-                        targetGroup = this._observationStream.CurrentGroup;
+                        targetGroup = _observationStream.CurrentGroup;
                         break;
                 }
             }
-            else if (this._startedSeries)
+            else if (_startedSeries)
             {
-                targetGroup = this._seriesStream.CurrentGroup;
+                targetGroup = _seriesStream.CurrentGroup;
             }
-            else if (this._startedGroup)
+            else if (_startedGroup)
             {
-                targetGroup = this._groupStream.CurrentGroup;
+                targetGroup = _groupStream.CurrentGroup;
             }
-            else if (this._startedDataSet)
+            else if (_startedDataSet)
             {
-                targetGroup = this._dataSetStream.CurrentGroup;
+                targetGroup = _dataSetStream.CurrentGroup;
             }
 
             if (targetGroup != null)
@@ -461,9 +461,9 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
         /// </param>
         public void WriteGroupKeyValue(string key, string valueRen)
         {
-            if (this._startedGroup)
+            if (_startedGroup)
             {
-                this._groupStream.CurrentGroup.AddDimensionValue(key, valueRen);
+                _groupStream.CurrentGroup.AddDimensionValue(key, valueRen);
             }
         }
 
@@ -475,7 +475,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
         /// </param>
         public void WriteHeader(IHeader header)
         {
-            this._header = header;
+            _header = header;
         }
 
         public void WriteMeasureValue(string id, string value)
@@ -529,22 +529,22 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                     "observationConceptId");
             }
 
-            this.EndObservation();
+            EndObservation();
 
-            this._startedObservation = true;
-            if (string.IsNullOrEmpty(this._gesmesArrayCell.Frequency))
+            _startedObservation = true;
+            if (string.IsNullOrEmpty(_gesmesArrayCell.Frequency))
             {
                 throw new InvalidOperationException("Frequency value not set");
             }
 
-            if (this._periodicity == null)
+            if (_periodicity == null)
             {
-                TimeFormat timeFormatFromCodeId = TimeFormat.GetTimeFormatFromCodeId(this._gesmesArrayCell.Frequency);
-                this._periodicity = PeriodicityFactory.Create(timeFormatFromCodeId.EnumType);
+                TimeFormat timeFormatFromCodeId = TimeFormat.GetTimeFormatFromCodeId(_gesmesArrayCell.Frequency);
+                _periodicity = PeriodicityFactory.Create(timeFormatFromCodeId.EnumType);
             }
 
-            this._gesmesArrayCell.Observation.TimePeriod = GesmesHelper.GetPeriodValue(obsConceptValue);
-            this._gesmesArrayCell.Observation.ObservationValue = GesmesHelper.GetObsValue(obsValue, this._defaultObs);
+            _gesmesArrayCell.Observation.TimePeriod = GesmesHelper.GetPeriodValue(obsConceptValue);
+            _gesmesArrayCell.Observation.ObservationValue = GesmesHelper.GetObsValue(obsValue, _defaultObs);
         }
 
         /// <summary>
@@ -584,7 +584,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                 throw new ArgumentNullException("sdmxSwTimeFormat");
             }
 
-            this.WriteObservation(DateUtil.FormatDate(obsTime, sdmxSwTimeFormat.EnumType), obsValue, annotations);
+            WriteObservation(DateUtil.FormatDate(obsTime, sdmxSwTimeFormat.EnumType), obsValue, annotations);
         }
 
         /// <summary>
@@ -599,7 +599,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
         /// </param>
         public void WriteObservation(string obsConceptValue, string obsValue, params IAnnotation[] annotations)
         {
-            this.WriteObservation(DimensionObject.TimeDimensionFixedId, obsConceptValue, obsValue, annotations);
+            WriteObservation(DimensionObject.TimeDimensionFixedId, obsConceptValue, obsValue, annotations);
         }
 
         public void WriteObservation(string obsConceptValue, params IAnnotation[] annotations)
@@ -618,7 +618,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
         /// </param>
         public void WriteSeriesKeyValue(string key, string value)
         {
-            this._gesmesArrayCell.AddDimensionValue(key, GesmesHelper.EdiEscape(value));
+            _gesmesArrayCell.AddDimensionValue(key, GesmesHelper.EdiEscape(value));
         }
 
         /// <summary>
@@ -630,23 +630,23 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
         /// <filterpriority>2</filterpriority>
         protected virtual void Dispose(bool disposing)
         {
-            if (this._disposed)
+            if (_disposed)
             {
                 return;
             }
 
             if (disposing)
             {
-                this.EndObservation();
-                this.EndSeries();
-                this.EndGroup();
-                this.EndDataSet();
+                EndObservation();
+                EndSeries();
+                EndGroup();
+                EndDataSet();
 
-                if (this._tempFiles != null)
+                if (_tempFiles != null)
                 {
-                    for (int i = 0; i < this._tempFiles.Length; i++)
+                    for (int i = 0; i < _tempFiles.Length; i++)
                     {
-                        AttributeTempFile attributeTempFile = this._tempFiles[i];
+                        AttributeTempFile attributeTempFile = _tempFiles[i];
                         if (attributeTempFile != null)
                         {
                             attributeTempFile.Dispose();
@@ -654,17 +654,17 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                     }
                 }
 
-                this._writer.Flush();
+                _writer.Flush();
 
-                if (this._closeTextWriter)
+                if (_closeTextWriter)
                 {
-                    this._writer.Close();
+                    _writer.Close();
                 }
             }
 
-            this.RemoveTempDir();
+            RemoveTempDir();
 
-            this._disposed = true;
+            _disposed = true;
         }
 
         /// <summary>
@@ -672,13 +672,13 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
         /// </summary>
         private void BufferObservationAttributes()
         {
-            if (this._observationStream != null && this._observationStream.CurrentGroup.AttributeValues.Count > 0)
+            if (_observationStream != null && _observationStream.CurrentGroup.AttributeValues.Count > 0)
             {
-                this._gesmesArrayCell.DimensionValues.CopyTo(this._observationStream.CurrentGroup.DimensionValues, 0);
-                this._observationStream.CurrentGroup.AddTimeValue(
-                    this._gesmesArrayCell.Observation.TimePeriod, 
-                    this._gesmesArrayCell.TimeFormat);
-                this._observationStream.WriteCurrentGroup();
+                _gesmesArrayCell.DimensionValues.CopyTo(_observationStream.CurrentGroup.DimensionValues, 0);
+                _observationStream.CurrentGroup.AddTimeValue(
+                    _gesmesArrayCell.Observation.TimePeriod, 
+                    _gesmesArrayCell.TimeFormat);
+                _observationStream.WriteCurrentGroup();
             }
         }
 
@@ -687,10 +687,10 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
         /// </summary>
         private void BufferSeriesAttributes()
         {
-            if (this._seriesStream != null && this._seriesStream.CurrentGroup.AttributeValues.Count > 0)
+            if (_seriesStream != null && _seriesStream.CurrentGroup.AttributeValues.Count > 0)
             {
-                this._gesmesArrayCell.DimensionValues.CopyTo(this._seriesStream.CurrentGroup.DimensionValues, 0);
-                this._seriesStream.WriteCurrentGroup();
+                _gesmesArrayCell.DimensionValues.CopyTo(_seriesStream.CurrentGroup.DimensionValues, 0);
+                _seriesStream.WriteCurrentGroup();
             }
         }
 
@@ -711,7 +711,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
         {
             if ((levels & targetLevel) == targetLevel)
             {
-                return new AttributeTempFile(this._tempPath, this._map, targetLevel);
+                return new AttributeTempFile(_tempPath, _map, targetLevel);
             }
 
             return null;
@@ -722,21 +722,21 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
         /// </summary>
         private void EndDataSet()
         {
-            if (this._startedDataSet)
+            if (_startedDataSet)
             {
-                if (this._dataSetStream != null && this._dataSetStream.CurrentGroup.AttributeValues.Count > 0)
+                if (_dataSetStream != null && _dataSetStream.CurrentGroup.AttributeValues.Count > 0)
                 {
-                    this._dataSetStream.WriteCurrentGroup();
+                    _dataSetStream.WriteCurrentGroup();
                 }
 
-                this.WriteAttributes();
+                WriteAttributes();
 
-                if (this._headerWriter != null)
+                if (_headerWriter != null)
                 {
-                    this._headerWriter.WriteGesmesFooter(this._segmentCount);
+                    _headerWriter.WriteGesmesFooter(_segmentCount);
                 }
 
-                this._startedDataSet = false;
+                _startedDataSet = false;
             }
         }
 
@@ -745,11 +745,11 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
         /// </summary>
         private void EndGroup()
         {
-            if (this._startedGroup && this._groupStream.CurrentGroup.AttributeValues.Count > 0)
+            if (_startedGroup && _groupStream.CurrentGroup.AttributeValues.Count > 0)
             {
-                this._startedGroup = false;
-                this._totalGroupsWritten++;
-                this._groupStream.WriteCurrentGroup();
+                _startedGroup = false;
+                _totalGroupsWritten++;
+                _groupStream.WriteCurrentGroup();
             }
         }
 
@@ -758,34 +758,34 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
         /// </summary>
         private void EndObservation()
         {
-            if (this._startedObservation)
+            if (_startedObservation)
             {
-                this._startedObservation = false;
-                if (string.IsNullOrEmpty(this._gesmesArrayCell.TimeFormat))
+                _startedObservation = false;
+                if (string.IsNullOrEmpty(_gesmesArrayCell.TimeFormat))
                 {
-                    this._gesmesArrayCell.TimeFormat =
-                        GesmesHelper.GetTimeFormatCode(this._periodicity.Gesmes.DateFormat);
+                    _gesmesArrayCell.TimeFormat =
+                        GesmesHelper.GetTimeFormatCode(_periodicity.Gesmes.DateFormat);
                 }
 
-                this.BufferObservationAttributes();
-                if (this._useTimeRange)
+                BufferObservationAttributes();
+                if (_useTimeRange)
                 {
-                    if (string.IsNullOrEmpty(this._gesmesArrayCell.TimeFormatRange))
+                    if (string.IsNullOrEmpty(_gesmesArrayCell.TimeFormatRange))
                     {
-                        this._gesmesArrayCell.TimeFormatRange =
-                            GesmesHelper.GetTimeFormatCode(this._periodicity.Gesmes.RangeTimeFormat);
+                        _gesmesArrayCell.TimeFormatRange =
+                            GesmesHelper.GetTimeFormatCode(_periodicity.Gesmes.RangeTimeFormat);
                     }
 
-                    this._gesmesArrayCell.PushObservation();
+                    _gesmesArrayCell.PushObservation();
                 }
                 else
                 {
-                    this._gesmesArrayCell.StreamToGesmes(this._writer);
-                    this._gesmesArrayCell.ClearObservation();
-                    this._segmentCount++;
+                    _gesmesArrayCell.StreamToGesmes(_writer);
+                    _gesmesArrayCell.ClearObservation();
+                    _segmentCount++;
                 }
 
-                this._totalObservationsWritten++;
+                _totalObservationsWritten++;
             }
         }
 
@@ -794,24 +794,24 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
         /// </summary>
         private void EndSeries()
         {
-            if (this._startedSeries)
+            if (_startedSeries)
             {
-                this.EndObservation();
+                EndObservation();
 
                 // in which case close it
-                this._startedSeries = false;
+                _startedSeries = false;
 
-                if (this._useTimeRange)
+                if (_useTimeRange)
                 {
-                    this._gesmesArrayCell.StreamToGesmesTimeRange(this._writer, this._periodicity.Gesmes);
-                    this._segmentCount++;
+                    _gesmesArrayCell.StreamToGesmesTimeRange(_writer, _periodicity.Gesmes);
+                    _segmentCount++;
                 }
 
-                this._periodicity = null;
-                this.BufferSeriesAttributes();
+                _periodicity = null;
+                BufferSeriesAttributes();
 
-                this._gesmesArrayCell.Clear();
-                this._totalSeriesWritten++;
+                _gesmesArrayCell.Clear();
+                _totalSeriesWritten++;
             }
         }
 
@@ -831,7 +831,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                 if (groupBean.DimensionRefs.Count == (keyFamily.DimensionList.Dimensions.Count - 1)
                     && !groupBean.DimensionRefs.Contains(frequencyDimension.Id))
                 {
-                    this._siblingGroups.Add(groupBean.Id, null);
+                    _siblingGroups.Add(groupBean.Id, null);
                 }
             }
         }
@@ -872,7 +872,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                     case AttributeAttachmentLevel.Group:
                         if (attributeBean.AttachmentGroup != null)
                         {
-                            if (this._siblingGroups.ContainsKey(attributeBean.AttachmentGroup))
+                            if (_siblingGroups.ContainsKey(attributeBean.AttachmentGroup))
                             {
                                 levels |= RelStatus.Sibling;
                             }
@@ -886,7 +886,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
 
                 if (attributeBean.HasCodedRepresentation())
                 {
-                    this._codedAttributes.Add(attributeBean.Id, null);
+                    _codedAttributes.Add(attributeBean.Id, null);
                 }
             }
 
@@ -901,7 +901,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
         /// </param>
         private void ParseAction(BaseConstantType<DatasetActionEnumType> action)
         {
-            this._isDeleteMessage = action != null && action.EnumType == DatasetActionEnumType.Delete;
+            _isDeleteMessage = action != null && action.EnumType == DatasetActionEnumType.Delete;
         }
 
         /// <summary>
@@ -909,11 +909,11 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
         /// </summary>
         private void RemoveTempDir()
         {
-            if (this._tempPath != null)
+            if (_tempPath != null)
             {
-                if (Directory.Exists(this._tempPath))
+                if (Directory.Exists(_tempPath))
                 {
-                    Directory.Delete(this._tempPath, true);
+                    Directory.Delete(_tempPath, true);
                 }
             }
         }
@@ -926,29 +926,29 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
         {
             WriterHelper.ValidateErrors(Validator.ValidateForCompact(keyFamily));
 
-            this._map = new GesmesKeyMap(keyFamily);
-            this._gesmesArrayCell = new GesmesArrayCell(this._map);
+            _map = new GesmesKeyMap(keyFamily);
+            _gesmesArrayCell = new GesmesArrayCell(_map);
             IDimension frequencyDimension = keyFamily.FrequencyDimension;
 
-            this.FindSiblingGroup(keyFamily, frequencyDimension);
-            RelStatus levels = this.GetLevels(keyFamily);
+            FindSiblingGroup(keyFamily, frequencyDimension);
+            RelStatus levels = GetLevels(keyFamily);
 
             if (levels != RelStatus.None)
             {
-                this._tempPath = GesmesHelper.TempPath;
-                Directory.CreateDirectory(this._tempPath);
-                this._seriesStream = this.CreateTempStream(levels, RelStatus.Series);
+                _tempPath = GesmesHelper.TempPath;
+                Directory.CreateDirectory(_tempPath);
+                _seriesStream = CreateTempStream(levels, RelStatus.Series);
 
-                this._groupStream = this.CreateTempStream(levels, RelStatus.Sibling);
+                _groupStream = CreateTempStream(levels, RelStatus.Sibling);
 
-                this._observationStream = this.CreateTempStream(levels, RelStatus.Observation);
+                _observationStream = CreateTempStream(levels, RelStatus.Observation);
 
-                this._dataSetStream = this.CreateTempStream(levels, RelStatus.DataSet);
+                _dataSetStream = CreateTempStream(levels, RelStatus.DataSet);
             }
 
-            this._tempFiles = new[]
+            _tempFiles = new[]
                                   {
-                                      this._dataSetStream, this._groupStream, this._seriesStream, this._observationStream
+                                      _dataSetStream, _groupStream, _seriesStream, _observationStream
                                   };
         }
 
@@ -957,14 +957,14 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
         /// </summary>
         private void StartDataSet()
         {
-            if (this._startedDataSet)
+            if (_startedDataSet)
             {
                 return;
             }
 
-            this._defaultObs = this._isDeleteMessage ? EdiConstants.MissingVal : null;
+            _defaultObs = _isDeleteMessage ? EdiConstants.MissingVal : null;
 
-            this._startedDataSet = true;
+            _startedDataSet = true;
         }
 
         /// <summary>
@@ -973,19 +973,19 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
         private void WriteAttributes()
         {
             bool wroteFns = false;
-            for (int i = 0; i < this._tempFiles.Length; i++)
+            for (int i = 0; i < _tempFiles.Length; i++)
             {
-                AttributeTempFile attributeTempFile = this._tempFiles[i];
+                AttributeTempFile attributeTempFile = _tempFiles[i];
                 if (attributeTempFile != null && attributeTempFile.TotalAttributeWritten > 0)
                 {
                     if (!wroteFns)
                     {
                         wroteFns = true;
-                        this._writer.WriteLine(EdiConstants.FnsAttributes);
-                        this._segmentCount++;
+                        _writer.WriteLine(EdiConstants.FnsAttributes);
+                        _segmentCount++;
                     }
 
-                    this._segmentCount += attributeTempFile.StreamToGesmes(this._writer, this._codedAttributes);
+                    _segmentCount += attributeTempFile.StreamToGesmes(_writer, _codedAttributes);
                 }
             }
         }

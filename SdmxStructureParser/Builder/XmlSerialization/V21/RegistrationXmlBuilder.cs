@@ -81,7 +81,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             (returnType.ProvisionAgreement = new ProvisionAgreementReferenceType()).SetTypedRef(
                 provisionAgreementRefType);
 
-            this.SetReference(provisionAgreementRefType, buildFrom.ProvisionAgreementRef);
+            SetReference(provisionAgreementRefType, buildFrom.ProvisionAgreementRef);
             if (buildFrom.DataSource != null)
             {
                 var dataSourceType = new DataSourceType();

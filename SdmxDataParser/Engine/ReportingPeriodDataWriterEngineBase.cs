@@ -75,14 +75,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <param name="decoratedEngine">The decorated engine.</param>
         protected ReportingPeriodDataWriterEngineBase(IDataWriterEngine decoratedEngine)
         {
-            this.DecoratedEngine = decoratedEngine;
-            this.ReportingPeriodConverter = new ReportingTimePeriod();
+            DecoratedEngine = decoratedEngine;
+            ReportingPeriodConverter = new ReportingTimePeriod();
         }
 
         /// <inheritdoc />
         public void Close(params IFooterMessage[] footer)
         {
-            this.DecoratedEngine.Close(footer);
+            DecoratedEngine.Close(footer);
         }
 
         /// <inheritdoc />
@@ -91,7 +91,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         public void Dispose()
         {
-            this.DecoratedEngine.Dispose();
+            DecoratedEngine.Dispose();
         }
 
         /// <inheritdoc />
@@ -99,29 +99,29 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             IDataflowObject dataflow, IDataStructureObject dsd, IDatasetHeader header,
             params IAnnotation[] annotations)
         {
-            this.DecoratedEngine.StartDataset(dataflow, dsd, header, annotations);
+            DecoratedEngine.StartDataset(dataflow, dsd, header, annotations);
 
             if (header != null && header.DataStructureReference != null)
             {
-                this._dimensionAtObservation = header.DataStructureReference.DimensionAtObservation;
+                _dimensionAtObservation = header.DataStructureReference.DimensionAtObservation;
             }
 
-            if (!ObjectUtil.ValidString(this._dimensionAtObservation))
+            if (!ObjectUtil.ValidString(_dimensionAtObservation))
             {
-                this._dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
+                _dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
             }
         }
 
         /// <inheritdoc />
         public void StartGroup(string groupId, params IAnnotation[] annotations)
         {
-            this.DecoratedEngine.StartGroup(groupId, annotations);
+            DecoratedEngine.StartGroup(groupId, annotations);
         }
 
         /// <inheritdoc />
         public void StartSeries(params IAnnotation[] annotations)
         {
-            this.DecoratedEngine.StartSeries();
+            DecoratedEngine.StartSeries();
         }
 
         /// <inheritdoc />
@@ -129,9 +129,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             if (id == AttributeObject.Repyearstart)
             {
-                this.ReportingStartYearDate = valueRen;
+                ReportingStartYearDate = valueRen;
             }
-            this.DecoratedEngine.WriteAttributeValue(id, valueRen);
+            DecoratedEngine.WriteAttributeValue(id, valueRen);
         }
 
         public void WriteComplexAttributeValue(IKeyValue keyValue)
@@ -147,13 +147,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <inheritdoc />
         public void WriteGroupKeyValue(string id, string valueRen)
         {
-            this.DecoratedEngine.WriteGroupKeyValue(id, valueRen);
+            DecoratedEngine.WriteGroupKeyValue(id, valueRen);
         }
 
         /// <inheritdoc />
         public void WriteHeader(IHeader header)
         {
-            this.DecoratedEngine.WriteHeader(header);
+            DecoratedEngine.WriteHeader(header);
         }
 
         public void WriteMeasureValue(string id, string value)
@@ -164,21 +164,21 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <inheritdoc />
         public void WriteObservation(string obsConceptValue, string obsValue, params IAnnotation[] annotations)
         {
-            this.WriteObservation(this._dimensionAtObservation, obsConceptValue, obsValue, annotations);
+            WriteObservation(_dimensionAtObservation, obsConceptValue, obsValue, annotations);
         }
 
         /// <inheritdoc />
         public virtual void WriteObservation(
             string observationConceptId, string obsConceptValue, string obsValue, params IAnnotation[] annotations)
         {
-            this.DecoratedEngine.WriteObservation(observationConceptId, obsConceptValue, obsValue, annotations);
+            DecoratedEngine.WriteObservation(observationConceptId, obsConceptValue, obsValue, annotations);
         }
 
         /// <inheritdoc />
         public void WriteObservation(
             DateTime obsTime, string obsValue, TimeFormat sdmxSwTimeFormat, params IAnnotation[] annotations)
         {
-            this.WriteObservation(DateUtil.FormatDate(obsTime, sdmxSwTimeFormat), obsValue, annotations);
+            WriteObservation(DateUtil.FormatDate(obsTime, sdmxSwTimeFormat), obsValue, annotations);
         }
 
         public void WriteObservation(string obsConceptValue, params IAnnotation[] annotations)
@@ -189,7 +189,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <inheritdoc />
         public virtual void WriteSeriesKeyValue(string id, string value)
         {
-            this.DecoratedEngine.WriteSeriesKeyValue(id, value);
+            DecoratedEngine.WriteSeriesKeyValue(id, value);
         }
     }
 }

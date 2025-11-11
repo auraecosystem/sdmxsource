@@ -53,63 +53,63 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Refmetadata
             //NOTE SDMXSOURCE_SDMXCORE CHANGE: no completeStub parameter in sdmxsource interface
             : base(sdmxObject, actualLocation, isServiceUrl)
         {                 
-            this.targets = ImmutableList<IStructureReference>.Empty;         
-            this.attributes = ImmutableList<IReportedMetadataAttributeObject>.Empty;
+            targets = ImmutableList<IStructureReference>.Empty;         
+            attributes = ImmutableList<IReportedMetadataAttributeObject>.Empty;
         }
 
         public ReportedMetadataSetCore(IReportedMetadataSetMutableObject sdmxObject) : base(sdmxObject)
         {
             if (sdmxObject.Structure != null)
             {
-                this.reportedAgainst = new CrossReferenceImpl(this, sdmxObject.Structure);
+                reportedAgainst = new CrossReferenceImpl(this, sdmxObject.Structure);
             }
             if (sdmxObject.Targets != null)
             {
-                this.targets = new List<IStructureReference>(sdmxObject.Targets.Count);
+                targets = new List<IStructureReference>(sdmxObject.Targets.Count);
                 foreach (IStructureReference target in sdmxObject.Targets)
                 {
                     if (target != null)
                     {
-                        this.targets.Add(target.CreateCopy());
+                        targets.Add(target.CreateCopy());
                     }
                 }
             }
             if (sdmxObject.Attributes != null)
             {
-                this.attributes = new List<IReportedMetadataAttributeObject>(sdmxObject.Attributes.Count);
+                attributes = new List<IReportedMetadataAttributeObject>(sdmxObject.Attributes.Count);
                 foreach (IReportedMetadataAttributeMutableObject mAttr in sdmxObject.Attributes)
                 {
                     if (mAttr != null)
                     {
-                        this.attributes.Add(new ReportedMetadataAttributeCore(mAttr, this));
+                        attributes.Add(new ReportedMetadataAttributeCore(mAttr, this));
                     }
                 }
             }
             Validate();
         }
 
-        public ICrossReference Structure => this.reportedAgainst;
+        public ICrossReference Structure => reportedAgainst;
 
-        public IList<IStructureReference> Targets => this.targets;
+        public IList<IStructureReference> Targets => targets;
 
-        public IList<IReportedMetadataAttributeObject> Attributes => this.attributes;
+        public IList<IReportedMetadataAttributeObject> Attributes => attributes;
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////VALIDATION							 //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         private void Validate()
         {
-            if (this.reportedAgainst == null)
+            if (reportedAgainst == null)
             {
                 throw new SdmxSemmanticException("Metadata ISet must be reported against a metadata provision or metadata flow");
             }
             //NOTE SDMXSOURCE_SDMXCORE CHANGE
-            if (this.reportedAgainst.TargetReference != SdmxStructureEnumType.MetadataProvisionAgreement &&
-                    this.reportedAgainst.TargetReference != SdmxStructureEnumType.MetadataFlow)
+            if (reportedAgainst.TargetReference != SdmxStructureEnumType.MetadataProvisionAgreement &&
+                    reportedAgainst.TargetReference != SdmxStructureEnumType.MetadataFlow)
             {
                 throw new SdmxSemmanticException("Metadata ISet must be reported against a metadata provision or metadata flow");
             }
-            if (!ObjectUtil.ValidCollection(this.targets))
+            if (!ObjectUtil.ValidCollection(targets))
             {
                 throw new SdmxSemmanticException("Metadata ISet must have at least 1 target");
             }
@@ -118,8 +118,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Refmetadata
                 throw new SdmxSemmanticException("Metadata ISet must have at least 1 reported attribute");
             }
 
-            this.targets = new ReadOnlyCollection<IStructureReference>(this.targets);
-            this.attributes = new ReadOnlyCollection<IReportedMetadataAttributeObject>(this.attributes); 
+            targets = new ReadOnlyCollection<IStructureReference>(targets);
+            attributes = new ReadOnlyCollection<IReportedMetadataAttributeObject>(attributes); 
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -131,19 +131,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Refmetadata
             {
                 return false;
             }
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 IReportedMetadataSetObject that = (IReportedMetadataSetObject)sdmxObject;
                 bool returnVal = true;
-                if (!base.Equivalent(this.Attributes, that.Attributes, includeFinalProperties, "", diff))
+                if (!base.Equivalent(Attributes, that.Attributes, includeFinalProperties, "", diff))
                 {
                     returnVal = false;
                 }
-                if (!base.Equivalent(this.Structure, that.Structure, diff))
+                if (!base.Equivalent(Structure, that.Structure, diff))
                 {
                     returnVal = false;
                 }
-                if (!EquivalentCollection(this, this.targets, that.Targets, "Target", diff))
+                if (!EquivalentCollection(this, targets, that.Targets, "Target", diff))
                 {
                     returnVal = false;
                 }
@@ -165,7 +165,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Refmetadata
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            base.AddToCompositeSet(this.attributes, composites);
+            base.AddToCompositeSet(attributes, composites);
             return composites;
         }
 

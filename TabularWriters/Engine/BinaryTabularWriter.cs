@@ -87,8 +87,8 @@ namespace Estat.Sri.TabularWriters.Engine
                 throw new ArgumentNullException("index");
             }
 
-            this._dataFile = dataFile;
-            this._index = index;
+            _dataFile = dataFile;
+            _index = index;
         }
 
         /// <summary>
@@ -98,7 +98,7 @@ namespace Estat.Sri.TabularWriters.Engine
         {
             get
             {
-                return this._totalRecordsWritten;
+                return _totalRecordsWritten;
             }
         }
 
@@ -107,12 +107,12 @@ namespace Estat.Sri.TabularWriters.Engine
         /// </summary>
         public void Close()
         {
-            if (!this._closed)
+            if (!_closed)
             {
-                this._closed = true;
-                this._dataFile.Flush();
-                this._index.Add(this._dataFile.BaseStream.Position);
-                this._dataFile.Close();
+                _closed = true;
+                _dataFile.Flush();
+                _index.Add(_dataFile.BaseStream.Position);
+                _dataFile.Close();
             }
         }
 
@@ -122,7 +122,7 @@ namespace Estat.Sri.TabularWriters.Engine
         /// <filterpriority>2</filterpriority>
         public void Dispose()
         {
-            this.Dispose(true);
+            Dispose(true);
             GC.SuppressFinalize(this);
         }
 
@@ -131,12 +131,12 @@ namespace Estat.Sri.TabularWriters.Engine
         /// </summary>
         public void StartColumns()
         {
-            if (this._closed)
+            if (_closed)
             {
                 throw new InvalidOperationException("Writer was closed");
             }
 
-            if (this._dataStarted)
+            if (_dataStarted)
             {
                 throw new InvalidOperationException("StartRecord was called");
             }
@@ -147,18 +147,18 @@ namespace Estat.Sri.TabularWriters.Engine
         /// </summary>
         public void StartRecord()
         {
-            if (this._closed)
+            if (_closed)
             {
                 throw new InvalidOperationException("Writer was closed");
             }
 
-            if (this._totalRecordsWritten % 1024 == 0)
+            if (_totalRecordsWritten % 1024 == 0)
             {
-                this._index.Add(this._dataFile.BaseStream.Position);
-                this._dataStarted = true;
+                _index.Add(_dataFile.BaseStream.Position);
+                _dataStarted = true;
             }
 
-            this._totalRecordsWritten++;
+            _totalRecordsWritten++;
         }
 
         /// <summary>
@@ -174,7 +174,7 @@ namespace Estat.Sri.TabularWriters.Engine
         /// </remarks>
         public void WriteCellAttributeValue(string value)
         {
-            this.WriteCell(value);
+            WriteCell(value);
         }
 
         /// <summary>
@@ -190,7 +190,7 @@ namespace Estat.Sri.TabularWriters.Engine
         /// </remarks>
         public void WriteCellKeyValue(string value)
         {
-            this.WriteCell(value);
+            WriteCell(value);
         }
 
         /// <summary>
@@ -206,7 +206,7 @@ namespace Estat.Sri.TabularWriters.Engine
         /// </remarks>
         public void WriteCellMeasureValue(string value)
         {
-            this.WriteCell(value);
+            WriteCell(value);
         }
 
         /// <summary>
@@ -222,7 +222,7 @@ namespace Estat.Sri.TabularWriters.Engine
         /// </remarks>
         public void WriteColumnAttribute(string attribute)
         {
-            this.WriteColumn(attribute);
+            WriteColumn(attribute);
         }
 
         /// <summary>
@@ -238,7 +238,7 @@ namespace Estat.Sri.TabularWriters.Engine
         /// </remarks>
         public void WriteColumnKey(string key)
         {
-            this.WriteColumn(key);
+            WriteColumn(key);
         }
 
         /// <summary>
@@ -254,7 +254,7 @@ namespace Estat.Sri.TabularWriters.Engine
         /// </remarks>
         public void WriteColumnMeasure(string measure)
         {
-            this.WriteColumn(measure);
+            WriteColumn(measure);
         }
 
         /// <summary>
@@ -268,7 +268,7 @@ namespace Estat.Sri.TabularWriters.Engine
         {
             if (disposing)
             {
-                this.Close();
+                Close();
             }
         }
 
@@ -285,7 +285,7 @@ namespace Estat.Sri.TabularWriters.Engine
         /// </remarks>
         private void WriteCell(string value)
         {
-            this._dataFile.Write(value);
+            _dataFile.Write(value);
         }
 
         /// <summary>
@@ -301,8 +301,8 @@ namespace Estat.Sri.TabularWriters.Engine
         /// </remarks>
         private void WriteColumn(string key)
         {
-            this._columns.Add(key);
-            this._dataFile.Write(key);
+            _columns.Add(key);
+            _dataFile.Write(key);
         }
     }
 }

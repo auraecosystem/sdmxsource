@@ -87,8 +87,8 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         protected StructureWriterBaseV2([ValidatedNotNull]XmlWriter writer, SdmxNamespaces namespaces)
             : base(writer, _versionTwo, namespaces)
         {
-            this._defaultNs = this.Namespaces.Structure;
-            this._rootNamespace = this.Namespaces.Message;
+            _defaultNs = Namespaces.Structure;
+            _rootNamespace = Namespaces.Message;
         }
 
         #endregion
@@ -118,7 +118,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         {
             get
             {
-                return this._rootNamespace;
+                return _rootNamespace;
             }
         }
 
@@ -129,7 +129,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         {
             get
             {
-                return this._defaultNs;
+                return _defaultNs;
             }
         }
 
@@ -142,7 +142,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </summary>
         public void Dispose()
         {
-            this.Dispose(true);
+            Dispose(true);
         }
 
         /// <summary>
@@ -153,7 +153,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </param>
         internal void SetTopElementsNS(NamespacePrefixPair namespaceUri)
         {
-            this._rootNamespace = namespaceUri;
+            _rootNamespace = namespaceUri;
         }
 
         /// <summary>
@@ -184,9 +184,9 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 throw new ArgumentNullException("artefact");
             }
 
-            this.WriteAttributeString(AttributeNameTable.id, artefact.Id);
-            this.TryWriteAttribute(AttributeNameTable.uri, artefact.Uri);
-            this.TryWriteAttribute(AttributeNameTable.urn, artefact.Urn);
+            WriteAttributeString(AttributeNameTable.id, artefact.Id);
+            TryWriteAttribute(AttributeNameTable.uri, artefact.Uri);
+            TryWriteAttribute(AttributeNameTable.urn, artefact.Urn);
         }
 
         /// <summary>
@@ -205,12 +205,12 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 
             foreach (ITextTypeWrapperMutableObject textTypeBean in artefact.Names)
             {
-                this.WriteTextType(this._defaultNs, textTypeBean, ElementNameTable.Name);
+                WriteTextType(_defaultNs, textTypeBean, ElementNameTable.Name);
             }
 
             foreach (ITextTypeWrapperMutableObject textTypeBean in artefact.Descriptions)
             {
-                this.WriteTextType(this._defaultNs, textTypeBean, ElementNameTable.Description);
+                WriteTextType(_defaultNs, textTypeBean, ElementNameTable.Description);
             }
         }
 
@@ -226,14 +226,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         protected void WriteItem(ElementNameTable element, IItemMutableObject item)
         {
             // ReSharper restore SuggestBaseTypeForParameter
-            this.WriteStartElement(this.DefaultPrefix, element);
-            this.WriteIdentifiableArtefactAttributes(item);
+            WriteStartElement(DefaultPrefix, element);
+            WriteIdentifiableArtefactAttributes(item);
 
             //// TODO NOTE not supported by common api 
             ////TryWriteAttribute(AttributeNameTable.version, item.Version);
             ////TryWriteAttribute(AttributeNameTable.validFrom, item.ValidFrom);
             ////TryWriteAttribute(AttributeNameTable.validTo, item.ValidTo);
-            this.WriteIdentifiableArtefactContent(item);
+            WriteIdentifiableArtefactContent(item);
         }
 
         /// <summary>
@@ -247,9 +247,9 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </param>
         protected void WriteMaintainableArtefact(ElementNameTable element, IMaintainableMutableObject artefact)
         {
-            this.WriteStartElement(this.DefaultPrefix, element);
-            this.WriteMaintainableArtefactAttributes(artefact);
-            this.WriteIdentifiableArtefactContent(artefact);
+            WriteStartElement(DefaultPrefix, element);
+            WriteMaintainableArtefactAttributes(artefact);
+            WriteIdentifiableArtefactContent(artefact);
         }
 
         /// <summary>
@@ -260,7 +260,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </param>
         protected void WriteTextFormat(ITextFormatMutableObject textFormat)
         {
-            this.WriteTextFormat(ElementNameTable.TextFormat, textFormat);
+            WriteTextFormat(ElementNameTable.TextFormat, textFormat);
         }
 
         /// <summary>
@@ -280,42 +280,42 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 throw new ArgumentNullException("textFormat");
             }
 
-            this.WriteStartElement(this.DefaultPrefix, element);
+            WriteStartElement(DefaultPrefix, element);
             if (textFormat.TextType != null)
             {
-                this.TryWriteAttribute(AttributeNameTable.textType, textFormat.TextType.EnumType.ToString());
+                TryWriteAttribute(AttributeNameTable.textType, textFormat.TextType.EnumType.ToString());
             }
 
             if (textFormat.Decimals > -1)
             {
-                this.TryWriteAttribute(AttributeNameTable.decimals, textFormat.Decimals);
+                TryWriteAttribute(AttributeNameTable.decimals, textFormat.Decimals);
             }
 
             if (textFormat.StartValue < textFormat.EndValue)
             {
-                this.TryWriteAttribute(AttributeNameTable.startValue, textFormat.StartValue);
-                this.TryWriteAttribute(AttributeNameTable.endValue, textFormat.EndValue);
+                TryWriteAttribute(AttributeNameTable.startValue, textFormat.StartValue);
+                TryWriteAttribute(AttributeNameTable.endValue, textFormat.EndValue);
             }
 
             if (textFormat.Interval > -1)
             {
-                this.TryWriteAttribute(AttributeNameTable.interval, textFormat.Interval);
+                TryWriteAttribute(AttributeNameTable.interval, textFormat.Interval);
             }
 
-            this.TryWriteAttribute(AttributeNameTable.isSequence, textFormat.Sequence);
+            TryWriteAttribute(AttributeNameTable.isSequence, textFormat.Sequence);
 
             if (textFormat.MaxLength > -1)
             {
-                this.TryWriteAttribute(AttributeNameTable.maxLength, textFormat.MaxLength);
+                TryWriteAttribute(AttributeNameTable.maxLength, textFormat.MaxLength);
             }
 
             if (textFormat.MinLength > -1)
             {
-                this.TryWriteAttribute(AttributeNameTable.minLength, textFormat.MinLength);
+                TryWriteAttribute(AttributeNameTable.minLength, textFormat.MinLength);
             }
 
-            this.TryWriteAttribute(AttributeNameTable.pattern, textFormat.Pattern);
-            this.WriteEndElement();
+            TryWriteAttribute(AttributeNameTable.pattern, textFormat.Pattern);
+            WriteEndElement();
         }
 
         /// <summary>
@@ -334,13 +334,13 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </param>
         private void WriteMaintainableArtefactAttributes(IMaintainableMutableObject artefact)
         {
-            this.WriteIdentifiableArtefactAttributes(artefact);
-            this.TryWriteAttribute(AttributeNameTable.version, artefact.Version);
-            this.TryWriteAttribute(AttributeNameTable.validFrom, artefact.StartDate);
-            this.TryWriteAttribute(AttributeNameTable.validTo, artefact.EndDate);
-            this.TryWriteAttribute(AttributeNameTable.agencyID, artefact.AgencyId);
-            this.TryWriteAttribute(AttributeNameTable.isFinal, artefact.FinalStructure);
-            this.TryWriteAttribute(AttributeNameTable.isExternalReference, artefact.ExternalReference);
+            WriteIdentifiableArtefactAttributes(artefact);
+            TryWriteAttribute(AttributeNameTable.version, artefact.Version);
+            TryWriteAttribute(AttributeNameTable.validFrom, artefact.StartDate);
+            TryWriteAttribute(AttributeNameTable.validTo, artefact.EndDate);
+            TryWriteAttribute(AttributeNameTable.agencyID, artefact.AgencyId);
+            TryWriteAttribute(AttributeNameTable.isFinal, artefact.FinalStructure);
+            TryWriteAttribute(AttributeNameTable.isExternalReference, artefact.ExternalReference);
         }
 
         #endregion

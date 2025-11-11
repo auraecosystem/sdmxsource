@@ -60,9 +60,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
         public ReportingCategoryMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ReportingCategory))
         {
-            this._structuralMetadata = new List<IStructureReference>();
-            this._provisioningMetadata = new List<IStructureReference>();
-            this._reportingCategories = new List<IReportingCategoryMutableObject>();
+            _structuralMetadata = new List<IStructureReference>();
+            _provisioningMetadata = new List<IStructureReference>();
+            _reportingCategories = new List<IReportingCategoryMutableObject>();
         }
 
         /// <summary>
@@ -75,15 +75,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
         public ReportingCategoryMutableCore(IReportingCategoryObject objTarget)
             : base(objTarget)
         {
-            this._structuralMetadata = new List<IStructureReference>();
-            this._provisioningMetadata = new List<IStructureReference>();
-            this._reportingCategories = new List<IReportingCategoryMutableObject>();
+            _structuralMetadata = new List<IStructureReference>();
+            _provisioningMetadata = new List<IStructureReference>();
+            _reportingCategories = new List<IReportingCategoryMutableObject>();
 
             if (objTarget.StructuralMetadata != null)
             {
                 foreach (ICrossReference crossReference in objTarget.StructuralMetadata)
                 {
-                    this._structuralMetadata.Add(crossReference.CreateMutableInstance());
+                    _structuralMetadata.Add(crossReference.CreateMutableInstance());
                 }
             }
 
@@ -91,7 +91,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
             {
                 foreach (ICrossReference p in objTarget.ProvisioningMetadata)
                 {
-                    this._provisioningMetadata.Add(p.CreateMutableInstance());
+                    _provisioningMetadata.Add(p.CreateMutableInstance());
                 }
             }
 
@@ -99,7 +99,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
             {
                 foreach (IReportingCategoryObject reportingCategoryObject in objTarget.Items)
                 {
-                    this._reportingCategories.Add(new ReportingCategoryMutableCore(reportingCategoryObject));
+                    _reportingCategories.Add(new ReportingCategoryMutableCore(reportingCategoryObject));
                 }
             }
         }
@@ -111,7 +111,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
         {
             get
             {
-                return this._reportingCategories;
+                return _reportingCategories;
             }
         }
 
@@ -122,7 +122,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
         {
             get
             {
-                return this._provisioningMetadata;
+                return _provisioningMetadata;
             }
         }
 
@@ -133,7 +133,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
         {
             get
             {
-                return this._structuralMetadata;
+                return _structuralMetadata;
             }
         }
 
@@ -145,7 +145,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
         /// </param>
         public void AddItem(IReportingCategoryMutableObject item)
         {
-            this._reportingCategories.Add(item);
+            _reportingCategories.Add(item);
         }
     }
 }

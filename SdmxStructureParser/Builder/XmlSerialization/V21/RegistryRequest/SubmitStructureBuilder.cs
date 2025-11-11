@@ -87,7 +87,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Regis
 
             var structures = new Structures();
             structureRequestType.Structures = structures;
-            this._structureXmlBuilder.PopulateStructureType(buildFrom, structures.Content);
+            _structureXmlBuilder.PopulateStructureType(buildFrom, structures.Content);
 
             return rid;
         }

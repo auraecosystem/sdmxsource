@@ -43,7 +43,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         /// </param>
         public virtual void Assemble(GroupType assembleInto, IGroup assembleFrom)
         {
-            this.AssembleIdentifiable(assembleInto, assembleFrom);
+            AssembleIdentifiable(assembleInto, assembleFrom);
             if (assembleFrom.DimensionRefs != null)
             {
                 /* foreach */
@@ -66,7 +66,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                 assembleInto.AttachmentConstraint = attachmentConstraintReferenceType;
                 var attachmentConstraintRefType = new AttachmentConstraintRefType();
                 attachmentConstraintReferenceType.SetTypedRef(attachmentConstraintRefType);
-                this.SetReference(attachmentConstraintRefType, assembleFrom.AttachmentConstraintRef);
+                SetReference(attachmentConstraintRefType, assembleFrom.AttachmentConstraintRef);
             }
         }
     }

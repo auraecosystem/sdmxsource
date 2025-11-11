@@ -148,7 +148,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private OrderedOperator(OrderedOperatorEnumType enumType, string ordOperator)
             : base(enumType)
         {
-            this._ordOperator = ordOperator;
+            _ordOperator = ordOperator;
         }
 
         /// <summary>
@@ -169,7 +169,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._ordOperator;
+                return _ordOperator;
             }
         }
 
@@ -241,7 +241,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// </returns>
         public override string ToString()
         {
-            return this._ordOperator;
+            return _ordOperator;
         }
     }
 }

@@ -57,7 +57,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
             IReportingTaxonomyMutableObject reportingTaxonomy = maintainable.MutableInstance;
             reportingTaxonomy.Version = newVersionNumber;
 
-            this.UpdateReportingCategories(reportingTaxonomy.Items, updateReferences);
+            UpdateReportingCategories(reportingTaxonomy.Items, updateReferences);
 
             return reportingTaxonomy.ImmutableInstance;
         }
@@ -109,7 +109,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
             {
                 foreach (IReportingCategoryMutableObject reportingCategory in reportingCategories)
                 {
-                    this.UpdateReportingCategories(reportingCategory.Items, updateReferences);
+                    UpdateReportingCategories(reportingCategory.Items, updateReferences);
                     UpdateRelatedStructures(reportingCategory.ProvisioningMetadata, updateReferences);
                     UpdateRelatedStructures(reportingCategory.StructuralMetadata, updateReferences);
                 }

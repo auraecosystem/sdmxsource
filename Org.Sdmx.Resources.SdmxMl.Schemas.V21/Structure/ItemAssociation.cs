@@ -38,7 +38,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// <returns>he <see cref="ItemSchemeReferenceBaseType" /> based instance.</returns>
         public T GetTypedSource<T>() where T : LocalItemReferenceType
         {
-            return this.ContentField.GetTypedSource<T>();
+            return ContentField.GetTypedSource<T>();
         }
 
         /// <summary>
@@ -48,7 +48,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// <returns>he <see cref="ItemSchemeReferenceBaseType" /> based instance.</returns>
         public T GetTypedTarget<T>() where T : LocalItemReferenceType
         {
-            return this.ContentField.GetTypedTarget<T>();
+            return ContentField.GetTypedTarget<T>();
         }
     }
 }

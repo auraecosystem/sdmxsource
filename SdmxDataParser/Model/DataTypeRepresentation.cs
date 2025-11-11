@@ -98,7 +98,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Model
         private DataTypeRepresentation(DataTypeRepresentationEnumType node)
             : base(node)
         {
-            this._node = node;
+            _node = node;
         }
 
         /// <summary>
@@ -146,7 +146,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Model
         /// </returns>
         public bool Equals(DataTypeRepresentationEnumType enumType)
         {
-            return this._node.Equals(enumType);
+            return _node.Equals(enumType);
         }
 
         /// <summary>

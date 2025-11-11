@@ -53,7 +53,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// </summary>
         private QueryProvisionResponseBuilderV2()
         {
-            this._provBuilder = ProvisionAgreementXmlBuilder.Instance;
+            _provBuilder = ProvisionAgreementXmlBuilder.Instance;
         }
 
         /// <summary>
@@ -86,7 +86,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
 
             returnType.StatusMessage = new StatusMessageType();
 
-            this.AddStatus(returnType.StatusMessage, th);
+            AddStatus(returnType.StatusMessage, th);
 
             return responseType;
         }
@@ -111,7 +111,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             var statusMessage = new StatusMessageType();
             returnType.StatusMessage = statusMessage;
 
-            this.AddStatus(returnType.StatusMessage, null);
+            AddStatus(returnType.StatusMessage, null);
 
             if (!ObjectUtil.ValidCollection(provisions))
             {
@@ -131,7 +131,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
                 /* foreach */
                 foreach (IProvisionAgreementObject currentProv in provisions)
                 {
-                    provTypes[i] = this._provBuilder.Build(currentProv);
+                    provTypes[i] = _provBuilder.Build(currentProv);
                     i++;
                 }
 

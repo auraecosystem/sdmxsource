@@ -59,14 +59,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         public MetadataTargetKeyValuesCore(IMetadataTargetKeyValuesMutable mutable, IMetadataTargetRegion parent)
             : base(mutable, parent)
         {
-            this._objectReferences = new List<ICrossReference>();
-            this._datasetReferences = new List<IDataSetReference>();
+            _objectReferences = new List<ICrossReference>();
+            _datasetReferences = new List<IDataSetReference>();
 
             if (mutable.ObjectReferences != null)
             {
                 foreach (IStructureReference sref in mutable.ObjectReferences)
                 {
-                    this._objectReferences.Add(new CrossReferenceImpl(this, sref));
+                    _objectReferences.Add(new CrossReferenceImpl(this, sref));
                 }
             }
 
@@ -74,7 +74,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 foreach (IDataSetReferenceMutableObject currentRef in mutable.DatasetReferences)
                 {
-                    this._datasetReferences.Add(new DataSetReferenceCore(currentRef, this));
+                    _datasetReferences.Add(new DataSetReferenceCore(currentRef, this));
                 }
             }
         }
@@ -87,14 +87,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         public MetadataTargetKeyValuesCore(ComponentValueSetType keyValueType, IMetadataTargetRegion parent)
             : base(keyValueType, parent)
         {
-            this._objectReferences = new List<ICrossReference>();
-            this._datasetReferences = new List<IDataSetReference>();
+            _objectReferences = new List<ICrossReference>();
+            _datasetReferences = new List<IDataSetReference>();
 
             if (keyValueType.DataSet != null)
             {
                 foreach (SetReferenceType currentDatasetRef in keyValueType.DataSet)
                 {
-                    this._datasetReferences.Add(new DataSetReferenceCore(currentDatasetRef, this));
+                    _datasetReferences.Add(new DataSetReferenceCore(currentDatasetRef, this));
                 }
             }
 
@@ -102,7 +102,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 foreach (ObjectReferenceType currentRef in keyValueType.Object)
                 {
-                    this._objectReferences.Add(RefUtil.CreateReference(this, currentRef));
+                    _objectReferences.Add(RefUtil.CreateReference(this, currentRef));
                 }
             }
         }
@@ -117,7 +117,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return new List<IDataSetReference>(this._datasetReferences);
+                return new List<IDataSetReference>(_datasetReferences);
             }
         }
 
@@ -131,7 +131,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return new List<ICrossReference>(this._objectReferences);
+                return new List<ICrossReference>(_objectReferences);
             }
         }
 
@@ -153,12 +153,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             var that = sdmxObject as IMetadataTargetKeyValues;
             if (that != null)
             {
-                if (!ObjectUtil.EquivalentCollection(this._objectReferences, that.ObjectReferences))
+                if (!ObjectUtil.EquivalentCollection(_objectReferences, that.ObjectReferences))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this._datasetReferences, that.DatasetReferences, includeFinalProperties))
+                if (!Equivalent(_datasetReferences, that.DatasetReferences, includeFinalProperties))
                 {
                     return false;
                 }
@@ -178,7 +178,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this._datasetReferences, composites);
+            AddToCompositeSet(_datasetReferences, composites);
             return composites;
         }
     }

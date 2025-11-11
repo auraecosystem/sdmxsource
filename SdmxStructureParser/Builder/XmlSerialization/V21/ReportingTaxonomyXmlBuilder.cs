@@ -54,14 +54,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             var builtObj = new ReportingTaxonomyType();
 
             // Populate it from inherited super
-            this.AssembleItemScheme(builtObj, buildFrom);
+            AssembleItemScheme(builtObj, buildFrom);
 
             // Populate it using this class's specifics
             foreach (IReportingCategoryObject eachReportingCategoryBean in buildFrom.Items)
             {
                 var newReportingCategory = new ReportingCategory();
                 builtObj.Item.Add(newReportingCategory);
-                this._reportingCategoryAssemblerBean.Assemble(newReportingCategory.Content, eachReportingCategoryBean);
+                _reportingCategoryAssemblerBean.Assemble(newReportingCategory.Content, eachReportingCategoryBean);
             }
 
             return builtObj;

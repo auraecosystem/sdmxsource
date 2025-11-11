@@ -53,17 +53,17 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         public void Write(GesmesAttributeGroup gesmesAttributeGroup)
         {
             int length = gesmesAttributeGroup.DimensionValues.Length;
-            this.Write(length);
+            Write(length);
             for (int i = 0; i < length; i++)
             {
-                this.Write(gesmesAttributeGroup.DimensionValues[i]);
+                Write(gesmesAttributeGroup.DimensionValues[i]);
             }
 
-            this.Write(gesmesAttributeGroup.AttributeValues.Count);
+            Write(gesmesAttributeGroup.AttributeValues.Count);
             for (int i = 0; i < gesmesAttributeGroup.AttributeValues.Count; i++)
             {
-                this.Write(gesmesAttributeGroup.AttributeValues[i].Key);
-                this.Write(gesmesAttributeGroup.AttributeValues[i].Value ?? string.Empty);
+                Write(gesmesAttributeGroup.AttributeValues[i].Key);
+                Write(gesmesAttributeGroup.AttributeValues[i].Value ?? string.Empty);
             }
         }
     }

@@ -45,10 +45,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
         public RepresentationMapRef(IRepresentationMapRefMutableObject ImutableObject, ISdmxObject parent)
                 : base(ImutableObject, parent)
         {
-            this.tt = ImutableObject.TextType;
+            tt = ImutableObject.TextType;
             if (ImutableObject.EnumerationRef != null)
             {
-                this.enumerationRef = new CrossReferenceImpl(this, ImutableObject.EnumerationRef);
+                enumerationRef = new CrossReferenceImpl(this, ImutableObject.EnumerationRef);
             }
             Validate();
         }

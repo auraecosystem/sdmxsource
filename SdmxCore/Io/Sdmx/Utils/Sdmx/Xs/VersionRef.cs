@@ -99,10 +99,10 @@ namespace Io.Sdmx.Utils.Sdmx.Xs
         /// </param> 
         private VersionRef(string versionRef)
         {
-            this._versionRef = versionRef;
+            _versionRef = versionRef;
             string[] suffixSplit = versionRef.Split("-".ToCharArray(), 2);
 
-            this._versionSuffix = suffixSplit.Length > 1 ? suffixSplit[1] : null;
+            _versionSuffix = suffixSplit.Length > 1 ? suffixSplit[1] : null;
 
             int[] fromVersion = new int[3];
             int[] toVersion = new int[3];
@@ -124,8 +124,8 @@ namespace Io.Sdmx.Utils.Sdmx.Xs
                 }
                 _isLatest = !versionPart.EndsWith("*");
                 _isAll = !_isLatest;
-                this._minVersion = SdmxVersion.GetInstance(0, 0, 0);
-                this._maxVersion = SdmxVersion.GetInstance(int.MaxValue, int.MaxValue, int.MaxValue);
+                _minVersion = SdmxVersion.GetInstance(0, 0, 0);
+                _maxVersion = SdmxVersion.GetInstance(int.MaxValue, int.MaxValue, int.MaxValue);
             }
             else
             {
@@ -171,8 +171,8 @@ namespace Io.Sdmx.Utils.Sdmx.Xs
                         }
                     }
                 }
-                this._minVersion = SdmxVersion.GetInstance(fromVersion[0], fromVersion[1], fromVersion[2]);
-                this._maxVersion = SdmxVersion.GetInstance(toVersion[0], toVersion[1], toVersion[2]);
+                _minVersion = SdmxVersion.GetInstance(fromVersion[0], fromVersion[1], fromVersion[2]);
+                _maxVersion = SdmxVersion.GetInstance(toVersion[0], toVersion[1], toVersion[2]);
             }
         }
 
@@ -213,20 +213,20 @@ namespace Io.Sdmx.Utils.Sdmx.Xs
             }
 
             //Check Major
-            if ((version.Major < this._minVersion.Major) || (version.Major > this._maxVersion.Major))
+            if ((version.Major < _minVersion.Major) || (version.Major > _maxVersion.Major))
             {
                 return false;
             }
-            if (version.Major == this._minVersion.Major)
+            if (version.Major == _minVersion.Major)
             {
-                if ((version.Minor < this._minVersion.Minor) || (version.Minor > this._maxVersion.Minor))
+                if ((version.Minor < _minVersion.Minor) || (version.Minor > _maxVersion.Minor))
                 {
                     return false;
                 }
             }
-            if (version.Minor == this._minVersion.Minor)
+            if (version.Minor == _minVersion.Minor)
             {
-                if ((version.Patch < this._minVersion.Patch) || (version.Patch > this._maxVersion.Patch))
+                if ((version.Patch < _minVersion.Patch) || (version.Patch > _maxVersion.Patch))
                 {
                     return false;
                 }
@@ -255,17 +255,17 @@ namespace Io.Sdmx.Utils.Sdmx.Xs
         /// </returns> 
         private bool IsInside(ISdmxVersion version)
         {
-            if (version.Major == this._minVersion.Major || version.Major == this._maxVersion.Major)
+            if (version.Major == _minVersion.Major || version.Major == _maxVersion.Major)
             {
-                if (version.Minor == this._minVersion.Minor || version.Minor == this._maxVersion.Minor)
+                if (version.Minor == _minVersion.Minor || version.Minor == _maxVersion.Minor)
                 {
-                    if (version.Patch == this._minVersion.Patch || version.Patch == this._maxVersion.Patch)
+                    if (version.Patch == _minVersion.Patch || version.Patch == _maxVersion.Patch)
                     {
                         return true;
                     }
                     else
                     {
-                        if (version.Patch < this._maxVersion.Patch && version.Patch > this._minVersion.Patch)
+                        if (version.Patch < _maxVersion.Patch && version.Patch > _minVersion.Patch)
                         {
                             return true;
                         }
@@ -273,7 +273,7 @@ namespace Io.Sdmx.Utils.Sdmx.Xs
                 }
                 else
                 {
-                    if (version.Minor < this._maxVersion.Minor && version.Minor > this._minVersion.Minor)
+                    if (version.Minor < _maxVersion.Minor && version.Minor > _minVersion.Minor)
                     {
                         return true;
                     }
@@ -281,7 +281,7 @@ namespace Io.Sdmx.Utils.Sdmx.Xs
             }
             else
             {
-                if (version.Major < this._maxVersion.Major && version.Major > this._minVersion.Major)
+                if (version.Major < _maxVersion.Major && version.Major > _minVersion.Major)
                 {
                     return true;
                 }
@@ -293,7 +293,7 @@ namespace Io.Sdmx.Utils.Sdmx.Xs
         {
             if (obj is VersionRef)
             {
-                return obj.ToString().Equals(this.ToString());
+                return obj.ToString().Equals(ToString());
             }
             return false;
         }

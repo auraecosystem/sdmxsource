@@ -69,13 +69,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 foreach (IDataConsumerMutableObject item in itemMutableObject.Items)
                 {
-                    this.AddInternalItem(new DataConsumerCore(item, this));
+                    AddInternalItem(new DataConsumerCore(item, this));
                 }
             }
 
             if (LOG.IsDebugEnabled)
             {
-                LOG.DebugFormat("IDataConsumerScheme Built {0}", this.Urn);
+                LOG.DebugFormat("IDataConsumerScheme Built {0}", Urn);
             }
         }
 
@@ -97,13 +97,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 foreach (DataConsumer currentDataConsumer in type.Organisation)
                 {
-                    this.AddInternalItem(new DataConsumerCore(currentDataConsumer.Content, this));
+                    AddInternalItem(new DataConsumerCore(currentDataConsumer.Content, this));
                 }
             }
 
             if (LOG.IsDebugEnabled)
             {
-                LOG.DebugFormat("IDataConsumerScheme Built {0}", this.Urn);
+                LOG.DebugFormat("IDataConsumerScheme Built {0}", Urn);
             }
         }
 
@@ -145,23 +145,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     {
                         foreach (OrganisationType dataConsumer in dataConsumersType.DataConsumer)
                         {
-                            this.AddInternalItem(new DataConsumerCore(dataConsumer, this));
+                            AddInternalItem(new DataConsumerCore(dataConsumer, this));
                         }
                     }
                 }
             }
             catch (SdmxException ex)
             {
-                throw new SdmxException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
 
             if (LOG.IsDebugEnabled)
             {
-                LOG.DebugFormat("IDataConsumerScheme Built {0}", this.Urn);
+                LOG.DebugFormat("IDataConsumerScheme Built {0}", Urn);
             }
         }
 
@@ -221,9 +221,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties, IDiffReport diff)
         {
-            if (sdmxObject != null && sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject != null && sdmxObject.StructureType == StructureType)
             {
-                return this.DeepEqualsInternal((IDataConsumerScheme)sdmxObject, includeFinalProperties,"Data Consumer", diff);
+                return DeepEqualsInternal((IDataConsumerScheme)sdmxObject, includeFinalProperties,"Data Consumer", diff);
             }
 
             return false;

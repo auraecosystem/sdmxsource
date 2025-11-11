@@ -67,7 +67,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// <returns>The <see cref="ConstraintAttachmentType" /> based instance.</returns>
         public T GetConstraintAttachmentType<T>() where T : ConstraintAttachmentType
         {
-            XElement x = this.GetElement(_constraintAttachment);
+            XElement x = GetElement(_constraintAttachment);
             return XTypedServices.ToXTypedElement<T>(x, LinqToXsdTypeManager.Instance);
         }
     }

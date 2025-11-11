@@ -67,10 +67,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
                 throw new ArgumentNullException("translator");
             }
 
-            this.SdmxSuperObjectRetrievalManager = sdmxSuperObjectRetrievalManager;
-            this.Options = csvOptions;
-            this.Translator = translator;
-            this.SdmxObjectRetrievalManager = objectRetrievalManager;
+            SdmxSuperObjectRetrievalManager = sdmxSuperObjectRetrievalManager;
+            Options = csvOptions;
+            Translator = translator;
+            SdmxObjectRetrievalManager = objectRetrievalManager;
         }
 
         /// <summary>

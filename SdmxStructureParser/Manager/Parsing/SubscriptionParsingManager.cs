@@ -78,7 +78,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// </returns>
         public virtual IList<ISubscriptionObject> ParseSubscriptionXML(IReadableDataLocation dataLocation)
         {
-            SdmxSchemaEnumType schemaVersion = this.GetSchemaVersion(dataLocation);
+            SdmxSchemaEnumType schemaVersion = GetSchemaVersion(dataLocation);
 
             //// XMLParser.ValidateXml(dataLocation, schemaVersion);
             using (Stream stream = dataLocation.InputStream)
@@ -97,7 +97,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                                 && submitSubscriptionsRequestType.SubscriptionRequest != null)
                             {
                                 SubmitSubscriptionsRequestType subscritpionRequestType = submitSubscriptionsRequestType;
-                                returnList = this._subscriptionObjectsBuilder.Build(subscritpionRequestType);
+                                returnList = _subscriptionObjectsBuilder.Build(subscritpionRequestType);
                             }
 
                             break;

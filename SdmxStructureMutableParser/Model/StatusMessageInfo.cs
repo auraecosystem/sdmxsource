@@ -44,7 +44,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Model
         {
             get
             {
-                return this._messageTexts;
+                return _messageTexts;
             }
         }
 

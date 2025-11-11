@@ -108,19 +108,19 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <inheritdoc />
         public bool IsValidPeriod(string sdmxPeriod)
         {
-           return this.ToDateTimeOffsetDuration(sdmxPeriod) != null;
+           return ToDateTimeOffsetDuration(sdmxPeriod) != null;
         }
 
         /// <inheritdoc />
         public DateTime ToDateTime(string sdmxPeriod, bool start)
         {
-            return this.ToDateTimeOffSet(sdmxPeriod, start).DateTime;
+            return ToDateTimeOffSet(sdmxPeriod, start).DateTime;
         }
 
         /// <inheritdoc />
         public DateTimeOffset ToDateTimeOffSet(string sdmxPeriod, bool start)
         {
-            var dateDuration = this.ToDateTimeOffsetDuration(sdmxPeriod);
+            var dateDuration = ToDateTimeOffsetDuration(sdmxPeriod);
             if (dateDuration != null)
             {
                 return dateDuration.Date;
@@ -206,7 +206,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
 
         public string ToString(DateTimeOffset time, bool isStartPeriod)
         {
-            return this.ToString(time);
+            return ToString(time);
         }
 
         public DateTimeOffset EnsureBeginingOfPeriod(DateTimeOffset startPeriod)

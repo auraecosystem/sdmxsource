@@ -63,8 +63,8 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
             IEdiMetadata ediMetadata)
             : base(dataFile)
         {
-            this._ediMetadata = ediMetadata;
-            this._documentPosition = documentPosition;
+            _ediMetadata = ediMetadata;
+            _documentPosition = documentPosition;
         }
 
         /// <summary>
@@ -74,7 +74,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         {
             get
             {
-                return this._ediMetadata;
+                return _ediMetadata;
             }
         }
 
@@ -85,7 +85,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         {
             get
             {
-                return this._documentPosition.MessageAgency;
+                return _documentPosition.MessageAgency;
             }
         }
 
@@ -96,7 +96,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         {
             get
             {
-                return this._documentPosition.PreparationDate;
+                return _documentPosition.PreparationDate;
             }
         }
 
@@ -107,7 +107,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         {
             get
             {
-                return this._documentPosition.ReceivingAgency;
+                return _documentPosition.ReceivingAgency;
             }
         }
 
@@ -118,7 +118,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         {
             get
             {
-                return this._documentPosition.SendingAgency;
+                return _documentPosition.SendingAgency;
             }
         }
     }

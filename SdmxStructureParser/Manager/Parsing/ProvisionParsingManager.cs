@@ -84,7 +84,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                 throw new ArgumentNullException("dataLocation");
             }
 
-            SdmxSchemaEnumType schemaVersion = this.GetSchemaVersion(dataLocation);
+            SdmxSchemaEnumType schemaVersion = GetSchemaVersion(dataLocation);
             XMLParser.ValidateXml(dataLocation, schemaVersion);
             Stream stream = dataLocation.InputStream;
             XmlReader reader = XMLParser.CreateSdmxMlReader(stream, schemaVersion);

@@ -51,7 +51,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             foreach (IContact contact in organisation.Contacts)
             {
-                this.AddContact(new ContactMutableObjectCore(contact));
+                AddContact(new ContactMutableObjectCore(contact));
             }
         }
 
@@ -71,11 +71,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._contacts;
+                return _contacts;
             }
             set
             {
-                this._contacts = value;
+                _contacts = value;
             }
         }
 
@@ -85,7 +85,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <param name="contact">The contact.</param>
         public void AddContact(IContactMutableObject contact)
         {
-            this._contacts.Add(contact);
+            _contacts.Add(contact);
         }
     }
 }

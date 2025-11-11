@@ -49,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         public StructureWriterEngineV2(XmlWriter writer, StructureXmlBuilder structureXmlBuilderBean)
             : base(writer)
         {
-            this._structureXmlBuilderBean = structureXmlBuilderBean;
+            _structureXmlBuilderBean = structureXmlBuilderBean;
         }
 
         /// <summary>
@@ -61,7 +61,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         public StructureWriterEngineV2(Stream outputStream, bool prettyFy, StructureXmlBuilder structureXmlBuilderBean)
             : base(SdmxSchemaEnumType.VersionTwo, outputStream, prettyFy)
         {
-            this._structureXmlBuilderBean = structureXmlBuilderBean;
+            _structureXmlBuilderBean = structureXmlBuilderBean;
         }
 
         /// <summary>
@@ -72,7 +72,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         public StructureWriterEngineV2(Stream outputStream, StructureXmlBuilder structureXmlBuilderBean)
             : base(SdmxSchemaEnumType.VersionTwo, outputStream, true)
         {
-            this._structureXmlBuilderBean = structureXmlBuilderBean;
+            _structureXmlBuilderBean = structureXmlBuilderBean;
         }
 
         /// <summary>
@@ -86,7 +86,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// </returns>
         public override XNode Build(ISdmxObjects beans)
         {
-            return this._structureXmlBuilderBean.Build(beans).Untyped;
+            return _structureXmlBuilderBean.Build(beans).Untyped;
         }
     }
 }

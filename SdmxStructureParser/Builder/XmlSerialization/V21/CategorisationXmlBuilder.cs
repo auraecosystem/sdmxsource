@@ -55,14 +55,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 
             var returnType = new CategorisationType();
 
-            this.AssembleMaintainable(returnType, buildFrom);
+            AssembleMaintainable(returnType, buildFrom);
             if (buildFrom.StructureReference != null)
             {
                 var objRefType = new ObjectReferenceType();
                 returnType.Source = objRefType;
                 var objectRefType = new ObjectRefType();
                 objRefType.SetTypedRef(objectRefType);
-                this.SetReference(objectRefType, buildFrom.StructureReference);
+                SetReference(objectRefType, buildFrom.StructureReference);
             }
 
             if (buildFrom.CategoryReference != null)
@@ -71,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 returnType.Target = catRefType;
                 var categoryRefType = new CategoryRefType();
                 catRefType.SetTypedRef(categoryRefType);
-                this.SetReference(categoryRefType, buildFrom.CategoryReference);
+                SetReference(categoryRefType, buildFrom.CategoryReference);
             }
 
             return returnType;

@@ -242,7 +242,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             {
                 foreach (var itemWhere in itemWhereList)
                 {
-                    childRefs.Add(this.BuildIdentifiableReference(itemWhere.Content, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Category)));
+                    childRefs.Add(BuildIdentifiableReference(itemWhere.Content, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Category)));
                 }
                 
             }
@@ -281,7 +281,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             {
                 foreach (var itemWhere in itemWhereList)
                 {
-                    childRefs.Add(this.BuildIdentifiableReference(itemWhere.Content, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Concept)));
+                    childRefs.Add(BuildIdentifiableReference(itemWhere.Content, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Concept)));
                 }
             }
 
@@ -319,7 +319,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             {
                 foreach (var itemWhere in itemWhereList)
                 {
-                    childRefs.Add(this.BuildIdentifiableReference(itemWhere.Content, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Code)));
+                    childRefs.Add(BuildIdentifiableReference(itemWhere.Content, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Code)));
                 }
             }
 
@@ -414,7 +414,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             {
                 foreach (var itemWhere in itemWhereList)
                 {
-                    childRefs.Add(this.BuildIdentifiableReference(itemWhere.Content, orgType));
+                    childRefs.Add(BuildIdentifiableReference(itemWhere.Content, orgType));
                 }
             }
 
@@ -450,7 +450,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             {
                 foreach (var itemWhere in itemWhereList)
                 {
-                    childRefs.Add(this.BuildIdentifiableReference(itemWhere.Content, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ReportingCategory)));
+                    childRefs.Add(BuildIdentifiableReference(itemWhere.Content, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ReportingCategory)));
                 }
             }
 
@@ -927,7 +927,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                     // TODO warning or error that is not supported?????
                 }
 
-                childRef = this.BuildIdentifiableReference(itemWhereList[0].Content, itemType);
+                childRef = BuildIdentifiableReference(itemWhereList[0].Content, itemType);
             }
 
             return new ComplexIdentifiableReferenceCore(id, itemType, annotationRef, nameRef, descriptionRef, childRef);

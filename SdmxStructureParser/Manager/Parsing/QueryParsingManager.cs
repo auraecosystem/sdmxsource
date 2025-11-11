@@ -91,7 +91,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         {
             if (queryBuilder != null)
             {
-                this._queryBuilder = queryBuilder;
+                _queryBuilder = queryBuilder;
             }
         }
 
@@ -128,7 +128,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
             _log.Debug("XML VALID");
             using (ISdmxXmlStream xmlStream = new SdmxXmlStream(dataLocation))
             {
-                return this.ParseQueries(xmlStream);
+                return ParseQueries(xmlStream);
             }
         }
 
@@ -171,7 +171,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                     switch (messageType)
                     {
                         case MessageEnumType.Query:
-                            return this.ProcessQueryMessage(reader, schemaVersion);
+                            return ProcessQueryMessage(reader, schemaVersion);
                         case MessageEnumType.RegistryInterface:
                             {
                                 RegistryMessageEnumType registryMessageType = dataLocation.RegistryType;
@@ -181,7 +181,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                                 {
                                     try
                                     {
-                                        return this.ProcessRegistryQueryMessage(reader, schemaVersion, registryMessageType);
+                                        return ProcessRegistryQueryMessage(reader, schemaVersion, registryMessageType);
                                     }
                                     catch (XmlSchemaException th)
                                     {
@@ -220,7 +220,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                     if (messageType == MessageEnumType.RegistryInterface)
                     {
                         RegistryMessageEnumType registryMessageType = dataLocation.RegistryType;
-                        return this.ProcessRegistryQueryMessage(reader, schemaVersion, registryMessageType);
+                        return ProcessRegistryQueryMessage(reader, schemaVersion, registryMessageType);
                     }
 
                     QueryMessageEnumType queryMessageType = dataLocation.QueryMessageTypes.FirstOrDefault();
@@ -234,7 +234,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                             "Not a structure query message:" + queryMessageType);
                     }
 
-                    return this.ProcessQueryMessage(reader, queryMessageType);
+                    return ProcessQueryMessage(reader, queryMessageType);
                 }
             }
 
@@ -256,78 +256,78 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
             {
                 case QueryMessageEnumType.StructuresWhere:
                     StructuresQuery structuresQuery = MessageFactory.Load<StructuresQuery, StructuresQueryType>(reader);
-                    complexQuery = this._queryBuilder.Build(structuresQuery.Content);
+                    complexQuery = _queryBuilder.Build(structuresQuery.Content);
                     break;
                 case QueryMessageEnumType.DataflowWhere:
                     DataflowQuery dataflowQuery = MessageFactory.Load<DataflowQuery, DataflowQueryType>(reader);
-                    complexQuery = this._queryBuilder.Build(dataflowQuery.Content);
+                    complexQuery = _queryBuilder.Build(dataflowQuery.Content);
                     break;
                 case QueryMessageEnumType.MetadataflowWhere:
                     MetadataflowQuery metadataflowQuery =
                         MessageFactory.Load<MetadataflowQuery, MetadataflowQueryType>(reader);
-                    complexQuery = this._queryBuilder.Build(metadataflowQuery.Content);
+                    complexQuery = _queryBuilder.Build(metadataflowQuery.Content);
                     break;
                 case QueryMessageEnumType.DsdWhere:
                     DataStructureQuery dataStructureQuery =
                         MessageFactory.Load<DataStructureQuery, DataStructureQueryType>(reader);
-                    complexQuery = this._queryBuilder.Build(dataStructureQuery.Content);
+                    complexQuery = _queryBuilder.Build(dataStructureQuery.Content);
                     break;
                 case QueryMessageEnumType.MdsWhere:
                     MetadataStructureQuery metadataStructureQuery =
                         MessageFactory.Load<MetadataStructureQuery, MetadataStructureQueryType>(reader);
-                    complexQuery = this._queryBuilder.Build(metadataStructureQuery.Content);
+                    complexQuery = _queryBuilder.Build(metadataStructureQuery.Content);
                     break;
                 case QueryMessageEnumType.CategorySchemeWhere:
                     CategorySchemeQuery categorySchemeQuery =
                         MessageFactory.Load<CategorySchemeQuery, CategorySchemeQueryType>(reader);
-                    complexQuery = this._queryBuilder.Build(categorySchemeQuery.Content);
+                    complexQuery = _queryBuilder.Build(categorySchemeQuery.Content);
                     break;
                 case QueryMessageEnumType.ConceptSchemeWhere:
                     ConceptSchemeQuery conceptSchemeQuery =
                         MessageFactory.Load<ConceptSchemeQuery, ConceptSchemeQueryType>(reader);
-                    complexQuery = this._queryBuilder.Build(conceptSchemeQuery.Content);
+                    complexQuery = _queryBuilder.Build(conceptSchemeQuery.Content);
                     break;
                 case QueryMessageEnumType.CodelistWhere:
                     CodelistQuery codelistQuery = MessageFactory.Load<CodelistQuery, CodelistQueryType>(reader);
-                    complexQuery = this._queryBuilder.Build(codelistQuery.Content);
+                    complexQuery = _queryBuilder.Build(codelistQuery.Content);
                     break;
                 case QueryMessageEnumType.HclWhere:
                     HierarchicalCodelistQuery hierarchicalCodelistQuery =
                         MessageFactory.Load<HierarchicalCodelistQuery, HierarchicalCodelistQueryType>(reader);
-                    complexQuery = this._queryBuilder.Build(hierarchicalCodelistQuery.Content);
+                    complexQuery = _queryBuilder.Build(hierarchicalCodelistQuery.Content);
                     break;
                 case QueryMessageEnumType.OrganisationSchemeWhere:
                     OrganisationSchemeQuery organisationSchemeQuery =
                         MessageFactory.Load<OrganisationSchemeQuery, OrganisationSchemeQueryType>(reader);
-                    complexQuery = this._queryBuilder.Build(organisationSchemeQuery.Content);
+                    complexQuery = _queryBuilder.Build(organisationSchemeQuery.Content);
                     break;
                 case QueryMessageEnumType.ReportingTaxonomyWhere:
                     ReportingTaxonomyQuery reportingTaxonomyQuery =
                         MessageFactory.Load<ReportingTaxonomyQuery, ReportingTaxonomyQueryType>(reader);
-                    complexQuery = this._queryBuilder.Build(reportingTaxonomyQuery.Content);
+                    complexQuery = _queryBuilder.Build(reportingTaxonomyQuery.Content);
                     break;
                 case QueryMessageEnumType.StructureSetWhere:
                     StructureSetQuery structureSetQuery =
                         MessageFactory.Load<StructureSetQuery, StructureSetQueryType>(reader);
-                    complexQuery = this._queryBuilder.Build(structureSetQuery.Content);
+                    complexQuery = _queryBuilder.Build(structureSetQuery.Content);
                     break;
                 case QueryMessageEnumType.ProcessWhere:
                     ProcessQuery processQuery = MessageFactory.Load<ProcessQuery, ProcessQueryType>(reader);
-                    complexQuery = this._queryBuilder.Build(processQuery.Content);
+                    complexQuery = _queryBuilder.Build(processQuery.Content);
                     break;
                 case QueryMessageEnumType.CategorisationWhere:
                     CategorisationQuery categorisationQuery =
                         MessageFactory.Load<CategorisationQuery, CategorisationQueryType>(reader);
-                    complexQuery = this._queryBuilder.Build(categorisationQuery.Content);
+                    complexQuery = _queryBuilder.Build(categorisationQuery.Content);
                     break;
                 case QueryMessageEnumType.ProvisionAgreementWhere:
                     ProvisionAgreementQuery provisionAgreementQuery =
                         MessageFactory.Load<ProvisionAgreementQuery, ProvisionAgreementQueryType>(reader);
-                    complexQuery = this._queryBuilder.Build(provisionAgreementQuery.Content);
+                    complexQuery = _queryBuilder.Build(provisionAgreementQuery.Content);
                     break;
                 case QueryMessageEnumType.ConstraintWhere:
                     ConstraintQuery constraintQuery = MessageFactory.Load<ConstraintQuery, ConstraintQueryType>(reader);
-                    complexQuery = this._queryBuilder.Build(constraintQuery.Content);
+                    complexQuery = _queryBuilder.Build(constraintQuery.Content);
                     break;
                 default:
                     throw new SdmxSemmanticException("Not a structure query message:" + queryMessageType);
@@ -361,12 +361,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                     QueryMessage docV1 =
                         Org.Sdmx.Resources.SdmxMl.Schemas.V10.MessageFactory.Load<QueryMessage, QueryMessageType>(
                             reader);
-                    structureReferences = this._queryBuilder.Build(docV1.Content);
+                    structureReferences = _queryBuilder.Build(docV1.Content);
                     break;
                 case SdmxSchemaEnumType.VersionTwo:
                     Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message.QueryMessage docV2 =
                         Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message.QueryMessage.Load(reader);
-                    structureReferences = this._queryBuilder.Build(docV2.Content);
+                    structureReferences = _queryBuilder.Build(docV2.Content);
                     break;
                 default:
                     throw new SdmxNotImplementedException(ExceptionCode.Unsupported, schemaVersion);
@@ -398,11 +398,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
             switch (registryMessageType)
             {
                 case RegistryMessageEnumType.QueryProvisionRequest:
-                    return this.ProcessRegistryQueryMessageForProvision(reader, schemaVersion);
+                    return ProcessRegistryQueryMessageForProvision(reader, schemaVersion);
                 case RegistryMessageEnumType.QueryRegistrationRequest:
-                    return this.ProcessRegistryQueryMessageForRegistration(reader, schemaVersion);
+                    return ProcessRegistryQueryMessageForRegistration(reader, schemaVersion);
                 case RegistryMessageEnumType.QueryStructureRequest:
-                    return this.ProcessRegistryQueryMessageForStructures(reader, schemaVersion);
+                    return ProcessRegistryQueryMessageForStructures(reader, schemaVersion);
                 default:
                     throw new SdmxNotImplementedException(ExceptionCode.Unsupported, registryMessageType);
             }
@@ -431,7 +431,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
             {
                 case SdmxSchemaEnumType.VersionTwo:
                     RegistryInterface doc = RegistryInterface.Load(reader);
-                    IStructureReference provisionReferences = this._queryBuilder.Build(doc.QueryProvisioningRequest);
+                    IStructureReference provisionReferences = _queryBuilder.Build(doc.QueryProvisioningRequest);
                     return new QueryWorkspace(provisionReferences, null, null, false);
                 default:
                     throw new SdmxNotImplementedException(ExceptionCode.Unsupported, schemaVersion);
@@ -462,12 +462,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
             {
                 case SdmxSchemaEnumType.VersionTwo:
                     RegistryInterface doc = RegistryInterface.Load(reader);
-                    registrationReferences = this._queryBuilder.Build(doc.QueryRegistrationRequest);
+                    registrationReferences = _queryBuilder.Build(doc.QueryRegistrationRequest);
                     break;
                 case SdmxSchemaEnumType.VersionTwoPointOne:
                     Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.RegistryInterface doc21 =
                         Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.RegistryInterface.Load(reader);
-                    registrationReferences = this._queryBuilder.Build(doc21.Content.QueryRegistrationRequest);
+                    registrationReferences = _queryBuilder.Build(doc21.Content.QueryRegistrationRequest);
                     break;
                 default:
                     throw new SdmxNotImplementedException(ExceptionCode.Unsupported, schemaVersion);
@@ -499,7 +499,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
             {
                 case SdmxSchemaEnumType.VersionTwo:
                     RegistryInterface doc = RegistryInterface.Load(reader);
-                    IList<IStructureReference> structureReferences = this._queryBuilder.Build(doc.QueryStructureRequest);
+                    IList<IStructureReference> structureReferences = _queryBuilder.Build(doc.QueryStructureRequest);
                     bool resolveRefernces = doc.QueryStructureRequest.resolveReferences;
                     return new QueryWorkspace(null, null, structureReferences, resolveRefernces);
                 default:

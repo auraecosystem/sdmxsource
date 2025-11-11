@@ -49,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             var builtObj = new MetadataflowType();
 
             // Populate it from inherited super
-            this.AssembleMaintainable(builtObj, buildFrom);
+            AssembleMaintainable(builtObj, buildFrom);
 
             // Populate it using this class's specifics
             if (buildFrom.MetadataStructureRef != null)
@@ -58,7 +58,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 var metadataStructureReferenceType = new MetadataStructureReferenceType();
                 builtObj.SetStructure(metadataStructureReferenceType);
                 metadataStructureReferenceType.SetTypedRef(refType);
-                this.SetReference(refType, buildFrom.MetadataStructureRef);
+                SetReference(refType, buildFrom.MetadataStructureRef);
             }
 
             return builtObj;

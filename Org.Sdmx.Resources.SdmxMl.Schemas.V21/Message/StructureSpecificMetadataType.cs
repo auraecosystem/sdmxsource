@@ -104,28 +104,28 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                if (this._dataSetType == null)
+                if (_dataSetType == null)
                 {
-                    this._dataSetType = new XTypedList<MetadataSetType>(
+                    _dataSetType = new XTypedList<MetadataSetType>(
                         this, 
                         LinqToXsdTypeManager.Instance, 
                         _contentsXName);
                 }
 
-                return this._dataSetType;
+                return _dataSetType;
             }
 
             set
             {
                 if (value == null)
                 {
-                    this._dataSetType = null;
+                    _dataSetType = null;
                 }
                 else
                 {
-                    if (this._dataSetType == null)
+                    if (_dataSetType == null)
                     {
-                        this._dataSetType = XTypedList<MetadataSetType>.Initialize(
+                        _dataSetType = XTypedList<MetadataSetType>.Initialize(
                             this, 
                             LinqToXsdTypeManager.Instance, 
                             value, 
@@ -133,7 +133,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
                     }
                     else
                     {
-                        XTypedServices.SetList(this._dataSetType, value);
+                        XTypedServices.SetList(_dataSetType, value);
                     }
                 }
             }
@@ -146,13 +146,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = this.GetElement(_headerXName);
+                XElement x = GetElement(_headerXName);
                 return (StructureSpecificMetadataHeaderType)x;
             }
 
             set
             {
-                this.SetElement(_headerXName, value);
+                SetElement(_headerXName, value);
             }
         }
 

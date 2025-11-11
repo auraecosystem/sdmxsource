@@ -120,7 +120,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             get
             {
-                return this._footer;
+                return _footer;
             }
         }
 
@@ -131,7 +131,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             get
             {
-                return this._isCrossSectional;
+                return _isCrossSectional;
             }
         }
 
@@ -142,7 +142,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             get
             {
-                return this._isFlat;
+                return _isFlat;
             }
         }
 
@@ -153,7 +153,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             get
             {
-                return this._isCrossSectionalMeasure;
+                return _isCrossSectionalMeasure;
             }
         }
 
@@ -172,8 +172,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </param>
         public void Close(params IFooterMessage[] footer)
         {
-            this._footer = footer;
-            this.Dispose();
+            _footer = footer;
+            Dispose();
         }
 
         /// <summary>
@@ -181,7 +181,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         public void Dispose()
         {
-            this.Dispose(true);
+            Dispose(true);
             GC.SuppressFinalize(this);
         }
 
@@ -202,7 +202,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             IDatasetHeader header, 
             params IAnnotation[] annotations)
         {
-            this.CheckDisposed();
+            CheckDisposed();
 
             base.StartDataset(dataflow, dsd, header);
             if (dsd == null)
@@ -210,7 +210,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 throw new ArgumentNullException("dsd");
             }
 
-            switch (this.TargetSchema.EnumType)
+            switch (TargetSchema.EnumType)
             {
                 case SdmxSchemaEnumType.VersionOne:
                 case SdmxSchemaEnumType.VersionTwo:
@@ -218,23 +218,23 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                     break;
                 case SdmxSchemaEnumType.VersionTwoPointOne:
                 case SdmxSchemaEnumType.VersionThree:
-                    this._isCrossSectional = DimensionObject.TimeDimensionFixedId.Equals(this.DimensionAtObservation);
-                    this._isFlat =
-                        this.DimensionAtObservation.Equals(
+                    _isCrossSectional = DimensionObject.TimeDimensionFixedId.Equals(DimensionAtObservation);
+                    _isFlat =
+                        DimensionAtObservation.Equals(
                             Api.Constants.DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.All).Value);
 
-                    if (!this._isFlat)
+                    if (!_isFlat)
                     {
-                        IDimension dimension = dsd.GetDimension(this.DimensionAtObservation);
+                        IDimension dimension = dsd.GetDimension(DimensionAtObservation);
                         if (dimension == null)
                         {
                             throw new ArgumentNullException(
                                 "Can not start dataset.  The dimension at observation has been set to '"
-                                + this.DimensionAtObservation
+                                + DimensionAtObservation
                                 + "', but this dimension does not exist in the datastructure '" + dsd.Urn + "'");
                         }
 
-                        this._isCrossSectionalMeasure = dimension.MeasureDimension;
+                        _isCrossSectionalMeasure = dimension.MeasureDimension;
                     }
 
                     break;
@@ -264,9 +264,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </param>
         public virtual void StartGroup(string groupId, params IAnnotation[] annotations)
         {
-            this.CheckDisposed();
-            this.CheckDataSet("Can not StartGroup, no call has been made to StartDataset");
-            this._startedGroup = true;
+            CheckDisposed();
+            CheckDataSet("Can not StartGroup, no call has been made to StartDataset");
+            _startedGroup = true;
         }
 
         /// <summary>
@@ -278,8 +278,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </param>
         public virtual void StartSeries(params IAnnotation[] annotations)
         {
-            this.CheckDisposed();
-            this.CheckDataSet("Can not StartSeries, no call has been made to StartDataset");
+            CheckDisposed();
+            CheckDataSet("Can not StartSeries, no call has been made to StartDataset");
         }
 
         /// <summary>
@@ -300,8 +300,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </param>
         public virtual void WriteAttributeValue(string id, string valueRen)
         {
-            this.CheckDisposed();
-            this.CheckDataSet("Can not WriteAttributeValue, no call has been made to StartDataset");
+            CheckDisposed();
+            CheckDataSet("Can not WriteAttributeValue, no call has been made to StartDataset");
         }
 
         public void WriteComplexAttributeValue(IKeyValue keyValue)
@@ -323,7 +323,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
         private void WriteCompValueNode(IComplexNodeValue node)
         {
-            this.WriteStartElement(ElementNameTable.Value);
+            WriteStartElement(ElementNameTable.Value);
             if (node.Code != null)
             {
                 SdmxMLWriter.WriteString(node.Code);
@@ -332,23 +332,23 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             {
                 foreach (var text in node.TextValues)
                 {
-                    this.WriteStartElement(this.Namespaces.Common.Prefix,ElementNameTable.Text);
+                    WriteStartElement(Namespaces.Common.Prefix,ElementNameTable.Text);
                     if (text.Locale != null)
                     {
-                        SdmxMLWriter.WriteAttributeString("xml","lang", this.Namespaces.Xml.NS, text.Locale);
+                        SdmxMLWriter.WriteAttributeString("xml","lang", Namespaces.Xml.NS, text.Locale);
                     }
                     SdmxMLWriter.WriteString(text.Value);
-                    this.WriteEndElement(); // Close <Text/>
+                    WriteEndElement(); // Close <Text/>
                 }
             }
-            this.WriteEndElement(); // Close <Value/>
+            WriteEndElement(); // Close <Value/>
         }
 
         protected void WriteEndComp()
         {
 		    if(IsThree) {
 			    if(_complexStarted){
-                    this.WriteEndElement(); // close <Comp/>
+                    WriteEndElement(); // close <Comp/>
                     _complexStarted = false;
 			    }
             }
@@ -361,7 +361,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 	    protected virtual void StartComp(string id, string type)
         {
 	    	if(IsThree) {
-                if (this._complexStarted)
+                if (_complexStarted)
                 {
                     WriteEndComp();
                 }
@@ -376,7 +376,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
         public void WriteComplexMeasureValue(IKeyValue keyValue)
         {
-            this.WriteComplexAttributeValue(keyValue);
+            WriteComplexAttributeValue(keyValue);
         }
 
         /// <summary>
@@ -397,9 +397,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </param>
         public virtual void WriteGroupKeyValue(string id, string valueRen)
         {
-            this.CheckDisposed();
-            this.CheckDataSet("Can not WriteGroupKeyValue, no call has been made to StartDataset");
-            if (!this._startedGroup)
+            CheckDisposed();
+            CheckDataSet("Can not WriteGroupKeyValue, no call has been made to StartDataset");
+            if (!_startedGroup)
             {
                 throw new InvalidOperationException("Can not WriteGroupKeyValue, not in a group");
             }
@@ -435,8 +435,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </param>
         public virtual void WriteObservation(string obsConceptValue, string obsValue, params IAnnotation[] annotations)
         {
-            this.CheckDisposed();
-            this.CheckDataSet("Can not WriteObservation, no call has been made to StartDataset");
+            CheckDisposed();
+            CheckDataSet("Can not WriteObservation, no call has been made to StartDataset");
         }
 
         /// <summary>
@@ -465,8 +465,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             string obsValue, 
             params IAnnotation[] annotations)
         {
-            this.CheckDisposed();
-            this.CheckDataSet("Can not WriteObservation, no call has been made to StartDataset");
+            CheckDisposed();
+            CheckDataSet("Can not WriteObservation, no call has been made to StartDataset");
         }
 
         /// <summary>
@@ -493,7 +493,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             TimeFormat sdmxSwTimeFormat, 
             params IAnnotation[] annotations)
         {
-            this.WriteObservation(DateUtil.FormatDate(obsTime, sdmxSwTimeFormat), obsValue, annotations);
+            WriteObservation(DateUtil.FormatDate(obsTime, sdmxSwTimeFormat), obsValue, annotations);
         }
 
         /// <summary>
@@ -510,8 +510,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </param>
         public virtual void WriteSeriesKeyValue(string id, string keyValue)
         {
-            this.CheckDisposed();
-            this.CheckDataSet("Can not WriteSeriesKeyValue, no call has been made to StartDataset");
+            CheckDisposed();
+            CheckDataSet("Can not WriteSeriesKeyValue, no call has been made to StartDataset");
         }
 
         /// <summary>
@@ -520,7 +520,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <exception cref="System.ObjectDisposedException">This writer is disposed.</exception>
         protected void CheckDisposed()
         {
-            if (this._disposed)
+            if (_disposed)
             {
                 throw new ObjectDisposedException("This writer is disposed.");
             }
@@ -535,13 +535,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </param>
         protected virtual void Dispose(bool disposable)
         {
-            if (!this._disposed)
+            if (!_disposed)
             {
                 if (disposable)
                 {
                 }
 
-                this._disposed = true;
+                _disposed = true;
             }
         }
 
@@ -551,9 +551,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <param name="footer">The footer.</param>
         protected void WriteFooter(IList<IFooterMessage> footer)
         {
-            if (ObjectUtil.ValidCollection(footer) && this.IsHigherThanTwoPoinZero)
+            if (ObjectUtil.ValidCollection(footer) && IsHigherThanTwoPoinZero)
             {
-                this.WriteStartElement(
+                WriteStartElement(
                     new NamespacePrefixPair(
                         "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message/footer", 
                         "footer"), 
@@ -561,25 +561,25 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
                 foreach (IFooterMessage currentFooter in footer)
                 {
-                    this.WriteStartElement(
+                    WriteStartElement(
                         new NamespacePrefixPair(
                             "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message/footer", 
                             "footer"), 
                         ElementNameTable.Message);
 
-                    this.WriteAttributeString("code", currentFooter.Code);
+                    WriteAttributeString("code", currentFooter.Code);
 
-                    this.WriteAttributeString("severity", currentFooter.Severity.ToString());
+                    WriteAttributeString("severity", currentFooter.Severity.ToString());
 
                     foreach (ITextTypeWrapper ttw in currentFooter.FooterText)
                     {
-                        this.WriteTextType(this.Namespaces.Common, ttw, ElementNameTable.AnnotationText);
+                        WriteTextType(Namespaces.Common, ttw, ElementNameTable.AnnotationText);
                     }
 
-                    this.WriteEndElement(); // End Message
+                    WriteEndElement(); // End Message
                 }
 
-                this.WriteEndElement(); // End footer
+                WriteEndElement(); // End footer
             }
         }
     }

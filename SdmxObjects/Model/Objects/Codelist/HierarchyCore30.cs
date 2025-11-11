@@ -71,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             // LEVELS MUST BE SET BEFORE ANYTHING ELSE
             if (hierarchy.GetChildLevel() != null)
             {
-                this.level = new LevelCore(this, hierarchy.GetChildLevel());
+                level = new LevelCore(this, hierarchy.GetChildLevel());
             }
 
             if (hierarchy.GetHierarchicalCodeBeans() != null)
@@ -82,7 +82,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 }
             }
 
-            this.hasFormalLevels = hierarchy.IsFormalLevels();
+            hasFormalLevels = hierarchy.IsFormalLevels();
 
             try
             {
@@ -90,11 +90,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
         }
 
@@ -115,7 +115,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 IHierarchyV30 that = (IHierarchyV30)sdmxObject;
                 bool returnVal = true;
@@ -295,7 +295,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <inheritdoc />
         public IHierarchyV30 CloneForDate(DateTime aDate)
         {
-            var clone = this.MutableInstance.StripItems(aDate);
+            var clone = MutableInstance.StripItems(aDate);
             return clone.ImmutableInstance;
         }
 

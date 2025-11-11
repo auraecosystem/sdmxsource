@@ -96,16 +96,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         public ContactMutableObjectCore(IContact contact)
             : base(contact)
         {
-            this._id = contact.Id;
+            _id = contact.Id;
 
-            this.CopyTextTypes(contact.Name, this._names);
-            this.CopyTextTypes(contact.Role, this._roles);
-            this.CopyTextTypes(contact.Departments, this._departments);
-            this._email = new List<string>(contact.Email);
-            this._fax = new List<string>(contact.Fax);
-            this._telephone = new List<string>(contact.Telephone);
-            this._uri = new List<string>(contact.Uri);
-            this._x400 = new List<string>(contact.X400);
+            CopyTextTypes(contact.Name, _names);
+            CopyTextTypes(contact.Role, _roles);
+            CopyTextTypes(contact.Departments, _departments);
+            _email = new List<string>(contact.Email);
+            _fax = new List<string>(contact.Fax);
+            _telephone = new List<string>(contact.Telephone);
+            _uri = new List<string>(contact.Uri);
+            _x400 = new List<string>(contact.X400);
         }
 
         /// <summary>
@@ -115,7 +115,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._departments;
+                return _departments;
             }
         }
 
@@ -126,7 +126,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._email;
+                return _email;
             }
         }
 
@@ -137,7 +137,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._fax;
+                return _fax;
             }
         }
 
@@ -148,12 +148,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._id;
+                return _id;
             }
 
             set
             {
-                this._id = value;
+                _id = value;
             }
         }
 
@@ -167,7 +167,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._names;
+                return _names;
             }
         }
 
@@ -181,7 +181,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._roles;
+                return _roles;
             }
         }
 
@@ -192,7 +192,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._telephone;
+                return _telephone;
             }
         }
 
@@ -203,7 +203,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._uri;
+                return _uri;
             }
         }
 
@@ -214,7 +214,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._x400;
+                return _x400;
             }
         }
 
@@ -224,7 +224,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <param name="dept">The department.</param>
         public void AddDepartment(ITextTypeWrapperMutableObject dept)
         {
-            this._departments.Add(dept);
+            _departments.Add(dept);
         }
 
         /// <summary>
@@ -233,7 +233,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <param name="email">The email.</param>
         public void AddEmail(string email)
         {
-            this._email.Add(email);
+            _email.Add(email);
         }
 
         /// <summary>
@@ -242,7 +242,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <param name="fax">The fax.</param>
         public void AddFax(string fax)
         {
-            this._fax.Add(fax);
+            _fax.Add(fax);
         }
 
         /// <summary>
@@ -251,7 +251,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <param name="name">The name.</param>
         public void AddName(ITextTypeWrapperMutableObject name)
         {
-            this._names.Add(name);
+            _names.Add(name);
         }
 
         /// <summary>
@@ -260,7 +260,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <param name="role">The role.</param>
         public void AddRole(ITextTypeWrapperMutableObject role)
         {
-            this._roles.Add(role);
+            _roles.Add(role);
         }
 
         /// <summary>
@@ -269,7 +269,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <param name="telephone">The telephone.</param>
         public void AddTelephone(string telephone)
         {
-            this._telephone.Add(telephone);
+            _telephone.Add(telephone);
         }
 
         /// <summary>
@@ -278,7 +278,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <param name="uri">The URI.</param>
         public void AddUri(string uri)
         {
-            this._uri.Add(uri);
+            _uri.Add(uri);
         }
 
         /// <summary>
@@ -287,7 +287,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <param name="x400">The X400.</param>
         public void AddX400(string x400)
         {
-            this._x400.Add(x400);
+            _x400.Add(x400);
         }
 
         /// <summary>

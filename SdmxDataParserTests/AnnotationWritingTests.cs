@@ -93,7 +93,7 @@ namespace SdmxDataParserTests
             using (Stream writer = File.Create(outfile))
             {
                 Stopwatch sw;
-                using (IDataWriterEngine dataWriter = this._dataWriterManager.GetDataWriterEngine(new SdmxDataFormatCore(fromEnum), writer))
+                using (IDataWriterEngine dataWriter = _dataWriterManager.GetDataWriterEngine(new SdmxDataFormatCore(fromEnum), writer))
                 {
                     var header = GetHeader(dataStructureObject);
                     dataWriter.WriteHeader(header);
@@ -241,7 +241,7 @@ namespace SdmxDataParserTests
 
             int dataSetCount = 0;
             using (var location = new FileReadableDataLocation(outfile))
-            using (var reader = this._dataReaderManager.GetDataReaderEngine(location, dataStructureObject, null))
+            using (var reader = _dataReaderManager.GetDataReaderEngine(location, dataStructureObject, null))
             {
                 while (reader.MoveNextDataset())
                 {
@@ -294,7 +294,7 @@ namespace SdmxDataParserTests
         /// <returns>The <see cref="ISdmxObjects"/>.</returns>
         private ISdmxObjects GetSdmxObjects(string fileName)
         {
-            return new FileInfo(fileName).GetSdmxObjects(this._structureParsingManager);
+            return new FileInfo(fileName).GetSdmxObjects(_structureParsingManager);
         }
 
 

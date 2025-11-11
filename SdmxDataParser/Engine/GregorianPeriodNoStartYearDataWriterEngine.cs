@@ -28,7 +28,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             if (id != AttributeObject.Repyearstart)
             {
-                this.DecoratedEngine.WriteAttributeValue(id, valueRen);
+                DecoratedEngine.WriteAttributeValue(id, valueRen);
             }
         }
     }

@@ -98,9 +98,9 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 return null;
             }
 
-            this.ReadHeader(reader);
+            ReadHeader(reader);
 
-            return this.Read(reader, new MutableObjectsImpl());
+            return Read(reader, new MutableObjectsImpl());
         }
 
         /// <summary>
@@ -117,7 +117,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </returns>
         protected override ElementActions HandleTopLevel(IMutableObjects parent, object localName)
         {
-            this.HandleTopLevelBase(parent, localName);
+            HandleTopLevelBase(parent, localName);
             return null;
         }
 

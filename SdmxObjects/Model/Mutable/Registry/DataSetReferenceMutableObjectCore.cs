@@ -62,10 +62,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             if (createdFrom.DataProviderReference != null)
             {
-                this._dataProviderRef = new StructureReferenceImpl(createdFrom.DataProviderReference.TargetUrn);
+                _dataProviderRef = new StructureReferenceImpl(createdFrom.DataProviderReference.TargetUrn);
             }
 
-            this._datasetId = createdFrom.DatasetId;
+            _datasetId = createdFrom.DatasetId;
         }
 
         /// <summary>
@@ -78,12 +78,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._dataProviderRef;
+                return _dataProviderRef;
             }
 
             set
             {
-                this._dataProviderRef = value;
+                _dataProviderRef = value;
             }
         }
 
@@ -97,12 +97,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._datasetId;
+                return _datasetId;
             }
 
             set
             {
-                this._datasetId = value;
+                _datasetId = value;
             }
         }
     }

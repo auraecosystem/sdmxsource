@@ -58,7 +58,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             DataQueryType dataQueryType, 
             ISdmxObjectRetrievalManager structureRetrievalManager)
         {
-            return this._dataQueryBuilderV21.BuildComplexDataQuery(dataQueryType, structureRetrievalManager);
+            return _dataQueryBuilderV21.BuildComplexDataQuery(dataQueryType, structureRetrievalManager);
         }
 
         /// <summary>
@@ -129,7 +129,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             Org.Sdmx.Resources.SdmxMl.Schemas.V20.query.DataWhereType dataWhereType, 
             ISdmxObjectRetrievalManager structureRetrievalManager)
         {
-            return this._dataQueryBuilderV2.BuildDataQuery(dataWhereType, structureRetrievalManager);
+            return _dataQueryBuilderV2.BuildDataQuery(dataWhereType, structureRetrievalManager);
         }
 
         /// <summary>
@@ -149,7 +149,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             Org.Sdmx.Resources.SdmxMl.Schemas.V20.query.QueryType queryType, 
             ISdmxObjectRetrievalManager structureRetrievalManager)
         {
-            return this._dataQueryBuilderV2.BuildDataQuery(queryType, structureRetrievalManager);
+            return _dataQueryBuilderV2.BuildDataQuery(queryType, structureRetrievalManager);
         }
     }
 }

@@ -71,10 +71,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization
         {
             get
             {
-                if (this._headerManager != null && this._headerManager.Header != null
-                    && ObjectUtil.ValidCollection(this._headerManager.Header.Receiver))
+                if (_headerManager != null && _headerManager.Header != null
+                    && ObjectUtil.ValidCollection(_headerManager.Header.Receiver))
                 {
-                    return this._headerManager.Header.Receiver[0].Id;
+                    return _headerManager.Header.Receiver[0].Id;
                 }
 
                 return UnknownId;
@@ -88,9 +88,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization
         {
             get
             {
-                if (this._headerManager != null && this._headerManager.Header != null)
+                if (_headerManager != null && _headerManager.Header != null)
                 {
-                    string retVal = this._headerManager.Header.Sender.Id;
+                    string retVal = _headerManager.Header.Sender.Id;
                     if (retVal != null)
                     {
                         return retVal;

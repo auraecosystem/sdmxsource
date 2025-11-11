@@ -58,7 +58,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             }
 
             var builtObj = new StructureSetType();
-            this.HandleMaintainableInformation(buildFrom, builtObj);
+            HandleMaintainableInformation(buildFrom, builtObj);
 
             // MAPS
             ProcessRelatedStructures(builtObj, buildFrom);
@@ -66,7 +66,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             {
                 foreach (IStructureMapObject each in buildFrom.StructureMapList)
                 {
-                    this.ProcessStructureMap(builtObj, each);
+                    ProcessStructureMap(builtObj, each);
                 }
             }
 
@@ -74,7 +74,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             {
                 foreach (ICodelistMapObject each0 in buildFrom.CodelistMapList)
                 {
-                    this.ProcessCodelistMap(builtObj, each0);
+                    ProcessCodelistMap(builtObj, each0);
                 }
             }
 
@@ -82,7 +82,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             {
                 foreach (ICategorySchemeMapObject each1 in buildFrom.CategorySchemeMapList)
                 {
-                    this.ProcessCategorySchemeMap(builtObj, each1);
+                    ProcessCategorySchemeMap(builtObj, each1);
                 }
             }
 
@@ -90,7 +90,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             {
                 foreach (IConceptSchemeMapObject each2 in buildFrom.ConceptSchemeMapList)
                 {
-                    this.ProcessConceptSchemeMap(builtObj, each2);
+                    ProcessConceptSchemeMap(builtObj, each2);
                 }
             }
 
@@ -98,7 +98,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             {
                 foreach (IOrganisationSchemeMapObject each3 in buildFrom.OrganisationSchemeMapList)
                 {
-                    this.ProcessOrganisationSchemeMap(builtObj, each3);
+                    ProcessOrganisationSchemeMap(builtObj, each3);
                 }
             }
 
@@ -480,13 +480,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             IList<ITextTypeWrapper> names = buildFrom.Names;
             if (ObjectUtil.ValidCollection(names))
             {
-                catSchemeMap.Name = this.GetTextType(names);
+                catSchemeMap.Name = GetTextType(names);
             }
 
             IList<ITextTypeWrapper> descriptions = buildFrom.Descriptions;
             if (ObjectUtil.ValidCollection(descriptions))
             {
-                catSchemeMap.Description = this.GetTextType(descriptions);
+                catSchemeMap.Description = GetTextType(descriptions);
             }
 
             if (buildFrom.SourceRef != null)
@@ -534,9 +534,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 }
             }
 
-            if (this.HasAnnotations(buildFrom))
+            if (HasAnnotations(buildFrom))
             {
-                catSchemeMap.Annotations = this.GetAnnotationsType(buildFrom);
+                catSchemeMap.Annotations = GetAnnotationsType(buildFrom);
             }
         }
 
@@ -563,13 +563,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             IList<ITextTypeWrapper> names = buildFrom.Names;
             if (ObjectUtil.ValidCollection(names))
             {
-                codelistMap.Name = this.GetTextType(names);
+                codelistMap.Name = GetTextType(names);
             }
 
             IList<ITextTypeWrapper> descriptions = buildFrom.Descriptions;
             if (ObjectUtil.ValidCollection(descriptions))
             {
-                codelistMap.Description = this.GetTextType(descriptions);
+                codelistMap.Description = GetTextType(descriptions);
             }
 
             if (buildFrom.SourceRef != null)
@@ -626,9 +626,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 }
             }
 
-            if (this.HasAnnotations(buildFrom))
+            if (HasAnnotations(buildFrom))
             {
-                codelistMap.Annotations = this.GetAnnotationsType(buildFrom);
+                codelistMap.Annotations = GetAnnotationsType(buildFrom);
             }
         }
 
@@ -659,7 +659,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 {
                     var textForamtType = new TextFormatType();
                     componentMapType.ToTextFormat = textForamtType;
-                    this.PopulateTextFormatType(textForamtType, componentMapBean.RepMapRef.ToTextFormat);
+                    PopulateTextFormatType(textForamtType, componentMapBean.RepMapRef.ToTextFormat);
                 }
 
                 switch (componentMapBean.RepMapRef.ToValueType)
@@ -700,13 +700,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             IList<ITextTypeWrapper> names = buildFrom.Names;
             if (ObjectUtil.ValidCollection(names))
             {
-                conceptSchemeMap.Name = this.GetTextType(names);
+                conceptSchemeMap.Name = GetTextType(names);
             }
 
             IList<ITextTypeWrapper> descriptions = buildFrom.Descriptions;
             if (ObjectUtil.ValidCollection(descriptions))
             {
-                conceptSchemeMap.Description = this.GetTextType(descriptions);
+                conceptSchemeMap.Description = GetTextType(descriptions);
             }
 
             if (buildFrom.SourceRef != null)
@@ -745,9 +745,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 }
             }
 
-            if (this.HasAnnotations(buildFrom))
+            if (HasAnnotations(buildFrom))
             {
-                conceptSchemeMap.Annotations = this.GetAnnotationsType(buildFrom);
+                conceptSchemeMap.Annotations = GetAnnotationsType(buildFrom);
             }
         }
 
@@ -774,13 +774,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             IList<ITextTypeWrapper> names = buildFrom.Names;
             if (ObjectUtil.ValidCollection(names))
             {
-                orgSchemeMap.Name = this.GetTextType(names);
+                orgSchemeMap.Name = GetTextType(names);
             }
 
             IList<ITextTypeWrapper> descriptions = buildFrom.Descriptions;
             if (ObjectUtil.ValidCollection(descriptions))
             {
-                orgSchemeMap.Description = this.GetTextType(descriptions);
+                orgSchemeMap.Description = GetTextType(descriptions);
             }
 
             if (buildFrom.SourceRef != null)
@@ -819,9 +819,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 }
             }
 
-            if (this.HasAnnotations(buildFrom))
+            if (HasAnnotations(buildFrom))
             {
-                orgSchemeMap.Annotations = this.GetAnnotationsType(buildFrom);
+                orgSchemeMap.Annotations = GetAnnotationsType(buildFrom);
             }
         }
 
@@ -850,13 +850,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             IList<ITextTypeWrapper> names = buildFrom.Names;
             if (ObjectUtil.ValidCollection(names))
             {
-                structureMapType.Name = this.GetTextType(names);
+                structureMapType.Name = GetTextType(names);
             }
 
             IList<ITextTypeWrapper> descriptions = buildFrom.Descriptions;
             if (ObjectUtil.ValidCollection(descriptions))
             {
-                structureMapType.Description = this.GetTextType(descriptions);
+                structureMapType.Description = GetTextType(descriptions);
             }
 
             if (buildFrom.SourceRef != null)
@@ -899,13 +899,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 {
                     var componentMapType = new ComponentMapType();
                     structureMapType.ComponentMap.Add(componentMapType);
-                    this.ProcessComponent(componentMapType, componentMapBean);
+                    ProcessComponent(componentMapType, componentMapBean);
                 }
             }
 
-            if (this.HasAnnotations(buildFrom))
+            if (HasAnnotations(buildFrom))
             {
-                structureMapType.Annotations = this.GetAnnotationsType(buildFrom);
+                structureMapType.Annotations = GetAnnotationsType(buildFrom);
             }
         }
     }

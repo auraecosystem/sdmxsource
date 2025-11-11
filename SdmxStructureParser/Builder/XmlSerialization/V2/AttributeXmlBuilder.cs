@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 throw new ArgumentNullException("builderFactory");
             }
 
-            this._componentRoleBuilder = builderFactory.GetBuilder<ComponentRole, IStructureReference>();
+            _componentRoleBuilder = builderFactory.GetBuilder<ComponentRole, IStructureReference>();
         }
 
         /// <summary>
@@ -75,9 +75,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         public virtual AttributeType Build(IAttributeObject buildFrom)
         {
             var builtObj = new AttributeType();
-            if (this.HasAnnotations(buildFrom))
+            if (HasAnnotations(buildFrom))
             {
-                builtObj.Annotations = this.GetAnnotationsType(buildFrom);
+                builtObj.Annotations = GetAnnotationsType(buildFrom);
             }
 
             string str0 = buildFrom.AssignmentStatus;
@@ -170,12 +170,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 }
             }
 
-            this.BuildRoles(buildFrom, builtObj);
+            BuildRoles(buildFrom, builtObj);
 
             if (buildFrom.Representation != null && buildFrom.Representation.TextFormat != null)
             {
                 var textFormatType = new TextFormatType();
-                this.PopulateTextFormatType(textFormatType, buildFrom.Representation.TextFormat);
+                PopulateTextFormatType(textFormatType, buildFrom.Representation.TextFormat);
                 builtObj.TextFormat = textFormatType;
             }
 
@@ -194,11 +194,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <param name="builtObj">The built object.</param>
         private void BuildRoles(IAttributeObject buildFrom, AttributeType builtObj)
         {
-            if (this._componentRoleBuilder != null)
+            if (_componentRoleBuilder != null)
             {
                 foreach (var reference in buildFrom.ConceptRoles)
                 {
-                    var componentRole = this._componentRoleBuilder.Build(reference);
+                    var componentRole = _componentRoleBuilder.Build(reference);
                     switch (componentRole)
                     {
                         case ComponentRole.Count:

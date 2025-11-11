@@ -87,18 +87,18 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         {
             if (NameTableCache.IsElement(localName, ElementNameTable.CodelistRef))
             {
-                if (this._currentReference != null && this._currentCodelistRef != null)
+                if (_currentReference != null && _currentCodelistRef != null)
                 {
-                    this._currentCodelistRef.CodelistReference = this._currentReference.CreateReference();
+                    _currentCodelistRef.CodelistReference = _currentReference.CreateReference();
                 }
 
-                this._currentCodelistRef = null;
-                this._currentReference = null;
+                _currentCodelistRef = null;
+                _currentReference = null;
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.Hierarchy))
             {
-                var levelMutableObjects = this._currentLevels;
-                var currentHierarchy = this._currentHierarchy;
+                var levelMutableObjects = _currentLevels;
+                var currentHierarchy = _currentHierarchy;
                 SetupHierarchyLevels(levelMutableObjects, currentHierarchy);
 
                 SetupCodeRefLevels(currentHierarchy);
@@ -132,9 +132,9 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             if (NameTableCache.IsElement(localName, ElementNameTable.HierarchicalCodelist))
             {
                 var hcl = new HierarchicalCodelistMutableCore();
-                ParseAttributes(hcl, this.Attributes);
+                ParseAttributes(hcl, Attributes);
                 parent.AddHierarchicalCodelist(hcl);
-                actions = this.AddNameableAction(hcl, this.HandleChildElements);
+                actions = AddNameableAction(hcl, HandleChildElements);
             }
 
             return actions;
@@ -232,9 +232,9 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             if (NameTableCache.IsElement(localName, ElementNameTable.CodeRef))
             {
                 var cr = new CodeRefMutableCore();
-                ParseAttributes(cr, this.Attributes);
+                ParseAttributes(cr, Attributes);
                 parent.AddCodeRef(cr);
-                actions = this.BuildElementActions(cr, HandleChildElements, this.HandleTextChildElement);
+                actions = BuildElementActions(cr, HandleChildElements, HandleTextChildElement);
             }
 
             return actions;
@@ -256,7 +256,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         {
             if (NameTableCache.IsElement(localName, ElementNameTable.CodingType))
             {
-                parent.CodingFormat = HandleTextFormat(this.Attributes);
+                parent.CodingFormat = HandleTextFormat(Attributes);
                 return ElementActions.Empty;
             }
 
@@ -281,15 +281,15 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             if (NameTableCache.IsElement(localName, ElementNameTable.CodeRef))
             {
                 ICodeRefMutableObject cr = new CodeRefMutableCore();
-                ParseAttributes(cr, this.Attributes);
+                ParseAttributes(cr, Attributes);
                 parent.AddHierarchicalCode(cr);
-                actions = this.BuildElementActions(cr, HandleChildElements, this.HandleTextChildElement);
+                actions = BuildElementActions(cr, HandleChildElements, HandleTextChildElement);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.Level))
             {
                 ILevelMutableObject level = new LevelMutableCore();
-                ParseAttributes(level, this.Attributes);
-                actions = this.AddNameableAction(level, HandleChildElements, this.HandleTextChildElement);
+                ParseAttributes(level, Attributes);
+                actions = AddNameableAction(level, HandleChildElements, HandleTextChildElement);
             }
 
             return actions;
@@ -314,21 +314,21 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             {
                 var codelistRefMutableCore = new CodelistRefMutableCore();
                 parent.AddCodelistRef(codelistRefMutableCore);
-                this._currentCodelistRef = codelistRefMutableCore;
+                _currentCodelistRef = codelistRefMutableCore;
                 IReferenceInfo reference = new ReferenceInfo(SdmxStructureEnumType.CodeList);
-                this._currentReference = reference;
-                actions = this.BuildElementActions(codelistRefMutableCore, DoNothingComplex, HandleTextChildElement);
+                _currentReference = reference;
+                actions = BuildElementActions(codelistRefMutableCore, DoNothingComplex, HandleTextChildElement);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.Hierarchy))
             {
                 var hc = new HierarchyMutableCore();
-                ParseAttributes(hc, this.Attributes);
-                this._currentHierarchy = hc;
+                ParseAttributes(hc, Attributes);
+                _currentHierarchy = hc;
 
                 //// TODO java 0.9.9 no isFinal 
                 ////hc.IsFinal = Helper.TrySetFromAttribute(this.Attributes, AttributeNameTable.isFinal, hc.IsFinal);
                 parent.AddHierarchies(hc);
-                actions = this.AddNameableAction(hc, this.HandleChildElements);
+                actions = AddNameableAction(hc, HandleChildElements);
             }
 
             return actions;
@@ -345,19 +345,19 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </param>
         private void HandleTextChildElement(ICodelistRefMutableObject parent, object localName)
         {
-            if (!this.HandleReferenceTextChildElement(this._currentReference, localName))
+            if (!HandleReferenceTextChildElement(_currentReference, localName))
             {
                 if (NameTableCache.IsElement(localName, ElementNameTable.CodelistID))
                 {
-                    this._currentReference.ID = this.Text;
+                    _currentReference.ID = Text;
                 }
                 else if (NameTableCache.IsElement(localName, ElementNameTable.AgencyID))
                 {
-                    this._currentReference.AgencyId = this.Text;
+                    _currentReference.AgencyId = Text;
                 }
                 else if (NameTableCache.IsElement(localName, ElementNameTable.Alias))
                 {
-                    parent.Alias = this.Text;
+                    parent.Alias = Text;
                 }
             }
         }
@@ -375,27 +375,27 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         {
             if (NameTableCache.IsElement(localName, ElementNameTable.CodelistAliasRef))
             {
-                parent.CodelistAliasRef = this.Text;
+                parent.CodelistAliasRef = Text;
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.CodeID))
             {
-                parent.CodeId = this.Text;
+                parent.CodeId = Text;
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.LevelRef))
             {
-                parent.LevelReference = this.Text;
+                parent.LevelReference = Text;
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.NodeAliasID))
             {
-                parent.Id = this.Text;
+                parent.Id = Text;
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.ValidFrom))
             {
-                parent.ValidFrom = XmlConvert.ToDateTime(this.Text, XmlDateTimeSerializationMode.RoundtripKind);
+                parent.ValidFrom = XmlConvert.ToDateTime(Text, XmlDateTimeSerializationMode.RoundtripKind);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.ValidTo))
             {
-                parent.ValidTo = XmlConvert.ToDateTime(this.Text, XmlDateTimeSerializationMode.RoundtripKind);
+                parent.ValidTo = XmlConvert.ToDateTime(Text, XmlDateTimeSerializationMode.RoundtripKind);
             }
         }
 
@@ -412,7 +412,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         {
             if (NameTableCache.IsElement(localName, ElementNameTable.Order))
             {
-                this._currentLevels.Add(XmlConvert.ToInt32(this.Text), parent);
+                _currentLevels.Add(XmlConvert.ToInt32(Text), parent);
             }
         }
 

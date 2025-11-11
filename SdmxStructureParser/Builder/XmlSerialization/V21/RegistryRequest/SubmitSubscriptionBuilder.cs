@@ -77,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Regis
             /* foreach */
             foreach (ISubscriptionObject currentSubscription in buildFrom)
             {
-                SubscriptionType subscriptionType = this._subscriptionXmlBuilder.Build(currentSubscription);
+                SubscriptionType subscriptionType = _subscriptionXmlBuilder.Build(currentSubscription);
                 var subscriptionRequest = new SubscriptionRequestType();
                 submitSubscriptionsRequest.SubscriptionRequest.Add(subscriptionRequest);
                 subscriptionRequest.Subscription = subscriptionType;

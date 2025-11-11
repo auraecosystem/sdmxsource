@@ -55,7 +55,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// </summary>
         public CodelistReferenceType CodelistEnumeration
         {
-            get { return this.GetTypedEnumeration<CodelistReferenceType>(); }
+            get { return GetTypedEnumeration<CodelistReferenceType>(); }
         }
 
         /// <summary>
@@ -63,7 +63,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// </summary>
         public ConceptSchemeReferenceType ConceptSchemeEnumeration
         {
-            get { return this.GetTypedEnumeration<ConceptSchemeReferenceType>(); }
+            get { return GetTypedEnumeration<ConceptSchemeReferenceType>(); }
         }
 
         /// <summary>
@@ -75,7 +75,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         public virtual TextFormatType AddNewTextFormatType()
         {
             var basicComponentTextFormatType = new BasicComponentTextFormatType();
-            this.TextFormat = basicComponentTextFormatType;
+            TextFormat = basicComponentTextFormatType;
             return basicComponentTextFormatType;
         }
 
@@ -101,7 +101,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// </returns>
         public T GetTypedEnumeration<T>() where T : ItemSchemeReferenceBaseType
         {
-            XElement x = this.GetElement(_referenceName);
+            XElement x = GetElement(_referenceName);
             return XTypedServices.ToXTypedElement<T>(x, LinqToXsdTypeManager.Instance);
         }
 
@@ -127,7 +127,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// </param>
         public void SetTypedEnumeration<T>(T value) where T : ItemSchemeReferenceBaseType
         {
-            this.SetElement(_referenceName, value);
+            SetElement(_referenceName, value);
         }
     }
 }

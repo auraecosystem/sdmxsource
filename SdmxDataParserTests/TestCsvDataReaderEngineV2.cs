@@ -39,7 +39,7 @@ namespace SdmxDataParserTests
         /// </summary>
         public TestCsvDataReaderEngineV2()
         {
-            this._factory = new ReadableDataLocationFactory();
+            _factory = new ReadableDataLocationFactory();
         }
 
         /// <summary>
@@ -65,7 +65,7 @@ namespace SdmxDataParserTests
             var attributeCount = 0;
             var structureCount = 0;
 
-            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(dataFile)))
+            using (var sourceData = _factory.GetReadableDataLocation(new FileInfo(dataFile)))
             {
                 using (var dataReaderEngine = new SdmxDataReaderFactory(new DataInformationManager(), null).GetDataReaderEngine(sourceData, retrievalManager))
                 {
@@ -115,7 +115,7 @@ namespace SdmxDataParserTests
             var deleteCount = 0;
             var mergeCount = 0;
 
-            using var sourceData = this._factory.GetReadableDataLocation(new FileInfo("tests/Data/CsvV2_multiple_actions.csv"));
+            using var sourceData = _factory.GetReadableDataLocation(new FileInfo("tests/Data/CsvV2_multiple_actions.csv"));
             using var dataReaderEngine = new SdmxDataReaderFactory(new DataInformationManager(), null).GetDataReaderEngine(sourceData, retrievalManager);
             if (dataReaderEngine.MoveNextDataset())
             {
@@ -156,7 +156,7 @@ namespace SdmxDataParserTests
             var retrievalManager = new InMemoryRetrievalManager();
             retrievalManager.SaveStructures(GetSdmxObjects("tests/v21/DF_POP_COAST_TEST.xml"));
 
-            using var sourceData = this._factory.GetReadableDataLocation(new FileInfo("tests/Data/CsvV2_multiple_dataset_attributes.csv"));
+            using var sourceData = _factory.GetReadableDataLocation(new FileInfo("tests/Data/CsvV2_multiple_dataset_attributes.csv"));
             using var dataReaderEngine = new SdmxDataReaderFactory(new DataInformationManager(), null).GetDataReaderEngine(sourceData, retrievalManager);
 
             dataReaderEngine.MoveNextDataset();
@@ -182,7 +182,7 @@ namespace SdmxDataParserTests
             var retrievalManager = new InMemoryRetrievalManager();
             retrievalManager.SaveStructures(GetSdmxObjects("tests/v21/CsvV2.xml"));
 
-            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo("tests/Data/CsvV2_with_obs_value_not_all_dims.csv")))
+            using (var sourceData = _factory.GetReadableDataLocation(new FileInfo("tests/Data/CsvV2_with_obs_value_not_all_dims.csv")))
             {
                 using (var dataReaderEngine = new SdmxDataReaderFactory(new DataInformationManager(), null).GetDataReaderEngine(sourceData, retrievalManager))
                 {
@@ -202,7 +202,7 @@ namespace SdmxDataParserTests
             var retrievalManager = new InMemoryRetrievalManager();
             retrievalManager.SaveStructures(GetSdmxObjects(dsdFile));
 
-            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(dataFile)))
+            using (var sourceData = _factory.GetReadableDataLocation(new FileInfo(dataFile)))
             {
                 using (var dataReaderEngine = new SdmxDataReaderFactory(new DataInformationManager(), null).GetDataReaderEngine(sourceData, retrievalManager))
                 {
@@ -280,7 +280,7 @@ namespace SdmxDataParserTests
             var retrievalManager = new InMemoryRetrievalManager();
             retrievalManager.SaveStructures(GetSdmxObjects(dsdFile));
 
-            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(dataFile)))
+            using (var sourceData = _factory.GetReadableDataLocation(new FileInfo(dataFile)))
             {
                 using (var dataReaderEngine = new SdmxDataReaderFactory(new DataInformationManager(), null).GetDataReaderEngine(sourceData, retrievalManager))
                 {

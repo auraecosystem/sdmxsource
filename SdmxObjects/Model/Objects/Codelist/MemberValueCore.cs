@@ -51,21 +51,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 throw new ArgumentNullException(nameof(mutableObj));
             }
 
-            this._cascade = mutableObj.Cascade;
-            this._value = mutableObj.Value;
+            _cascade = mutableObj.Cascade;
+            _value = mutableObj.Value;
 
             Validate();
         }
 
         /// <inheritdoc/>
-        public CascadeSelection Cascade => this._cascade;
+        public CascadeSelection Cascade => _cascade;
 
         /// <inheritdoc/>
-        public string Value => this._value;
+        public string Value => _value;
 
         private void Validate()
         {
-            if (!ObjectUtil.ValidString(this._value))
+            if (!ObjectUtil.ValidString(_value))
             {
                 // TODO ExceptionCode
                 throw new SdmxSemmanticException("Value not set");

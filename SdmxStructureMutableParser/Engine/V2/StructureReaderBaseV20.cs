@@ -98,7 +98,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         {
             get
             {
-                return this._lang;
+                return _lang;
             }
         }
 
@@ -109,12 +109,12 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         {
             get
             {
-                return this._structure;
+                return _structure;
             }
 
             set
             {
-                this._structure = value;
+                _structure = value;
             }
         }
 
@@ -125,7 +125,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         {
             get
             {
-                return this._text;
+                return _text;
             }
         }
 
@@ -136,7 +136,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         {
             get
             {
-                return this._reader;
+                return _reader;
             }
         }
 
@@ -171,8 +171,8 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 throw new ArgumentNullException("reader");
             }
 
-            this._structure = structure;
-            this.ReadContents(reader, localName => this.HandleTopLevel(structure, localName));
+            _structure = structure;
+            ReadContents(reader, localName => HandleTopLevel(structure, localName));
             return structure;
         }
 
@@ -509,7 +509,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 throw new ArgumentNullException("textAction");
             }
 
-            Func<object, ElementActions> complexAction = BuildAction(parent, this.HandleAnnotableChildElements, action);
+            Func<object, ElementActions> complexAction = BuildAction(parent, HandleAnnotableChildElements, action);
             Action<object> simpleAction = BuildSimpleAction(parent, textAction);
             var elementActions = new ElementActions(complexAction, simpleAction);
             return elementActions;
@@ -530,10 +530,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </returns>
         protected ElementActions AddNameableAction<T>(T parent) where T : INameableMutableObject
         {
-            return this.BuildElementActions<INameableMutableObject>(
+            return BuildElementActions<INameableMutableObject>(
                 parent, 
-                this.HandleAnnotableChildElements, 
-                this.HandleNameableTextChildElement);
+                HandleAnnotableChildElements, 
+                HandleNameableTextChildElement);
         }
 
         /// <summary>
@@ -560,8 +560,8 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 throw new ArgumentNullException("action");
             }
 
-            Func<object, ElementActions> complexAction = BuildAction(parent, this.HandleAnnotableChildElements, action);
-            Action<object> simpleAction = BuildSimpleAction(parent, this.HandleNameableTextChildElement);
+            Func<object, ElementActions> complexAction = BuildAction(parent, HandleAnnotableChildElements, action);
+            Action<object> simpleAction = BuildSimpleAction(parent, HandleNameableTextChildElement);
             var elementActions = new ElementActions(complexAction, simpleAction);
             return elementActions;
         }
@@ -601,8 +601,8 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 throw new ArgumentNullException("textAction");
             }
 
-            Func<object, ElementActions> complexAction = BuildAction(parent, this.HandleAnnotableChildElements, action);
-            Action<object> simpleAction = BuildFuncAction(parent, this.HandleCommonTextChildElement, textAction);
+            Func<object, ElementActions> complexAction = BuildAction(parent, HandleAnnotableChildElements, action);
+            Action<object> simpleAction = BuildFuncAction(parent, HandleCommonTextChildElement, textAction);
             var elementActions = new ElementActions(complexAction, simpleAction);
             return elementActions;
         }
@@ -644,7 +644,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             }
 
             Func<object, ElementActions> complexAction = BuildAction(parent, action);
-            Action<object> simpleAction = BuildFuncAction(parent, this.HandleReferenceTextChildElement, textAction);
+            Action<object> simpleAction = BuildFuncAction(parent, HandleReferenceTextChildElement, textAction);
             var elementActions = new ElementActions(complexAction, simpleAction);
             return elementActions;
         }
@@ -732,7 +732,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         {
             if (NameTableCache.IsElement(localName, ElementNameTable.Annotations))
             {
-                return this.BuildElementActions(parent.Annotations, this.HandleChildElements, DoNothing);
+                return BuildElementActions(parent.Annotations, HandleChildElements, DoNothing);
             }
 
             return null;
@@ -765,7 +765,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 
             IAnnotationMutableObject annotation = new AnnotationMutableCore();
             parent.Add(annotation);
-            return this.AddSimpleAction(annotation, this.HandleTextChildElement);
+            return AddSimpleAction(annotation, HandleTextChildElement);
         }
 
         /// <summary>
@@ -788,12 +788,12 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             bool found = false;
             if (NameTableCache.IsElement(localName, ElementNameTable.Name))
             {
-                artefact.Names.Add(new TextTypeWrapperMutableCore { Value = this.Text, Locale = this.Lang });
+                artefact.Names.Add(new TextTypeWrapperMutableCore { Value = Text, Locale = Lang });
                 found = true;
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.Description))
             {
-                artefact.Descriptions.Add(new TextTypeWrapperMutableCore { Value = this.Text, Locale = this.Lang });
+                artefact.Descriptions.Add(new TextTypeWrapperMutableCore { Value = Text, Locale = Lang });
                 found = true;
             }
 
@@ -824,7 +824,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </param>
         protected void HandleNameableTextChildElement<T>(T artefact, object localName) where T : INameableMutableObject
         {
-            this.HandleCommonTextChildElement(artefact, localName);
+            HandleCommonTextChildElement(artefact, localName);
         }
 
         /// <summary>
@@ -847,12 +847,12 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             bool found = false;
             if (NameTableCache.IsElement(localName, ElementNameTable.URN))
             {
-                parent.URN = Helper.TrySetUri(this._text);
+                parent.URN = Helper.TrySetUri(_text);
                 found = true;
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.Version))
             {
-                parent.Version = this._text;
+                parent.Version = _text;
                 found = true;
             }
 
@@ -878,19 +878,19 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 
             if (NameTableCache.IsElement(localName, ElementNameTable.AnnotationTitle))
             {
-                annotation.Title = this.Text;
+                annotation.Title = Text;
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.AnnotationType))
             {
-                annotation.Type = this.Text;
+                annotation.Type = Text;
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.AnnotationURL))
             {
-                annotation.Uri = Helper.TrySetUri(this.Text);
+                annotation.Uri = Helper.TrySetUri(Text);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.AnnotationText))
             {
-                annotation.Text.Add(new TextTypeWrapperMutableCore { Value = this.Text, Locale = this.Lang });
+                annotation.Text.Add(new TextTypeWrapperMutableCore { Value = Text, Locale = Lang });
             }
         }
 
@@ -926,38 +926,38 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             IMutableReader mutableReader;
             if (NameTableCache.IsElement(localName, ElementNameTable.Dataflows))
             {
-                mutableReader = new DataflowReaderV2(this.Namespaces);
+                mutableReader = new DataflowReaderV2(Namespaces);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.CodeLists))
             {
-                mutableReader = new CodeListReaderV2(this.Namespaces);
+                mutableReader = new CodeListReaderV2(Namespaces);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.CategorySchemes))
             {
-                mutableReader = new CategorySchemeReaderV2(this.Namespaces);
+                mutableReader = new CategorySchemeReaderV2(Namespaces);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.KeyFamilies))
             {
-                mutableReader = new DataStructureReaderV2(this.Namespaces, this.ComponentRoleBuilder);
+                mutableReader = new DataStructureReaderV2(Namespaces, ComponentRoleBuilder);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.Concepts))
             {
-                mutableReader = new ConceptSchemeReaderV2(this.Namespaces);
+                mutableReader = new ConceptSchemeReaderV2(Namespaces);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.HierarchicalCodelists))
             {
-                mutableReader = new HierarchicalCodeListReaderV2(this.Namespaces);
+                mutableReader = new HierarchicalCodeListReaderV2(Namespaces);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.MetadataStructureDefinitions))
             {
-                mutableReader = new MetadataStructureReaderV2(this.Namespaces);
+                mutableReader = new MetadataStructureReaderV2(Namespaces);
             }
             else
             {
                 return null;
             }
 
-            return mutableReader.Read(this._reader, parent);
+            return mutableReader.Read(_reader, parent);
         }
 
         /// <summary>
@@ -979,10 +979,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             }
 
             bool completed = false;
-            this._elementActions.Clear();
-            this._elementActions.Push(new ElementActions(rootObject, DoNothing));
-            this._text = null;
-            this._reader = reader;
+            _elementActions.Clear();
+            _elementActions.Push(new ElementActions(rootObject, DoNothing));
+            _text = null;
+            _reader = reader;
             while (!completed && reader.Read())
             {
                 object localName;
@@ -994,28 +994,28 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                             localName = reader.LocalName;
 
                             // read the attributes
-                            this.Attributes.Clear();
+                            Attributes.Clear();
                             for (int i = 0; i < reader.AttributeCount; i++)
                             {
                                 reader.MoveToAttribute(i);
-                                this.Attributes.Add(reader.Name, reader.Value);
+                                Attributes.Add(reader.Name, reader.Value);
                             }
 
                             // get the language xml:lang if set
-                            this._lang = reader.XmlLang;
+                            _lang = reader.XmlLang;
 
                             // check if we have any actions left
-                            if (this._elementActions.Count > 0)
+                            if (_elementActions.Count > 0)
                             {
                                 // peek the last action. We pop at EndElement only.
-                                var elementActions = this._elementActions.Peek();
+                                var elementActions = _elementActions.Peek();
 
                                 // if it returns null we use ElementActions.Empty
                                 ElementActions actions = elementActions.ExecuteComplexAction(localName)
                                                          ?? elementActions;
                                 if (!isEmpty)
                                 {
-                                    this._elementActions.Push(actions);
+                                    _elementActions.Push(actions);
                                 }
                             }
 
@@ -1029,30 +1029,30 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 
                     case XmlNodeType.EndElement:
                         {
-                            if (this._elementActions.Count > 0)
+                            if (_elementActions.Count > 0)
                             {
                                 localName = reader.LocalName;
-                                ElementActions currentActions = this._elementActions.Pop();
-                                if (this._text != null)
+                                ElementActions currentActions = _elementActions.Pop();
+                                if (_text != null)
                                 {
                                     currentActions.ExecuteSimpleAction(localName);
                                 }
 
-                                this.HandleEndElement(localName);
+                                HandleEndElement(localName);
                             }
 
-                            this._text = null;
+                            _text = null;
                             break;
                         }
 
                     case XmlNodeType.Text:
                         {
-                            this._text = reader.Value;
+                            _text = reader.Value;
                             break;
                         }
                 }
 
-                completed = this._elementActions.Count == 0;
+                completed = _elementActions.Count == 0;
             }
         }
 
@@ -1189,8 +1189,8 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             /// </param>
             public ElementActions(Func<object, ElementActions> complexAction, Action<object> simpleAction)
             {
-                this._complexAction = complexAction;
-                this._simpleAction = simpleAction;
+                _complexAction = complexAction;
+                _simpleAction = simpleAction;
             }
 
             /// <summary>
@@ -1216,9 +1216,9 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             public ElementActions ExecuteComplexAction(object localName)
             {
                 ElementActions actions = null;
-                if (this._complexAction != null)
+                if (_complexAction != null)
                 {
-                    actions = this._complexAction(localName);
+                    actions = _complexAction(localName);
                 }
 
                 return actions;
@@ -1232,9 +1232,9 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             /// </param>
             public void ExecuteSimpleAction(object localName)
             {
-                if (this._simpleAction != null)
+                if (_simpleAction != null)
                 {
-                    this._simpleAction(localName);
+                    _simpleAction(localName);
                 }
             }
         }

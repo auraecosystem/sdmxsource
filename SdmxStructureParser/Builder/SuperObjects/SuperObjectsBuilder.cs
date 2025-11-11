@@ -113,15 +113,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
             ProcessSuperObjectBuilder processSuperObjectBuilder, 
             RegistrationSuperObjectBuilder registrationSuperObjectBuilder)
         {
-            this._categorySchemeSuperBeanBuilder = categorySchemeSuperBeanBuilder;
-            this._codelistSuperBeanBuilder = codelistSuperBeanBuilder;
-            this._conceptSchemeSuperObjectBuilder = conceptSchemeSuperObjectBuilder;
-            this._dataflowSuperObjectBuilder = dataflowSuperObjectBuilder;
-            this._dataStructureSuperObjectBuilder = dataStructureSuperObjectBuilder;
-            this._hierarchicalCodelistSuperObjectBuilder = hierarchicalCodelistSuperObjectBuilder;
-            this._provisionSuperObjectBuilder = provisionSuperObjectBuilder;
-            this._processSuperObjectBuilder = processSuperObjectBuilder;
-            this._registrationSuperObjectBuilder = registrationSuperObjectBuilder;
+            _categorySchemeSuperBeanBuilder = categorySchemeSuperBeanBuilder;
+            _codelistSuperBeanBuilder = codelistSuperBeanBuilder;
+            _conceptSchemeSuperObjectBuilder = conceptSchemeSuperObjectBuilder;
+            _dataflowSuperObjectBuilder = dataflowSuperObjectBuilder;
+            _dataStructureSuperObjectBuilder = dataStructureSuperObjectBuilder;
+            _hierarchicalCodelistSuperObjectBuilder = hierarchicalCodelistSuperObjectBuilder;
+            _provisionSuperObjectBuilder = provisionSuperObjectBuilder;
+            _processSuperObjectBuilder = processSuperObjectBuilder;
+            _registrationSuperObjectBuilder = registrationSuperObjectBuilder;
         }
 
         /// <summary>
@@ -149,7 +149,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         /// <exception cref="CrossReferenceException">If an artefact is not found.</exception>
         public ISuperObjects Build(ISdmxObjects buildFrom)
         {
-            return this.Build(buildFrom, null, new InMemoryRetrievalManager(buildFrom));
+            return Build(buildFrom, null, new InMemoryRetrievalManager(buildFrom));
         }
 
         /// <summary>
@@ -188,55 +188,55 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
             foreach (var categoryScheme in buildFrom.CategorySchemes)
             {
                 _log.DebugFormat("Build SuperBean: {0}", categoryScheme.Urn);
-                existingObjects.AddCategoryScheme(this._categorySchemeSuperBeanBuilder.Build(categoryScheme));
+                existingObjects.AddCategoryScheme(_categorySchemeSuperBeanBuilder.Build(categoryScheme));
             }
 
             foreach (var codelistObject in buildFrom.Codelists)
             {
                 _log.DebugFormat("Build SuperBean: {0}", codelistObject.Urn);
-                existingObjects.AddCodelist(this._codelistSuperBeanBuilder.Build(codelistObject));
+                existingObjects.AddCodelist(_codelistSuperBeanBuilder.Build(codelistObject));
             }
 
             foreach (var conceptSchemeObject in buildFrom.ConceptSchemes)
             {
                 _log.DebugFormat("Build SuperBean: {0}", conceptSchemeObject.Urn);
-                existingObjects.AddConceptScheme(this._conceptSchemeSuperObjectBuilder.Build(conceptSchemeObject, retrievalManager, existingObjects));
+                existingObjects.AddConceptScheme(_conceptSchemeSuperObjectBuilder.Build(conceptSchemeObject, retrievalManager, existingObjects));
             }
 
             foreach (var dataStructureObject in buildFrom.DataStructures)
             {
                 _log.DebugFormat("Build SuperBean: {0}", dataStructureObject.Urn);
-                existingObjects.AddDataStructure(this._dataStructureSuperObjectBuilder.Build(dataStructureObject, retrievalManager, existingObjects));
+                existingObjects.AddDataStructure(_dataStructureSuperObjectBuilder.Build(dataStructureObject, retrievalManager, existingObjects));
             }
 
             foreach (var dataflowObject in buildFrom.Dataflows)
             {
                 _log.DebugFormat("Build SuperBean: {0}", dataflowObject.Urn);
-                existingObjects.AddDataflow(this._dataflowSuperObjectBuilder.Build(dataflowObject, retrievalManager, existingObjects));
+                existingObjects.AddDataflow(_dataflowSuperObjectBuilder.Build(dataflowObject, retrievalManager, existingObjects));
             }
 
             foreach (var hierarchicalCodelistObject in buildFrom.HierarchicalCodelists)
             {
                 _log.DebugFormat("Build SuperBean: {0}", hierarchicalCodelistObject.Urn);
-                existingObjects.AddHierarchicalCodelist(this._hierarchicalCodelistSuperObjectBuilder.Build(hierarchicalCodelistObject, retrievalManager));
+                existingObjects.AddHierarchicalCodelist(_hierarchicalCodelistSuperObjectBuilder.Build(hierarchicalCodelistObject, retrievalManager));
             }
 
             foreach (var provisionAgreementObject in buildFrom.ProvisionAgreements)
             {
                 _log.DebugFormat("Build SuperBean: {0}", provisionAgreementObject.Urn);
-                existingObjects.AddProvision(this._provisionSuperObjectBuilder.Build(provisionAgreementObject, retrievalManager, existingObjects));
+                existingObjects.AddProvision(_provisionSuperObjectBuilder.Build(provisionAgreementObject, retrievalManager, existingObjects));
             }
 
             foreach (var processObject in buildFrom.Processes)
             {
                 _log.DebugFormat("Build SuperBean: {0}", processObject.Urn);
-                existingObjects.AddProcess(this._processSuperObjectBuilder.Build(processObject, retrievalManager));
+                existingObjects.AddProcess(_processSuperObjectBuilder.Build(processObject, retrievalManager));
             }
 
             foreach (var registration in buildFrom.Registrations)
             {
                 _log.DebugFormat("Build SuperBean: {0}", registration.Urn);
-                existingObjects.AddRegistration(this._registrationSuperObjectBuilder.Build(registration, retrievalManager, existingObjects));
+                existingObjects.AddRegistration(_registrationSuperObjectBuilder.Build(registration, retrievalManager, existingObjects));
             }
 
             return existingObjects;

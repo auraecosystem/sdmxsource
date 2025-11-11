@@ -54,7 +54,7 @@ internal class DocumentHeaderMetaWriter
     public DocumentHeaderMetaWriter(JsonGenerator jsonGenerator, ITranslator translator)
     {
         _jsonGenerator = jsonGenerator;
-        this._translator = translator;
+        _translator = translator;
     }
 
     /// <summary>
@@ -84,11 +84,11 @@ internal class DocumentHeaderMetaWriter
         }
         
         _log.Debug("{meta}");
-        this._jsonGenerator.WriteObjectFieldStart("meta");
-        this._jsonGenerator.WriteStringField("schema", SdmxConstants.DataJsonV20);
-        this._jsonGenerator.WriteStringField("id", id);
-        this._jsonGenerator.WriteStringField("prepared", DateUtil.FormatDateUTC(prepared));
-        this._jsonGenerator.WriteBooleanField("test", isTest);
+        _jsonGenerator.WriteObjectFieldStart("meta");
+        _jsonGenerator.WriteStringField("schema", SdmxConstants.DataJsonV20);
+        _jsonGenerator.WriteStringField("id", id);
+        _jsonGenerator.WriteStringField("prepared", DateUtil.FormatDateUTC(prepared));
+        _jsonGenerator.WriteBooleanField("test", isTest);
                     
         _jsonGenerator.WriteArrayFieldStart("contentLanguages");
         
@@ -99,13 +99,13 @@ internal class DocumentHeaderMetaWriter
         
         _jsonGenerator.WriteEndArray();
         
-        this.WriteSender(header);
-        this.WriteReceiver(header);
+        WriteSender(header);
+        WriteReceiver(header);
         
-        this._jsonGenerator.WriteEndObject();
+        _jsonGenerator.WriteEndObject();
         _log.Debug("{/meta}");
         
-        this._headerWritten = true;
+        _headerWritten = true;
     }
     
     /// <summary>
@@ -121,14 +121,14 @@ internal class DocumentHeaderMetaWriter
     
         _log.Debug("{receiver}");
     
-        this._jsonGenerator.WriteObjectFieldStart("receiver");
+        _jsonGenerator.WriteObjectFieldStart("receiver");
     
         // Simply use the first receiver.
         IParty receiver = header.Receiver[0];
-        this.WriteContactDetails(receiver);
+        WriteContactDetails(receiver);
     
         _log.Debug("{/receiver}");
-        this._jsonGenerator.WriteEndObject();
+        _jsonGenerator.WriteEndObject();
     }
     
     /// <summary>
@@ -137,7 +137,7 @@ internal class DocumentHeaderMetaWriter
     private void WriteSender(IHeader header)
     {
         _log.Debug("{sender}");
-        this._jsonGenerator.WriteObjectFieldStart("sender");
+        _jsonGenerator.WriteObjectFieldStart("sender");
     
         IParty sender = null;
         if (header != null)
@@ -145,10 +145,10 @@ internal class DocumentHeaderMetaWriter
             sender = header.Sender;
         }
     
-        this.WriteContactDetails(sender);
+        WriteContactDetails(sender);
     
         _log.Debug("{/sender}");
-        this._jsonGenerator.WriteEndObject();
+        _jsonGenerator.WriteEndObject();
     }
     /// <summary>
     /// The write contact details.
@@ -172,15 +172,15 @@ internal class DocumentHeaderMetaWriter
             }
         }
                     
-        this._jsonGenerator.WriteStringField("id", senderId);
+        _jsonGenerator.WriteStringField("id", senderId);
     
         if(textTypeWrapper != null)
         {
-            CommonWriter.WriteLocalizedText("name", "names", textTypeWrapper, this._jsonGenerator, _translator, true);
+            CommonWriter.WriteLocalizedText("name", "names", textTypeWrapper, _jsonGenerator, _translator, true);
         }
         else
         {
-            CommonWriter.WriteLocalizedText("name", "names", senderName, this._jsonGenerator, _translator);
+            CommonWriter.WriteLocalizedText("name", "names", senderName, _jsonGenerator, _translator);
         }
     }
 }

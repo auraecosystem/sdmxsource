@@ -39,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         /// <param name="buildFrom">The build from.</param>
         public void AssembleItemScheme<T>(ItemSchemeType builtObj, IItemSchemeObject<T> buildFrom) where T : IItemObject
         {
-            this.AssembleMaintainable(builtObj, buildFrom);
+            AssembleMaintainable(builtObj, buildFrom);
             if (buildFrom.Partial)
             {
                 builtObj.isPartial = true;

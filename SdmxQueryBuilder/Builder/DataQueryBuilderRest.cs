@@ -104,7 +104,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
 
             AppendProvider(dataQuery, sb);
 
-            this.AppendParameter(dataQuery, sb, dateFrom, dateTo);
+            AppendParameter(dataQuery, sb, dateFrom, dateTo);
 
             return sb.ToString();
         }
@@ -227,37 +227,37 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
             bool firstAppend = true;
             if (dataQuery.FirstNObservations != null && dataQuery.FirstNObservations != 0)
             {
-                this.AppendParam(true, "firstNObservations", dataQuery.FirstNObservations, sb);
+                AppendParam(true, "firstNObservations", dataQuery.FirstNObservations, sb);
                 firstAppend = false;
             }
 
             if (dataQuery.LastNObservations != null && dataQuery.LastNObservations != 0)
             {
-                this.AppendParam(firstAppend, "lastNObservations", dataQuery.LastNObservations, sb);
+                AppendParam(firstAppend, "lastNObservations", dataQuery.LastNObservations, sb);
                 firstAppend = false;
             }
 
             if (dataQuery.DataQueryDetail != null)
             {
-                this.AppendParam(firstAppend, "detail", dataQuery.DataQueryDetail.RestParam, sb);
+                AppendParam(firstAppend, "detail", dataQuery.DataQueryDetail.RestParam, sb);
                 firstAppend = false;
             }
 
             if (dateFrom != null)
             {
-                this.AppendParam(firstAppend, "startPeriod", DateUtil.FormatDate(dateFrom.Value, TimeFormatEnumType.Date), sb);
+                AppendParam(firstAppend, "startPeriod", DateUtil.FormatDate(dateFrom.Value, TimeFormatEnumType.Date), sb);
                 firstAppend = false;
             }
 
             if (dateTo != null)
             {
-                this.AppendParam(firstAppend, "endPeriod", DateUtil.FormatDate(dateTo.Value, TimeFormatEnumType.Date), sb);
+                AppendParam(firstAppend, "endPeriod", DateUtil.FormatDate(dateTo.Value, TimeFormatEnumType.Date), sb);
                 firstAppend = false;
             }
 
             if (dataQuery.DimensionAtObservation != null)
             {
-                this.AppendParam(firstAppend, "dimensionAtObservation", dataQuery.DimensionAtObservation, sb);
+                AppendParam(firstAppend, "dimensionAtObservation", dataQuery.DimensionAtObservation, sb);
             }
 
             if(dateFrom == null && dateTo == null && dataQuery.TimeFilters?.Count == 1)
@@ -267,11 +267,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
                 ICommonTimePeriodFilter commonTimePeriodFilter = dataQuery.TimeFilters[0];
                 if (commonTimePeriodFilter.StartOrEqualPeriod != null)
                 {
-                    this.AppendParam(firstAppend, "startPeriod", commonTimePeriodFilter.StartOrEqualPeriod, sb);
+                    AppendParam(firstAppend, "startPeriod", commonTimePeriodFilter.StartOrEqualPeriod, sb);
                 }
                 if (commonTimePeriodFilter.EndPeriod != null)
                 {
-                    this.AppendParam(firstAppend, "endPeriod", commonTimePeriodFilter.StartOrEqualPeriod, sb);
+                    AppendParam(firstAppend, "endPeriod", commonTimePeriodFilter.StartOrEqualPeriod, sb);
                 }
             }
         }

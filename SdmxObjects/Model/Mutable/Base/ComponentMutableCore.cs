@@ -76,15 +76,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 
             if (objTarget.Representation != null)
             {
-                this._representation = new RepresentationMutableCore(objTarget.Representation);
+                _representation = new RepresentationMutableCore(objTarget.Representation);
             }
 
             if (objTarget.ConceptRef != null)
             {
-                this._conceptRef = objTarget.ConceptRef.CreateMutableInstance();
+                _conceptRef = objTarget.ConceptRef.CreateMutableInstance();
             }
 
-            this._usage = objTarget.Usage;
+            _usage = objTarget.Usage;
         }
 
         /// <summary>
@@ -94,12 +94,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._conceptRef;
+                return _conceptRef;
             }
 
             set
             {
-                this._conceptRef = value;
+                _conceptRef = value;
             }
         }
 
@@ -110,12 +110,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._representation;
+                return _representation;
             }
 
             set
             {
-                this._representation = value;
+                _representation = value;
             }
         }
 
@@ -134,18 +134,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <inheritdoc/>
         public void SetEnumeration(IStructureReference representationRef)
         {
-            if (this._representation is null)
+            if (_representation is null)
             {
-                this._representation = new RepresentationMutableCore();
+                _representation = new RepresentationMutableCore();
             }
 
-            this._representation.Representation = representationRef;
+            _representation.Representation = representationRef;
         }
 
         /// <inheritdoc/>
         public virtual IComponentMutableObject SetMandatory(bool assignmentStatus)
         {
-            this._usage = assignmentStatus ? UsageType.Mandatory : UsageType.Optional;
+            _usage = assignmentStatus ? UsageType.Mandatory : UsageType.Optional;
             return this;
         }
 
@@ -154,16 +154,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             if (num.HasValue)
             {
-                if (this._representation is null)
+                if (_representation is null)
                 {
-                    this._representation = new RepresentationMutableCore();
+                    _representation = new RepresentationMutableCore();
                 }
                 IOccurenceObject occurrenceObject = new FiniteOccurenceObjectCore(num.Value);
-                this._representation.MaxOccurs = occurrenceObject;
+                _representation.MaxOccurs = occurrenceObject;
             }
-            else if (this._representation != null)
+            else if (_representation != null)
             {
-                this._representation.MaxOccurs = null;
+                _representation.MaxOccurs = null;
             }
 
             return this;
@@ -174,16 +174,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             if (num.HasValue)
             {
-                if (this._representation is null)
+                if (_representation is null)
                 {
-                    this._representation = new RepresentationMutableCore();
+                    _representation = new RepresentationMutableCore();
                 }
 
-                this._representation.MinOccurs = num.Value;
+                _representation.MinOccurs = num.Value;
             }
-            else if (this._representation != null)
+            else if (_representation != null)
             {
-                this._representation.MinOccurs = null;
+                _representation.MinOccurs = null;
             }
 
             return this;
@@ -193,30 +193,30 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <inheritdoc/>
         public void SetTextFormat(ITextFormatMutableObject textFormat)
         {
-            if (this._representation is null)
+            if (_representation is null)
             {
-                this._representation = new RepresentationMutableCore();
+                _representation = new RepresentationMutableCore();
             }
 
-            this._representation.TextFormat = textFormat;
+            _representation.TextFormat = textFormat;
         }
 
         /// <inheritdoc/>
         public ITextFormatMutableObject SetTextType(TextType tt)
         {
-            if (this._representation is null)
+            if (_representation is null)
             {
-                this._representation = new RepresentationMutableCore();
+                _representation = new RepresentationMutableCore();
             }
 
-            if (this._representation.TextFormat is null)
+            if (_representation.TextFormat is null)
             {
-                this._representation.TextFormat = new TextFormatMutableCore();
+                _representation.TextFormat = new TextFormatMutableCore();
             }
 
-            this._representation.TextFormat.TextType = tt;
+            _representation.TextFormat.TextType = tt;
 
-            return this._representation.TextFormat;
+            return _representation.TextFormat;
         }
     }
 }

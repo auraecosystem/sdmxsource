@@ -78,20 +78,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
                 throw new ArgumentNullException("objTarget");
             }
 
-            this._contentConstraintAttachment = null;
+            _contentConstraintAttachment = null;
             if (objTarget.ConstraintAttachment != null)
             {
-                this._contentConstraintAttachment = objTarget.ConstraintAttachment.CreateMutableInstance();
+                _contentConstraintAttachment = objTarget.ConstraintAttachment.CreateMutableInstance();
             }
 
             if (objTarget.IncludedSeriesKeys != null)
             {
-                this._includedSeriesKeys = new ConstraintDataKeySetMutableCore(objTarget.IncludedSeriesKeys);
+                _includedSeriesKeys = new ConstraintDataKeySetMutableCore(objTarget.IncludedSeriesKeys);
             }
 
             if (objTarget.ExcludedSeriesKeys != null)
             {
-                this._excludedSeriesKeys = new ConstraintDataKeySetMutableCore(objTarget.ExcludedSeriesKeys);
+                _excludedSeriesKeys = new ConstraintDataKeySetMutableCore(objTarget.ExcludedSeriesKeys);
             }
         }
 
@@ -102,7 +102,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         protected ConstraintMutableCore(SdmxStructureType structureType)
             : base(structureType)
         {
-            this._contentConstraintAttachment = null;
+            _contentConstraintAttachment = null;
         }
 
         /// <summary>
@@ -112,12 +112,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._contentConstraintAttachment;
+                return _contentConstraintAttachment;
             }
 
             set
             {
-                this._contentConstraintAttachment = value;
+                _contentConstraintAttachment = value;
             }
         }
 
@@ -129,12 +129,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._excludedMetadataKeys;
+                return _excludedMetadataKeys;
             }
 
             set
             {
-                this._excludedMetadataKeys = value;
+                _excludedMetadataKeys = value;
             }
         }
 
@@ -145,12 +145,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._excludedSeriesKeys;
+                return _excludedSeriesKeys;
             }
 
             set
             {
-                this._excludedSeriesKeys = value;
+                _excludedSeriesKeys = value;
             }
         }
 
@@ -162,12 +162,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._includedMetadataKeys;
+                return _includedMetadataKeys;
             }
 
             set
             {
-                this._includedMetadataKeys = value;
+                _includedMetadataKeys = value;
             }
         }
 
@@ -178,12 +178,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._includedSeriesKeys;
+                return _includedSeriesKeys;
             }
 
             set
             {
-                this._includedSeriesKeys = value;
+                _includedSeriesKeys = value;
             }
         }
     }

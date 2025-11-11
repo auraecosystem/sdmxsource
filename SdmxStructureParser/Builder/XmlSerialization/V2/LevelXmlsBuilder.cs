@@ -78,25 +78,25 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 IList<ITextTypeWrapper> names = buildFrom.Names;
                 if (ObjectUtil.ValidCollection(names))
                 {
-                    builtObj.Name = this.GetTextType(names);
+                    builtObj.Name = GetTextType(names);
                 }
 
                 IList<ITextTypeWrapper> descriptions = buildFrom.Descriptions;
                 if (ObjectUtil.ValidCollection(descriptions))
                 {
-                    builtObj.Description = this.GetTextType(descriptions);
+                    builtObj.Description = GetTextType(descriptions);
                 }
 
-                if (this.HasAnnotations(buildFrom))
+                if (HasAnnotations(buildFrom))
                 {
-                    builtObj.Annotations = this.GetAnnotationsType(buildFrom);
+                    builtObj.Annotations = GetAnnotationsType(buildFrom);
                 }
 
                 builtObj.Order = order;
                 if (buildFrom.CodingFormat != null)
                 {
                     var textFormatType = new TextFormatType();
-                    this.PopulateTextFormatType(textFormatType, buildFrom.CodingFormat);
+                    PopulateTextFormatType(textFormatType, buildFrom.CodingFormat);
                     builtObj.CodingType = textFormatType;
                 }
 

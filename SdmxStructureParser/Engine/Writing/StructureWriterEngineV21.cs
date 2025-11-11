@@ -138,19 +138,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
             if (hasRegistrations)
             {
-                return this._registrationXmlBuilderBean.BuildRegistryInterfaceDocument(
+                return _registrationXmlBuilderBean.BuildRegistryInterfaceDocument(
                     beans.Registrations, 
                     DatasetActionEnumType.Append).Untyped;
             }
 
             if (hasSubscriptions)
             {
-                return this._submitSubscriptionBuilder.BuildRegistryInterfaceDocument(
+                return _submitSubscriptionBuilder.BuildRegistryInterfaceDocument(
                     beans.Subscriptions, 
                     DatasetActionEnumType.Append).Untyped;
             }
 
-            return this._structureXmlBuilderBean.Build(beans).Untyped;
+            return _structureXmlBuilderBean.Build(beans).Untyped;
         }
     }
 }

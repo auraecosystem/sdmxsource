@@ -43,8 +43,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// <param name="annotation"></param>
         public AnnotationUrlSuperObject(IAnnotationURL annotation)
         {
-            this._locale = annotation.Locale;
-            this._uri = annotation.Uri;
+            _locale = annotation.Locale;
+            _uri = annotation.Uri;
         }
 
         /// <summary>
@@ -54,14 +54,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// <param name="locale"></param>
         public AnnotationUrlSuperObject(Uri uri, string locale)
         {
-            this._locale = locale;
-            this._uri = uri;
+            _locale = locale;
+            _uri = uri;
         }
 
         /// <inheritdoc/>
-        public string Locale => this._locale;
+        public string Locale => _locale;
 
         /// <inheritdoc/>
-        public Uri Uri => this._uri;
+        public Uri Uri => _uri;
     }
 }

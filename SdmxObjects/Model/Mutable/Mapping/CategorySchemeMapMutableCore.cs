@@ -48,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         public CategorySchemeMapMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CategorySchemeMap))
         {
-            this._categoryMaps = new List<ICategoryMapMutableObject>();
+            _categoryMaps = new List<ICategoryMapMutableObject>();
         }
 
         /// <summary>
@@ -60,12 +60,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         public CategorySchemeMapMutableCore(ICategorySchemeMapObject objTarget)
             : base(objTarget)
         {
-            this._categoryMaps = new List<ICategoryMapMutableObject>();
+            _categoryMaps = new List<ICategoryMapMutableObject>();
 
             // change CategoryMap list objectList to mutable CategoryMap objectList
             foreach (ICategoryMap map in objTarget.CategoryMaps)
             {
-                this.AddCategoryMap(new CategoryMapMutableCore(map));
+                AddCategoryMap(new CategoryMapMutableCore(map));
             }
         }
 
@@ -76,7 +76,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return new ReadOnlyCollection<ICategoryMapMutableObject>(this._categoryMaps);
+                return new ReadOnlyCollection<ICategoryMapMutableObject>(_categoryMaps);
             }
         }
 
@@ -88,7 +88,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         /// </param>
         public void AddCategoryMap(ICategoryMapMutableObject categoryMap)
         {
-            this._categoryMaps.Add(categoryMap);
+            _categoryMaps.Add(categoryMap);
         }
     }
 }

@@ -101,10 +101,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// <exception cref="SdmxSyntaxException">Unexpected Document found, expecting RegistryInterface containing Registrations.</exception>
         public virtual IList<IRegistrationInformation> ParseRegXML(IReadableDataLocation dataLocation)
         {
-            SdmxSchemaEnumType schemaVersion = this.GetSchemaVersion(dataLocation);
+            SdmxSchemaEnumType schemaVersion = GetSchemaVersion(dataLocation);
 
             ////XMLParser.ValidateXml(dataLocation, schemaVersion);
-            MessageEnumType messageType = this.GetMessageType(dataLocation);
+            MessageEnumType messageType = GetMessageType(dataLocation);
             if (messageType != MessageEnumType.Error && messageType != MessageEnumType.RegistryInterface)
             {
                 throw new SdmxSyntaxException(

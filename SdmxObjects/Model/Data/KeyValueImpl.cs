@@ -148,7 +148,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         {
             get
             {
-                return this._code;
+                return _code;
             }
         }
 
@@ -159,7 +159,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         {
             get
             {
-                return this._concept;
+                return _concept;
             }
         }
 
@@ -211,12 +211,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
                 return 1;
             }
 
-            if (this._concept.Equals(other.Concept))
+            if (_concept.Equals(other.Concept))
             {
-                return string.CompareOrdinal(this._code, other.Code);
+                return string.CompareOrdinal(_code, other.Code);
             }
 
-            return string.CompareOrdinal(this._concept, other.Concept);
+            return string.CompareOrdinal(_concept, other.Concept);
         }
 
         /// <summary>
@@ -233,7 +233,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             var that = obj as IKeyValue;
             if (that != null)
             {              
-                return this.Concept.Equals(that.Concept) && this.Code.Equals(that.Code);
+                return Concept.Equals(that.Concept) && Code.Equals(that.Code);
             }
 
             return base.Equals(obj);
@@ -245,7 +245,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <returns> The <see cref="int" /> . </returns>
         public override int GetHashCode()
         {
-            return (this._concept + this._code).GetHashCode();
+            return (_concept + _code).GetHashCode();
         }
 
         /// <summary>

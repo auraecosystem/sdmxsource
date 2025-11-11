@@ -80,9 +80,9 @@ namespace Xml.Schema.Linq.CodeGen
             ElementsToTypes();
             AttributesToTypes();
             TypesToTypes();
-            this.binding.NameMappings = 
-                this.symbolTable.schemaNameToIdentifiers;
-            return this.binding;
+            binding.NameMappings = 
+                symbolTable.schemaNameToIdentifiers;
+            return binding;
         }
 
         internal void BuildSubstitutionGroups()
@@ -195,7 +195,7 @@ namespace Xml.Schema.Linq.CodeGen
                     a.AttributeSchemaType.QualifiedName.IsEmpty && 
                     a.AttributeSchemaType.IsOrHasUnion())
                 {
-                    this.AddSimpleType(a.QualifiedName, a.AttributeSchemaType);
+                    AddSimpleType(a.QualifiedName, a.AttributeSchemaType);
                 }
             }
         }
@@ -213,7 +213,7 @@ namespace Xml.Schema.Linq.CodeGen
             typeInfo.schemaNs = xsdNamespace;
             typeInfo.typeOrigin = SchemaOrigin.Fragment;
             BuildAnnotationInformation(typeInfo, simpleType);
-            this.binding.Types.Add(typeInfo);
+            binding.Types.Add(typeInfo);
         }
 
         internal void TypeToType(XmlSchemaType st)
@@ -221,7 +221,7 @@ namespace Xml.Schema.Linq.CodeGen
             XmlSchemaSimpleType simpleType = st as XmlSchemaSimpleType;
             if (simpleType != null)
             {
-                this.AddSimpleType(simpleType.QualifiedName, simpleType);
+                AddSimpleType(simpleType.QualifiedName, simpleType);
             }
             else
             {
@@ -255,7 +255,7 @@ namespace Xml.Schema.Linq.CodeGen
         {
             foreach (XmlSchemaType st in schemas.GlobalTypes.Values)
             {
-                this.TypeToType(st);
+                TypeToType(st);
             }
         }
 
@@ -1101,7 +1101,7 @@ namespace Xml.Schema.Linq.CodeGen
             //Currently only consider fixed/default values for simple types
             if (attribute.RefName != null && !attribute.RefName.IsEmpty)
             {
-                XmlSchemaAttribute globalAtt = (XmlSchemaAttribute)this.schemas.GlobalAttributes[attribute.RefName];
+                XmlSchemaAttribute globalAtt = (XmlSchemaAttribute)schemas.GlobalAttributes[attribute.RefName];
                 propertyInfo.FixedValue = globalAtt.FixedValue;
                 propertyInfo.DefaultValue = globalAtt.DefaultValue;
             }

@@ -58,17 +58,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport.v200
         {
             _log.Debug("{errors}");
 
-            this._jsonGenerator.WriteArrayFieldStart("errors");
+            _jsonGenerator.WriteArrayFieldStart("errors");
 
-            if (this._errors != null)
+            if (_errors != null)
             {
-                foreach (var errorMessage in this._errors)
+                foreach (var errorMessage in _errors)
                 {
-                    this.WriteError(errorMessage);
+                    WriteError(errorMessage);
                 }
             }
 
-            this._jsonGenerator.WriteEndArray();
+            _jsonGenerator.WriteEndArray();
             _log.Debug("{/errors}");
         }
 
@@ -79,17 +79,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport.v200
         private void WriteError(IFooterMessage footerMessage)
         {
             _log.Debug("{error}");
-            this._jsonGenerator.WriteStartObject();
+            _jsonGenerator.WriteStartObject();
 
             if (footerMessage.Code != null)
             {
-                this._jsonGenerator.WriteStringField("code", footerMessage.Code);
+                _jsonGenerator.WriteStringField("code", footerMessage.Code);
             }
 
-            CommonWriter.WriteLocalizedText("title", "titles", footerMessage.FooterText, this._jsonGenerator, _translator);
+            CommonWriter.WriteLocalizedText("title", "titles", footerMessage.FooterText, _jsonGenerator, _translator);
 
             _log.Debug("{/error}");
-            this._jsonGenerator.WriteEndObject();
+            _jsonGenerator.WriteEndObject();
         }
     }
 }

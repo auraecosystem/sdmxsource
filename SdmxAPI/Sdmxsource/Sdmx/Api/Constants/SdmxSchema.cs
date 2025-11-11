@@ -170,7 +170,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private SdmxSchema(SdmxSchemaEnumType format, bool xmlFormat, SdmxStandard sdmxStandard)
             : base(format)
         {
-            this._xmlFormat = xmlFormat;
+            _xmlFormat = xmlFormat;
             SdmxStandard = sdmxStandard;
         }
 
@@ -218,7 +218,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// </returns>
         public bool IsXmlFormat()
         {
-            return this._xmlFormat;
+            return _xmlFormat;
         }
 
         /// <summary>
@@ -227,7 +227,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <returns> A string representing this Enumeration </returns>
         public string ToEnglishString()
         {
-            switch (this.EnumType)
+            switch (EnumType)
             {
                 case SdmxSchemaEnumType.VersionOne:
                 case SdmxSchemaEnumType.VersionTwo:
@@ -236,7 +236,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     return "SDMX " + this;
             }
 
-            return this.ToString();
+            return ToString();
         }
 
         /// <summary>
@@ -247,7 +247,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// </returns>
         public override string ToString()
         {
-            switch (this.EnumType)
+            switch (EnumType)
             {
                 case SdmxSchemaEnumType.VersionOne:
                     return "1.0";
@@ -273,7 +273,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     return "XLSX";
             }
 
-            return this.EnumType.ToString();
+            return EnumType.ToString();
         }
     }
 }

@@ -59,8 +59,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
         public Dictionary<string, XmlParsingConsumer<IDataStructureMutableObject>> GetMaintainableTagMap()
         {
             Dictionary<string, XmlParsingConsumer<IDataStructureMutableObject>> consumerMap = new Dictionary<string, XmlParsingConsumer<IDataStructureMutableObject>>();
-            consumerMap.Put("DataStructureComponents", this._dataConsumer);
-            consumerMap.Put("Metadata", (b, r) => b.MetadataStructure = this._metadataConsumer(r));
+            consumerMap.Put("DataStructureComponents", _dataConsumer);
+            consumerMap.Put("Metadata", (b, r) => b.MetadataStructure = _metadataConsumer(r));
 
             return consumerMap;
         }

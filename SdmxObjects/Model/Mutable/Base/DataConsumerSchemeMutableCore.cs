@@ -49,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             foreach (IDataConsumer idataConsumer in dataConsumerScheme.Items)
             {
-                this.AddItem(new DataConsumerMutableCore(idataConsumer));
+                AddItem(new DataConsumerMutableCore(idataConsumer));
             }
         }
 
@@ -83,7 +83,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             IDataConsumerMutableObject consumerMutableCore = new DataConsumerMutableCore();
             consumerMutableCore.Id = id;
             consumerMutableCore.AddName("en", name);
-            this.AddItem(consumerMutableCore);
+            AddItem(consumerMutableCore);
             return consumerMutableCore;
         }
     }

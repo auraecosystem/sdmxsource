@@ -46,17 +46,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         /// </param>
         public void AssembleNameable([ValidatedNotNull]NameableType assembleInto, [ValidatedNotNull]INameableObject assembleFrom)
         {
-            this.AssembleIdentifiable(assembleInto, assembleFrom);
+            AssembleIdentifiable(assembleInto, assembleFrom);
             IList<ITextTypeWrapper> names = assembleFrom.Names;
             if (ObjectUtil.ValidCollection(names))
             {
-                this.GetTextType(names, assembleInto.Name);
+                GetTextType(names, assembleInto.Name);
             }
 
             IList<ITextTypeWrapper> descriptions = assembleFrom.Descriptions;
             if (ObjectUtil.ValidCollection(descriptions))
             {
-                this.GetTextType(descriptions, assembleInto.Description);
+                GetTextType(descriptions, assembleInto.Description);
             }
         }
     }

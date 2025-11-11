@@ -58,8 +58,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         public DataflowMutableCore(IDataStructureObject dataStructure)
             : base(dataStructure)
         {
-            this.StructureType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow);
-            this._dataStructureReference = dataStructure.AsReference;
+            StructureType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow);
+            _dataStructureReference = dataStructure.AsReference;
         }
 
         /// <summary>
@@ -73,7 +73,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         {
             if (objTarget.DataStructureRef != null)
             {
-                this._dataStructureReference = objTarget.DataStructureRef.CreateMutableInstance();
+                _dataStructureReference = objTarget.DataStructureRef.CreateMutableInstance();
             }
         }
 
@@ -84,12 +84,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         {
             get
             {
-                return this._dataStructureReference;
+                return _dataStructureReference;
             }
 
             set
             {
-                this._dataStructureReference = value;
+                _dataStructureReference = value;
             }
         }
 

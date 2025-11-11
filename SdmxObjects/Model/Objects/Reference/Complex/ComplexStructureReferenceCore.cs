@@ -96,12 +96,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
             List<IComplexIdentifiableReferenceObject> childRef)
             : base(structureType, annotationRef, nameRef, descriptionRef)
         {
-            this._id = id;
-            this._agencyId = agencyId;
-            this._versionRef = versionRef;
+            _id = id;
+            _agencyId = agencyId;
+            _versionRef = versionRef;
 
             // TODO childRef defaults && null check...
-            this._childRef = childRef;
+            _childRef = childRef;
         }
 
         /// <summary>
@@ -111,7 +111,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return this._agencyId;
+                return _agencyId;
             }
         }
 
@@ -122,7 +122,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return this._childRef;
+                return _childRef;
             }
         }
 
@@ -133,7 +133,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return this._id;
+                return _id;
             }
         }
 
@@ -144,7 +144,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return this._versionRef;
+                return _versionRef;
             }
         }
     }

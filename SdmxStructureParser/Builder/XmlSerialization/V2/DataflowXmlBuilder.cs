@@ -59,7 +59,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             }
 
             var builtObj = new DataflowType();
-            this.HandleMaintainableInformation(buildFrom, builtObj);
+            HandleMaintainableInformation(buildFrom, builtObj);
 
             BuildCategorisations(categorisations, builtObj);
 

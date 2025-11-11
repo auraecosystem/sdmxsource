@@ -41,12 +41,12 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                return this.ContentField.Footer;
+                return ContentField.Footer;
             }
 
             set
             {
-                this.ContentField.Footer = value;
+                ContentField.Footer = value;
             }
         }
 
@@ -57,12 +57,12 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                return this.ContentField.Header;
+                return ContentField.Header;
             }
 
             set
             {
-                this.ContentField.Header = value;
+                ContentField.Header = value;
             }
         }
 
@@ -73,12 +73,12 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                return this.ContentField.Structures;
+                return ContentField.Structures;
             }
 
             set
             {
-                this.ContentField.Structures = value;
+                ContentField.Structures = value;
             }
         }
 

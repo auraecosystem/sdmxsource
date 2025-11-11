@@ -62,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
         public Dictionary<string, XmlParsingConsumer<ICodelistMutableObject>> GetSchemeExtraTagMap()
         {
             Dictionary<string, XmlParsingConsumer<ICodelistMutableObject>> consumerMap = new Dictionary<string, XmlParsingConsumer<ICodelistMutableObject>>();
-            consumerMap.Put("CodelistExtension", this._consumer);
+            consumerMap.Put("CodelistExtension", _consumer);
             return consumerMap;
         }
 

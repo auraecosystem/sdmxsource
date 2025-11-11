@@ -106,18 +106,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             IList<ITextTypeWrapper> names = buildFrom.Names;
             if (ObjectUtil.ValidCollection(names))
             {
-                builtObj.Name = this.GetTextType(names);
+                builtObj.Name = GetTextType(names);
             }
 
             IList<ITextTypeWrapper> descriptions = buildFrom.Descriptions;
             if (ObjectUtil.ValidCollection(descriptions))
             {
-                builtObj.Description = this.GetTextType(descriptions);
+                builtObj.Description = GetTextType(descriptions);
             }
 
-            if (this.HasAnnotations(buildFrom))
+            if (HasAnnotations(buildFrom))
             {
-                builtObj.Annotations = this.GetAnnotationsType(buildFrom);
+                builtObj.Annotations = GetAnnotationsType(buildFrom);
             }
 
             if (buildFrom.StructureUseage != null)
@@ -125,19 +125,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 if (buildFrom.StructureUseage.TargetReference.EnumType == SdmxStructureEnumType.Dataflow)
                 {
                     DataflowRefType dataflowRef = builtObj.DataflowRef = new DataflowRefType();
-                    this.PopulateDataflowRef(buildFrom.StructureUseage, dataflowRef);
+                    PopulateDataflowRef(buildFrom.StructureUseage, dataflowRef);
                 }
                 else if (buildFrom.StructureUseage.TargetReference.EnumType == SdmxStructureEnumType.MetadataFlow)
                 {
                     MetadataflowRefType metadataflowRef = builtObj.MetadataflowRef = new MetadataflowRefType();
-                    this.PopulateMetadataflowRef(buildFrom.StructureUseage, metadataflowRef);
+                    PopulateMetadataflowRef(buildFrom.StructureUseage, metadataflowRef);
                 }
             }
 
             if (buildFrom.DataproviderRef != null)
             {
                 DataProviderRefType dataProviderRef = builtObj.DataProviderRef = new DataProviderRefType();
-                this.PopulateDataproviderRef(buildFrom.DataproviderRef, dataProviderRef);
+                PopulateDataproviderRef(buildFrom.DataproviderRef, dataProviderRef);
             }
 
             return builtObj;

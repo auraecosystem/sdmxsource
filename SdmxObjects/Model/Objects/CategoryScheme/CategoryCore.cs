@@ -58,12 +58,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         public CategoryCore(IIdentifiableObject parent, ICategoryMutableObject itemMutableObject)
             : base(itemMutableObject, parent)
         {
-            this._categories = new List<ICategoryObject>();
+            _categories = new List<ICategoryObject>();
             if (itemMutableObject.Items != null)
             {
                 foreach (ICategoryMutableObject currentCat in itemMutableObject.Items)
                 {
-                    this._categories.Add(new CategoryCore(this, currentCat));
+                    _categories.Add(new CategoryCore(this, currentCat));
                 }
             }
         }
@@ -84,12 +84,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         public CategoryCore(IIdentifiableObject parent, CategoryType category)
             : base(category, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Category), parent)
         {
-            this._categories = new List<ICategoryObject>();
+            _categories = new List<ICategoryObject>();
             if (category.Item != null)
             {
                 foreach (Category currentCat in category.Item)
                 {
-                    this._categories.Add(new CategoryCore(this, currentCat.Content));
+                    _categories.Add(new CategoryCore(this, currentCat.Content));
                 }
             }
         }
@@ -126,12 +126,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                 throw new ArgumentNullException("category");
             }
 
-            this._categories = new List<ICategoryObject>();
+            _categories = new List<ICategoryObject>();
             if (category.Category != null)
             {
                 foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.CategoryType currentCat in category.Category)
                 {
-                    this._categories.Add(new CategoryCore(this, currentCat));
+                    _categories.Add(new CategoryCore(this, currentCat));
                 }
             }
         }
@@ -143,7 +143,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         {
             get
             {
-                return new List<ICategoryObject>(this._categories);
+                return new List<ICategoryObject>(_categories);
             }
         }
 
@@ -176,15 +176,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var that = (ICategoryObject)sdmxObject;
-                if (!this.Equivalent(this._categories, that.Items, includeFinalProperties))
+                if (!Equivalent(_categories, that.Items, includeFinalProperties))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsNameable(that, includeFinalProperties);
+                return DeepEqualsNameable(that, includeFinalProperties);
             }
 
             return false;
@@ -204,16 +204,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var that = (ICategoryObject)sdmxObject;
-                if (!this.Equivalent(this._categories, that.Items, includeFinalProperties))
+                if (!Equivalent(_categories, that.Items, includeFinalProperties))
                 {
-                    diff.AddDiff(sdmxObject, "categories", this._categories, that.Items);
+                    diff.AddDiff(sdmxObject, "categories", _categories, that.Items);
                     return false;
                 }
 
-                return this.DeepEqualsNameable(that, includeFinalProperties);
+                return DeepEqualsNameable(that, includeFinalProperties);
             }
 
             return false;
@@ -227,7 +227,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this._categories, composites);
+            AddToCompositeSet(_categories, composites);
             return composites;
         }
     }

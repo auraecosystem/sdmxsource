@@ -44,8 +44,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Valuelist
         /// </param> 
         public ValueListMutableCore(IValueListObject sdmxObject) : base(sdmxObject)
         {
-            this._partial = sdmxObject.IsPartial;
-            this._valueItems = new List<IValueItemMutableObject>();
+            _partial = sdmxObject.IsPartial;
+            _valueItems = new List<IValueItemMutableObject>();
             foreach (IValueItemObject valueItem in sdmxObject.Items)
             {
                 _valueItems.Add(new ValueItemMutableCore(valueItem));
@@ -73,7 +73,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Valuelist
             IValueItemMutableObject code = new ValueItemMutableCore();
             code.Id = id;
             code.AddName("en", name);
-            this.AddItem(code);
+            AddItem(code);
             return code;
         }
     }

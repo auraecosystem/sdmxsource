@@ -47,9 +47,9 @@ namespace SdmxCoreTests.Format.Ml.Writer
         public AbstractStaxWriterTest(SdmxStructureEnumType? structureType, SdmxSchema version, IStructureWriterEngine writer)
             : base(structureType, version)
         {
-            this._structureType = structureType;
-            this._writer = writer;
-            this._version = version;
+            _structureType = structureType;
+            _writer = writer;
+            _version = version;
         }
 
         protected void AssertWriter(params IMaintainableObject[] maints)

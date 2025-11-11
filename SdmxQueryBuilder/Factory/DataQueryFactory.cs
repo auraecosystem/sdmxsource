@@ -71,8 +71,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
         public DataQueryFactory(IHeader defaultHeader, IToolIndicator toolIndicator)
         {
             //// TODO header factory.
-            this._defaultHeader = defaultHeader;
-            this._toolIndicator = toolIndicator;
+            _defaultHeader = defaultHeader;
+            _toolIndicator = toolIndicator;
         }
 
         /// <summary>
@@ -81,8 +81,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
         /// <param name="toolIndicator">The tool indicator.</param>
         public DataQueryFactory(IToolIndicator toolIndicator)
         {
-            this._toolIndicator = toolIndicator;
-            this._defaultHeader = new HeaderImpl(UnknownId, UnknownId);
+            _toolIndicator = toolIndicator;
+            _defaultHeader = new HeaderImpl(UnknownId, UnknownId);
         }
 
         /// <summary>
@@ -105,12 +105,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
         {
             if (format is RestQueryFormat)
             {
-                return (IDataQueryBuilder<T>)this._dataQueryBuilderRest;
+                return (IDataQueryBuilder<T>)_dataQueryBuilderRest;
             }
 
             if (format is QueryMessageV2Format)
             {
-                IDataQueryBuilder<XDocument> dataQueryBuilder = new CommentDataQueryBuilder(this._toolIndicator, new XDocumentDataQueryBuilderV2(this._defaultHeader, new StructureHeaderXmlBuilder()));
+                IDataQueryBuilder<XDocument> dataQueryBuilder = new CommentDataQueryBuilder(_toolIndicator, new XDocumentDataQueryBuilderV2(_defaultHeader, new StructureHeaderXmlBuilder()));
                 return dataQueryBuilder as IDataQueryBuilder<T>;
             }
 

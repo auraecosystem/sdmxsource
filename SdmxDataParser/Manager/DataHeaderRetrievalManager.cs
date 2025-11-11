@@ -68,8 +68,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// </param>
         public DataHeaderRetrievalManager(XmlReader parser, IDataStructureObject defaultDataStructureObject)
         {
-            this._parser = parser;
-            this._defaultDataStructureObject = defaultDataStructureObject;
+            _parser = parser;
+            _defaultDataStructureObject = defaultDataStructureObject;
         }
 
         /// <summary>
@@ -80,7 +80,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         {
             get
             {
-                return ProcessHeader(this._parser, this._defaultDataStructureObject);
+                return ProcessHeader(_parser, _defaultDataStructureObject);
             }
         }
 

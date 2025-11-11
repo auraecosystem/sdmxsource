@@ -58,12 +58,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                 assembleInto = pair.Key;
                 assembleFrom = pair.Value;
 
-                this.AssembleNameable(assembleInto, assembleFrom);
+                AssembleNameable(assembleInto, assembleFrom);
                 if (assembleFrom.CodingFormat != null)
                 {
                     var codingTextFormatType = new CodingTextFormatType();
                     assembleInto.CodingFormat = codingTextFormatType;
-                    this._textFormatAssembler.Assemble(codingTextFormatType, assembleFrom.CodingFormat);
+                    _textFormatAssembler.Assemble(codingTextFormatType, assembleFrom.CodingFormat);
                 }
 
                 if (assembleFrom.ChildLevel != null)

@@ -54,7 +54,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         public AttributeListMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AttributeDescriptor))
         {
-            this._attributes = new List<IAttributeMutableObject>();
+            _attributes = new List<IAttributeMutableObject>();
         }
 
         /// <summary>
@@ -72,17 +72,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
                 throw new ArgumentNullException("objTarget");
             }
 
-            this._attributes = new List<IAttributeMutableObject>();
+            _attributes = new List<IAttributeMutableObject>();
             if (objTarget.Attributes != null)
             {
                 foreach (IAttributeObject currentAttribute in objTarget.Attributes)
                 {
-                    this._attributes.Add(new AttributeMutableCore(currentAttribute));
+                    _attributes.Add(new AttributeMutableCore(currentAttribute));
                 }
             }
             if (objTarget.MetadataAttributes != null)
             {
-                this._metadataAttributes.AddRange(
+                _metadataAttributes.AddRange(
                     objTarget.MetadataAttributes.Select(ma => new MetadataAttributeUsageMutableCore(ma)));
             }
         }
@@ -94,12 +94,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                return this._attributes;
+                return _attributes;
             }
         }
 
         /// <inheritdoc/>
-        public IList<IMetadataAttributeUsageMutableObject> MetadataAttributes => this._metadataAttributes;
+        public IList<IMetadataAttributeUsageMutableObject> MetadataAttributes => _metadataAttributes;
 
         /// <summary>
         ///     Adds the specifiedd attribute.
@@ -109,7 +109,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// </param>
         public void AddAttribute(IAttributeMutableObject attribute)
         {
-            this._attributes.Add(attribute);
+            _attributes.Add(attribute);
         }
     }
 }

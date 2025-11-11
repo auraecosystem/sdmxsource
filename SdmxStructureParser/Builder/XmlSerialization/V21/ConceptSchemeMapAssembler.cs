@@ -57,7 +57,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         public virtual void Assemble(ConceptSchemeMapType assembleInto, IConceptSchemeMapObject assembleFrom)
         {
             // Populate it from inherited super
-            this.AssembleSchemeMap(assembleInto, assembleFrom);
+            AssembleSchemeMap(assembleInto, assembleFrom);
         }
 
         /// <summary>

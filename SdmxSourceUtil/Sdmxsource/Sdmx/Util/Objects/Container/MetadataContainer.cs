@@ -44,14 +44,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
 
         public DatasetAction Action
         {
-            set => this.action = value;
-            get => this.action;
+            set => action = value;
+            get => action;
         }
         
         public IHeader Header
         {
-            get => this.header;
-            set => this.header = value;
+            get => header;
+            set => header = value;
         }
 
         public void SetHeader(IHeader header)

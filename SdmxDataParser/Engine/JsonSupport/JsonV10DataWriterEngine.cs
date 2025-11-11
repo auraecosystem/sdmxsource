@@ -119,10 +119,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             }
 
 
-            this._jsonGenerator = new JsonGenerator(new StreamWriter(outStream, new UTF8Encoding(false)));
+            _jsonGenerator = new JsonGenerator(new StreamWriter(outStream, new UTF8Encoding(false)));
 
-            this._superObjectRetrievalManager = superObjectRetrievalManager;
-            this._translator = translator;
+            _superObjectRetrievalManager = superObjectRetrievalManager;
+            _translator = translator;
         }
 
         /// <summary>
@@ -133,7 +133,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         public void Close(params IFooterMessage[] footer)
         {
-            this.Dispose();
+            Dispose();
         }
 
         /// <summary>
@@ -141,7 +141,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </summary>
         public void Dispose()
         {
-            this.Dispose(true);
+            Dispose(true);
             GC.SuppressFinalize(this);
         }
 
@@ -162,10 +162,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         public void StartDataset(IDataflowObject dataflow, IDataStructureObject dsd, IDatasetHeader header, params IAnnotation[] annotations)
         {
-            if (!this._headerWritten)
+            if (!_headerWritten)
             {
                 // Start document
-                this._jsonGenerator.WriteStartObject();
+                _jsonGenerator.WriteStartObject();
 
                 // Create the appropriate internal writer.
                 string dimensionAtObservation = null;
@@ -182,18 +182,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
                 if (dimensionAtObservation == DatasetStructureReference.AllDimensions)
                 {
-                    this._internalWriter = new JsonV10FlatDataWriter(this._jsonGenerator, this._superObjectRetrievalManager, this._translator);
+                    _internalWriter = new JsonV10FlatDataWriter(_jsonGenerator, _superObjectRetrievalManager, _translator);
                 }
                 else
                 {
-                    this._internalWriter = new JsonV10SeriesDataWriter(this._jsonGenerator, this._superObjectRetrievalManager, this._translator);
+                    _internalWriter = new JsonV10SeriesDataWriter(_jsonGenerator, _superObjectRetrievalManager, _translator);
                 }
 
-                this.WriteDocumentHeader();
-                this._headerWritten = true;
+                WriteDocumentHeader();
+                _headerWritten = true;
             }
 
-            this._internalWriter.StartDataset(dataflow, dsd, header, annotations);
+            _internalWriter.StartDataset(dataflow, dsd, header, annotations);
         }
 
         /// <summary>
@@ -207,7 +207,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         public void StartGroup(string groupId, params IAnnotation[] annotations)
         {
-            this._internalWriter.StartGroup(groupId, annotations);
+            _internalWriter.StartGroup(groupId, annotations);
         }
 
         /// <summary>
@@ -218,7 +218,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         public void StartSeries(params IAnnotation[] annotations)
         {
-            this._internalWriter.StartSeries(annotations);
+            _internalWriter.StartSeries(annotations);
         }
 
         /// <summary>
@@ -232,7 +232,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         public void WriteAttributeValue(string id, string valueRen)
         {
-            this._internalWriter.WriteAttributeValue(id, valueRen);
+            _internalWriter.WriteAttributeValue(id, valueRen);
         }
 
         public void WriteComplexAttributeValue(IKeyValue keyValue)
@@ -256,7 +256,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         public void WriteGroupKeyValue(string id, string valueRen)
         {
-            this._internalWriter.WriteGroupKeyValue(id, valueRen);
+            _internalWriter.WriteGroupKeyValue(id, valueRen);
         }
 
         /// <summary>
@@ -267,7 +267,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         public void WriteHeader(IHeader header)
         {
-            this._header = header;
+            _header = header;
 
             // Don't attempt to write the header yet, since the internalWriter object has not been set up.
             // The header will be written by the JSON DataWriterEngines before the first Dataset is written.
@@ -292,7 +292,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         public void WriteObservation(string obsConceptValue, string obsValue, params IAnnotation[] annotations)
         {
-            this._internalWriter.WriteObservation(obsConceptValue, obsValue, annotations);
+            _internalWriter.WriteObservation(obsConceptValue, obsValue, annotations);
         }
 
         /// <summary>
@@ -312,7 +312,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         public void WriteObservation(string observationConceptId, string obsConceptValue, string obsValue, params IAnnotation[] annotations)
         {
-            this._internalWriter.WriteObservation(observationConceptId, obsConceptValue, obsValue, annotations);
+            _internalWriter.WriteObservation(observationConceptId, obsConceptValue, obsValue, annotations);
         }
 
         /// <summary>
@@ -332,7 +332,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         public void WriteObservation(DateTime obsTime, string obsValue, TimeFormat sdmxSwTimeFormat, params IAnnotation[] annotations)
         {
-            this._internalWriter.WriteObservation(obsTime, obsValue, sdmxSwTimeFormat, annotations);
+            _internalWriter.WriteObservation(obsTime, obsValue, sdmxSwTimeFormat, annotations);
         }
 
         public void WriteObservation(string obsConceptValue, params IAnnotation[] annotations)
@@ -351,7 +351,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         public void WriteSeriesKeyValue(string id, string valueRen)
         {
-            this._internalWriter.WriteSeriesKeyValue(id, valueRen);
+            _internalWriter.WriteSeriesKeyValue(id, valueRen);
         }
 
         /// <summary>
@@ -362,22 +362,22 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         protected virtual void Dispose(bool disposable)
         {
-            if (!this._disposed)
+            if (!_disposed)
             {
                 if (disposable)
                 {
-                    if (this._internalWriter != null)
+                    if (_internalWriter != null)
                     {
-                        this._internalWriter.Close();
+                        _internalWriter.Close();
                     }
 
-                    if (this._jsonGenerator != null)
+                    if (_jsonGenerator != null)
                     {
-                        this._jsonGenerator.Close();
+                        _jsonGenerator.Close();
                     }
                 }
 
-                this._disposed = true;
+                _disposed = true;
             }
         }
 
@@ -403,15 +403,15 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 }
             }
                 
-            this._jsonGenerator.WriteStringField("id", senderId);
+            _jsonGenerator.WriteStringField("id", senderId);
 
             if(textTypeWrapper != null)
             {
-                this._internalWriter.WriteLocalizedText("name", "names", textTypeWrapper, true);
+                _internalWriter.WriteLocalizedText("name", "names", textTypeWrapper, true);
             }
             else
             {
-                this._internalWriter.WriteLocalizedText("name", "names", senderName);
+                _internalWriter.WriteLocalizedText("name", "names", senderName);
             }
         }
 
@@ -424,11 +424,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             DateTime prepared;
             bool isTest;
 
-            if (this._header != null)
+            if (_header != null)
             {
-                id = this._header.Id;
-                prepared = this._header.Prepared.GetValueOrDefault(DateTime.Now);
-                isTest = this._header.Test;
+                id = _header.Id;
+                prepared = _header.Prepared.GetValueOrDefault(DateTime.Now);
+                isTest = _header.Test;
             }
             else
             {
@@ -438,11 +438,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             }
 
             _log.Debug("{meta}");
-            this._jsonGenerator.WriteObjectFieldStart("meta");
-            this._jsonGenerator.WriteStringField("schema", SdmxConstants.DataJsonV10);
-            this._jsonGenerator.WriteStringField("id", id);
-            this._jsonGenerator.WriteStringField("prepared", DateUtil.FormatDateUTC(prepared));
-            this._jsonGenerator.WriteBooleanField("test", isTest);
+            _jsonGenerator.WriteObjectFieldStart("meta");
+            _jsonGenerator.WriteStringField("schema", SdmxConstants.DataJsonV10);
+            _jsonGenerator.WriteStringField("id", id);
+            _jsonGenerator.WriteStringField("prepared", DateUtil.FormatDateUTC(prepared));
+            _jsonGenerator.WriteBooleanField("test", isTest);
             
             _jsonGenerator.WriteArrayFieldStart("contentLanguages");
 
@@ -453,13 +453,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             _jsonGenerator.WriteEndArray();
 
-            this.WriteSender();
-            this.WriteReceiver();
+            WriteSender();
+            WriteReceiver();
 
-            this._jsonGenerator.WriteEndObject();
+            _jsonGenerator.WriteEndObject();
             _log.Debug("{/meta}");
 
-            this._headerWritten = true;
+            _headerWritten = true;
         }
 
         /// <summary>
@@ -467,7 +467,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </summary>
         private void WriteReceiver()
         {
-            if (this._header == null || !ObjectUtil.ValidCollection(this._header.Receiver))
+            if (_header == null || !ObjectUtil.ValidCollection(_header.Receiver))
             {
                 // Do not write receiver since it's empty.
                 return;
@@ -475,14 +475,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             _log.Debug("{receiver}");
 
-            this._jsonGenerator.WriteObjectFieldStart("receiver");
+            _jsonGenerator.WriteObjectFieldStart("receiver");
 
             // Simply use the first receiver.
-            IParty receiver = this._header.Receiver[0];
-            this.WriteContactDetails(receiver);
+            IParty receiver = _header.Receiver[0];
+            WriteContactDetails(receiver);
 
             _log.Debug("{/receiver}");
-            this._jsonGenerator.WriteEndObject();
+            _jsonGenerator.WriteEndObject();
         }
 
         /// <summary>
@@ -491,18 +491,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         private void WriteSender()
         {
             _log.Debug("{sender}");
-            this._jsonGenerator.WriteObjectFieldStart("sender");
+            _jsonGenerator.WriteObjectFieldStart("sender");
 
             IParty sender = null;
-            if (this._header != null)
+            if (_header != null)
             {
-                sender = this._header.Sender;
+                sender = _header.Sender;
             }
 
-            this.WriteContactDetails(sender);
+            WriteContactDetails(sender);
 
             _log.Debug("{/sender}");
-            this._jsonGenerator.WriteEndObject();
+            _jsonGenerator.WriteEndObject();
         }
     }
 }

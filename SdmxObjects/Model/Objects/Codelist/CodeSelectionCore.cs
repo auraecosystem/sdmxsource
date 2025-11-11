@@ -52,21 +52,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 throw new ArgumentNullException(nameof(mutableObj));
             }
 
-            this._memberValues.AddRange(mutableObj.MemberValues.Select(v => new MemberValueCore(v)));
-            this._isInclusive = mutableObj.IsInclusive;
+            _memberValues.AddRange(mutableObj.MemberValues.Select(v => new MemberValueCore(v)));
+            _isInclusive = mutableObj.IsInclusive;
 
             Validate();
         }
 
         /// <inheritdoc/>
-        public bool IsInclusive => this._isInclusive;
+        public bool IsInclusive => _isInclusive;
 
         /// <inheritdoc/>
-        public IList<IMemberValue> MemberValues => new ReadOnlyCollection<IMemberValue>(this._memberValues);
+        public IList<IMemberValue> MemberValues => new ReadOnlyCollection<IMemberValue>(_memberValues);
 
         private void Validate()
         {
-            if (!this._memberValues.Any())
+            if (!_memberValues.Any())
             {
                 // TODO ExceptionCode
                 throw new SdmxSemmanticException("Member Value list cannot be empty");

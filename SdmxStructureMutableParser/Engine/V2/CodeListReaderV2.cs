@@ -75,9 +75,9 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             if (NameTableCache.IsElement(localName, ElementNameTable.CodeList))
             {
                 ICodelistMutableObject codelist = new CodelistMutableCore();
-                ParseAttributes(codelist, this.Attributes);
+                ParseAttributes(codelist, Attributes);
                 parent.AddCodelist(codelist);
-                actions = this.AddNameableAction(codelist, this.HandleChildElements);
+                actions = AddNameableAction(codelist, HandleChildElements);
             }
 
             return actions;
@@ -101,14 +101,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             if (NameTableCache.IsElement(localName, ElementNameTable.Code))
             {
                 var code = new CodeMutableCore();
-                code.Id = Helper.TrySetFromAttribute(this.Attributes, AttributeNameTable.value, code.Id);
+                code.Id = Helper.TrySetFromAttribute(Attributes, AttributeNameTable.value, code.Id);
                 code.ParentCode = Helper.TrySetFromAttribute(
-                    this.Attributes, 
+                    Attributes, 
                     AttributeNameTable.parentCode, 
                     code.ParentCode);
-                code.Urn = Helper.TrySetFromAttribute(this.Attributes, AttributeNameTable.urn, code.Urn);
+                code.Urn = Helper.TrySetFromAttribute(Attributes, AttributeNameTable.urn, code.Urn);
                 parent.AddItem(code);
-                actions = this.BuildElementActions(code, this.HandleAnnotableChildElements, this.HandleTextChildElement);
+                actions = BuildElementActions(code, HandleAnnotableChildElements, HandleTextChildElement);
             }
 
             return actions;
@@ -128,7 +128,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             if (NameTableCache.IsElement(localName, ElementNameTable.Description))
             {
                 //// NOTE in SDMX 2.0 Code has only description. The Common API expects it to have Name. So we put Code description to Name.
-                code.Names.Add(new TextTypeWrapperMutableCore { Value = this.Text, Locale = this.Lang });
+                code.Names.Add(new TextTypeWrapperMutableCore { Value = Text, Locale = Lang });
             }
         }
 

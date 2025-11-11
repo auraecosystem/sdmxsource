@@ -124,7 +124,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private DataQueryDetail(DataQueryDetailEnumType enumType, string restParam)
             : base(enumType)
         {
-            this._restParam = restParam;
+            _restParam = restParam;
         }
 
         /// <summary>
@@ -145,7 +145,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._restParam;
+                return _restParam;
             }
         }
 

@@ -95,7 +95,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             HeaderType headerType;
             if (beans.Header != null)
             {
-                headerType = this._headerXmlsBuilder.Build(beans.Header);
+                headerType = _headerXmlsBuilder.Build(beans.Header);
                 regInterface.Header = headerType;
             }
             else

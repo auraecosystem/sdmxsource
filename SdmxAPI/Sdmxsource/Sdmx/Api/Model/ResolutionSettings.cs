@@ -113,9 +113,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Model
             ResolveCrossReferences resolveCrossRef, 
             int resolutionDepth)
         {
-            this._resolveExternal = resolveExternal;
-            this._resolveCrossRef = resolveCrossRef;
-            this._resolutionDepth = resolutionDepth;
+            _resolveExternal = resolveExternal;
+            _resolveCrossRef = resolveCrossRef;
+            _resolutionDepth = resolutionDepth;
         }
 
         /// <summary>
@@ -130,8 +130,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Model
         /// </param>
         public ResolutionSettings(ResolveExternalSetting resolveExternal, ResolveCrossReferences resolveCrossRef)
         {
-            this._resolveExternal = resolveExternal;
-            this._resolveCrossRef = resolveCrossRef;
+            _resolveExternal = resolveExternal;
+            _resolveCrossRef = resolveCrossRef;
         }
 
         /// <summary>
@@ -142,8 +142,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Model
         {
             get
             {
-                return this._resolveExternal == ResolveExternalSetting.ResolveLenient
-                       || this._resolveExternal == ResolveExternalSetting.ResolveSubstituteLenient;
+                return _resolveExternal == ResolveExternalSetting.ResolveLenient
+                       || _resolveExternal == ResolveExternalSetting.ResolveSubstituteLenient;
             }
         }
 
@@ -154,7 +154,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model
         {
             get
             {
-                return this._resolutionDepth;
+                return _resolutionDepth;
             }
         }
 
@@ -166,7 +166,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model
         {
             get
             {
-                return this._resolveCrossRef == Model.ResolveCrossReferences.ResolveAll;
+                return _resolveCrossRef == Model.ResolveCrossReferences.ResolveAll;
             }
         }
 
@@ -177,7 +177,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model
         {
             get
             {
-                return this._resolveCrossRef;
+                return _resolveCrossRef;
             }
         }
 
@@ -189,7 +189,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model
         {
             get
             {
-                return this._resolveCrossRef != Model.ResolveCrossReferences.DoNotResolve;
+                return _resolveCrossRef != Model.ResolveCrossReferences.DoNotResolve;
             }
         }
 
@@ -200,7 +200,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model
         {
             get
             {
-                return this._resolveExternal;
+                return _resolveExternal;
             }
         }
 
@@ -212,7 +212,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model
         {
             get
             {
-                return this._resolveExternal != ResolveExternalSetting.DoNotResolve;
+                return _resolveExternal != ResolveExternalSetting.DoNotResolve;
             }
         }
 
@@ -225,8 +225,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Model
         {
             get
             {
-                return this._resolveExternal == ResolveExternalSetting.ResolveSubstitute
-                       || this._resolveExternal == ResolveExternalSetting.ResolveSubstituteLenient;
+                return _resolveExternal == ResolveExternalSetting.ResolveSubstitute
+                       || _resolveExternal == ResolveExternalSetting.ResolveSubstituteLenient;
             }
         }
 
@@ -238,7 +238,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model
         /// </returns>
         public object Clone()
         {
-            return new ResolutionSettings(this._resolveExternal, this._resolveCrossRef, this._resolutionDepth);
+            return new ResolutionSettings(_resolveExternal, _resolveCrossRef, _resolutionDepth);
         }
 
         /// <summary>
@@ -249,8 +249,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Model
         /// </returns>
         public override string ToString()
         {
-            return "Resolve external=" + this._resolveExternal + ", resolve cross references=" + this._resolveCrossRef
-                   + ", resolution depth=" + this._resolutionDepth;
+            return "Resolve external=" + _resolveExternal + ", resolve cross references=" + _resolveCrossRef
+                   + ", resolution depth=" + _resolutionDepth;
         }
     }
 }

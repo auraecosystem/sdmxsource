@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SubmissionResponse
             string subscriberId)
             : base(structureReference, errorList)
         {
-            this._subscriberId = subscriberId;
+            _subscriberId = subscriberId;
         }
 
         /// <summary>
@@ -65,7 +65,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SubmissionResponse
         {
             get
             {
-                return this._subscriberId;
+                return _subscriberId;
             }
         }
     }

@@ -37,14 +37,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common
         public CommonTimePeriodFilter(LogicalOperator logicalOperator, ISdmxDate startOrEqualPeriod, ISdmxDate endPeriod)
         {
             this.logicalOperator = logicalOperator;
-            this.value = startOrEqualPeriod;
+            value = startOrEqualPeriod;
             this.endPeriod = endPeriod;
             Validate();
         }
 
         private void Validate()
         {
-            if (this.value == null && this.endPeriod == null)
+            if (value == null && endPeriod == null)
             {
                 throw new SdmxSemmanticException("At least a start/equals or end period must be provided");
             }
@@ -57,7 +57,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common
 
         public ICommonTimePeriodFilter With(LogicalOperator logicalOperator)
         {
-            return new CommonTimePeriodFilter(logicalOperator, this.value, this.endPeriod);
+            return new CommonTimePeriodFilter(logicalOperator, value, endPeriod);
         }
 
         public static CommonTimePeriodBuilder Create(LogicalOperator logicalOperator)

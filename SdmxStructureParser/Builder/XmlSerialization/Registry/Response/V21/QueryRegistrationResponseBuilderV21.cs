@@ -65,7 +65,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
 
             var statusMessage = new StatusMessageType();
             returnType.StatusMessage = statusMessage;
-            this.AddStatus(statusMessage, exception);
+            AddStatus(statusMessage, exception);
 
             return responseType;
         }
@@ -114,7 +114,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
 
                     var resultType = new ResultType();
                     queryResult.DataResult = resultType;
-                    RegistrationType registrationType = this._registrationXmlBuilder.Build(currentRegistration);
+                    RegistrationType registrationType = _registrationXmlBuilder.Build(currentRegistration);
                     resultType.Registration = registrationType;
                 }
             }

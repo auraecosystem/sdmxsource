@@ -59,12 +59,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 foreach (IMetadataProviderMutable currentBean in bean.Items)
                 {
-                    this.AddInternalItem(new MetadataProviderCore(currentBean, this));
+                    AddInternalItem(new MetadataProviderCore(currentBean, this));
                 }
             }
             if (Log.IsDebugEnabled)
             {
-                Log.DebugFormat("MetadataProviderSchemeMutableBean Built {0}", this.Urn);
+                Log.DebugFormat("MetadataProviderSchemeMutableBean Built {0}", Urn);
             }
         }
 
@@ -77,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 return false;
             }
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 return base.DeepEqualsInternal((IMetadataProviderScheme)sdmxObject, includeFinalProperties, "Metadata Provider", diff);
             }

@@ -77,10 +77,10 @@ namespace Xml.Schema.Linq {
 
         internal SchemaAwareContentModelEntity ParentContentModel {
             get {
-                return this.parentContentModel;
+                return parentContentModel;
             }
             set {
-                this.parentContentModel = value;
+                parentContentModel = value;
             }
         }
     }
@@ -90,7 +90,7 @@ namespace Xml.Schema.Linq {
         
         public SubstitutedContentModelEntity(params XName[] names) : base(names[names.Length -1]) {
             //this.name = names[names.Length -1]; //The last one is the name of the head element
-            this.members = names;
+            members = names;
         }
         
         internal XName[] Members {

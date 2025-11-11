@@ -82,7 +82,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
             {
                 foreach (IHierarchyMutableObject hierarchyMutable in codelistMutableObject.Hierarchies)
                 {
-                    this.UpdateCodeRefs(hierarchyMutable.HierarchicalCodeObjects, updateReferences);
+                    UpdateCodeRefs(hierarchyMutable.HierarchicalCodeObjects, updateReferences);
                 }
             }
 
@@ -106,7 +106,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
             {
                 foreach (ICodeRefMutableObject currentCodeRef in codeRef)
                 {
-                    this.UpdateCodeRefs(currentCodeRef.CodeRefs, updateReferences);
+                    UpdateCodeRefs(currentCodeRef.CodeRefs, updateReferences);
 
                     if (currentCodeRef.CodeReference != null)
                     {

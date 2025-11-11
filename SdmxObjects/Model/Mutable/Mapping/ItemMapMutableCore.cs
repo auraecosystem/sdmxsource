@@ -63,8 +63,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         public ItemMapMutableCore(IItemMap itemMap)
             : base(itemMap)
         {
-            this.SourceId = itemMap.SourceId;
-            this.TargetId = itemMap.TargetId;
+            SourceId = itemMap.SourceId;
+            TargetId = itemMap.TargetId;
         }
 
         /// <summary>
@@ -74,12 +74,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this._sourceId;
+                return _sourceId;
             }
 
             set
             {
-                this._sourceId = value;
+                _sourceId = value;
             }
         }
 
@@ -90,12 +90,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this._targetId;
+                return _targetId;
             }
 
             set
             {
-                this._targetId = value;
+                _targetId = value;
             }
         }
     }

@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         /// </param>
         public SdmxErrorWriterFactory(ErrorWriterEngineV21 errorWriterEngine)
         {
-            this._errorWriterEngine = errorWriterEngine ?? new ErrorWriterEngineV21();
+            _errorWriterEngine = errorWriterEngine ?? new ErrorWriterEngineV21();
         }
 
         /// <summary>
@@ -71,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         {
             if (format is SdmxErrorFormat)
             {
-                return this._errorWriterEngine;
+                return _errorWriterEngine;
             }
 
             return null;

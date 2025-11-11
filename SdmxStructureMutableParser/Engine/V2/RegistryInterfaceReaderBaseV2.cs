@@ -65,7 +65,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         {
             get
             {
-                return this._registryInterface;
+                return _registryInterface;
             }
         }
 
@@ -94,8 +94,8 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 throw new ArgumentNullException("reader");
             }
 
-            this._registryInterface = registry;
-            this.ReadContents(reader, registry);
+            _registryInterface = registry;
+            ReadContents(reader, registry);
         }
 
         /// <summary>
@@ -107,7 +107,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         protected IContentConstraintMutableObject CreateConstrain()
         {
             string value;
-            if (this.Attributes.TryGetValue(
+            if (Attributes.TryGetValue(
                 NameTableCache.GetAttributeName(AttributeNameTable.ConstraintType), 
                 out value))
             {
@@ -130,7 +130,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         protected IStatusMessageInfo CreateStatusMessage()
         {
             var status = new StatusMessageInfo();
-            status.Status = Helper.TrySetEnumFromAttribute(this.Attributes, AttributeNameTable.status, status.Status);
+            status.Status = Helper.TrySetEnumFromAttribute(Attributes, AttributeNameTable.status, status.Status);
             return status;
         }
 
@@ -156,7 +156,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 
             if (NameTableCache.IsElement(localName, ElementNameTable.MemberValue))
             {
-                return this.BuildElementActions(parent.KeyValues, DoNothingComplex, this.HandleTextChildElement);
+                return BuildElementActions(parent.KeyValues, DoNothingComplex, HandleTextChildElement);
             }
 
             return null;
@@ -186,7 +186,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             if (NameTableCache.IsElement(localName, ElementNameTable.CubeRegion))
             {
                 var cb = new CubeRegionMutableCore();
-                bool isIncluded = Helper.TrySetFromAttribute(this.Attributes, AttributeNameTable.isIncluded, true);
+                bool isIncluded = Helper.TrySetFromAttribute(Attributes, AttributeNameTable.isIncluded, true);
                 if (isIncluded)
                 {
                     parent.IncludedCubeRegion = cb;
@@ -196,28 +196,28 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                     parent.ExcludedCubeRegion = cb;
                 }
 
-                actions = this.BuildElementActions(cb, this.HandleChildElements, DoNothing);
+                actions = BuildElementActions(cb, HandleChildElements, DoNothing);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.ReleaseCalendar))
             {
                 parent.ReleaseCalendar = new ReleaseCalendarMutableCore();
-                actions = this.BuildElementActions(
+                actions = BuildElementActions(
                     parent.ReleaseCalendar, 
                     DoNothingComplex, 
-                    this.HandleTextChildElement);
+                    HandleTextChildElement);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.ReferencePeriod))
             {
                 parent.ReferencePeriod = new ReferencePeriodMutableCore();
                 parent.ReferencePeriod.StartTime = Helper.TrySetFromAttribute(
-                    this.Attributes, 
+                    Attributes, 
                     AttributeNameTable.startTime, 
                     parent.ReferencePeriod.StartTime);
                 parent.ReferencePeriod.EndTime = Helper.TrySetFromAttribute(
-                    this.Attributes, 
+                    Attributes, 
                     AttributeNameTable.endTime, 
                     parent.ReferencePeriod.EndTime);
-                actions = this.BuildElementActions(parent.ReferencePeriod, DoNothingComplex, DoNothing);
+                actions = BuildElementActions(parent.ReferencePeriod, DoNothingComplex, DoNothing);
             }
 
             return actions;
@@ -250,7 +250,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 
                 ////var isIncluded = Helper.TrySetFromAttribute(this.Attributes, AttributeNameTable.isIncluded, true);
                 parent.KeyValues.Add(member);
-                actions = this.BuildElementActions(member, this.HandleChildElements, this.HandleTextChildElement);
+                actions = BuildElementActions(member, HandleChildElements, HandleTextChildElement);
             }
 
             return actions;
@@ -286,9 +286,9 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             ElementActions actions = null;
             if (NameTableCache.IsElement(localName, ElementNameTable.Constraint))
             {
-                IContentConstraintMutableObject constrain = this.CreateConstrain();
+                IContentConstraintMutableObject constrain = CreateConstrain();
                 parent.Constraint = constrain;
-                actions = this.AddNameableAction(constrain, this.HandleChildElements, this.HandleTextChildElement);
+                actions = AddNameableAction(constrain, HandleChildElements, HandleTextChildElement);
             }
 
             return actions;
@@ -313,7 +313,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 
             if (NameTableCache.IsElement(localName, ElementNameTable.ConstraintID))
             {
-                c.Id = this.Text;
+                c.Id = Text;
             }
         }
 
@@ -336,7 +336,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 
             if (NameTableCache.IsElement(localName, ElementNameTable.MessageText))
             {
-                parent.MessageTexts.Add(new TextTypeWrapperMutableCore { Value = this.Text, Locale = this.Lang });
+                parent.MessageTexts.Add(new TextTypeWrapperMutableCore { Value = Text, Locale = Lang });
             }
         }
 
@@ -359,7 +359,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 
             if (NameTableCache.IsElement(localName, ElementNameTable.Value))
             {
-                parent.Add(this.Text);
+                parent.Add(Text);
             }
         }
 
@@ -382,7 +382,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 
             if (NameTableCache.IsElement(localName, ElementNameTable.ComponentRef))
             {
-                parent.Id = this.Text;
+                parent.Id = Text;
             }
         }
 
@@ -405,15 +405,15 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 
             if (NameTableCache.IsElement(localName, ElementNameTable.URN))
             {
-                parent.URN = Helper.TrySetUri(this.Text);
+                parent.URN = Helper.TrySetUri(Text);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.AgencyID))
             {
-                parent.AgencyId = this.Text;
+                parent.AgencyId = Text;
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.Version))
             {
-                parent.Version = this.Text;
+                parent.Version = Text;
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.MetadataflowID)
                      || NameTableCache.IsElement(localName, ElementNameTable.DataflowID)
@@ -425,7 +425,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                      || NameTableCache.IsElement(localName, ElementNameTable.MetadataStructureID)
                      || NameTableCache.IsElement(localName, ElementNameTable.HierarchicalCodelistID))
             {
-                parent.ID = this.Text;
+                parent.ID = Text;
             }
         }
 
@@ -470,15 +470,15 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         {
             if (NameTableCache.IsElement(localName, ElementNameTable.Periodicity))
             {
-                parent.Periodicity = this.Text;
+                parent.Periodicity = Text;
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.Offset))
             {
-                parent.Offset = this.Text;
+                parent.Offset = Text;
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.Tolerance))
             {
-                parent.Tolerance = this.Text;
+                parent.Tolerance = Text;
             }
         }
     }

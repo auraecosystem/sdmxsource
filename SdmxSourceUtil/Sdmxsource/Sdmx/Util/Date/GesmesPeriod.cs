@@ -41,7 +41,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <param name="periodicity">The periodicity.</param>
         public GesmesPeriod(IPeriodicity periodicity)
         {
-            this._periodicity = periodicity;
+            _periodicity = periodicity;
         }
 
         /// <summary>
@@ -73,7 +73,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             get
             {
-                return (int)this.RangeFormat;
+                return (int)RangeFormat;
             }
         }
 
@@ -87,7 +87,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             get
             {
-                return this._periodicity.TimeFormat;
+                return _periodicity.TimeFormat;
             }
         }
 
@@ -105,7 +105,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// </returns>
         public int Diff(int first, int second)
         {
-            if (string.IsNullOrEmpty(this.PeriodFormat))
+            if (string.IsNullOrEmpty(PeriodFormat))
             {
                 return first - second;
             }
@@ -136,7 +136,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                 secondPeriod = second % 10;
             }
 
-            return ((firstYear - secondYear) * this.PeriodMax) + (firstPeriod - secondPeriod);
+            return ((firstYear - secondYear) * PeriodMax) + (firstPeriod - secondPeriod);
         }
     }
 }

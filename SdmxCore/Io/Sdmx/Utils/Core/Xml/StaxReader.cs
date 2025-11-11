@@ -48,7 +48,7 @@ namespace Io.Sdmx.Utils.Core.Xml
 
         public StaxReader(IReadableDataLocation rdl)
         {
-            this._rdl = rdl;
+            _rdl = rdl;
             Reset();
         }
 

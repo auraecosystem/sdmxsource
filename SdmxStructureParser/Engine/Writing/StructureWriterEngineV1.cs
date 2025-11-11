@@ -92,7 +92,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// </returns>
         public override XNode Build(ISdmxObjects beans)
         {
-            return this._structureXmlBuilder.Build(beans).Untyped;
+            return _structureXmlBuilder.Build(beans).Untyped;
         }
     }
 }

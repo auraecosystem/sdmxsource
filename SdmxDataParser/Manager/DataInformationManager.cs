@@ -83,9 +83,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// </param>
         public DataInformationManager(IFixedConceptEngine fixedConceptEngine, IReportedDateEngine reportedDateEngine)
         {
-            this._fixedConceptEngine = fixedConceptEngine ?? new FixedConceptEngine();
-            this._reportedDateEngine = reportedDateEngine ?? new ReportedDateEngine();
-            this._xmlReaderBuilder = new XmlReaderBuilder();
+            _fixedConceptEngine = fixedConceptEngine ?? new FixedConceptEngine();
+            _reportedDateEngine = reportedDateEngine ?? new ReportedDateEngine();
+            _xmlReaderBuilder = new XmlReaderBuilder();
         }
 
         /// <summary>
@@ -108,7 +108,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// </returns>
         public IDictionary<TimeFormat, IList<string>> GetAllReportedDates(IDataReaderEngine dataReaderEngine)
         {
-            return this._reportedDateEngine.GetAllReportedDates(dataReaderEngine);
+            return _reportedDateEngine.GetAllReportedDates(dataReaderEngine);
         }
 
         /// <summary>
@@ -177,7 +177,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
             switch (sdmxVersion)
             {
                 case SdmxSchemaEnumType.VersionOne:
-                    var dataType = this.ProcessV10(sourceData, messageEnumType);
+                    var dataType = ProcessV10(sourceData, messageEnumType);
                     if (dataType != null)
                     {
                         return dataType;
@@ -185,7 +185,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
 
                     break;
                 case SdmxSchemaEnumType.VersionTwo:
-                    var sdmxDataFormatCore = this.ProcessV20(sourceData, messageEnumType);
+                    var sdmxDataFormatCore = ProcessV20(sourceData, messageEnumType);
                     if (sdmxDataFormatCore != null)
                     {
                         return sdmxDataFormatCore;
@@ -249,7 +249,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// </returns>
         public IList<IKeyValue> GetFixedConcepts(IDataReaderEngine dre, bool includeObs, bool includeAttributes)
         {
-            return this._fixedConceptEngine.GetFixedConcepts(dre, includeObs, includeAttributes);
+            return _fixedConceptEngine.GetFixedConcepts(dre, includeObs, includeAttributes);
         }
 
         /// <summary>
@@ -274,7 +274,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
 
             using (var stream = sourceData.InputStream)
             {
-                return this.JumpToNode(stream, ElementNameTable.DataSet, null, true).NamespaceURI;
+                return JumpToNode(stream, ElementNameTable.DataSet, null, true).NamespaceURI;
             }
         }
 
@@ -308,7 +308,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         private BaseDataFormatEnumType GetMessageGroupDataFormat(IReadableDataLocation sourceData)
         {
             using (var stream = sourceData.InputStream)
-            using (var parser = this._xmlReaderBuilder.Build(stream))
+            using (var parser = _xmlReaderBuilder.Build(stream))
             {
                 while (parser.Read())
                 {
@@ -368,7 +368,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// </exception>
         private XmlReader JumpToNode(Stream stream, ElementNameTable findNodeName, string doNotProcessPastNodeName, bool throwException)
         {
-            using (var parser = this._xmlReaderBuilder.Build(stream))
+            using (var parser = _xmlReaderBuilder.Build(stream))
             {
                 bool jumpToNode = StaxUtil.JumpToNode(parser, findNodeName.FastToString(), doNotProcessPastNodeName);
                 if (!jumpToNode && throwException && doNotProcessPastNodeName != null)
@@ -400,7 +400,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
                 case MessageEnumType.CrossSectionalData:
                     return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.CrossSectional10));
                 case MessageEnumType.MessageGroup:
-                    BaseDataFormatEnumType dataFormat = this.GetMessageGroupDataFormat(sourceData);
+                    BaseDataFormatEnumType dataFormat = GetMessageGroupDataFormat(sourceData);
                     switch (dataFormat)
                     {
                         case BaseDataFormatEnumType.Compact:
@@ -437,7 +437,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
                 case MessageEnumType.CrossSectionalData:
                     return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.CrossSectional20));
                 case MessageEnumType.MessageGroup:
-                    BaseDataFormatEnumType dataFormat = this.GetMessageGroupDataFormat(sourceData);
+                    BaseDataFormatEnumType dataFormat = GetMessageGroupDataFormat(sourceData);
                     switch (dataFormat)
                     {
                         case BaseDataFormatEnumType.Compact:

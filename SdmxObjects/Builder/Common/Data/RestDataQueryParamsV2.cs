@@ -51,13 +51,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
             this.applyContentConstraints = applyContentConstraints;
         }
 
-        public RestDataRequestParams QueryParameters => this.queryParameters;
+        public RestDataRequestParams QueryParameters => queryParameters;
 
-        public ISdmxObjectRetrievalManager IgetObjectRetrievalManager => this.objectRetrievalManager;
+        public ISdmxObjectRetrievalManager IgetObjectRetrievalManager => objectRetrievalManager;
 
-        public DataType DataType => this.dataType;
+        public DataType DataType => dataType;
 
-        public bool IsApplyContentConstraints => this.applyContentConstraints;
+        public bool IsApplyContentConstraints => applyContentConstraints;
 
     }
 

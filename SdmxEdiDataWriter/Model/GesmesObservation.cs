@@ -65,14 +65,14 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         {
             get
             {
-                return this._timePeriod;
+                return _timePeriod;
             }
 
             set
             {
-                this._timePeriod = value;
+                _timePeriod = value;
                 int num;
-                this.TimePeriodValue = int.TryParse(this._timePeriod, out num) ? num : int.MinValue;
+                TimePeriodValue = int.TryParse(_timePeriod, out num) ? num : int.MinValue;
             }
         }
 
@@ -95,8 +95,8 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
             string colon = EdiConstants.Colon.ToString(CultureInfo.InvariantCulture);
             var array = new[]
                             {
-                                this.ObservationValue, this.ObservationStatus, this.ObservationConf, 
-                                this.ObservationPreBreak
+                                ObservationValue, ObservationStatus, ObservationConf, 
+                                ObservationPreBreak
                             };
             int i = array.Length - 1;
             while (i >= 0 && string.IsNullOrEmpty(array[i]))
@@ -137,8 +137,8 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         {
             var array = new[]
                             {
-                                this.ObservationValue, this.ObservationStatus, this.ObservationConf, 
-                                this.ObservationPreBreak
+                                ObservationValue, ObservationStatus, ObservationConf, 
+                                ObservationPreBreak
                             };
             int i = array.Length - 1;
             while (i >= 0 && string.IsNullOrEmpty(array[i]))

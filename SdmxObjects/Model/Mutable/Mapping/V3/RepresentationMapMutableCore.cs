@@ -61,7 +61,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping.V3
             AddRefs(targetRef, sdmxObject.TargetRef);
             foreach (IMappedRelationshipObject mappeedRelationship in sdmxObject.MappedValues)
             {
-                this.mappedValues.Add(new MappedRelationshipMutableCore(mappeedRelationship, this));
+                mappedValues.Add(new MappedRelationshipMutableCore(mappeedRelationship, this));
             }
         }
  
@@ -81,14 +81,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping.V3
         protected IList<IStructureReference> GetStructureReferencesInternal()
         {
             IList<IStructureReference> returnList = new List<IStructureReference>();
-            foreach (IRepresentationMapRefMutableObject reference in this.SourceRef)
+            foreach (IRepresentationMapRefMutableObject reference in SourceRef)
             {
                 if (reference.EnumerationRef != null)
                 {
                     returnList.Add(reference.EnumerationRef);
                 }
             }
-            foreach (IRepresentationMapRefMutableObject reference in this.TargetRef)
+            foreach (IRepresentationMapRefMutableObject reference in TargetRef)
             {
                 if (reference.EnumerationRef != null)
                 {
@@ -110,15 +110,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping.V3
 
         public IList<IRepresentationMapRefMutableObject> SourceRef
         {
-            get => this.sourceRef;
-            set => this.sourceRef = value;
+            get => sourceRef;
+            set => sourceRef = value;
         }
      
         public IRepresentationMapMutableObject AddSourceRef(IStructureReference reference)
         {
-            if (this.sourceRef == null)
+            if (sourceRef == null)
             {
-                this.sourceRef = new List<IRepresentationMapRefMutableObject>();
+                sourceRef = new List<IRepresentationMapRefMutableObject>();
             }
             IRepresentationMapRefMutableObject mutable = new RepresentationMapRefMutableCore();
             if (reference == null)
@@ -129,39 +129,39 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping.V3
             {
                 mutable.EnumerationRef = reference;
             }
-            this.sourceRef.Add(mutable);
+            sourceRef.Add(mutable);
             return this;
         }
 
         public IRepresentationMapMutableObject AddSourceRef(TextType reference)
         {
-            if (this.sourceRef == null)
+            if (sourceRef == null)
             {
-                this.sourceRef = new List<IRepresentationMapRefMutableObject>();
+                sourceRef = new List<IRepresentationMapRefMutableObject>();
             }
             IRepresentationMapRefMutableObject mutable = new RepresentationMapRefMutableCore();
             mutable.TextType = reference;
-            this.sourceRef.Add(mutable);
+            sourceRef.Add(mutable);
             return this;
         }
       
         public IRepresentationMapMutableObject AddTargetRef(TextType reference)
         {
-            if (this.targetRef == null)
+            if (targetRef == null)
             {
-                this.targetRef = new List<IRepresentationMapRefMutableObject>();
+                targetRef = new List<IRepresentationMapRefMutableObject>();
             }
             IRepresentationMapRefMutableObject mutable = new RepresentationMapRefMutableCore();
             mutable.TextType = reference;
-            this.targetRef.Add(mutable);
+            targetRef.Add(mutable);
             return this;
         }
        
         public IRepresentationMapMutableObject AddTargetRef(IStructureReference reference)
         {
-            if (this.targetRef == null)
+            if (targetRef == null)
             {
-                this.targetRef = new List<IRepresentationMapRefMutableObject>();
+                targetRef = new List<IRepresentationMapRefMutableObject>();
             }
             IRepresentationMapRefMutableObject mutable = new RepresentationMapRefMutableCore();
             if (reference == null)
@@ -172,7 +172,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping.V3
             {
                 mutable.EnumerationRef = reference;
             }
-            this.targetRef.Add(mutable);
+            targetRef.Add(mutable);
             return this;
         }
 
@@ -185,11 +185,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping.V3
         public IMappedRelationshipMutableObject AddMappedRelationship()
         {
             IMappedRelationshipMutableObject newRelationship = new MappedRelationshipMutableCore();
-            if (this.mappedValues == null)
+            if (mappedValues == null)
             {
-                this.mappedValues = new List<IMappedRelationshipMutableObject>();
+                mappedValues = new List<IMappedRelationshipMutableObject>();
             }
-            this.mappedValues.Add(newRelationship);
+            mappedValues.Add(newRelationship);
             return newRelationship;
         }
 

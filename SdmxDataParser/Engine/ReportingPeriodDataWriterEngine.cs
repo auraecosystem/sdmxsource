@@ -56,12 +56,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             if (DimensionObject.TimeDimensionFixedId.Equals(observationConceptId))
             {
-                var newValue = this.ReportingPeriodConverter.ToReportingPeriod(new SdmxDateCore(obsConceptValue), this.ReportingStartYearDate);
-                this.DecoratedEngine.WriteObservation(observationConceptId, newValue, obsValue, annotations);
+                var newValue = ReportingPeriodConverter.ToReportingPeriod(new SdmxDateCore(obsConceptValue), ReportingStartYearDate);
+                DecoratedEngine.WriteObservation(observationConceptId, newValue, obsValue, annotations);
             }
             else
             {
-                this.DecoratedEngine.WriteObservation(observationConceptId, obsConceptValue, obsValue, annotations);
+                DecoratedEngine.WriteObservation(observationConceptId, obsConceptValue, obsValue, annotations);
             }
         }
 
@@ -70,12 +70,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             if (DimensionObject.TimeDimensionFixedId.Equals(id))
             {
-                var newValue = this.ReportingPeriodConverter.ToReportingPeriod(new SdmxDateCore(value), this.ReportingStartYearDate);
-                this.DecoratedEngine.WriteSeriesKeyValue(id, newValue);
+                var newValue = ReportingPeriodConverter.ToReportingPeriod(new SdmxDateCore(value), ReportingStartYearDate);
+                DecoratedEngine.WriteSeriesKeyValue(id, newValue);
             }
             else
             {
-                this.DecoratedEngine.WriteSeriesKeyValue(id, value);
+                DecoratedEngine.WriteSeriesKeyValue(id, value);
             }
         }
     }

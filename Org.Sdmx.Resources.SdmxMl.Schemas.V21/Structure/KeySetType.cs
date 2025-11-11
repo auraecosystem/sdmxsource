@@ -61,12 +61,12 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// <returns>The typed Key</returns>
         public IList<TKey> GetTypedKey<TKey>() where TKey : DistinctKeyType
         {
-            if (this._keyList == null)
+            if (_keyList == null)
             {
-               this._keyList = new XTypedList<TKey>(this, LinqToXsdTypeManager.Instance, XName.Get("Key", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"));
+               _keyList = new XTypedList<TKey>(this, LinqToXsdTypeManager.Instance, XName.Get("Key", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"));
             }
 
-            return (XTypedList<TKey>)this._keyList;
+            return (XTypedList<TKey>)_keyList;
         }
     }
 }

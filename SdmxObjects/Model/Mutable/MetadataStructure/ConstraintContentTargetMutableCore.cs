@@ -47,7 +47,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         public ConstraintContentTargetMutableCore(IConstraintContentTarget objTarget)
             : base(objTarget)
         {
-            this._textType = objTarget.TextType;
+            _textType = objTarget.TextType;
         }
 
         /// <summary>
@@ -65,12 +65,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         {
             get
             {
-                return this._textType;
+                return _textType;
             }
 
             set
             {
-                this._textType = value;
+                _textType = value;
             }
         }
     }

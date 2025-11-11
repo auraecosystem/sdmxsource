@@ -49,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         public virtual void Assemble(CategorySchemeMapType assembleInto, ICategorySchemeMapObject assembleFrom)
         {
             // Populate it from inherited super
-            this.AssembleMap(assembleInto, assembleFrom);
+            AssembleMap(assembleInto, assembleFrom);
 
             // Populate it using this class's specifics
             // Child maps

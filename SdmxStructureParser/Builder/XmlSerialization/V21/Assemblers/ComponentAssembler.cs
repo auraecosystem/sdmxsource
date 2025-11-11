@@ -65,21 +65,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                 throw new ArgumentNullException("buildFrom");
             }
 
-            this.AssembleIdentifiable(builtObj, buildFrom);
+            AssembleIdentifiable(builtObj, buildFrom);
             if (buildFrom.ConceptRef != null)
             {
                 var conceptReference = new ConceptReferenceType();
                 builtObj.ConceptIdentity = conceptReference;
                 var conceptRefType = new ConceptRefType();
                 conceptReference.SetTypedRef(conceptRefType);
-                this.SetReference(conceptRefType, buildFrom.ConceptRef);
+                SetReference(conceptRefType, buildFrom.ConceptRef);
             }
 
             if (buildFrom.Representation != null)
             {
                 var representationType = new T();
                 builtObj.LocalRepresentation = representationType;
-                this._representationXmlBuilder.Assemble(representationType, buildFrom.Representation);
+                _representationXmlBuilder.Assemble(representationType, buildFrom.Representation);
             }
         }
     }

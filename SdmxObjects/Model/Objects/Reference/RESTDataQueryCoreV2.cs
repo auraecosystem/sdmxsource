@@ -118,7 +118,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         public IObjectQueryMetadata QueryMetadata { get; }
 
         /// <inheritdoc />
-        public IList<ComponentFilter> ComponentFilters => this._componentFilters;
+        public IList<ComponentFilter> ComponentFilters => _componentFilters;
 
         /// <summary>
         /// Get the context of the query. Possible values: *, datastructure, dataflow, provisionagreement
@@ -215,22 +215,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     foreach (string version in versions)
                     {
                         string versionVal = version;
-                        if (this._versionWildcards.Contains(version))
+                        if (_versionWildcards.Contains(version))
                         {
                             versionVal = "*";
                         }
-                        this._structureReferences.Add(new StructureReferenceImpl(agencyId, id, versionVal, _contextHolder));
+                        _structureReferences.Add(new StructureReferenceImpl(agencyId, id, versionVal, _contextHolder));
                     }
                 }
             }
 
             if (querystring.Count > 5)
             {
-                this.SetKey(querystring[5]);
+                SetKey(querystring[5]);
             }
             else
             {
-                this.SetKey(AllKeyword);
+                SetKey(AllKeyword);
             }
         }
 
@@ -246,57 +246,57 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
                     if (key.Equals("updatedAfter", StringComparison.OrdinalIgnoreCase))
                     {
-                        this.SetUpdatedAfter(value);
+                        SetUpdatedAfter(value);
                     }
                     else if (key.Equals("firstNObservations", StringComparison.OrdinalIgnoreCase))
                     {
-                        this.SetFirstXObs(value);
+                        SetFirstXObs(value);
                     }
                     else if (key.Equals("lastNObservations", StringComparison.OrdinalIgnoreCase))
                     {
-                        this.SetLastXObs(value);
+                        SetLastXObs(value);
                     }
                     else if (key.Equals("dimensionAtObservation", StringComparison.OrdinalIgnoreCase))
                     {
-                        this.SetDimensionAtObservation(value);
+                        SetDimensionAtObservation(value);
                     }
                     else if (key.Equals("detail", StringComparison.OrdinalIgnoreCase))
                     {
-                        this.SetDetail(value);
+                        SetDetail(value);
                     }
                     else if (key.Equals("includeHistory", StringComparison.OrdinalIgnoreCase))
                     {
-                        this.SetIncludeHistory(value);
+                        SetIncludeHistory(value);
                     }
                     else if (key.Equals("attributes", StringComparison.OrdinalIgnoreCase))
                     {
-                        this.SetAttributes(value);
+                        SetAttributes(value);
                     }
                     else if (key.Equals("measures", StringComparison.OrdinalIgnoreCase))
                     {
-                        this.SetMeasures(value);
+                        SetMeasures(value);
                     }
                     else if (key.Equals("asOf", StringComparison.OrdinalIgnoreCase))
                     {
-                        this.SetAsOfDate(value);
+                        SetAsOfDate(value);
                     }
                     else if (key.Equals("limit", StringComparison.OrdinalIgnoreCase))
                     {                       
-                        this.SetLimit(value);
+                        SetLimit(value);
                     }
                     else if (key.Equals("offset", StringComparison.OrdinalIgnoreCase))
                     {
-                       this.SetOffSet(value);
+                       SetOffSet(value);
                     }
                     else if (key.Equals("sort", StringComparison.OrdinalIgnoreCase))
                     {
-                        this.SetSortFilters(value);
+                        SetSortFilters(value);
                     }
 
                     else if (_cParamRegex.IsMatch(key))
                     {
                         string component = _cParamRegex.Match(key).Value;
-                        this.SetComponentValue(component, value);
+                        SetComponentValue(component, value);
                     }
 
                     else
@@ -323,7 +323,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 foreach (string currentKey in split)
                 {
                     ISet<string> selectionsList = new HashSet<string>();
-                    this._queryList.Add(selectionsList);
+                    _queryList.Add(selectionsList);
                     
                     // treat 'all' keyword as no filter 
                     if (currentKey.Equals(AllKeyword, StringComparison.OrdinalIgnoreCase))
@@ -361,10 +361,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             if (isTimeRange)
             {
                 var values = filter.GetTimeRangeValues();
-                this.SetStartPeriod(values[0]);
+                SetStartPeriod(values[0]);
                 if (values.Count > 1)
                 {
-                    this.SetEndPeriod(values[1]);
+                    SetEndPeriod(values[1]);
                 }
 
                 _timeFilters = new ComponentFilterParserUtils().ParseTime(value);
@@ -401,7 +401,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
         private void SetSortFilters(string filters)
         {
-            this._sortFilters = RestSortFilterParserV2.Parse(filters);
+            _sortFilters = RestSortFilterParserV2.Parse(filters);
         }
 
         /// <summary>
@@ -467,8 +467,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         public void ResetReferencesTo(List<IStructureReference> structureReferences)
         {
             //we need to clear first for the generic request using '*'
-            this._structureReferences.Clear();
-            this._structureReferences.AddAll(structureReferences);
+            _structureReferences.Clear();
+            _structureReferences.AddAll(structureReferences);
         }
 
         /// <summary>
@@ -478,13 +478,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._structureReferences.First().IsGeneric();
+                return _structureReferences.First().IsGeneric();
             }
         }
 
         /// <summary>
         /// <inheritdoc/>
         /// </summary>
-        public IList<IStructureReference> StructureReferences => this._structureReferences;
+        public IList<IStructureReference> StructureReferences => _structureReferences;
     }
 }

@@ -64,12 +64,12 @@ namespace Chapter3WritingData
 		public void WriteData(FileInfo structureFile) {
             IDataFormat dataFormat = new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Compact21));
 		    using (Stream fileOutputStream = GetFileOutputStream())
-		    using (IDataWriterEngine compactWriter = this._dataWriterManager.GetDataWriterEngine(dataFormat, fileOutputStream))
+		    using (IDataWriterEngine compactWriter = _dataWriterManager.GetDataWriterEngine(dataFormat, fileOutputStream))
 		    {
 		        ISdmxObjectRetrievalManager retrievalManager;
-		        using (IReadableDataLocation structureRdl = this._dataLocationFactory.GetReadableDataLocation(structureFile))
+		        using (IReadableDataLocation structureRdl = _dataLocationFactory.GetReadableDataLocation(structureFile))
 		        {
-		            retrievalManager = new InMemoryRetrievalManager(structureRdl, this._parsingManager, null);
+		            retrievalManager = new InMemoryRetrievalManager(structureRdl, _parsingManager, null);
 		        }
 
 		        string agencyId = "SDMXSOURCE";
@@ -81,16 +81,16 @@ namespace Chapter3WritingData
 		        IDataStructureObject dsd = retrievalManager.GetMaintainableObject<IDataStructureObject>(dsdRef);
 		        IDataflowObject dataflow = retrievalManager.GetMaintainableObject<IDataflowObject>(flowRef);
 
-		        this._sampleDataWriter.WriteSampleData(dsd, dataflow, compactWriter);
+		        _sampleDataWriter.WriteSampleData(dsd, dataflow, compactWriter);
 		    }
 		}
 
         public void WriteDataXs(FileInfo structureFile)
         {
             ISdmxObjectRetrievalManager retrievalManager;
-            using (IReadableDataLocation structureRdl = this._dataLocationFactory.GetReadableDataLocation(structureFile))
+            using (IReadableDataLocation structureRdl = _dataLocationFactory.GetReadableDataLocation(structureFile))
             {
-                retrievalManager = new InMemoryRetrievalManager(structureRdl, this._parsingManager, null);
+                retrievalManager = new InMemoryRetrievalManager(structureRdl, _parsingManager, null);
             }
 
             string agencyId = "SDMXSOURCE";
@@ -103,7 +103,7 @@ namespace Chapter3WritingData
             IDataflowObject dataflow = retrievalManager.GetMaintainableObject<IDataflowObject>(flowRef);
             IDataFormat dataFormat = new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Compact21));
             using (Stream fileOutputStream = new FileStream("output/xs_data.xml", FileMode.Create))
-            using (IDataWriterEngine compactWriter = this._dataWriterManager.GetDataWriterEngine(dataFormat, fileOutputStream))
+            using (IDataWriterEngine compactWriter = _dataWriterManager.GetDataWriterEngine(dataFormat, fileOutputStream))
             {
                 CrossSectionalTest(compactWriter, dsd, dataflow);
             }
@@ -112,9 +112,9 @@ namespace Chapter3WritingData
         public void WriteDataFlat(FileInfo structureFile)
         {
             ISdmxObjectRetrievalManager retrievalManager;
-            using (IReadableDataLocation structureRdl = this._dataLocationFactory.GetReadableDataLocation(structureFile))
+            using (IReadableDataLocation structureRdl = _dataLocationFactory.GetReadableDataLocation(structureFile))
             {
-                retrievalManager = new InMemoryRetrievalManager(structureRdl, this._parsingManager, null);
+                retrievalManager = new InMemoryRetrievalManager(structureRdl, _parsingManager, null);
             }
 
             string agencyId = "SDMXSOURCE";
@@ -127,7 +127,7 @@ namespace Chapter3WritingData
             IDataflowObject dataflow = retrievalManager.GetMaintainableObject<IDataflowObject>(flowRef);
             IDataFormat dataFormat = new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Compact21));
             using (Stream fileOutputStream = new FileStream("output/flat_data.xml", FileMode.Create))
-            using (IDataWriterEngine compactWriter = this._dataWriterManager.GetDataWriterEngine(dataFormat, fileOutputStream))
+            using (IDataWriterEngine compactWriter = _dataWriterManager.GetDataWriterEngine(dataFormat, fileOutputStream))
             {
                 FlatTest(compactWriter, dsd, dataflow);
             }

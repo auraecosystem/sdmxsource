@@ -76,8 +76,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         public AttributeMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataAttribute))
         {
-            this._dimensionReferences = new List<string>();
-            this._conceptRoles = new List<IStructureReference>();
+            _dimensionReferences = new List<string>();
+            _conceptRoles = new List<IStructureReference>();
         }
 
         /// <summary>
@@ -95,23 +95,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
                 throw new ArgumentNullException("objTarget");
             }
 
-            this._conceptRoles = new List<IStructureReference>();
-            this._attachmentLevel = objTarget.AttachmentLevel;
-            this._attachmentGroup = objTarget.AttachmentGroup;
-            this._dimensionReferences = objTarget.DimensionReferences;
-            this._primaryMeasureReference = objTarget.PrimaryMeasureReference;
+            _conceptRoles = new List<IStructureReference>();
+            _attachmentLevel = objTarget.AttachmentLevel;
+            _attachmentGroup = objTarget.AttachmentGroup;
+            _dimensionReferences = objTarget.DimensionReferences;
+            _primaryMeasureReference = objTarget.PrimaryMeasureReference;
             if (objTarget.ConceptRoles != null)
             {
                 foreach (ICrossReference currentConceptRole in objTarget.ConceptRoles)
                 {
-                    this._conceptRoles.Add(currentConceptRole.CreateMutableInstance());
+                    _conceptRoles.Add(currentConceptRole.CreateMutableInstance());
                 }
             }
             if (objTarget.MeasureRelationships != null)
             {
                 foreach (string relationship in objTarget.MeasureRelationships)
                 {
-                    this._measureRelationship.Add(relationship);
+                    _measureRelationship.Add(relationship);
                 }
             }
         }
@@ -122,11 +122,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                if (this.Usage == null)
+                if (Usage == null)
                 {
                     return null;
                 }
-                else if (this.Usage == UsageType.Mandatory)
+                else if (Usage == UsageType.Mandatory)
                 {
                     return "Mandatory";
                 }
@@ -166,12 +166,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                return this._attachmentGroup;
+                return _attachmentGroup;
             }
 
             set
             {
-                this._attachmentGroup = value;
+                _attachmentGroup = value;
             }
         }
 
@@ -182,12 +182,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                return this._attachmentLevel;
+                return _attachmentLevel;
             }
 
             set
             {
-                this._attachmentLevel = value;
+                _attachmentLevel = value;
             }
         }
 
@@ -198,7 +198,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                return this._conceptRoles;
+                return _conceptRoles;
             }
         }
 
@@ -209,11 +209,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                return this._dimensionReferences;
+                return _dimensionReferences;
             }
             set
             {
-                this._dimensionReferences = value;
+                _dimensionReferences = value;
             }
         }
 
@@ -224,17 +224,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                return this._primaryMeasureReference;
+                return _primaryMeasureReference;
             }
 
             set
             {
-                this._primaryMeasureReference = value;
+                _primaryMeasureReference = value;
             }
         }
 
         /// <inheritdoc/>
-        public ISet<string> MeasureRelationships => this._measureRelationship;
+        public ISet<string> MeasureRelationships => _measureRelationship;
 
         /// <summary>
         ///     Adds a concept Role to the existing list of concept roles
@@ -242,24 +242,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// <param name="structureReference">The structure reference.</param>
         public override void AddConceptRole(IStructureReference structureReference)
         {
-            this._conceptRoles.Add(structureReference);
+            _conceptRoles.Add(structureReference);
         }
 
         /// <inheritdoc/>
         public void AddMeasureRelationship(string measure)
         {
-            this._measureRelationship.Add(measure);
+            _measureRelationship.Add(measure);
         }
 
         /// <inheritdoc/>
         public IAttributeMutableObject AddDimensionReferences(string dimensionRef)
         {
-            if (this._dimensionReferences == null)
+            if (_dimensionReferences == null)
             {
-                this._dimensionReferences = new List<string>();
+                _dimensionReferences = new List<string>();
             }
 
-            this._dimensionReferences.Add(dimensionRef);
+            _dimensionReferences.Add(dimensionRef);
             return this;
         }
     }

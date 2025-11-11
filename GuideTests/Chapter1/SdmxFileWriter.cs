@@ -58,9 +58,9 @@ namespace GuideTests.Chapter1
         /// </summary>
         public SdmxFileWriter()
         {
-            this.structuresCreator = new StructuresCreator();
+            structuresCreator = new StructuresCreator();
 
-            this.swm = new StructureWriterManager();
+            swm = new StructureWriterManager();
         }
 
         #endregion
@@ -76,16 +76,16 @@ namespace GuideTests.Chapter1
         {
             ISdmxObjects sdmxObjects = new SdmxObjectsImpl();
 
-            sdmxObjects.AddAgencyScheme(this.structuresCreator.BuildAgencyScheme());
-            sdmxObjects.AddCodelist(this.structuresCreator.BuildCountryCodelist());
-            sdmxObjects.AddCodelist(this.structuresCreator.BuildIndicatorCodelist());
-            sdmxObjects.AddConceptScheme(this.structuresCreator.BuildConceptScheme());
+            sdmxObjects.AddAgencyScheme(structuresCreator.BuildAgencyScheme());
+            sdmxObjects.AddCodelist(structuresCreator.BuildCountryCodelist());
+            sdmxObjects.AddCodelist(structuresCreator.BuildIndicatorCodelist());
+            sdmxObjects.AddConceptScheme(structuresCreator.BuildConceptScheme());
 
-            IDataStructureObject dsd = this.structuresCreator.BuildDataStructure();
+            IDataStructureObject dsd = structuresCreator.BuildDataStructure();
             sdmxObjects.AddDataStructure(dsd);
-            sdmxObjects.AddDataflow(this.structuresCreator.BuildDataflow("DF_WDI", "World Development Indicators", dsd));
+            sdmxObjects.AddDataflow(structuresCreator.BuildDataflow("DF_WDI", "World Development Indicators", dsd));
 
-            this.swm.WriteStructures(sdmxObjects, outputFormat, outputStream);
+            swm.WriteStructures(sdmxObjects, outputFormat, outputStream);
         }
 
         #endregion

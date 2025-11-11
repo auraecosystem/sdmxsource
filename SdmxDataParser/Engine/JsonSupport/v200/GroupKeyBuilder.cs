@@ -70,7 +70,7 @@ internal class GroupKeyBuilder : IKeyBuilder
         {
             throw new ArgumentNullException(nameof(dimensionKeyValue));
         }
-        this._componentsValues.Add(dimensionKeyValue.Concept, dimensionKeyValue);
+        _componentsValues.Add(dimensionKeyValue.Concept, dimensionKeyValue);
         return this;
     }
 
@@ -81,7 +81,7 @@ internal class GroupKeyBuilder : IKeyBuilder
             throw new ArgumentNullException(nameof(attributeKeyValue));
         }
 
-        this._componentsValues.Add(attributeKeyValue.Concept, attributeKeyValue);
+        _componentsValues.Add(attributeKeyValue.Concept, attributeKeyValue);
         return this;
     }
 
@@ -94,7 +94,7 @@ internal class GroupKeyBuilder : IKeyBuilder
     {
         if (ObjectUtil.ValidArray(annotations))
         {
-            this._annotatotions = annotations;
+            _annotatotions = annotations;
         }
         
         return this;

@@ -55,14 +55,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                 assembleInto = pair.Key;
                 assembleFrom = pair.Value;
 
-                this.AssembleNameable(assembleInto, assembleFrom);
+                AssembleNameable(assembleInto, assembleFrom);
 
                 /* foreach */
                 foreach (IInputOutputObject currentInput in assembleFrom.Input)
                 {
                     var inputOutputType = new InputOutputType();
                     assembleInto.Input.Add(inputOutputType);
-                    this.AssembleInputOutput(currentInput, inputOutputType);
+                    AssembleInputOutput(currentInput, inputOutputType);
                 }
 
                 /* foreach */
@@ -70,14 +70,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                 {
                     var inputOutputType = new InputOutputType();
                     assembleInto.Output.Add(inputOutputType);
-                    this.AssembleInputOutput(currentOutput, inputOutputType);
+                    AssembleInputOutput(currentOutput, inputOutputType);
                 }
 
                 if (assembleFrom.Computation != null)
                 {
                     var computationType = new ComputationType();
                     assembleInto.Computation = computationType;
-                    this.AssembleComputation(assembleFrom.Computation, computationType);
+                    AssembleComputation(assembleFrom.Computation, computationType);
                 }
 
                 /* foreach */
@@ -85,7 +85,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                 {
                     var transitionType = new TransitionType();
                     assembleInto.Transition.Add(transitionType);
-                    this.AssembleTransition(currentTranistion, transitionType);
+                    AssembleTransition(currentTranistion, transitionType);
                 }
 
                 /* foreach */
@@ -136,12 +136,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                 computationType.softwareVersion = computationBean.SoftwareVersion;
             }
 
-            if (this.HasAnnotations(computationBean))
+            if (HasAnnotations(computationBean))
             {
-                computationType.Annotations = new Annotations(this.GetAnnotationsType(computationBean));
+                computationType.Annotations = new Annotations(GetAnnotationsType(computationBean));
             }
 
-            this.GetTextType(computationBean.Description, computationType.Description);
+            GetTextType(computationBean.Description, computationType.Description);
         }
 
         /// <summary>
@@ -161,9 +161,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                 inputOutputType.localID = currentInput.LocalId;
             }
 
-            if (this.HasAnnotations(currentInput))
+            if (HasAnnotations(currentInput))
             {
-                inputOutputType.Annotations = new Annotations(this.GetAnnotationsType(currentInput));
+                inputOutputType.Annotations = new Annotations(GetAnnotationsType(currentInput));
             }
 
             if (currentInput.StructureReference != null)
@@ -172,7 +172,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                 inputOutputType.ObjectReference = objectReferenceType;
                 var objectRefType = new ObjectRefType();
                 objectReferenceType.SetTypedRef(objectRefType);
-                this.SetReference(objectRefType, currentInput.StructureReference);
+                SetReference(objectRefType, currentInput.StructureReference);
             }
         }
 
@@ -193,7 +193,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                 transitionType.localID = transitionBean.LocalId;
             }
 
-            this.AssembleIdentifiable(transitionType, transitionBean);
+            AssembleIdentifiable(transitionType, transitionBean);
             if (transitionBean.TargetStep != null)
             {
                 var procRef = new LocalProcessStepReferenceType();
@@ -205,7 +205,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
 
             if (ObjectUtil.ValidCollection(transitionBean.Condition))
             {
-                transitionType.Condition = this.GetTextType(transitionBean.Condition);
+                transitionType.Condition = GetTextType(transitionBean.Condition);
             }
             else
             {

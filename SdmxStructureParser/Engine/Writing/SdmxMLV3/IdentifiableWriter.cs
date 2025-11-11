@@ -33,7 +33,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
 
         protected IdentifiableWriter(WriterConfig config)
         {
-            this._config = config;
+            _config = config;
         }
 
         public void Write(IIdentifiableObject identifiableObject, XmlWriter writer)

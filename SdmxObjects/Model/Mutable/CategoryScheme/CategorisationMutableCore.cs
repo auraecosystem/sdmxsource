@@ -73,12 +73,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
 
             if (objTarget.CategoryReference != null)
             {
-                this._categoryRef = objTarget.CategoryReference.CreateMutableInstance();
+                _categoryRef = objTarget.CategoryReference.CreateMutableInstance();
             }
 
             if (objTarget.StructureReference != null)
             {
-                this._structureReference = objTarget.StructureReference.CreateMutableInstance();
+                _structureReference = objTarget.StructureReference.CreateMutableInstance();
             }
         }
 
@@ -89,12 +89,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
         {
             get
             {
-                return this._categoryRef;
+                return _categoryRef;
             }
 
             set
             {
-                this._categoryRef = value;
+                _categoryRef = value;
             }
         }
 
@@ -116,12 +116,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
         {
             get
             {
-                return this._structureReference;
+                return _structureReference;
             }
 
             set
             {
-                this._structureReference = value;
+                _structureReference = value;
             }
         }
     }

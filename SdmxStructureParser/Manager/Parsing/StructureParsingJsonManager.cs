@@ -58,7 +58,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// <param name="sdmxStructureJsonFormat">The structure format.</param>
         public StructureParsingJsonManager(SdmxStructureJsonFormat sdmxStructureJsonFormat)
         {
-            this._structureParserFactories = new List<IStructureParserFactory>();
+            _structureParserFactories = new List<IStructureParserFactory>();
                                                  //{
                                                  //    //new SdmxJsonStructureParserFactory<SdmxObjectsJsonBuilder>(
                                                  //    //    null,
@@ -70,13 +70,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
 
             if(sdmxStructureJsonFormat.SdmxOutputFormat.EnumType == Api.Constants.StructureOutputFormatEnumType.Json)
             {
-                this._structureParserFactories.Add(new SdmxJsonStructureParserFactory<SdmxObjectsJsonBuilder>(
+                _structureParserFactories.Add(new SdmxJsonStructureParserFactory<SdmxObjectsJsonBuilder>(
                     null,
                     sdmxStructureJsonFormat));
             }
             else if (sdmxStructureJsonFormat.SdmxOutputFormat.EnumType == Api.Constants.StructureOutputFormatEnumType.JsonV10)
             {
-                this._structureParserFactories.Add(new SdmxJsonStructureParserFactory<SdmxObjectsJsonV1Builder>(
+                _structureParserFactories.Add(new SdmxJsonStructureParserFactory<SdmxObjectsJsonV1Builder>(
                     null,
                     sdmxStructureJsonFormat));
             }
@@ -106,7 +106,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         {
             LoggingUtil.Debug(_log, "Parse Structure request, for xml at location: " + dataLocation);
 
-            return this.BuildWorkspace(this.GetSdmxObjects(dataLocation), settings, retrievalManager);
+            return BuildWorkspace(GetSdmxObjects(dataLocation), settings, retrievalManager);
         }
 
         /// <summary>
@@ -120,7 +120,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// </returns>
         private ISdmxObjects GetSdmxObjects(IReadableDataLocation sourceData)
         {
-            foreach (var structureParserFactory in this._structureParserFactories)
+            foreach (var structureParserFactory in _structureParserFactories)
             {
                 ISdmxObjects beans = structureParserFactory.GetSdmxObjects(sourceData);
                 if (beans != null)

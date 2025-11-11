@@ -61,7 +61,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         public HierarchyMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Hierarchy))
         {
-            this._codeRefs = new List<ICodeRefMutableObject>();
+            _codeRefs = new List<ICodeRefMutableObject>();
         }
 
         /// <summary>
@@ -73,21 +73,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         public HierarchyMutableCore(IHierarchy objTarget)
             : base(objTarget)
         {
-            this._codeRefs = new List<ICodeRefMutableObject>();
+            _codeRefs = new List<ICodeRefMutableObject>();
             if (objTarget.HierarchicalCodeObjects != null)
             {
                 foreach (IHierarchicalCode hierarchicalCode in objTarget.HierarchicalCodeObjects)
                 {
-                    this.AddHierarchicalCode(new CodeRefMutableCore(hierarchicalCode));
+                    AddHierarchicalCode(new CodeRefMutableCore(hierarchicalCode));
                 }
             }
 
             if (objTarget.Level != null)
             {
-                this._level = new LevelMutableCore(objTarget.Level);
+                _level = new LevelMutableCore(objTarget.Level);
             }
 
-            this._hasFormalLevels = objTarget.HasFormalLevels();
+            _hasFormalLevels = objTarget.HasFormalLevels();
         }
 
         /// <summary>
@@ -97,12 +97,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         {
             get
             {
-                return this._level;
+                return _level;
             }
 
             set
             {
-                this._level = value;
+                _level = value;
             }
         }
 
@@ -113,12 +113,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         {
             get
             {
-                return this._hasFormalLevels;
+                return _hasFormalLevels;
             }
 
             set
             {
-                this._hasFormalLevels = value;
+                _hasFormalLevels = value;
             }
         }
 
@@ -129,7 +129,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         {
             get
             {
-                return this._codeRefs;
+                return _codeRefs;
             }
         }
 
@@ -141,7 +141,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         /// </param>
         public void AddHierarchicalCode(ICodeRefMutableObject codeRef)
         {
-            this._codeRefs.Add(codeRef);
+            _codeRefs.Add(codeRef);
         }
     }
 }

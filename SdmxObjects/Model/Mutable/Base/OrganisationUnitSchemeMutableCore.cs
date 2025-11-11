@@ -49,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             foreach (IOrganisationUnit organisationUnit in organisationUnitSchemeObject.Items)
             {
-                this.AddItem(new OrganisationUnitMutableCore(organisationUnit));
+                AddItem(new OrganisationUnitMutableCore(organisationUnit));
 
                 // organisationUnits.add(new OrganisationUnitMutableCore(organisationUnit));
             }
@@ -87,7 +87,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             IOrganisationUnitMutableObject orgUnit = new OrganisationUnitMutableCore();
             orgUnit.Id = id;
             orgUnit.AddName("en", name);
-            this.AddItem(orgUnit);
+            AddItem(orgUnit);
             return orgUnit;
         }
     }

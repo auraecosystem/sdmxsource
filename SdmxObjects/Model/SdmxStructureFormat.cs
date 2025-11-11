@@ -59,7 +59,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         public SdmxStructureFormat(StructureOutputFormat structureFormat, Encoding encoding)
             : base(structureFormat)
         {
-            this._outputEncoding = encoding ?? new UTF8Encoding(false);
+            _outputEncoding = encoding ?? new UTF8Encoding(false);
         }
 
         /// <summary>
@@ -72,7 +72,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         {
             get
             {
-                return this._outputEncoding;
+                return _outputEncoding;
             }
         }
     }

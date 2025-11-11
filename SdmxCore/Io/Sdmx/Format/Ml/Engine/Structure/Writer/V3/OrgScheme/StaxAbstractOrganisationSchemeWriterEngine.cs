@@ -35,7 +35,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.OrgScheme
         {
             foreach (var org in maint.Items)
             {
-                StaxNameableWriterUtilV3.WriteObject(org, this.OrgNodeName, externalLinks, writer);
+                StaxNameableWriterUtilV3.WriteObject(org, OrgNodeName, externalLinks, writer);
                 StaxContactWriterUtilV3.WriteContact(org.Contacts, writer);
                 writer.WriteEndElement(); //End Org
             }

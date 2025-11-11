@@ -74,9 +74,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             switch (schemaVersion)
             {
                 case SdmxSchemaEnumType.VersionTwo:
-                    return this._submitStructureResponseBuilderV2.BuildErrorResponse(exception, errorReference);
+                    return _submitStructureResponseBuilderV2.BuildErrorResponse(exception, errorReference);
                 case SdmxSchemaEnumType.VersionTwoPointOne:
-                    return this._submitStructureResponseBuilderV21.BuildErrorResponse(exception, errorReference);
+                    return _submitStructureResponseBuilderV21.BuildErrorResponse(exception, errorReference);
                 default:
                     throw new SdmxNotImplementedException(
                         ExceptionCode.Unsupported, 
@@ -101,9 +101,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             switch (schemaVersion)
             {
                 case SdmxSchemaEnumType.VersionTwo:
-                    return this._submitStructureResponseBuilderV2.BuildSuccessResponse(beans);
+                    return _submitStructureResponseBuilderV2.BuildSuccessResponse(beans);
                 case SdmxSchemaEnumType.VersionTwoPointOne:
-                    return this._submitStructureResponseBuilderV21.BuildSuccessResponse(beans);
+                    return _submitStructureResponseBuilderV21.BuildSuccessResponse(beans);
                 default:
                     throw new SdmxNotImplementedException(ExceptionCode.Unsupported, schemaVersion);
             }

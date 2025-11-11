@@ -49,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
                 throw new ArgumentNullException("identifiable");
             }
 
-            this.ItemScheme = itemScheme;
+            ItemScheme = itemScheme;
         }
 
         /// <summary>

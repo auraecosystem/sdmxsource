@@ -90,7 +90,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         public Hourly()
             : base(TimeFormatEnumType.Hour)
         {
-            this._gesmesPeriod = new GesmesPeriod(this)
+            _gesmesPeriod = new GesmesPeriod(this)
                                      {
                                          DateFormat = EdiTimeFormat.MinuteFourDigYear, 
                                          RangeFormat = EdiTimeFormat.None, 
@@ -277,7 +277,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
 
         public string ToString(DateTimeOffset time, bool isStartPeriod)
         {
-            return this.ToString(time);
+            return ToString(time);
         }
 
     }

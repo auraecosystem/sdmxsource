@@ -114,31 +114,31 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                 throw new ArgumentNullException("objTarget");
             }
 
-            this._agencyId = objTarget.AgencyId;
+            _agencyId = objTarget.AgencyId;
             if (objTarget.StartDate != null)
             {
-                this._startDate = objTarget.StartDate.Date;
+                _startDate = objTarget.StartDate.Date;
             }
 
             if (objTarget.EndDate != null)
             {
-                this._endDate = objTarget.EndDate.Date;
+                _endDate = objTarget.EndDate.Date;
             }
 
             if (objTarget.ServiceUrl != null)
             {
-                this._serviceUrl = objTarget.ServiceUrl;
+                _serviceUrl = objTarget.ServiceUrl;
             }
 
             if (objTarget.StructureUrl != null)
             {
-                this._structureUrl = objTarget.StructureUrl;
+                _structureUrl = objTarget.StructureUrl;
             }
 
-            this._isFinalStructure = objTarget.IsFinal;
-            this._version = objTarget.Version;
-            this._isExternalReference = objTarget.IsExternalReference;
-            this.SdmxVersion = objTarget.SdmxVersion;
+            _isFinalStructure = objTarget.IsFinal;
+            _version = objTarget.Version;
+            _isExternalReference = objTarget.IsExternalReference;
+            SdmxVersion = objTarget.SdmxVersion;
         }
 
         /// <summary>
@@ -148,12 +148,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._agencyId;
+                return _agencyId;
             }
 
             set
             {
-                this._agencyId = value;
+                _agencyId = value;
             }
         }
 
@@ -164,12 +164,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._endDate;
+                return _endDate;
             }
 
             set
             {
-                this._endDate = value;
+                _endDate = value;
             }
         }
 
@@ -180,12 +180,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._isExternalReference;
+                return _isExternalReference;
             }
 
             set
             {
-                this._isExternalReference = value;
+                _isExternalReference = value;
             }
         }
 
@@ -196,12 +196,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._isFinalStructure;
+                return _isFinalStructure;
             }
 
             set
             {
-                this._isFinalStructure = value;
+                _isFinalStructure = value;
             }
         }
 
@@ -217,12 +217,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._serviceUrl;
+                return _serviceUrl;
             }
 
             set
             {
-                this._serviceUrl = value;
+                _serviceUrl = value;
             }
         }
 
@@ -233,12 +233,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._startDate;
+                return _startDate;
             }
 
             set
             {
-                this._startDate = value;
+                _startDate = value;
             }
         }
 
@@ -249,12 +249,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._structureUrl;
+                return _structureUrl;
             }
 
             set
             {
-                this._structureUrl = value;
+                _structureUrl = value;
             }
         }
 
@@ -265,12 +265,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._isStub;
+                return _isStub;
             }
 
             set
             {
-                this._isStub = value;
+                _isStub = value;
             }
         }
 
@@ -283,7 +283,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._version;
+                return _version;
             }
 
             set
@@ -298,7 +298,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                     throw new ArgumentException("Version invalid : " + value);
                 }
 
-                this._version = VersionableUtil.FormatVersion(value);
+                _version = VersionableUtil.FormatVersion(value);
             }
         }
 
@@ -312,7 +312,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this.ImmutableInstance;
+                return ImmutableInstance;
             }
         }
 
@@ -333,7 +333,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                 throw new ArgumentNullException("maintainableObject");
             }
 
-            return VersionableUtil.IsHigherVersion(this._version, maintainableObject.Version) ? -1 : +1;
+            return VersionableUtil.IsHigherVersion(_version, maintainableObject.Version) ? -1 : +1;
         }
 
         /// <summary>
@@ -344,33 +344,33 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// </param>
         protected internal void BuildMaintainableAttributes(ISdmxReader reader)
         {
-            this.BuildIdentifiableAttributes(reader);
+            BuildIdentifiableAttributes(reader);
             IDictionary<string, string> attributes = reader.Attributes;
-            this._version = attributes.GetOrDefault("version");
-            this._agencyId = attributes.GetOrDefault("agencyID");
+            _version = attributes.GetOrDefault("version");
+            _agencyId = attributes.GetOrDefault("agencyID");
 
             string validFrom;
             if (attributes.TryGetValue("validFrom", out validFrom))
             {
-                this._startDate = new SdmxDateCore(validFrom).Date;
+                _startDate = new SdmxDateCore(validFrom).Date;
             }
 
             string validTo;
             if (attributes.TryGetValue("validTo", out validTo))
             {
-                this._endDate = new SdmxDateCore(validTo).Date;
+                _endDate = new SdmxDateCore(validTo).Date;
             }
 
             string serviceUrl;
             if (attributes.TryGetValue("serviceURL", out serviceUrl))
             {
-                this.ServiceURL = new Uri(serviceUrl);
+                ServiceURL = new Uri(serviceUrl);
             }
 
             string structureUrl;
             if (attributes.TryGetValue("structureURL", out structureUrl))
             {
-                this.StructureURL = new Uri(structureUrl);
+                StructureURL = new Uri(structureUrl);
             }
         }
         
@@ -402,14 +402,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             }
 
             var other = obj as MaintainableMutableCore<T>;
-            return Equals(this.Version, other.Version) &&
-                   Equals(this.AgencyId, other.AgencyId) &&
-                   Equals(this.Id, other.Id) &&
-                   Equals(this.StartDate, other.StartDate) &&
-                   Equals(this.EndDate, other.EndDate) &&
-                   Equals(this.ServiceURL, other.ServiceURL) &&
-                   Equals(this.StructureURL, other.StructureURL) &&
-                   Equals(this.StructureType, other.StructureType)
+            return Equals(Version, other.Version) &&
+                   Equals(AgencyId, other.AgencyId) &&
+                   Equals(Id, other.Id) &&
+                   Equals(StartDate, other.StartDate) &&
+                   Equals(EndDate, other.EndDate) &&
+                   Equals(ServiceURL, other.ServiceURL) &&
+                   Equals(StructureURL, other.StructureURL) &&
+                   Equals(StructureType, other.StructureType)
                    ;
         }
         /// <summary>

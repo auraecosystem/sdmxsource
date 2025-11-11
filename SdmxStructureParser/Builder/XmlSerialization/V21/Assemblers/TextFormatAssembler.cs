@@ -72,7 +72,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
             TextType textType = assembleFrom.TextType;
             if (textType != null)
             {
-                assembleInto.textType = this._dataTypeBuilder.Build(textType);
+                assembleInto.textType = _dataTypeBuilder.Build(textType);
             }
 
             if (assembleFrom.Sequence.IsSet())
@@ -125,7 +125,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                 else
                 {
                     assembleInto.timeInterval = null;
-                    this._log.InfoFormat("SDMX 2.1 - Unable to set TimeInterval on {0}", assembleFrom.Parent);
+                    _log.InfoFormat("SDMX 2.1 - Unable to set TimeInterval on {0}", assembleFrom.Parent);
                 }
             }
 

@@ -88,11 +88,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
             string id, 
             SdmxStructureType targetStructureEnumType)
         {
-            this._structureEnumType = targetStructureEnumType;
-            this._maintainableParent = maintainableParent;
-            this._id = id;
+            _structureEnumType = targetStructureEnumType;
+            _maintainableParent = maintainableParent;
+            _id = id;
 
-            this.Validate();
+            Validate();
         }
 
         /// <summary>
@@ -118,16 +118,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
                 throw new ArgumentNullException("idArr");
             }
 
-            this._structureEnumType = SetStructureType(targetStructureEnumType, 0);
-            this._maintainableParent = maintainableParent;
+            _structureEnumType = SetStructureType(targetStructureEnumType, 0);
+            _maintainableParent = maintainableParent;
 
-            if (this._structureEnumType.HasFixedId)
+            if (_structureEnumType.HasFixedId)
             {
-                if (!idArr[0].Equals(this._structureEnumType.FixedId))
+                if (!idArr[0].Equals(_structureEnumType.FixedId))
                 {
                     // Change the id array by inserting a new fixed id
                     string[] tempArray = new string[idArr.Count + 1];
-                    tempArray[0] = this._structureEnumType.FixedId;
+                    tempArray[0] = _structureEnumType.FixedId;
 
                     for (int i = 0; i < idArr.Count; i++)
                     {
@@ -138,13 +138,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
                 }
             }
 
-            this._id = idArr[0];
+            _id = idArr[0];
             if (idArr.Count > 1)
             {
-                this._childReference = new IdentifiableRefObjetcImpl(this, idArr, 1, targetStructureEnumType);
+                _childReference = new IdentifiableRefObjetcImpl(this, idArr, 1, targetStructureEnumType);
             }
 
-            this.Validate();
+            Validate();
         }
 
         /// <summary>
@@ -168,16 +168,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
             int currentDepth, 
             SdmxStructureType targetStructureEnumType)
         {
-            this._parentReference = parentReference;
-            this._id = id[currentDepth];
-            this._structureEnumType = SetStructureType(targetStructureEnumType, currentDepth);
+            _parentReference = parentReference;
+            _id = id[currentDepth];
+            _structureEnumType = SetStructureType(targetStructureEnumType, currentDepth);
             currentDepth++;
             if (currentDepth < id.Count)
             {
-                this._childReference = new IdentifiableRefObjetcImpl(this, id, currentDepth, targetStructureEnumType);
+                _childReference = new IdentifiableRefObjetcImpl(this, id, currentDepth, targetStructureEnumType);
             }
 
-            this.Validate();
+            Validate();
         }
 
         /// <summary>
@@ -187,12 +187,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         {
             get
             {
-                return this._childReference;
+                return _childReference;
             }
 
             set
             {
-                this._childReference = value;
+                _childReference = value;
             }
         }
 
@@ -203,12 +203,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         {
             get
             {
-                return this._id;
+                return _id;
             }
 
             set
             {
-                this._id = value;
+                _id = value;
             }
         }
 
@@ -219,7 +219,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         {
             get
             {
-                return this._parentReference;
+                return _parentReference;
             }
         }
 
@@ -230,12 +230,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         {
             get
             {
-                if (this._maintainableParent != null)
+                if (_maintainableParent != null)
                 {
-                    return this._maintainableParent;
+                    return _maintainableParent;
                 }
 
-                return this._childReference.ParentMaintainableReferece;
+                return _childReference.ParentMaintainableReferece;
             }
         }
 
@@ -246,7 +246,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         {
             get
             {
-                return this._structureEnumType;
+                return _structureEnumType;
             }
         }
 
@@ -265,11 +265,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
             if (o != null)
             {
                 var that = o;
-                if (this.StructureEnumType == that.StructureEnumType)
+                if (StructureEnumType == that.StructureEnumType)
                 {
-                    if (ObjectUtil.Equivalent(this.Id, that.Id))
+                    if (ObjectUtil.Equivalent(Id, that.Id))
                     {
-                        if (ObjectUtil.Equivalent(this.ChildReference, that.ChildReference))
+                        if (ObjectUtil.Equivalent(ChildReference, that.ChildReference))
                         {
                             return true;
                         }
@@ -289,7 +289,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// <filterpriority>2</filterpriority>
         public override int GetHashCode()
         {
-            return (this._structureEnumType.GetType() + this.ToString()).GetHashCode();
+            return (_structureEnumType.GetType() + ToString()).GetHashCode();
         }
 
         /// <summary>
@@ -309,14 +309,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
                 throw new ArgumentNullException("reference");
             }
 
-            if (this._structureEnumType != reference.StructureType)
+            if (_structureEnumType != reference.StructureType)
             {
                 return null;
             }
 
-            if (!string.IsNullOrWhiteSpace(this.Id))
+            if (!string.IsNullOrWhiteSpace(Id))
             {
-                if (this.Id.Equals(reference.Id))
+                if (Id.Equals(reference.Id))
                 {
                     return reference;
                 }
@@ -324,12 +324,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
                 return null;
             }
 
-            if (this.ChildReference != null)
+            if (ChildReference != null)
             {
                 /* foreach */
                 foreach (IIdentifiableObject currentComposite in reference.IdentifiableComposites)
                 {
-                    if (this.ChildReference.GetMatch(currentComposite) != null)
+                    if (ChildReference.GetMatch(currentComposite) != null)
                     {
                         return currentComposite;
                     }
@@ -348,12 +348,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         public override string ToString()
         {
             string concatString = string.Empty;
-            if (this.ChildReference != null)
+            if (ChildReference != null)
             {
-                concatString = "." + this.ChildReference;
+                concatString = "." + ChildReference;
             }
 
-            return this.Id + concatString;
+            return Id + concatString;
         }
 
         /// <summary>
@@ -403,13 +403,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// </summary>
         private void Validate()
         {
-            if (this._structureEnumType.HasFixedId && ObjectUtil.ValidString(this._id))
+            if (_structureEnumType.HasFixedId && ObjectUtil.ValidString(_id))
             {
-                if (!this._id.Equals(this._structureEnumType.FixedId))
+                if (!_id.Equals(_structureEnumType.FixedId))
                 {
                     throw new SdmxSemmanticException(
-                        this._structureEnumType.StructureType + " has a fixed id of '" + this._structureEnumType.FixedId
-                        + "'.  Identifiable reference can not set this to '" + this._id + "'");
+                        _structureEnumType.StructureType + " has a fixed id of '" + _structureEnumType.FixedId
+                        + "'.  Identifiable reference can not set this to '" + _id + "'");
                 }
             }
         }

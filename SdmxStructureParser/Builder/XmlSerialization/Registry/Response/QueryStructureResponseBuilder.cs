@@ -74,10 +74,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// <param name="structv2Builder">The structure SDMX v2.0 builder.</param>
         public QueryStructureResponseBuilder(QueryStructureResponseBuilderV2 queryStructureResponseBuilderV2, StructureXmlBuilder structv1Builder, XmlSerialization.V21.StructureXmlBuilder structV21Builder, XmlSerialization.V2.StructureXmlBuilder structv2Builder)
         {
-            this._queryStructureResponseBuilderV2 = queryStructureResponseBuilderV2;
-            this._structv1Builder = structv1Builder;
-            this._structV21Builder = structV21Builder;
-            this._structv2Builder = structv2Builder;
+            _queryStructureResponseBuilderV2 = queryStructureResponseBuilderV2;
+            _structv1Builder = structv1Builder;
+            _structV21Builder = structV21Builder;
+            _structv2Builder = structv2Builder;
         }
 
         /// <summary>
@@ -86,10 +86,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         public QueryStructureResponseBuilder()
         {
             IBuilderFactory builderFactoryV20 = new XmlBuilderFactoryV2();
-            this._structv2Builder = new XmlSerialization.V2.StructureXmlBuilder(builderFactoryV20);
-            this._queryStructureResponseBuilderV2 = new QueryStructureResponseBuilderV2(builderFactoryV20, this._structv2Builder);
-            this._structv1Builder = new StructureXmlBuilder();
-            this._structV21Builder = new XmlSerialization.V21.StructureXmlBuilder();
+            _structv2Builder = new XmlSerialization.V2.StructureXmlBuilder(builderFactoryV20);
+            _queryStructureResponseBuilderV2 = new QueryStructureResponseBuilderV2(builderFactoryV20, _structv2Builder);
+            _structv1Builder = new StructureXmlBuilder();
+            _structV21Builder = new XmlSerialization.V21.StructureXmlBuilder();
         }
 
         /// <summary>
@@ -110,16 +110,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             switch (schemaVersion)
             {
                 case SdmxSchemaEnumType.VersionTwoPointOne:
-                    response = this._errorResponseBuilder21.BuildErrorResponse(exception);
+                    response = _errorResponseBuilder21.BuildErrorResponse(exception);
                     break;
                 case SdmxSchemaEnumType.VersionTwo:
-                    response = this._queryStructureResponseBuilderV2.BuildErrorResponse(exception);
+                    response = _queryStructureResponseBuilderV2.BuildErrorResponse(exception);
                     break;
                 default:
                     throw new SdmxNotImplementedException(ExceptionCode.Unsupported, schemaVersion);
             }
 
-            this.WriteSchemaLocation(response, schemaVersion);
+            WriteSchemaLocation(response, schemaVersion);
             return response;
         }
 
@@ -155,33 +155,33 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
                 case SdmxSchemaEnumType.VersionTwoPointOne:
                     if (beans.GetAllMaintainables().Count == 0)
                     {
-                        response = this._errorResponseBuilder21.BuildErrorResponse(SdmxErrorCodeEnumType.NoResultsFound);
+                        response = _errorResponseBuilder21.BuildErrorResponse(SdmxErrorCodeEnumType.NoResultsFound);
                     }
                     else
                     {
-                        response = this._structV21Builder.Build(beans);
+                        response = _structV21Builder.Build(beans);
                     }
 
                     break;
                 case SdmxSchemaEnumType.VersionTwo:
                     if (returnAsStructureMessage)
                     {
-                        response = this._structv2Builder.Build(beans);
+                        response = _structv2Builder.Build(beans);
                     }
                     else
                     {
-                        response = this._queryStructureResponseBuilderV2.BuildSuccessResponse(beans);
+                        response = _queryStructureResponseBuilderV2.BuildSuccessResponse(beans);
                     }
 
                     break;
                 case SdmxSchemaEnumType.VersionOne:
-                    response = this._structv1Builder.Build(beans);
+                    response = _structv1Builder.Build(beans);
                     break;
                 default:
                     throw new SdmxNotImplementedException(ExceptionCode.Unsupported, schemaVersion);
             }
 
-            this.WriteSchemaLocation(response, schemaVersion);
+            WriteSchemaLocation(response, schemaVersion);
             return response;
         }
     }

@@ -197,7 +197,7 @@ namespace Xml.Schema.Linq.CodeGen
             symbol.clrNamespace = configSettings.GetClrNamespace(qname.Namespace);
             symbol.symbolName = qname.Name;
             var identifierName = NameGenerator.MakeValidIdentifier(
-                symbol.symbolName, this.configSettings.NameMangler2);
+                symbol.symbolName, configSettings.NameMangler2);
             symbol.identifierName = identifierName;
             int id = 0;
             if(symbols.ContainsKey(symbol))
@@ -240,7 +240,7 @@ namespace Xml.Schema.Linq.CodeGen
 
         public LocalSymbolTable(LinqToXsdSettings configSettings)
         {
-            this.ConfigSettings = configSettings;
+            ConfigSettings = configSettings;
         }
         
         public void Init(XmlSchemaElement element)
@@ -280,7 +280,7 @@ namespace Xml.Schema.Linq.CodeGen
             if(identifierName != null)
                 return identifierName;
             identifierName = NameGenerator.MakeValidIdentifier(
-                element.QualifiedName.Name, this.ConfigSettings.NameMangler2);
+                element.QualifiedName.Name, ConfigSettings.NameMangler2);
             identifierName = getSymbol(identifierName, Constants.LocalElementConflictSuffix);
             symbolToQName.Add(identifierName.ToUpper(CultureInfo.InvariantCulture), element.QualifiedName);
             qNameToSymbol.Add(element.QualifiedName, identifierName);
@@ -290,7 +290,7 @@ namespace Xml.Schema.Linq.CodeGen
         public string AddAttribute(XmlSchemaAttribute attribute)
         {
             string identifierName = NameGenerator.MakeValidIdentifier(
-                attribute.QualifiedName.Name, this.ConfigSettings.NameMangler2);
+                attribute.QualifiedName.Name, ConfigSettings.NameMangler2);
             identifierName = getSymbol(identifierName, Constants.LocalAttributeConflictSuffix);
             symbolToQName.Add(identifierName.ToUpper(CultureInfo.InvariantCulture), attribute.QualifiedName);
             return identifierName;
@@ -312,7 +312,7 @@ namespace Xml.Schema.Linq.CodeGen
             XmlSchemaComplexType wrappingType, ClrTypeReference wrappingTypeRef)
         {
             string identifier = NameGenerator.MakeValidIdentifier(
-                wrappingType.Name, this.ConfigSettings.NameMangler2);
+                wrappingType.Name, ConfigSettings.NameMangler2);
             AnonymousType at = new AnonymousType();
             at.identifier = identifier;
             at.typeRefence = wrappingTypeRef;

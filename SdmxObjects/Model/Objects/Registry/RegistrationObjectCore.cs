@@ -110,61 +110,61 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         public RegistrationObjectCore(IRegistrationMutableObject registrationMutable)
             : base(registrationMutable)
         {
-            this._lastUpdated = new SdmxDateCore(DateTime.Now, TimeFormatEnumType.DateTime);
-            this._indexTimeseries = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            this._indexDataset = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            this._indexAttribtues = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            this._indexReportingPeriod = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            _lastUpdated = new SdmxDateCore(DateTime.Now, TimeFormatEnumType.DateTime);
+            _indexTimeseries = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            _indexDataset = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            _indexAttribtues = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            _indexReportingPeriod = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             Log.Debug("Building IRegistrationObject from Mutable Object");
             if (registrationMutable.LastUpdated != null)
             {
-                this._lastUpdated = new SdmxDateCore(registrationMutable.LastUpdated, TimeFormatEnumType.DateTime);
+                _lastUpdated = new SdmxDateCore(registrationMutable.LastUpdated, TimeFormatEnumType.DateTime);
             }
 
             if (registrationMutable.ValidFrom != null)
             {
-                this._validFrom = new SdmxDateCore(registrationMutable.ValidFrom, TimeFormatEnumType.DateTime);
+                _validFrom = new SdmxDateCore(registrationMutable.ValidFrom, TimeFormatEnumType.DateTime);
             }
 
             if (registrationMutable.ValidTo != null)
             {
-                this._validTo = new SdmxDateCore(registrationMutable.ValidTo, TimeFormatEnumType.DateTime);
+                _validTo = new SdmxDateCore(registrationMutable.ValidTo, TimeFormatEnumType.DateTime);
             }
 
             if (registrationMutable.ProvisionAgreementRef != null)
             {
-                this._provisionAgreementRef = new CrossReferenceImpl(this, registrationMutable.ProvisionAgreementRef);
+                _provisionAgreementRef = new CrossReferenceImpl(this, registrationMutable.ProvisionAgreementRef);
             }
 
             if (registrationMutable.IndexAttributes != null)
             {
-                this._indexAttribtues = registrationMutable.IndexAttributes;
+                _indexAttribtues = registrationMutable.IndexAttributes;
             }
 
             if (registrationMutable.IndexDataset != null)
             {
-                this._indexDataset = registrationMutable.IndexDataset;
+                _indexDataset = registrationMutable.IndexDataset;
             }
 
             if (registrationMutable.IndexReportingPeriod != null)
             {
-                this._indexReportingPeriod = registrationMutable.IndexReportingPeriod;
+                _indexReportingPeriod = registrationMutable.IndexReportingPeriod;
             }
 
             if (registrationMutable.IndexTimeseries != null)
             {
-                this._indexTimeseries = registrationMutable.IndexTimeseries;
+                _indexTimeseries = registrationMutable.IndexTimeseries;
             }
 
             if (registrationMutable.DataSource != null)
             {
-                this._dataSource = new DataSourceCore(registrationMutable.DataSource, this);
+                _dataSource = new DataSourceCore(registrationMutable.DataSource, this);
             }
 
-            this.Validate();
+            Validate();
             if (Log.IsDebugEnabled)
             {
-                Log.DebugFormat("IRegistrationObject Built {0}", this.Urn);
+                Log.DebugFormat("IRegistrationObject Built {0}", Urn);
             }
         }
 
@@ -199,36 +199,36 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 throw new ArgumentNullException("registrationType");
             }
 
-            this._lastUpdated = new SdmxDateCore(DateTime.Now, TimeFormatEnumType.DateTime);
-            this._indexTimeseries = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            this._indexDataset = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            this._indexAttribtues = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            this._indexReportingPeriod = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            _lastUpdated = new SdmxDateCore(DateTime.Now, TimeFormatEnumType.DateTime);
+            _indexTimeseries = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            _indexDataset = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            _indexAttribtues = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            _indexReportingPeriod = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             Log.Debug("Building IRegistrationObject from 2.1 SDMX");
             if (registrationType.validFrom != null)
             {
-                this._validFrom = new SdmxDateCore(registrationType.validFrom, TimeFormatEnumType.DateTime);
+                _validFrom = new SdmxDateCore(registrationType.validFrom, TimeFormatEnumType.DateTime);
             }
 
             if (registrationType.lastUpdated != null)
             {
-                this._lastUpdated = new SdmxDateCore(registrationType.lastUpdated, TimeFormatEnumType.DateTime);
+                _lastUpdated = new SdmxDateCore(registrationType.lastUpdated, TimeFormatEnumType.DateTime);
             }
 
             if (registrationType.validTo != null)
             {
-                this._validTo = new SdmxDateCore(registrationType.validTo, TimeFormatEnumType.DateTime);
+                _validTo = new SdmxDateCore(registrationType.validTo, TimeFormatEnumType.DateTime);
             }
 
             if (registrationType.Datasource != null)
             {
                 if (ObjectUtil.ValidCollection(registrationType.Datasource.QueryableDataSource))
                 {
-                    this._dataSource = new DataSourceCore(registrationType.Datasource.QueryableDataSource[0], this);
+                    _dataSource = new DataSourceCore(registrationType.Datasource.QueryableDataSource[0], this);
                 }
                 else if (ObjectUtil.ValidCollection(registrationType.Datasource.SimpleDataSource))
                 {
-                    this._dataSource = new DataSourceCore(
+                    _dataSource = new DataSourceCore(
                         registrationType.Datasource.SimpleDataSource[0].ToString(), 
                         this);
                 }
@@ -236,33 +236,33 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             if (registrationType.ProvisionAgreement != null)
             {
-                this._provisionAgreementRef = RefUtil.CreateReference(this, registrationType.ProvisionAgreement);
+                _provisionAgreementRef = RefUtil.CreateReference(this, registrationType.ProvisionAgreement);
             }
 
             if (registrationType.indexAttributes)
             {
-                this._indexAttribtues = TertiaryBool.ParseBoolean(registrationType.indexAttributes);
+                _indexAttribtues = TertiaryBool.ParseBoolean(registrationType.indexAttributes);
             }
 
             if (registrationType.indexDataSet)
             {
-                this._indexDataset = TertiaryBool.ParseBoolean(registrationType.indexDataSet);
+                _indexDataset = TertiaryBool.ParseBoolean(registrationType.indexDataSet);
             }
 
             if (registrationType.indexReportingPeriod)
             {
-                this._indexReportingPeriod = TertiaryBool.ParseBoolean(registrationType.indexReportingPeriod);
+                _indexReportingPeriod = TertiaryBool.ParseBoolean(registrationType.indexReportingPeriod);
             }
 
             if (registrationType.indexTimeSeries)
             {
-                this._indexTimeseries = TertiaryBool.ParseBoolean(registrationType.indexTimeSeries);
+                _indexTimeseries = TertiaryBool.ParseBoolean(registrationType.indexTimeSeries);
             }
 
-            this.Validate();
+            Validate();
             if (Log.IsDebugEnabled)
             {
-                Log.DebugFormat("IRegistrationObject Built {0}", this.Urn);
+                Log.DebugFormat("IRegistrationObject Built {0}", Urn);
             }
         }
 
@@ -300,30 +300,30 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 throw new ArgumentNullException("registrationType");
             }
 
-            this._lastUpdated = new SdmxDateCore(DateTime.Now, TimeFormatEnumType.DateTime);
-            this._indexTimeseries = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            this._indexDataset = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            this._indexAttribtues = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            this._indexReportingPeriod = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            _lastUpdated = new SdmxDateCore(DateTime.Now, TimeFormatEnumType.DateTime);
+            _indexTimeseries = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            _indexDataset = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            _indexAttribtues = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            _indexReportingPeriod = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             Log.Debug("Building IRegistrationObject from 2.0 SDMX");
             if (registrationType.ValidFrom != null)
             {
-                this._validFrom = new SdmxDateCore(registrationType.ValidFrom.Value, TimeFormatEnumType.DateTime);
+                _validFrom = new SdmxDateCore(registrationType.ValidFrom.Value, TimeFormatEnumType.DateTime);
             }
 
             if (registrationType.LastUpdated != null)
             {
-                this._lastUpdated = new SdmxDateCore(registrationType.LastUpdated.Value, TimeFormatEnumType.DateTime);
+                _lastUpdated = new SdmxDateCore(registrationType.LastUpdated.Value, TimeFormatEnumType.DateTime);
             }
 
             if (registrationType.ValidTo != null)
             {
-                this._validTo = new SdmxDateCore(registrationType.ValidTo, TimeFormatEnumType.DateTime);
+                _validTo = new SdmxDateCore(registrationType.ValidTo, TimeFormatEnumType.DateTime);
             }
 
             if (registrationType.Datasource != null)
             {
-                this._dataSource = new DataSourceCore(registrationType.Datasource, this);
+                _dataSource = new DataSourceCore(registrationType.Datasource, this);
             }
 
             if (registrationType.ProvisionAgreementRef != null)
@@ -331,7 +331,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 ProvisionAgreementRefType provRef = registrationType.ProvisionAgreementRef;
                 if (provRef.URN != null)
                 {
-                    this._provisionAgreementRef = new CrossReferenceImpl(
+                    _provisionAgreementRef = new CrossReferenceImpl(
                         this, 
                         registrationType.ProvisionAgreementRef.URN);
                 }
@@ -343,10 +343,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 }
             }
 
-            this.Validate();
+            Validate();
             if (Log.IsDebugEnabled)
             {
-                Log.DebugFormat("IRegistrationObject Built {0}", this.Urn);
+                Log.DebugFormat("IRegistrationObject Built {0}", Urn);
             }
         }
 
@@ -374,26 +374,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 TertiaryBool.GetFromEnum(TertiaryBoolEnumType.False), 
                 null)
         {
-            this._lastUpdated = new SdmxDateCore(DateTime.Now, TimeFormatEnumType.DateTime);
-            this._indexTimeseries = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            this._indexDataset = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            this._indexAttribtues = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            this._indexReportingPeriod = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            _lastUpdated = new SdmxDateCore(DateTime.Now, TimeFormatEnumType.DateTime);
+            _indexTimeseries = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            _indexDataset = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            _indexAttribtues = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            _indexReportingPeriod = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             Log.Debug("Building IRegistrationObject from Provision and Datasource");
             if (datasourceType != null)
             {
-                this._dataSource = new DataSourceCore(datasourceType, this);
+                _dataSource = new DataSourceCore(datasourceType, this);
             }
 
             if (provRef != null)
             {
-                this._provisionAgreementRef = new CrossReferenceImpl(this, provRef.URN);
+                _provisionAgreementRef = new CrossReferenceImpl(this, provRef.URN);
             }
 
-            this.Validate();
+            Validate();
             if (Log.IsDebugEnabled)
             {
-                Log.DebugFormat("IRegistrationObject Built {0}", this.Urn);
+                Log.DebugFormat("IRegistrationObject Built {0}", Urn);
             }
         }
 
@@ -405,7 +405,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             get
             {
                 IList<ICrossReference> returnList = new List<ICrossReference>();
-                returnList.Add(this.ProvisionAgreementRef);
+                returnList.Add(ProvisionAgreementRef);
                 return returnList;
             }
         }
@@ -417,7 +417,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this._dataSource;
+                return _dataSource;
             }
         }
 
@@ -432,7 +432,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this._indexAttribtues;
+                return _indexAttribtues;
             }
         }
 
@@ -443,7 +443,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this._indexDataset;
+                return _indexDataset;
             }
         }
 
@@ -454,8 +454,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this._indexAttribtues.IsTrue || this._indexDataset.IsTrue || this._indexReportingPeriod.IsTrue
-                       || this._indexTimeseries.IsTrue;
+                return _indexAttribtues.IsTrue || _indexDataset.IsTrue || _indexReportingPeriod.IsTrue
+                       || _indexTimeseries.IsTrue;
             }
         }
 
@@ -466,7 +466,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this._indexReportingPeriod;
+                return _indexReportingPeriod;
             }
         }
 
@@ -477,7 +477,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this._indexTimeseries;
+                return _indexTimeseries;
             }
         }
 
@@ -488,7 +488,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this._lastUpdated;
+                return _lastUpdated;
             }
         }
 
@@ -510,7 +510,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this._provisionAgreementRef;
+                return _provisionAgreementRef;
             }
         }
 
@@ -532,7 +532,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this._validFrom;
+                return _validFrom;
             }
         }
 
@@ -543,7 +543,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this._validTo;
+                return _validTo;
             }
         }
 
@@ -611,7 +611,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this._dataSource, composites);
+            AddToCompositeSet(_dataSource, composites);
             return composites;
         }
 
@@ -630,34 +630,34 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (this._provisionAgreementRef == null)
+            if (_provisionAgreementRef == null)
             {
                 throw new SdmxSemmanticException("Registration must reference a provision agreement");
             }
 
-            if (this._provisionAgreementRef.TargetReference
+            if (_provisionAgreementRef.TargetReference
                 != SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ProvisionAgreement))
             {
                 throw new SdmxSemmanticException(
                     "Registration must reference a provision agreement, actual referenced structre supplied was "
-                    + this._provisionAgreementRef.TargetReference.GetType());
+                    + _provisionAgreementRef.TargetReference.GetType());
             }
 
-            if (this._dataSource == null)
+            if (_dataSource == null)
             {
                 throw new SdmxSemmanticException("Registration must have a datasource");
             }
 
-            this.BaseAgencyId = this._provisionAgreementRef.MaintainableReference.AgencyId;
-            if (string.IsNullOrWhiteSpace(this.OriginalId))
+            BaseAgencyId = _provisionAgreementRef.MaintainableReference.AgencyId;
+            if (string.IsNullOrWhiteSpace(OriginalId))
             {
                 // If an Id was not provided then generate one
-                this.OriginalId = this.GenerateId();
+                OriginalId = GenerateId();
             }
 
-            if (this._lastUpdated == null)
+            if (_lastUpdated == null)
             {
-                this._lastUpdated = new SdmxDateCore(new DateTime(), TimeFormatEnumType.DateTime);
+                _lastUpdated = new SdmxDateCore(new DateTime(), TimeFormatEnumType.DateTime);
             }
 
             base.ValidateId(true);

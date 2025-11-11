@@ -124,7 +124,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private ObservationAction(ObservationActionEnumType enumType, string obsAction)
             : base(enumType)
         {
-            this._obsAction = obsAction;
+            _obsAction = obsAction;
         }
 
         /// <summary>
@@ -145,7 +145,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._obsAction;
+                return _obsAction;
             }
         }
 

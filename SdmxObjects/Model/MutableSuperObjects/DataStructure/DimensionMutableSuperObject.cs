@@ -39,8 +39,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.DataStructur
         public DimensionMutableSuperObject(IDimensionSuperObject dimension)
             : base(dimension)
         {
-            this.FrequencyDimension = dimension.FrequencyDimension;
-            this.MeasureDimension = dimension.MeasureDimension;
+            FrequencyDimension = dimension.FrequencyDimension;
+            MeasureDimension = dimension.MeasureDimension;
         }
 
         /// <summary>

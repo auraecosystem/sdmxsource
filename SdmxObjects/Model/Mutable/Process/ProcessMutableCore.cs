@@ -49,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         public ProcessMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Process))
         {
-            this._processSteps = new List<IProcessStepMutableObject>();
+            _processSteps = new List<IProcessStepMutableObject>();
         }
 
         /// <summary>
@@ -61,14 +61,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         public ProcessMutableCore(IProcessObject objTarget)
             : base(objTarget)
         {
-            this._processSteps = new List<IProcessStepMutableObject>();
+            _processSteps = new List<IProcessStepMutableObject>();
 
             // make into mutable objTarget list
             if (objTarget.ProcessSteps != null)
             {
                 foreach (IProcessStepObject processStepObject in objTarget.ProcessSteps)
                 {
-                    this.AddProcessStep(new ProcessStepMutableCore(processStepObject));
+                    AddProcessStep(new ProcessStepMutableCore(processStepObject));
                 }
             }
         }
@@ -91,7 +91,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         {
             get
             {
-                return this._processSteps;
+                return _processSteps;
             }
         }
 
@@ -103,7 +103,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         /// </param>
         public void AddProcessStep(IProcessStepMutableObject processStep)
         {
-            this._processSteps.Add(processStep);
+            _processSteps.Add(processStep);
         }
     }
 }

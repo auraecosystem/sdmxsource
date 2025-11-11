@@ -46,15 +46,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping.V3
         {
             if (createdFrom.EnumerationRef != null)
             {
-                this.enumerationRef = new StructureReferenceImpl(createdFrom.EnumerationRef.TargetUrn);
+                enumerationRef = new StructureReferenceImpl(createdFrom.EnumerationRef.TargetUrn);
             }
-            this.textType = createdFrom.TextType;
+            textType = createdFrom.TextType;
         }
 
         public IStructureReference EnumerationRef
         {
-            get => this.enumerationRef;
-            set => this.enumerationRef = value;
+            get => enumerationRef;
+            set => enumerationRef = value;
         }
 
         public TextType TextType

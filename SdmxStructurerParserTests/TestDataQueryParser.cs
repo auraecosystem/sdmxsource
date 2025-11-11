@@ -148,11 +148,11 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v20/DataQuery/TC-1.3.1.1_SSTSCONS_PROD_QT_TimeRange_Q.xml", -1, "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
         public void TestDataQueryParserManageDefaultLimit(string file, int expectedResult, string dataflowFile, string dsdFile)
         {
-            var retrievalManager = this.GetSdmxObjectRetrievalManager(dataflowFile, dsdFile);
+            var retrievalManager = GetSdmxObjectRetrievalManager(dataflowFile, dsdFile);
 
             using (var fileReadableDataLocation = new FileReadableDataLocation(file))
             {
-                IList<IDataQuery> dataQuery = this.dataQueryParseManager.BuildDataQuery(fileReadableDataLocation, retrievalManager);
+                IList<IDataQuery> dataQuery = dataQueryParseManager.BuildDataQuery(fileReadableDataLocation, retrievalManager);
                 Assert.IsNotEmpty(dataQuery);
                 Assert.AreEqual(1, dataQuery.Count);
                 IDataQuery query = dataQuery[0];
@@ -178,11 +178,11 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v20/DataQuery/empty-query.xml", "tests/v20/DUMMY_CPI_DATAFLOW1.xml", "tests/v20/ESTAT_CPI_v1.0.xml")]
         public void TestDataQueryParserManagerEmpty(string file, string dataflowFile, string dsdFile)
         {
-            var retrievalManager = this.GetSdmxObjectRetrievalManager(dataflowFile, dsdFile);
+            var retrievalManager = GetSdmxObjectRetrievalManager(dataflowFile, dsdFile);
 
             using (var fileReadableDataLocation = new FileReadableDataLocation(file))
             {
-                IList<IDataQuery> dataQuery = this.dataQueryParseManager.BuildDataQuery(fileReadableDataLocation, retrievalManager);
+                IList<IDataQuery> dataQuery = dataQueryParseManager.BuildDataQuery(fileReadableDataLocation, retrievalManager);
                 Assert.IsNotEmpty(dataQuery);
                 Assert.AreEqual(1, dataQuery.Count);
                 IDataQuery query = dataQuery[0];
@@ -225,11 +225,11 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v20/DataQuery/two-components-under-or.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
         public void TestDataQueryParserManagerV20(string file, string dataflowFile, string dsdFile)
         {
-            var retrievalManager = this.GetSdmxObjectRetrievalManager(dataflowFile, dsdFile);
+            var retrievalManager = GetSdmxObjectRetrievalManager(dataflowFile, dsdFile);
 
             using (var fileReadableDataLocation = new FileReadableDataLocation(file))
             {
-                IList<IDataQuery> dataQuery = this.dataQueryParseManager.BuildDataQuery(fileReadableDataLocation, retrievalManager);
+                IList<IDataQuery> dataQuery = dataQueryParseManager.BuildDataQuery(fileReadableDataLocation, retrievalManager);
                 Assert.IsNotEmpty(dataQuery);
             }
         }
@@ -249,20 +249,20 @@ namespace SdmxStructureParserTests
             ISdmxObjects objects = new SdmxObjectsImpl();
             using (IReadableDataLocation readableDataLocation = new FileReadableDataLocation(dataflowFile))
             {
-                var structureWorkspace = this.parsingManager.ParseStructures(readableDataLocation);
+                var structureWorkspace = parsingManager.ParseStructures(readableDataLocation);
                 objects.Merge(structureWorkspace.GetStructureObjects(false));
             }
 
             using (IReadableDataLocation readableDataLocation = new FileReadableDataLocation(dsdFile))
             {
-                var structureWorkspace = this.parsingManager.ParseStructures(readableDataLocation);
+                var structureWorkspace = parsingManager.ParseStructures(readableDataLocation);
                 objects.Merge(structureWorkspace.GetStructureObjects(false));
             }
 
             var retrievalManager = new InMemoryRetrievalManager(objects);
             using (var fileReadableDataLocation = new FileReadableDataLocation(file))
             {
-                var dataQuery = this.dataQueryParseManager.BuildComplexDataQuery(fileReadableDataLocation, retrievalManager);
+                var dataQuery = dataQueryParseManager.BuildComplexDataQuery(fileReadableDataLocation, retrievalManager);
                 Assert.IsNotEmpty(dataQuery);
             }
         }
@@ -276,13 +276,13 @@ namespace SdmxStructureParserTests
             ISdmxObjects objects = new SdmxObjectsImpl();
             using (IReadableDataLocation readableDataLocation = new FileReadableDataLocation(dataflowFile))
             {
-                var structureWorkspace = this.parsingManager.ParseStructures(readableDataLocation);
+                var structureWorkspace = parsingManager.ParseStructures(readableDataLocation);
                 objects.Merge(structureWorkspace.GetStructureObjects(false));
             }
 
             using (IReadableDataLocation readableDataLocation = new FileReadableDataLocation(dsdFile))
             {
-                var structureWorkspace = this.parsingManager.ParseStructures(readableDataLocation);
+                var structureWorkspace = parsingManager.ParseStructures(readableDataLocation);
                 objects.Merge(structureWorkspace.GetStructureObjects(false));
             }
 
@@ -290,7 +290,7 @@ namespace SdmxStructureParserTests
             IList<IComplexDataQuery> dataQuery;
             using (var fileReadableDataLocation = new FileReadableDataLocation(file))
             {
-                dataQuery = this.dataQueryParseManager.BuildComplexDataQuery(fileReadableDataLocation, retrievalManager);
+                dataQuery = dataQueryParseManager.BuildComplexDataQuery(fileReadableDataLocation, retrievalManager);
                 Assert.IsNotEmpty(dataQuery);
             }
 
@@ -306,20 +306,20 @@ namespace SdmxStructureParserTests
             ISdmxObjects objects = new SdmxObjectsImpl();
             using (IReadableDataLocation readableDataLocation = new FileReadableDataLocation(dataflowFile))
             {
-                var structureWorkspace = this.parsingManager.ParseStructures(readableDataLocation);
+                var structureWorkspace = parsingManager.ParseStructures(readableDataLocation);
                 objects.Merge(structureWorkspace.GetStructureObjects(false));
             }
 
             using (IReadableDataLocation readableDataLocation = new FileReadableDataLocation(dsdFile))
             {
-                var structureWorkspace = this.parsingManager.ParseStructures(readableDataLocation);
+                var structureWorkspace = parsingManager.ParseStructures(readableDataLocation);
                 objects.Merge(structureWorkspace.GetStructureObjects(false));
             }
 
             var retrievalManager = new InMemoryRetrievalManager(objects);
             using (var fileReadableDataLocation = new FileReadableDataLocation(file))
             {
-                var dataQuery = this.dataQueryParseManager.BuildComplexDataQuery(fileReadableDataLocation, retrievalManager);
+                var dataQuery = dataQueryParseManager.BuildComplexDataQuery(fileReadableDataLocation, retrievalManager);
                 Assert.IsNotEmpty(dataQuery);
                 Assert.IsNotEmpty(dataQuery);
                 Assert.IsNotEmpty(dataQuery[0].SelectionGroups);
@@ -334,20 +334,20 @@ namespace SdmxStructureParserTests
             ISdmxObjects objects = new SdmxObjectsImpl();
             using (IReadableDataLocation readableDataLocation = new FileReadableDataLocation(dataflowFile))
             {
-                var structureWorkspace = this.parsingManager.ParseStructures(readableDataLocation);
+                var structureWorkspace = parsingManager.ParseStructures(readableDataLocation);
                 objects.Merge(structureWorkspace.GetStructureObjects(false));
             }
 
             using (IReadableDataLocation readableDataLocation = new FileReadableDataLocation(dsdFile))
             {
-                var structureWorkspace = this.parsingManager.ParseStructures(readableDataLocation);
+                var structureWorkspace = parsingManager.ParseStructures(readableDataLocation);
                 objects.Merge(structureWorkspace.GetStructureObjects(false));
             }
 
             var retrievalManager = new InMemoryRetrievalManager(objects);
             using (var fileReadableDataLocation = new FileReadableDataLocation(file))
             {
-                var dataQuery = this.dataQueryParseManager.BuildComplexDataQuery(fileReadableDataLocation, retrievalManager);
+                var dataQuery = dataQueryParseManager.BuildComplexDataQuery(fileReadableDataLocation, retrievalManager);
                 Assert.IsNotEmpty(dataQuery);
                 Assert.IsNotEmpty(dataQuery[0].SelectionGroups);
                 Assert.IsNotNull(dataQuery[0].SelectionGroups.First().DateFrom);
@@ -361,20 +361,20 @@ namespace SdmxStructureParserTests
             ISdmxObjects objects = new SdmxObjectsImpl();
             using (IReadableDataLocation readableDataLocation = new FileReadableDataLocation(dataflowFile))
             {
-                var structureWorkspace = this.parsingManager.ParseStructures(readableDataLocation);
+                var structureWorkspace = parsingManager.ParseStructures(readableDataLocation);
                 objects.Merge(structureWorkspace.GetStructureObjects(false));
             }
 
             using (IReadableDataLocation readableDataLocation = new FileReadableDataLocation(dsdFile))
             {
-                var structureWorkspace = this.parsingManager.ParseStructures(readableDataLocation);
+                var structureWorkspace = parsingManager.ParseStructures(readableDataLocation);
                 objects.Merge(structureWorkspace.GetStructureObjects(false));
             }
 
             var retrievalManager = new InMemoryRetrievalManager(objects);
             using (var fileReadableDataLocation = new FileReadableDataLocation(file))
             {
-                var dataQuery = this.dataQueryParseManager.BuildComplexDataQuery(fileReadableDataLocation, retrievalManager);
+                var dataQuery = dataQueryParseManager.BuildComplexDataQuery(fileReadableDataLocation, retrievalManager);
                 Assert.IsNotEmpty(dataQuery);
                 Assert.AreEqual(expectedDataSelectionGroup, dataQuery.First().SelectionGroups.Count);
             }
@@ -404,10 +404,10 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v20/DataQuery/TC-1.3.1.1_SSTSCONS_PROD_QT_TimeRange_Q.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
         public void TestDataQueryWriterV20(string file, string dataflowFile, string dsdFile)
         {
-            var retrievalManager = this.GetSdmxObjectRetrievalManager(dataflowFile, dsdFile);
+            var retrievalManager = GetSdmxObjectRetrievalManager(dataflowFile, dsdFile);
             using (var fileReadableDataLocation = new FileReadableDataLocation(file))
             {
-                IList<IDataQuery> dataQuery = this.dataQueryParseManager.BuildDataQuery(fileReadableDataLocation, retrievalManager);
+                IList<IDataQuery> dataQuery = dataQueryParseManager.BuildDataQuery(fileReadableDataLocation, retrievalManager);
                 Assert.IsNotEmpty(dataQuery);
                 IDataQueryFactory factory = new DataQueryFactory();
                 IDataQueryBuilder<XDocument> builder = factory.GetDataQueryBuilder(new QueryMessageV2Format());
@@ -477,11 +477,11 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v20/DataQuery/TC-7.1.1_CPI_PCAXIS_AllCountryRows.xml", "(REF_AREA = (ES))", null, null, "tests/v20/DUMMY_CPI_DATAFLOW1.xml", "tests/v20/ESTAT_CPI_v1.0.xml")]
         public void TestDataQueryParserManagerV20Deep(string file, string expectedResult, string startTime, string endTime, string dataflowFile, string dsdFile)
         {
-            var retrievalManager = this.GetSdmxObjectRetrievalManager(dataflowFile, dsdFile);
+            var retrievalManager = GetSdmxObjectRetrievalManager(dataflowFile, dsdFile);
 
             using (var fileReadableDataLocation = new FileReadableDataLocation(file))
             {
-                IList<IDataQuery> dataQuery = this.dataQueryParseManager.BuildDataQuery(fileReadableDataLocation, retrievalManager);
+                IList<IDataQuery> dataQuery = dataQueryParseManager.BuildDataQuery(fileReadableDataLocation, retrievalManager);
                 Assert.IsNotEmpty(dataQuery);
                 Assert.AreEqual(1, dataQuery.Count);
                 IDataQuery query = dataQuery[0];
@@ -538,7 +538,7 @@ namespace SdmxStructureParserTests
             ISdmxObjects objects = new SdmxObjectsImpl();
             using (var fileDataFlowReadableDataLocation = new FileReadableDataLocation(dataflowFile))
             {
-                var structureWorkspace = this.parsingManager.ParseStructures(fileDataFlowReadableDataLocation);
+                var structureWorkspace = parsingManager.ParseStructures(fileDataFlowReadableDataLocation);
                 ISdmxObjects structureBeans = structureWorkspace.GetStructureObjects(false);
                 objects.Merge(structureBeans);
                 Assert.IsNotEmpty(structureBeans.Dataflows);
@@ -546,7 +546,7 @@ namespace SdmxStructureParserTests
 
             using (var fileKeybeanReadableDataLocation = new FileReadableDataLocation(dsdFile))
             {
-                var structureWorkspace = this.parsingManager.ParseStructures(fileKeybeanReadableDataLocation);
+                var structureWorkspace = parsingManager.ParseStructures(fileKeybeanReadableDataLocation);
                 ISdmxObjects structureBeans = structureWorkspace.GetStructureObjects(false);
                 objects.Merge(structureBeans);
                 Assert.IsNotEmpty(structureBeans.DataStructures);

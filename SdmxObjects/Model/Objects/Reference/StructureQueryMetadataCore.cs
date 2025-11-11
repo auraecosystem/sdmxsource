@@ -98,20 +98,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
             if (structureQueryDetail != StructureQueryDetail.GetFromEnum(StructureQueryDetailEnumType.Null))
             {
-                this._structureQueryDetail = structureQueryDetail;
+                _structureQueryDetail = structureQueryDetail;
             }
 
             if (structureReferenceDetail != null)
             {
-                this._structureReferenceDetail = structureReferenceDetail;
+                _structureReferenceDetail = structureReferenceDetail;
             }
 
             if (specificStructureReference != null)
             {
-                this._specificStructureReference = specificStructureReference;
+                _specificStructureReference = specificStructureReference;
             }
 
-            this._isReturnLatest = isReturnLatest;
+            _isReturnLatest = isReturnLatest;
         }
 
         /// <summary>
@@ -121,8 +121,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <param name="queryParameters">The query parameters.</param>
         public StructureQueryMetadataCore(string[] querystring, IDictionary<string, string> queryParameters)
         {
-            this.ParserQuerystring(querystring);
-            this.ParserQueryParameters(queryParameters);
+            ParserQuerystring(querystring);
+            ParserQueryParameters(queryParameters);
         }
 
         /// <summary>
@@ -132,7 +132,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._isReturnLatest;
+                return _isReturnLatest;
             }
         }
 
@@ -143,7 +143,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._isReturnStable;
+                return _isReturnStable;
             }
         }
 
@@ -154,7 +154,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._specificStructureReference;
+                return _specificStructureReference;
             }
         }
 
@@ -165,7 +165,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._structureQueryDetail;
+                return _structureQueryDetail;
             }
         }
 
@@ -176,7 +176,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._structureReferenceDetail;
+                return _structureReferenceDetail;
             }
         }
 
@@ -201,9 +201,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     string value = keyPair.Value;
                     if (key.Equals("detail", StringComparison.OrdinalIgnoreCase))
                     {
-                        this._structureQueryDetail = StructureQueryDetail.ParseString(value);
+                        _structureQueryDetail = StructureQueryDetail.ParseString(value);
 
-                        if (this._structureQueryDetail == null)
+                        if (_structureQueryDetail == null)
                         {
                             throw new SdmxSemmanticException("unable to parse value for key " + key);
                         }
@@ -212,11 +212,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     {
                         try
                         {
-                            this._structureReferenceDetail = StructureReferenceDetail.ParseString(value);
+                            _structureReferenceDetail = StructureReferenceDetail.ParseString(value);
 
-                            if (this._structureReferenceDetail.EnumType == StructureReferenceDetailEnumType.Specific)
+                            if (_structureReferenceDetail.EnumType == StructureReferenceDetailEnumType.Specific)
                             {
-                                this._specificStructureReference = SdmxStructureType.ParseClass(value);
+                                _specificStructureReference = SdmxStructureType.ParseClass(value);
                             }
                         }
                         catch (SdmxSemmanticException e)
@@ -249,17 +249,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 {
                     if (versionConstraint.Equals(ArtefactVersionQueryType.GetFromEnum(ArtefactVersionQueryEnumType.Latest).VersionType, StringComparison.OrdinalIgnoreCase))
                     {
-                        this._isReturnLatest = true;
+                        _isReturnLatest = true;
                     }
                     else if (versionConstraint.Equals(ArtefactVersionQueryType.GetFromEnum(ArtefactVersionQueryEnumType.Stable).VersionType, StringComparison.OrdinalIgnoreCase))
                     {
-                        this._isReturnStable = true;
+                        _isReturnStable = true;
                     }
                 }
             }
             else
             {
-                this._isReturnLatest = true;
+                _isReturnLatest = true;
             }
         }
     }

@@ -61,7 +61,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
             {
                 foreach (IReportingCategoryObject categoryObject in reportingTaxonomy.Items)
                 {
-                    this.AddReportingCategory(new ReportingCategoryMutableCore(categoryObject));
+                    AddReportingCategory(new ReportingCategoryMutableCore(categoryObject));
                 }
             }
         }
@@ -85,7 +85,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
         /// </param>
         public void AddReportingCategory(IReportingCategoryMutableObject category)
         {
-            this.AddItem(category);
+            AddItem(category);
         }
 
         /// <summary>
@@ -101,7 +101,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
             IReportingCategoryMutableObject mutableObject = new ReportingCategoryMutableCore();
             mutableObject.Id = id;
             mutableObject.AddName("en", name);
-            this.AddItem(mutableObject);
+            AddItem(mutableObject);
             return mutableObject;
         }
     }

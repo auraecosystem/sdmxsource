@@ -57,8 +57,8 @@ namespace Org.Sdmxsource.Json
         /// </param>
         public void WriteArrayFieldStart(string name)
         {
-            this.WritePropertyName(name);
-            this.WriteStartArray();
+            WritePropertyName(name);
+            WriteStartArray();
         }
 
         /// <summary>
@@ -69,7 +69,7 @@ namespace Org.Sdmxsource.Json
         /// </param>
         public void WriteBoolean(bool value)
         {
-            this.WriteValue(value);
+            WriteValue(value);
         }
 
         /// <summary>
@@ -83,8 +83,8 @@ namespace Org.Sdmxsource.Json
         /// </param>
         public void WriteBooleanField(string fieldName, bool value)
         {
-            this.WritePropertyName(fieldName);
-            this.WriteValue(value);
+            WritePropertyName(fieldName);
+            WriteValue(value);
         }
 
         /// <summary>
@@ -95,8 +95,8 @@ namespace Org.Sdmxsource.Json
         /// </param>
         public void WriteNullField(string fieldName)
         {
-            this.WritePropertyName(fieldName);
-            this.WriteNull();
+            WritePropertyName(fieldName);
+            WriteNull();
         }
 
         /// <summary>
@@ -107,7 +107,7 @@ namespace Org.Sdmxsource.Json
         /// </param>
         public void WriteNumber(decimal value)
         {
-            this.WriteValue(value);
+            WriteValue(value);
         }
 
         /// <summary>
@@ -118,7 +118,7 @@ namespace Org.Sdmxsource.Json
         /// </param>
         public void WriteNumber(double value)
         {
-            this.WriteValue(value);
+            WriteValue(value);
         }
 
         /// <summary>
@@ -129,7 +129,7 @@ namespace Org.Sdmxsource.Json
         /// </param>
         public void WriteNumber(float value)
         {
-            this.WriteValue(value);
+            WriteValue(value);
         }
 
         /// <summary>
@@ -140,7 +140,7 @@ namespace Org.Sdmxsource.Json
         /// </param>
         public void WriteNumber(int value)
         {
-            this.WriteValue(value);
+            WriteValue(value);
         }
 
         /// <summary>
@@ -151,7 +151,7 @@ namespace Org.Sdmxsource.Json
         /// </param>
         public void WriteNumber(long value)
         {
-            this.WriteValue(value);
+            WriteValue(value);
         }
 
         /// <summary>
@@ -165,8 +165,8 @@ namespace Org.Sdmxsource.Json
         /// </param>
         public void WriteNumberField(string fieldName, decimal value)
         {
-            this.WritePropertyName(fieldName);
-            this.WriteValue(value);
+            WritePropertyName(fieldName);
+            WriteValue(value);
         }
 
         /// <summary>
@@ -180,8 +180,8 @@ namespace Org.Sdmxsource.Json
         /// </param>
         public void WriteNumberField(string fieldName, double value)
         {
-            this.WritePropertyName(fieldName);
-            this.WriteValue(value);
+            WritePropertyName(fieldName);
+            WriteValue(value);
         }
 
         /// <summary>
@@ -195,8 +195,8 @@ namespace Org.Sdmxsource.Json
         /// </param>
         public void WriteNumberField(string fieldName, float value)
         {
-            this.WritePropertyName(fieldName);
-            this.WriteValue(value);
+            WritePropertyName(fieldName);
+            WriteValue(value);
         }
 
         /// <summary>
@@ -210,8 +210,8 @@ namespace Org.Sdmxsource.Json
         /// </param>
         public void WriteNumberField(string fieldName, int value)
         {
-            this.WritePropertyName(fieldName);
-            this.WriteValue(value);
+            WritePropertyName(fieldName);
+            WriteValue(value);
         }
 
         /// <summary>
@@ -225,8 +225,8 @@ namespace Org.Sdmxsource.Json
         /// </param>
         public void WriteNumberField(string fieldName, long value)
         {
-            this.WritePropertyName(fieldName);
-            this.WriteValue(value);
+            WritePropertyName(fieldName);
+            WriteValue(value);
         }
 
         /// <summary>
@@ -237,8 +237,8 @@ namespace Org.Sdmxsource.Json
         /// </param>
         public void WriteObjectFieldStart(string fieldName)
         {
-            this.WritePropertyName(fieldName);
-            this.WriteStartObject();
+            WritePropertyName(fieldName);
+            WriteStartObject();
         }
 
         /// <summary>
@@ -249,7 +249,7 @@ namespace Org.Sdmxsource.Json
         /// </param>
         public void WriteString(string value)
         {
-            this.WriteValue(value);
+            WriteValue(value);
         }
 
         /// <summary>
@@ -263,8 +263,8 @@ namespace Org.Sdmxsource.Json
         /// </param>
         public void WriteStringField(string fieldName, string value)
         {
-            this.WritePropertyName(fieldName);
-            this.WriteValue(value);
+            WritePropertyName(fieldName);
+            WriteValue(value);
         }
     }
 }

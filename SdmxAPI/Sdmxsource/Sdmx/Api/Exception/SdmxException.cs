@@ -142,10 +142,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         public SdmxException(SysException nestedException, SdmxErrorCode errorCode, string message)
             : base(message, nestedException)
         {
-            this._exception = nestedException;
+            _exception = nestedException;
             if (errorCode != null)
             {
-                this._errorCode = errorCode;
+                _errorCode = errorCode;
             }
 
             if (nestedException != null)
@@ -156,7 +156,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
                     var exception = nestedException as SdmxException;
                     if (exception != null)
                     {
-                        this._errorCode = exception.SdmxErrorCode;
+                        _errorCode = exception.SdmxErrorCode;
                     }
                 }
             }
@@ -227,9 +227,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
                 nestedException != null ? nestedException.Message : errorCode != null ? errorCode.ErrorString : null, 
                 nestedException)
         {
-            this._exception = nestedException;
-            this._errorCode = errorCode;
-            this._args = args;
+            _exception = nestedException;
+            _errorCode = errorCode;
+            _args = args;
             if (nestedException != null)
             {
                 Console.Error.WriteLine(nestedException.StackTrace);
@@ -238,7 +238,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
                     var exception = nestedException as SdmxException;
                     if (exception != null)
                     {
-                        this._errorCode = exception.SdmxErrorCode;
+                        _errorCode = exception.SdmxErrorCode;
                     }
                 }
             }
@@ -249,8 +249,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
 
             if (code != null)
             {
-                this._code = code;
-                this._codeStr = code.Code;
+                _code = code;
+                _codeStr = code.Code;
             }
         }
 
@@ -287,10 +287,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         protected SdmxException(SerializationInfo info, StreamingContext context)
             : base(info, context)
         {
-            this._errorCode = (SdmxErrorCode)info.GetValue("_errorCode", typeof(SdmxErrorCode));
-            this._args = (object[])info.GetValue("_args", typeof(object[]));
-            this._codeStr = info.GetString("_codeStr");
-            this._code = (ExceptionCode)info.GetValue("_code", typeof(ExceptionCode));
+            _errorCode = (SdmxErrorCode)info.GetValue("_errorCode", typeof(SdmxErrorCode));
+            _args = (object[])info.GetValue("_args", typeof(object[]));
+            _codeStr = info.GetString("_codeStr");
+            _code = (ExceptionCode)info.GetValue("_code", typeof(ExceptionCode));
         }
 
         /// <summary>
@@ -300,13 +300,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         {
             get
             {
-                var exception = this._exception as SdmxException;
-                if (this._code == null && exception != null)
+                var exception = _exception as SdmxException;
+                if (_code == null && exception != null)
                 {
                     return exception.Code;
                 }
 
-                return this._code;
+                return _code;
             }
         }
 
@@ -328,21 +328,21 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         {
             get
             {
-                if (this._codeStr == null)
+                if (_codeStr == null)
                 {
                     var sb = new StringBuilder();
                     sb.Append(base.Message);
-                    if (this.InnerException != null)
+                    if (InnerException != null)
                     {
                         sb.AppendLine("  - caused by ");
-                        var exception = this.InnerException as SdmxException;
-                        sb.Append(exception != null ? exception.FullMessage : this.InnerException.Message);
+                        var exception = InnerException as SdmxException;
+                        sb.Append(exception != null ? exception.FullMessage : InnerException.Message);
                     }
 
                     return sb.ToString();
                 }
 
-                return this.GetFullMessage(this._exception, this._codeStr, this._args);
+                return GetFullMessage(_exception, _codeStr, _args);
             }
         }
 
@@ -353,7 +353,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         {
             get
             {
-                return this._errorCode.HttpRestErrorCode;
+                return _errorCode.HttpRestErrorCode;
             }
         }
 
@@ -364,7 +364,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         {
             get
             {
-                if (this._codeStr == null)
+                if (_codeStr == null)
                 {
                     return base.Message;
                 }
@@ -373,7 +373,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
                     CultureInfo.InvariantCulture, 
                     "{0} - {1}", 
                     base.Message, 
-                    this.GetMessage(this._exception, this._codeStr, this._args));
+                    GetMessage(_exception, _codeStr, _args));
             }
         }
 
@@ -384,7 +384,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         {
             get
             {
-                return this._errorCode;
+                return _errorCode;
             }
         }
 
@@ -438,9 +438,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
                        ? string.Format(
                            CultureInfo.InvariantCulture, 
                            "{0}\n\n{1}", 
-                           this.ResolveMessage(code, args, CultureInfo.InvariantCulture), 
+                           ResolveMessage(code, args, CultureInfo.InvariantCulture), 
                            nestedMessage)
-                       : this.ResolveMessage(code, args, CultureInfo.InvariantCulture);
+                       : ResolveMessage(code, args, CultureInfo.InvariantCulture);
         }
 
         /// <summary>
@@ -454,7 +454,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// </returns>
         public virtual string GetMessage(CultureInfo locale)
         {
-            return this.GetMessage(this._exception, this._codeStr, this._args, locale);
+            return GetMessage(_exception, _codeStr, _args, locale);
         }
 
         /// <summary>
@@ -481,7 +481,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
                 return nestedMessage;
             }
 
-            return this.ResolveMessage(code, args, _defaultLocale);
+            return ResolveMessage(code, args, _defaultLocale);
         }
 
         /// <summary>
@@ -510,10 +510,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
 
             if (nestedMessage.Length > 0)
             {
-                return this.ResolveMessage(code, args, locale) + "\n\n" + nestedMessage;
+                return ResolveMessage(code, args, locale) + "\n\n" + nestedMessage;
             }
 
-            return this.ResolveMessage(code, args, locale);
+            return ResolveMessage(code, args, locale);
         }
 
         /// <summary>
@@ -543,10 +543,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         public override void GetObjectData(SerializationInfo info, StreamingContext context)
         {
             base.GetObjectData(info, context);
-            info.AddValue("_errorCode", this._errorCode);
-            info.AddValue("_code", this._code);
-            info.AddValue("_codeStr", this._codeStr);
-            info.AddValue("_args", this._args);
+            info.AddValue("_errorCode", _errorCode);
+            info.AddValue("_code", _code);
+            info.AddValue("_codeStr", _codeStr);
+            info.AddValue("_args", _args);
         }
 
         /// <summary>

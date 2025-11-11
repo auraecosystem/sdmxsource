@@ -114,7 +114,7 @@ namespace Xml.Schema.Linq {
         }
 
         XTypedElement getTypedParent() {
-            XElement parentElement = this.Untyped.Parent;
+            XElement parentElement = Untyped.Parent;
             if (parentElement != null){
                 XTypedElementAnnotation annotation = parentElement.Annotation<XTypedElementAnnotation>();
                 if (annotation != null){

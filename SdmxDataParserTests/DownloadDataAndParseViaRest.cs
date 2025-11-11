@@ -29,8 +29,8 @@ namespace ReUsingExamples
         /// <param name="dataUrl">The data URL.</param>
         public DownloadDataAndParseViaRest(string dsdUrl, string dataUrl)
         {
-            this._dsdUrl = dsdUrl;
-            this._dataUrl = dataUrl;
+            _dsdUrl = dsdUrl;
+            _dataUrl = dataUrl;
         }
 
         [Test, Ignore("Requires internet")]
@@ -40,9 +40,9 @@ namespace ReUsingExamples
             var dsdUrl = _dsdUrl;
             var dataUrl = _dataUrl;
             IDataStructureObject dataDSD = null;
-            using (var dsdLocal = this._readableDataLocationFactory.GetReadableDataLocation(dsdUrl))
+            using (var dsdLocal = _readableDataLocationFactory.GetReadableDataLocation(dsdUrl))
             {
-                var sdmxObjects = this._structureParsingManager.ParseStructures(dsdLocal);
+                var sdmxObjects = _structureParsingManager.ParseStructures(dsdLocal);
                 dataDSD = sdmxObjects.GetStructureObjects(false).DataStructures.First();
             }
 
@@ -60,7 +60,7 @@ namespace ReUsingExamples
 
             using (var dataLocal = new MemoryReadableLocation(inMemoryBytes))
             {
-                using (IDataReaderEngine dre = this._drm.GetDataReaderEngine(dataLocal, dataDSD, null))
+                using (IDataReaderEngine dre = _drm.GetDataReaderEngine(dataLocal, dataDSD, null))
                 {
                     Assert.That(dre.MoveNextDataset());
                     Assert.That(dre.MoveNextKeyable());
@@ -75,16 +75,16 @@ namespace ReUsingExamples
             var dsdUrl = _dsdUrl;
             var dataUrl = _dataUrl;
             IDataStructureObject dataDSD = null;
-            using(var dsdLocal = this._readableDataLocationFactory.GetReadableDataLocation(dsdUrl))
+            using(var dsdLocal = _readableDataLocationFactory.GetReadableDataLocation(dsdUrl))
             {
-                var sdmxObjects = this._structureParsingManager.ParseStructures(dsdLocal);
+                var sdmxObjects = _structureParsingManager.ParseStructures(dsdLocal);
                 dataDSD = sdmxObjects.GetStructureObjects(false).DataStructures.First();
             }
 
             // expects dataUrl to be a string, if it is not the dataUrl.uri.AbsolutePath can be used
             using (var dataLocal = new MemoryReadableLocation(dataUrl))
             {
-                using (IDataReaderEngine dre = this._drm.GetDataReaderEngine(dataLocal, dataDSD, null))
+                using (IDataReaderEngine dre = _drm.GetDataReaderEngine(dataLocal, dataDSD, null))
                 {
                     Assert.That(dre.MoveNextDataset());
                     Assert.That(dre.MoveNextKeyable());

@@ -103,7 +103,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
             set { _validTo = value; }
         }
 
-        public List<IConstrainedKeyValue> ConstrainedKeyValues => this._keyValues.ToList();
+        public List<IConstrainedKeyValue> ConstrainedKeyValues => _keyValues.ToList();
 
         public void AddComponentValues(IConstrainedKeyValue componentValue)
         {

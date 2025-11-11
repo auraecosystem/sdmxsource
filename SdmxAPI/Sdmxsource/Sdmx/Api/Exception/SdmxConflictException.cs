@@ -133,7 +133,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         protected SdmxConflictException(SerializationInfo info, StreamingContext context)
             : base(info, context)
         {
-            this._structureReference = (IList<IStructureReference>)info.GetValue("_structureReference", typeof(IList<IStructureReference>));
+            _structureReference = (IList<IStructureReference>)info.GetValue("_structureReference", typeof(IList<IStructureReference>));
         }
 
         /// <summary>
@@ -176,7 +176,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         public override void GetObjectData(SerializationInfo info, StreamingContext context)
         {
             base.GetObjectData(info, context);
-            info.AddValue("_structureReference", this._structureReference);
+            info.AddValue("_structureReference", _structureReference);
         }
     }
 }

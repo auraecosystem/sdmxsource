@@ -61,7 +61,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 {
                     if (ObjectUtil.ValidString(mutable.Value))
                     {
-                        this._name.Add(new TextTypeWrapperImpl(mutable, this));
+                        _name.Add(new TextTypeWrapperImpl(mutable, this));
                     }
                 }
             }
@@ -71,11 +71,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 {
                     if (ObjectUtil.ValidString(mutable.Value))
                     {
-                        this._description.Add(new TextTypeWrapperImpl(mutable, this));
+                        _description.Add(new TextTypeWrapperImpl(mutable, this));
                     }
                 }
             }
-            this._value = bean.Value;
+            _value = bean.Value;
 
             ValidateNameableAttributes();
         }
@@ -88,14 +88,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </summary>
         protected void ValidateNameableAttributes()
         {
-            if (!ObjectUtil.ValidString(this._value)) {
+            if (!ObjectUtil.ValidString(_value)) {
                 throw new SdmxSemmanticException("Sentinel Values requires a value");
             }
-            if (this._name == null || this._name.Count == 0) {
+            if (_name == null || _name.Count == 0) {
                 throw new SdmxSemmanticException(ExceptionCode.StructureIdentifiableMissingName, "Sentinel Values requires a name");
             }
-            ValidationUtil.ValidateTextType(this._name, "");
-            ValidationUtil.ValidateTextType(this._description, null);
+            ValidationUtil.ValidateTextType(_name, "");
+            ValidationUtil.ValidateTextType(_description, null);
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -113,7 +113,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 return false;
             }
-            if (obj.StructureType == this.StructureType)
+            if (obj.StructureType == StructureType)
             {
                 ISentinelValue that = (ISentinelValue)obj;
                 if (!ObjectUtil.Equivalent(_value, that.Value))
@@ -125,19 +125,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 if (includeFinalProperties)
                 {
                     List<ITextTypeWrapper> beanNameOrdered = that.Names.OrderBy(t => t.Locale).ToList();
-                    List<ITextTypeWrapper> thisNameOrdered = this._name.OrderBy(t => t.Locale).ToList();
-                    if (!this.Equivalent(thisNameOrdered, beanNameOrdered, includeFinalProperties))
+                    List<ITextTypeWrapper> thisNameOrdered = _name.OrderBy(t => t.Locale).ToList();
+                    if (!Equivalent(thisNameOrdered, beanNameOrdered, includeFinalProperties))
                     {
                         return false;
                     }
                     List<ITextTypeWrapper> beanDescOrdered = that.Descriptions.OrderBy(t => t.Locale).ToList();
-                    List<ITextTypeWrapper> thisDescOrdered = this._description.OrderBy(t => t.Locale).ToList();
-                    if (!this.Equivalent(thisDescOrdered, beanDescOrdered, includeFinalProperties))
+                    List<ITextTypeWrapper> thisDescOrdered = _description.OrderBy(t => t.Locale).ToList();
+                    if (!Equivalent(thisDescOrdered, beanDescOrdered, includeFinalProperties))
                     {
                         return false;
                     }
                 }
-                return this.DeepEqualsInternal(that);
+                return DeepEqualsInternal(that);
             }
 
             return true;
@@ -154,8 +154,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = new HashSet<ISdmxObject>();
-            this.AddToCompositeSet(this._name, composites);
-            this.AddToCompositeSet(this._description, composites);
+            AddToCompositeSet(_name, composites);
+            AddToCompositeSet(_description, composites);
             return composites;
         }
 
@@ -164,12 +164,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////	
         
         /// <inheritdoc/>
-        public string Value => this._value;
+        public string Value => _value;
 
         /// <inheritdoc/>
-        public IList<ITextTypeWrapper> Names => new List<ITextTypeWrapper>(this._name);
+        public IList<ITextTypeWrapper> Names => new List<ITextTypeWrapper>(_name);
 
         /// <inheritdoc/>
-        public IList<ITextTypeWrapper> Descriptions => new List<ITextTypeWrapper>(this._description);
+        public IList<ITextTypeWrapper> Descriptions => new List<ITextTypeWrapper>(_description);
     }
 }

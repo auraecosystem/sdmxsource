@@ -81,7 +81,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         /// </param>
         public GesmesAttributeGroup(GesmesKeyMap map, RelStatus level)
         {
-            this._map = map;
+            _map = map;
             switch (level)
             {
                 case RelStatus.None:
@@ -89,30 +89,30 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
                 case RelStatus.DataSet:
 
                     // no dimension
-                    this._dimensionValues = new string[0];
-                    this._level = AttachmentLevel.DataSet;
+                    _dimensionValues = new string[0];
+                    _level = AttachmentLevel.DataSet;
                     break;
                 case RelStatus.Sibling:
 
                     // all dimensions. FREQ is wildcarded
-                    this._dimensionValues = new string[map.Count];
-                    this._dimensionValues[0] = string.Empty;
-                    this._firstDimension = 1;
-                    this._level = AttachmentLevel.Group;
+                    _dimensionValues = new string[map.Count];
+                    _dimensionValues[0] = string.Empty;
+                    _firstDimension = 1;
+                    _level = AttachmentLevel.Group;
                     break;
                 case RelStatus.Series:
 
                     // all dimensions
-                    this._dimensionValues = new string[map.Count];
-                    this._level = AttachmentLevel.Series;
+                    _dimensionValues = new string[map.Count];
+                    _level = AttachmentLevel.Series;
                     break;
                 case RelStatus.Observation:
 
                     // all dimensions plus time period and time format
-                    this._dimensionValues = new string[map.Count + 2];
-                    this._timePeriodPosition = map.Count;
-                    this._timeFormatPosition = this._timePeriodPosition + 1;
-                    this._level = AttachmentLevel.Observation;
+                    _dimensionValues = new string[map.Count + 2];
+                    _timePeriodPosition = map.Count;
+                    _timeFormatPosition = _timePeriodPosition + 1;
+                    _level = AttachmentLevel.Observation;
                     break;
             }
         }
@@ -124,7 +124,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         {
             get
             {
-                return this._attributeValues;
+                return _attributeValues;
             }
         }
 
@@ -135,7 +135,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         {
             get
             {
-                return this._dimensionValues;
+                return _dimensionValues;
             }
         }
 
@@ -146,7 +146,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         {
             get
             {
-                return this._level;
+                return _level;
             }
         }
 
@@ -161,7 +161,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         /// </param>
         public void AddAttributeValue(string name, string value)
         {
-            this._attributeValues.Add(new KeyValuePair<string, string>(name, value));
+            _attributeValues.Add(new KeyValuePair<string, string>(name, value));
         }
 
         /// <summary>
@@ -176,9 +176,9 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         public void AddDimensionValue(string dimension, string value)
         {
             int pos;
-            if (this._map.TryGetValue(dimension, out pos))
+            if (_map.TryGetValue(dimension, out pos))
             {
-                this._dimensionValues[pos] = value;
+                _dimensionValues[pos] = value;
             }
         }
 
@@ -196,13 +196,13 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         /// </exception>
         public void AddTimeValue(string timePeriod, string timeFormat)
         {
-            if (this._timePeriodPosition == -1)
+            if (_timePeriodPosition == -1)
             {
                 throw new InvalidOperationException("AddTimeValue can only be used with Observation level");
             }
 
-            this._dimensionValues[this._timePeriodPosition] = timePeriod;
-            this._dimensionValues[this._timeFormatPosition] = timeFormat;
+            _dimensionValues[_timePeriodPosition] = timePeriod;
+            _dimensionValues[_timeFormatPosition] = timeFormat;
         }
 
         /// <summary>
@@ -210,12 +210,12 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         /// </summary>
         public void Clear()
         {
-            for (int i = this._firstDimension; i < this._dimensionValues.Length; i++)
+            for (int i = _firstDimension; i < _dimensionValues.Length; i++)
             {
-                this._dimensionValues[i] = null;
+                _dimensionValues[i] = null;
             }
 
-            this._attributeValues.Clear();
+            _attributeValues.Clear();
         }
     }
 }

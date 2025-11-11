@@ -82,8 +82,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
                 throw new ArgumentNullException("map");
             }
 
-            this._map = map;
-            this._reverseMap = map.ToDictionary(pair => pair.Value, pair => pair.Key);
+            _map = map;
+            _reverseMap = map.ToDictionary(pair => pair.Value, pair => pair.Key);
         }
 
         /// <summary>
@@ -104,7 +104,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         public ComponentRole Build(IStructureReference buildFrom)
         {
             ComponentRole structureReference;
-            if (this._reverseMap.TryGetValue(buildFrom, out structureReference))
+            if (_reverseMap.TryGetValue(buildFrom, out structureReference))
             {
                 return structureReference;
             }
@@ -122,7 +122,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         public IStructureReference Build(ComponentRole buildFrom)
         {
             IStructureReference structureReference;
-            if (this._map.TryGetValue(buildFrom, out structureReference))
+            if (_map.TryGetValue(buildFrom, out structureReference))
             {
                 return structureReference;
             }

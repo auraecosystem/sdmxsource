@@ -54,14 +54,14 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         {
             get
             {
-                XElement x = this.GetElement(
+                XElement x = GetElement(
                         XName.Get("Enumeration", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"));
                 return (CodelistReferenceType)x;
             }
 
             set
             {
-                this.SetElement(
+                SetElement(
                     XName.Get("Enumeration", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"), 
                     value);
             }

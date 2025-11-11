@@ -63,8 +63,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         public ContentConstraintAttachmentMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ContentConstraintAttachment))
         {
-            this._structureReference = new HashSet<IStructureReference>();
-            this._dataSources = new List<IDataSourceMutableObject>();
+            _structureReference = new HashSet<IStructureReference>();
+            _dataSources = new List<IDataSourceMutableObject>();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -80,18 +80,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         public ContentConstraintAttachmentMutableCore(IConstraintAttachment immutable)
             : base(immutable)
         {
-            this._structureReference = new HashSet<IStructureReference>();
-            this._dataSources = new List<IDataSourceMutableObject>();
+            _structureReference = new HashSet<IStructureReference>();
+            _dataSources = new List<IDataSourceMutableObject>();
             if (immutable.DataOrMetadataSetReference != null)
             {
-                this._dataOrMetadataSetReference = immutable.DataOrMetadataSetReference.CreateMutableInstance();
+                _dataOrMetadataSetReference = immutable.DataOrMetadataSetReference.CreateMutableInstance();
             }
 
             if (immutable.StructureReference != null)
             {
                 foreach (ICrossReference xsRef in immutable.StructureReference)
                 {
-                    this._structureReference.Add(xsRef.CreateMutableInstance());
+                    _structureReference.Add(xsRef.CreateMutableInstance());
                 }
             }
 
@@ -99,7 +99,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
             {
                 foreach (IDataSource d in immutable.DataSources)
                 {
-                    this._dataSources.Add(d.CreateMutableInstance());
+                    _dataSources.Add(d.CreateMutableInstance());
                 }
             }
         }
@@ -111,12 +111,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._dataOrMetadataSetReference;
+                return _dataOrMetadataSetReference;
             }
 
             set
             {
-                this._dataOrMetadataSetReference = value;
+                _dataOrMetadataSetReference = value;
             }
         }
 
@@ -127,7 +127,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._dataSources;
+                return _dataSources;
             }
         }
 
@@ -138,7 +138,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._structureReference;
+                return _structureReference;
             }
         }
 
@@ -152,7 +152,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             if (dataSourceMutableObject != null)
             {
-                this._dataSources.Add(dataSourceMutableObject);
+                _dataSources.Add(dataSourceMutableObject);
             }
         }
 
@@ -179,12 +179,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// </param>
         public virtual void AddStructureReference(IStructureReference structureReference)
         {
-            if (this._structureReference == null)
+            if (_structureReference == null)
             {
-                this._structureReference = new HashSet<IStructureReference>();
+                _structureReference = new HashSet<IStructureReference>();
             }
 
-            this._structureReference.Add(structureReference);
+            _structureReference.Add(structureReference);
         }
     }
 }

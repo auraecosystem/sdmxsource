@@ -69,8 +69,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
         /// </param>
         public XDocumentDataQueryBuilderV2(IHeader header, IBuilder<HeaderType, IHeader> headerXmlBuilder)
         {
-            this._headerXmlBuilder = headerXmlBuilder;
-            this._header = header;
+            _headerXmlBuilder = headerXmlBuilder;
+            _header = header;
         }
 
         /// <summary>
@@ -85,7 +85,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
         public XDocument BuildDataQuery(IDataQuery query)
         {
             var queryMessage = new QueryMessageType();
-            queryMessage.Header = this._headerXmlBuilder.Build(this._header);
+            queryMessage.Header = _headerXmlBuilder.Build(_header);
 
             var queryType = new QueryType();
             ProcessDataWhere(queryType, query);

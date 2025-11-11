@@ -70,7 +70,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         public ProcessObjectCore(IProcessMutableObject processMutableObject)
             : base(processMutableObject)
         {
-            this._processSteps = new List<IProcessStepObject>();
+            _processSteps = new List<IProcessStepObject>();
             Log.Debug("Building IProcessObject from Mutable Object");
             try
             {
@@ -78,7 +78,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
                 {
                     foreach (IProcessStepMutableObject processStep in processMutableObject.ProcessSteps)
                     {
-                        this._processSteps.Add(new ProcessStepCore(this, processStep));
+                        _processSteps.Add(new ProcessStepCore(this, processStep));
                     }
                 }
             }
@@ -89,7 +89,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -98,7 +98,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
 
             if (Log.IsDebugEnabled)
             {
-                Log.DebugFormat("IProcessObject Built {0}", this.Urn);
+                Log.DebugFormat("IProcessObject Built {0}", Urn);
             }
         }
 
@@ -121,7 +121,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         public ProcessObjectCore(ProcessType process)
             : base(process, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Process))
         {
-            this._processSteps = new List<IProcessStepObject>();
+            _processSteps = new List<IProcessStepObject>();
             Log.Debug("Building IProcessObject from 2.1 SDMX");
             try
             {
@@ -129,7 +129,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
                 {
                     foreach (ProcessStepType processStep in process.ProcessStep)
                     {
-                        this._processSteps.Add(new ProcessStepCore(this, processStep));
+                        _processSteps.Add(new ProcessStepCore(this, processStep));
                     }
                 }
             }
@@ -140,7 +140,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -149,7 +149,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
 
             if (Log.IsDebugEnabled)
             {
-                Log.DebugFormat("IProcessObject Built {0}", this.Urn);
+                Log.DebugFormat("IProcessObject Built {0}", Urn);
             }
         }
 
@@ -190,7 +190,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
                 throw new ArgumentNullException("process");
             }
 
-            this._processSteps = new List<IProcessStepObject>();
+            _processSteps = new List<IProcessStepObject>();
             Log.Debug("Building IProcessObject from 2.0 SDMX");
             try
             {
@@ -199,22 +199,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
                     foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ProcessStepType processStep in
                         process.ProcessStep)
                     {
-                        this._processSteps.Add(new ProcessStepCore(this, processStep));
+                        _processSteps.Add(new ProcessStepCore(this, processStep));
                     }
                 }
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -223,7 +223,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
 
             if (Log.IsDebugEnabled)
             {
-                Log.DebugFormat("IProcessObject Built {0}", this.Urn);
+                Log.DebugFormat("IProcessObject Built {0}", Urn);
             }
         }
 
@@ -242,7 +242,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         private ProcessObjectCore(IProcessObject agencyScheme, Uri actualLocation, bool isServiceUrl)
             : base(agencyScheme, actualLocation, isServiceUrl)
         {
-            this._processSteps = new List<IProcessStepObject>();
+            _processSteps = new List<IProcessStepObject>();
             Log.Debug("Stub IProcessObject Built");
         }
 
@@ -264,7 +264,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         {
             get
             {
-                return new List<IProcessStepObject>(this._processSteps);
+                return new List<IProcessStepObject>(_processSteps);
             }
         }
 
@@ -297,16 +297,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var retValue = true;
                 var that = (IProcessObject)sdmxObject;
-                if (!this.Equivalent(this._processSteps, that.ProcessSteps, includeFinalProperties, "ProcessSteps", diffReport))
+                if (!Equivalent(_processSteps, that.ProcessSteps, includeFinalProperties, "ProcessSteps", diffReport))
                 {
                     retValue = false;
                 }
 
-                return this.DeepEqualsMaintainable(that, includeFinalProperties,diffReport) && retValue;
+                return DeepEqualsMaintainable(that, includeFinalProperties,diffReport) && retValue;
             }
 
             return false;
@@ -338,7 +338,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this._processSteps, composites);
+            AddToCompositeSet(_processSteps, composites);
             return composites;
         }
 
@@ -386,7 +386,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             ISet<string> processStepReferences = new HashSet<string>(); // Process Step References
             ISet<string> processStepIds = new HashSet<string>(); // Process Step Ids
 
-            PopulateProcessStepSets(this._processSteps, processStepIds, processStepReferences);
+            PopulateProcessStepSets(_processSteps, processStepIds, processStepReferences);
             if (!processStepIds.IsSupersetOf(processStepReferences))
             {
                 foreach (string currentReference in processStepReferences)

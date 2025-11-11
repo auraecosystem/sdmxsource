@@ -95,7 +95,7 @@ namespace SkeletonApplication
                 case SdmxStructureEnumType.CodeList:
                     bool returnLatest = maintainableRefObject.HasVersion();
                     bool returnStub = structureQuery.RequestedDetail.EnumType == ComplexStructureQueryDetailEnumType.Stub;
-                    objects.AddIdentifiables(this.GetCodelistObjects(maintainableRefObject, returnLatest, returnStub));
+                    objects.AddIdentifiables(GetCodelistObjects(maintainableRefObject, returnLatest, returnStub));
                     break;
                 default:
                     throw new SdmxNotImplementedException(structureType.StructureType);
@@ -116,7 +116,7 @@ namespace SkeletonApplication
         /// </returns>
         public ICodelistObject GetCodelist(IMaintainableRefObject query)
         {
-            return this.GetCodelist(query, false);
+            return GetCodelist(query, false);
         }
 
         /// <summary>
@@ -134,7 +134,7 @@ namespace SkeletonApplication
         public ICodelistObject GetCodelist(IMaintainableRefObject query, bool returnStub)
         {
             var returnLatest = query == null || query.HasVersion();
-            return this.GetCodelistObjects(query, returnLatest, returnStub).FirstOrDefault();
+            return GetCodelistObjects(query, returnLatest, returnStub).FirstOrDefault();
         }
 
         /// <summary>
@@ -148,7 +148,7 @@ namespace SkeletonApplication
         /// </returns>
         public ISet<ICodelistObject> GetCodelistObjects(IMaintainableRefObject query)
         {
-            return this.GetCodelistObjects(query, false, false);
+            return GetCodelistObjects(query, false, false);
         }
 
         /// <summary>

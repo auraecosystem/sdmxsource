@@ -36,9 +36,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         public SdmxStructureWithExtraInfoFormat(StructureOutputFormat structureFormat, bool writeUrn, string app, string appVersion)
             : base(structureFormat)
         {
-            this._writeUrn = writeUrn;
-            this._app = app;
-            this._appVersion = appVersion;
+            _writeUrn = writeUrn;
+            _app = app;
+            _appVersion = appVersion;
         }
 
         public string GetApp()

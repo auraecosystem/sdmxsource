@@ -232,15 +232,15 @@ namespace Xml.Schema.Linq {
         private XObjectsNamespaceList CompareSetToOther(XObjectsNamespaceList other) {
             //clause 5.1
             XObjectsNamespaceList nslist = null;
-            if (this.set.Contains(other.targetNamespace)) { //S contains negated ns
-                if (this.set.Contains(string.Empty)) { // AND S contains absent
+            if (set.Contains(other.targetNamespace)) { //S contains negated ns
+                if (set.Contains(string.Empty)) { // AND S contains absent
                     nslist = new XObjectsNamespaceList(); //any is the result
                 }
                 else { //clause 5.2
                     nslist = new XObjectsNamespaceList("##other", string.Empty);
                 }
             }
-            else if (this.set.Contains(string.Empty)) { //clause 5.3 - Not expressible
+            else if (set.Contains(string.Empty)) { //clause 5.3 - Not expressible
                 nslist = null;
             }
             else { //clause 5.4 - Set S does not contain negated ns or absent 
@@ -302,8 +302,8 @@ namespace Xml.Schema.Linq {
         }
 
         private void RemoveNamespace(string tns) {
-            if (this.set[tns] != null) {
-                this.set.Remove(tns);
+            if (set[tns] != null) {
+                set.Remove(tns);
             }
         }
 
@@ -317,7 +317,7 @@ namespace Xml.Schema.Linq {
         public NamespaceListV1Compat(string namespaces, string targetNamespace) : base(namespaces, targetNamespace) {}
 
         public override bool Allows(string ns) {
-            if (this.Type == ListType.Other) {
+            if (Type == ListType.Other) {
                 return ns != Excluded;
             }
             else {

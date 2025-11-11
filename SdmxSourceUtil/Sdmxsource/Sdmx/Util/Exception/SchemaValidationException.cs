@@ -102,7 +102,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
         {
             foreach (string currentError in errors)
             {
-                this._validationErrors.Add(currentError);
+                _validationErrors.Add(currentError);
             }
         }
 
@@ -135,7 +135,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
         /// </returns>
         public IList<string> GetValidationErrors()
         {
-            return new List<string>(this._validationErrors);
+            return new List<string>(_validationErrors);
         }
 
         /// <summary>
@@ -160,7 +160,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
             }
 
             base.GetObjectData(info, context);
-            info.AddValue("_validationErrors", this._validationErrors);
+            info.AddValue("_validationErrors", _validationErrors);
         }
 
         /// <summary>

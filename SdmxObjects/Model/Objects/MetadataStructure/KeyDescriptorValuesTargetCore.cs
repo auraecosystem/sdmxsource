@@ -63,21 +63,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             IKeyDescriptorValuesTargetMutableObject itemMutableObject)
             : base(itemMutableObject, parent)
         {
-            this._textType = TextType.GetFromEnum(TextEnumType.KeyValues);
+            _textType = TextType.GetFromEnum(TextEnumType.KeyValues);
             try
             {
-                this._textType = itemMutableObject.TextType;
+                _textType = itemMutableObject.TextType;
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.SafeGenerateUrn());
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, SafeGenerateUrn());
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.SafeGenerateUrn());
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, SafeGenerateUrn());
             }
 
-            this.Validate();
+            Validate();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -96,7 +96,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         protected internal KeyDescriptorValuesTargetCore(KeyDescriptorValuesTargetType target, IMetadataTarget parent)
             : base(target, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DimensionDescriptorValuesTarget), parent)
         {
-            this._textType = TextType.GetFromEnum(TextEnumType.KeyValues);
+            _textType = TextType.GetFromEnum(TextEnumType.KeyValues);
             if (target.LocalRepresentation != null)
             {
                 RepresentationType repType = target.LocalRepresentation;
@@ -104,12 +104,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                 {
                     if (repType.TextFormat.textType != null)
                     {
-                        this._textType = TextTypeUtil.GetTextType(repType.TextFormat.textType);
+                        _textType = TextTypeUtil.GetTextType(repType.TextFormat.textType);
                     }
                 }
             }
 
-            this.Validate();
+            Validate();
         }
 
         /// <summary>
@@ -124,7 +124,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             get
             {
-                return this._textType;
+                return _textType;
             }
         }
 
@@ -140,9 +140,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject != null && sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject != null && sdmxObject.StructureType == StructureType)
             {
-                return this.DeepEqualsIdentifiable((IKeyDescriptorValuesTarget)sdmxObject, includeFinalProperties);
+                return DeepEqualsIdentifiable((IKeyDescriptorValuesTarget)sdmxObject, includeFinalProperties);
             }
 
             return false;
@@ -153,7 +153,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// </summary>
         private void Validate()
         {
-            this.OriginalId = KeyDescriptorValuesTarget.FixedId;
+            OriginalId = KeyDescriptorValuesTarget.FixedId;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////

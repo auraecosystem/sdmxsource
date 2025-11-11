@@ -60,7 +60,7 @@ namespace SdmxDataParserTests
         /// </summary>
         public TimeRangeInDataTest()
         {
-            this._factory = new ReadableDataLocationFactory();
+            _factory = new ReadableDataLocationFactory();
             _structureParsingManager = new StructureParsingManager();
             SdmxException.SetMessageResolver(new MessageDecoder());
         }
@@ -70,24 +70,24 @@ namespace SdmxDataParserTests
         public void ShouldWriteSdmx21DataWithTimeRange(string file, string dsd, DataEnumType dataEnumType)
         {
             var retrievalManager = new InMemoryRetrievalManager();
-            retrievalManager.SaveStructures(new FileInfo(dsd).GetSdmxObjects(this._structureParsingManager));
+            retrievalManager.SaveStructures(new FileInfo(dsd).GetSdmxObjects(_structureParsingManager));
             var outputFile = new FileInfo(file + ".output.xml");
             var dataformat = new SdmxDataFormatCore(DataType.GetFromEnum(dataEnumType));
 
-            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
-            using (var dataReaderEngine = this._dataReaderManager.GetDataReaderEngine(sourceData, retrievalManager))
+            using (var sourceData = _factory.GetReadableDataLocation(new FileInfo(file)))
+            using (var dataReaderEngine = _dataReaderManager.GetDataReaderEngine(sourceData, retrievalManager))
             using (var outputStream = outputFile.Create())
-            using (var dataWriterEngine = this._dataWriterManager.GetDataWriterEngine(dataformat, outputStream))
+            using (var dataWriterEngine = _dataWriterManager.GetDataWriterEngine(dataformat, outputStream))
             {
-                this._dataReaderWriterTransform.CopyToWriter(dataReaderEngine, dataWriterEngine, true, true);
+                _dataReaderWriterTransform.CopyToWriter(dataReaderEngine, dataWriterEngine, true, true);
                 outputStream.Flush();
             }
 
             outputFile.Refresh();
 
             int obsCount = 0;
-            using (var sourceData = this._factory.GetReadableDataLocation(outputFile))
-            using (var dataReaderEngine = this._dataReaderManager.GetDataReaderEngine(sourceData, retrievalManager))
+            using (var sourceData = _factory.GetReadableDataLocation(outputFile))
+            using (var dataReaderEngine = _dataReaderManager.GetDataReaderEngine(sourceData, retrievalManager))
             {
                 while (dataReaderEngine.MoveNextKeyable())
                 {
@@ -111,11 +111,11 @@ namespace SdmxDataParserTests
         public void ShouldReadSdmx21DataWithTimeRange(string file, string dsd)
         {
             var retrievalManager = new InMemoryRetrievalManager();
-            retrievalManager.SaveStructures(new FileInfo(dsd).GetSdmxObjects(this._structureParsingManager));
+            retrievalManager.SaveStructures(new FileInfo(dsd).GetSdmxObjects(_structureParsingManager));
             int obsCount = 0;
 
-            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
-            using (var dataReaderEngine = this._dataReaderManager.GetDataReaderEngine(sourceData, retrievalManager))
+            using (var sourceData = _factory.GetReadableDataLocation(new FileInfo(file)))
+            using (var dataReaderEngine = _dataReaderManager.GetDataReaderEngine(sourceData, retrievalManager))
             {
                 while (dataReaderEngine.MoveNextKeyable())
                 {

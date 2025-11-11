@@ -43,7 +43,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Model
         /// </param>
         public ReferenceInfo(SdmxStructureEnumType sdmxStructure)
         {
-            this.SdmxStructure = sdmxStructure;
+            SdmxStructure = sdmxStructure;
         }
 
         /// <summary>
@@ -89,7 +89,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Model
         /// </returns>
         public IStructureReference CreateReference(params string[] items)
         {
-            return new StructureReferenceImpl(this.AgencyId, this.ID, this.Version, this.SdmxStructure, items);
+            return new StructureReferenceImpl(AgencyId, ID, Version, SdmxStructure, items);
         }
     }
 }

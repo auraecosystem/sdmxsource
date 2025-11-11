@@ -95,7 +95,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private TertiaryBool(TertiaryBoolEnumType enumType, bool isTrue)
             : base(enumType)
         {
-            this._isTrue = isTrue;
+            _isTrue = isTrue;
         }
 
         /// <summary>
@@ -116,7 +116,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._isTrue;
+                return _isTrue;
             }
         }
 
@@ -193,7 +193,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// </returns>
         public bool IsSet()
         {
-            return this.EnumType != TertiaryBoolEnumType.Unset;
+            return EnumType != TertiaryBoolEnumType.Unset;
         }
 
         /// <summary>
@@ -204,7 +204,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// </returns>
         public bool IsUnset()
         {
-            return this.EnumType == TertiaryBoolEnumType.Unset;
+            return EnumType == TertiaryBoolEnumType.Unset;
         }
     }
 }

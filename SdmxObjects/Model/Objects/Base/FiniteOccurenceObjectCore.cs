@@ -53,13 +53,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 throw new SdmxSemmanticException("Occurrence must be positive number equal or larger than zero");
             }
-            this._maxOccurs = maxOccurs;
+            _maxOccurs = maxOccurs;
         }
 
         /// <summary>
         /// Gets the number that expresses the maximum occurrence of an object.
         /// </summary>
-        public int Occurrences => this._maxOccurs;
+        public int Occurrences => _maxOccurs;
 
         /// <summary>
         /// Gets a value indicating whether the maximum occurrence is unbounded
@@ -73,7 +73,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <returns></returns>
         public override string ToString()
         {
-            return string.Format("{0:d}", this._maxOccurs);
+            return string.Format("{0:d}", _maxOccurs);
         }
 
         /// <summary>
@@ -88,13 +88,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return true;
             }
 
-            if (o == null || this.GetType() != o.GetType())
+            if (o == null || GetType() != o.GetType())
             {
                 return false;
             }
 
             FiniteOccurenceObjectCore that = (FiniteOccurenceObjectCore)o;
-            return this._maxOccurs == that._maxOccurs;
+            return _maxOccurs == that._maxOccurs;
         }
 
         /// <summary>
@@ -103,7 +103,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <returns></returns>
         public override int GetHashCode()
         {
-            return this._maxOccurs.GetHashCode();
+            return _maxOccurs.GetHashCode();
         }
     }
 }

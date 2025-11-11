@@ -48,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         public ConstraintDataKeySetMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConstrainedDataKeyset))
         {
-            this._constrainedKeys = new List<IConstrainedDataKeyMutableObject>();
+            _constrainedKeys = new List<IConstrainedDataKeyMutableObject>();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -70,11 +70,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
                 throw new ArgumentNullException("immutable");
             }
 
-            this._constrainedKeys = new List<IConstrainedDataKeyMutableObject>();
+            _constrainedKeys = new List<IConstrainedDataKeyMutableObject>();
 
             foreach (IConstrainedDataKey each in immutable.ConstrainedDataKeys)
             {
-                this._constrainedKeys.Add(new ConstrainedDataKeyMutableCore(each));
+                _constrainedKeys.Add(new ConstrainedDataKeyMutableCore(each));
             }
         }
 
@@ -85,7 +85,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._constrainedKeys;
+                return _constrainedKeys;
             }
         }
 
@@ -99,10 +99,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             if (key == null)
             {
-                this._constrainedKeys = new List<IConstrainedDataKeyMutableObject>();
+                _constrainedKeys = new List<IConstrainedDataKeyMutableObject>();
             }
 
-            this._constrainedKeys.Add(key);
+            _constrainedKeys.Add(key);
         }
     }
 }

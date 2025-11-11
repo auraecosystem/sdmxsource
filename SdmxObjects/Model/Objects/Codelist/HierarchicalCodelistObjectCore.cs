@@ -74,15 +74,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         public HierarchicalCodelistObjectCore(IHierarchicalCodelistMutableObject itemMutableObject)
             : base(itemMutableObject)
         {
-            this._hierarchies = new List<IHierarchy>();
-            this._codelistRef = new List<ICodelistRef>();
+            _hierarchies = new List<IHierarchy>();
+            _codelistRef = new List<ICodelistRef>();
             try
             {
                 if (itemMutableObject.CodelistRef != null)
                 {
                     foreach (ICodelistRefMutableObject currentRef in itemMutableObject.CodelistRef)
                     {
-                        this._codelistRef.Add(new CodelistRefCore(currentRef, this));
+                        _codelistRef.Add(new CodelistRefCore(currentRef, this));
                     }
                 }
 
@@ -90,30 +90,30 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 {
                     foreach (IHierarchyMutableObject currentHierarchy in itemMutableObject.Hierarchies)
                     {
-                        this._hierarchies.Add(new HierarchyCore(this, currentHierarchy));
+                        _hierarchies.Add(new HierarchyCore(this, currentHierarchy));
                     }
                 }
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException ex1)
             {
-                throw new SdmxSemmanticException(ex1, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex1, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th1)
             {
-                throw new SdmxException(th1, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th1, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
         }
 
@@ -136,8 +136,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         public HierarchicalCodelistObjectCore(HierarchicalCodelistType hierarchicalCodelist)
             : base(hierarchicalCodelist, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCodelist))
         {
-            this._hierarchies = new List<IHierarchy>();
-            this._codelistRef = new List<ICodelistRef>();
+            _hierarchies = new List<IHierarchy>();
+            _codelistRef = new List<ICodelistRef>();
 
             try
             {
@@ -148,12 +148,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                         var codelistRefType = currentRef.GetTypedRef<CodelistRefType>();
                         if (codelistRefType == null)
                         {
-                            this._codelistRef.Add(
+                            _codelistRef.Add(
                                 new CodelistRefCore(currentRef.URN.FirstOrDefault(), currentRef.alias, this));
                         }
                         else
                         {
-                            this._codelistRef.Add(
+                            _codelistRef.Add(
                                 new CodelistRefCore(
                                     codelistRefType.agencyID, 
                                     codelistRefType.id, 
@@ -168,30 +168,30 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 {
                     foreach (HierarchyType currentValueHierarchy in hierarchicalCodelist.Hierarchy)
                     {
-                        this._hierarchies.Add(new HierarchyCore(this, currentValueHierarchy));
+                        _hierarchies.Add(new HierarchyCore(this, currentValueHierarchy));
                     }
                 }
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException ex1)
             {
-                throw new SdmxSemmanticException(ex1, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex1, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th1)
             {
-                throw new SdmxException(th1, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th1, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
         }
 
@@ -232,8 +232,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 throw new ArgumentNullException("hierarchicalCodelist");
             }
 
-            this._hierarchies = new List<IHierarchy>();
-            this._codelistRef = new List<ICodelistRef>();
+            _hierarchies = new List<IHierarchy>();
+            _codelistRef = new List<ICodelistRef>();
             try
             {
                 if (hierarchicalCodelist.CodelistRef != null)
@@ -245,7 +245,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                         {
                             try
                             {
-                                this._codelistRef.Add(new CodelistRefCore(currentRef.URN, currentRef.Alias, this));
+                                _codelistRef.Add(new CodelistRefCore(currentRef.URN, currentRef.Alias, this));
                             }
                             catch (Exception th)
                             {
@@ -259,7 +259,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                         {
                             try
                             {
-                                this._codelistRef.Add(
+                                _codelistRef.Add(
                                     new CodelistRefCore(
                                         currentRef.AgencyID, 
                                         currentRef.CodelistID, 
@@ -283,30 +283,30 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                     foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.HierarchyType currentHierarchy in
                         hierarchicalCodelist.Hierarchy)
                     {
-                        this._hierarchies.Add(new HierarchyCore(this, currentHierarchy));
+                        _hierarchies.Add(new HierarchyCore(this, currentHierarchy));
                     }
                 }
             }
             catch (SdmxSemmanticException e)
             {
-                throw new SdmxSemmanticException(e, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(e, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th1)
             {
-                throw new SdmxException(th1, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th1, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e2)
             {
-                throw new SdmxSemmanticException(e2, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(e2, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th2)
             {
-                throw new SdmxException(th2, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th2, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
         }
 
@@ -328,8 +328,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             bool isServiceUrl)
             : base(agencyScheme, actualLocation, isServiceUrl)
         {
-            this._hierarchies = new List<IHierarchy>();
-            this._codelistRef = new List<ICodelistRef>();
+            _hierarchies = new List<IHierarchy>();
+            _codelistRef = new List<ICodelistRef>();
         }
 
         /// <summary>
@@ -339,7 +339,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         {
             get
             {
-                return new List<ICodelistRef>(this._codelistRef);
+                return new List<ICodelistRef>(_codelistRef);
             }
         }
 
@@ -350,7 +350,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         {
             get
             {
-                return new List<IHierarchy>(this._hierarchies);
+                return new List<IHierarchy>(_hierarchies);
             }
         }
 
@@ -394,21 +394,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var retValue = true;
                 var that = (IHierarchicalCodelistObject)sdmxObject;
-                if (!this.Equivalent(this._hierarchies, that.Hierarchies, includeFinalProperties, "Hierarchies",diffReport))
+                if (!Equivalent(_hierarchies, that.Hierarchies, includeFinalProperties, "Hierarchies",diffReport))
                 {
                     retValue = false;
                 }
 
-                if (!this.Equivalent(this._codelistRef, that.CodelistRef, includeFinalProperties,"CodelistRef",diffReport))
+                if (!Equivalent(_codelistRef, that.CodelistRef, includeFinalProperties,"CodelistRef",diffReport))
                 {
                     retValue = false;
                 }
 
-                return this.DeepEqualsMaintainable(that, includeFinalProperties,diffReport) && retValue;
+                return DeepEqualsMaintainable(that, includeFinalProperties,diffReport) && retValue;
             }
 
             return false;
@@ -448,8 +448,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this._hierarchies, composites);
-            this.AddToCompositeSet(this._codelistRef, composites);
+            AddToCompositeSet(_hierarchies, composites);
+            AddToCompositeSet(_codelistRef, composites);
             return composites;
         }
 
@@ -460,11 +460,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         private void Validate()
         {
             // Ensure codelist refs have unique aliases
-            if (this._codelistRef != null)
+            if (_codelistRef != null)
             {
                 ISet<string> codelisAlias = new HashSet<string>();
 
-                foreach (ICodelistRef currentRef in this._codelistRef)
+                foreach (ICodelistRef currentRef in _codelistRef)
                 {
                     if (!string.IsNullOrWhiteSpace(currentRef.Alias))
                     {
@@ -479,11 +479,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
 
             // Ensure hierarchies and their levels have unique URNs
-            if (this._hierarchies != null)
+            if (_hierarchies != null)
             {
                 var hierarchyUrns = new HashSet<Uri>();
 
-                foreach (IHierarchy currentHierarhy in this._hierarchies)
+                foreach (IHierarchy currentHierarhy in _hierarchies)
                 {
                     try
                     {
@@ -496,11 +496,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                     }
                     catch (SdmxSemmanticException ex)
                     {
-                        throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                        throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
                     }
                     catch (Exception th)
                     {
-                        throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                        throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
                     }
                 }
             }

@@ -117,8 +117,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private DatasetAction(DatasetActionEnumType enumType, string action, string shortFormat)
             : base(enumType)
         {
-            this._action = action;
-            this._shortFormat = shortFormat;
+            _action = action;
+            _shortFormat = shortFormat;
         }
 
         /// <summary>
@@ -139,7 +139,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._action;
+                return _action;
             }
         }
 
@@ -150,7 +150,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._shortFormat;
+                return _shortFormat;
             }
         }
 
@@ -249,7 +249,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <returns>The <see cref="DatasetActionEnumType"/>.</returns>
         public DatasetActionEnumType ToDatasetActionEnumType()
         {
-            return this.EnumType;
+            return EnumType;
         }
     }
 }

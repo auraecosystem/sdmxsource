@@ -61,7 +61,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
             {
                 foreach (ICategoryObject category in categorySchemeObject.Items)
                 {
-                    this.AddItem(new CategoryMutableCore(category));
+                    AddItem(new CategoryMutableCore(category));
                 }
             }
         }
@@ -90,7 +90,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
             ICategoryMutableObject cat = new CategoryMutableCore();
             cat.Id = id;
             cat.AddName("en", name);
-            this.AddItem(cat);
+            AddItem(cat);
             return cat;
         }
     }

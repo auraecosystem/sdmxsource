@@ -127,7 +127,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
                     ISet<string> queriesForDimension = queryParams.Request.QueryList[i];
                     if (queriesForDimension != null && queriesForDimension.Count > 0)
                     {
-                        selections.Add(this.GetComplexDataQuerySelection(new List<string>(queriesForDimension), dimension.Id));
+                        selections.Add(GetComplexDataQuerySelection(new List<string>(queriesForDimension), dimension.Id));
                     }
 
                     i++;
@@ -159,7 +159,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
             // TODO move this to another class and should apply to all data queries
             if (queryParams.IsApplyContentConstraints)
             {
-                IList<IContentConstraintObject> allowedContentConstraintObjects = this.GetAllowedContentConstraints(queryParams);
+                IList<IContentConstraintObject> allowedContentConstraintObjects = GetAllowedContentConstraints(queryParams);
 
                 if (allowedContentConstraintObjects != null)
                 {
@@ -267,7 +267,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
                             // No user filter, add filter from the constraint.
                             if (dataQuerySelection == null)
                             {
-                                complexSelections.Add(this.GetComplexDataQuerySelection(constraintCubeRegion.Values, constraintCubeRegion.Id));
+                                complexSelections.Add(GetComplexDataQuerySelection(constraintCubeRegion.Values, constraintCubeRegion.Id));
                             }
 
                             // TODO Check if needed (dataQuerySelection is not being used)
@@ -307,7 +307,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
                                 continue;
                             }
 
-                            complexSelections.Add(this.GetComplexDataQuerySelection(constraintAttribute.Values, constraintAttribute.Id));
+                            complexSelections.Add(GetComplexDataQuerySelection(constraintAttribute.Values, constraintAttribute.Id));
                         }
                     }
 

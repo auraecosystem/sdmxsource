@@ -48,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         /// </param>
         public virtual void Assemble(ConstraintType assembleInto, IConstraintObject assembleFrom)
         {
-            this.AssembleMaintainable(assembleInto, assembleFrom);
+            AssembleMaintainable(assembleInto, assembleFrom);
 
             if (assembleFrom.ConstraintAttachment != null)
             {
@@ -57,7 +57,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 ConstraintAttachmentType constraintAttachment =
                     assembleInto.ConstraintAttachment = new ContentConstraintAttachmentType();
 
-                this.BuildConstraintAttachment(constraintAttachment, assembleFrom.ConstraintAttachment);
+                BuildConstraintAttachment(constraintAttachment, assembleFrom.ConstraintAttachment);
             }
 
             if (assembleFrom.IncludedSeriesKeys != null)
@@ -191,7 +191,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                         type.DataProvider = dataStructure;
                         var refBaseType = new DataProviderRefType();
                         dataStructure.SetTypedRef(refBaseType);
-                        this.SetReference(refBaseType, attachment);
+                        SetReference(refBaseType, attachment);
                     }
 
                     break;
@@ -201,7 +201,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                         type.DataStructure.Add(dataStructure);
                         var refBaseType = new DataStructureRefType();
                         dataStructure.SetTypedRef(refBaseType);
-                        this.SetReference(refBaseType, attachment);
+                        SetReference(refBaseType, attachment);
                     }
 
                     break;
@@ -211,7 +211,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                         type.MetadataStructure.Add(dataStructure);
                         var refBaseType = new MetadataStructureRefType();
                         dataStructure.SetTypedRef(refBaseType);
-                        this.SetReference(refBaseType, attachment);
+                        SetReference(refBaseType, attachment);
                     }
 
                     break;
@@ -221,7 +221,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                         type.Dataflow.Add(dataStructure);
                         var refBaseType = new DataflowRefType();
                         dataStructure.SetTypedRef(refBaseType);
-                        this.SetReference(refBaseType, attachment);
+                        SetReference(refBaseType, attachment);
                     }
 
                     break;
@@ -231,7 +231,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                         type.Metadataflow.Add(dataStructure);
                         var refBaseType = new MetadataflowRefType();
                         dataStructure.SetTypedRef(refBaseType);
-                        this.SetReference(refBaseType, attachment);
+                        SetReference(refBaseType, attachment);
                     }
 
                     break;
@@ -241,7 +241,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                         type.ProvisionAgreement.Add(dataStructure);
                         var refBaseType = new ProvisionAgreementRefType();
                         dataStructure.SetTypedRef(refBaseType);
-                        this.SetReference(refBaseType, attachment);
+                        SetReference(refBaseType, attachment);
                     }
 
                     break;
@@ -259,10 +259,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         /// </param>
         private void BuildConstraintAttachment(ConstraintAttachmentType type, IConstraintAttachment bean)
         {
-            this.SetDataOrMetadataReference(type, bean);
+            SetDataOrMetadataReference(type, bean);
 
             // first attachments to maintainable artefacts and then QueryableDatasource
-            this.SetAttachment(type, bean);
+            SetAttachment(type, bean);
             SetDataSources(type, bean);
         }
 
@@ -275,7 +275,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         {
             foreach (ICrossReference currentRef in bean.StructureReference)
             {
-                this.AddAttachment(type, currentRef);
+                AddAttachment(type, currentRef);
             }
         }
 
@@ -302,7 +302,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 refType.DataProvider = new DataProviderReferenceType();
                 var dataProviderRefType = new DataProviderRefType();
                 refType.DataProvider.SetTypedRef(dataProviderRefType);
-                this.SetReference(dataProviderRefType, bean.DataOrMetadataSetReference.DataSetReference);
+                SetReference(dataProviderRefType, bean.DataOrMetadataSetReference.DataSetReference);
             }
         }
     }

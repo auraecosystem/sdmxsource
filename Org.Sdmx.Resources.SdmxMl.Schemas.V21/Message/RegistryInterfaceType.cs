@@ -175,13 +175,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = this.GetElement(_headerXName);
+                XElement x = GetElement(_headerXName);
                 return (BasicHeaderType)x;
             }
 
             set
             {
-                this.SetElement(_headerXName, value);
+                SetElement(_headerXName, value);
             }
         }
 
@@ -195,13 +195,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = this.GetElement(_nameNotifyRegistryEvent);
+                XElement x = GetElement(_nameNotifyRegistryEvent);
                 return (Registry.NotifyRegistryEventType)x;
             }
 
             set
             {
-                this.SetElement(_nameNotifyRegistryEvent, value);
+                SetElement(_nameNotifyRegistryEvent, value);
             }
         }
 
@@ -215,13 +215,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = this.GetElement(_nameQueryRegistrationRequest);
+                XElement x = GetElement(_nameQueryRegistrationRequest);
                 return (Registry.QueryRegistrationRequestType)x;
             }
 
             set
             {
-                this.SetElement(_nameQueryRegistrationRequest, value);
+                SetElement(_nameQueryRegistrationRequest, value);
             }
         }
 
@@ -234,13 +234,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = this.GetElement(_nameQueryRegistrationResponse);
+                XElement x = GetElement(_nameQueryRegistrationResponse);
                 return (Registry.QueryRegistrationResponseType)x;
             }
 
             set
             {
-                this.SetElement(_nameQueryRegistrationResponse, value);
+                SetElement(_nameQueryRegistrationResponse, value);
             }
         }
 
@@ -252,13 +252,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = this.GetElement(_nameQuerySubscriptionRequest);
+                XElement x = GetElement(_nameQuerySubscriptionRequest);
                 return (Registry.QuerySubscriptionRequestType)x;
             }
 
             set
             {
-                this.SetElement(_nameQuerySubscriptionRequest, value);
+                SetElement(_nameQuerySubscriptionRequest, value);
             }
         }
 
@@ -270,13 +270,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = this.GetElement(_nameQuerySubscriptionResponse);
+                XElement x = GetElement(_nameQuerySubscriptionResponse);
                 return (Registry.QuerySubscriptionResponseType)x;
             }
 
             set
             {
-                this.SetElement(_nameQuerySubscriptionResponse, value);
+                SetElement(_nameQuerySubscriptionResponse, value);
             }
         }
 
@@ -290,13 +290,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = this.GetElement(_nameSubmitRegistrationsRequest);
+                XElement x = GetElement(_nameSubmitRegistrationsRequest);
                 return (Registry.SubmitRegistrationsRequestType)x;
             }
 
             set
             {
-                this.SetElement(_nameSubmitRegistrationsRequest, value);
+                SetElement(_nameSubmitRegistrationsRequest, value);
             }
         }
 
@@ -309,13 +309,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = this.GetElement(_nameSubmitRegistrationsResponse);
+                XElement x = GetElement(_nameSubmitRegistrationsResponse);
                 return (Registry.SubmitRegistrationsResponseType)x;
             }
 
             set
             {
-                this.SetElement(_nameSubmitRegistrationsResponse, value);
+                SetElement(_nameSubmitRegistrationsResponse, value);
             }
         }
 
@@ -329,13 +329,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = this.GetElement(_nameSubmitStructureRequest);
+                XElement x = GetElement(_nameSubmitStructureRequest);
                 return (Registry.SubmitStructureRequestType)x;
             }
 
             set
             {
-                this.SetElement(_nameSubmitStructureRequest, value);
+                SetElement(_nameSubmitStructureRequest, value);
             }
         }
 
@@ -348,13 +348,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = this.GetElement(_nameSubmitStructureResponse);
+                XElement x = GetElement(_nameSubmitStructureResponse);
                 return (Registry.SubmitStructureResponseType)x;
             }
 
             set
             {
-                this.SetElement(_nameSubmitStructureResponse, value);
+                SetElement(_nameSubmitStructureResponse, value);
             }
         }
 
@@ -366,13 +366,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = this.GetElement(_nameSubmitSubscriptionsRequest);
+                XElement x = GetElement(_nameSubmitSubscriptionsRequest);
                 return (Registry.SubmitSubscriptionsRequestType)x;
             }
 
             set
             {
-                this.SetElement(_nameSubmitSubscriptionsRequest, value);
+                SetElement(_nameSubmitSubscriptionsRequest, value);
             }
         }
 
@@ -386,13 +386,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = this.GetElement(_nameSubmitSubscriptionsResponse);
+                XElement x = GetElement(_nameSubmitSubscriptionsResponse);
                 return (Registry.SubmitSubscriptionsResponseType)x;
             }
 
             set
             {
-                this.SetElement(_nameSubmitSubscriptionsResponse, value);
+                SetElement(_nameSubmitSubscriptionsResponse, value);
             }
         }
 

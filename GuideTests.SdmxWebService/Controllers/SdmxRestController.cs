@@ -69,19 +69,19 @@ public class SdmxRestController : ControllerBase
         IStructureWriterManager structureWriterManager = new StructureWriterManager(new SdmxStructureWriterFactory() /*, add your factories here */);
 
         // a map between the HTTP Accept header value and the IDataFormat
-        this._acceptToDataFormats = new Dictionary<string, IDataFormat>(StringComparer.Ordinal)
+        _acceptToDataFormats = new Dictionary<string, IDataFormat>(StringComparer.Ordinal)
                                             {
-                                                { "application/vnd.sdmx.genericdata+xml", this._genericV21Format },
-                                                { "application/xml", this._genericV21Format },
-                                                { "application/vnd.sdmx.structurespecificdata+xml", this._structureSpecificFormat }, 
+                                                { "application/vnd.sdmx.genericdata+xml", _genericV21Format },
+                                                { "application/xml", _genericV21Format },
+                                                { "application/vnd.sdmx.structurespecificdata+xml", _structureSpecificFormat }, 
                                                 /* 2. add new data formats here */
                                             };
 
         // a map between the HTTP Accept header value and the IStructureFormat
-        this._acceptToStructureFormats = new Dictionary<string, IStructureFormat>(StringComparer.Ordinal)
+        _acceptToStructureFormats = new Dictionary<string, IStructureFormat>(StringComparer.Ordinal)
                                                  {
-                                                     { "application/vnd.sdmx.structure+xml", this._structureFormatv21 },
-                                                     { "application/xml", this._structureFormatv21 }
+                                                     { "application/vnd.sdmx.structure+xml", _structureFormatv21 },
+                                                     { "application/xml", _structureFormatv21 }
                                                     
                                                      /* 2. add new structure formats here */
                                                  };
@@ -112,7 +112,7 @@ public class SdmxRestController : ControllerBase
         KeyValuePair<string, IDataFormat> dataFormat = GetDataFormat(Request);
 
         // for simplicity use the first known accept header
-        return new ContentCallbackResult((s) => this._dataQueryManager.ExecuteQuery(query, dataFormat.Value, s), dataFormat.Key, "data.xml");
+        return new ContentCallbackResult((s) => _dataQueryManager.ExecuteQuery(query, dataFormat.Value, s), dataFormat.Key, "data.xml");
     }
     
     [HttpGet("{structure}/{agencyId=ALL}/{resourceId=ALL}/{version=LATEST}/")]
@@ -122,7 +122,7 @@ public class SdmxRestController : ControllerBase
         KeyValuePair<string, IStructureFormat> format = GetStructureFormat(Request);
 
         // for simplicity use the first known accept header
-        return new ContentCallbackResult((s) => this._restStructureQueryManager.GetStructures(query, s, format.Value), format.Key, "structure.xml");
+        return new ContentCallbackResult((s) => _restStructureQueryManager.GetStructures(query, s, format.Value), format.Key, "structure.xml");
     }
 
     private KeyValuePair<string, IStructureFormat> GetStructureFormat(HttpRequest request)
@@ -134,14 +134,14 @@ public class SdmxRestController : ControllerBase
             {
                 var acceptHeader = accept[i];
                 IStructureFormat? format;
-                if (this._acceptToStructureFormats.TryGetValue(acceptHeader, out format))
+                if (_acceptToStructureFormats.TryGetValue(acceptHeader, out format))
                 {
                     return new KeyValuePair<string, IStructureFormat>(acceptHeader, format);
                 }
             }
         }
 
-        return new KeyValuePair<string, IStructureFormat>("application/vnd.sdmx.structure+xml", this._structureFormatv21);
+        return new KeyValuePair<string, IStructureFormat>("application/vnd.sdmx.structure+xml", _structureFormatv21);
     }
 
     private KeyValuePair<string, IDataFormat> GetDataFormat(HttpRequest request)
@@ -153,13 +153,13 @@ public class SdmxRestController : ControllerBase
             {
                 var acceptHeader = accept[i];
                 IDataFormat? format;
-                if (this._acceptToDataFormats.TryGetValue(acceptHeader, out format))
+                if (_acceptToDataFormats.TryGetValue(acceptHeader, out format))
                 {
                     return new KeyValuePair<string, IDataFormat>(acceptHeader, format);
                 }
             }
         }
 
-        return new KeyValuePair<string, IDataFormat>("application/vnd.sdmx.genericdata+xml", this._genericV21Format);
+        return new KeyValuePair<string, IDataFormat>("application/vnd.sdmx.genericdata+xml", _genericV21Format);
     }
 }
