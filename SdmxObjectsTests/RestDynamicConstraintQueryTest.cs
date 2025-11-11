@@ -22,6 +22,7 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
 using System.Collections;
 using System.Collections.Generic;
 
@@ -78,7 +79,7 @@ namespace SdmxObjectsTests
         {
             get
             {
-                yield return new TestCaseData(RestAvailableConstraintQuery.ResourceName + "/ESTAT,NA_MAIN,1.3", new StructureReferenceImpl("ESTAT", "NA_MAIN", "1.3", SdmxStructureEnumType.Dataflow) , new string[0], null, null, new List<ISet<string>>(), null );
+                yield return new TestCaseData(RestAvailableConstraintQuery.ResourceName + "/ESTAT,NA_MAIN,1.3", new StructureReferenceImpl("ESTAT", "NA_MAIN", "1.3", SdmxStructureEnumType.Dataflow) , Array.Empty<string>(), null, null, new List<ISet<string>>(), null );
                 yield return new TestCaseData(RestAvailableConstraintQuery.ResourceName + "/ESTAT,NA_MAIN,1.3/ALL/ALL/FREQ", new StructureReferenceImpl("ESTAT", "NA_MAIN", "1.3", SdmxStructureEnumType.Dataflow), new string[] { "FREQ" }, null, null, new List<ISet<string>>(), null);
                 yield return new TestCaseData(RestAvailableConstraintQuery.ResourceName + "/ESTAT,NA_MAIN,1.3/ALL/ALL/FREQ+REF_AREA", new StructureReferenceImpl("ESTAT", "NA_MAIN", "1.3", SdmxStructureEnumType.Dataflow), new string[] { "FREQ", "REF_AREA" }, null, null, new List<ISet<string>>(), null);
                 yield return new TestCaseData(RestAvailableConstraintQuery.ResourceName + "/ESTAT,NA_MAIN,1.3/A+M..K/ALL/FREQ+REF_AREA", new StructureReferenceImpl("ESTAT", "NA_MAIN", "1.3", SdmxStructureEnumType.Dataflow), new string[] { "FREQ", "REF_AREA" }, null, null, new List<ISet<string>>() { new HashSet<string>() {"A", "M"}, new HashSet<string>(), new HashSet<string>() {"K"}}, null);

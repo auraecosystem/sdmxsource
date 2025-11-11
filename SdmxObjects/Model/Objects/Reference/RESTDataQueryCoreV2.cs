@@ -190,9 +190,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
             _contextHolder = GetStructureType(querystring[1]);
 
-            string[] agencyIds = {};
-            string[] resourceIds = {};
-            string[] versions = {};
+            string[] agencyIds = Array.Empty<string>();
+            string[] resourceIds = Array.Empty<string>();
+            string[] versions = Array.Empty<string>();
             if (querystring.Count > 2)
             {
                 agencyIds = querystring[2].Split(',');

@@ -119,7 +119,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </param>
         public void WriteHeader(IHeader header)
         {
-           WriteHeader(header, null,null,new IDataStructureObject[0]);
+           WriteHeader(header, null,null, Array.Empty<IDataStructureObject>());
         }
 
         /// <summary>

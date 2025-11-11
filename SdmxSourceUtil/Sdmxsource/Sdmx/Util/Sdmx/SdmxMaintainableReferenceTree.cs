@@ -105,7 +105,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                 return parents.Select(x => SdmxStructureType.GetFromEnum(x)).ToArray();
             }
 
-            return new SdmxStructureType[0];
+            return Array.Empty<SdmxStructureType>();
         }
 
         /// <summary>
@@ -136,7 +136,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                 return children.Select(x => SdmxStructureType.GetFromEnum(x)).ToArray();
             }
 
-            return new SdmxStructureType[0];
+            return Array.Empty<SdmxStructureType>();
         }
 
         public static bool IsParent(SdmxStructureType source, SdmxStructureType target)

@@ -432,7 +432,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
             {
                 if (_childReference == null)
                 {
-                    return new string[0];
+                    return Array.Empty<string>();
                 }
 
                 var ids = new List<string>();
