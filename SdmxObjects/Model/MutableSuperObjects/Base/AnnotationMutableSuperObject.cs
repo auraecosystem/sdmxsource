@@ -37,7 +37,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
     /// </summary>
     public class AnnotationMutableSuperObject : IAnnotationMutableSuperObject
     {
-        private readonly IList<IAnnotationUrlMutableObject> _urls = new List<IAnnotationUrlMutableObject>();
+        private readonly List<IAnnotationUrlMutableObject> _urls = new List<IAnnotationUrlMutableObject>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="AnnotationMutableSuperObject" /> class.

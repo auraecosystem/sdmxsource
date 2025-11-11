@@ -87,7 +87,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
         /// </returns>
         public override ICategoryMutableObject CreateItem(string id, string name)
         {
-            ICategoryMutableObject cat = new CategoryMutableCore();
+            var cat = new CategoryMutableCore();
             cat.Id = id;
             cat.AddName("en", name);
             AddItem(cat);

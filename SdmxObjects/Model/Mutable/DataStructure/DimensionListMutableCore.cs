@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// <summary>
         ///     The dimensions.
         /// </summary>
-        private IList<IDimensionMutableObject> _dimensions;
+        private List<IDimensionMutableObject> _dimensions;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="DimensionListMutableCore" /> class.

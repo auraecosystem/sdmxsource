@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         /// <summary>
         ///     The category maps.
         /// </summary>
-        private readonly IList<ICategoryMapMutableObject> _categoryMaps;
+        private readonly List<ICategoryMapMutableObject> _categoryMaps;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CategorySchemeMapMutableCore" /> class.

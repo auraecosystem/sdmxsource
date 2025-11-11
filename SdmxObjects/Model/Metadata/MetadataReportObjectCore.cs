@@ -49,12 +49,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// <summary>
         ///     The reported attributes.
         /// </summary>
-        private readonly IList<IReportedAttributeObject> _reportedAttributes;
+        private readonly List<IReportedAttributeObject> _reportedAttributes;
 
         /// <summary>
         ///     The _target.
         /// </summary>
-        private readonly ITarget _target;
+        private readonly TargetObjectCore _target;
 
         /// <summary>
         ///     The id.
@@ -64,7 +64,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// <summary>
         ///     The annotations.
         /// </summary>
-        private readonly IList<IAnnotation> _annotations = new List<IAnnotation>();
+        private readonly List<IAnnotation> _annotations = new List<IAnnotation>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MetadataReportObjectCore" /> class.
@@ -263,7 +263,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                ISet<TargetType> targets = new HashSet<TargetType>();
+                var targets = new HashSet<TargetType>();
                 foreach (IReferenceValue rv in _target.ReferenceValues)
                 {
                     targets.Add(rv.TargetType);
@@ -351,7 +351,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                 throw new SdmxSemmanticException("Metadata Report must have a Target");
             }
 
-            if (!ObjectUtil.ValidCollection(_reportedAttributes))
+            if (!ObjectUtil.ValidCollection<IReportedAttributeObject>(_reportedAttributes))
             {
                 throw new SdmxSemmanticException("Metadata Report must have at least one Reported Attribute");
             }

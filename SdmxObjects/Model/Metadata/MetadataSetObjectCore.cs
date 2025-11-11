@@ -80,12 +80,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// <summary>
         ///     The reports.
         /// </summary>
-        private readonly IList<IMetadataReport> _reports = new List<IMetadataReport>();
+        private readonly List<IMetadataReport> _reports = new List<IMetadataReport>();
 
         /// <summary>
         ///     The annotations.
         /// </summary>
-        private readonly IList<IAnnotation> _annotations = new List<IAnnotation>();
+        private readonly List<IAnnotation> _annotations = new List<IAnnotation>();
 
         /// <summary>
         ///     The set identifier
@@ -582,7 +582,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             string setId = _setId ?? string.Empty;
 
-            if (!ObjectUtil.ValidCollection(_reports))
+            if (!ObjectUtil.ValidCollection<IMetadataReport>(_reports))
             {
                 throw new SdmxSemmanticException("Metadata Set " + setId + "requires at least one Report");
             }

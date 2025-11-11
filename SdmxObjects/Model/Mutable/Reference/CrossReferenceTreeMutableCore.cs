@@ -39,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         /// <summary>
         ///     The _referencing objectList.
         /// </summary>
-        private readonly IList<ICrossReferenceTreeMutable> _referencingObjects;
+        private readonly List<ICrossReferenceTreeMutable> _referencingObjects;
 
         /// <summary>
         ///     The _maintainable mutable object

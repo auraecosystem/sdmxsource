@@ -80,7 +80,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping.V3
 
         protected IList<IStructureReference> GetStructureReferencesInternal()
         {
-            IList<IStructureReference> returnList = new List<IStructureReference>();
+            var returnList = new List<IStructureReference>();
             foreach (IRepresentationMapRefMutableObject reference in SourceRef)
             {
                 if (reference.EnumerationRef != null)
@@ -120,7 +120,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping.V3
             {
                 sourceRef = new List<IRepresentationMapRefMutableObject>();
             }
-            IRepresentationMapRefMutableObject mutable = new RepresentationMapRefMutableCore();
+            var mutable = new RepresentationMapRefMutableCore();
             if (reference == null)
             {
                 mutable.TextType = TextType.GetFromEnum(TextEnumType.String);
@@ -139,7 +139,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping.V3
             {
                 sourceRef = new List<IRepresentationMapRefMutableObject>();
             }
-            IRepresentationMapRefMutableObject mutable = new RepresentationMapRefMutableCore();
+            var mutable = new RepresentationMapRefMutableCore();
             mutable.TextType = reference;
             sourceRef.Add(mutable);
             return this;
@@ -151,7 +151,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping.V3
             {
                 targetRef = new List<IRepresentationMapRefMutableObject>();
             }
-            IRepresentationMapRefMutableObject mutable = new RepresentationMapRefMutableCore();
+            var mutable = new RepresentationMapRefMutableCore();
             mutable.TextType = reference;
             targetRef.Add(mutable);
             return this;
@@ -163,7 +163,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping.V3
             {
                 targetRef = new List<IRepresentationMapRefMutableObject>();
             }
-            IRepresentationMapRefMutableObject mutable = new RepresentationMapRefMutableCore();
+            var mutable = new RepresentationMapRefMutableCore();
             if (reference == null)
             {
                 mutable.TextType = TextType.GetFromEnum(TextEnumType.String);

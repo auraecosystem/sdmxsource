@@ -56,7 +56,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// <summary>
         ///     The data keys.
         /// </summary>
-        private readonly IList<IDataKey> _dataKeys;
+        private readonly List<IDataKey> _dataKeys;
 
         /// <summary>
         ///     The dataset id.

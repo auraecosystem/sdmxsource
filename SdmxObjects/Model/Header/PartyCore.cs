@@ -53,12 +53,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// <summary>
         ///     The _name.
         /// </summary>
-        private readonly IList<ITextTypeWrapper> _name;
+        private readonly List<ITextTypeWrapper> _name;
 
         /// <summary>
         ///     The contacts.
         /// </summary>
-        private readonly IList<IContact> _contacts;
+        private readonly List<IContact> _contacts;
 
         /// <summary>
         ///     The id.

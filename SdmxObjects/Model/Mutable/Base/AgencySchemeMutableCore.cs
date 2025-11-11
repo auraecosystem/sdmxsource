@@ -79,7 +79,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <returns>The agency mutable object</returns>
         public override IAgencyMutableObject CreateItem(string id, string name)
         {
-            IAgencyMutableObject acy = new AgencyMutableCore();
+            var acy = new AgencyMutableCore();
             acy.Id = id;
             acy.AddName("en", name);
             AddItem(acy);

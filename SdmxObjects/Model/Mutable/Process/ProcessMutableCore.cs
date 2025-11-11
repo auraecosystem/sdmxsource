@@ -41,7 +41,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         /// <summary>
         ///     The process steps.
         /// </summary>
-        private readonly IList<IProcessStepMutableObject> _processSteps;
+        private readonly List<IProcessStepMutableObject> _processSteps;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ProcessMutableCore" /> class.

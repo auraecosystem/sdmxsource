@@ -42,7 +42,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// <summary>
         ///     The concept role.
         /// </summary>
-        private readonly IList<IStructureReference> _conceptRole;
+        private readonly List<IStructureReference> _conceptRole;
 
         /// <summary>
         ///     The frequency dimension.

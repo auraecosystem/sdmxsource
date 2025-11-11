@@ -32,7 +32,7 @@ namespace Org.Sdmxsource.Sdmx.Sdmxobjects.Model.Mutable.Base
     public class TextTypeMutableCore : MutableCore, ITextTypeMutableObject
     {
         private IList<ITextTypeWrapperMutableObject> text;
-        private ISet<string> locales = new HashSet<string>();
+        private HashSet<string> locales = new HashSet<string>();
 
         public TextTypeMutableCore() : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TextTypeContainer))
         {

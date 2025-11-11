@@ -40,12 +40,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <summary>
         ///     The _description.
         /// </summary>
-        private readonly IList<ITextTypeWrapperMutableObject> _descriptions = new List<ITextTypeWrapperMutableObject>();
+        private readonly List<ITextTypeWrapperMutableObject> _descriptions = new List<ITextTypeWrapperMutableObject>();
 
         /// <summary>
         ///     The _name.
         /// </summary>
-        private readonly IList<ITextTypeWrapperMutableObject> _names = new List<ITextTypeWrapperMutableObject>();
+        private readonly List<ITextTypeWrapperMutableObject> _names = new List<ITextTypeWrapperMutableObject>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="NameableMutableCore" /> class.
@@ -126,7 +126,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                 }
             }
 
-            ITextTypeWrapperMutableObject tt = new TextTypeWrapperMutableCore();
+            var tt = new TextTypeWrapperMutableCore();
             tt.Locale = locale;
             tt.Value = name;
             _descriptions.Add(tt);
@@ -152,7 +152,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                 }
             }
 
-            ITextTypeWrapperMutableObject tt = new TextTypeWrapperMutableCore();
+            var tt = new TextTypeWrapperMutableCore();
             tt.Locale = locale;
             tt.Value = name;
             _names.Add(tt);

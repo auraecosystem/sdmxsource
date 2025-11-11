@@ -42,7 +42,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         /// <summary>
         ///     The description.
         /// </summary>
-        private readonly IList<ITextTypeWrapperMutableObject> _descriptions;
+        private readonly List<ITextTypeWrapperMutableObject> _descriptions;
 
         /// <summary>
         ///     The local id.

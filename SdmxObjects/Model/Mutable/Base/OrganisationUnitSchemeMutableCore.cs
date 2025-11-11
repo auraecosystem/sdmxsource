@@ -84,7 +84,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// </returns>
         public override IOrganisationUnitMutableObject CreateItem(string id, string name)
         {
-            IOrganisationUnitMutableObject orgUnit = new OrganisationUnitMutableCore();
+            var orgUnit = new OrganisationUnitMutableCore();
             orgUnit.Id = id;
             orgUnit.AddName("en", name);
             AddItem(orgUnit);

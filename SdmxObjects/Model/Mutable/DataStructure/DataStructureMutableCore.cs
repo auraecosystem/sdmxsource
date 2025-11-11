@@ -43,7 +43,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// <summary>
         ///     The _groups.
         /// </summary>
-        private readonly IList<IGroupMutableObject> _groups;
+        private readonly List<IGroupMutableObject> _groups;
 
         /// <summary>
         ///     The _attribtue list.
@@ -305,11 +305,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// </returns>
         public IAttributeMutableObject AddAttribute(IStructureReference conceptRef, IStructureReference codelistRef)
         {
-            IAttributeMutableObject newAttribute = new AttributeMutableCore();
+            var newAttribute = new AttributeMutableCore();
             newAttribute.ConceptRef = conceptRef;
             if (codelistRef != null)
             {
-                IRepresentationMutableObject representation = new RepresentationMutableCore();
+                var representation = new RepresentationMutableCore();
                 representation.Representation = codelistRef;
                 newAttribute.Representation = representation;
             }
@@ -344,11 +344,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// </returns>
         public IDimensionMutableObject AddDimension(IStructureReference conceptRef, IStructureReference codelistRef)
         {
-            IDimensionMutableObject newDimension = new DimensionMutableCore();
+            var newDimension = new DimensionMutableCore();
             newDimension.ConceptRef = conceptRef;
             if (codelistRef != null)
             {
-                IRepresentationMutableObject representation = new RepresentationMutableCore();
+                var representation = new RepresentationMutableCore();
                 representation.Representation = codelistRef;
                 newDimension.Representation = representation;
             }
@@ -387,7 +387,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// </returns>
         public IPrimaryMeasureMutableObject AddPrimaryMeasure(IStructureReference conceptRef)
         {
-            IPrimaryMeasureMutableObject primaryMeasure = new PrimaryMeasureMutableCore();
+            var primaryMeasure = new PrimaryMeasureMutableCore();
             primaryMeasure.ConceptRef = conceptRef;
             PrimaryMeasure = primaryMeasure;
             return primaryMeasure;

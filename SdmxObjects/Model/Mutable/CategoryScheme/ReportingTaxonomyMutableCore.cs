@@ -98,7 +98,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
         /// </returns>
         public override IReportingCategoryMutableObject CreateItem(string id, string name)
         {
-            IReportingCategoryMutableObject mutableObject = new ReportingCategoryMutableCore();
+            var mutableObject = new ReportingCategoryMutableCore();
             mutableObject.Id = id;
             mutableObject.AddName("en", name);
             AddItem(mutableObject);

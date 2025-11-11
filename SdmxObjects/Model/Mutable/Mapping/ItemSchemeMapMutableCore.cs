@@ -39,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         /// <summary>
         ///     The items.
         /// </summary>
-        private readonly IList<IItemMapMutableObject> _items;
+        private readonly List<IItemMapMutableObject> _items;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ItemSchemeMapMutableCore" /> class.

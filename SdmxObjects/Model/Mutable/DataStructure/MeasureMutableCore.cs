@@ -37,7 +37,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
     [Serializable]
     public class MeasureMutableCore : ComponentMutableCore, IMeasureMutableObject
     {
-        private readonly IList<IStructureReference> _conceptRoles = new List<IStructureReference>();
+        private readonly List<IStructureReference> _conceptRoles = new List<IStructureReference>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MeasureListMutableCore" /> class.

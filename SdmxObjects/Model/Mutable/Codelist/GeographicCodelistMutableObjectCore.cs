@@ -133,7 +133,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         /// </returns>
         public override IGeoFeatureSetCodeMutableObject CreateItem(string id, string name)
         {
-            IGeoFeatureSetCodeMutableObject code = new GeoFeatureSetCodeMutableCore();
+            var code = new GeoFeatureSetCodeMutableCore();
             code.Id = id;
             code.AddName("en", name);
             AddItem(code);

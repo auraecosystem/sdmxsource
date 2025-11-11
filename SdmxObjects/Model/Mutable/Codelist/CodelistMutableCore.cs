@@ -139,7 +139,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         /// </returns>
         public override ICodeMutableObject CreateItem(string id, string name)
         {
-            ICodeMutableObject code = new CodeMutableCore();
+            var code = new CodeMutableCore();
             code.Id = id;
             code.AddName("en", name);
             AddItem(code);
