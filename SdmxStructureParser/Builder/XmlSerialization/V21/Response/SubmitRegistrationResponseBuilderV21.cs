@@ -62,14 +62,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Respo
             }
 
             // TODO REFACTOR - THIS IS VERY SIMILAR TO SUBMIT SUBSCRIPTION RESPONSE
-            IList<ISubmitRegistrationResponse> returnList = new List<ISubmitRegistrationResponse>();
+            var returnList = new List<ISubmitRegistrationResponse>();
 
             foreach (RegistrationStatusType registrationStatusType in
                 registryInterface.Content.SubmitRegistrationsResponse.RegistrationStatus)
             {
                 if (registrationStatusType.StatusMessage != null && registrationStatusType.StatusMessage.status != null)
                 {
-                    IList<string> messages = new List<string>();
+                    var messages = new List<string>();
                     if (registrationStatusType.StatusMessage.MessageText != null)
                     {
                         // TODO Message Codes and Multilingual

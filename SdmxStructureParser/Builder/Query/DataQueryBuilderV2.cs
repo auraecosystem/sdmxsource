@@ -66,7 +66,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 throw new ArgumentNullException("queryType");
             }
 
-            IList<IDataQuery> returnList = new List<IDataQuery>();
+            var returnList = new List<IDataQuery>();
 
             foreach (DataWhereType dataWhere in queryType.DataWhere)
             {

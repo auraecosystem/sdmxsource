@@ -139,9 +139,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         ///     The base header type.
         /// </param>
         /// <returns>
-        ///     The <see cref="IHeader" />.
+        ///     The <see cref="HeaderImpl" />.
         /// </returns>
-        private static IHeader ProcessHeader(BaseHeaderType baseHeaderType)
+        private static HeaderImpl ProcessHeader(BaseHeaderType baseHeaderType)
         {
             return new HeaderImpl(baseHeaderType);
         }

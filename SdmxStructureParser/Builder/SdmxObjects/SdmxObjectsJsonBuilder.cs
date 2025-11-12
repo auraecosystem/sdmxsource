@@ -151,7 +151,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <returns>
         /// the container of all beans built
         /// </returns>
-        private ISdmxObjects Build(JObject structures, IHeader header, DatasetAction action)
+        private SdmxObjectsImpl Build(JObject structures, IHeader header, DatasetAction action)
         {
             var beans = new SdmxObjectsImpl(header, action);
             JArray ressources = (JArray)structures["resources"];
@@ -216,18 +216,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// JArray of Annotations
         /// </param>
         /// <returns>
-        /// The <see cref="IList{IAnnotationMutableObject}"/>.
+        /// The <see cref="List{IAnnotationMutableObject}"/>.
         /// </returns>
-        private IList<IAnnotationMutableObject> GetAnnotations(JArray jaAnnotations)
+        private List<IAnnotationMutableObject> GetAnnotations(JArray jaAnnotations)
         {
             if (jaAnnotations != null)
             {
-                IList<IAnnotationMutableObject> annotationList = new List<IAnnotationMutableObject>();
+                var annotationList = new List<IAnnotationMutableObject>();
 
                 foreach (JToken annotation in jaAnnotations)
                 {
                     JObject joAnnotation = (JObject)annotation;
-                    IAnnotationMutableObject mutable = new AnnotationMutableCore();
+                    var mutable = new AnnotationMutableCore();
 
                     mutable.Title = joAnnotation.Value<string>("title");
 
@@ -278,7 +278,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 foreach (JObject item in (JArray)agencyScheme["items"])
                 {
                     NameableObject nameable = new NameableObject(item);
-                    IAgencyMutableObject agency = new AgencyMutableCore();
+                    var agency = new AgencyMutableCore();
                     agency.Id = nameable.id;
                     agency.AddName(_locale, nameable.name);
                     agency.AddDescription(_locale, nameable.description);
@@ -472,15 +472,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// The base header type.
         /// </param>
         /// <returns>
-        /// The <see cref="IHeader"/>.
+        /// The <see cref="HeaderImpl"/>.
         /// </returns>
-        private IHeader ProcessHeader(JToken baseHeaderType)
+        private HeaderImpl ProcessHeader(JToken baseHeaderType)
         {
             string id = null;
             DateTime? prepared = null;
             DateTime? reportingBegin = null;
             DateTime? reportingEnd = null;
-            IList<IParty> receiver = null;
+            List<IParty> receiver = null;
             IParty sender = null;
             bool isTest = false;
 
@@ -568,7 +568,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <param name="item">
         /// Json Object data
         /// </param>
-        private void ProcessItemMutableCore(ItemMutableCore itemMutableCore, JObject item)
+        private void ProcessItemMutableCore(CategoryMutableCore itemMutableCore, JObject item)
         {
             NameableObject nameableObject = new NameableObject(item);
             if (item["annotations"] != null)

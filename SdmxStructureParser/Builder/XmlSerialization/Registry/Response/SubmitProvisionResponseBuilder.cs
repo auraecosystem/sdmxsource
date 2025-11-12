@@ -113,7 +113,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
                 case SdmxSchemaEnumType.VersionTwo:
                     return _submitProvisionResponseBuilderV2.BuildResponse(response);
                 case SdmxSchemaEnumType.VersionTwoPointOne:
-                    ISdmxObjects beans = new SdmxObjectsImpl();
+                    var beans = new SdmxObjectsImpl();
                     beans.AddIdentifiables(response);
                     return _v21Builder.BuildSuccessResponse(beans);
                 default:

@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
         /// <returns>The Mutable objects container usually filled with <code>T</code> type of artefacts</returns>
         protected IMutableObjects ParseMaintainable(XmlReader reader, string rootTag, Func<T> artefactBuilder, Dictionary<string, XmlParsingConsumer<T>> consumerMap)
         {
-            IMutableObjects mutableObjects = new MutableObjectsImpl();
+            var mutableObjects = new MutableObjectsImpl();
             ParseNext<IMutableObject>(reader, null, (b, r) => {
                 if (r.LocalName.Equals(rootTag))
                 {

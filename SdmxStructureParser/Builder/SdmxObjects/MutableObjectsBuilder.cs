@@ -52,7 +52,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 throw new ArgumentNullException("buildFrom");
             }
 
-            IMutableObjects mutableBeans = new MutableObjectsImpl();
+            var mutableBeans = new MutableObjectsImpl();
 
             /* foreach */
             foreach (IMaintainableObject currentMaintainable in buildFrom.GetAllMaintainables())

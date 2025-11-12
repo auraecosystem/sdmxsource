@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         /// <summary>
         ///     The annotation builder
         /// </summary>
-        private static readonly IAnnotationBuilder<IMaintainableRefObject> _annotationBuilder =
+        private static readonly CodedTimeDimensionAnnotationBuilder<AnnotationMutableCore> _annotationBuilder =
             new CodedTimeDimensionAnnotationBuilder<AnnotationMutableCore>();
 
         /// <summary>

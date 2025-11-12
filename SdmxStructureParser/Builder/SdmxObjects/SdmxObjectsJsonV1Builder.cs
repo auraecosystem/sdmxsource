@@ -139,7 +139,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <returns>
         /// the container of all beans built
         /// </returns>
-        private ISdmxObjects Build(JObject structures, IHeader header, DatasetAction action)
+        private SdmxObjectsImpl Build(JObject structures, IHeader header, DatasetAction action)
         {
             var beans = new SdmxObjectsImpl(header, action);
             JObject data = (JObject)structures["data"];

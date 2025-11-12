@@ -61,7 +61,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Respo
             }
 
             // TODO REFACTOR - THIS IS VERY SIMILAR TO SUBMIT SUBSCRIPTION RESPONSE
-            IList<ISubmitStructureResponse> returnList = new List<ISubmitStructureResponse>();
+            var returnList = new List<ISubmitStructureResponse>();
 
             /* foreach */
             foreach (
@@ -71,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Respo
                     RefUtil.CreateReference(resultType.SubmittedStructure.MaintainableObject);
                 if (resultType.StatusMessage != null && resultType.StatusMessage.status != null)
                 {
-                    IList<string> messages = new List<string>();
+                    var messages = new List<string>();
                     if (resultType.StatusMessage.MessageText != null)
                     {
                         // TODO Message Codes and Multilingual

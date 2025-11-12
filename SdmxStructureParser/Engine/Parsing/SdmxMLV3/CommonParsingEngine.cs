@@ -191,7 +191,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
 
         protected IRepresentationMutableObject ParseRepresentation(XmlReader reader, string endTag)
         {
-            IRepresentationMutableObject representation = new RepresentationMutableCore();
+            var representation = new RepresentationMutableCore();
             string unboundedLiteral = UnboundedOccurenceObjectCore.Instance.ToString();
 
             IOccurenceObject maxOccurs = ParseAttributeValue(reader, "maxOccurs",

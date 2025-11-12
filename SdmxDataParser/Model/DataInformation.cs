@@ -66,8 +66,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Model
             }
 
             dre.Reset();
-            ISet<string> keySet = new HashSet<string>();
-            ISet<string> groupSet = new HashSet<string>();
+            var keySet = new HashSet<string>();
+            var groupSet = new HashSet<string>();
 
             while (dre.MoveNextKeyable())
             {

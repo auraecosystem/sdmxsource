@@ -71,9 +71,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
             return consumerMap;
         }
 
-        private IDimensionMutableObject ParseDimension(XmlReader reader, string endTag)
+        private DimensionMutableCore ParseDimension(XmlReader reader, string endTag)
         {
-            IDimensionMutableObject component = new DimensionMutableCore();
+            var component = new DimensionMutableCore();
             component.TimeDimension = endTag.Equals("TimeDimension");
             Dictionary<string, XmlParsingConsumer<IDimensionMutableObject>> consumerMap = 
                 new Dictionary<string, XmlParsingConsumer<IDimensionMutableObject>>();
@@ -81,9 +81,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
             return component;
         }
 
-        private IAttributeMutableObject ParseAttribute(XmlReader reader)
+        private AttributeMutableCore ParseAttribute(XmlReader reader)
         {
-            IAttributeMutableObject component = new AttributeMutableCore();
+            var component = new AttributeMutableCore();
             ParseUsage(reader, component);
             Dictionary<string, XmlParsingConsumer<IAttributeMutableObject>> consumerMap = 
                 new Dictionary<string, XmlParsingConsumer<IAttributeMutableObject>>();

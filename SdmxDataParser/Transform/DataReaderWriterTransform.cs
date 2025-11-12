@@ -670,9 +670,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
         /// The series attribute concepts.
         /// </param>
         /// <returns>
-        /// The <see cref="IKeyable"/>.
+        /// The <see cref="KeyableImpl"/>.
         /// </returns>
-        private IKeyable CreateNewKey(IKeyable keyable, string ignoreConcept, string includeNewConcept, string newConceptValue, bool movingToTimeSeries, List<string> seriesAttributeConcepts)
+        private KeyableImpl CreateNewKey(IKeyable keyable, string ignoreConcept, string includeNewConcept, string newConceptValue, bool movingToTimeSeries, List<string> seriesAttributeConcepts)
         {
             var newKeyList = keyable.Key;
             IKeyValue removeKv = keyable.Key.FirstOrDefault(kv => kv.Concept.Equals(ignoreConcept));
