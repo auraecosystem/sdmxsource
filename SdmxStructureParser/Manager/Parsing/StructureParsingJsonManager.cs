@@ -50,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// <summary>
         ///     The structure parser factory
         /// </summary>
-        private readonly IList<IStructureParserFactory> _structureParserFactories;
+        private readonly List<IStructureParserFactory> _structureParserFactories;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="StructureParsingJsonManager" /> class.

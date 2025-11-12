@@ -50,66 +50,66 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
         /// <summary>
         /// The categorisation cross reference updater engine
         /// </summary>
-        private readonly ICategorisationCrossReferenceUpdaterEngine categorisationCrossReferenceUpdaterEngine =
+        private readonly CategorisationCrossReferenceUpdaterEngine categorisationCrossReferenceUpdaterEngine =
             new CategorisationCrossReferenceUpdaterEngine();
 
         /// <summary>
         /// The concept scheme cross reference updater engine
         /// </summary>
-        private readonly IConceptSchemeCrossReferenceUpdaterEngine conceptSchemeCrossReferenceUpdaterEngine =
+        private readonly ConceptSchemeCrossReferenceUpdaterEngine conceptSchemeCrossReferenceUpdaterEngine =
             new ConceptSchemeCrossReferenceUpdaterEngine();
 
         /// <summary>
         /// The dataflow cross reference updater engine
         /// </summary>
-        private readonly IDataflowCrossReferenceUpdaterEngine dataflowCrossReferenceUpdaterEngine =
+        private readonly DataflowCrossReferenceUpdaterEngine dataflowCrossReferenceUpdaterEngine =
             new DataflowCrossReferenceUpdaterEngine();
 
         /// <summary>
         /// The data structure cross reference updater engine
         /// </summary>
-        private readonly IDataStructureCrossReferenceUpdaterEngine dataStructureCrossReferenceUpdaterEngine =
+        private readonly DataStructureCrossReferenceUpdaterEngine dataStructureCrossReferenceUpdaterEngine =
             new DataStructureCrossReferenceUpdaterEngine();
 
         /// <summary>
         /// The hierarchic codelist cross reference updater engine
         /// </summary>
-        private readonly IHierarchicCodelistCrossReferenceUpdaterEngine hierarchicCodelistCrossReferenceUpdaterEngine =
+        private readonly HierarchicCodelistCrossReferenceUpdaterEngine hierarchicCodelistCrossReferenceUpdaterEngine =
             new HierarchicCodelistCrossReferenceUpdaterEngine();
 
         /// <summary>
         /// The metadataflow cross reference updater engine
         /// </summary>
-        private readonly IMetadataflowCrossReferenceUpdaterEngine metadataflowCrossReferenceUpdaterEngine =
+        private readonly MetadataflowCrossReferenceUpdaterEngine metadataflowCrossReferenceUpdaterEngine =
             new MetadataflowCrossReferenceUpdaterEngine();
 
         /// <summary>
         /// The metadata structure cross reference updater engine
         /// </summary>
-        private readonly IMetadataStructureCrossReferenceUpdaterEngine metadataStructureCrossReferenceUpdaterEngine =
+        private readonly MetadataStructureCrossReferenceUpdaterEngine metadataStructureCrossReferenceUpdaterEngine =
             new MetadataStructureCrossReferenceUpdaterEngine();
 
         /// <summary>
         /// The process cross reference updater
         /// </summary>
-        private readonly IProcessCrossReferenceUpdater processCrossReferenceUpdater = new ProcessCrossReferenceUpdater();
+        private readonly ProcessCrossReferenceUpdater processCrossReferenceUpdater = new ProcessCrossReferenceUpdater();
 
         /// <summary>
         /// The provision cross reference updater engine
         /// </summary>
-        private readonly IProvisionCrossReferenceUpdaterEngine provisionCrossReferenceUpdaterEngine =
+        private readonly ProvisionCrossReferenceUpdaterEngine provisionCrossReferenceUpdaterEngine =
             new ProvisionCrossReferenceUpdaterEngine();
 
         /// <summary>
         /// The reporting taxonomy bean cross reference updater engine
         /// </summary>
-        private readonly IReportingTaxonomyBeanCrossReferenceUpdaterEngine
+        private readonly ReportingTaxonomyBeanCrossReferenceUpdaterEngine
             reportingTaxonomyBeanCrossReferenceUpdaterEngine = new ReportingTaxonomyBeanCrossReferenceUpdaterEngine();
 
         /// <summary>
         /// The structure set cross reference updater engine
         /// </summary>
-        private readonly IStructureSetCrossReferenceUpdaterEngine structureSetCrossReferenceUpdaterEngine =
+        private readonly StructureSetCrossReferenceUpdaterEngine structureSetCrossReferenceUpdaterEngine =
             new StructureSetCrossReferenceUpdaterEngine();
 
         /// <summary>
@@ -128,7 +128,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
             int resolutionDepth, 
             IIdentifiableRetrievalManager retrievalManager)
         {
-            ICrossReferenceResolverEngine crossReferenceResolver = new CrossReferenceResolverEngineCore();
+            var crossReferenceResolver = new CrossReferenceResolverEngineCore();
             return crossReferenceResolver.ResolveReferences(
                 structures, 
                 resolveAgencies, 

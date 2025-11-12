@@ -75,7 +75,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
 
         public ISet<IContentConstraintObject> ProcessSDMX(IStaxReader reader)
         {
-            ISet<IContentConstraintObject> returnSet = new HashSet<IContentConstraintObject>();
+            var returnSet = new HashSet<IContentConstraintObject>();
             string containerElement = reader.ElementName;
             while (reader.MoveNextNode())
             {
@@ -148,9 +148,9 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
             return constraint.ImmutableInstance; 
         }
 
-        private IReleaseCalendarMutableObject ProcessReleaseCalendar(IStaxReader reader)
+        private ReleaseCalendarMutableCore ProcessReleaseCalendar(IStaxReader reader)
         {
-            IReleaseCalendarMutableObject returnBean = new ReleaseCalendarMutableCore();
+            var returnBean = new ReleaseCalendarMutableCore();
 
             while (reader.MoveNextNode())
             {
@@ -260,9 +260,9 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
             }
         }
 
-        private IKeyValuesMutable ProcessCubeRegionKeyValues(IStaxReader reader)
+        private KeyValuesMutableImpl ProcessCubeRegionKeyValues(IStaxReader reader)
         {
-            IKeyValuesMutable returnBean = new KeyValuesMutableImpl();
+            var returnBean = new KeyValuesMutableImpl();
             returnBean.Id = StaxStructureUtil.GetAttribute(reader.GetAttributes(), "id", true);
             returnBean.IsRemovePrefix = StaxStructureUtil.GetAttributeAsBoolean(reader.GetAttributes(), "removePrefix", false, false);
             string exitElement = reader.ElementName;
@@ -315,9 +315,9 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
             return returnBean;
         }
        
-        private ITimeRangeMutableObject ProcessTimeRange(IStaxReader reader)
+        private TimeRangeMutableCore ProcessTimeRange(IStaxReader reader)
         {
-            ITimeRangeMutableObject returnBean = new TimeRangeMutableCore();
+            var returnBean = new TimeRangeMutableCore();
 
             string exitElement = reader.ElementName;
             while (reader.MoveNextNode())

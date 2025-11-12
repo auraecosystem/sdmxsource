@@ -169,7 +169,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             {
                 var dsd = JsonConvert.DeserializeObject<DataStructureDTO>(item.ToString());
 
-                IDataStructureMutableObject dataStructureMutableCore = new DataStructureMutableCore();
+                var dataStructureMutableCore = new DataStructureMutableCore();
                 foreach (var name in dsd.Names)
                 {
                     dataStructureMutableCore.AddName(name.Key, name.Value);
@@ -202,7 +202,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     {
                         foreach (var itemAttr in dsd.DataStructureComponents.AttributeList.Attributes)
                         {
-                            IAttributeMutableObject attr = new AttributeMutableCore();
+                            var attr = new AttributeMutableCore();
                             attr.Id = itemAttr.Id;
                             attr.AssignmentStatus = itemAttr.AssignmentStatus;
                             attr.ConceptRef = SetConceptRef(itemAttr.ConceptIdentity);
@@ -251,7 +251,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                         {
                             foreach (var itemDim in dsd.DataStructureComponents.DimensionList.Dimensions)
                             {
-                                IDimensionMutableObject dim = new DimensionMutableCore();
+                                var dim = new DimensionMutableCore();
                                 dim.Id = itemDim.Id;
                                 if (itemDim.ConceptRoles != null)
                                 {
@@ -280,7 +280,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                         {
                             foreach (var itemDim in dsd.DataStructureComponents.DimensionList.MeasureDimensions)
                             {
-                                IDimensionMutableObject dim = new DimensionMutableCore();
+                                var dim = new DimensionMutableCore();
                                 dim.Id = itemDim.Id;
                                 if (itemDim.ConceptRoles != null)
                                 {
@@ -306,7 +306,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                         {
                             foreach (var itemDim in dsd.DataStructureComponents.DimensionList.TimeDimensions)
                             {
-                                IDimensionMutableObject dim = new DimensionMutableCore();
+                                var dim = new DimensionMutableCore();
                                 dim.Id = itemDim.Id;
                                 if (itemDim.ConceptRoles != null)
                                 {
@@ -348,7 +348,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     {
                         foreach (var itemGrp in dsd.DataStructureComponents.Groups)
                         {
-                            IGroupMutableObject group = new GroupMutableCore();
+                            var group = new GroupMutableCore();
                             group.Id = itemGrp.Id;
                             foreach (var itemGrpDim in itemGrp.GroupDimensions)
                             {
@@ -405,7 +405,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             }
         }
 
-        private IStructureReference SetConceptRole(string urn)
+        private StructureReferenceImpl SetConceptRole(string urn)
         {
             // item role should be a URN
             return new StructureReferenceImpl(urn);
@@ -493,7 +493,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         {
             if (data["annotations"] != null && annotableMutableObject != null)
             {
-                IAnnotationMutableObject mutable;
+                AnnotationMutableCore mutable;
                 JObject joAnnotation;
 
                 foreach (JToken annotation in (JArray)data["annotations"])
@@ -990,15 +990,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// The base header type.
         /// </param>
         /// <returns>
-        /// The <see cref="IHeader"/>.
+        /// The <see cref="HeaderImpl"/>.
         /// </returns>
-        private IHeader ProcessHeader(JToken baseHeaderType)
+        private HeaderImpl ProcessHeader(JToken baseHeaderType)
         {
             string id = null;
             DateTime? prepared = null;
             DateTime? reportingBegin = null;
             DateTime? reportingEnd = null;
-            IList<IParty> receiver = null;
+            List<IParty> receiver = null;
             IParty sender = null;
             bool isTest = false;
 

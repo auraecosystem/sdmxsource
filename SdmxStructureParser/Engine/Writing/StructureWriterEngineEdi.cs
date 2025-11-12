@@ -77,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// </param>
         public void WriteStructure(IMaintainableObject bean)
         {
-            ISdmxObjects beans = new SdmxObjectsImpl();
+            var beans = new SdmxObjectsImpl();
             beans.AddIdentifiable(bean);
             WriteStructures(beans);
         }

@@ -46,7 +46,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <summary>
         ///     The current category scheme
         /// </summary>
-        private ICategorySchemeMutableObject _currentCategoryScheme;
+        private CategorySchemeMutableCore _currentCategoryScheme;
 
         /// <summary>
         ///     The current reference info.
@@ -154,9 +154,9 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         ///     The dictionary contains the attributes of the element
         /// </param>
         /// <returns>
-        ///     The created ICategoryMutableObject
+        ///     The created CategoryMutableCore
         /// </returns>
-        private static ICategoryMutableObject HandleCategory(IDictionary<string, string> attributes)
+        private static CategoryMutableCore HandleCategory(IDictionary<string, string> attributes)
         {
             var category = new CategoryMutableCore();
             ParseAttributes(category, attributes);

@@ -282,7 +282,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
             // validation should catch any errors
             return ParseAttributeValue(reader, attributeName, v => ObjectUtil.ValidString(v), v => new SdmxDateCore(v));
         }
-        private static ISdmxDate ParseStandardTimePeriodTypeAttributeValue(string value)
+        private static SdmxDateCore ParseStandardTimePeriodTypeAttributeValue(string value)
         {
             // validation should catch any errors
             return ParseAttributeValue(v => ObjectUtil.ValidString(v), v => new SdmxDateCore(v), value);
@@ -319,7 +319,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
         {
             if (reader.LocalName.Equals("SentinelValue"))
             {
-                ISentinelValueMutableObject sentinel = new SentinelValueMutableCore();
+                var sentinel = new SentinelValueMutableCore();
                 mutableObj.SentinelValues.Add(sentinel);
                 ParseStringAttributeValue(reader, "value").IfNotNull(v => sentinel.Value = v);
                 Dictionary<string, XmlParsingConsumer<ISentinelValueMutableObject>> consumerMap = new Dictionary<string, XmlParsingConsumer<ISentinelValueMutableObject>>();

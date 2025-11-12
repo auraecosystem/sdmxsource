@@ -54,7 +54,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <summary>
         ///     The_current codelist ref.
         /// </summary>
-        private ICodelistRefMutableObject _currentCodelistRef;
+        private CodelistRefMutableCore _currentCodelistRef;
 
         /// <summary>
         ///     The current hierarchy.

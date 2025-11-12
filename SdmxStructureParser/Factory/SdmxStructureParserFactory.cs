@@ -331,7 +331,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
             SdmxSchemaEnumType schemaVersion)
         {
             ArtifactType artifactType = registryMessage.ArtifactType;
-            ISdmxObjects returnBeans = new SdmxObjectsImpl();
+            var returnBeans = new SdmxObjectsImpl();
             switch (artifactType)
             {
                 case ArtifactType.Provision:

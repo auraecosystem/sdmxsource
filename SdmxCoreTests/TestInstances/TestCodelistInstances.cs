@@ -46,11 +46,11 @@ namespace SdmxCoreTests.TestInstances
             ICodelistObject clEx = TestCodelistUtil.GenerateCodelist("SDMX", "CL_GENDER", "1.0.2", "ES", "FR");
 
             ICodelistMutableObject mutable = clEx.MutableInstance;
-            ICodelistInheritanceRuleMutableObject rule = new CodelistInheritanceRuleMutableCore();
+            var rule = new CodelistInheritanceRuleMutableCore();
             rule.CodelistRef = cl.AsReference;
             rule.Prefix = "EX_";
 
-            ICodeSelectionMutableObject selection = new CodeSelectionMutableCore();
+            var selection = new CodeSelectionMutableCore();
             selection.IsInclusive = !exclusiveRules;
             selection.MemberValues.AddAll(new string[] { "%US", "%EU", "UK", "FR" }.Select(s =>
             {

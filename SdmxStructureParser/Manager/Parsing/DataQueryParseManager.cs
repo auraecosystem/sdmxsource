@@ -192,7 +192,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
             LoggingUtil.Debug(_log, "Schema Version Determined to be : " + schemaVersion);
             XMLParser.ValidateXml(dataQueryLocation, schemaVersion);
             _log.Debug("XML VALID");
-            using (ISdmxXmlStream xmlStream = new SdmxXmlStream(dataQueryLocation))
+            using (var xmlStream = new SdmxXmlStream(dataQueryLocation))
             {
                 LoggingUtil.Debug(_log, "Schema Version Determined to be : " + xmlStream.SdmxVersion);
                 return BuildDataQuery(xmlStream, beanRetrievalManager);

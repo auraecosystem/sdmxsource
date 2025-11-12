@@ -95,22 +95,22 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <summary>
         ///     The _group concepts.
         /// </summary>
-        private IDictionary<string, List<string>> _groupConcepts = new Dictionary<string, List<string>>(StringComparer.Ordinal);
+        private Dictionary<string, List<string>> _groupConcepts = new Dictionary<string, List<string>>(StringComparer.Ordinal);
 
         /// <summary>
         ///     The _groups
         /// </summary>
-        private IList<string> _groups = new List<string>();
+        private List<string> _groups = new List<string>();
 
         /// <summary>
         ///     The _key values.
         /// </summary>
-        private IDictionary<string, string> _keyValues = new Dictionary<string, string>(StringComparer.Ordinal);
+        private Dictionary<string, string> _keyValues = new Dictionary<string, string>(StringComparer.Ordinal);
 
         /// <summary>
         ///     The _observation attributes.
         /// </summary>
-        private ISet<string> _observationAttributes = new HashSet<string>(StringComparer.Ordinal);
+        private HashSet<string> _observationAttributes = new HashSet<string>(StringComparer.Ordinal);
 
         //// OBS INFO
 
@@ -137,7 +137,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <summary>
         ///     The _series attributes.
         /// </summary>
-        private ISet<string> _seriesAttributes = new HashSet<string>(StringComparer.Ordinal);
+        private HashSet<string> _seriesAttributes = new HashSet<string>(StringComparer.Ordinal);
 
         /// <summary>
         ///     The _time concept.
@@ -487,7 +487,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             _attributeValues.Clear();
             TimeFormat timeFormat = null;
             string timeValue = null;
-            ISet<string> unknownConcepts = new HashSet<string>(StringComparer.Ordinal);
+            var unknownConcepts = new HashSet<string>(StringComparer.Ordinal);
             for (int i = 0; i < Parser.AttributeCount; i++)
             {
                 Parser.MoveToAttribute(i);
@@ -720,7 +720,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <param name="groups">
         ///     The groups.
         /// </param>
-        private static void PopulateGroupContents(IGroup groupObject, ICollection<string> groups)
+        private static void PopulateGroupContents(IGroup groupObject, List<string> groups)
         {
             foreach (var dimensionId in groupObject.DimensionRefs)
             {
@@ -734,7 +734,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <param name="unknownConcepts">The unknown concepts.</param>
         /// <param name="key">The key.</param>
         /// <exception cref="SdmxSemmanticException">Unknown Concepts found</exception>
-        private static void ValidateConcepts(ICollection<string> unknownConcepts, List<IKeyValue> key)
+        private static void ValidateConcepts(HashSet<string> unknownConcepts, List<IKeyValue> key)
         {
             if (unknownConcepts.Count > 0)
             {
@@ -753,7 +753,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <param name="attributes">The attributes.</param>
         /// <param name="timeValue">The time value.</param>
         /// <param name="unknownConcepts"></param>
-        private void BuildCurrentKeyObsFromSeries(TimeFormat timeFormat, IList<IKeyValue> key, IList<IKeyValue> attributes, string timeValue, ISet<string> unknownConcepts)
+        private void BuildCurrentKeyObsFromSeries(TimeFormat timeFormat, IList<IKeyValue> key, IList<IKeyValue> attributes, string timeValue, HashSet<string> unknownConcepts)
         {
             // Clear values
             _keyValues.Clear();
@@ -908,7 +908,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         ///     Unknown attribute ' + attribute + ' reported in the data.  This attribute is
         ///     not defined by the data structure definition
         /// </exception>
-        private void ProcessAttributes(ICollection<string> attributeConcepts, ICollection<IKeyValue> attributes)
+        private void ProcessAttributes(ICollection<string> attributeConcepts, List<IKeyValue> attributes)
         {
             foreach (var attributeConcept in attributeConcepts)
             {
@@ -1090,7 +1090,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             }
         }
 
-        private void TryReadingComplexGroupInformation(IList<IKeyValue> attributes)
+        private void TryReadingComplexGroupInformation(List<IKeyValue> attributes)
         {
             while (RunAheadParser.Read())
             {

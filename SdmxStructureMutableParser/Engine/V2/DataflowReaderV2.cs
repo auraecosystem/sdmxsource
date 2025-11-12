@@ -54,7 +54,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <summary>
         ///     The current dataflow
         /// </summary>
-        private IDataflowMutableObject _currentDataflow;
+        private DataflowMutableCore _currentDataflow;
 
         /// <summary>
         ///     The current reference info.
@@ -105,7 +105,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 Debug.Assert(_currentDataflow != null, "_currentDataflow is null.", "local name: {0}", localname);
                 if (_currentReferenceInfo != null && _currentDataflow != null)
                 {
-                    ICategorisationMutableObject categorisation = new CategorisationMutableCore();
+                    var categorisation = new CategorisationMutableCore();
                     categorisation.StructureReference = CreateReference(_currentDataflow);
                     categorisation.CategoryReference =
                         _currentReferenceInfo.CreateReference(_currentCategoryIds.ToArray());

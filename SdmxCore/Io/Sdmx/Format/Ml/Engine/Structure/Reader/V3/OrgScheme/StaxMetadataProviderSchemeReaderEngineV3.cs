@@ -79,7 +79,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.OrgScheme
                 {
                     if (nodeName.Equals("MetadataProviderScheme"))
                     {
-                        IMetadataProviderSchemeMutable dpScheme = new MetadataProviderSchemeMutableCore();
+                        var dpScheme = new MetadataProviderSchemeMutableCore();
                         StaxItemSchemeUtilV3.ProcessObject(dpScheme, reader);
 
                         // Expected position is now Metadata Provider
@@ -109,7 +109,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.OrgScheme
             return returnSet;
         }
 
-        private void ProcessDataProvider(IMetadataProviderSchemeMutable beanToPopulate, IStaxReader reader)
+        private void ProcessDataProvider(MetadataProviderSchemeMutableCore beanToPopulate, IStaxReader reader)
         {
             IMetadataProviderMutable provider = new MetadataProviderMutableCore();
             beanToPopulate.AddItem(provider);

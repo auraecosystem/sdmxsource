@@ -92,7 +92,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <returns>
         ///     The categorisation dictionary
         /// </returns>
-        private static IDictionaryOfLists<string, ICategorisationMutableObject> BuildCategorisationMap(
+        private static DictionaryOfLists<string, ICategorisationMutableObject> BuildCategorisationMap(
             IEnumerable<ICategorisationMutableObject> categorisations, 
             IMaintainableMutableObject itemScheme)
         {

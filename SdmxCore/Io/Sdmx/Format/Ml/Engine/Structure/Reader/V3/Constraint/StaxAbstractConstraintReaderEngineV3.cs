@@ -100,7 +100,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
                         isStillIncluded = bool.TryParse(asString, out bool result);
                     }
 
-                    IConstrainedDataKeyMutableObject key = ProcessConstraintKeyValues(reader);
+                    ConstrainedDataKeyMutableCore key = ProcessConstraintKeyValues(reader);
                     key.ValidFrom = validFrom;
                     key.ValidTo = validTo; 
                     if (isIncluded)
@@ -188,9 +188,9 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
             return key;
         }
 
-        private IDataSourceMutableObject ProcessQueryableDataSourceType(IStaxReader reader)
+        private DataSourceMutableCore ProcessQueryableDataSourceType(IStaxReader reader)
         {
-            IDataSourceMutableObject dataSourceMutableBean = new DataSourceMutableCore();
+            var dataSourceMutableBean = new DataSourceMutableCore();
 
             IDictionary<string, string> attributes = reader.GetAttributes(); ;
             dataSourceMutableBean.RESTDatasource = StaxStructureUtil.GetAttributeAsBoolean(attributes, "isRESTDatasource", false, false); 
@@ -225,7 +225,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
 
         protected IConstraintAttachmentMutableObject ProcessConstraintAttachment(IStaxReader reader)
         {
-            IConstraintAttachmentMutableObject constraintAttach = new ContentConstraintAttachmentMutableCore();
+            var constraintAttach = new ContentConstraintAttachmentMutableCore();
             while (reader.MoveNextNode())
             {
                 string elementName = reader.ElementName;

@@ -63,12 +63,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         /// <summary>
         /// The _categorised map
         /// </summary>
-        private readonly IDictionary<Tuple<Type, Type>, Func<IBuilderFactory, object>> _categorisedMap;
+        private readonly Dictionary<Tuple<Type, Type>, Func<IBuilderFactory, object>> _categorisedMap;
 
         /// <summary>
         /// The _map
         /// </summary>
-        private readonly IDictionary<Tuple<Type, Type>, Func<IBuilderFactory, object>> _map;
+        private readonly Dictionary<Tuple<Type, Type>, Func<IBuilderFactory, object>> _map;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="XmlBuilderFactoryV2"/> class.

@@ -56,7 +56,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <summary>
         /// The _attribute list.
         /// </summary>
-        private IList<IKeyValue> _attributeList;
+        private List<IKeyValue> _attributeList;
 
         /// <summary>
         /// The _current annotations.

@@ -153,7 +153,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <param name="header">The header.</param>
         /// <param name="action">The action.</param>
         /// <returns>the container of all beans built</returns>
-        private ISdmxObjects Build(StructuresType structures, IHeader header, DatasetAction action)
+        private SdmxObjectsImpl Build(StructuresType structures, IHeader header, DatasetAction action)
         {
             var beans = new SdmxObjectsImpl(header, action);
             ProcessOrganisationSchemes(structures.OrganisationSchemes, beans);

@@ -89,7 +89,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
             Stream stream = dataLocation.InputStream;
             XmlReader reader = XMLParser.CreateSdmxMlReader(stream, schemaVersion);
 
-            IList<IProvisionAgreementObject> returnList = new List<IProvisionAgreementObject>();
+            var returnList = new List<IProvisionAgreementObject>();
             switch (schemaVersion)
             {
                 case SdmxSchemaEnumType.VersionTwo:

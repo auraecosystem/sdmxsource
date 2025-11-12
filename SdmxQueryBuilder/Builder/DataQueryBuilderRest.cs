@@ -69,7 +69,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
 
             AppendDataflow(dataQuery, sb);
 
-            IDictionary<string, ISet<string>> selections = new Dictionary<string, ISet<string>>();
+            var selections = new Dictionary<string, ISet<string>>();
 
             DateTime? dateFrom = null;
             DateTime? dateTo = null;
@@ -115,7 +115,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
         /// <param name="keyFamily">The key family.</param>
         /// <param name="sb">The buffer to append to.</param>
         /// <param name="selections">The selections.</param>
-        private static void AppendDimensions(IDataStructureObject keyFamily, StringBuilder sb, IDictionary<string, ISet<string>> selections)
+        private static void AppendDimensions(IDataStructureObject keyFamily, StringBuilder sb, Dictionary<string, ISet<string>> selections)
         {
             string concatPeriod = string.Empty;
 

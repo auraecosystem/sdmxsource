@@ -107,12 +107,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             _log.Debug("Update Versions of Structures if existing structures found");
 
             // Store a map of old versions vs the new version
-            IDictionary<IStructureReference, IStructureReference> oldVsNew =
+            var oldVsNew =
                 new Dictionary<IStructureReference, IStructureReference>();
-            IDictionary<IMaintainableObject, IMaintainableObject> oldMaintVsNew =
+            var oldMaintVsNew =
                 new Dictionary<IMaintainableObject, IMaintainableObject>();
-            ISet<IMaintainableObject> updatedMaintainables = new HashSet<IMaintainableObject>();
-            ISet<IMaintainableObject> oldMaintainables = new HashSet<IMaintainableObject>();
+            var updatedMaintainables = new HashSet<IMaintainableObject>();
+            var oldMaintainables = new HashSet<IMaintainableObject>();
 
             foreach (IMaintainableObject currentMaint in sdmxObjects.GetAllMaintainables())
             {
@@ -312,7 +312,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             ICollection<IMaintainableObject> refereningStructures, 
             ISet<IMaintainableObject> alreadyReversionedMaintainables)
         {
-            ISet<IMaintainableObject> removeSet = new HashSet<IMaintainableObject>();
+            var removeSet = new HashSet<IMaintainableObject>();
             foreach (IMaintainableObject currentReference in refereningStructures)
             {
                 foreach (IMaintainableObject alreadyReversionedReference in alreadyReversionedMaintainables)
@@ -364,7 +364,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// <returns>
         /// The referenced structures.
         /// </returns>
-        private IEnumerable<IMaintainableObject> RecurseUpTree(
+        private List<IMaintainableObject> RecurseUpTree(
             IEnumerable<IMaintainableObject> getParentsFor, 
             ISet<IMaintainableObject> ignoreParents, 
             ISet<IMaintainableObject> filterSet)
