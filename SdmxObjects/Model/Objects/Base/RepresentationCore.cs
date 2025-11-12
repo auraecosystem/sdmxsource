@@ -127,7 +127,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 && _textFormat == null
                 && (_minOccurs != null || _maxOccurs != null) )
             {
-                ITextFormatMutableObject impliedTextFormat = new TextFormatMutableCore();
+                var impliedTextFormat = new TextFormatMutableCore();
                 impliedTextFormat.TextType = Api.Constants.TextType.GetFromEnum(TextEnumType.String);
                 _textFormat = new TextFormatObjectCore(impliedTextFormat, this);
             }

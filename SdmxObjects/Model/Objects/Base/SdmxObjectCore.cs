@@ -206,7 +206,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 }
 
                 var reflectCrossReference = new ReflectUtil<ICrossReference>();
-                IList<ICrossReference> returnList = reflectCrossReference.GetCompositeObjects(this, 
+                List<ICrossReference> returnList = reflectCrossReference.GetCompositeObjects(this, 
                     GetType().GetProperty("CrossReferences"),
                     GetType().GetProperty("AllCrossReferences")).ToList();
                 returnList.Remove(null);
@@ -699,7 +699,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ArgumentNullException("type");
             }
 
-            ISet<T> returnSet = new HashSet<T>();
+            var returnSet = new HashSet<T>();
             foreach (ISdmxObject currentComposite in Composites)
             {
                 if (type.IsInstanceOfType(currentComposite))

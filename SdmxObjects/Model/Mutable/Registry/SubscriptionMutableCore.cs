@@ -43,12 +43,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <summary>
         ///     The http post to.
         /// </summary>
-        private readonly IList<string> _httpPostTo;
+        private readonly List<string> _httpPostTo;
 
         /// <summary>
         ///     The mail to.
         /// </summary>
-        private readonly IList<string> _mailTo;
+        private readonly List<string> _mailTo;
 
         /// <summary>
         ///     The owner.
@@ -58,7 +58,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <summary>
         ///     The references.
         /// </summary>
-        private IList<IStructureReference> _references;
+        private List<IStructureReference> _references;
 
         /// <summary>
         ///     The subscription type.

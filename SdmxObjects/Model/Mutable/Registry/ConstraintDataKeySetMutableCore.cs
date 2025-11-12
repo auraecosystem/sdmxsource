@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <summary>
         ///     The constrained keys.
         /// </summary>
-        private IList<IConstrainedDataKeyMutableObject> _constrainedKeys;
+        private List<IConstrainedDataKeyMutableObject> _constrainedKeys;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ConstraintDataKeySetMutableCore" /> class.

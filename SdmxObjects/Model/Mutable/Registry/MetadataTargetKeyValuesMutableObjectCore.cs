@@ -40,13 +40,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <summary>
         ///     The dataset references
         /// </summary>
-        private readonly IList<IDataSetReferenceMutableObject> _datasetReferences =
+        private readonly List<IDataSetReferenceMutableObject> _datasetReferences =
             new List<IDataSetReferenceMutableObject>();
 
         /// <summary>
         ///     The object references
         /// </summary>
-        private readonly IList<IStructureReference> _objectReferences = new List<IStructureReference>();
+        private readonly List<IStructureReference> _objectReferences = new List<IStructureReference>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MetadataTargetKeyValuesMutableObjectCore" /> class.

@@ -45,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     The identifiable composites.
         /// </summary>
-        private ISet<IIdentifiableObject> _identifiableComposites;
+        private HashSet<IIdentifiableObject> _identifiableComposites;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="SdmxStructureCore" /> class.

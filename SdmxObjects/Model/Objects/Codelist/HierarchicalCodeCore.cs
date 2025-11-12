@@ -690,7 +690,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
             else
             {
-                IStructureReference localXsRef;
+                StructureReferenceImpl localXsRef;
                 if (codeRef.URN != null)
                 {
                     localXsRef = new StructureReferenceImpl(codeRef.URN);

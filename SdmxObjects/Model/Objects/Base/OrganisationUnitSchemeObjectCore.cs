@@ -274,7 +274,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         private void Validate()
         {
             // CHECK FOR DUPLICATION OF URN & ILLEGAL PARENTING
-            IDictionary<IOrganisationUnit, ISet<IOrganisationUnit>> parentChildMap =
+            var parentChildMap =
                 new Dictionary<IOrganisationUnit, ISet<IOrganisationUnit>>();
 
             /* foreach */

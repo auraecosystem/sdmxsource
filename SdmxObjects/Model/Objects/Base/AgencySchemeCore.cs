@@ -219,7 +219,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             mutable.Id = AgencyScheme.FixedId;
             mutable.Version = AgencyScheme.FixedVersion;
             mutable.AddName("en", "SDMX Agency Scheme");
-            IAgencyMutableObject agencyMutableCore = new AgencyMutableCore();
+            var agencyMutableCore = new AgencyMutableCore();
             agencyMutableCore.AddName("en", Api.Constants.InterfaceConstant.Agency.DefaultAgency);
             agencyMutableCore.Id = Api.Constants.InterfaceConstant.Agency.DefaultAgency;
             mutable.AddItem(agencyMutableCore);

@@ -139,7 +139,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
         public ISet<ISdmxPeriod> Split(ISdmxPeriod that)
         {
-            ISet<ISdmxPeriod> periods = new HashSet<ISdmxPeriod>();
+            var periods = new HashSet<ISdmxPeriod>();
             if (that == null)
             {
                 periods.Add(this);

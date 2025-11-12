@@ -44,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <summary>
         ///     The cascade list.
         /// </summary>
-        private IList<string> _cascadeList;
+        private List<string> _cascadeList;
 
         /// <summary>
         ///     The id.
@@ -66,8 +66,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// </summary>
         private bool _removePrefix;
 
-        private IDictionary<string, string> _validFromMap;
-        private IDictionary<string, string> _validToMap;
+        private Dictionary<string, string> _validFromMap;
+        private Dictionary<string, string> _validToMap;
 
 
         /// <summary>

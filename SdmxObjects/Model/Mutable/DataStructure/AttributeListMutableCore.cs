@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// <summary>
         ///     The attributes.
         /// </summary>
-        private readonly IList<IAttributeMutableObject> _attributes;
+        private readonly List<IAttributeMutableObject> _attributes;
 
         /// <summary>
         ///     The metadata attributes

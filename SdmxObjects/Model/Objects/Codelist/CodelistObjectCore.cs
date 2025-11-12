@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <summary>
         /// The _code set. Note this does not exist in Java but included in .NET for performance reasons.
         /// </summary>
-        private IDictionary<string, ICode> _codeSet;
+        private Dictionary<string, ICode> _codeSet;
 
         /// <summary>
         /// The codelist extensions field.
@@ -460,7 +460,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
-        private static ICode GetCode(IDictionary<string, ICode> codes, string id)
+        private static ICode GetCode(Dictionary<string, ICode> codes, string id)
         {
             // NOT in Java. Added for performance reasons in .NET do not replace blindly in the next sync
             ICode code;

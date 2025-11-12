@@ -70,7 +70,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     The items.
         /// </summary>
-        private readonly IList<TItem> _items = new List<TItem>();
+        private readonly List<TItem> _items = new List<TItem>();
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ItemSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
@@ -313,7 +313,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             ICollection<string> removeSet = null;
             if (isKeepSet)
             {
-                ISet<string> itemsInScheme = new HashSet<string>();
+                var itemsInScheme = new HashSet<string>();
                 foreach (TItem item in Items)
                 {
                     itemsInScheme.Add(item.Id);

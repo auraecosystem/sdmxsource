@@ -519,7 +519,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </returns>
         protected internal virtual IList<string> GetParentIds(bool includeDifferentTypes)
         {
-            IList<string> parentIds = new List<string>();
+            var parentIds = new List<string>();
             if (!StructureType.IsMaintainable)
             {
                 parentIds.Add(Id);
@@ -543,7 +543,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 }
             }
 
-            return parentIds.Reverse().ToList();
+            parentIds.Reverse();
+
+            return parentIds;
         }
 
         /// <summary>

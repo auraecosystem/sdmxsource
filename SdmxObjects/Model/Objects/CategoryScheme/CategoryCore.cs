@@ -44,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// <summary>
         ///     The _categories.
         /// </summary>
-        private readonly IList<ICategoryObject> _categories;
+        private readonly List<ICategoryObject> _categories;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CategoryCore" /> class.

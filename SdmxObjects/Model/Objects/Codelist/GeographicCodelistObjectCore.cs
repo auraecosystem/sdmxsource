@@ -49,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <summary>
         /// The _code set. Note this does not exist in Java but included in .NET for performance reasons.
         /// </summary>
-        private IDictionary<string, IGeoFeatureSetCode> _codeSet;
+        private Dictionary<string, IGeoFeatureSetCode> _codeSet;
 
         /// <summary>
         /// The codelist extensions field.
