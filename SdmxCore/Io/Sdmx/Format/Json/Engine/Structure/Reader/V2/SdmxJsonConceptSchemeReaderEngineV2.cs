@@ -65,7 +65,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             return "concepts";
         }
 
-        private IConceptMutableObject ReadConceptBean(JsonReader jReader)
+        private ConceptMutableCore ReadConceptBean(JsonReader jReader)
         {
             var aConcept = new ConceptMutableCore();
             while (jReader.MoveNext())

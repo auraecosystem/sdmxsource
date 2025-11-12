@@ -64,7 +64,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
        
         protected override IMaintainableObject Build(JsonReader jReader, ISdmxObjectRetrievalManager objectRetrievalManager)
         {
-            IMetadataProvisionAgreementMutable df = new MetadataProvisionAgreementMutableCore();
+            var df = new MetadataProvisionAgreementMutableCore();
             while (jReader.MoveNext())
             {
                 if (jReader.IsEndObject())

@@ -210,9 +210,9 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             jsonGenerator.WriteEndObject();
         }
 
-        private IList<ICubeRegion> GetAsList(IContentConstraintObject maint)
+        private List<ICubeRegion> GetAsList(IContentConstraintObject maint)
         {
-            IList<ICubeRegion> retList = new List<ICubeRegion>();
+            var retList = new List<ICubeRegion>();
             ICubeRegion includeCube = maint.IncludedCubeRegion;
             ICubeRegion excludeCube = maint.ExcludedCubeRegion;
             if (includeCube != null)

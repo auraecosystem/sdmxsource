@@ -126,7 +126,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist
             return maint.ImmutableInstance;
         }
 
-        private ICodelistInheritanceRuleMutableObject ProcessExtension(IStaxReader reader)
+        private CodelistInheritanceRuleMutableCore ProcessExtension(IStaxReader reader)
         {
             var exitNode = reader.ElementName;
             var rule = new CodelistInheritanceRuleMutableCore();
@@ -161,7 +161,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist
             return rule;
         }
 
-        private void ProcessExtension(IStaxReader reader, ICodelistInheritanceRuleMutableObject rule, bool isIncluded)
+        private void ProcessExtension(IStaxReader reader, CodelistInheritanceRuleMutableCore rule, bool isIncluded)
         {
             var exitNode = reader.ElementName;
             while (reader.MoveNextNode())
@@ -234,7 +234,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist
          
         }
 
-        private ICodeMutableObject ProcessCode(IStaxReader reader)
+        private CodeMutableCore ProcessCode(IStaxReader reader)
         {
             var code = new CodeMutableCore();
             StaxNameableUtilV3.ProcessObject(code, reader);
@@ -277,7 +277,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist
             return maint.ImmutableInstance;
         }
 
-        private IGeoGridCodeMutableObject ProcessGeoGridCode(IStaxReader reader)
+        private GeoGridCodeMutableCore ProcessGeoGridCode(IStaxReader reader)
         {
             var code = new GeoGridCodeMutableCore();
             StaxNameableUtilV3.ProcessObject(code, reader);
@@ -323,7 +323,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist
             return maint.ImmutableInstance;
         }
 
-        private IGeoFeatureSetCodeMutableObject ProcessGeographicCode(IStaxReader reader)
+        private GeoFeatureSetCodeMutableCore ProcessGeographicCode(IStaxReader reader)
         {
             var code = new GeoFeatureSetCodeMutableCore();
             var geoValue = reader.GetAttributeValue("value");

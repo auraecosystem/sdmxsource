@@ -85,7 +85,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util
             return returnList;
         }
 
-        private static ITextTypeWrapperMutableObject AddTextTypeWrapper(JsonReader jReader)
+        private static TextTypeWrapperMutableCore AddTextTypeWrapper(JsonReader jReader)
         {
             var ttw = new TextTypeWrapperMutableCore();
             string locale = jReader.GetCurrentFieldName();

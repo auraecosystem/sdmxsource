@@ -303,7 +303,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             // Checking that there is at least something in this Attachment
             if (_dataOrMetadataSetReference == null && !ObjectUtil.ValidCollection(_crossReference)
-                && !ObjectUtil.ValidCollection(_dataSources))
+                && !ObjectUtil.ValidCollection<IDataSource>(_dataSources))
             {
                 throw new SdmxSemmanticException("The ContentConstraint doesn't have a Constraint Attachment defined");
             }

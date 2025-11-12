@@ -44,8 +44,8 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
     {
         protected void ProcessDataKeySet(IStaxReader reader, IConstraintMutableObject constraint)
         {
-            IConstraintDataKeySetMutableObject includedKeys = new ConstraintDataKeySetMutableCore();
-            IConstraintDataKeySetMutableObject excludedKeys = new ConstraintDataKeySetMutableCore();
+            ConstraintDataKeySetMutableCore includedKeys = new ConstraintDataKeySetMutableCore();
+            ConstraintDataKeySetMutableCore excludedKeys = new ConstraintDataKeySetMutableCore();
             ProcessConstraintKey(reader, includedKeys, excludedKeys);
             if (ObjectUtil.ValidCollection(includedKeys.ConstrainedDataKeys))
             {
@@ -59,8 +59,8 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
 
         protected void ProcessMetadataKeySet(IStaxReader reader, IConstraintMutableObject constraint)
         {
-            IConstraintDataKeySetMutableObject includedKeys = new ConstraintDataKeySetMutableCore();
-            IConstraintDataKeySetMutableObject excludedKeys = new ConstraintDataKeySetMutableCore();
+            ConstraintDataKeySetMutableCore includedKeys = new ConstraintDataKeySetMutableCore();
+            ConstraintDataKeySetMutableCore excludedKeys = new ConstraintDataKeySetMutableCore();
             ProcessConstraintKey(reader, includedKeys, excludedKeys);
             if (ObjectUtil.ValidCollection(includedKeys.ConstrainedDataKeys))
             {
@@ -73,8 +73,8 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
         }
 
         private void ProcessConstraintKey(IStaxReader reader,
-                                    IConstraintDataKeySetMutableObject includedKeys,
-                                    IConstraintDataKeySetMutableObject excludedKeys)
+                                    ConstraintDataKeySetMutableCore includedKeys,
+                                    ConstraintDataKeySetMutableCore excludedKeys)
         {
 
             bool isIncluded = StaxStructureUtil.GetAttributeAsBoolean(reader.GetAttributes(), "isIncluded", true, true);
@@ -135,7 +135,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
 
         private IConstrainedDataKeyMutableObject ProcessConstraintKeyValues(IStaxReader reader)
         {
-            IConstrainedDataKeyMutableObject key = new ConstrainedDataKeyMutableCore();
+            var key = new ConstrainedDataKeyMutableCore();
 
             List<IConstrainedKeyValue> keyValues = new List<IConstrainedKeyValue>();
             List<IConstrainedKeyValue> componentValues = new List<IConstrainedKeyValue>();

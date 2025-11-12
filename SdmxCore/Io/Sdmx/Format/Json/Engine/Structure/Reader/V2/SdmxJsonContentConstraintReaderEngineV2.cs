@@ -70,7 +70,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
 
         protected override IMaintainableObject Build(JsonReader jReader, ISdmxObjectRetrievalManager objectRetrievalManager)
         {
-            IContentConstraintMutableObject ret = new ContentConstraintMutableCore();
+            var ret = new ContentConstraintMutableCore();
             while (jReader.MoveNext())
             {
                 if (jReader.IsEndObject())
@@ -104,8 +104,8 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
                         }
                         break;
                     case "releaseCalendar":
-                        IDictionary<string, string> relCalObj = jReader.ReadStringMap();
-                        IReleaseCalendarMutableObject relCalMut = new ReleaseCalendarMutableCore();
+                        Dictionary<string, string> relCalObj = jReader.ReadStringMap();
+                        var relCalMut = new ReleaseCalendarMutableCore();
                         string offset = relCalObj["offset"];
                         string periodicity = relCalObj["periodicity"];
                         string tolerance = relCalObj["tolerance"];
@@ -128,16 +128,16 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             return ret.ImmutableInstance;
         }
 
-        private IList<IKeyValuesMutable> ReadKeyValues(JsonReader jReader)
+        private List<IKeyValuesMutable> ReadKeyValues(JsonReader jReader)
         {
-            IList<IKeyValuesMutable> ret = new List<IKeyValuesMutable>();
+            var ret = new List<IKeyValuesMutable>();
             while (jReader.MoveNext())
             {
                 if (jReader.IsEndArray())
                 {
                     break;
                 }
-                IKeyValuesMutable kv = new KeyValuesMutableImpl();
+                var kv = new KeyValuesMutableImpl();
                 while (jReader.MoveNext())
                 {
                     if (jReader.IsEndObject())
@@ -280,9 +280,9 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
         }
 
         //NOTE SDMXSOURCE_SDMXCORE CHANGE added this method to properly handle time period values
-        private void ReadTimeRange(IKeyValuesMutable kv, JsonReader jReader)
+        private void ReadTimeRange(KeyValuesMutableImpl kv, JsonReader jReader)
         {
-            ITimeRangeMutableObject timeRangeBean = new TimeRangeMutableCore();
+            var timeRangeBean = new TimeRangeMutableCore();
             while (jReader.MoveNext())
             {
                 if (jReader.IsEndObject())
@@ -310,7 +310,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             kv.TimeRange = timeRangeBean;
         }
 
-        private void ReadDateValue(ITimeRangeMutableObject timeRangeBean, JsonReader jReader, bool isStart)
+        private void ReadDateValue(TimeRangeMutableCore timeRangeBean, JsonReader jReader, bool isStart)
         {
             string date = null;
             bool? isInclusive = null;

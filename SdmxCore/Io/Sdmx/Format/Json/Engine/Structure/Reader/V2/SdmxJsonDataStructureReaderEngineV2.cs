@@ -68,7 +68,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             return dsdBean.ImmutableInstance;
         }
 
-        private void BuildDataStructure(JsonReader jReader, IDataStructureMutableObject dsdBean)
+        private void BuildDataStructure(JsonReader jReader, DataStructureMutableCore dsdBean)
         {
             while (jReader.MoveNext())
             {
@@ -102,7 +102,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             }
         }
 
-        private IMeasureListMutableObject ReadMeasureList(JsonReader jReader)
+        private MeasureListMutableCore ReadMeasureList(JsonReader jReader)
         {
             var ret = new MeasureListMutableCore();
             while (jReader.MoveNext())
@@ -273,7 +273,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             return rtestList;
         }
 
-        private IAttributeListMutableObject GetAttributes(JsonReader jReader)
+        private AttributeListMutableCore GetAttributes(JsonReader jReader)
         {
             var attrList = new AttributeListMutableCore();
             while (jReader.MoveNext())
@@ -349,7 +349,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             return jReader.ReadStringArray().Select(item => new StructureReferenceImpl(item)).ToList<IStructureReference>();
         }
 
-        private void ReadAttributeRelationship(JsonReader jReader, IAttributeMutableObject atBean)
+        private void ReadAttributeRelationship(JsonReader jReader, AttributeMutableCore atBean)
         {
             while (jReader.MoveNext())
             {

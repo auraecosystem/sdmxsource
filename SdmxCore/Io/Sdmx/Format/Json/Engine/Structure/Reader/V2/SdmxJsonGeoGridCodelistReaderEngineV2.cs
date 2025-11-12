@@ -68,9 +68,9 @@ public class SdmxJsonGeoGridCodelistReaderEngineV2 : SdmxJsonItemSchemeReaderEng
         return returnList;
     }
 
-    private IGeoGridCodeMutableObject ReadGeoCode(JsonReader jReader)
+    private GeoGridCodeMutableCore ReadGeoCode(JsonReader jReader)
     {
-        IGeoGridCodeMutableObject aCode = new GeoGridCodeMutableCore();
+        var aCode = new GeoGridCodeMutableCore();
         while (jReader.MoveNext())
         {
             if (jReader.IsEndObject())

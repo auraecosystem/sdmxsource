@@ -66,7 +66,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist
      
         public ISet<IValueListObject> ProcessSDMX(IStaxReader reader)
         {
-            ISet<IValueListObject> returnSet = new HashSet<IValueListObject>();
+            var returnSet = new HashSet<IValueListObject>();
 
             string containerElement = reader.ElementName;
             while (reader.MoveNextNode())
@@ -97,7 +97,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist
 
         public ISdmxObjects ObtainObjectsFromSDMX(IStaxReader reader)
         {
-            ISdmxObjects objects = new SdmxObjectsImpl();
+            var objects = new SdmxObjectsImpl();
             objects.AddIdentifiables(ProcessSDMX(reader));
             return objects;
         }
@@ -131,7 +131,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist
             return (IValueListObject)maint.ImmutableInstance;
         }
 
-        private IValueItemMutableObject ProcessValueItem(IStaxReader reader)
+        private ValueItemMutableCore ProcessValueItem(IStaxReader reader)
         {
             var code = new ValueItemMutableCore();
             code.Id = reader.GetAttributeValue("id");

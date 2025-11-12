@@ -63,7 +63,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
    
         protected override IMaintainableObject Build(JsonReader jReader, ISdmxObjectRetrievalManager objectRetrievalManager)
         {
-            IStructureMapV3Mutable returnObject = new StructureMapV3MutableCore();
+            var returnObject = new StructureMapV3MutableCore();
 
             while (jReader.MoveNext())
             {

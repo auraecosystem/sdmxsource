@@ -52,9 +52,9 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             WriteKeySet(constraintList, jsonGenerator, maint);
         }
 
-        private IList<IConstraintDataKeySet> GetAsList(T maint)
+        private List<IConstraintDataKeySet> GetAsList(T maint)
         {
-            IList<IConstraintDataKeySet> retList = new List<IConstraintDataKeySet>();
+            var retList = new List<IConstraintDataKeySet>();
             IConstraintDataKeySet includedSeriesKeys = maint.IncludedSeriesKeys;
             IConstraintDataKeySet excludedSeriesKeys = maint.ExcludedSeriesKeys;
 
@@ -303,7 +303,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             jsonGenerator.WriteString(xsRef.TargetUrn.ToString());
         }
 
-        private static ISet<ICrossReference> FilterCrossRef(SdmxStructureEnumType strucType, ISet<ICrossReference> set)
+        private static HashSet<ICrossReference> FilterCrossRef(SdmxStructureEnumType strucType, ISet<ICrossReference> set)
         {
             return new HashSet<ICrossReference>(set.Where(xsRef => xsRef.TargetReference == strucType));
         }

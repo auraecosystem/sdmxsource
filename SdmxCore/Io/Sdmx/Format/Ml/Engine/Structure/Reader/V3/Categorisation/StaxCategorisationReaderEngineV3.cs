@@ -64,7 +64,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Categorisation
 
         public override ISet<ICategorisationObject> ProcessSDMX(IStaxReader reader)
         {
-            ISet<ICategorisationObject> returnSet = new HashSet<ICategorisationObject>();
+            var returnSet = new HashSet<ICategorisationObject>();
             string containerElement = reader.ElementName;
             while (reader.MoveNextNode())
             {
@@ -94,7 +94,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Categorisation
 
         private ICategorisationObject ProcessCategorisationObject(IStaxReader reader)
         {
-            ICategorisationMutableObject sdmxObject = new CategorisationMutableCore();
+            var sdmxObject = new CategorisationMutableCore();
             StaxMaintainableUtilV3.ProcessObject(sdmxObject, reader);
 
             while (reader.IsStartElement)

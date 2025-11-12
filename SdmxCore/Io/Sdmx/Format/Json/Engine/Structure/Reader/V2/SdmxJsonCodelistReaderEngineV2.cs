@@ -177,7 +177,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             }
         }
 
-        private ICodeMutableObject ReadCodeBean(JsonReader jReader)
+        private CodeMutableCore ReadCodeBean(JsonReader jReader)
         {
             var aCode = new CodeMutableCore();
             while (jReader.MoveNext())

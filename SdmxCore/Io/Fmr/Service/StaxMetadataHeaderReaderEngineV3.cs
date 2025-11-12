@@ -45,9 +45,9 @@ namespace Io.Fmr.Validation.Service
             DatasetAction datasetAction = null;
             string datasetId = null;
             string id = null;
-            IList<ITextTypeWrapper> name = new List<ITextTypeWrapper>();
-            IList<ITextTypeWrapper> source = new List<ITextTypeWrapper>();
-            IList<IParty> receiver = new List<IParty>();
+            var name = new List<ITextTypeWrapper>();
+            var source = new List<ITextTypeWrapper>();
+            var receiver = new List<IParty>();
             IParty sender = null;
             bool test = false;
             DateTime? prepared = default;

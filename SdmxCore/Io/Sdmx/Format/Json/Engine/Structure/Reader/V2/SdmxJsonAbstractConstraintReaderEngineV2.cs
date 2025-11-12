@@ -79,9 +79,9 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             return false;
         }
 
-        private IConstraintAttachmentMutableObject ReadAttachments(JsonReader jReader)
+        private ContentConstraintAttachmentMutableCore ReadAttachments(JsonReader jReader)
         {
-            IConstraintAttachmentMutableObject attach = new ContentConstraintAttachmentMutableCore();
+            var attach = new ContentConstraintAttachmentMutableCore();
             while (jReader.MoveNext())
             {
                 if (jReader.IsEndObject())
@@ -106,7 +106,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
                         break;
                     case "simpleDataSource":
                         {
-                            IDataSourceMutableObject IdsObject = new DataSourceMutableCore();
+                            var IdsObject = new DataSourceMutableCore();
                             IdsObject.SimpleDatasource = true;
                             IdsObject.DataUrl = new Uri(value);
                             attach.AddDataSources(IdsObject);
@@ -120,8 +120,8 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
                                 {
                                     break;
                                 }
-                                IDataSourceMutableObject IdsObject = new DataSourceMutableCore();
-                                IDictionary<string, string> readStringMap = jReader.ReadStringMap();
+                                var IdsObject = new DataSourceMutableCore();
+                                Dictionary<string, string> readStringMap = jReader.ReadStringMap();
                                 readStringMap.TryGetValue("isRESTDatasource", out var isRESTDatasource);
                                 if (ObjectUtil.ValidString(isRESTDatasource))
                                 {
@@ -186,7 +186,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
                                 {
                                     break;
                                 }
-                                IConstrainedDataKeyMutableObject dataKeyMut = new ConstrainedDataKeyMutableCore();
+                                var dataKeyMut = new ConstrainedDataKeyMutableCore();
                                 while (jReader.MoveNext())
                                 {
                                     if (jReader.IsEndObject())
@@ -210,7 +210,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
                                             {
                                                 break;
                                             }
-                                            IDictionary<string, string> readStringMap = jReader.ReadStringMap();
+                                            Dictionary<string, string> readStringMap = jReader.ReadStringMap();
                                             string conceptId = readStringMap["id"];
                                             string codeId = readStringMap["value"];
                                             string rmPrfix = readStringMap.ContainsKey("removePrefix") ? readStringMap["removePrefix"] : string.Empty;
@@ -248,7 +248,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             return retList;
         }
 
-        private void ProcessConstrainedComponentValue(JsonReader jReader, IConstrainedDataKeyMutableObject dataKeyMut)
+        private void ProcessConstrainedComponentValue(JsonReader jReader, ConstrainedDataKeyMutableCore dataKeyMut)
         {
             string concept = null;
             bool removePrefix = false;
@@ -279,9 +279,9 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             }
         }
 
-        private IList<string> ReadConstrainedCodes(JsonReader jReader)
+        private List<string> ReadConstrainedCodes(JsonReader jReader)
         {
-            IList<string> codes = new List<string>();
+            var codes = new List<string>();
             while (jReader.MoveNext())
             {
                 if (jReader.IsEndArray())

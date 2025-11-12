@@ -54,7 +54,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util
             return returnList;
         }
 
-        private static IAnnotationMutableObject BuildAnnotation(JsonReader jReader)
+        private static AnnotationMutableCore BuildAnnotation(JsonReader jReader)
         {
             var anAnnotation = new AnnotationMutableCore();
             string annotationText = null;

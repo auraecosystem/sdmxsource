@@ -52,7 +52,7 @@ namespace Io.Sdmx.Core.Sdmx.Util
             {
                 throw new SdmxNotImplementedException("Unsupported Format for structure '" + sdmxObject.Urn + "'");
             }
-            ISdmxObjects objects = new SdmxObjectsImpl();
+            var objects = new SdmxObjectsImpl();
             objects.AddIdentifiable(sdmxObject);
             IDictionary<string, IExternalMaintainableLinks> additionalLinksIDictionary = null;
             if (additionalLinks != null)

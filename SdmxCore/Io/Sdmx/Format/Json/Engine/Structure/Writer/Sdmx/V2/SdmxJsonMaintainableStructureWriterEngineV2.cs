@@ -80,7 +80,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
         {          
             if (maint.IsFinal.IsSet() && !maint.IsFinal.IsTrue && !VersionableUtil.IsSdmxV30Valid(maint.Version))
             {
-                IAnnotationMutableObject nonFinalAnnotation = new AnnotationMutableCore();
+                var nonFinalAnnotation = new AnnotationMutableCore();
                 nonFinalAnnotation.Type = CustomV3Annotation.GetFromEnum(CustomV3AnnotationEnumType.NonFinalArtefact).Type;
                 nonFinalAnnotation.AddText("en", "true");
 
