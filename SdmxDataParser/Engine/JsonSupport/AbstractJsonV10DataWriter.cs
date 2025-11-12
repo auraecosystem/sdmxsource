@@ -642,7 +642,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 return;
             }
 
-            JsonGenerator.WriteStringField(propertyName, translations.First().Value);
+            JsonGenerator.WriteStringField(propertyName, translations[0].Value);
 
             JsonGenerator.WriteObjectFieldStart(arrayPropertyName);
 
@@ -678,7 +678,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 return;
             }
 
-            JsonGenerator.WriteStringField(propertyName, translations.First().Value);
+            JsonGenerator.WriteStringField(propertyName, translations[0].Value);
 
             JsonGenerator.WriteObjectFieldStart(arrayPropertyName);
 

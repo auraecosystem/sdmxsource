@@ -281,7 +281,7 @@ internal static class CommonWriter
             return;
         }
 
-        jsonGenerator.WriteStringField(propertyName, translations.First().Value);
+        jsonGenerator.WriteStringField(propertyName, translations[0].Value);
 
         jsonGenerator.WriteObjectFieldStart(arrayPropertyName);
 
@@ -340,7 +340,7 @@ internal static class CommonWriter
             return;
         }
 
-        jsonGenerator.WriteStringField(propertyName, translations.First().Value);
+        jsonGenerator.WriteStringField(propertyName, translations[0].Value);
 
 
         jsonGenerator.WriteObjectFieldStart(arrayPropertyName);

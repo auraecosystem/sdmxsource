@@ -842,7 +842,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 var crossSectionalAttachObservation = _currentDsd.GetCrossSectionalAttachObservation(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dimension)).FirstOrDefault() 
                     ?? _currentDsd.GetCrossSectionalAttachSection(true, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dimension)).FirstOrDefault()
                     ?? _currentDsd.GetCrossSectionalAttachGroup(true, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dimension)).FirstOrDefault()
-                    ?? _currentDsd.GetDimensions().First();
+                    ?? _currentDsd.GetDimensions()[0];
 
 
                 _crossSectionalComponentId = crossSectionalAttachObservation.Id;

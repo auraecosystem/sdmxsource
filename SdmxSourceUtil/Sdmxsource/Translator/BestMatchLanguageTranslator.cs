@@ -276,7 +276,7 @@ namespace Org.Sdmxsource.Translator
                 var defaultText =
                     textTypeWrapperList.FirstOrDefault(t => LanguageTagComparer.CompareLanguageAndRegionTag(DefaultLanguage, t.Locale).Equals(LanguageTagMatch.LanguageAndRegionMatch)) ??
                     textTypeWrapperList.FirstOrDefault(t => LanguageTagComparer.CompareLanguageAndRegionTag(DefaultLanguage, t.Locale).Equals(LanguageTagMatch.LanguageMatchOnly)) ??
-                    textTypeWrapperList.First();
+                    textTypeWrapperList[0];
 
                 selectedTexts.Add(defaultText);
             }

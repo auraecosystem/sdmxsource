@@ -2112,7 +2112,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                     return;
                 }
 
-                _jsonGenerator.WriteStringField(propertyName, preferredTranslations.First().Value);
+                _jsonGenerator.WriteStringField(propertyName, preferredTranslations[0].Value);
 
                 _jsonGenerator.WriteObjectFieldStart(arrayPropertyName);
 

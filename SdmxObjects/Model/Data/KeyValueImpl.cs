@@ -136,7 +136,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
                 }
                 else
                 {
-                    _code = StringUtil.ManualIntern(complexNodeValues.First());
+                    _code = StringUtil.ManualIntern(complexNodeValues[0]);
                 }
             }       
         }

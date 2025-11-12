@@ -191,7 +191,7 @@ namespace Org.Sdmxsource.Translator
             {
                 if (provideAtLeastOneItem && textTypeWrapperList.Any())
                 {
-                    selectedText = textTypeWrapperList.First();
+                    selectedText = textTypeWrapperList[0];
                 }
                 else
                 {

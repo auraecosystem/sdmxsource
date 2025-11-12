@@ -183,7 +183,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
                     if (ObjectUtil.ValidCollection(attRelationShip.AttachmentGroup))
                     {
-                        _attachmentGroup = RefUtil.CreateLocalIdReference(attRelationShip.AttachmentGroup.First());
+                        _attachmentGroup = RefUtil.CreateLocalIdReference(attRelationShip.AttachmentGroup[0]);
                         _attachmentLevel = AttributeAttachmentLevel.Group;
                     }
                 }

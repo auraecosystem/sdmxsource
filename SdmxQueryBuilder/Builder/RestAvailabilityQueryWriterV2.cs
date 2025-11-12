@@ -191,7 +191,7 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Builder
                     }
                     else
                     {
-                        string value = selectionsForConcept[0].Values.First(); //Get(0);
+                        string value = selectionsForConcept[0].Values[0]; //Get(0);
                         dimensionValues.Add(value);
                     }
                 }

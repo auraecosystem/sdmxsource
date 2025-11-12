@@ -807,7 +807,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                 _dataQuerySelectionGroups.Add(new DataQuerySelectionGroupImpl(new HashSet<IDataQuerySelection>(), null, null));
             }
 
-            var dataQuerySelectionGroup = _dataQuerySelectionGroups.First();
+            var dataQuerySelectionGroup = _dataQuerySelectionGroups[0];
 
             foreach (var allowedContentConstraint in allowedContentConstraintObjects)
             {

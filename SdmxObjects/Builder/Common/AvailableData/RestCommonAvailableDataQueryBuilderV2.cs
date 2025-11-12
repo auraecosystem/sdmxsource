@@ -72,7 +72,7 @@ namespace Org.Sdmxsource.Sdmx.Sdmxobjects.Builder.Common.Availabledata
             IList<IDataStructureObject> dataStructure = commonDataQuery.DataStructures;
 
             CommonAvailableDataQueryCore.CommonAvailableDataQueryBuilder commonAvailableDataQueryBuilder = new CommonAvailableDataQueryCore.CommonAvailableDataQueryBuilder(
-                    dataStructure.First(), dataflow.First());
+                    dataStructure[0], dataflow[0]);
 
             //TODO getRestQuery needed ?
             //TODO No startPeriod, endPeriod in V2 queries as query param. Will be used via c param
