@@ -55,22 +55,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <summary>
         ///     The category scheme map list.
         /// </summary>
-        private readonly IList<ICategorySchemeMapObject> _categorySchemeMapList = new List<ICategorySchemeMapObject>();
+        private readonly List<ICategorySchemeMapObject> _categorySchemeMapList = new List<ICategorySchemeMapObject>();
 
         /// <summary>
         ///     The codelist map list.
         /// </summary>
-        private readonly IList<ICodelistMapObject> _codelistMapList = new List<ICodelistMapObject>();
+        private readonly List<ICodelistMapObject> _codelistMapList = new List<ICodelistMapObject>();
 
         /// <summary>
         ///     The concept scheme map list.
         /// </summary>
-        private readonly IList<IConceptSchemeMapObject> _conceptSchemeMapList = new List<IConceptSchemeMapObject>();
+        private readonly List<IConceptSchemeMapObject> _conceptSchemeMapList = new List<IConceptSchemeMapObject>();
 
         /// <summary>
         ///     The organisation scheme map list.
         /// </summary>
-        private readonly IList<IOrganisationSchemeMapObject> _organisationSchemeMapList = new List<IOrganisationSchemeMapObject>();
+        private readonly List<IOrganisationSchemeMapObject> _organisationSchemeMapList = new List<IOrganisationSchemeMapObject>();
 
         /// <summary>
         ///     The related structures.
@@ -80,7 +80,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <summary>
         ///     The structure map list.
         /// </summary>
-        private readonly IList<IStructureMapObject> _structureMapList = new List<IStructureMapObject>();
+        private readonly List<IStructureMapObject> _structureMapList = new List<IStructureMapObject>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="StructureSetObjectCore" /> class.

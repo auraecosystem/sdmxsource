@@ -35,7 +35,7 @@ namespace Sdmx.TestUtils.XmlRoundtripTests
         /// <summary>
         /// The optional attributes retrieved from the provided xsd schema(s) (if any).
         /// </summary>
-        private readonly IList<OptionalXmlAttribute> _optionalAttributes
+        private readonly List<OptionalXmlAttribute> _optionalAttributes
             = new List<OptionalXmlAttribute>();
 
         public XmlOptionalAttributesParser(IDictionary<string, Stream> schemas)

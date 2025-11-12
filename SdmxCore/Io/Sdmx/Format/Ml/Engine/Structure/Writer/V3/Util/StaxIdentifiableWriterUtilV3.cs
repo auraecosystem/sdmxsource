@@ -54,7 +54,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util
 
         public static IDictionary<string, string> GetAttributes(IIdentifiableObject ident)
         {
-            IDictionary<string, string> attributes = new Dictionary<string, string>();
+            var attributes = new Dictionary<string, string>();
             attributes.Add("id", ident.Id);
             if (ident.StructureType == SdmxStructureEnumType.ContentConstraint)
             {

@@ -133,7 +133,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
             }
         }
 
-        private IConstrainedDataKeyMutableObject ProcessConstraintKeyValues(IStaxReader reader)
+        private ConstrainedDataKeyMutableCore ProcessConstraintKeyValues(IStaxReader reader)
         {
             var key = new ConstrainedDataKeyMutableCore();
 

@@ -63,14 +63,14 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.OrgScheme
 
         public ISdmxObjects ObtainObjectsFromSDMX(IStaxReader reader)
         {
-            ISdmxObjects objects = new SdmxObjectsImpl();
+            var objects = new SdmxObjectsImpl();
             objects.AddIdentifiables(ProcessSDMX(reader));
             return objects;
         }
 
         public ISet<IDataProviderScheme> ProcessSDMX(IStaxReader reader)
         {
-            ISet<IDataProviderScheme> returnSet = new HashSet<IDataProviderScheme>();
+            var returnSet = new HashSet<IDataProviderScheme>();
             string exitNode = reader.ElementName;
             while (reader.MoveNextNode())
             {
@@ -79,7 +79,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.OrgScheme
                 {
                     if (nodeName.Equals("DataProviderScheme"))
                     {
-                        IDataProviderSchemeMutableObject dpScheme = new DataProviderSchemeMutableCore();
+                        var dpScheme = new DataProviderSchemeMutableCore();
                         //NOTE SDMXSOURCE_SDMXCORE CHANGE: used V3 util class instead of the old V21 one
                         StaxItemSchemeUtilV3.ProcessObject(dpScheme, reader);
 
@@ -110,9 +110,9 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.OrgScheme
             return returnSet;
         }
 
-        private void ProcessDataProvider(IDataProviderSchemeMutableObject objToPopulate, IStaxReader reader)
+        private void ProcessDataProvider(DataProviderSchemeMutableCore objToPopulate, IStaxReader reader)
         {
-            IDataProviderMutableObject provider = new DataProviderMutableCore();
+            var provider = new DataProviderMutableCore();
             objToPopulate.AddItem(provider);
             base.ProcessOrganisation(provider, reader);
         }

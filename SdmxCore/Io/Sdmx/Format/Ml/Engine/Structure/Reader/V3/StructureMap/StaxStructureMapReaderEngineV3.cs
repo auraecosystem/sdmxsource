@@ -120,7 +120,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.StructureMap
             return returnBean.ImmutableInstance;
         }
 
-        private void ProcessEpochMap(IStaxReader reader, IStructureMapV3Mutable map)
+        private void ProcessEpochMap(IStaxReader reader, StructureMapV3MutableCore map)
         {
             IEpochMapMutableObject returnBean = map.AddEpochMap();
             IDictionary<string, string> attributes = reader.GetAttributes();
@@ -138,7 +138,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.StructureMap
         }
 
 
-        private void ProcessTimePatternMap(IStaxReader reader, IStructureMapV3Mutable map)
+        private void ProcessTimePatternMap(IStaxReader reader, StructureMapV3MutableCore map)
         {
             var returnBean = map.AddTimePatternMap();
             IDictionary<string, string> attributes = reader.GetAttributes();
@@ -211,7 +211,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.StructureMap
             }
         }
 
-        private void ProcessComponentMap(IStaxReader reader, IStructureMapV3Mutable map)
+        private void ProcessComponentMap(IStaxReader reader, StructureMapV3MutableCore map)
         {
             IComponentMapV3MutableObject returnBean = map.AddComponentMap();
             StaxAnnotableUtilV3.ProcessObject(returnBean, reader);
@@ -238,7 +238,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.StructureMap
             }
         }
 
-        private void ProcessFixedValueMap(IStaxReader reader, IStructureMapV3Mutable map)
+        private void ProcessFixedValueMap(IStaxReader reader, StructureMapV3MutableCore map)
         {
             StaxAnnotableUtilV3.ProcessObject(map, reader);
 

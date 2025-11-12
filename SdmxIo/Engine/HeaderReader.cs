@@ -429,7 +429,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             /// <summary>
             ///     Gets the additional attributes.
             /// </summary>
-            public IDictionary<string, string> AdditionalAttribtues
+            public Dictionary<string, string> AdditionalAttribtues
             {
                 get
                 {
@@ -508,7 +508,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             /// <summary>
             ///     Gets the name.
             /// </summary>
-            public IList<ITextTypeWrapper> Name
+            public List<ITextTypeWrapper> Name
             {
                 get
                 {
@@ -524,7 +524,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             /// <summary>
             ///     Gets the receiver.
             /// </summary>
-            public IList<IParty> Receiver
+            public List<IParty> Receiver
             {
                 get
                 {
@@ -550,7 +550,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             /// <summary>
             ///     Gets the source.
             /// </summary>
-            public IList<ITextTypeWrapper> Source
+            public List<ITextTypeWrapper> Source
             {
                 get
                 {
@@ -734,7 +734,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             /// <summary>
             ///     Gets the contacts.
             /// </summary>
-            public IList<IContact> Contacts
+            public List<IContact> Contacts
             {
                 get
                 {

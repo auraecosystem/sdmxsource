@@ -68,14 +68,14 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.RepresentationMap
 
         public ISdmxObjects ObtainObjectsFromSDMX(IStaxReader reader)
         {
-            ISdmxObjects objects = new SdmxObjectsImpl();
+            var objects = new SdmxObjectsImpl();
             objects.AddIdentifiables(ProcessSDMX(reader));
             return objects;
         }
 
         public ISet<IRepresentationMapObject> ProcessSDMX(IStaxReader reader)
         {
-            ISet<IRepresentationMapObject> returnSet = new HashSet<IRepresentationMapObject>();
+            var returnSet = new HashSet<IRepresentationMapObject>();
 
             string containerElement = reader.ElementName;
             while (reader.MoveNextNode())
@@ -113,7 +113,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.RepresentationMap
         /// </returns> 
         private IRepresentationMapObject ProcessMaint(IStaxReader reader)
         {
-            IRepresentationMapMutableObject IreturnObject = new RepresentationMapMutableCore();
+            var IreturnObject = new RepresentationMapMutableCore();
 
             StaxMaintainableUtilV3.ProcessObject(IreturnObject, reader);
 
@@ -158,7 +158,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.RepresentationMap
         /// <returns>
         /// 
         /// </returns> 
-        private void ProcessMappedRelationship(IStaxReader reader, IRepresentationMapMutableObject mutable)
+        private void ProcessMappedRelationship(IStaxReader reader, RepresentationMapMutableCore mutable)
         {
             IMappedRelationshipMutableObject mr = mutable.AddMappedRelationship();
 

@@ -104,7 +104,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Metadata
 
         private IMetadataFlow ProcessMetadataflow(IStaxReader reader)
         {
-            IMetadataFlowMutableObject metadataflow = new MetadataflowMutableCore();
+            MetadataflowMutableCore metadataflow = new MetadataflowMutableCore();
 
             StaxMaintainableUtilV3.ProcessObject(metadataflow, reader);
 

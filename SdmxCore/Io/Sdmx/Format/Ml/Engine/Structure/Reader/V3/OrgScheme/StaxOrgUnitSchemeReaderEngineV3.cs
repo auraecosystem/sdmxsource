@@ -64,14 +64,14 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.OrgScheme
 
         public ISdmxObjects ObtainObjectsFromSDMX(IStaxReader reader)
         {
-            ISdmxObjects objects = new SdmxObjectsImpl();
+            var objects = new SdmxObjectsImpl();
             objects.AddIdentifiables(ProcessSDMX(reader));
             return objects;
         }
 
         public ISet<IOrganisationUnitSchemeObject> ProcessSDMX(IStaxReader reader)
         {
-            ISet<IOrganisationUnitSchemeObject> returnSet = new HashSet<IOrganisationUnitSchemeObject>();
+            var returnSet = new HashSet<IOrganisationUnitSchemeObject>();
             string exitNode = reader.ElementName;
             while (reader.MoveNextNode())
             {
@@ -80,7 +80,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.OrgScheme
                 {
                     if (nodeName.Equals("OrganisationUnitScheme"))
                     {
-                        IOrganisationUnitSchemeMutableObject maint = new OrganisationUnitSchemeMutableCore();
+                        var maint = new OrganisationUnitSchemeMutableCore();
                         StaxItemSchemeUtilV3.ProcessObject(maint, reader);
 
                         //Expected position is now Agency
@@ -111,7 +111,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.OrgScheme
             return returnSet;
         }
 
-        private void ProcessOrgUnit(IOrganisationUnitSchemeMutableObject beanToPopulate, IStaxReader reader)
+        private void ProcessOrgUnit(OrganisationUnitSchemeMutableCore beanToPopulate, IStaxReader reader)
         {
             IOrganisationUnitMutableObject org = new OrganisationUnitMutableCore();
             beanToPopulate.AddItem(org);

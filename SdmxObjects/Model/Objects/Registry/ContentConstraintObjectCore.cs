@@ -514,7 +514,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// </param>
         private void MergeCubeRegion(bool mergeIncluded, ICubeRegion toMerge)
         {
-            ICubeRegionMutableObject mutable = null;
+            CubeRegionMutableCore mutable = null;
             if (mergeIncluded)
             {
                 mutable = new CubeRegionMutableCore(_includedCubeRegion);
@@ -652,7 +652,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             ValidateMaintainableAttributes();
 
             var includedCodesForKey = new Dictionary<string, ISet<string>>();
-            ISet<string> wildcardedConcepts = new HashSet<string>();
+            var wildcardedConcepts = new HashSet<string>();
 
             if (IncludedSeriesKeys != null)
             {

@@ -47,12 +47,12 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
             //All the attributes required to build a header
             IDictionary<string, string> additionalAttributes = new Dictionary<string, string>();
             IStructureReference dataProviderReference = null;
-            IList<IDatasetStructureReference> structure = new List<IDatasetStructureReference>();
+            var structure = new List<IDatasetStructureReference>();
             DatasetAction datasetAction = null;
             string id = null;
-            IList<ITextTypeWrapper> name = new List<ITextTypeWrapper>();
-            IList<ITextTypeWrapper> source = new List<ITextTypeWrapper>();
-            IList<IParty> receiver = new List<IParty>();
+            var name = new List<ITextTypeWrapper>();
+            var source = new List<ITextTypeWrapper>();
+            var receiver = new List<IParty>();
             IParty sender = null;
             bool test = false;
             DateTime? prepared = null;
@@ -136,7 +136,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
         /// </param>
         /// <returns>
         /// </returns> 
-        private static IStructureReference ReadStructureURN(IStaxReader reader)
+        private static StructureReferenceImpl ReadStructureURN(IStaxReader reader)
         {
             while (reader.MoveNextNode())
             {
@@ -165,8 +165,8 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
                 return new PartyCore(null, id, null, null);
             }
 
-            IList<ITextTypeWrapper> name = null;
-            IList<IContact> contacts = null;
+            List<ITextTypeWrapper> name = null;
+            List<IContact> contacts = null;
             string timeZone = null;
             while (reader.MoveNextNode())
             {
@@ -207,7 +207,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
             return new PartyCore(name, id, contacts, timeZone);
         }
 
-        private static IContact ProcessContact(IStaxReader reader)
+        private static ContactCore ProcessContact(IStaxReader reader)
         {
             IContactMutableObject contact = new ContactMutableObjectCore();
             // In C#'s implementation, MoveNextNode()  goes immediately to the next node,

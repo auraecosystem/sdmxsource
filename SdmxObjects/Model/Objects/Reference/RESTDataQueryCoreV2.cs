@@ -70,7 +70,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <summary>
         /// The parser to create the <see cref="_componentFilters"/> from the c-parameters
         /// </summary>
-        private readonly IRestComponentFilterParser _componentFilterParser = new RESTComponentFilterParserV2();
+        private readonly RESTComponentFilterParserV2 _componentFilterParser = new RESTComponentFilterParserV2();
 
         /// <summary>
         /// The iterator to use for iterating through the <see cref="IStructureReference"/>s of the query.
@@ -322,7 +322,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
                 foreach (string currentKey in split)
                 {
-                    ISet<string> selectionsList = new HashSet<string>();
+                    var selectionsList = new HashSet<string>();
                     _queryList.Add(selectionsList);
                     
                     // treat 'all' keyword as no filter 

@@ -35,10 +35,10 @@ namespace Io.Sdmx.Utils.Sdmx.Xs
 {
     public class URN : URNabstract, IURN
     {
-        private static readonly IDictionary<string, IURN> cache
+        private static readonly Dictionary<string, IURN> cache
             = new Dictionary<string, IURN>();
 
-        private readonly IStructureReference _sRef;
+        private readonly StructureReferenceImpl _sRef;
         private IVersionRef _version;
         private readonly string _urn;
         private readonly string _shortUrn;

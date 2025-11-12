@@ -73,7 +73,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <summary>
         /// The iterator to use for iterating through the <see cref="IStructureReference"/>s of the query.
         /// </summary>
-        private readonly IStructureReferenceIterator _structureReferenceIterator;
+        private readonly StructureReferenceIteratorCore _structureReferenceIterator;
 
         #endregion fields
 

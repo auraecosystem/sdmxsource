@@ -57,22 +57,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// <summary>
         ///     The input.
         /// </summary>
-        private readonly IList<IInputOutputObject> _input;
+        private readonly List<IInputOutputObject> _input;
 
         /// <summary>
         ///     The output.
         /// </summary>
-        private readonly IList<IInputOutputObject> _output;
+        private readonly List<IInputOutputObject> _output;
 
         /// <summary>
         ///     The process steps.
         /// </summary>
-        private readonly IList<IProcessStepObject> _processSteps;
+        private readonly List<IProcessStepObject> _processSteps;
 
         /// <summary>
         ///     The transitions.
         /// </summary>
-        private readonly IList<ITransition> _transitions;
+        private readonly List<ITransition> _transitions;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ProcessStepCore" /> class.

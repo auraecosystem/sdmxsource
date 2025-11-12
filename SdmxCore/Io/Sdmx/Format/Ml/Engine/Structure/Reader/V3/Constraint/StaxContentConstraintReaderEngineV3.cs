@@ -106,7 +106,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
 
         private IContentConstraintObject ProcessConstraint(IStaxReader reader)
         {
-            IContentConstraintMutableObject constraint = new ContentConstraintMutableCore();
+            ContentConstraintMutableCore constraint = new ContentConstraintMutableCore();
 
             string constraintType = reader.GetAttributeValue(null, "role");
             if (constraintType != null)

@@ -127,7 +127,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Metadata
             return msd.ImmutableInstance;
         }
 
-        private void ProcessMetadataAttributes(IMetadataAttributeContainerMutable attrContainer, IStaxReader reader)
+        private void ProcessMetadataAttributes(MetadataStructureDefinitionMutableCore attrContainer, IStaxReader reader)
         {
             StaxIdentifiableUtilV3.ProcessObject(new CodelistMutableCore(), reader);
 
@@ -146,7 +146,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Metadata
             }
         }
 
-        private IMetadataAttributeMutableObject ProcessMetadataAttribute(IStaxReader reader)
+        private MetadataAttributeMutableCore ProcessMetadataAttribute(IStaxReader reader)
         {
             var returnBean = new MetadataAttributeMutableCore();
             IDictionary<string, string> attributes = reader.GetAttributes();

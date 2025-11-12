@@ -341,7 +341,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            ISet<string> idSet = new HashSet<string>();
+            var idSet = new HashSet<string>();
             int count = 0;
             int coundWildCard = 0;
 

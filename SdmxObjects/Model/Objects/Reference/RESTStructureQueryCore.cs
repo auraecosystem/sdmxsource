@@ -44,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <summary>
         ///     The structure query metadata.
         /// </summary>
-        private readonly IStructureQueryMetadata _structureQueryMetadata =
+        private readonly StructureQueryMetadataCore _structureQueryMetadata =
             new StructureQueryMetadataCore(
                 StructureQueryDetail.GetFromEnum(StructureQueryDetailEnumType.Null), 
                 null, 

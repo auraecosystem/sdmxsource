@@ -297,7 +297,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
         /// </param> 
         private void WriteStructures(StaxWriter writer, ISdmxObjects objects, IDictionary<string, IExternalMaintainableLinks> additionalLinks)
         {
-            ISet<ICodelistObject> standardCodelists = new HashSet<ICodelistObject>();           
+            var standardCodelists = new HashSet<ICodelistObject>();           
             if (ObjectUtil.ValidCollection(objects.Codelists))
             {
                 foreach (ICodelistObject cl in objects.Codelists)
@@ -323,7 +323,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
             
             }
 
-            ISet<IGeographicCodelistObject> geographicalCodelists = new HashSet<IGeographicCodelistObject>();
+            var geographicalCodelists = new HashSet<IGeographicCodelistObject>();
             if (ObjectUtil.ValidCollection(objects.GeographicCodelists))
             {
                 foreach (IGeographicCodelistObject item in objects.GeographicCodelists)
@@ -332,7 +332,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
                 }
             }
 
-            ISet<IGeoGridCodelistObject> geoGridlCodelists = new HashSet<IGeoGridCodelistObject>();
+            var geoGridlCodelists = new HashSet<IGeoGridCodelistObject>();
             if (ObjectUtil.ValidCollection(objects.GeoGridCodelists))
             {
                 foreach (IGeoGridCodelistObject item in objects.GeoGridCodelists)

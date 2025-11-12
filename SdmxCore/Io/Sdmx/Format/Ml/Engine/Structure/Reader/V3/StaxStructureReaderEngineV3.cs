@@ -34,7 +34,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
 {
     public class StaxStructureReaderEngineV3 : AbstractStaxStructureReaderEngineV3, IFusionSingleton
     {
-        private static readonly IDictionary<string, SdmxStructureEnumType> _structureTypesToNodeName
+        private static readonly Dictionary<string, SdmxStructureEnumType> _structureTypesToNodeName
             = new Dictionary<string, SdmxStructureEnumType>();
 
         static StaxStructureReaderEngineV3()

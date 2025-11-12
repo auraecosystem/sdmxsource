@@ -171,7 +171,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Refmetadata
 
         protected override ISet<ICrossReference> GetCrossReferenceInternal()
         {
-            ISet<ICrossReference> references = new HashSet<ICrossReference>();
+            var references = new HashSet<ICrossReference>();
             if (reportedAgainst != null)
             {
                 references.Add(reportedAgainst);
@@ -185,7 +185,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Refmetadata
         {
             get
             {
-                ISet<ICrossReference> references = new HashSet<ICrossReference>();
+                var references = new HashSet<ICrossReference>();
                 if (reportedAgainst != null)
                 {
                     references.Add(reportedAgainst);
