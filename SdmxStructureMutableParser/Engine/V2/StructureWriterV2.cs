@@ -229,7 +229,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 throw new ArgumentNullException("maintainableObject");
             }
 
-            IMutableObjects mutableObjects = new MutableObjectsImpl();
+            var mutableObjects = new MutableObjectsImpl();
             mutableObjects.AddIdentifiable(maintainableObject.MutableInstance);
             WriteStructure(mutableObjects, null);
         }
