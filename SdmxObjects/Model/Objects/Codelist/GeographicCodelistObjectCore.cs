@@ -305,7 +305,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         private static void IterateParentMap(
             ISet<IGeoFeatureSetCode> children,
             IGeoFeatureSetCode parentCode,
-            IDictionary<IGeoFeatureSetCode, HashSet<IGeoFeatureSetCode>> parentChildMap)
+            Dictionary<IGeoFeatureSetCode, HashSet<IGeoFeatureSetCode>> parentChildMap)
         {
             if (children == null)
             {
@@ -373,7 +373,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
-        private static IGeoFeatureSetCode GetCode(IDictionary<string, IGeoFeatureSetCode> codes, string id)
+        private static IGeoFeatureSetCode GetCode(Dictionary<string, IGeoFeatureSetCode> codes, string id)
         {
             // NOT in Java. Added for performance reasons in .NET do not replace blindly in the next sync
             IGeoFeatureSetCode code;

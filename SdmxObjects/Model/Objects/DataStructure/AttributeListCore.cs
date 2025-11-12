@@ -51,7 +51,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     The attributes.
         /// </summary>
-        private readonly IList<IAttributeObject> _attributes;
+        private readonly List<IAttributeObject> _attributes;
 
         /// <summary>
         ///     The metadata attribute usage

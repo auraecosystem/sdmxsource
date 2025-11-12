@@ -66,15 +66,15 @@ namespace SdmxCoreTests.Format.Ml.Reader.Generic
         public void TestMappingWithAnnotations()
         {
             IRepresentationMapObject mapping = TestRepresentationMapInstances.Get1To1Mapping(null);
-            IRepresentationMapMutableObject mut = new RepresentationMapMutableCore(mapping);
-            IAnnotationMutableObject anno1 = new AnnotationMutableCore();
+            var mut = new RepresentationMapMutableCore(mapping);
+            var anno1 = new AnnotationMutableCore();
             anno1.Title = "Anno-Title";
             anno1.AddText("en", "Annotation on the Representation IDictionary");
             mut.AddAnnotation(anno1);
 
             IList<IMappedRelationshipMutableObject> mappedValues = mut.MappedValues;
             IMappedRelationshipMutableObject mappedRelationshipMut = mappedValues[0];
-            IAnnotationMutableObject anno2 = new AnnotationMutableCore();
+            var anno2 = new AnnotationMutableCore();
             anno2.Title = "FR_MAPPING_NOTE";
             anno2.AddText("en", "Test of a note on a mapping");
             mappedRelationshipMut.AddAnnotation(anno2);

@@ -54,7 +54,7 @@ namespace SdmxCoreTests.Format.Ml.Writer
 
         protected void AssertWriter(params IMaintainableObject[] maints)
         {
-            ISdmxObjects objects = new SdmxObjectsImpl();
+            var objects = new SdmxObjectsImpl();
             foreach (IMaintainableObject maint in maints)
             {
                 objects.AddIdentifiable(maint);

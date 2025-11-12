@@ -36,7 +36,7 @@ namespace SdmxCore.IO.Sdmx.Format.Ml.Api.Engine
     {
         public ISdmxObjects ObtainObjectsFromSDMX(IStaxReader reader)
         {
-            ISdmxObjects objects = new SdmxObjectsImpl();
+            SdmxObjectsImpl objects = new SdmxObjectsImpl();
             objects.AddIdentifiables(ProcessSDMX(reader));
             return objects;
         }

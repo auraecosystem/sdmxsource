@@ -29,7 +29,7 @@ namespace Sdmx.TestUtils.XmlRoundtripTests
 {
     public class SdmxXmlCompareFactory
     {
-        private readonly IDictionary<SdmxSchemaEnumType, XmlCompareEngine> _engines
+        private readonly Dictionary<SdmxSchemaEnumType, XmlCompareEngine> _engines
             = new Dictionary<SdmxSchemaEnumType, XmlCompareEngine>();
 
         /// <summary>

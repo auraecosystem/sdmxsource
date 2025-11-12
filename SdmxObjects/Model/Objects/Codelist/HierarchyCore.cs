@@ -208,7 +208,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                     levelMap.Add(Convert.ToInt32(levl.Order), levl);
                 }
 
-                IList<LevelType> levelList = new List<LevelType>();
+                var levelList = new List<LevelType>();
 
                 for (int i = 1; i <= levelMap.Count; i++)
                 {

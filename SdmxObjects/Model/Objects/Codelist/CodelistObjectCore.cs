@@ -488,7 +488,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         private static void IterateParentMap(
             ISet<ICode> children, 
             ICode parentCode, 
-            IDictionary<ICode, HashSet<ICode>> parentChildMap)
+            Dictionary<ICode, HashSet<ICode>> parentChildMap)
         {
             if (children == null)
             {

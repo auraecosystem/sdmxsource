@@ -41,7 +41,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// <summary>
         ///     The annotation by type
         /// </summary>
-        private readonly IDictionary<string, IAnnotationSuperObject> _annotationByType =
+        private readonly Dictionary<string, IAnnotationSuperObject> _annotationByType =
             new Dictionary<string, IAnnotationSuperObject>();
 
         /// <summary>
@@ -89,7 +89,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// </returns>
         public ISet<IAnnotationSuperObject> GetAnnotationByTitle(string title)
         {
-            ISet<IAnnotationSuperObject> returnSet = new HashSet<IAnnotationSuperObject>();
+            var returnSet = new HashSet<IAnnotationSuperObject>();
             if (HasAnnotations())
             {
                 foreach (var annotation in Annotations)
@@ -128,7 +128,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// </returns>
         public ISet<IAnnotationSuperObject> GetAnnotationByUrl(Uri url)
         {
-            ISet<IAnnotationSuperObject> returnSet = new HashSet<IAnnotationSuperObject>();
+            var returnSet = new HashSet<IAnnotationSuperObject>();
             if (HasAnnotations())
             {
                 foreach (var annotation in

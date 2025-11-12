@@ -38,7 +38,7 @@ namespace Io.Sdmx.Core.Sdmx.Engine.Structure
         {
             if (types != null)
             {
-                ISet<SdmxStructureType> supportedTypes = new HashSet<SdmxStructureType>();
+                var supportedTypes = new HashSet<SdmxStructureType>();
                 foreach (SdmxStructureType st in types)
                 {
                     supportedTypes.Add(st);

@@ -66,7 +66,7 @@ namespace Sdmx.TestUtils.XmlRoundtripTests
         /// <summary>
         /// Each evaluator is a rule on how to evaluate certain differemces.
         /// </summary>
-        private readonly IList<DifferenceEvaluator> _evaluators
+        private readonly List<DifferenceEvaluator> _evaluators
             = new List<DifferenceEvaluator>();
 
         /// <summary>

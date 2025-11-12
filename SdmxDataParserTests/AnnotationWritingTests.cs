@@ -63,8 +63,8 @@ namespace SdmxDataParserTests
     [TestFixture]
     public class AnnotationWritingTests
     {
-        private readonly IDataReaderManager _dataReaderManager = new DataReaderManager();
-        private readonly IDataWriterManager _dataWriterManager = new DataWriterManager();
+        private readonly DataReaderManager _dataReaderManager = new DataReaderManager();
+        private readonly DataWriterManager _dataWriterManager = new DataWriterManager();
         private readonly IReadableDataLocationFactory _dataLocationFactory = new ReadableDataLocationFactory();
 
         private readonly IStructureParsingManager _structureParsingManager = new StructureParsingManager(SdmxSchemaEnumType.Null);

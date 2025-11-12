@@ -121,9 +121,9 @@ namespace SdmxQueryBuilderTests
             Assert.AreEqual(expected, builder.ToString());
         }
 
-        private IList<IDataStructureObject> GetDsds(IList<IDataflowObject> dataflows)
+        private List<IDataStructureObject> GetDsds(IList<IDataflowObject> dataflows)
         {
-            IList<IDataStructureObject> dsds = new List<IDataStructureObject>();
+            var dsds = new List<IDataStructureObject>();
             foreach (var dataflow in dataflows)
             {
                 if (dataflow != null)

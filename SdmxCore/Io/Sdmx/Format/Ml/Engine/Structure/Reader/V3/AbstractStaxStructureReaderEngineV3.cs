@@ -71,8 +71,8 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
         /// </summary> 
         public ISdmxObjects GetSdmxObjects(IReadableDataLocation rdl)
         {
-            ISdmxObjects IsdmxObjects = new SdmxObjectsImpl();
-            IStaxReader staxReader = new StaxReader(rdl);
+            SdmxObjectsImpl IsdmxObjects = new SdmxObjectsImpl();
+            StaxReader staxReader = new StaxReader(rdl);
             try
             {
                 if (!staxReader.JumpToNode("Header"))

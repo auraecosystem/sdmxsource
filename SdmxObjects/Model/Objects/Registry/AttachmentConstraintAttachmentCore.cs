@@ -45,17 +45,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     The data or metadata set reference.
         /// </summary>
-        private readonly IList<IDataAndMetadataSetReference> _dataOrMetadataSetReference;
+        private readonly List<IDataAndMetadataSetReference> _dataOrMetadataSetReference;
 
         /// <summary>
         ///     The data sources.
         /// </summary>
-        private readonly IList<IDataSource> _dataSources;
+        private readonly List<IDataSource> _dataSources;
 
         /// <summary>
         ///     The structure references.
         /// </summary>
-        private readonly IList<ICrossReference> _structureReferences;
+        private readonly List<ICrossReference> _structureReferences;
 
         /// <summary>
         ///     The target structure.

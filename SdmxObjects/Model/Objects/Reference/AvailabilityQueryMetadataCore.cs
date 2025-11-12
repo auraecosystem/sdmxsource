@@ -60,9 +60,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// Parses a query string to get query metadata.
         /// </summary>
         /// <param name="queryString">The query string to parse.</param>
-        private void ParserQuerystring(IReadOnlyList<string> queryString)
+        private void ParserQuerystring(string[] queryString)
         {
-            if (queryString.Count > 4)
+            if (queryString.Length > 4)
             {
                 string version = queryString[4];
                 if (version.Equals("~"))
