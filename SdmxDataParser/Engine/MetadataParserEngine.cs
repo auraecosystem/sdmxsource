@@ -64,7 +64,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             }
         }
 
-        private IMetadata commonBuild(JObject jObject)
+        private MetadataObjectCore commonBuild(JObject jObject)
         {
             GenericMetadata metadata = new GenericMetadata();
 
@@ -79,7 +79,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             string id = null;
             DateTime? prepared = null;
-            IList<IParty> receiver = null;
+            List<IParty> receiver = null;
             IParty sender = null;
 
 

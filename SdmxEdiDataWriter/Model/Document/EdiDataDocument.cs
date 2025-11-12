@@ -51,7 +51,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
         /// <summary>
         ///     The data reader.
         /// </summary>
-        private IEdiDataReader _dataReader;
+        private EdiDataReader _dataReader;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="EdiDataDocument" /> class.

@@ -38,7 +38,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         /// <summary>
         ///     the attribute name and values list
         /// </summary>
-        private readonly IList<KeyValuePair<string, string>> _attributeValues = new List<KeyValuePair<string, string>>();
+        private readonly List<KeyValuePair<string, string>> _attributeValues = new List<KeyValuePair<string, string>>();
 
         /// <summary>
         ///     The dimension values

@@ -96,7 +96,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <summary>
         /// The _key list.
         /// </summary>
-        private IList<IKeyValue> _keyList;
+        private List<IKeyValue> _keyList;
 
         /// <summary>
         /// The _obs concept id.

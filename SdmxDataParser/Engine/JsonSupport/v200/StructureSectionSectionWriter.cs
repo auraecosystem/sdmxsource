@@ -58,8 +58,8 @@ internal class StructureSectionSectionWriter
     private readonly DatasetStructureIndex _datasetStructureIndex;
     private readonly ITranslator _translator;
 
-    private readonly IList<IFooterMessage> _errors = new List<IFooterMessage>();
-    private readonly ISet<string> _missingCodelistCodes = new HashSet<string>(StringComparer.Ordinal);
+    private readonly List<IFooterMessage> _errors = new List<IFooterMessage>();
+    private readonly HashSet<string> _missingCodelistCodes = new HashSet<string>(StringComparer.Ordinal);
     private readonly Dictionary<string, Dictionary<string, HclSupport.HclCode>> _hclDictionary;
     private readonly bool _useHierarchicalCodelists;
 

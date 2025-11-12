@@ -96,7 +96,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// <param name="lang">
         ///     The language.
         /// </param>
-        private static void AddItemToLang(ICollection<ITextTypeWrapper> texts, string value, string lang)
+        private static void AddItemToLang(List<ITextTypeWrapper> texts, string value, string lang)
         {
             texts.Add(new TextTypeWrapperImpl(lang, value, null));
         }
@@ -180,12 +180,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         ///     The parser.
         /// </param>
         /// <returns>
-        ///     The <see cref="IContact" />.
+        ///     The <see cref="ContactCore" />.
         /// </returns>
         /// <exception cref="SdmxSyntaxException">
         ///     End element Contact not found.
         /// </exception>
-        private static IContact ProcessContact(XmlReader parser)
+        private static ContactCore ProcessContact(XmlReader parser)
         {
             var name = new List<ITextTypeWrapper>();
             var role = new List<ITextTypeWrapper>();

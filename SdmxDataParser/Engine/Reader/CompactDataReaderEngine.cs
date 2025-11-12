@@ -56,7 +56,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <summary>
         ///     The group attribute concepts.
         /// </summary>
-        private IDictionary<string, ISet<string>> _groupAttributeConcepts = new Dictionary<string, ISet<string>>(StringComparer.Ordinal);
+        private Dictionary<string, ISet<string>> _groupAttributeConcepts = new Dictionary<string, ISet<string>>(StringComparer.Ordinal);
 
         /// <summary>
         ///     The _attributes.
@@ -66,12 +66,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <summary>
         ///     The _attributes on dataset node.
         /// </summary>
-        private IDictionary<string, string> _attributesOnDatasetNode = new Dictionary<string, string>(StringComparer.Ordinal);
+        private Dictionary<string, string> _attributesOnDatasetNode = new Dictionary<string, string>(StringComparer.Ordinal);
 
         /// <summary>
         ///     The _attribute values.
         /// </summary>
-        private IDictionary<string, string> _attributeValues = new Dictionary<string, string>(StringComparer.Ordinal);
+        private Dictionary<string, string> _attributeValues = new Dictionary<string, string>(StringComparer.Ordinal);
 
         /// <summary>
         ///     The _cross section.
@@ -81,9 +81,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <summary>
         ///     The _dataset attributes.
         /// </summary>
-        private ISet<string> _datasetAttributes = new HashSet<string>(StringComparer.Ordinal);
+        private HashSet<string> _datasetAttributes = new HashSet<string>(StringComparer.Ordinal);
 
-        private IList<IKeyValue> _complexDatasetAttributes = new List<IKeyValue>();
+        private List<IKeyValue> _complexDatasetAttributes = new List<IKeyValue>();
 
         //// CONCEPTS
 

@@ -81,7 +81,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
         /// <summary>
         ///     The time range cache.
         /// </summary>
-        private readonly IDictionary<TimeFormat, CachedTimeRanges> _timeRangeCache =
+        private readonly Dictionary<TimeFormat, CachedTimeRanges> _timeRangeCache =
             new Dictionary<TimeFormat, CachedTimeRanges>();
 
         /// <summary>

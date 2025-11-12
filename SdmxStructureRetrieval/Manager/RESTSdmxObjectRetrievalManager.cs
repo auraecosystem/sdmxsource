@@ -134,7 +134,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         {
             SdmxStructureType type = SdmxStructureType.ParseClass(typeof(T));
 
-            IStructureReference structureReference = new StructureReferenceImpl(maintainableReference, type);
+            var structureReference = new StructureReferenceImpl(maintainableReference, type);
             StructureReferenceDetail refDetail =
                 StructureReferenceDetail.GetFromEnum(StructureReferenceDetailEnumType.None);
             StructureQueryDetail queryDetail = returnStub
@@ -179,7 +179,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             // TODO implement.
             SdmxStructureType type = SdmxStructureType.ParseClass(maintainableInterface);
 
-            IStructureReference structureReference = new StructureReferenceImpl(maintainableReference, type);
+            var structureReference = new StructureReferenceImpl(maintainableReference, type);
             StructureReferenceDetail refDetail =
                 StructureReferenceDetail.GetFromEnum(StructureReferenceDetailEnumType.None);
             StructureQueryDetail queryDetail = StructureQueryDetail.GetFromEnum(StructureQueryDetailEnumType.Full);

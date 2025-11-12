@@ -491,7 +491,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 : str.Split(new[] {IdLabelSeparator}, StringSplitOptions.RemoveEmptyEntries)[0].Trim();
         }
 
-        private IDatasetHeader GetHeader(string structureType, string urn, string action, DateTime validFrom, DateTime validTo)
+        private DatasetHeaderCore GetHeader(string structureType, string urn, string action, DateTime validFrom, DateTime validTo)
         {
             urn = SanitizeValue(urn);
             var match = urnRegex.Match(urn);

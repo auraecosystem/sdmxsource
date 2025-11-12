@@ -65,7 +65,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <summary>
         ///     The concept automatic component unique identifier
         /// </summary>
-        private readonly IDictionary<string, string> _conceptToComponentId =
+        private readonly Dictionary<string, string> _conceptToComponentId =
             new Dictionary<string, string>(StringComparer.Ordinal);
 
         /// <summary>

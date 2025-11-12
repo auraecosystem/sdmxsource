@@ -48,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <summary>
         ///     Contains a mapping from component id - to concept id
         /// </summary>
-        private IDictionary<string, string> _componentIdMapping = new Dictionary<string, string>(StringComparer.Ordinal);
+        private Dictionary<string, string> _componentIdMapping = new Dictionary<string, string>(StringComparer.Ordinal);
 
         /// <summary>
         ///     The dataset namespace

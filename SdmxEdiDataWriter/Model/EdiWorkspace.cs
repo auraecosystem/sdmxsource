@@ -54,12 +54,12 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
         /// <summary>
         ///     The beans.
         /// </summary>
-        private readonly IList<ISdmxObjects> _beans = new List<ISdmxObjects>();
+        private readonly List<ISdmxObjects> _beans = new List<ISdmxObjects>();
 
         /// <summary>
         ///     The data documents.
         /// </summary>
-        private readonly IList<IEdiDataDocument> _dataDocuments = new List<IEdiDataDocument>();
+        private readonly List<IEdiDataDocument> _dataDocuments = new List<IEdiDataDocument>();
 
         /// <summary>
         ///     The EDI metadata.
@@ -69,7 +69,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
         /// <summary>
         ///     The key family references.
         /// </summary>
-        private readonly ISet<IMaintainableRefObject> _keyFamilyReferences = new HashSet<IMaintainableRefObject>();
+        private readonly HashSet<IMaintainableRefObject> _keyFamilyReferences = new HashSet<IMaintainableRefObject>();
 
         /// <summary>
         ///     The _writeable data location
@@ -110,14 +110,14 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
             }
 
             _ediMetadata = ediParseEngine.ParseEDIMessage(ediDocument);
-            using (IFileReader fr = new FileReaderImpl(ediDocument, EdiConstants.EndOfLineRegEx, EdiConstants.CharsetEncoding))
+            using (var fr = new FileReaderImpl(ediDocument, EdiConstants.EndOfLineRegEx, EdiConstants.CharsetEncoding))
             {
                 foreach (var documentPosition in _ediMetadata.DocumentIndex)
                 {
                     int start = documentPosition.StartLine;
                     _writeableDataLocation = writeableDataLocationFactory.GetTemporaryWriteableDataLocation();
                     using (
-                        TextWriter osw = new StreamWriter(
+                        var osw = new StreamWriter(
                             _writeableDataLocation.OutputStream, 
                             EdiConstants.CharsetEncoding))
                     {
@@ -146,7 +146,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
 
                     if (documentPosition.IsData)
                     {
-                        IEdiDataDocument dataDocument = new EdiDataDocument(
+                        var dataDocument = new EdiDataDocument(
                             _writeableDataLocation, 
                             documentPosition, 
                             _ediMetadata);
@@ -177,7 +177,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
         {
             get
             {
-                IList<IDatasetHeader> returnList = new List<IDatasetHeader>();
+                var returnList = new List<IDatasetHeader>();
                 foreach (var currentReader in _dataDocuments)
                 {
                     IEdiDataReader reader = currentReader.DataReader;
@@ -252,7 +252,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
                     return _beans[0];
                 }
 
-                ISdmxObjects returnBeans = new SdmxObjectsImpl(_headerBean);
+                var returnBeans = new SdmxObjectsImpl(_headerBean);
                 foreach (var currentBeans in _beans)
                 {
                     returnBeans.Merge(currentBeans);
@@ -296,7 +296,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
         /// </returns>
         public IDataReaderEngine GetDataReader(ISdmxObjectRetrievalManager retrievalManager)
         {
-            IList<IEdiDataReader> engines = new List<IEdiDataReader>();
+            var engines = new List<IEdiDataReader>();
             foreach (var dataDocument in _dataDocuments)
             {
                 engines.Add(dataDocument.DataReader);
@@ -338,7 +338,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
                 return null;
             }
 
-            IList<IEdiDataReader> engines = new List<IEdiDataReader>();
+            var engines = new List<IEdiDataReader>();
             foreach (var dataDocument in _dataDocuments)
             {
                 if (
@@ -380,7 +380,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
         /// <param name="value">
         ///     The value.
         /// </param>
-        private static void Write(TextWriter outputStreamWriter, string value)
+        private static void Write(StreamWriter outputStreamWriter, string value)
         {
             outputStreamWriter.Write(value);
         }
@@ -390,10 +390,10 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
         /// </summary>
         private void CreateHeader()
         {
-            IList<IDatasetStructureReference> structure = new List<IDatasetStructureReference>();
-            IList<IParty> receiver = new List<IParty>();
+            List<IDatasetStructureReference> structure = new List<IDatasetStructureReference>();
+            var receiver = new List<IParty>();
             IParty sender = null;
-            ISet<string> allreceivers = new HashSet<string>();
+            var allreceivers = new HashSet<string>();
             foreach (var currentReader in _dataDocuments)
             {
                 IEdiDataReader reader = currentReader.DataReader;
