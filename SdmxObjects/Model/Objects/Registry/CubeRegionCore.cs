@@ -43,14 +43,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     The attribute values.
         /// </summary>
-        private readonly IList<IKeyValues> _attributeValues;
+        private readonly List<IKeyValues> _attributeValues;
 
-        private readonly IList<string> _warnings = new List<string>();
+        private readonly List<string> _warnings = new List<string>();
 
         /// <summary>
         ///     The key values.
         /// </summary>
-        private readonly IList<IKeyValues> _keyValues;
+        private readonly List<IKeyValues> _keyValues;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CubeRegionCore" /> class.

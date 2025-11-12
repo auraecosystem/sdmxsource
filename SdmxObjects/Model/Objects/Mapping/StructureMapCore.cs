@@ -50,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <summary>
         ///     The components.
         /// </summary>
-        private readonly IList<IComponentMapObject> _components;
+        private readonly List<IComponentMapObject> _components;
 
         /// <summary>
         ///     The extension.
@@ -366,7 +366,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 throw new SdmxSemmanticException("CategorisationStructure Map missing target component");
             }
 
-            ISet<SdmxStructureType> allowedTypes = new HashSet<SdmxStructureType>();
+            var allowedTypes = new HashSet<SdmxStructureType>();
             allowedTypes.Add(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
             allowedTypes.Add(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd));
             allowedTypes.Add(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow));
@@ -388,7 +388,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
-        private void VerifyTypes(ISet<SdmxStructureType> allowedTypes, SdmxStructureType actualType)
+        private void VerifyTypes(HashSet<SdmxStructureType> allowedTypes, SdmxStructureType actualType)
         {
             if (!allowedTypes.Contains(actualType))
             {

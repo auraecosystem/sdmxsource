@@ -206,7 +206,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Valuelist
             }
             vlMutable = MutableInstance;
 
-            IList<IValueItemMutableObject> toKeep = new List<IValueItemMutableObject>();
+            var toKeep = new List<IValueItemMutableObject>();
             
             foreach (IValueItemMutableObject item in vlMutable.Items)
             {

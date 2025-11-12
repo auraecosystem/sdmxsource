@@ -38,7 +38,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
     {
         private List<string> _sourceComponents = new List<string>();
         private List<string> _targetComponents = new List<string>();
-        private ICrossReference _representationMapRef;
+        private CrossReferenceImpl _representationMapRef;
         private string key;
 
         public ComponentMapV3Core(IComponentMapV3MutableObject bean, IStructureMapV3Object parent) : base(bean, parent)
@@ -137,7 +137,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// </summary>
         public ICrossReference RepresentationMapRef {  get { return _representationMapRef; } }
 
-        private ISet<ICrossReference> GetCrossReferences()
+        private HashSet<ICrossReference> GetCrossReferences()
         {
             var references = new HashSet<ICrossReference>();
             if (_representationMapRef != null)

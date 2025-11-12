@@ -61,7 +61,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         ///     The item by identifier
         /// </summary>
         [NonSerialized]
-        private IDictionary<string, IConceptObject> _itemById = new Dictionary<string, IConceptObject>();
+        private Dictionary<string, IConceptObject> _itemById = new Dictionary<string, IConceptObject>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ConceptSchemeObjectCore" /> class.
@@ -453,7 +453,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         {
             get
             {
-                IList<TextType> returnList = new List<TextType>();
+                var returnList = new List<TextType>();
 
                 var tt = new TextType { TypedValue = ConceptSchemeObject.DefaultSchemeName };
                 returnList.Add(tt);

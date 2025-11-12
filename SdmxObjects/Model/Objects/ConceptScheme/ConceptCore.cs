@@ -137,7 +137,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
             {
                 if (ObjectUtil.ValidCollection(localItemReferenceType.URN))
                 {
-                    IStructureReference structureReference = new StructureReferenceImpl(localItemReferenceType.URN[0]);
+                    StructureReferenceImpl structureReference = new StructureReferenceImpl(localItemReferenceType.URN[0]);
                     _parentConcept = structureReference.ChildReference.Id;
                     _parentAgency = structureReference.MaintainableReference.AgencyId;
                 }

@@ -51,7 +51,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <summary>
         ///     The _code refs.
         /// </summary>
-        private readonly IList<IHierarchicalCode> _codeRefs;
+        private readonly List<IHierarchicalCode> _codeRefs;
 
         /// <summary>
         ///     The _has formal levels.
@@ -414,7 +414,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (!ObjectUtil.ValidCollection(_codeRefs))
+            if (!ObjectUtil.ValidCollection<IHierarchicalCode>(_codeRefs))
             {
                 throw new SdmxSemmanticException("Hierarchy must contain at least one hierarchical code");
             }

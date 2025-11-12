@@ -169,9 +169,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             if (LocalRepresentation == null)
             {
                 // Create a Local Representation if one doesn't exist. The schema insists on there being an Identifiable Reference
-                ITextFormatMutableObject textFormatMutable = new TextFormatMutableCore();
+                var textFormatMutable = new TextFormatMutableCore();
                 textFormatMutable.TextType = TextType.GetFromEnum(TextEnumType.IdentifiableReference);
-                IRepresentationMutableObject representationMutable = new RepresentationMutableCore();
+                var representationMutable = new RepresentationMutableCore();
                 representationMutable.TextFormat = textFormatMutable;
                 LocalRepresentation = new RepresentationCore(representationMutable, this);
                 return;
@@ -183,9 +183,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                 if (LocalRepresentation == null || LocalRepresentation.TextFormat == null
                     || LocalRepresentation.TextFormat.TextType.EnumType != TextEnumType.IdentifiableReference)
                 {
-                    ITextFormatMutableObject textFormatMutable = new TextFormatMutableCore();
+                    var textFormatMutable = new TextFormatMutableCore();
                     textFormatMutable.TextType = TextType.GetFromEnum(TextEnumType.IdentifiableReference);
-                    IRepresentationMutableObject representationMutable = new RepresentationMutableCore();
+                    var representationMutable = new RepresentationMutableCore();
                     representationMutable.TextFormat = textFormatMutable;
                     LocalRepresentation = new RepresentationCore(representationMutable, this);
                 }

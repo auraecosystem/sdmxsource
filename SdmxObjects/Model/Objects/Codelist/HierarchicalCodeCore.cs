@@ -60,7 +60,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <summary>
         ///     The code refs.
         /// </summary>
-        private readonly IList<IHierarchicalCode> _codeRefs;
+        private readonly List<IHierarchicalCode> _codeRefs;
 
         /// <summary>
         ///     The level ref.
@@ -70,7 +70,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <summary>
         ///     The valid from.
         /// </summary>
-        private readonly ISdmxDate _validFrom;
+        private readonly SdmxDateCore _validFrom;
 
         /// <summary>
         ///     The valid to.
@@ -765,7 +765,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
             else
             {
-                IStructureReference localXsRef;
+                StructureReferenceImpl localXsRef;
                 if (codeRef.Urn != null)
                 {
                     localXsRef = new StructureReferenceImpl(codeRef.Urn);
@@ -883,8 +883,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <summary>
         ///     The generate codelist reference.
         /// </summary>
-        /// <returns> The <see cref="ICrossReference" /> . </returns>
-        private ICrossReference GenerateCodelistReference()
+        /// <returns> The <see cref="CrossReferenceImpl" /> . </returns>
+        private CrossReferenceImpl GenerateCodelistReference()
         {
             var hcl = (IHierarchicalCodelistObject)MaintainableParent;
             if (hcl.CodelistRef != null)
@@ -924,7 +924,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 
                 if (_codeReference != null)
                 {
-                    ICrossReference generatedReference = GenerateCodelistReference();
+                    CrossReferenceImpl generatedReference = GenerateCodelistReference();
                     if (!generatedReference.TargetUrn.Equals(_codeReference.TargetUrn))
                     {
                         throw new SdmxSemmanticException(

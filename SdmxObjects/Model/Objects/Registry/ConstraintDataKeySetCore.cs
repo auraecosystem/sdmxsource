@@ -42,7 +42,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     The contstrained keys.
         /// </summary>
-        private readonly IList<IConstrainedDataKey> _contstrainedKeys;
+        private readonly List<IConstrainedDataKey> _contstrainedKeys;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ConstraintDataKeySetCore" /> class.

@@ -54,7 +54,7 @@ namespace Io.Fmr.Validation.Service
         {
             IReferenceMetadataContainer returnContainer = new ReferenceMetadataContainer();
            
-            IStaxReader reader = new StaxReader(rdl);          
+            var reader = new StaxReader(rdl);          
             returnContainer.Header = StaxMetadataHeaderReaderEngineV3.ReaderHeader(reader);
 
             while (reader.MoveNextNode())

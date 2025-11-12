@@ -67,7 +67,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     The concept role.
         /// </summary>
-        private readonly IList<ICrossReference> _conceptRole = new List<ICrossReference>();
+        private readonly List<ICrossReference> _conceptRole = new List<ICrossReference>();
 
         /// <summary>
         ///     The freq dimension.
@@ -561,7 +561,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </returns>
         protected internal override IList<string> GetParentIds(bool includeDifferentTypes)
         {
-            IList<string> returnList = new List<string>();
+            var returnList = new List<string>();
             returnList.Add(Id);
             return returnList;
         }
@@ -703,7 +703,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 }
                 else if (LocalRepresentation == null || LocalRepresentation.TextFormat == null)
                 {
-                    IRepresentationMutableObject rep = new RepresentationMutableCore();
+                    var rep = new RepresentationMutableCore();
                     TextFormatMutableCore textFormatMutable = new TextFormatMutableCore();
                     textFormatMutable.TextType = Api.Constants.TextType.GetFromEnum(TextEnumType.ObservationalTimePeriod);
                     rep.TextFormat = textFormatMutable;
@@ -715,7 +715,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     {
                         // STRIP THE INVALID TEXT FORMAT
                         _log.InfoFormat("Invalid Text Format found on Time Dimensions, removing Text Format : {0}", LocalRepresentation.TextFormat.TextType);
-                        IRepresentationMutableObject representationMutableCore = new RepresentationMutableCore();
+                        var representationMutableCore = new RepresentationMutableCore();
                         representationMutableCore.TextFormat = new TextFormatMutableCore();
                         LocalRepresentation = new RepresentationCore(representationMutableCore, this);
                     }

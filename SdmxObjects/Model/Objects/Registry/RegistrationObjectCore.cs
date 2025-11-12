@@ -404,7 +404,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                IList<ICrossReference> returnList = new List<ICrossReference>();
+                var returnList = new List<ICrossReference>();
                 returnList.Add(ProvisionAgreementRef);
                 return returnList;
             }

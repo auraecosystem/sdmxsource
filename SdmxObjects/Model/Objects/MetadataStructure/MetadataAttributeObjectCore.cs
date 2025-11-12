@@ -46,7 +46,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <summary>
         ///     The metadata attributes.
         /// </summary>
-        private readonly IList<IMetadataAttributeObject> _metadataAttributes;
+        private readonly List<IMetadataAttributeObject> _metadataAttributes;
 
         /// <summary>
         ///     The presentational.
@@ -345,7 +345,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             if (_metadataAttributes != null)
             {
-                ISet<string> conceptIds = new HashSet<string>();
+                var conceptIds = new HashSet<string>();
 
                 foreach (IMetadataAttributeObject metadataAttribute in _metadataAttributes)
                 {

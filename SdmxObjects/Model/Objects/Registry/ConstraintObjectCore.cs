@@ -65,12 +65,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     The _excluded series keys.
         /// </summary>
-        private IConstraintDataKeySet _excludedSeriesKeys;
+        private ConstraintDataKeySetCore _excludedSeriesKeys;
 
         /// <summary>
         ///     The _included series keys.
         /// </summary>
-        private IConstraintDataKeySet _includedSeriesKeys;
+        private ConstraintDataKeySetCore _includedSeriesKeys;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ConstraintObjectCore{T, TK}" /> class.

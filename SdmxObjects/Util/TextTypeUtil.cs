@@ -281,7 +281,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
             IEnumerable<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> textTypeList, 
             ISdmxObject parent)
         {
-            IList<ITextTypeWrapper> returnList = new List<ITextTypeWrapper>();
+            var returnList = new List<ITextTypeWrapper>();
 
             if (textTypeList != null)
             {
@@ -313,7 +313,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
             IList<Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType> textTypeList, 
             ISdmxObject parent)
         {
-            IList<ITextTypeWrapper> returnList = new List<ITextTypeWrapper>();
+            var returnList = new List<ITextTypeWrapper>();
 
             if (textTypeList != null)
             {
@@ -347,7 +347,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         public static IList<ITextTypeWrapper> WrapTextTypeV21<T>(IEnumerable<T> textTypeList, ISdmxObject parent)
             where T : Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.TextType
         {
-            IList<ITextTypeWrapper> returnList = new List<ITextTypeWrapper>();
+            var returnList = new List<ITextTypeWrapper>();
 
             if (textTypeList != null)
             {
@@ -377,7 +377,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// </returns>
         public static IList<ITextTypeWrapper> WrapTextTypeV21(IEnumerable<Name> textTypeList, ISdmxObject parent)
         {
-            IList<ITextTypeWrapper> returnList = new List<ITextTypeWrapper>();
+            var returnList = new List<ITextTypeWrapper>();
 
             if (textTypeList != null)
             {
@@ -407,7 +407,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// </returns>
         public static IList<ITextTypeWrapper> WrapTextTypeV21(IEnumerable<Description> textTypeList, ISdmxObject parent)
         {
-            IList<ITextTypeWrapper> returnList = new List<ITextTypeWrapper>();
+            var returnList = new List<ITextTypeWrapper>();
 
             if (textTypeList != null)
             {

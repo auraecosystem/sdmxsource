@@ -43,7 +43,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     [Serializable]
     public class MeasureListCore : IdentifiableCore, IMeasureList
     {
-        private readonly IList<IMeasure> _measures = new List<IMeasure>();
+        private readonly List<IMeasure> _measures = new List<IMeasure>();
         private readonly IMeasure _primaryMeasure;
 
         /// <summary>

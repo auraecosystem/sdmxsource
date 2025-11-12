@@ -53,7 +53,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// <summary>
         ///     The _process steps.
         /// </summary>
-        private readonly IList<IProcessStepObject> _processSteps;
+        private readonly List<IProcessStepObject> _processSteps;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ProcessObjectCore" /> class.
@@ -356,8 +356,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// </param>
         private static void PopulateProcessStepSets(
             IList<IProcessStepObject> processSteps0, 
-            ISet<string> processStepIds, 
-            ISet<string> processStepReferences)
+            HashSet<string> processStepIds, 
+            HashSet<string> processStepReferences)
         {
             var stack = new Stack<IList<IProcessStepObject>>();
             stack.Push(processSteps0);
@@ -383,8 +383,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            ISet<string> processStepReferences = new HashSet<string>(); // Process Step References
-            ISet<string> processStepIds = new HashSet<string>(); // Process Step Ids
+            var processStepReferences = new HashSet<string>(); // Process Step References
+            var processStepIds = new HashSet<string>(); // Process Step Ids
 
             PopulateProcessStepSets(_processSteps, processStepIds, processStepReferences);
             if (!processStepIds.IsSupersetOf(processStepReferences))

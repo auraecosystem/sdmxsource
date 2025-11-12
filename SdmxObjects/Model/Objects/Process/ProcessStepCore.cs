@@ -52,7 +52,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// <summary>
         ///     The computation.
         /// </summary>
-        private readonly IComputationObject _computation;
+        private readonly ComputationCore _computation;
 
         /// <summary>
         ///     The input.

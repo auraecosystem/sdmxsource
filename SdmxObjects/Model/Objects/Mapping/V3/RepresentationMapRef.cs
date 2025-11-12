@@ -39,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
     public class RepresentationMapRef : SdmxObjectCore, IRepresentationMapRefObject
     {
         private static readonly long serialVersionUID = 1L;
-        private ICrossReference enumerationRef;
+        private CrossReferenceImpl enumerationRef;
         private TextType tt;
 
         public RepresentationMapRef(IRepresentationMapRefMutableObject ImutableObject, ISdmxObject parent)

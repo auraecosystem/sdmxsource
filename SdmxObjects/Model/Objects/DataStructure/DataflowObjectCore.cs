@@ -218,7 +218,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                IList<ICrossReference> returnList = new List<ICrossReference>();
+                var returnList = new List<ICrossReference>();
                 if (_keyFamilyRef != null)
                 {
                     returnList.Add(DataStructureRef);

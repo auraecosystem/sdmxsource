@@ -52,12 +52,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <summary>
         ///     The codelist ref.
         /// </summary>
-        private readonly IList<ICodelistRef> _codelistRef;
+        private readonly List<ICodelistRef> _codelistRef;
 
         /// <summary>
         ///     The hierarchies.
         /// </summary>
-        private readonly IList<IHierarchy> _hierarchies;
+        private readonly List<IHierarchy> _hierarchies;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="HierarchicalCodelistObjectCore" /> class.
@@ -462,7 +462,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             // Ensure codelist refs have unique aliases
             if (_codelistRef != null)
             {
-                ISet<string> codelisAlias = new HashSet<string>();
+                var codelisAlias = new HashSet<string>();
 
                 foreach (ICodelistRef currentRef in _codelistRef)
                 {

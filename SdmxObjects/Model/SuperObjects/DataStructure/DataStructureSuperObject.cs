@@ -54,7 +54,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// <summary>
         ///     The concept codelist map
         /// </summary>
-        private readonly IDictionary<string, ICodelistSuperObject> _conceptCodelistMap =
+        private readonly Dictionary<string, ICodelistSuperObject> _conceptCodelistMap =
             new Dictionary<string, ICodelistSuperObject>();
 
         /// <summary>
@@ -66,7 +66,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// <summary>
         ///     The concept dimension map
         /// </summary>
-        private readonly IDictionary<string, IDimensionSuperObject> _conceptDimensionMap;
+        private readonly Dictionary<string, IDimensionSuperObject> _conceptDimensionMap;
 
         /// <summary>
         ///     The dimensions
@@ -76,7 +76,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// <summary>
         ///     The groups
         /// </summary>
-        private readonly IList<IGroupSuperObject> _groups = new List<IGroupSuperObject>();
+        private readonly List<IGroupSuperObject> _groups = new List<IGroupSuperObject>();
 
         /// <summary>
         ///     The key family
@@ -91,7 +91,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// <summary>
         ///     The referenced codelists
         /// </summary>
-        private readonly ISet<ICodelistSuperObject> _referencedCodelists = new HashSet<ICodelistSuperObject>();
+        private readonly HashSet<ICodelistSuperObject> _referencedCodelists = new HashSet<ICodelistSuperObject>();
 
         /// <summary>
         ///     The SDMX measures
@@ -427,7 +427,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             get
             {
-                ISet<IConceptSuperObject> returnConcepts = new HashSet<IConceptSuperObject>();
+                var returnConcepts = new HashSet<IConceptSuperObject>();
                 foreach (var currentComponent in _conceptComponentMap.Values)
                 {
                     returnConcepts.Add(currentComponent.Concept);
@@ -545,7 +545,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             if (_dimensions != null)
             {
-                IList<IDimensionSuperObject> returnList = new List<IDimensionSuperObject>();
+                var returnList = new List<IDimensionSuperObject>();
                 foreach (var dim in _dimensions)
                 {
                     if (include != null && include.Length > 0)
@@ -611,7 +611,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// </returns>
         public IList<IAttributeSuperObject> GetGroupAttributes(string groupId, bool includeDimensionGroups)
         {
-            IList<IAttributeSuperObject> returnList = new List<IAttributeSuperObject>();
+            var returnList = new List<IAttributeSuperObject>();
             foreach (var attr in BuiltFrom.GetGroupAttributes(groupId, includeDimensionGroups))
             {
                 returnList.Add((IAttributeSuperObject)GetComponentById(attr.Id));
@@ -631,7 +631,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             foreach (var g in _groups)
             {
-                ISet<string> grpDims = new HashSet<string>();
+                var grpDims = new HashSet<string>();
                 foreach (var d in g.Dimensions)
                 {
                     grpDims.Add(d.Id);
@@ -651,7 +651,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// </summary>
         /// <param name="type">The type.</param>
         /// <returns>The list of attribute super objects</returns>
-        private IList<IAttributeSuperObject> GetAttribute(AttributeAttachmentLevel type)
+        private List<IAttributeSuperObject> GetAttribute(AttributeAttachmentLevel type)
         {
             return _attributes.Where(currentAttribute => currentAttribute.AttachmentLevel.Equals(type)).ToList();
         }

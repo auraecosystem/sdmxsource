@@ -44,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
     public class HierarchyCore30 : MaintainableObjectCore<IHierarchyV30, IHierarchyMutableObjectV30>, IHierarchyV30
     {
         private const long serialVersionUID = 14L;
-        private IList<IHierarchicalCode> codeRefs = new List<IHierarchicalCode>();
+        private List<IHierarchicalCode> codeRefs = new List<IHierarchicalCode>();
         private ILevelObject level;
         private bool hasFormalLevels;
 
@@ -222,7 +222,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                         continue;
                     }
 
-                    ISdmxPeriod datePeriod = new SdmxPeriodCore(validFrom, validTo);
+                    SdmxPeriodCore datePeriod = new SdmxPeriodCore(validFrom, validTo);
 
                     if (datePeriod.IsInPeriod(thisDatePeriod))
                     {
@@ -264,7 +264,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                             continue;
                         }
 
-                        ISdmxPeriod datePeriod = new SdmxPeriodCore(validFrom, validTo);
+                        SdmxPeriodCore datePeriod = new SdmxPeriodCore(validFrom, validTo);
 
                         if (!datePeriod.IsFullyInPeriod(thisDatePeriod))
                         {

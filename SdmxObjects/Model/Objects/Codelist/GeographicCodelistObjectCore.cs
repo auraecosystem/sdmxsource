@@ -303,7 +303,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         ///     The parent Child Map.
         /// </param>
         private static void IterateParentMap(
-            ISet<IGeoFeatureSetCode> children,
+            HashSet<IGeoFeatureSetCode> children,
             IGeoFeatureSetCode parentCode,
             Dictionary<IGeoFeatureSetCode, HashSet<IGeoFeatureSetCode>> parentChildMap)
         {
@@ -312,7 +312,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 return;
             }
 
-            var stack = new Stack<ISet<IGeoFeatureSetCode>>();
+            var stack = new Stack<HashSet<IGeoFeatureSetCode>>();
             stack.Push(children);
             while (stack.Count > 0)
             {

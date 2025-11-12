@@ -45,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     {
         #region fields
 
-        private readonly IList<IStructureReference> _structureReferences = new List<IStructureReference>();
+        private readonly List<IStructureReference> _structureReferences = new List<IStructureReference>();
 
         private readonly string[] _versionWildcards = new string[] {"*", "~", "+" };
 

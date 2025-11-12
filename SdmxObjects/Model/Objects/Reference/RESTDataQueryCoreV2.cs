@@ -48,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     /// </summary>
     public class RESTDataQueryCoreV2 : RESTDataQueryCore, IRestDataQueryV2
     {
-        private readonly IList<IStructureReference> _structureReferences = new List<IStructureReference>();
+        private readonly List<IStructureReference> _structureReferences = new List<IStructureReference>();
 
         private readonly string[] _versionWildcards = { "*", "~", "+" };
 

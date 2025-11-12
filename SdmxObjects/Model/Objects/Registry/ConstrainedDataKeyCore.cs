@@ -50,12 +50,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     The _key values.
         /// </summary>
-        private readonly IList<IConstrainedKeyValue> _keyValues;
+        private readonly List<IConstrainedKeyValue> _keyValues;
 
         /// <summary>
         ///     The _component values
         /// </summary>
-        private readonly IList<IConstrainedKeyValue> _componentValues;
+        private readonly List<IConstrainedKeyValue> _componentValues;
 
         /// <summary>
         ///     The validity Period

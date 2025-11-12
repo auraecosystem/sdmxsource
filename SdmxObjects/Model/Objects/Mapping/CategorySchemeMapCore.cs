@@ -48,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <summary>
         ///     The category maps.
         /// </summary>
-        private readonly IList<ICategoryMap> _categoryMaps;
+        private readonly List<ICategoryMap> _categoryMaps;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CategorySchemeMapCore" /> class.

@@ -45,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     [Serializable]
     public class MeasureCore : ComponentCore, IMeasure
     {
-        private readonly IList<ICrossReference> _conceptRoles = new List<ICrossReference>();
+        private readonly List<ICrossReference> _conceptRoles = new List<ICrossReference>();
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////BUILD FROM MUTABLE OBJECT            //////////////////////////////////////////////////
@@ -200,7 +200,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </returns>
         protected internal override IList<string> GetParentIds(bool includeDifferentTypes)
         {
-            IList<string> returnList = new List<string>();
+            var returnList = new List<string>();
             returnList.Add(Id);
             return returnList;
         }

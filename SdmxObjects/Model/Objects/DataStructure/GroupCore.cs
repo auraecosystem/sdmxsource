@@ -53,7 +53,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     The dimension ref.
         /// </summary>
-        private readonly IList<string> _dimensionRef;
+        private readonly List<string> _dimensionRef;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="GroupCore" /> class.

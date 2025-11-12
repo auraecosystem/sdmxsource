@@ -42,9 +42,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
     public class StructureMapV3Core : MaintainableObjectCore<IStructureMapV3Object, IStructureMapV3Mutable>, IStructureMapV3Object
     {
         private static readonly long serialVersionUID = 2L;
-        private ICrossReference _sourceRef;
-        private ICrossReference _targetRef;
-        private ICrossReference _timeFormatMapping;
+        private CrossReferenceImpl _sourceRef;
+        private CrossReferenceImpl _targetRef;
+        private CrossReferenceImpl _timeFormatMapping;
         private Dictionary<string, string> _fixedOutputs = new Dictionary<string, string>();
         private Dictionary<string, string> _fixedInputs = new Dictionary<string, string>();
         private List<IComponentMapV3Object> _componentMap = new List<IComponentMapV3Object>();
@@ -147,7 +147,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             return new StructureMapV3Core(this, actualLocation, isServiceUrl);
         }
 
-        private void ValidateReference(ICrossReference reference)
+        private void ValidateReference(CrossReferenceImpl reference)
         {
             if (reference != null)
             {
@@ -217,7 +217,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         public override ISet<ICrossReference> CrossReferences => GetCrossReferences();
 
-        private ISet<ICrossReference> GetCrossReferences()
+        private HashSet<ICrossReference> GetCrossReferences()
         {
             var references = new HashSet<ICrossReference>();
             references.Add(_sourceRef);

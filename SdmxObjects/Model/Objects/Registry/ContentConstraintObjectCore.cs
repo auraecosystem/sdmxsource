@@ -651,7 +651,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             ValidateMaintainableAttributes();
 
-            IDictionary<string, ISet<string>> includedCodesForKey = new Dictionary<string, ISet<string>>();
+            var includedCodesForKey = new Dictionary<string, ISet<string>>();
             ISet<string> wildcardedConcepts = new HashSet<string>();
 
             if (IncludedSeriesKeys != null)

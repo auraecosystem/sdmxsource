@@ -50,12 +50,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <summary>
         ///     The metadata attributes.
         /// </summary>
-        private readonly IList<IMetadataAttributeObject> _metadataAttributes;
+        private readonly List<IMetadataAttributeObject> _metadataAttributes;
 
         /// <summary>
         ///     The target metadatas.
         /// </summary>
-        private readonly IList<string> _targetMetadatas;
+        private readonly List<string> _targetMetadatas;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ReportStructureCore" /> class.
@@ -308,13 +308,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (!ObjectUtil.ValidCollection(_metadataAttributes))
+            if (!ObjectUtil.ValidCollection<IMetadataAttributeObject>(_metadataAttributes))
             {
                 throw new SdmxSemmanticException(
                     "Report CategorisationStructure requires at least one Metadata Attribute");
             }
 
-            if (!ObjectUtil.ValidCollection(_targetMetadatas))
+            if (!ObjectUtil.ValidCollection<string>(_targetMetadatas))
             {
                 throw new SdmxSemmanticException("Report CategorisationStructure requires at least one Metadata Target");
             }

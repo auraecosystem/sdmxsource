@@ -54,32 +54,32 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <summary>
         ///     The category scheme ref.
         /// </summary>
-        private readonly IList<ICrossReference> _categorySchemeRef;
+        private readonly List<ICrossReference> _categorySchemeRef;
 
         /// <summary>
         ///     The concept scheme ref.
         /// </summary>
-        private readonly IList<ICrossReference> _conceptSchemeRef;
+        private readonly List<ICrossReference> _conceptSchemeRef;
 
         /// <summary>
         ///     The hier codelist ref.
         /// </summary>
-        private readonly IList<ICrossReference> _hierCodelistRef;
+        private readonly List<ICrossReference> _hierCodelistRef;
 
         /// <summary>
         ///     The key family ref.
         /// </summary>
-        private readonly IList<ICrossReference> _keyFamilyRef;
+        private readonly List<ICrossReference> _keyFamilyRef;
 
         /// <summary>
         ///     The metadata structure ref.
         /// </summary>
-        private readonly IList<ICrossReference> _metadataStructureRef;
+        private readonly List<ICrossReference> _metadataStructureRef;
 
         /// <summary>
         ///     The org scheme ref.
         /// </summary>
-        private readonly IList<ICrossReference> _orgSchemeRef;
+        private readonly List<ICrossReference> _orgSchemeRef;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="RelatedStructuresCore" /> class.
@@ -489,11 +489,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         ///     The structure references.
         /// </param>
         /// <returns>
-        ///     The <see cref="IList{ICrossReference}" /> .
+        ///     The <see cref="List{ICrossReference}" /> .
         /// </returns>
-        private IList<ICrossReference> CreateCrossReferenceList(IEnumerable<IStructureReference> structureReferences)
+        private List<ICrossReference> CreateCrossReferenceList(IEnumerable<IStructureReference> structureReferences)
         {
-            IList<ICrossReference> retrurnList = new List<ICrossReference>();
+            var retrurnList = new List<ICrossReference>();
             if (structureReferences != null)
             {
                 foreach (IStructureReference currentStructureReference in structureReferences)

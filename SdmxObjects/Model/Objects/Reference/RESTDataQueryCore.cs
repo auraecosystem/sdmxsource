@@ -84,7 +84,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <summary>
         ///     The end period
         /// </summary>
-        private ISdmxDate _endPeriod;
+        private SdmxDateCore _endPeriod;
 
         /// <summary>
         ///     The first n observation

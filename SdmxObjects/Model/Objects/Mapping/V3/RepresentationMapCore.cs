@@ -173,7 +173,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
 
         protected override ISet<ICrossReference> GetCrossReferenceInternal()
         {
-            ISet<ICrossReference> references = new HashSet<ICrossReference>();
+            var references = new HashSet<ICrossReference>();
             foreach (IMappedRelationshipObject mappedRelationship in mappedValues)
             {
                 int sourceIdx = 0;

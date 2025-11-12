@@ -486,7 +486,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         ///     The parent Child Map.
         /// </param>
         private static void IterateParentMap(
-            ISet<ICode> children, 
+            HashSet<ICode> children, 
             ICode parentCode, 
             Dictionary<ICode, HashSet<ICode>> parentChildMap)
         {
@@ -495,7 +495,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 return;
             }
 
-            var stack = new Stack<ISet<ICode>>();
+            var stack = new Stack<HashSet<ICode>>();
             stack.Push(children);
             while (stack.Count > 0)
             {

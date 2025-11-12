@@ -46,12 +46,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// <summary>
         ///     The dimension
         /// </summary>
-        private readonly IList<IDimensionSuperObject> _dimension = new List<IDimensionSuperObject>();
+        private readonly List<IDimensionSuperObject> _dimension = new List<IDimensionSuperObject>();
 
         /// <summary>
         ///     The dimension map
         /// </summary>
-        private readonly IDictionary<string, IDimensionSuperObject> _dimensionMap =
+        private readonly Dictionary<string, IDimensionSuperObject> _dimensionMap =
             new Dictionary<string, IDimensionSuperObject>();
 
         /// <summary>

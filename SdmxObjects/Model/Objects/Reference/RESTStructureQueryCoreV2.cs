@@ -43,7 +43,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     [Obsolete("use RestV2CommonStructureQueryBuilder")]
     public class RESTStructureQueryCoreV2 : RESTStructureQueryCore
     {
-        private ISet<IStructureReference> _structureReferences = new HashSet<IStructureReference>();
+        private HashSet<IStructureReference> _structureReferences = new HashSet<IStructureReference>();
 
         private readonly string _latestLiteral = ArtefactVersionQueryType.GetFromEnum(ArtefactVersionQueryEnumType.Latest).VersionType;
 

@@ -42,7 +42,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Refmetadata
     public class ReportedMetadataSetCore : MaintainableObjectCore<IReportedMetadataSetObject, IReportedMetadataSetMutableObject>, IReportedMetadataSetObject          
     {
 
-        private readonly ICrossReference reportedAgainst;
+        private readonly CrossReferenceImpl reportedAgainst;
         private IList<IStructureReference> targets;
         private IList<IReportedMetadataAttributeObject> attributes;
 
