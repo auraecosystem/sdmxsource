@@ -946,7 +946,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                                 ? hcl.Parents 
                                 : null;
 
-                            if (parents!=null && parents.Any())
+                            if (parents!=null && parents.Count > 0)
                             {
                                 StructureJsonGenerator.WriteArrayFieldStart("parents");
                                 foreach (var p in parents)

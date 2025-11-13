@@ -42,7 +42,7 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Manager.Common
         public AvailabilityQueryWriterManager(params IAvailabilityQueryWriterFactory[] availabilityQueryWriterFactories)
         {
             _availabilityQueryWriterFactories = availabilityQueryWriterFactories ?? throw new ArgumentNullException(nameof(availabilityQueryWriterFactories));
-            if (!availabilityQueryWriterFactories.Any())
+            if (availabilityQueryWriterFactories.Length == 0)
             {
                 throw new ArgumentException("Empty availability query common factories");
             }

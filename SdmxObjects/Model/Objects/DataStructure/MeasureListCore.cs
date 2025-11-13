@@ -72,7 +72,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 // TODO maybe throw an exception if both are set since they are mutally exclusive ?
                 MeasureCore item = new MeasureCore(measureList.PrimaryMeasure, this);
                 _primaryMeasure = item;
-                if (_measures == null || !_measures.Any())
+                if (_measures == null || _measures.Count == 0)
                 {
                     _measures.Add(item);
                 }

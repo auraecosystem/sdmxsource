@@ -80,11 +80,11 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2.Util
                         memberValues.Add(member);
                     }
                 }
-                if (wildcaredMembers.Any())
+                if (wildcaredMembers.Count > 0)
                 {
                     JsonWriterUtil.WriteStringArray(writer, "wildcardedMemberValues", wildcaredMembers);
                 }
-                if (memberValues.Any())
+                if (memberValues.Count > 0)
                 {
                     WriteInheritanceMemberValues(memberValues, writer);
                 }

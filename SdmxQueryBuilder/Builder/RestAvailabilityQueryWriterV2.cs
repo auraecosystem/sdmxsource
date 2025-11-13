@@ -165,7 +165,7 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Builder
                     values.Add(filter.EndPeriod.DateInSdmxFormat);
                 }
             }
-            if (values.Any())
+            if (values.Count > 0)
             {
                 queryParameters.Put(GetCompParameter(DimensionObject.TimeDimensionFixedId), string.Join("", values));
             }
@@ -257,7 +257,7 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Builder
 
         private static void AppendLogicalOperatorIfNotEmpty(List<string> values, LogicalOperator logicalOperator)
         {
-            if (values.Any())
+            if (values.Count > 0)
             {
                 if (logicalOperator == LogicalOperator.And)
                 {

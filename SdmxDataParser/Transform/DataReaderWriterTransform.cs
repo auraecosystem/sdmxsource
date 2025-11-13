@@ -391,7 +391,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
                     dataWriterEngine.WriteObservation(obs.ObsTime);
                     foreach (var measureValues in obs.GetMeasures())
                     {
-                        if (measureValues.ComplexNodeValues != null && measureValues.ComplexNodeValues.Any())
+                        if (measureValues.ComplexNodeValues != null && measureValues.ComplexNodeValues.Count > 0)
                         {
                             dataWriterEngine.WriteComplexMeasureValue(measureValues);
                         }

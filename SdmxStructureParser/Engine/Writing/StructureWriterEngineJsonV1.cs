@@ -1555,7 +1555,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         private void WriteValues(string propertyName, IEnumerable<string> values)
         {
             var valuesArray = values == null ? null : values as string[] ?? values.ToArray();
-            if (valuesArray == null || !valuesArray.Any())
+            if (valuesArray == null || valuesArray.Length == 0)
             {
                 return;
             }
@@ -2028,7 +2028,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             var maintainableObject = identifiableObject as IMaintainableObject;
 
             var shouldWriteSelfReference = HeaderScope.WriteUrn;
-            var shouldWriteCrossReferences = HeaderScope.WriteUrn && crossReferences.Any();
+            var shouldWriteCrossReferences = HeaderScope.WriteUrn && crossReferences.Count > 0;
             var shouldWriteExternalReference = maintainableObject?.IsExternalReference != null && maintainableObject.IsExternalReference.IsTrue;
 
             if (!shouldWriteSelfReference && !shouldWriteExternalReference && !shouldWriteCrossReferences)

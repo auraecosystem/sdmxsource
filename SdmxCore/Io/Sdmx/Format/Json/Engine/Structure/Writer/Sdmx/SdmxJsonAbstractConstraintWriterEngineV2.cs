@@ -152,7 +152,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
                 jsonGenerator.WriteStartObject();
                 SdmxJsonStaticHelper.WriteNonNullString(jsonGenerator, "id", kv.Concept);
                 jsonGenerator.WriteArrayFieldStart("values");
-                if (kv.ComplexNodeValues.Any())
+                if (kv.ComplexNodeValues.Count > 0)
                 {
                     foreach (var complex in kv.ComplexNodeValues)
                     {

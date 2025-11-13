@@ -67,7 +67,7 @@ namespace SdmxCore.Io.Sdmx.Parsers
                     }
 
                     var reliesOn = reader.GetReliesOn();
-                    if (!reliesOn.Any() || reliesOn.All(processedTypes.Contains))
+                    if (reliesOn.Count == 0 || reliesOn.All(processedTypes.Contains))
                     {
                         sdmxBeans.AddIdentifiables(reader.BuildMaintainable(jReader, wrappedRetrievalManager));
                         processedTypes.Add(reader.SupportedType);
@@ -87,7 +87,7 @@ namespace SdmxCore.Io.Sdmx.Parsers
                     }
                 }
 
-                while (toProcess.Any())
+                while (toProcess.Count > 0)
                 {
                     jReader.Reset();
 
@@ -125,7 +125,7 @@ namespace SdmxCore.Io.Sdmx.Parsers
                                 processedTypes.Add(reader.SupportedType);
                                 toProcess.Remove(reader.SupportedType);
 
-                                if (!toProcess.Any())
+                                if (toProcess.Count == 0)
                                 {
                                     break;
                                 }

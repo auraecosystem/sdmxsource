@@ -163,7 +163,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
 
                 if (allowedContentConstraintObjects != null)
                 {
-                    if (complexDataQuerySelectionGroups.Any())
+                    if (complexDataQuerySelectionGroups.Count > 0)
                     {
                         complexDataQuerySelectionGroups.Add(new ComplexDataQuerySelectionGroupImpl(new HashSet<IComplexDataQuerySelection>(), null, orderedOperatorFrom, null, orderedOperatorTo, null));
                     }

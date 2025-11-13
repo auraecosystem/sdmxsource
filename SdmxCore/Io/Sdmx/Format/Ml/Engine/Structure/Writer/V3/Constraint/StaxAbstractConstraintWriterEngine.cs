@@ -169,7 +169,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Constraint
                 {
                     writer.WriteAttribute("removePrefix", kv.IsRemovePrefix().ToString().ToLower());
                 }
-                if (kv.ComplexNodeValues.Any())
+                if (kv.ComplexNodeValues.Count > 0)
                 {
                     foreach (var complex in kv.ComplexNodeValues)
                     {

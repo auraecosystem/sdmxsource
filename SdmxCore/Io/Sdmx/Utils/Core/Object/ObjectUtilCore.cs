@@ -176,7 +176,7 @@ namespace Io.Sdmx.Utils.Core.Object
 
         public static bool IsInteger(string s, int radix)
         {
-            if (s.Any())
+            if (s.Length > 0)
             {
                 return false;
             }
@@ -712,7 +712,7 @@ namespace Io.Sdmx.Utils.Core.Object
         /// </returns> 
         public static bool ValidCollection<T>(ICollection<T> collection)
         {
-            return collection != null && collection.Any();
+            return collection != null && collection.Count > 0;
         }
 
         /// <summary> 
