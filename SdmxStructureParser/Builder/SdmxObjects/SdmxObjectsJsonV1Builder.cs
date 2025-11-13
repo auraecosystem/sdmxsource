@@ -1188,10 +1188,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 //might be version 3.0
                 else
                 {
-                    this.isFinal = VersionableUtil.IsFinal(this.version);
+                    this.isFinal = VersionableUtil.IsSemanticArtefactVersion(version) && VersionableUtil.IsFinal(this.version);
                 }
-
-                
 
                 if (jo["validFrom"] != null)
                 {
