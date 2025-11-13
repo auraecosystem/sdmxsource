@@ -50,6 +50,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+    using Org.Sdmxsource.Util;
     using Sdmx.SdmxObjects.Model.Mutable.Codelist;
     using Sdmx.SdmxObjects.Model.Mutable.ConceptScheme;
     using Sdmx.SdmxObjects.Model.Objects.Codelist;
@@ -1175,15 +1176,22 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     this.agencyID = jo.Value<string>("agencyID");
                 }//todo: Else throw exception because field is mandatory
 
-                if (jo["isFinal"] != null)
-                {
-                    this.isFinal = jo.Value<bool>("isFinal");
-                }
-
                 if (jo["version"] != null)
                 {
                     this.version = jo.Value<string>("version");
                 }//todo: Else throw exception because field is mandatory
+
+                if (jo["isFinal"] != null)
+                {
+                    this.isFinal = jo.Value<bool>("isFinal");
+                }
+                //might be version 3.0
+                else
+                {
+                    this.isFinal = VersionableUtil.IsFinal(this.version);
+                }
+
+                
 
                 if (jo["validFrom"] != null)
                 {
