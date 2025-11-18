@@ -540,7 +540,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             _jsonGenerator.WriteEndObject();
         }
 
-        private string ComputeDimensionAtObs(IDataStructureObject dsd)
+        private static string ComputeDimensionAtObs(IDataStructureObject dsd)
         {
             // It cannot be null
             string dimensionAtObservation = null;

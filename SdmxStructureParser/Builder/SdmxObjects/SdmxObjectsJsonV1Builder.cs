@@ -158,7 +158,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             return beans;
         }
 
-        private void ProcessDatastructures(JToken dataStructures, SdmxObjectsImpl beans)
+        private static void ProcessDatastructures(JToken dataStructures, SdmxObjectsImpl beans)
         {
             if (dataStructures == null || beans == null)
             {
@@ -444,7 +444,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             }
             return null;
         }
-        private RepresentationMutableCore SetRappresentation(DataStructureDTO.Localrepresentation representation, bool codeList)
+        private static RepresentationMutableCore SetRappresentation(DataStructureDTO.Localrepresentation representation, bool codeList)
         {
             if (representation != null && !string.IsNullOrWhiteSpace(representation.Enumeration))
             {
@@ -489,7 +489,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <returns>
         /// The <see cref="IList{IAnnotationMutableObject}"/>.
         /// </returns>
-        private void ProcessAnnotations(JToken data, IAnnotableMutableObject annotableMutableObject)
+        private static void ProcessAnnotations(JToken data, IAnnotableMutableObject annotableMutableObject)
         {
             if (data["annotations"] != null && annotableMutableObject != null)
             {
@@ -763,7 +763,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <param name="items"></param>
         /// <param name="type"></param>
         /// <param name="itemScheme"></param>
-        private void ProcessItems<T, V>(JArray items, string type, IEnumerable<T> itemScheme) where T : class, IItemMutableObject where V : T, new()
+        private static void ProcessItems<T, V>(JArray items, string type, IEnumerable<T> itemScheme) where T : class, IItemMutableObject where V : T, new()
         {
             if (items != null && itemScheme != null)
             {
@@ -815,7 +815,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// </summary>
         /// <param name="conceptData"></param>
         /// <param name="conceptMutableObject"></param>
-        private void ProcessConceptSpecific(JObject conceptData, IConceptMutableObject conceptMutableObject)
+        private static void ProcessConceptSpecific(JObject conceptData, IConceptMutableObject conceptMutableObject)
         {
             if (conceptData != null && conceptMutableObject != null)
             {
@@ -1089,7 +1089,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <returns>
         /// The <see cref="Core"/>.
         /// </returns>
-        private Core ProcessMaintainableMutableObject(JObject data, IMaintainableMutableObject mutableCore)
+        private static Core ProcessMaintainableMutableObject(JObject data, IMaintainableMutableObject mutableCore)
         {
             Core core = new Core(data);
             mutableCore.AgencyId = core.agencyID;
@@ -1107,7 +1107,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             return core;
         }
 
-        private void ProcessNameableMutableObject(JObject data, INameableMutableObject nameableObject)
+        private static void ProcessNameableMutableObject(JObject data, INameableMutableObject nameableObject)
         {
             if (data != null && nameableObject != null)
             {
