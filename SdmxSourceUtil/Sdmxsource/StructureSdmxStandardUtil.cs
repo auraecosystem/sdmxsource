@@ -12,13 +12,16 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
 using Org.Sdmxsource.Sdmx.Util.Objects;
 using Org.Sdmxsource.Sdmx.Util.Objects.Annotation;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+using Org.Sdmxsource.Util;
 
 namespace Org.Sdmxsource
 {
     public static class StructureSdmxStandardUtil
     {
-        public static void UpdateAnnotationsForIncompatibleArtefacts(IStructureFormat outputFormat, ISdmxObjects requestedObjects)
+        public static ISdmxObjects UpdateAnnotationsForIncompatibleArtefacts(IStructureFormat outputFormat, ISdmxObjects requestedObjects)
         {
+            ISdmxObjects objectsWithAnnotations = new SdmxObjectsImpl();
             var stubMappings = new List<(IMaintainableObject Source, IMaintainableObject Target)>();
             stubMappings.AddRange(CheckDsds(requestedObjects.DataStructures, outputFormat));
             stubMappings.AddRange(CheckMsd(requestedObjects.MetadataStructures,outputFormat));
@@ -30,16 +33,41 @@ namespace Org.Sdmxsource
             stubMappings.AddRange(CheckHierachy(requestedObjects.Hierarchies, outputFormat));
             //should we also check geospatial_geogridcodelist,geospatial_geographiccodelist,geospatial_geocomponents?
 
-            foreach (var mappings in stubMappings)
+            foreach(var maintanable in requestedObjects.GetAllMaintainables())
             {
-                //we replace only artefacts that have a SdmxVersion
-                if (mappings.Source.SdmxVersion != SdmxStandard.Null)
+                var artefactToBeReplaced = stubMappings.FirstOrDefault(x => x.Source == maintanable);
+                if (ShouldReplace(artefactToBeReplaced))
                 {
-                    requestedObjects.RemoveMaintainable(mappings.Source);
-                    requestedObjects.AddIdentifiable(mappings.Target);
+                    if (!IsDSDAndJSON10(artefactToBeReplaced, outputFormat))
+                    {
+                        objectsWithAnnotations.AddIdentifiable(artefactToBeReplaced.Target);
+                    }
+                }
+                else 
+                {
+                    objectsWithAnnotations.AddIdentifiable(maintanable);
                 }
             }
-            
+
+            return objectsWithAnnotations;
+        }
+
+        private static bool ShouldReplace((IMaintainableObject Source, IMaintainableObject Target) artefactToBeReplaced)
+        {
+            //we remove if there is a match
+            return artefactToBeReplaced.Source != null &&
+                   artefactToBeReplaced.Source.SdmxVersion != SdmxStandard.Null &&
+                   artefactToBeReplaced.Target != null;
+        }
+
+        private static bool IsDSDAndJSON10((IMaintainableObject Source, IMaintainableObject Target) artefactToBeReplaced, IStructureFormat outputFormat)
+        { 
+            return artefactToBeReplaced.Source != null &&
+                   artefactToBeReplaced.Source.SdmxVersion != SdmxStandard.Null &&
+                   artefactToBeReplaced.Target != null &&
+                   artefactToBeReplaced.Source.StructureType == SdmxStructureEnumType.Dsd &&
+                   outputFormat.SdmxOutputFormat.EnumType == StructureOutputFormatEnumType.JsonV10; 
+        
         }
 
         private static List<(IMaintainableObject Source, IMaintainableObject Target)> CheckHierachy(ISet<IHierarchyV30> hierarchies, IStructureFormat outputFormat)
@@ -233,7 +261,53 @@ namespace Org.Sdmxsource
                 AddText("en", annotationText);
             return mutableStub.ImmutableInstance;
         }
+
+        /// <summary>
+        /// Removes duplicate artefacts for outputFormat prior to 3.0
+        /// </summary>
+        /// <param name="outputFormat"></param>
+        /// <param name="sdmxObjects"></param>
+        public static ISdmxObjects RemoveDuplicatesForOutputVersionPriorTo30(IStructureFormat outputFormat, ISdmxObjects sdmxObjects)
+        {
+            ISdmxObjects nonDuplicateArtefacts = new SdmxObjectsImpl();
+            if (IsPriorToThreePointZero(outputFormat))
+            {
+                //we want to remove the artefacts of the same type with the same URN(agency, id, version)
+                // and if there are such artefacts we remove the one that is not final
+                ISet<IMaintainableObject> maintanable = sdmxObjects.GetAllMaintainables();
+                var duplicatesWhereNotFinal = maintanable.GroupBy(x => (x.AgencyId,x.Id,VersionableUtil.FormatVersionForSdmx21(x.Version)))
+                                                         .Where(g => g.Count() > 1) // only duplicates
+                                                         .Select(g =>g.FirstOrDefault(x => !x.IsFinal.IsTrue))
+                                                         .Where(x => x != null)      // remove nulls if no such item found
+                                                         .ToList();
+
+                foreach( var maintainable in sdmxObjects.GetAllMaintainables())
+                {
+                    if (!duplicatesWhereNotFinal.Contains(maintainable))
+                    {
+                        nonDuplicateArtefacts.AddIdentifiable(maintainable);
+                    }
+                }
+
+                return nonDuplicateArtefacts;
+            }
+
+            return sdmxObjects;
+        }
+
+        /// <summary>
+        /// Modifies sdmx objects in order to ensure compatibility with the requested format
+        /// </summary>
+        /// <param name="outputFormat"></param>
+        /// <param name="sdmxObjects"></param>
+        /// <returns></returns>
+        public static ISdmxObjects EnsureCompatibilityWithOutputFormat(IStructureFormat outputFormat, ISdmxObjects sdmxObjects)
+        {
+            var objectsWithAnnotations = UpdateAnnotationsForIncompatibleArtefacts(outputFormat, sdmxObjects);
+            return RemoveDuplicatesForOutputVersionPriorTo30(outputFormat, objectsWithAnnotations);
+        }
     }
+
 
     public static class SdmxStandardExtensions
     {
