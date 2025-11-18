@@ -549,7 +549,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
-        private void MergeKeyValues(IList<IKeyValuesMutable> existingKeyValues, IList<IKeyValues> toMerge)
+        private static void MergeKeyValues(IList<IKeyValuesMutable> existingKeyValues, IList<IKeyValues> toMerge)
         {
             foreach (IKeyValues currentKeyValues in toMerge)
             {
@@ -745,7 +745,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
-        private void ValidateNoKeyValuesDuplicates(IKeyValues kvs, IList<IKeyValues> kvsList)
+        private static void ValidateNoKeyValuesDuplicates(IKeyValues kvs, IList<IKeyValues> kvsList)
         {
             foreach (IKeyValues currentKvs in kvsList)
             {

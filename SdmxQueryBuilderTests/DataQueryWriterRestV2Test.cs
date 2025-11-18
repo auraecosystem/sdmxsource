@@ -102,7 +102,7 @@ namespace SdmxQueryBuilderTests
             return dsds;
         }
 
-        private List<IDataflowObject> GetDataflows()
+        private static List<IDataflowObject> GetDataflows()
         {
             return new List<IDataflowObject>
             {

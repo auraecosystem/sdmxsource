@@ -76,7 +76,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
         /// <param name="updateReferences">
         ///     The update references.
         /// </param>
-        private void UpdateInputOutput(
+        private static void UpdateInputOutput(
             IList<IInputOutputMutableObject> inputOutput, 
             IDictionary<IStructureReference, IStructureReference> updateReferences)
         {

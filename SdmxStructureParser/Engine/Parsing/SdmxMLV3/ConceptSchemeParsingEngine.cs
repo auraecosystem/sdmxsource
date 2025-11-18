@@ -38,7 +38,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
             return new ConceptSchemeParserConfig(ParseIsoConceptReference, ParseRepresentation);
         }
 
-        private void ParseIsoConceptReference(IConceptMutableObject obj, XmlReader reader)
+        private static void ParseIsoConceptReference(IConceptMutableObject obj, XmlReader reader)
         {
             StructureReferenceImpl s = new StructureReferenceImpl();
             Dictionary<string, XmlParsingConsumer<StructureReferenceImpl>> consumerMap = new Dictionary<string, XmlParsingConsumer<StructureReferenceImpl>>();

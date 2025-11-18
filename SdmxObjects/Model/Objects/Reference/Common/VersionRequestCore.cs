@@ -272,7 +272,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
             }
         }
 
-        private int VersionAsInt(string particle)
+        private static int VersionAsInt(string particle)
         {
             // Define regex to match any wildcard character
             Regex wildCardRegex = new Regex(@"[+~*]");

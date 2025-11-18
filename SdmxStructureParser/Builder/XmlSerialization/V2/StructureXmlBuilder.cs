@@ -615,7 +615,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <param name="xmlObject">
         /// The XML object.
         /// </param>
-        private void AddXmlObjectToContainer(OrganisationSchemesType container, OrganisationSchemeType xmlObject)
+        private static void AddXmlObjectToContainer(OrganisationSchemesType container, OrganisationSchemeType xmlObject)
         {
             container.OrganisationScheme.Add(xmlObject);
         }

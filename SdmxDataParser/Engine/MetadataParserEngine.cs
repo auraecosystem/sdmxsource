@@ -75,7 +75,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             return new MetadataObjectCore(metadata);
         }
 
-        private GenericMetadataHeaderType buildHead(JObject jObject)
+        private static GenericMetadataHeaderType buildHead(JObject jObject)
         {
             string id = null;
             DateTime? prepared = null;

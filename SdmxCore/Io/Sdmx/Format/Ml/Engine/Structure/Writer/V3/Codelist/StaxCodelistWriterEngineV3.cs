@@ -42,7 +42,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Codelist
             WriteCodelistExtensions(maint.CodelistExtensions, externalLinks, writer);
         }
 
-        private void WriteCodelistExtensions(IList<ICodelistInheritanceRule> codelistExtensions, IExternalMaintainableLinks externalLinks, StaxWriter writer)
+        private static void WriteCodelistExtensions(IList<ICodelistInheritanceRule> codelistExtensions, IExternalMaintainableLinks externalLinks, StaxWriter writer)
         {
             if (codelistExtensions != null)
             {

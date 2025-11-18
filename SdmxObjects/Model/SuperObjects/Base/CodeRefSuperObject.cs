@@ -140,7 +140,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// <param name="codeId">The code identifier.</param>
         /// <returns>The code.</returns>
         /// <exception cref="ArgumentException">Code  + codeId +  Not found in codelist :  + codelist.Urn</exception>
-        private ICode GetCode(ICodelistObject codelist, string codeId)
+        private static ICode GetCode(ICodelistObject codelist, string codeId)
         {
             foreach (var item in codelist.Items)
             {
@@ -181,7 +181,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// <param name="codelists">The codelists.</param>
         /// <returns>The code object</returns>
         /// <exception cref="ArgumentException">Codelist  + sRef.MaintainableUrn +  Not found</exception>
-        private ICode GetCodeObject(
+        private static ICode GetCodeObject(
             IHierarchy hierarchyBean, 
             IHierarchicalCode codeRef, 
             ICollection<ICodelistObject> codelists)

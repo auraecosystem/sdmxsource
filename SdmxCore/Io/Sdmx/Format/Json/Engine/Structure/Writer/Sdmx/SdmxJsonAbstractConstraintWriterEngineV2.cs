@@ -178,7 +178,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
         }
 
         //TODO: check this
-        private void WriteConstraintAttachement(IConstraintAttachment constraintAttachment, JsonGenerator jsonGenerator)
+        private static void WriteConstraintAttachement(IConstraintAttachment constraintAttachment, JsonGenerator jsonGenerator)
         {
             if (constraintAttachment == null)
             {

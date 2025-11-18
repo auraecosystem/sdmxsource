@@ -249,7 +249,7 @@ namespace SdmxCore.Io.Sdmx.Parsers
             public string Id { get; set; }
             public IList<IContact> Contacts { get; set; }
         }
-        private PartyCore ReadParty(JsonReader jReader)
+        private static PartyCore ReadParty(JsonReader jReader)
         {
 
 

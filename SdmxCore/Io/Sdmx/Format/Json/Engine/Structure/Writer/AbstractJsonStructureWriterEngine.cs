@@ -222,7 +222,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer
             }
         }
 
-        private void WriteStructuresOfType<T>(JsonGenerator jsonGenerator, ISet<T> maintainables, IDictionary<string, 
+        private static void WriteStructuresOfType<T>(JsonGenerator jsonGenerator, ISet<T> maintainables, IDictionary<string, 
             IExternalMaintainableLinks> additionalLinks, string arrayName, IJsonMaintainableStructureWriterEngine<T> writer)
             where T : IMaintainableObject
         {

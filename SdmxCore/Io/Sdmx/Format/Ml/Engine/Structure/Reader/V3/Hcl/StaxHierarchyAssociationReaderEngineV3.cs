@@ -99,7 +99,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Hcl
          * @param reader
          * @return
          */
-        private IHierarchyAssociation ProcessHierarchyAssociation(IStaxReader reader)
+        private static IHierarchyAssociation ProcessHierarchyAssociation(IStaxReader reader)
         {
             var returnBean = new HierarchyAssociationMutableCore();
             StaxMaintainableUtilV3.ProcessObject(returnBean, reader);

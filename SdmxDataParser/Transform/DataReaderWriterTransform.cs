@@ -689,7 +689,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
         /// <returns>
         /// The array <see cref="IAnnotation" />.
         /// </returns>
-        private IAnnotation[] GetAnnotations(IList<IAnnotation> annotationList)
+        private static IAnnotation[] GetAnnotations(IList<IAnnotation> annotationList)
         {
             if (annotationList.Count == 0)
             {
@@ -720,7 +720,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
         /// <returns>
         /// The <see cref="string"/>.
         /// </returns>
-        private string GetKeyShortCode(IKeyable currentKey, string promoteCode, string ignoreConcept)
+        private static string GetKeyShortCode(IKeyable currentKey, string promoteCode, string ignoreConcept)
         {
             var returnString = currentKey.Key.Where(kv => !kv.Concept.Equals(ignoreConcept)).Aggregate(string.Empty, (current, kv) => current + (kv.Code + ":"));
             returnString += promoteCode;
@@ -740,7 +740,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
         /// <returns>
         /// The <see cref="List{String}" />.
         /// </returns>
-        private List<string> GetSeriesAttributes(string pivotDimension, IDataStructureObject keyFamily)
+        private static List<string> GetSeriesAttributes(string pivotDimension, IDataStructureObject keyFamily)
         {
             return keyFamily.GetSeriesAttributes(pivotDimension).Select(currentAttribute => currentAttribute.Id).ToList();
         }
@@ -962,7 +962,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
         /// <exception cref="SdmxSemmanticException">
         /// Dataset is cross sectional, cross section is missing a time
         /// </exception>
-        private void WriteKeyableToWriter(IDataWriterEngine dataWriterEngine, IKeyable keyable)
+        private static void WriteKeyableToWriter(IDataWriterEngine dataWriterEngine, IKeyable keyable)
         {
             if (keyable.Series)
             {

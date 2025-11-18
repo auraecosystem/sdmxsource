@@ -205,7 +205,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
             return new Context(dataflows, dataStructures);
         }
 
-        private string GetDimensionAtObservation(string dimensionAtObservationParam, IDataStructureObject dataStructure)
+        private static string GetDimensionAtObservation(string dimensionAtObservationParam, IDataStructureObject dataStructure)
         {
             string dimensionAtObservation = null;
             if (ObjectUtil.ValidString(dimensionAtObservationParam))

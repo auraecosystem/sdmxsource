@@ -405,13 +405,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             }
         }
 
-        private StructureReferenceImpl SetConceptRole(string urn)
+        private static StructureReferenceImpl SetConceptRole(string urn)
         {
             // item role should be a URN
             return new StructureReferenceImpl(urn);
         }
 
-        private StructureReferenceImpl SetConceptRef(string conceptIdentity)
+        private static StructureReferenceImpl SetConceptRef(string conceptIdentity)
         {
             if (string.IsNullOrWhiteSpace(conceptIdentity))
             {
@@ -539,7 +539,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// </summary>
         /// <param name="data"></param>
         /// <param name="textTypeWrapper"></param>
-        private void setLocalTexts(JObject data, IList<ITextTypeWrapperMutableObject> textTypeWrapper)
+        private static void setLocalTexts(JObject data, IList<ITextTypeWrapperMutableObject> textTypeWrapper)
         {
             if (data != null && textTypeWrapper != null)
             {
@@ -852,7 +852,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// </summary>
         /// <param name="textFormatData"></param>
         /// <param name="textFormatMutableObject"></param>
-        private void ProcessTextFormat(JObject textFormatData, ITextFormatMutableObject textFormatMutableObject)
+        private static void ProcessTextFormat(JObject textFormatData, ITextFormatMutableObject textFormatMutableObject)
         {
             if (textFormatData != null && textFormatMutableObject != null)
             {
@@ -941,7 +941,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <param name="dateTime"></param>
         /// <param name="timeFormatEnumType"></param>
         /// <returns></returns>
-        private SdmxDateCore getSdmxDate(DateTime? dateTime, TimeFormatEnumType timeFormatEnumType)
+        private static SdmxDateCore getSdmxDate(DateTime? dateTime, TimeFormatEnumType timeFormatEnumType)
         {
             return new SdmxDateCore(dateTime, timeFormatEnumType);
         }
@@ -992,7 +992,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <returns>
         /// The <see cref="HeaderImpl"/>.
         /// </returns>
-        private HeaderImpl ProcessHeader(JToken baseHeaderType)
+        private static HeaderImpl ProcessHeader(JToken baseHeaderType)
         {
             string id = null;
             DateTime? prepared = null;

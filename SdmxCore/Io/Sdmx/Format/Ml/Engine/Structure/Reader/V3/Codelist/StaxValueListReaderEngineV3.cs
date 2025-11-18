@@ -102,7 +102,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist
             return objects;
         }
 
-        private IValueListObject ProcessCodelistObject(IStaxReader reader)
+        private static IValueListObject ProcessCodelistObject(IStaxReader reader)
         {
             IValueListMutableObject maint = new ValueListMutableCore();
             StaxMaintainableUtilV3.ProcessObject(maint, reader);
@@ -131,7 +131,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist
             return (IValueListObject)maint.ImmutableInstance;
         }
 
-        private ValueItemMutableCore ProcessValueItem(IStaxReader reader)
+        private static ValueItemMutableCore ProcessValueItem(IStaxReader reader)
         {
             var code = new ValueItemMutableCore();
             code.Id = reader.GetAttributeValue("id");

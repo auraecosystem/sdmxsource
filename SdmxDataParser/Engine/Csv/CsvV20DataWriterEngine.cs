@@ -684,7 +684,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             return false;
         }
 
-        private bool IsComplex(IComponent attribute)
+        private static bool IsComplex(IComponent attribute)
         {
             if (attribute.IsMultilingual)
             {
