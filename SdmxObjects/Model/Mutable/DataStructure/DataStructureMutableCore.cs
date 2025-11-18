@@ -438,7 +438,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// <param name="comps">The comps.</param>
         /// <param name="removeId">The remove identifier.</param>
         /// <returns>The component</returns>
-        private T GetComponentById<T>(IList<T> comps, string removeId) where T : IComponentMutableObject
+        private static T GetComponentById<T>(IList<T> comps, string removeId) where T : IComponentMutableObject
         {
             if (comps == null)
             {
@@ -462,7 +462,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// <typeparam name="T">The generic type</typeparam>
         /// <param name="comps">The comps.</param>
         /// <param name="removeId">The remove identifier.</param>
-        private void RemoveComponent<T>(IList<T> comps, string removeId) where T : IComponentMutableObject
+        private static void RemoveComponent<T>(IList<T> comps, string removeId) where T : IComponentMutableObject
         {
             if (comps == null)
             {

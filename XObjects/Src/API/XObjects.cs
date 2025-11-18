@@ -204,7 +204,7 @@ namespace Xml.Schema.Linq {
             }
         }
 
-        private void CheckXsiNil(XElement parentElement) {
+        private static void CheckXsiNil(XElement parentElement) {
             XAttribute xsiNil = parentElement.Attributes(XName.Get("nil", XmlSchema.InstanceNamespace)).FirstOrDefault();
             if (xsiNil != null && xsiNil.Value == "true") { //Since we are adding content
                 xsiNil.Remove();

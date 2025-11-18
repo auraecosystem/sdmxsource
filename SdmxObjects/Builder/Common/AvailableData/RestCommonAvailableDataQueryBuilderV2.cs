@@ -123,7 +123,7 @@ namespace Org.Sdmxsource.Sdmx.Sdmxobjects.Builder.Common.Availabledata
             return referenceValue;
         }
 
-        private SdmxStructureType ParseReference(string referenceValue)
+        private static SdmxStructureType ParseReference(string referenceValue)
         {
 
             if (referenceValue == null || referenceValue.Trim().Length == 0)
@@ -161,7 +161,7 @@ namespace Org.Sdmxsource.Sdmx.Sdmxobjects.Builder.Common.Availabledata
         }
 
         //TODO availability : if we keep this, then extract in util class this method which is similar code to RestCommonDataQueryBuilderV2.getSelectionsList
-        private List<ISet<string>> GetSelectionsList(string key)
+        private static List<ISet<string>> GetSelectionsList(string key)
         {
             var queryList = new List<ISet<string>>();
             if (!key.Equals(All, StringComparison.OrdinalIgnoreCase) && !key.Equals(Wildcard))
@@ -186,7 +186,7 @@ namespace Org.Sdmxsource.Sdmx.Sdmxobjects.Builder.Common.Availabledata
             return queryList;
         }
 
-        private List<string> ProcessComponents(string componentIdsString)
+        private static List<string> ProcessComponents(string componentIdsString)
         {
 
             if (componentIdsString == null || componentIdsString.Trim().Length == 0)

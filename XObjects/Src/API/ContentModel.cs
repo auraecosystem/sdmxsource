@@ -31,7 +31,7 @@ namespace Xml.Schema.Linq {
             }
         }
         
-        private XElement GetNewElement(XName name, object value, XmlSchemaDatatype datatype, XElement parentElement) {
+        private static XElement GetNewElement(XName name, object value, XmlSchemaDatatype datatype, XElement parentElement) {
             XElement newElement = null;
             if (datatype != null) {
                 string stringValue = XTypedServices.GetXmlString(value, datatype, parentElement);
@@ -186,7 +186,7 @@ namespace Xml.Schema.Linq {
             return instanceElem;
         }
         
-        private XElement GetLastElement(XElement parentElement) {
+        private static XElement GetLastElement(XElement parentElement) {
             XNode lastNode = parentElement.LastNode;
             XElement lastElement = lastNode as XElement;
             return lastElement;

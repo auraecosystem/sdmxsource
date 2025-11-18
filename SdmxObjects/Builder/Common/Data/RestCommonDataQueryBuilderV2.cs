@@ -115,7 +115,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
             return commonDataQueryBuilder.Build();
         }
 
-        private Context GetContext(RestDataQueryParamsV2 queryParams)
+        private static Context GetContext(RestDataQueryParamsV2 queryParams)
         {
 
             IDataflowObject dataflow;
@@ -244,7 +244,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
             return dimensionAtObservation;
         }
 
-        private List<ISet<string>> GetSelectionsList(string key)
+        private static List<ISet<string>> GetSelectionsList(string key)
         {
             var queryList = new List<ISet<string>>();
             if (!key.Equals(All, StringComparison.OrdinalIgnoreCase) && !key.Equals(Wildcard))

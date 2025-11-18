@@ -552,7 +552,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
-        private IConceptObject GetConcept(IList<IConceptObject> concepts, string id)
+        private static IConceptObject GetConcept(IList<IConceptObject> concepts, string id)
         {
             foreach (IConceptObject current in concepts)
             {

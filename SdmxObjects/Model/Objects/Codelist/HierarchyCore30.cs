@@ -164,7 +164,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             return returnList;
         }
 
-        private List<IHierarchicalCode> GetValidityPeriods(IHierarchicalCode item, List<IHierarchicalCode> allItems)
+        private static List<IHierarchicalCode> GetValidityPeriods(IHierarchicalCode item, List<IHierarchicalCode> allItems)
         {
             List<IHierarchicalCode> returnList = new List<IHierarchicalCode>();
 

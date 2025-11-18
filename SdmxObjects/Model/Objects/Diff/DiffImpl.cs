@@ -34,7 +34,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Diff
             }
         }
 
-        private int CompareStrings(string str1, string str2)
+        private static int CompareStrings(string str1, string str2)
         {
             if (str1 == null)
             {

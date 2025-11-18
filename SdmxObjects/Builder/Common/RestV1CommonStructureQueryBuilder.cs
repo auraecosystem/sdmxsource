@@ -90,7 +90,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
-        private string ParseString(string value)
+        private static string ParseString(string value)
         {
             if (value.Equals("all", StringComparison.OrdinalIgnoreCase))
             {

@@ -211,7 +211,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
             public VersionQueryTypeEnum? wildCardType = null;
         }
 
-        private Wildcard GetWildcard(string[] particles)
+        private static Wildcard GetWildcard(string[] particles)
         {
             Wildcard wildCardInt = new Wildcard();
 

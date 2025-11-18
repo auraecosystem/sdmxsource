@@ -884,7 +884,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         ///     Can not create DataQuery, The dimension at observation is not included in the
         ///     Dimension list of the DSD
         /// </exception>
-        private void CheckDimensionExistence(string dimensionAtObs, IDataStructureObject dataStructure)
+        private static void CheckDimensionExistence(string dimensionAtObs, IDataStructureObject dataStructure)
         {
             IDimension dimension = dataStructure.GetDimension(dimensionAtObs);
             if (dimension == null)
@@ -904,7 +904,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         /// </summary>
         /// <param name="dataStructure">The data structure.</param>
         /// <returns>The dimension at observation level</returns>
-        private string GetDimensionAtObservationLevel(IDataStructureObject dataStructure)
+        private static string GetDimensionAtObservationLevel(IDataStructureObject dataStructure)
         {
             //// Change from the SdmxSource Java. 
             //// MAT-675 : Not all DSD have either time or measure dimension. The standard says in that case 

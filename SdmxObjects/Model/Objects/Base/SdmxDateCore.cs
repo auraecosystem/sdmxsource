@@ -579,7 +579,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="rangeType">The range type.</param>
         /// <param name="isStartPeriod">A value indicating if this is a start period.</param>
         /// <returns>true if we need the first moment, else false.</returns>
-        private bool NeedsFirstMomentOfPeriod(RangeType rangeType, bool isStartPeriod)
+        private static bool NeedsFirstMomentOfPeriod(RangeType rangeType, bool isStartPeriod)
         {
             switch (rangeType)
             {

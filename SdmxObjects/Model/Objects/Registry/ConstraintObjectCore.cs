@@ -318,7 +318,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <param name="allKeys">All keys.</param>
         /// <param name="includedKeySet">The included key set.</param>
         /// <param name="excludedKeySet">The excluded key set.</param>
-        private void PopulateKeySets(
+        private static void PopulateKeySets(
             IList<DataKeySetType> allKeys, 
             DataKeySetType includedKeySet, 
             DataKeySetType excludedKeySet)

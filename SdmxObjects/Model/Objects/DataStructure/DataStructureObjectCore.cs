@@ -1287,7 +1287,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
-        private void ValidateUniqueComponent(ISet<string> conceptIds, IComponent component)
+        private static void ValidateUniqueComponent(ISet<string> conceptIds, IComponent component)
         {
             string conceptId = component.Id;
             if (conceptIds.Contains(conceptId))

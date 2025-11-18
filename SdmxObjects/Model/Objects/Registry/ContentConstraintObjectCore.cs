@@ -468,7 +468,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <param name="cubeRegion">The cube region.</param>
         /// <param name="kv">The key value</param>
         /// <returns>true if contains the key.</returns>
-        private bool ContainsKey(ICubeRegion cubeRegion, IKeyValue kv)
+        private static bool ContainsKey(ICubeRegion cubeRegion, IKeyValue kv)
         {
             if (cubeRegion != null)
             {

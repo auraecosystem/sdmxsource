@@ -345,7 +345,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// <returns>
         ///     The <see cref="ICategoryObject" /> .
         /// </returns>
-        private ICategoryObject GetCategory(string id, IEnumerable<ICategoryObject> categories)
+        private static ICategoryObject GetCategory(string id, IEnumerable<ICategoryObject> categories)
         {
             foreach (ICategoryObject currentCategory in categories)
             {
@@ -373,7 +373,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// <returns>
         ///     The <see cref="ICategoryObject" /> .
         /// </returns>
-        private ICategoryObject GetCategory(IEnumerable<ICategoryObject> categories, string[] ids, int position)
+        private static ICategoryObject GetCategory(IEnumerable<ICategoryObject> categories, string[] ids, int position)
         {
             string categoryId = ids[position];
 

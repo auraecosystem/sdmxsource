@@ -98,7 +98,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Diff
 
         }
 
-        private string ToString(object val)
+        private static string ToString(object val)
         {
             if (val == null)
             {
