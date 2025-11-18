@@ -122,8 +122,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         public void WriteStructures(ISdmxObjects sdmxObjects, IStructureFormat outputFormat, Stream outputStream)
         {
             _log.DebugFormat("Write Structures as {0}", outputFormat);
-            StructureSdmxStandardUtil.UpdateAnnotationsForIncompatibleArtefacts(outputFormat, sdmxObjects);
-            this.GetStructureWritingEngine(outputFormat, outputStream).WriteStructures(sdmxObjects);
+            var compatibleObjects = StructureSdmxStandardUtil.EnsureCompatibilityWithOutputFormat(outputFormat, sdmxObjects);
+            this.GetStructureWritingEngine(outputFormat, outputStream).WriteStructures(compatibleObjects);
         }
 
         /// <summary>
