@@ -64,7 +64,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             }
         }
 
-        private MetadataObjectCore commonBuild(JObject jObject)
+        private static MetadataObjectCore commonBuild(JObject jObject)
         {
             GenericMetadata metadata = new GenericMetadata();
 
