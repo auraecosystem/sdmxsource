@@ -210,7 +210,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             jsonGenerator.WriteEndObject();
         }
 
-        private List<ICubeRegion> GetAsList(IContentConstraintObject maint)
+        private static List<ICubeRegion> GetAsList(IContentConstraintObject maint)
         {
             var retList = new List<ICubeRegion>();
             ICubeRegion includeCube = maint.IncludedCubeRegion;
@@ -227,7 +227,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             return retList;
         }
 
-        private bool IsCubeIncluded(ICubeRegion cube, IContentConstraintObject maint)
+        private static bool IsCubeIncluded(ICubeRegion cube, IContentConstraintObject maint)
         {
             if (cube == maint.IncludedCubeRegion)
             {

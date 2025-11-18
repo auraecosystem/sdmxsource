@@ -218,7 +218,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist
             }
         }
 
-        private CascadeSelection GetCascadeValue(string attrValue)
+        private static CascadeSelection GetCascadeValue(string attrValue)
         {           
             switch (attrValue)
             {

@@ -250,7 +250,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// <param name="message">
         ///     The SDMX message
         /// </param>
-        private void Write(XmlWriter xmlWriter, XNode message)
+        private static void Write(XmlWriter xmlWriter, XNode message)
         {
             if (xmlWriter.WriteState == WriteState.Start)
             {

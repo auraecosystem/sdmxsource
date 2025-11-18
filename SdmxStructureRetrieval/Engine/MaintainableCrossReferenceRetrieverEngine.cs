@@ -113,7 +113,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         /// <param name="codeIds">
         ///     The code ids.
         /// </param>
-        private void AddCodeReferences(
+        private static void AddCodeReferences(
             IContentConstraintObject constraintBean, 
             ISet<ICrossReference> returnReferences, 
             ICrossReference codelistRef, 
@@ -216,7 +216,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         /// <param name="constraintDataKey">
         ///     The constraint data key
         /// </param>
-        private void AddCrossReferencesForConstraintKey(
+        private static void AddCrossReferencesForConstraintKey(
             IContentConstraintObject constraintBean, 
             ISet<ICrossReference> returnReferences, 
             IDictionary<string, IComponent> componentMap, 
@@ -273,7 +273,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         /// <param name="cubeRegionBean">
         ///     The cube region object
         /// </param>
-        private void AddCrossReferencesForCubeRegion(
+        private static void AddCrossReferencesForCubeRegion(
             IContentConstraintObject constraintBean, 
             ISet<ICrossReference> returnReferences, 
             IDictionary<string, IComponent> componentMap, 
@@ -307,7 +307,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         /// <param name="keyValues">
         ///     The key values
         /// </param>
-        private void AddCrossReferencesForCubeRegion(
+        private static void AddCrossReferencesForCubeRegion(
             IContentConstraintObject constraintBean, 
             ISet<ICrossReference> returnReferences, 
             IDictionary<string, IComponent> componentMap, 
@@ -340,7 +340,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         /// <returns>
         ///     The cross reference object.
         /// </returns>
-        private ICrossReference GetCodelistReferenceForComponent(
+        private static ICrossReference GetCodelistReferenceForComponent(
             IContentConstraintObject constraintBean, 
             string componentId, 
             IDictionary<string, IComponent> componentMap)

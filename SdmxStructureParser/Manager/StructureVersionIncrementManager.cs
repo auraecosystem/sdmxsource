@@ -287,7 +287,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// <param name="oldVsNew">
         ///     The old versus new map.
         /// </param>
-        private void AddOldVsNewReferencesToMap(
+        private static void AddOldVsNewReferencesToMap(
             string oldVersionNumber, 
             IIdentifiableObject newVersion, 
             IDictionary<IStructureReference, IStructureReference> oldVsNew)

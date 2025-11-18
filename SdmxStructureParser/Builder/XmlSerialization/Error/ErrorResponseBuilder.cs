@@ -93,7 +93,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Error
         /// </summary>
         /// <param name="errorMessage">The error message.</param>
         /// <param name="e">The schema validation exception</param>
-        private void ProcessSchemaValidationError(CodedStatusMessageType errorMessage, SchemaValidationException e)
+        private static void ProcessSchemaValidationError(CodedStatusMessageType errorMessage, SchemaValidationException e)
         {
             foreach (string error in e.GetValidationErrors())
             {

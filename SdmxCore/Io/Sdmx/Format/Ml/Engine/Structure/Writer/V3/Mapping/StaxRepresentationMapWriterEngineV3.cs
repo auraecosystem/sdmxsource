@@ -87,7 +87,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Mapping
             WriteMappedValues(maint.MappedValues, writer);
         }
 
-        private void WriteMappedValues(IList<IMappedRelationshipObject> maps, StaxWriter writer)
+        private static void WriteMappedValues(IList<IMappedRelationshipObject> maps, StaxWriter writer)
         {
             foreach (IMappedRelationshipObject map in maps)
             {
@@ -97,7 +97,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Mapping
             }
         }
 
-        private void WriteMappedValue(IMappedRelationshipObject map, StaxWriter writer)
+        private static void WriteMappedValue(IMappedRelationshipObject map, StaxWriter writer)
         {
             if (map.ValidityPeriod != null)
             {
@@ -121,7 +121,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Mapping
             }
         }
 
-        private void WriteSourceValues(IList<IMappedValueObject> sourceValues, StaxWriter writer)
+        private static void WriteSourceValues(IList<IMappedValueObject> sourceValues, StaxWriter writer)
         {
             foreach (IMappedValueObject map in sourceValues)
             {
@@ -131,7 +131,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Mapping
             }
         }
 
-        private void WriteSourceValue(IMappedValueObject sourceValue, StaxWriter writer)
+        private static void WriteSourceValue(IMappedValueObject sourceValue, StaxWriter writer)
         {
             if (sourceValue.IsRegEx)
             {

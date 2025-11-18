@@ -780,7 +780,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             StructureJsonGenerator.WriteEndObject();
         }
 
-        private JToken ParseMetaAsJson(string content)
+        private static JToken ParseMetaAsJson(string content)
         {
             if (string.IsNullOrEmpty(content))
             {

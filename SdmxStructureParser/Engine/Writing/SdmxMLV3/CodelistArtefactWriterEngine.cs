@@ -62,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
             }
         }
 
-        private void WriteCodelistExtension(XmlWriter writer, ICodelistObject codelist)
+        private static void WriteCodelistExtension(XmlWriter writer, ICodelistObject codelist)
         {
             if (codelist.CodelistExtensions != null)
             {

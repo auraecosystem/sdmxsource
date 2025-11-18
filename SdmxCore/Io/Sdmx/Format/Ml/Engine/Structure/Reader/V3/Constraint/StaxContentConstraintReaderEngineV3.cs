@@ -148,7 +148,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
             return constraint.ImmutableInstance; 
         }
 
-        private ReleaseCalendarMutableCore ProcessReleaseCalendar(IStaxReader reader)
+        private static ReleaseCalendarMutableCore ProcessReleaseCalendar(IStaxReader reader)
         {
             var returnBean = new ReleaseCalendarMutableCore();
 

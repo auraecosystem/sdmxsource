@@ -318,7 +318,7 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Builder
             }
         }
 
-        private string GetResource(IAvailableConstraintQueryWithComponentFilters structureQuery)
+        private static string GetResource(IAvailableConstraintQueryWithComponentFilters structureQuery)
         {
             // TODO add support for provisionagreement/datastructure
             return "dataflow";

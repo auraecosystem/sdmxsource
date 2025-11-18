@@ -672,7 +672,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
         /// <returns>
         /// The <see cref="KeyableImpl"/>.
         /// </returns>
-        private KeyableImpl CreateNewKey(IKeyable keyable, string ignoreConcept, string includeNewConcept, string newConceptValue, bool movingToTimeSeries, List<string> seriesAttributeConcepts)
+        private static KeyableImpl CreateNewKey(IKeyable keyable, string ignoreConcept, string includeNewConcept, string newConceptValue, bool movingToTimeSeries, List<string> seriesAttributeConcepts)
         {
             var newKeyList = keyable.Key;
             IKeyValue removeKv = keyable.Key.FirstOrDefault(kv => kv.Concept.Equals(ignoreConcept));
@@ -757,7 +757,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
         /// <returns>
         /// The <see cref="bool"/>.
         /// </returns>
-        private bool IsHeaderEqual(IDatasetHeader one, IDatasetHeader two)
+        private static bool IsHeaderEqual(IDatasetHeader one, IDatasetHeader two)
         {
             if (one == null)
             {
@@ -830,7 +830,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
         /// <returns>
         /// True if they are equal; false otherwise
         /// </returns>
-        private bool IsHeaderEqual(IDatasetStructureReference one, IDatasetStructureReference two)
+        private static bool IsHeaderEqual(IDatasetStructureReference one, IDatasetStructureReference two)
         {
             if (one == null)
             {

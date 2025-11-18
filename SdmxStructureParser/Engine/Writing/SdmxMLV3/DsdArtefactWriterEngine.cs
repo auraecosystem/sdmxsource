@@ -160,7 +160,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
             }
         }
 
-        private void Write(IMetadataAttributeUsage metadataAttribute, XmlWriter writer)
+        private static void Write(IMetadataAttributeUsage metadataAttribute, XmlWriter writer)
         {
             writer.WriteStartElement("MetadataAttributeUsage", SdmxConstants.StructureNs300);
             AnnotableWriter.WriteAnnotations(metadataAttribute, writer);
@@ -198,7 +198,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
             writer.WriteEndElement(); // END Attribute
         }
 
-        private void WriteUsage(IUsage attribute, XmlWriter writer)
+        private static void WriteUsage(IUsage attribute, XmlWriter writer)
         {
             if (attribute.Usage != null)
             {
@@ -206,7 +206,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
             }
         }
 
-        private void WriteAttributeRelationship(IAttributeRelationship attribute, XmlWriter writer)
+        private static void WriteAttributeRelationship(IAttributeRelationship attribute, XmlWriter writer)
         {
             writer.WriteStartElement("AttributeRelationship", SdmxConstants.StructureNs300);
             switch (attribute.AttachmentLevel)
@@ -250,7 +250,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
             writer.WriteEndElement(); // END Dimension
         }
 
-        private void WriteConceptRole(IList<ICrossReference> conceptRoles, XmlWriter writer)
+        private static void WriteConceptRole(IList<ICrossReference> conceptRoles, XmlWriter writer)
         {
             if (conceptRoles == null)
             {

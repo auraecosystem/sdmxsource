@@ -295,7 +295,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// </summary>
         /// <param name="textType">Type of the text.</param>
         /// <param name="copyTo">The copy to.</param>
-        private void CopyTextTypes(IList<ITextTypeWrapper> textType, List<ITextTypeWrapperMutableObject> copyTo)
+        private static void CopyTextTypes(IList<ITextTypeWrapper> textType, List<ITextTypeWrapperMutableObject> copyTo)
         {
             if (textType != null)
             {

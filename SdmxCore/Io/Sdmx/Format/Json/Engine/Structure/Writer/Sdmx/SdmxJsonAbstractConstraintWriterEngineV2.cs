@@ -52,7 +52,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             WriteKeySet(constraintList, jsonGenerator, maint);
         }
 
-        private List<IConstraintDataKeySet> GetAsList(T maint)
+        private static List<IConstraintDataKeySet> GetAsList(T maint)
         {
             var retList = new List<IConstraintDataKeySet>();
             IConstraintDataKeySet includedSeriesKeys = maint.IncludedSeriesKeys;

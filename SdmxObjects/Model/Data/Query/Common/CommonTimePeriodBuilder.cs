@@ -147,7 +147,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common
             return new CommonTimePeriodFilter(logicalOperator, startSdmxDate, endSdmxDate);
         }
 
-        private SdmxDateCore GetSdmxDateOrNull(string period, bool isStartPeriod, RESTQueryOperator periodOperator)
+        private static SdmxDateCore GetSdmxDateOrNull(string period, bool isStartPeriod, RESTQueryOperator periodOperator)
         {
             if (ObjectUtil.ValidString(period))
             {

@@ -418,7 +418,7 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Builder
             }
         }
 
-        private string GetResource(ICommonDataQuery structureQuery)
+        private static string GetResource(ICommonDataQuery structureQuery)
         {
             // TODO add support for context when CommonDataQuery
             return !structureQuery.Dataflows.Any() ? "datastructure" : "dataflow";

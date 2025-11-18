@@ -490,7 +490,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <returns>
         ///     The <see cref="IKeyValuesMutable" /> .
         /// </returns>
-        private IKeyValuesMutable GetKeyValues(string id, IList<IKeyValuesMutable> kvs)
+        private static IKeyValuesMutable GetKeyValues(string id, IList<IKeyValuesMutable> kvs)
         {
             foreach (IKeyValuesMutable keyValuesMutable in kvs)
             {

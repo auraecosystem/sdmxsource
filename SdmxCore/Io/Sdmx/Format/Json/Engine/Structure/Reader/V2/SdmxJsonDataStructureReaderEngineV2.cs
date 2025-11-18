@@ -152,7 +152,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             return retList;
         }
 
-        private List<IGroupMutableObject> ReadGroups(JsonReader jReader)
+        private static List<IGroupMutableObject> ReadGroups(JsonReader jReader)
         {
             List<IGroupMutableObject> retList = new List<IGroupMutableObject>();
             while (jReader.MoveNext())

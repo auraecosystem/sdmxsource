@@ -537,7 +537,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         }
 
 
-        private IStructureReference NormalizedStructureReference(IStructureReference structureReference)
+        private static IStructureReference NormalizedStructureReference(IStructureReference structureReference)
         {
             if (structureReference != null)
             {
@@ -1900,7 +1900,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// <param name="beans">
         /// The Header to write.
         /// </param>
-        private StructureHeaderType WriteDocumentHeader(ISdmxObjects beans)
+        private static StructureHeaderType WriteDocumentHeader(ISdmxObjects beans)
         {
             //IHeader header = beans.Header;
 

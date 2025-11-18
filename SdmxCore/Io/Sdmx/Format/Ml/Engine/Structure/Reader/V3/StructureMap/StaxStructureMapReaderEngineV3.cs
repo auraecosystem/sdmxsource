@@ -151,7 +151,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.StructureMap
             ProcessBaseTimeMap(reader, returnBean);
         }
 
-        private void ProcessBaseTimeMap(IStaxReader reader, ITimeComponentMapMutableObject returnBean)
+        private static void ProcessBaseTimeMap(IStaxReader reader, ITimeComponentMapMutableObject returnBean)
         {
             StaxAnnotableUtilV3.ProcessObject(returnBean, reader);
 

@@ -102,7 +102,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Metadata
             return returnSet;
         }
 
-        private IMetadataFlow ProcessMetadataflow(IStaxReader reader)
+        private static IMetadataFlow ProcessMetadataflow(IStaxReader reader)
         {
             MetadataflowMutableCore metadataflow = new MetadataflowMutableCore();
 

@@ -156,7 +156,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             }
         }
 
-        private void WriteComponentMaps(IList<IComponentMapV3Object> maps, JsonGenerator writer)
+        private static void WriteComponentMaps(IList<IComponentMapV3Object> maps, JsonGenerator writer)
         {
             if (ObjectUtil.ValidCollection(maps))
             {

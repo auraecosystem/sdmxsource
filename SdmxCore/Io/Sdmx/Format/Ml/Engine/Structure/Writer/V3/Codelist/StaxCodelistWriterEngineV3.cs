@@ -89,7 +89,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Codelist
             return "false";
         }
 
-        private void WriteCodes(IList<ICode> codes, IExternalMaintainableLinks externalLinks, StaxWriter writer)
+        private static void WriteCodes(IList<ICode> codes, IExternalMaintainableLinks externalLinks, StaxWriter writer)
         {
             foreach (CodeCore code in codes)
             {

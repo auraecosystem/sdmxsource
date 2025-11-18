@@ -236,7 +236,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
         }
 
 
-        private void ProcessFrequencyFormatMap(JsonReader reader, IStructureMapV3Mutable map)
+        private static void ProcessFrequencyFormatMap(JsonReader reader, IStructureMapV3Mutable map)
         {
             //TODO - can not store this information as it is not modelled in the Object
             reader.MoveToEndArray();
