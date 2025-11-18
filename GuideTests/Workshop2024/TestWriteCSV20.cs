@@ -77,7 +77,7 @@ namespace GuideTests.Workshop2024
 
 
 
-        private IDataWriterEngine GetCsvWriter(ISdmxObjects structureObjects, Stream writer)
+        private static IDataWriterEngine GetCsvWriter(ISdmxObjects structureObjects, Stream writer)
         {
             var reportedComponents = new List<string>()
             {

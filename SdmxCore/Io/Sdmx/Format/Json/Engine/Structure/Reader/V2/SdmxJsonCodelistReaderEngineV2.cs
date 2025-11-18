@@ -60,7 +60,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             return base.ProcessItemSchemeField(itmSch, jReader, fieldName, value);
         }
 
-        private void ProcessCodelistExtension(ICodelistMutableObject itmSch, JsonReader jReader)
+        private static void ProcessCodelistExtension(ICodelistMutableObject itmSch, JsonReader jReader)
         {
             var rule = new CodelistInheritanceRuleMutableCore();
             while (jReader.MoveNext())
@@ -91,7 +91,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             itmSch.CodelistExtensions.Add(rule);
         }
 
-        private void HandleCodeSelection(JsonReader jReader, CodelistInheritanceRuleMutableCore rule, bool exclusive)
+        private static void HandleCodeSelection(JsonReader jReader, CodelistInheritanceRuleMutableCore rule, bool exclusive)
         {
             //NOTE SDMXSOURCE_SDMXCORE CHANGE: USING EXISTING ICodelistInheritanceRuleBean instead of sdmxcore's ICodelistInheritanceRuleBean
             List<IMemberValueMutableObject> memberValues = new List<IMemberValueMutableObject>();

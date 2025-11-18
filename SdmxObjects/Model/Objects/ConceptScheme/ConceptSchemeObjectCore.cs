@@ -576,7 +576,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         ///     The parent.
         /// </param>
         /// <param name="parentChildMap">Parent list. </param>
-        private void RecurseParentMap(
+        private static void RecurseParentMap(
             ISet<IConceptObject> children, 
             IConceptObject parent, 
             IDictionary<IConceptObject, ISet<IConceptObject>> parentChildMap)

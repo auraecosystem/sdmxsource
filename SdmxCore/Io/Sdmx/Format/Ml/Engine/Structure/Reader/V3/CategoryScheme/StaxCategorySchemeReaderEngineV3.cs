@@ -93,7 +93,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.CategoryScheme
             return returnSet;
         }
 
-        private ICategorySchemeObject ProcessCategoryScheme(IStaxReader reader)
+        private static ICategorySchemeObject ProcessCategoryScheme(IStaxReader reader)
         {
             var categoryScheme = new CategorySchemeMutableCore();
             StaxItemSchemeUtilV3.ProcessObject(categoryScheme, reader);
@@ -113,7 +113,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.CategoryScheme
             return categoryScheme.ImmutableInstance;
         }
 
-        private CategoryMutableCore ProcessCategoryObject(IStaxReader reader)
+        private static CategoryMutableCore ProcessCategoryObject(IStaxReader reader)
         {
             var sdmxObject = new CategoryMutableCore();
             StaxNameableUtilV3.ProcessObject(sdmxObject, reader);

@@ -147,7 +147,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             return false;
         }
 
-        private List<IHierarchicalCode> GetAllCodeRefsFlat(IList<IHierarchicalCode> codeRefs)
+        private static List<IHierarchicalCode> GetAllCodeRefsFlat(IList<IHierarchicalCode> codeRefs)
         {
             List<IHierarchicalCode> returnList = new List<IHierarchicalCode>();
 
@@ -276,7 +276,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         }
 
 
-        private void ValidateHasLevel(IList<IHierarchicalCode> codeRefs)
+        private static void ValidateHasLevel(IList<IHierarchicalCode> codeRefs)
         {
             if (codeRefs != null)
             {

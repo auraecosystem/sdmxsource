@@ -102,7 +102,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
         /// <param name="updateReferences">
         ///     The update references.
         /// </param>
-        private void UpdateProcessSteps(
+        private static void UpdateProcessSteps(
             IList<IProcessStepMutableObject> processSteps, 
             IDictionary<IStructureReference, IStructureReference> updateReferences)
         {

@@ -311,7 +311,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// <summary>
         ///     The validate.
         /// </summary>
-        private void Validate()
+        private static void Validate()
         {
         }
 

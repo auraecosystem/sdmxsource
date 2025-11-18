@@ -434,7 +434,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
-        private void ValidateHasLevel(IList<IHierarchicalCode> codeRefs0)
+        private static void ValidateHasLevel(IList<IHierarchicalCode> codeRefs0)
         {
             if (codeRefs0 != null)
             {

@@ -68,7 +68,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Metadata
             writer.WriteEndElement();  // END MetadataStructureComponents
         }
 
-        private void WriteMetadataAttributes(IMetadataAttributeContainer attributeContainer, IExternalMaintainableLinks externalLinks, StaxWriter writer)
+        private static void WriteMetadataAttributes(IMetadataAttributeContainer attributeContainer, IExternalMaintainableLinks externalLinks, StaxWriter writer)
         {
             foreach (var metadataAttribute in attributeContainer.MetadataAttributes)
             {

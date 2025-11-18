@@ -119,7 +119,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
             return this;
         }
 
-        private List<ICodeRefMutableObject> EvaluateCodeRefs(IList<ICodeRefMutableObject> hierarchicalCodeBeans, DateTime aDate)
+        private static List<ICodeRefMutableObject> EvaluateCodeRefs(IList<ICodeRefMutableObject> hierarchicalCodeBeans, DateTime aDate)
         {
             List<ICodeRefMutableObject> retVal = new List<ICodeRefMutableObject>();
             foreach (ICodeRefMutableObject aCodeRef in hierarchicalCodeBeans)

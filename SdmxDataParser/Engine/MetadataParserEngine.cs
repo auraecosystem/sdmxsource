@@ -154,7 +154,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             return header;
         }
 
-        private List<MetadataSetType> buildData(JObject jObject)
+        private static List<MetadataSetType> buildData(JObject jObject)
         {
             var metadataSetTypes = new List<MetadataSetType>();
 
@@ -309,7 +309,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             return metadataSetTypes;
         }
 
-        private Annotations createAnnotation(JToken itemMetadata)
+        private static Annotations createAnnotation(JToken itemMetadata)
         {
             if (itemMetadata != null && itemMetadata["annotations"] != null)
             {
