@@ -140,7 +140,7 @@ namespace SdmxDataParserTests
                             Assert.AreEqual(currentKey.GetAttribute("UNIT").Code, "CAD");
                             Assert.AreEqual(currentKey.GetAttribute("UNIT_MULT").Code, "0");
 
-                            Assert.AreEqual(currentKey.GetAttribute("TITLE").ComplexNodeValues.Count(), 2);
+                            Assert.AreEqual(currentKey.GetAttribute("TITLE").ComplexNodeValues.Count, 2);
                             Assert.AreEqual(currentKey.GetAttribute("TITLE").ComplexNodeValues.ElementAt(1).TextValues.ElementAt(0).Locale, "en");
                             Assert.AreEqual(currentKey.GetAttribute("SOURCE_AGENCY").ComplexNodeValues.ElementAt(0).Code, "4F0");
 
@@ -273,7 +273,7 @@ namespace SdmxDataParserTests
                                 Assert.AreEqual(currentObservation.GetMeasure("MEASURE1").Code, "123.456");
                                 dataReaderEngine.MoveNextObservation();
                                 currentObservation = dataReaderEngine.CurrentObservation;
-                                Assert.AreEqual(currentObservation.GetAttribute("OBS_STATUS").ComplexNodeValues.Count(), 3);
+                                Assert.AreEqual(currentObservation.GetAttribute("OBS_STATUS").ComplexNodeValues.Count, 3);
                                 Assert.AreEqual(currentObservation.GetAttribute("OBS_STATUS").ComplexNodeValues[0].Code, "N");
                                 Assert.IsNotNull(currentObservation.GetMeasure("MEASURE2"));
                                 Assert.AreEqual(currentObservation.GetMeasure("MEASURE2").ComplexNodeValues[0].Code, "30000");

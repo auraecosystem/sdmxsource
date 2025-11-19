@@ -56,7 +56,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         {
             if (bean.HierarchicalCodeObjects != null)
             {
-                codeRefs = bean.HierarchicalCodeObjects.ToList()
+                codeRefs = bean.HierarchicalCodeObjects
                             .Select(currentBean => new CodeRefMutableCore(currentBean))
                             .Cast<ICodeRefMutableObject>().ToList();
             }

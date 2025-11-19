@@ -200,7 +200,7 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Builder
                     dimensionValues.Add("*");
                 }
             }
-            if (dimensionValues.Where(e => e.Equals("*")).Count() == dimensionValues.Count)
+            if (dimensionValues.Count(e => e.Equals("*")) == dimensionValues.Count)
             {
                 return "*";
             }

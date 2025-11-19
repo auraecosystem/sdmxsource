@@ -985,7 +985,7 @@ namespace Xml.Schema.Linq {
                 throw new ArgumentNullException("Argument value should not be null.");
             }
             XElement element = GetElementForValue(value, false);
-            XElement x = containerElement.Elements(element.Name).Where(e => e == element).FirstOrDefault();
+            XElement x = containerElement.Elements(element.Name).FirstOrDefault(e => e == element);
             if (x != null) { //Found it in the list
                 element.Remove();
                 return true;
