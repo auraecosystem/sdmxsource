@@ -87,15 +87,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Diff
 
             bool isSourceIdentifiable = identifiable == source;
             Diff diff = new Diff(sRef, isSourceIdentifiable, property, sourceStr, targetStr);
-            if (diffMap.ContainsKey(diff.Modification))
+            if (diffMap.TryGetValue(diff.Modification, out var diffModification))
             {
-                diffMap[diff.Modification].Add(diff);
+                diffModification.Add(diff);
             }
             else
             {
                 diffMap.Add(diff.Modification, new SortedSet<Diff> { diff });
             }
-
         }
 
         private static string ToString(object val)

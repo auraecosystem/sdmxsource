@@ -163,13 +163,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 }
                 else
                 {
-                    if (!_groupValues.ContainsKey(_currentGroupKey))
+                    if (_groupValues.TryGetValue(_currentGroupKey, out var currentGroupValues))
                     {
-                        _groupValues.Add(_currentGroupKey, new List<KeyValuePair<string, string>>() { attributeKeyValue });
+                        currentGroupValues.Add(attributeKeyValue);                        
                     }
                     else
                     {
-                        _groupValues[_currentGroupKey].Add(attributeKeyValue);
+                        _groupValues.Add(_currentGroupKey, new List<KeyValuePair<string, string>>() { attributeKeyValue });
                     }
                 }
 
