@@ -943,7 +943,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
                 keyMap.TryGetValue(currentKey, out var key);
                 key ??= null;
                 WriteKeyableToWriter(dataWriterEngine, key);
-                var observations = obsMap.ContainsKey(currentKey) ? obsMap[currentKey] : new Set<IObservation>();
+                obsMap.TryGetValue(currentKey, out var observations);
+                observations ??= new Set<IObservation>();
                 foreach (var obs in observations)
                 {
                     WriteObsToWriter(dataWriterEngine, key, obs);

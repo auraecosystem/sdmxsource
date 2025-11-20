@@ -113,10 +113,8 @@ namespace Org.Sdmxsource.Sdmx.Sdmxobjects.Builder.Common.Availabledata
 
         private static string GetReferenceValue(IDictionary<string, string> queryParameters)
         {
-            string referenceValue = null;
-            if (queryParameters.ContainsKey(ReferencesQueryParameter))
+            if (queryParameters.TryGetValue(ReferencesQueryParameter, out var referenceValue))
             {
-                referenceValue = queryParameters[ReferencesQueryParameter];
                 queryParameters.Remove(ReferencesQueryParameter);
             }
 
@@ -142,10 +140,8 @@ namespace Org.Sdmxsource.Sdmx.Sdmxobjects.Builder.Common.Availabledata
 
         private static AvailableConstraintQueryMode GetMode(IDictionary<string, string> queryParameters)
         {
-            string mode = null;
-            if (queryParameters.ContainsKey(ModeQueryParameter))
+            if (queryParameters.TryGetValue(ModeQueryParameter, out var mode))
             {
-                mode = queryParameters[ModeQueryParameter];
                 queryParameters.Remove(ModeQueryParameter);
             }
          
