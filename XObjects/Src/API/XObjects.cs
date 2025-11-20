@@ -678,9 +678,9 @@ namespace Xml.Schema.Linq {
                 Debug.Assert(qName != null);
                 stringValue = XTypedServices.QNameToString(qName, element);
             }
-            else if (value is DateTime)
+            else if (value is DateTime dateTime)
             {
-                stringValue = XmlConvert.ToString((DateTime)value, XmlDateTimeSerializationMode.RoundtripKind);
+                stringValue = XmlConvert.ToString(dateTime, XmlDateTimeSerializationMode.RoundtripKind);
             }
             else {
 

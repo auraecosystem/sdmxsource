@@ -175,9 +175,8 @@ namespace Io.Sdmx.Im.Objects.Codelist
             {
                 return false;
             }
-            if (sdmxObject is IGeoGridCodelistObject)
+            if (sdmxObject is IGeoGridCodelistObject that)
             {
-                IGeoGridCodelistObject that = (IGeoGridCodelistObject)sdmxObject;
                 bool returnVal = true;
                 if (!base.Equivalent(_gridDefinition, that.GridDefinition, "Grid Definition", diff))
                 {

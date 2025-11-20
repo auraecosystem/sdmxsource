@@ -42,9 +42,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
         /// </returns>
         public IDataQueryWriter<T> GetDataQueryWriter<T>(IDataQueryWithWriterFormat<T> format) 
         {
-            if (format is RestV2QueryWithWriterFormat)
+            if (format is RestV2QueryWithWriterFormat restV2QueryWithWriterFormat)
             {
-                return (IDataQueryWriter<T>)new RestDataQueryWriterV2(((RestV2QueryWithWriterFormat)format).GetWriter());
+                return (IDataQueryWriter<T>)new RestDataQueryWriterV2(restV2QueryWithWriterFormat.GetWriter());
             }
 
             return null;

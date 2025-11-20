@@ -263,14 +263,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                 throw new ArgumentNullException("dateObject");
             }
 
-            if (dateObject is DateTime)
+            if (dateObject is DateTime dateTime)
             {
-                return (DateTime)dateObject;
+                return dateTime;
             }
 
-            if (dateObject is DateTimeOffset)
+            if (dateObject is DateTimeOffset dateTimeOffset)
             {
-                return ((DateTimeOffset)dateObject).UtcDateTime;
+                return dateTimeOffset.UtcDateTime;
             }
 
             var dateString = dateObject as string;
@@ -317,14 +317,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                 throw new ArgumentNullException("dateObject");
             }
 
-            if (dateObject is DateTime)
+            if (dateObject is DateTime dateTime)
             {
-                return new DateTimeOffset((DateTime)dateObject);
+                return new DateTimeOffset(dateTime);
             }
 
-            if (dateObject is DateTimeOffset)
+            if (dateObject is DateTimeOffset dateTimeOffset)
             {
-                return (DateTimeOffset)dateObject;
+                return dateTimeOffset;
             }
 
             var dateTimeOffsetDuration = dateObject as DateTimeOffsetDuration;

@@ -104,9 +104,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Diff
                 return null;
             }
 
-            if (val is INameableObject)
+            if (val is INameableObject nameable)
             {
-                var nameable = (INameableObject)val;
                 string description = nameable.Description != null ? $"<br/><strong>Description</strong>: {nameable.Description}" : "";
                 return $"<strong>Id</strong>: {nameable.Id}<br/><strong>Name</strong>: {nameable.Name}{description}";
             }

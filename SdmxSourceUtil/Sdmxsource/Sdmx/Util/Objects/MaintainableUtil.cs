@@ -417,9 +417,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         /// <returns></returns>       
         public static bool IsReferencedByFinal(IStructureReference reference)
         {
-            if (reference is ICrossReference)
+            if (reference is ICrossReference crossReference)
             {
-                IMaintainableObject referencedFrom = ((ICrossReference)reference).ReferencedFrom.GetParent<IMaintainableObject>(true);
+                IMaintainableObject referencedFrom = crossReference.ReferencedFrom.GetParent<IMaintainableObject>(true);
                 if (referencedFrom != null)
                 {
                     return VersionableUtil.IsFinal(referencedFrom.Version) && referencedFrom.IsFinal.IsTrue;

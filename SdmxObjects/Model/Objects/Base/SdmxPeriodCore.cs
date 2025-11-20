@@ -489,9 +489,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
         public bool Equals(object obj)
         {
-            if (obj is ISdmxPeriod)
+            if (obj is ISdmxPeriod that)
             {
-                ISdmxPeriod that = (ISdmxPeriod)obj;
                 if (!ObjectUtil.Equivalent(that.GetStartPeriod(), GetStartPeriod()))
                 {
                     return false;
