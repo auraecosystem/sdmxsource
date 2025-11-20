@@ -482,7 +482,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             var sourceExcept = sourceUrnMap.Keys.Except(targetUrnMap.Keys);
             var targetExcept = targetUrnMap.Keys.Except(sourceKeys);
 
-            bool equivalent = sourceExcept.Count() == 0 && targetExcept.Count() == 0;
+            bool equivalent = sourceExcept.Any() && targetExcept.Any();
 
             if (diffReport != null)
             {
