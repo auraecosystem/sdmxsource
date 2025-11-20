@@ -108,10 +108,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <exception cref="SdmxNotImplementedException"></exception>
         protected SdmxDateCore(DateTimeOffset dateWithOffset, TimeFormat timeFormat, bool isStartPeriod, RangeType rangeType)
         {
-            if(dateWithOffset == null)
-            {
-                throw new ArgumentNullException(nameof(dateWithOffset));
-            }
             if (timeFormat == null)
             {
                 throw new ArgumentNullException(nameof(timeFormat));
