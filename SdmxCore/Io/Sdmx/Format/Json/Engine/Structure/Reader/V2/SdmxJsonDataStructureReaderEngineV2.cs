@@ -215,7 +215,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
                         List<IDimensionMutableObject> dims = ReadDims(jReader, SdmxStructureEnumType.Dimension);
                         AddDimensions(dims, dimList);
                         break;
-                    case "timeDimensions":
+                    case "timeDimension":
                         List<IDimensionMutableObject> timeDims = ReadDims(jReader, SdmxStructureEnumType.TimeDimension);
                         AddDimensions(timeDims, dimList);
                         break;

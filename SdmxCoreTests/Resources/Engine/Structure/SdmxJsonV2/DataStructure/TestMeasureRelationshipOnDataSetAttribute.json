@@ -96,7 +96,7 @@
                 ]
               }
             ],
-            "timeDimensions": [
+            "timeDimension": [
               {
                 "position": 3,
                 "type": "TimeDimension",
