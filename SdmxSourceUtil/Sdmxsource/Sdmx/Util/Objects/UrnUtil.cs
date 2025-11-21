@@ -387,7 +387,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         /// <returns>
         ///     The <see cref="string" />.
         /// </returns>
-        private static string RemoveVersionsFromUrn(string urn)
+        public static string RemoveVersionsFromUrn(string urn)
         {
             if (urn == null)
             {
