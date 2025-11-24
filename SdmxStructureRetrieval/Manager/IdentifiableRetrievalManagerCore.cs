@@ -33,7 +33,9 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Util.Objects;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+    using Org.Sdmxsource.Util.Io;
 
     /// <summary>
     ///     The identifiable retrieval manager core.
@@ -263,23 +265,34 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                 }
             }
 
-            var targetUrn = crossReference.TargetUrn;
-            if (maintainable.Urn.Equals(targetUrn))
+            if (!crossReference.HasChildReference())
             {
+                // we can't compare the URNs because of wildcards and possibly -draft
+                // we trust the retriever manager that got the correct maintainable
                 return maintainable;
             }
+
+            var targetUrn = crossReference.TargetUrn;
+            var targetUrnNoVersion = UrnUtil.RemoveVersionsFromUrn(targetUrn.ToString());
 
             var identifiableComposites = maintainable.IdentifiableComposites;
             foreach (var identifiableComposite in identifiableComposites)
             {
-                if (identifiableComposite.Urn.Equals(targetUrn))
+                if (identifiableComposite.StructureType == crossReference.TargetStructureType)
                 {
-                    return identifiableComposite;
+                    var identifiableUrnNoVersion = UrnUtil.RemoveVersionsFromUrn(identifiableComposite.Urn.ToString());
+                    if (identifiableUrnNoVersion.Equals(targetUrnNoVersion))
+                    {
+                        return identifiableComposite;
+                    }
                 }
+
             }
 
             return null;
         }
+
+        
 
         /// <summary>
         ///     Gets the identifiable objects.
