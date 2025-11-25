@@ -31,7 +31,7 @@ using Org.Sdmxsource.Util.Extensions;
 
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
 {
-    public class ConceptSchemeParsingEngine : ItemSchemeParsingEngine<IConceptSchemeMutableObject, IConceptMutableObject>, IMaintainableArtefactParsingEngine
+    public class ConceptSchemeParsingEngine : ItemSchemeParsingEngine<IConceptSchemeMutableObject, IConceptMutableObject>
     {
         internal override IItemSchemeParserConfig<IConceptSchemeMutableObject, IConceptMutableObject> GetItemSchemeParserConfig()
         {

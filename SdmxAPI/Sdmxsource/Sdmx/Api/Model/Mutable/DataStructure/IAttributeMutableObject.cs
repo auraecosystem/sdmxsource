@@ -33,7 +33,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure
     /// <summary>
     ///     The AttributeMutableObject interface.
     /// </summary>
-    public interface IAttributeMutableObject : IComponentMutableObject, IAttributeRelationshipMutableObject, IUsageMutableObject
+    public interface IAttributeMutableObject : IComponentMutableObject, IAttributeRelationshipMutableObject
     {
         /// <summary>
         ///     Gets or sets the assignment status.

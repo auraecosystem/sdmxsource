@@ -33,7 +33,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure
     ///     The MeasureListMutableObject interface.
     ///     Introduced in SDMX 3.0.0
     /// </summary>
-    public interface IMeasureMutableObject : IComponentMutableObject, IUsageMutableObject
+    public interface IMeasureMutableObject : IComponentMutableObject
     {
         /// <summary>
         /// Gets the mutable list of ConceptRoles

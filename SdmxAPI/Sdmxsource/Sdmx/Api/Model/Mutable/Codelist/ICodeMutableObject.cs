@@ -24,14 +24,13 @@
 
 
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ValidityPeriod;
 
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist
 {
     /// <summary>
     ///     The CodeMutableObject interface.
     /// </summary>
-    public interface ICodeMutableObject : IItemMutableObject,IValidityPeriodMutableObject
+    public interface ICodeMutableObject : IItemMutableObject
     {
         string ParentCode { get; set; }
     }
