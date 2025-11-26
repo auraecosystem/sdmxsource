@@ -499,6 +499,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                     }
 
                     this._dataflowId = andType.Dataflow[0];
+                    this._version = andType.Version[0];
+                    this._agencyId = andType.AgencyID[0];
                 }
             }
 
