@@ -273,7 +273,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
                         break;
                 }
             }
-            if (concept != null & codes != null)
+            if (concept != null && codes != null)
             {
                 string[] codesArray = codes.ToArray();
                 dataKeyMut.AddComponentValues(ConstrainedKeyValue.GetInstance(concept, removePrefix, codesArray));

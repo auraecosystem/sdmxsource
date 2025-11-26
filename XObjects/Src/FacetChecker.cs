@@ -149,11 +149,11 @@ namespace Xml.Schema.Linq
                 powerCnt++;
             }
 
-            if (checkTotal & (value > maxValue || powerCnt > totalDigits))
+            if (checkTotal && (value > maxValue || powerCnt > totalDigits))
             {
                 return new LinqToXsdException();
             }
-            if (checkFraction & powerCnt > fractionDigits)
+            if (checkFraction && powerCnt > fractionDigits)
             {
                 return new LinqToXsdException();
             }
@@ -292,7 +292,7 @@ namespace Xml.Schema.Linq
                     {
                         s = XmlComplianceUtil.CDataNormalize(s);
                     }
-                    else if (restriction != null & (restriction.Flags & RestrictionFlags.WhiteSpace) != 0)
+                    else if (restriction != null && (restriction.Flags & RestrictionFlags.WhiteSpace) != 0)
                     { //Restriction has whitespace facet specified
                         if (restriction.WhiteSpace == XmlSchemaWhiteSpace.Replace)
                         {

@@ -761,7 +761,7 @@ namespace Xml.Schema.Linq.CodeGen {
         
         internal bool IsComplex {
             get {
-                return HasChildGroups | IsRepeating | HasRecurrentElements; //Earlier we used to disable DML for the repeating and nested part of the content model
+                return HasChildGroups || IsRepeating || HasRecurrentElements; //Earlier we used to disable DML for the repeating and nested part of the content model
                                                      //Now, we turn the whole content model to AppendOnly mode
             }
         }
