@@ -62,7 +62,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <summary>
         ///     The _current DSD.
         /// </summary>
-        private ICrossSectionalDataStructureMutableObject _currentDsd;
+        private CrossSectionalDataStructureMutableCore _currentDsd;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DataStructureReaderV2" /> class.
@@ -176,9 +176,9 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <returns>
         ///     Returns true if it is a valid SDMX v2.0 Cross Sectional DSD; otherwise false
         /// </returns>
-        private static bool IsCrossSectionalDsd(ICrossSectionalDataStructureMutableObject dsd)
+        private static bool IsCrossSectionalDsd(CrossSectionalDataStructureMutableCore dsd)
         {
-            ISet<string> crossSectionalAttached = new HashSet<string>(dsd.CrossSectionalAttachDataSet);
+            var crossSectionalAttached = new HashSet<string>(dsd.CrossSectionalAttachDataSet);
             crossSectionalAttached.UnionWith(dsd.CrossSectionalAttachGroup);
             crossSectionalAttached.UnionWith(dsd.CrossSectionalAttachSection);
             crossSectionalAttached.UnionWith(dsd.CrossSectionalAttachObservation);
@@ -225,14 +225,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         ///     The <see cref="ICrossSectionalDataStructureMutableObject" />
         /// </param>
         /// <param name="measure">
-        ///     The given ICrossSectionalMeasureMutableObject object
+        ///     The given CrossSectionalMeasureMutableCore object
         /// </param>
         /// <param name="attributes">
         ///     The dictionary contains the attributes of the element
         /// </param>
         private static void ParseAttributes(
             ICrossSectionalDataStructureMutableObject artefact, 
-            ICrossSectionalMeasureMutableObject measure, 
+            CrossSectionalMeasureMutableCore measure, 
             IDictionary<string, string> attributes)
         {
             ParseComponentBaseAttributes(artefact, measure, attributes);
@@ -256,10 +256,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// Populates the properties of the given IDimensionMutableObject object from the given xml attributes dictionary
         /// </summary>
         /// <param name="artefact">The <see cref="ICrossSectionalDataStructureMutableObject" /></param>
-        /// <param name="dimension">The given IDimensionMutableObject object</param>
+        /// <param name="dimension">The given DimensionMutableCore object</param>
         /// <param name="attributes">The dictionary contains the attributes of the element</param>
         /// <param name="componentRoleBuilder">The component role builder.</param>
-        private static void ParseAttributes(ICrossSectionalDataStructureMutableObject artefact, IDimensionMutableObject dimension, IDictionary<string, string> attributes, IBuilder<IStructureReference, ComponentRole> componentRoleBuilder = null)
+        private static void ParseAttributes(ICrossSectionalDataStructureMutableObject artefact, DimensionMutableCore dimension, IDictionary<string, string> attributes, IBuilder<IStructureReference, ComponentRole> componentRoleBuilder = null)
         {
             //// TODO java not supported by the Common API as in Java version 0.9.9
             ////dimension.IsCountDimension = Helper.TrySetFromAttribute(
@@ -292,7 +292,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <param name="componentRoleBuilder">The component role builder.</param>
         /// <param name="attribute">The XML bool attribute name.</param>
         /// <param name="componentRole">The component role.</param>
-        private static void AddRole(IDimensionMutableObject dimension, IDictionary<string, string> attributes, IBuilder<IStructureReference, ComponentRole> componentRoleBuilder, AttributeNameTable attribute, ComponentRole componentRole)
+        private static void AddRole(DimensionMutableCore dimension, IDictionary<string, string> attributes, IBuilder<IStructureReference, ComponentRole> componentRoleBuilder, AttributeNameTable attribute, ComponentRole componentRole)
         {
             if (Helper.TrySetFromAttribute(attributes, attribute, false))
             {
@@ -312,7 +312,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <param name="componentRoleBuilder">The component role builder.</param>
         /// <param name="attribute">The XML bool attribute name.</param>
         /// <param name="componentRole">The component role.</param>
-        private static void AddRole(IAttributeMutableObject sdmxAttribute, IDictionary<string, string> attributes, IBuilder<IStructureReference, ComponentRole> componentRoleBuilder, AttributeNameTable attribute, ComponentRole componentRole)
+        private static void AddRole(AttributeMutableCore sdmxAttribute, IDictionary<string, string> attributes, IBuilder<IStructureReference, ComponentRole> componentRoleBuilder, AttributeNameTable attribute, ComponentRole componentRole)
         {
             if (Helper.TrySetFromAttribute(attributes, attribute, false))
             {
@@ -567,14 +567,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         ///     The parent.
         /// </param>
         /// <param name="component">
-        ///     The given IAttributeMutableObject object
+        ///     The given AttributeMutableCore object
         /// </param>
         /// <param name="attributes">
         ///     The dictionary contains the attributes of the element
         /// </param>
         private void ParseAttributes(
-            ICrossSectionalDataStructureMutableObject parent, 
-            IAttributeMutableObject component, 
+            ICrossSectionalDataStructureMutableObject parent,
+            AttributeMutableCore component, 
             IDictionary<string, string> attributes)
         {
             ParseComponentBaseAttributes(parent, component, attributes);

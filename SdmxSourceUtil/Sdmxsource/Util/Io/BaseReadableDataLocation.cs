@@ -96,7 +96,7 @@ namespace Org.Sdmxsource.Util.Io
         {
             if (dispose)
             {
-                while (_disposables.Count > 0)
+                while (_disposables.IsEmpty)
                 {
                     IDisposable disposable;
                     if (_disposables.TryDequeue(out disposable))

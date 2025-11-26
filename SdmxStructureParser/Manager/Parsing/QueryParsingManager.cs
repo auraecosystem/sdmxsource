@@ -249,7 +249,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// <returns>a parsed {@link ComplexStructureQuery} set in the {@link QueryWorkspace} </returns>
         /// <exception cref="System.ArgumentException">Not a structure query message: + queryMessageType</exception>
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1506:AvoidExcessiveClassCoupling", Justification = "It is OK. Big switch statement and a lot of SDMX v2.1 artefacts.")]
-        private IQueryWorkspace ProcessQueryMessage(XmlReader reader, QueryMessageEnumType queryMessageType)
+        private QueryWorkspace ProcessQueryMessage(XmlReader reader, QueryMessageEnumType queryMessageType)
         {
             IComplexStructureQuery complexQuery;
             switch (queryMessageType)
@@ -388,9 +388,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         ///     - the type of query message, provision, registration or structure
         /// </param>
         /// <returns>
-        ///     The <see cref="IQueryWorkspace" />.
+        ///     The <see cref="QueryWorkspace" />.
         /// </returns>
-        private IQueryWorkspace ProcessRegistryQueryMessage(
+        private QueryWorkspace ProcessRegistryQueryMessage(
             XmlReader reader, 
             SdmxSchemaEnumType schemaVersion, 
             RegistryMessageEnumType registryMessageType)
@@ -418,12 +418,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         ///     The schema version.
         /// </param>
         /// <returns>
-        ///     The <see cref="IQueryWorkspace" />.
+        ///     The <see cref="QueryWorkspace" />.
         /// </returns>
         /// <exception cref="SdmxNotImplementedException">
         ///     Unsupported value at <paramref name="schemaVersion" />
         /// </exception>
-        private IQueryWorkspace ProcessRegistryQueryMessageForProvision(
+        private QueryWorkspace ProcessRegistryQueryMessageForProvision(
             XmlReader reader, 
             SdmxSchemaEnumType schemaVersion)
         {
@@ -448,12 +448,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         ///     The schema version.
         /// </param>
         /// <returns>
-        ///     The <see cref="IQueryWorkspace" />.
+        ///     The <see cref="QueryWorkspace" />.
         /// </returns>
         /// <exception cref="SdmxNotImplementedException">
         ///     Unsupported value at <paramref name="schemaVersion" />
         /// </exception>
-        private IQueryWorkspace ProcessRegistryQueryMessageForRegistration(
+        private QueryWorkspace ProcessRegistryQueryMessageForRegistration(
             XmlReader reader, 
             SdmxSchemaEnumType schemaVersion)
         {
@@ -486,12 +486,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         ///     The schema version.
         /// </param>
         /// <returns>
-        ///     The <see cref="IQueryWorkspace" />.
+        ///     The <see cref="QueryWorkspace" />.
         /// </returns>
         /// <exception cref="SdmxNotImplementedException">
         ///     Unsupported value at <paramref name="schemaVersion" />
         /// </exception>
-        private IQueryWorkspace ProcessRegistryQueryMessageForStructures(
+        private QueryWorkspace ProcessRegistryQueryMessageForStructures(
             XmlReader reader, 
             SdmxSchemaEnumType schemaVersion)
         {

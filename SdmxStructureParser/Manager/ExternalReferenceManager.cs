@@ -258,7 +258,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// <typeparam name="T0">
         ///     The type of <paramref name="maintainableObjects" />
         /// </typeparam>
-        private void ResolveBeans<T0>(IEnumerable<T0> maintainableObjects, ISdmxObjects returnBeans, bool isLenient)
+        private void ResolveBeans<T0>(IEnumerable<T0> maintainableObjects, SdmxObjectsImpl returnBeans, bool isLenient)
             where T0 : IMaintainableObject
         {
             /* foreach */

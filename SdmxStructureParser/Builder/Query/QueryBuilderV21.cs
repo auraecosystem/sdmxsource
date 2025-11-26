@@ -607,8 +607,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// Builds the annotation reference from XML beans values.
         /// </summary>
         /// <param name="annotationWhereType">Type of the annotation where.</param>
-        /// <returns>The <see cref="IComplexAnnotationReference"/></returns>
-        private static IComplexAnnotationReference BuildAnnotationReference(AnnotationWhereType annotationWhereType)
+        /// <returns>The <see cref="ComplexAnnotationReferenceCore"/></returns>
+        private static ComplexAnnotationReferenceCore BuildAnnotationReference(AnnotationWhereType annotationWhereType)
         {
             if (annotationWhereType == null)
             {
@@ -645,7 +645,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// <param name="maintainableWhere">The maintainable where.</param>
         /// <param name="childRefs">The child reference.</param>
         /// <returns>The <see cref="IComplexStructureReferenceObject"/></returns>
-        private static IComplexStructureReferenceObject BuildMaintainableWhere(MaintainableWhereType maintainableWhere, IEnumerable<IComplexIdentifiableReferenceObject> childRefs)
+        private static ComplexStructureReferenceCore BuildMaintainableWhere(MaintainableWhereType maintainableWhere, IEnumerable<IComplexIdentifiableReferenceObject> childRefs)
         {
             QueryNestedIDType agencyIDType = maintainableWhere.AgencyID;
             IComplexTextReference agencyId = null;
@@ -709,7 +709,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// </summary>
         /// <param name="returnDetails">The return details.</param>
         /// <returns>The <see cref="IComplexStructureQueryMetadata"/></returns>
-        private static IComplexStructureQueryMetadata BuildQueryDetails(StructureReturnDetailsType returnDetails)
+        private static ComplexStructureQueryMetadataCore BuildQueryDetails(StructureReturnDetailsType returnDetails)
         {
             bool returnMatchedartefact = returnDetails.returnMatchedArtefact;
 
@@ -787,8 +787,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// <param name="lang">The language.</param>
         /// <param name="textOperator">The s operator.</param>
         /// <param name="value">The value.</param>
-        /// <returns>The <see cref="IComplexTextReference"/></returns>
-        private static IComplexTextReference BuildTextReference(string lang, string textOperator, string value)
+        /// <returns>The <see cref="ComplexTextReferenceCore"/></returns>
+        private static ComplexTextReferenceCore BuildTextReference(string lang, string textOperator, string value)
         {
             string emptyCheckedLang = "en";
             if (lang != null && lang.Trim().Length > 1)
@@ -809,8 +809,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// Builds the time range from time range value from XML.
         /// </summary>
         /// <param name="timeRangeValueType">Type of the time range value.</param>
-        /// <returns>The <see cref="ITimeRange"/></returns>
-        private static ITimeRange BuildTimeRange(TimeRangeValueType timeRangeValueType)
+        /// <returns>The <see cref="TimeRangeCore"/></returns>
+        private static TimeRangeCore BuildTimeRange(TimeRangeValueType timeRangeValueType)
         {
             if (timeRangeValueType == null)
             {
@@ -857,8 +857,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// <param name="version">The version.</param>
         /// <param name="versionFromType">Type of the version from.</param>
         /// <param name="versionToType">Type of the version to.</param>
-        /// <returns>The <see cref="IComplexVersionReference"/></returns>
-        private static IComplexVersionReference BuildVersionReference(string version, TimeRangeValueType versionFromType, TimeRangeValueType versionToType)
+        /// <returns>The <see cref="ComplexVersionReferenceCore"/></returns>
+        private static ComplexVersionReferenceCore BuildVersionReference(string version, TimeRangeValueType versionFromType, TimeRangeValueType versionToType)
         {
             TertiaryBool returnLatest = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             string emptyCheckedString = null;
@@ -886,8 +886,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// </summary>
         /// <param name="itemWhereType">Type of the item where.</param>
         /// <param name="itemType">Type of the item.</param>
-        /// <returns>The <see cref="IComplexIdentifiableReferenceObject"/></returns>
-        private IComplexIdentifiableReferenceObject BuildIdentifiableReference(ItemWhereType itemWhereType, SdmxStructureType itemType)
+        /// <returns>The <see cref="ComplexIdentifiableReferenceCore"/></returns>
+        private ComplexIdentifiableReferenceCore BuildIdentifiableReference(ItemWhereType itemWhereType, SdmxStructureType itemType)
         {
             if (itemWhereType == null)
             {

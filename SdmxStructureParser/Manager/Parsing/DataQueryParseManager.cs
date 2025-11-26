@@ -59,7 +59,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// <summary>
         ///     Data query builder
         /// </summary>
-        private readonly IDataQueryBuilder _dataQueryBuilder = new DataQueryBuilder();
+        private readonly DataQueryBuilder _dataQueryBuilder = new DataQueryBuilder();
 
         /// <summary>
         ///     The _log.
@@ -276,7 +276,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
             string[] split = Regex.Split(query, "\\?");
 
             // Everything one split[1] this point are query parameters
-            IDictionary<string, string> queryParameters = new Dictionary<string, string>(StringComparer.Ordinal);
+            var queryParameters = new Dictionary<string, string>(StringComparer.Ordinal);
             if (split.Length > 1)
             {
                 string[] queryParametersSplit = Regex.Split(split[1], "&");
