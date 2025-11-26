@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="XDocumentDataQueryBuilderV2.cs" company="EUROSTAT">
 //   Date Created : 2013-04-02
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -344,6 +344,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
 
             // set dataflow
             root.Dataflow.Add(query.Dataflow.Id);
+            root.Version.Add(query.Dataflow.Version);
+            root.AgencyID.Add(query.Dataflow.AgencyId);
 
             if (query.HasSelections())
             {
