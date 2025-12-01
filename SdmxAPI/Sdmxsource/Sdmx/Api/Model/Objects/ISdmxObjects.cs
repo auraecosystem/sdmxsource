@@ -39,6 +39,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.ProcessExt;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Valuelist;
@@ -277,6 +278,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         ///     Gets all the processes in this container, returns an empty set if no processes exist
         /// </summary>
         ISet<IProcessObject> Processes { get; }
+
+        /// <summary>
+        ///     Gets all the processes extend in this container, returns an empty set if no processes exist
+        /// </summary>
+        ISet<IProcessExtObject> ProcessesExt { get; }
 
         /// <summary>
         ///     Gets all the provision agreements in this container, returns an empty set if no provision agreements exist
@@ -937,6 +943,18 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         ISet<IProcessObject> GetProcesses(string agencyId);
 
         /// <summary>
+        ///     Gets all the processes extend in this container that are maintained by the given agency, returns an empty set if no
+        ///     processes exist
+        /// </summary>
+        /// <param name="agencyId">
+        ///     The agency Id.
+        /// </param>
+        /// <returns>
+        ///     The <see cref="ISet{IProcessExtObject}" /> .
+        /// </returns>
+        ISet<IProcessExtObject> GetProcessesExt(string agencyId);
+
+        /// <summary>
         ///     Gets all the processes in this container, returns an empty set if no processes exist
         /// </summary>
         /// <param name="xref">
@@ -946,6 +964,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         ///     The <see cref="ISet{IProcessObject}" /> .
         /// </returns>
         ISet<IProcessObject> GetProcesses(IMaintainableRefObject xref);
+
+        /// <summary>
+        ///     Gets all the processes extend in this container, returns an empty set if no processes exist
+        /// </summary>
+        /// <param name="xref">
+        ///     The reference to the maintainable object.
+        /// </param>
+        /// <returns>
+        ///     The <see cref="ISet{IProcessExtObject}" /> .
+        /// </returns>
+        ISet<IProcessExtObject> GetProcessesExt(IMaintainableRefObject xref);
 
         /// <summary>
         ///     Gets all the provision agreements in this container that are maintained by the given agency, returns an empty set
