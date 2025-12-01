@@ -27,7 +27,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ProcessExt
     using System.Collections.Generic;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ProcessExt;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.ProcessExt;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Util;
@@ -37,10 +36,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ProcessExt
     /// </summary>
     public class InputOutputExtCore : AnnotableCore, IInputOutputExtObject
     {
-        /// <summary>
-        ///     The local id.
-        /// </summary>
-        private readonly string _localId;
+   
+        private readonly string _localId;  
+        private readonly bool _isWait;
+        private readonly string _href;
+        private readonly IDictionary<string, object> _parameters = new Dictionary<string, object>();
      
         /// <summary>
         ///     Initializes a new instance of the <see cref="InputOutputExtCore" /> class.
@@ -60,65 +60,33 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ProcessExt
                 throw new ArgumentNullException("mutableObject");
             }
 
-            this._localId = mutableObject.LocalId;    
-            Href = mutableObject.Href;
-            IsWait = mutableObject.IsWait;
-
-            Parameters = new Dictionary<string, object>();
+            _localId = mutableObject.LocalId;    
+            _href = mutableObject.Href;
+            _isWait = mutableObject.IsWait;
+     
             if (mutableObject.Parameters != null)
             {
-                Parameters = mutableObject.Parameters;
+                _parameters = mutableObject.Parameters;
             }
             
         }
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM V2.1 SCHEMA                 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-
-        /// <summary>
-        ///     Initializes a new instance of the <see cref="InputOutputExtCore" /> class.
-        /// </summary>
-        /// <param name="parent">
-        ///     The parent.
-        /// </param>
-        /// <param name="xmlType">
-        ///     The xml type.
-        /// </param>
-        /// <exception cref="ArgumentNullException"><paramref name="xmlType"/> is <see langword="null" />.</exception>
-        //public InputOutputExtCore(IIdentifiableObject parent, InputOutputType xmlType)
-        //    : base(xmlType, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.InputOutput), parent)
-        //{
-        //    if (xmlType == null)
-        //    {
-        //        throw new ArgumentNullException("xmlType");
-        //    }
-
-        //    this._localId = xmlType.localID;                   
-        //}
-
+  
         /// <summary>
         ///     Gets the local id.
         /// </summary>
-        public string LocalId
-        {
-            get
-            {
-                return this._localId;
-            }
-        }
-
+        public string LocalId => _localId;
+       
         /// <inheritdoc/>
-        public bool IsWait { get; set; }
+        public bool IsWait => _isWait;
         
         /// <inheritdoc/>
         public string Type => IsWait ? "wait" : string.Empty;
 
         /// <inheritdoc/>
-        public string Href { get; set; }
+        public string Href => _href;
 
         /// <inheritdoc/>
-        public IDictionary<string, object> Parameters { get; set; }
+        public IDictionary<string, object> Parameters => _parameters;
 
         /// <summary>
         ///     The deep equals.
@@ -139,7 +107,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ProcessExt
 
             if (sdmxObject.StructureType == this.StructureType)
             {
-                var that = (IInputOutputObject)sdmxObject;            
+                var that = (IInputOutputExtObject)sdmxObject;            
                 if (!ObjectUtil.Equivalent(this._localId, that.LocalId))
                 {
                     return false;
@@ -151,18 +119,5 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ProcessExt
             return false;
         }
 
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////VALiDATION                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-
-        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

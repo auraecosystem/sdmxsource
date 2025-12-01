@@ -92,10 +92,7 @@ namespace SdmxCoreTests.TestInstances
         /// <summary> 
         /// </summary>
         /// <param name="process"> 
-        /// </param>
-        /// <param name="processId"> 
-        /// </param>
-        /// </param>
+        /// </param>        
         /// <param name="softwarePackage"> 
         /// </param>    
         /// <param name="softwareVersion"> 
@@ -131,7 +128,7 @@ namespace SdmxCoreTests.TestInstances
             
             return mutable.ImmutableInstance;
         }
-    
+
         public static IProcessStepExtMutableObject GetProcessStep(IProcessExtMutableObject process, string stepId)
         {
             return process.ProcessStepsExt.First(x=>x.Id == stepId);           

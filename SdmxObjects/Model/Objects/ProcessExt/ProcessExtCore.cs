@@ -25,10 +25,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ProcessExt
 {
     using System;
     using System.Collections.Generic;
-
+    using System.Linq;
     using log4net;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Diff;
@@ -171,115 +169,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ProcessExt
                 Log.DebugFormat("IProcessExtObject Built {0}", this.Urn);
             }
         }
-
-        /// <summary>
-        ///     Initializes a new instance of the <see cref="ProcessExtCore" /> class.
-        /// </summary>
-        /// <param name="process">
-        ///     The process.
-        /// </param>
-        /// <param name="listen">
-        ///     The listen dictionary.
-        /// </param>
-        /// <param name="variables">
-        ///     The variables dictionary.
-        /// </param>
-        /// <param name="associations">
-        ///     The associations dictionary.
-        /// </param>
-        /// <param name="technicalErrorStep">
-        ///     The technical error step.
-        /// </param>
-        /// <exception cref="SdmxSemmanticException">
-        ///     Throws SdmxSemmanticException.
-        /// </exception>
-        //public ProcessExtCore(
-        //    ProcessType process,
-        //    IDictionary<string, string> listen = null,
-        //    IDictionary<string, string> variables = null,
-        //    IList<string> associations = null,
-        //    string technicalErrorStep = null)
-        //    : base(process, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ProcessExt))
-        //{
-        //    this._processExtSteps = new List<IProcessStepExtObject>();
-        //    this._listen = listen ?? new Dictionary<string, string>();
-        //    this._variables = variables ?? new Dictionary<string, string>();
-        //    this._associations = associations ?? new List<string>();
-        //    this._technicalErrorStep = technicalErrorStep;
-
-        //    Log.Debug("Building IProcessExtObject from 2.1 SDMX");
-        //    try
-        //    {
-        //        if (process.ProcessStep != null)
-        //        {
-        //            foreach (ProcessStepType processStep in process.ProcessStep)
-        //            {
-        //                this._processExtSteps.Add(new ProcessStepExtCore(this, processStep));
-        //            }
-        //        }
-        //    }
-        //    catch (Exception th)
-        //    {
-        //        throw new SdmxSemmanticException(th, ExceptionCode.ObjectStructureConstructionError, this);
-        //    }
-
-        //    try
-        //    {
-        //        this.Validate();
-        //    }
-        //    catch (SdmxSemmanticException e)
-        //    {
-        //        throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
-        //    }
-
-        //    if (Log.IsDebugEnabled)
-        //    {
-        //        Log.DebugFormat("IProcessExtObject Built {0}", this.Urn);
-        //    }
-        //}
-
-        /// <summary>
-        ///     Initializes a new instance of the <see cref="ProcessExtCore" /> class.
-        /// </summary>
-        /// <param name="processObject">
-        ///     The process object.
-        /// </param>
-        /// <param name="actualLocation">
-        ///     The actual location.
-        /// </param>
-        /// <param name="isServiceUrl">
-        ///     The is service url.
-        /// </param>
-        /// <param name="listen">
-        ///     The listen dictionary.
-        /// </param>
-        /// <param name="variables">
-        ///     The variables dictionary.
-        /// </param>
-        /// <param name="associations">
-        ///     The associations dictionary.
-        /// </param>
-        /// <param name="technicalErrorStep">
-        ///     The technical error step.
-        /// </param>
-        //private ProcessExtCore(
-        //    IProcessObject processObject,
-        //    Uri actualLocation,
-        //    bool isServiceUrl,
-        //    IDictionary<string, string> listen = null,
-        //    IDictionary<string, string> variables = null,
-        //    IDictionary<string, string> associations = null,
-        //    string technicalErrorStep = null)
-        //    : base(processObject, actualLocation, isServiceUrl)
-        //{
-        //    this._processSteps = new List<IProcessStepObject>();
-        //    this._listen = listen ?? new Dictionary<string, string>();
-        //    this._variables = variables ?? new Dictionary<string, string>();
-        //    this._associations = associations ?? new Dictionary<string, string>();
-        //    this._technicalErrorStep = technicalErrorStep;
-        //    Log.Debug("Stub IProcessExtObject Built");
-        //}
-
+             
         /// <summary>
         ///     Gets the mutable instance.
         /// </summary>
@@ -298,7 +188,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ProcessExt
         {
             get
             {
-                return new List<IProcessStepExtObject>(this._processExtSteps);
+                return [.. this._processExtSteps];
             }
         }
 
@@ -342,12 +232,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ProcessExt
         {
             get
             {
-                return new List<string>(this._associations);
-            }
-            set
-            {
-                this._associations = value ?? new List<string>();
-            }
+                return [.. this._associations];
+            }        
         }
 
         /// <summary>
@@ -465,37 +351,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ProcessExt
             this.AddToCompositeSet(this._processExtSteps, composites);
             return composites;
         }
-
-        /// <summary>
-        ///     The populate process step sets.
-        /// </summary>
-        /// <param name="processSteps0">
-        ///     The process steps 0.
-        /// </param>
-        /// <param name="processStepIds">
-        ///     The process step ids.
-        /// </param>
-        /// <param name="processStepReferences">
-        ///     The process step references.
-        /// </param>
-        private static void PopulateProcessExtStepSets(
-            IList<IProcessStepExtObject> processSteps0,
-            ISet<string> processStepIds,
-            ISet<string> processStepReferences)
-        {
-            var stack = new Stack<IList<IProcessStepExtObject>>();
-            stack.Push(processSteps0);
-            while (stack.Count > 0)
-            {
-                processSteps0 = stack.Pop();
-                foreach (IProcessStepExtObject processStep in processSteps0)
-                {                   
-                    processStepIds.Add(processStep.GetFullIdPath(false));
-                    stack.Push(processStep.ProcessStepsExt);
-                }
-            }
-        }
-
+     
         /// <summary>
         ///     Compare two dictionaries.
         /// </summary>
@@ -631,30 +487,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ProcessExt
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            ISet<string> processStepReferences = new HashSet<string>(); // Process Step References
-            ISet<string> processStepIds = new HashSet<string>(); // Process Step Ids
-
-            PopulateProcessExtStepSets(this._processExtSteps, processStepIds, processStepReferences);
-
-            // Validate that all referenced process steps exist
-            if (!processStepIds.IsSupersetOf(processStepReferences))
+            //Validate technical error step if specified
+            if (!string.IsNullOrEmpty(this._technicalErrorStep) && !_processExtSteps.Any(x => x.Id == _technicalErrorStep))
             {
-                foreach (string currentReference in processStepReferences)
-                {
-                    if (!processStepIds.Contains(currentReference))
-                    {
-                        throw new SdmxSemmanticException(
-                            "Transition references non existent process step '" + currentReference + "'");
-                    }
-                }
+                throw new SdmxSemmanticException(
+                    "Technical error step '" + this._technicalErrorStep + "' does not exist in process steps");
             }
-
-            // Validate technical error step if specified
-            //if (!string.IsNullOrEmpty(this._technicalErrorStep) && !processStepIds.Contains(this._technicalErrorStep))
-            //{
-            //    throw new SdmxSemmanticException(
-            //        "Technical error step '" + this._technicalErrorStep + "' does not exist in process steps");
-            //}
         }
     }
 }

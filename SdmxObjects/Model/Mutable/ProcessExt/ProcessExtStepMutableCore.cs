@@ -29,6 +29,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ProcessExt
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ProcessExt;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.ProcessExt;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ProcessExt;
 
     /// <summary>
     ///     The process ext step mutable core.
@@ -39,12 +40,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ProcessExt
         /// <summary>
         ///    The step's name
         /// </summary>
-        private readonly string _name;
-
-        /// <summary>
-        ///     The process ext steps.
-        /// </summary>
-        private readonly IList<IProcessStepExtMutableObject> _processStepsExt;
+        private readonly string _name;     
 
         /// <summary>
         ///    The input
@@ -57,14 +53,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ProcessExt
         private readonly IList<IInputOutputExtMutableObject> _output;
 
         /// <summary>
+        ///    The required
+        /// </summary>
+        private readonly IList<string> _required;
+
+        /// <summary>
         ///     Initializes a new instance of the <see cref="ProcessStepExtMutableCore" /> class.
         /// </summary>
         public ProcessStepExtMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ProcessExt))
-        {
-            _processStepsExt = new List<IProcessStepExtMutableObject>();
+        {           
             _input = new List<IInputOutputExtMutableObject>();
             _output = new List<IInputOutputExtMutableObject>();
+            _required = new List<string>();
         }
 
         /// <summary>
@@ -75,10 +76,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ProcessExt
         /// </param>
         public ProcessStepExtMutableCore(IProcessStepExtObject objTarget)
             : base(objTarget)
-        {            
-            _processStepsExt = new List<IProcessStepExtMutableObject>();    
+        {                       
             _input = new List<IInputOutputExtMutableObject>();
             _output = new List<IInputOutputExtMutableObject>();
+            _required = new List<string>();
             if (objTarget.Input != null)
             {
                 foreach (IInputOutputExtObject currentIo in objTarget.Input)
@@ -94,40 +95,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ProcessExt
                     this._output.Add(new InputOutputExtMutableCore(currentIo0));
                 }
             }
-            if (objTarget is IProcessStepExtObject processExtStepObject)
+
+            if (objTarget.Required != null)
             {
-                // Convert process ext steps
-                foreach (var step in processExtStepObject.ProcessStepsExt)
+                foreach (string item in objTarget.Required)
                 {
-                    this._processStepsExt.Add(new ProcessStepExtMutableCore(step));
-                }
-            }
-            else
-            {
-                // Convert regular process steps to ext steps
-                foreach (var step in objTarget.ProcessStepsExt)
-                {
-                    this._processStepsExt.Add(new ProcessStepExtMutableCore(step));
+                    this._required.Add(item);
                 }
             }
 
-            if(objTarget.Computation != null)
+            if (objTarget.Computation != null)
             {
                 this.Computation = new ComputationExtMutableCore(objTarget.Computation);
             }
 
             Name = objTarget.Name;
         }
-
-        /// <summary>
-        ///     Gets the process steps.
-        /// </summary>
-        public IList<IProcessStepExtMutableObject> ProcessStepsExt => _processStepsExt;
-
+   
         /// <summary>
         ///     Gets the immutable instance.
         /// </summary>
-        public IProcessStepExtObject ImmutableInstance => new Objects.ProcessExt.ProcessStepExtCore(null, this);
+        public IProcessStepExtObject ImmutableInstance => new ProcessStepExtCore(null, this);
         
         /// <summary>
         ///   Get or Set the Computation
@@ -150,14 +138,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ProcessExt
         public IList<IInputOutputExtMutableObject> Output => _output;
 
         /// <summary>
-        ///  The add processExt step.
+        ///  Get the required
         /// </summary>
-        /// <param name="processStepExt"></param>
-        public void AddProcessStep(IProcessStepExtMutableObject processStepExt)
-        {
-            _processStepsExt.Add(processStepExt);
-        }
-
+        public IList<string> Required => _required;
+  
         /// <summary>
         ///   The add input
         /// </summary>

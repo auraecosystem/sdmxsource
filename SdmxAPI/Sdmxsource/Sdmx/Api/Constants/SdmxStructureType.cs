@@ -2410,6 +2410,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 return GetFromEnum(SdmxStructureEnumType.DataAttribute);
             }
 
+            if(structureClass.Contains("processes_ex"))
+            {
+                return GetFromEnum(SdmxStructureEnumType.ProcessExt);
+            }
+
             throw new ArgumentException("Could not find structure type with class '" + structureClass + "'");
         }
 

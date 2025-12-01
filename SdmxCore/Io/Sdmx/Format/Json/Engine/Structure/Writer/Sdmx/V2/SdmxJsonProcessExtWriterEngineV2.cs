@@ -143,7 +143,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             WriteArray(jsonWriter, processStepExt.Required, "required");
             //WriteNameable(jsonWriter, processStepExt, externalLinks);
             WriteInputOutputObject(processStepExt.Input, jsonWriter, "inputs");
-            WriteInputOutputObject(processStepExt.Output, jsonWriter, "outputs");
+            WriteInputOutputObject(processStepExt.Output, jsonWriter, "outputs");          
             WriteComputation(processStepExt.Computation, jsonWriter);
             
             jsonWriter.WriteEndObject();

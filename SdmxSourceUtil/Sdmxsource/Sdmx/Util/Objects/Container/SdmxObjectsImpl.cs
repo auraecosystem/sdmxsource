@@ -2665,11 +2665,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <returns>
         ///     A copy of the set of requested objects
         /// </returns>
-        public ISet<IProcessExtObject> GetProcessExt(IMaintainableRefObject xref)
+        public ISet<IProcessExtObject> GetProcessesExt(IMaintainableRefObject xref)
         {
             return Filter<IProcessExtObject>.FilterSet(_processesExt, xref, SdmxStructureEnumType.ProcessExt);
         }
-
+     
         /// <summary>
         ///     Gets the provision agreements.
         /// </summary>
@@ -3619,5 +3619,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             }
             return this;
         }
+       
     }
 }

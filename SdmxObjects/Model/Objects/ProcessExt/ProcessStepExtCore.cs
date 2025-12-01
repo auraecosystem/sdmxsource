@@ -26,7 +26,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ProcessExt
     using System;
     using System.Collections.Generic;
     using System.Linq;
-    using log4net;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ProcessExt;
@@ -41,11 +40,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ProcessExt
     [Serializable]
     public class ProcessStepExtCore : NameableCore, IProcessStepExtObject
     {
-        /// <summary>
-        ///     The log.
-        /// </summary>
-        private static readonly ILog LOG = LogManager.GetLogger(typeof(ProcessStepExtCore));
-
+        
         /// <summary>
         ///     The computation.
         /// </summary>
@@ -62,10 +57,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ProcessExt
         private readonly IList<IInputOutputExtObject> _output;
 
         /// <summary>
-        ///     The process steps.
+        ///    The required
         /// </summary>
-        private readonly IList<IProcessStepExtObject> _processStepsExt;
-
+        private readonly IList<string> _required;
+   
         /// <summary>
         ///     Initializes a new instance of the <see cref="ProcessStepExtCore" /> class.
         /// </summary>
@@ -82,9 +77,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ProcessExt
             : base(processExtStepMutableObject, parent)
         {
             this._input = new List<IInputOutputExtObject>();
-            this._output = new List<IInputOutputExtObject>();
-            this._processStepsExt = new List<IProcessStepExtObject>();
-
+            this._output = new List<IInputOutputExtObject>();          
+            this._required = new List<string>();
             if (processExtStepMutableObject.Input != null)
             {
                 foreach (IInputOutputExtMutableObject currentIo in processExtStepMutableObject.Input.OfType<IInputOutputExtMutableObject>())
@@ -101,19 +95,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ProcessExt
                 }
             }
 
+            if (processExtStepMutableObject.Required != null)
+            {
+                foreach (string required in processExtStepMutableObject.Required.OfType<string>())
+                {
+                    this._required.Add(required);
+                }
+            }
+
             if (processExtStepMutableObject.Computation != null)
             {
                 this._computation = new ComputationExtCore(this, processExtStepMutableObject.Computation);
             }
-
-            if (processExtStepMutableObject.ProcessStepsExt != null)
-            {
-                foreach (IProcessStepExtMutableObject processExtStepMutable in processExtStepMutableObject.ProcessStepsExt)
-                {
-                    this._processStepsExt.Add(new ProcessStepExtCore(this, processExtStepMutable));
-                }
-            }
-
+           
             try
             {
                 this.Validate();
@@ -124,65 +118,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ProcessExt
             }
         }
 
-        /// <summary>
-        ///     Initializes a new instance of the <see cref="ProcessStepExtCore" /> class from a ProcessStepType.
-        /// </summary>
-        /// <param name="parent">
-        ///     The parent.
-        /// </param>
-        /// <param name="process">
-        ///     The process.
-        /// </param>
-        /// <exception cref="SdmxSemmanticException">
-        ///     Throws Validate exception.
-        /// </exception>
-        //public ProcessStepExtCore(INameableObject parent, ProcessStepType process)
-        //    : base(process, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ProcessStep), parent)
-        //{
-        //    this._input = new List<IInputOutputExtObject>();
-        //    this._output = new List<IInputOutputExtObject>();
-        //    this._processStepsExt = new List<IProcessStepExtObject>();
+        protected override void ValidateNameableAttributes()
+        {
+            // Do nothing yet, not yet fully built
+        }
 
-        //    if (process.Input != null)
-        //    {
-        //        foreach (InputOutputType currentIo in process.Input)
-        //        {
-        //            this._input.Add(new InputOutputExtCore(this, currentIo));
-        //        }
-        //    }
+        protected internal override void ValidateIdentifiableAttributes()
+        {
+            // Do nothing yet, not yet fully built
+        }
 
-        //    if (process.Output != null)
-        //    {
-        //        foreach (InputOutputType currentIo0 in process.Output)
-        //        {
-        //            this._output.Add(new InputOutputExtCore(this, currentIo0));
-        //        }
-        //    }
-
-        //    if (process.Computation != null)
-        //    {
-        //        this._computation = new ComputationExtCore(this, process.Computation);
-        //    }
-
-        //    if (process.ProcessStep != null)
-        //    {
-        //        foreach (ProcessStepType processStep in process.ProcessStep)
-        //        {
-        //            this._processStepsExt.Add(new ProcessStepExtCore(this, processStep));
-        //        }
-        //    }
-
-        //    try
-        //    {
-        //        this.Validate();
-        //    }
-        //    catch (SdmxSemmanticException e)
-        //    {
-        //        throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
-        //    }
-        //}
-
-       
         /// <summary>
         ///     Gets the computation.
         /// </summary>
@@ -201,7 +146,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ProcessExt
         {
             get
             {
-                return new List<IInputOutputExtObject>(this._input);
+                return [.. this._input];
             }
         }
 
@@ -212,18 +157,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ProcessExt
         {
             get
             {
-                return new List<IInputOutputExtObject>(this._output);
+                return [.. this._output];
             }
         }
 
         /// <summary>
-        ///     Gets the process ext steps.
+        ///    Gets the required
         /// </summary>
-        public virtual IList<IProcessStepExtObject> ProcessStepsExt
+        public virtual IList<string> Required
         {
             get
             {
-                return new List<IProcessStepExtObject>(this._processStepsExt);
+                return [.. this._required];
             }
         }
 
@@ -256,12 +201,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ProcessExt
                 {
                     return false;
                 }
-
-                if (!this.Equivalent(this._processStepsExt, that.ProcessStepsExt, includeFinalProperties))
-                {
-                    return false;
-                }
-
+              
                 if (!this.Equivalent(this._computation, that.Computation, includeFinalProperties))
                 {
                     return false;
@@ -283,8 +223,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ProcessExt
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
             this.AddToCompositeSet(this._input, composites);
-            this.AddToCompositeSet(this._output, composites);
-            this.AddToCompositeSet(this._processStepsExt, composites);
+            this.AddToCompositeSet(this._output, composites);     
             this.AddToCompositeSet(this._computation, composites);
             return composites;
         }

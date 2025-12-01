@@ -62,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ProcessExt
         {
             LocalId = inputOutputObject.LocalId;  
             Href = inputOutputObject.Href;
-
+            IsWait = inputOutputObject.IsWait;
             Parameters = new Dictionary<string, object>();
             if (inputOutputObject.Parameters != null) 
             {
@@ -95,5 +95,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ProcessExt
 
         /// <inheritdoc/>
         public bool IsWait { get; set; }
+
+        public string Type { get; set; }
     }
 }

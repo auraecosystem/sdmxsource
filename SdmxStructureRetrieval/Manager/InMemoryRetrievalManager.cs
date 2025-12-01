@@ -43,6 +43,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.ProcessExt;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
@@ -160,6 +161,12 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </summary>
         private readonly ResultExtractor<IProcessObject> _processBeanExtractor =
             new ResultExtractor<IProcessObject>(new MaintainableUtil<IProcessObject>());
+
+        /// <summary>
+        /// The _process extend bean extractor
+        /// </summary>
+        private readonly ResultExtractor<IProcessExtObject> _processExtBeanExtractor =
+            new ResultExtractor<IProcessExtObject>(new MaintainableUtil<IProcessExtObject>());
 
         /// <summary>
         /// The _provision agreement extractor
@@ -1673,6 +1680,23 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
+        ///     The get process bean.
+        /// </summary>
+        /// <param name="xref">
+        ///     The maintainable reference..
+        /// </param>
+        /// <returns>
+        ///     The <see cref="IProcessExtObject" />.
+        /// </returns>
+        public virtual IProcessExtObject GetProcessExtObject(IMaintainableRefObject xref)
+        {
+            IMaintainableObject maint = MaintainableUtil<IProcessExtObject>.ResolveReference(
+                this._sdmxObjects.ProcessesExt,
+                xref);
+            return (IProcessExtObject)maint;
+        }
+
+        /// <summary>
         ///     Returns a process bean, this expects the ref object to contain
         ///     all the attributes required to uniquely identify the object.  If version information
         ///     is missing then the latest version is assumed.
@@ -1703,6 +1727,36 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
+        ///     Returns a process extend bean, this expects the ref object to contain
+        ///     all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        ///     The reference object defining the search parameters, this is expected to uniquely identify one object
+        /// </param>
+        /// <param name="returnStub">
+        ///     If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        ///     The <see cref="IProcessObject" /> .
+        /// </returns>
+        /// <exception cref="NotImplementedException">
+        ///     Not implemented.
+        /// </exception>
+        public virtual IProcessExtObject GetProcessExtObject(IMaintainableRefObject xref, bool returnStub)
+        {
+            if (returnStub)
+            {
+                IMaintainableObject maint =
+                    this.ServiceRetrievalManager.CreateStub(
+                        MaintainableUtil<IProcessExtObject>.ResolveReference(this._sdmxObjects.ProcessesExt, xref));
+                return (IProcessExtObject)maint;
+            }
+
+            return this.GetProcessExtObject(xref);
+        }
+
+        /// <summary>
         ///     The get process beans.
         /// </summary>
         /// <param name="xref">
@@ -1714,6 +1768,20 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         public virtual ISet<IProcessObject> GetProcessObjects(IMaintainableRefObject xref)
         {
             return this._sdmxObjects.GetProcesses(xref);
+        }
+
+        /// <summary>
+        ///     The get process extend beans.
+        /// </summary>
+        /// <param name="xref">
+        ///     The maintainable reference..
+        /// </param>
+        /// <returns>
+        ///     The <see cref="ISet{T}" />.
+        /// </returns>
+        public virtual ISet<IProcessExtObject> GetProcessExtObjects(IMaintainableRefObject xref)
+        {
+            return this._sdmxObjects.GetProcessesExt(xref);
         }
 
         /// <summary>
@@ -1742,6 +1810,35 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             return this._processBeanExtractor.FilterResults(
                 this._sdmxObjects.GetProcesses(xref), 
                 returnLatest, 
+                returnStub);
+        }
+
+        /// <summary>
+        ///     Returns ProcessExtObjects that match the parameters in the ref object.  If the ref object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all ProcessExtObjects
+        /// </summary>
+        /// <param name="xref">
+        ///     The reference object defining the search parameters, can be empty or null
+        /// </param>
+        /// <param name="returnLatest">
+        ///     If true then the latest versions of the structures that match the query will be returned.  If version information
+        ///     is supplied
+        ///     then it will be ignored
+        /// </param>
+        /// <param name="returnStub">
+        ///     If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        ///     Set of sdmxObjects that match the search criteria
+        /// </returns>
+        public override ISet<IProcessExtObject> GetProcessExtObjects(
+            IMaintainableRefObject xref,
+            bool returnLatest,
+            bool returnStub)
+        {
+            return this._processExtBeanExtractor.FilterResults(
+                this._sdmxObjects.GetProcessesExt(xref),
+                returnLatest,
                 returnStub);
         }
 
@@ -2132,6 +2229,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                     return new HashSet<IMaintainableObject>(this.GetOrganisationUnitSchemeObjects(xref));
                 case SdmxStructureEnumType.Process:
                     return new HashSet<IMaintainableObject>(this.GetProcessObjects(xref));
+                case SdmxStructureEnumType.ProcessExt:
+                    return new HashSet<IMaintainableObject>(this.GetProcessExtObjects(xref));
                 case SdmxStructureEnumType.ReportingTaxonomy:
                     return new HashSet<IMaintainableObject>(this.GetReportingTaxonomyObjects(xref));
                 case SdmxStructureEnumType.StructureSet:
