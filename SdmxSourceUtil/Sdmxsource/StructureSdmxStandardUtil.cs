@@ -22,6 +22,8 @@ namespace Org.Sdmxsource
         public static ISdmxObjects UpdateAnnotationsForIncompatibleArtefacts(IStructureFormat outputFormat, ISdmxObjects requestedObjects)
         {
             ISdmxObjects objectsWithAnnotations = new SdmxObjectsImpl();
+            objectsWithAnnotations.Header = requestedObjects.Header;
+            objectsWithAnnotations.Action = requestedObjects.Action;
             var stubMappings = new List<(IMaintainableObject Source, IMaintainableObject Target)>();
             stubMappings.AddRange(CheckDsds(requestedObjects.DataStructures, outputFormat));
             stubMappings.AddRange(CheckMsd(requestedObjects.MetadataStructures,outputFormat));
@@ -270,6 +272,8 @@ namespace Org.Sdmxsource
         public static ISdmxObjects RemoveDuplicatesForOutputVersionPriorTo30(IStructureFormat outputFormat, ISdmxObjects sdmxObjects)
         {
             ISdmxObjects nonDuplicateArtefacts = new SdmxObjectsImpl();
+            nonDuplicateArtefacts.Header = sdmxObjects.Header;
+            nonDuplicateArtefacts.Action = sdmxObjects.Action;
             if (IsPriorToThreePointZero(outputFormat))
             {
                 //we want to remove the artefacts of the same type with the same URN(agency, id, version)

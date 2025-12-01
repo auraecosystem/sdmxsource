@@ -198,8 +198,19 @@ namespace Org.Sdmxsource.Util
             }
             else
             {
-                return firstVersion.Equals(secondVersion);
+                return VersionsEqual(firstVersion,secondVersion);
             }
+        }
+
+        public static bool VersionsEqual(string v1, string v2)
+        {
+            return BaseVersion(v1) == BaseVersion(v2);
+        }
+
+        private static string BaseVersion(string v)
+        {
+            int dash = v.IndexOf('-');
+            return dash >= 0 ? v.Substring(0, dash) : v;
         }
 
         private static bool HandleWildcardVersion(string wildcardVersion, string versionToMatchString)

@@ -215,9 +215,9 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
                         List<IDimensionMutableObject> dims = ReadDims(jReader, SdmxStructureEnumType.Dimension);
                         AddDimensions(dims, dimList);
                         break;
-                    case "timeDimensions":
-                        List<IDimensionMutableObject> timeDims = ReadDims(jReader, SdmxStructureEnumType.TimeDimension);
-                        AddDimensions(timeDims, dimList);
+                    case "timeDimension":
+                        var timeDimension = ReadDimension(jReader, SdmxStructureEnumType.TimeDimension);
+                        dimList.AddDimension(timeDimension);
                         break;
                 }
             }
@@ -238,41 +238,48 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
                 {
                     break;
                 }
-                var dim = new DimensionMutableCore();
-                if (dimensionType == SdmxStructureEnumType.TimeDimension)
-                {
-                    dim.TimeDimension = true;
-                }
-                else if (dimensionType == SdmxStructureEnumType.MeasureDimension)
-                {
-                    dim.MeasureDimension = true;
-                }
-                while (jReader.MoveNext())
-                {
-                    if (jReader.IsEndObject())
-                    {
-                        break;
-                    }
-                    string fieldName = jReader.GetCurrentFieldName();
-                    if (SdmxJsonComponentUtil.ProcessBean(dim, jReader))
-                    {
-                        continue;
-                    }
-                    switch (fieldName)
-                    {
-                        case "conceptRoles":
-                            var concepts = ReadConceptRoles(jReader);
-                            foreach (var item in concepts)
-                            {
-                                dim.AddConceptRole(item);
-                            }
-
-                            break;
-                    }
-                }
+                DimensionMutableCore dim = ReadDimension(jReader, dimensionType);
                 rtestList.Add(dim);
             }
             return rtestList;
+        }
+
+        private DimensionMutableCore ReadDimension(JsonReader jReader, SdmxStructureEnumType dimensionType)
+        {
+            var dim = new DimensionMutableCore();
+            if (dimensionType == SdmxStructureEnumType.TimeDimension)
+            {
+                dim.TimeDimension = true;
+            }
+            else if (dimensionType == SdmxStructureEnumType.MeasureDimension)
+            {
+                dim.MeasureDimension = true;
+            }
+            while (jReader.MoveNext())
+            {
+                if (jReader.IsEndObject())
+                {
+                    break;
+                }
+                string fieldName = jReader.GetCurrentFieldName();
+                if (SdmxJsonComponentUtil.ProcessBean(dim, jReader))
+                {
+                    continue;
+                }
+                switch (fieldName)
+                {
+                    case "conceptRoles":
+                        var concepts = ReadConceptRoles(jReader);
+                        foreach (var item in concepts)
+                        {
+                            dim.AddConceptRole(item);
+                        }
+
+                        break;
+                }
+            }
+
+            return dim;
         }
 
         private IAttributeListMutableObject GetAttributes(JsonReader jReader)
