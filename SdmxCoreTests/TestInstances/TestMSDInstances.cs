@@ -21,18 +21,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
 namespace SdmxCoreTests.TestInstances
 {
-    using System;
-    using System.Numerics;
     using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
@@ -63,7 +54,7 @@ namespace SdmxCoreTests.TestInstances
         /// <returns></returns>
         public static IMetadataStructureDefinitionObject GetMixedHierarchy()
         {
-            IMetadataStructureDefinitionObject msd = TestMSDUtil.GenerateMetadataStructure(0, "ACY", "MSD1", "1.1");
+            IMetadataStructureDefinitionObject msd = TestMSDUtil.GenerateMetadataStructure(0, "ACY", "MSD1", "1.1.0");
             msd = TestMSDUtil.AddAttributes(msd.MutableInstance, 1, 1, true, new TextFormatMutableCore(), "COUNTRY", "COUNTRY.STATE");
             msd = TestMSDUtil.AddAttributes(msd.MutableInstance, -1, -1, false, new TextFormatMutableCore(), "CONTACT"); // presentational -1
             msd = TestMSDUtil.AddAttributes(msd.MutableInstance, 1, 1, false, new TextFormatMutableCore(), "CONTACT.FIRST_NAME", "CONTACT.LAST_NAME");

@@ -24,12 +24,12 @@
 
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util
 {
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using System.Collections.Generic;
     using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
     using Io.Sdmx.Format.Ml.Constant;
     using Io.Sdmx.Utils.Core.Xml;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Util.Extensions;
-    using System.Collections.Generic;
 
     public class StaxMaintainableWriterUtilV3
     {
@@ -94,8 +94,9 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util
             {
                 attributes.Put("serviceURL", maint.ServiceUrl.ToString());
             }
-            writer.WriteElement(SdmxNamespace.GetFromEnum(SdmxNamespaceEnumType.Structure3).Namespace, elementName, attributes);
+            writer.WriteElement(SdmxNamespace.GetFromEnum(SdmxNamespaceEnumType.Structure3).Namespace, elementName, attributes);       
             StaxNameableWriterUtilV3.WriteObject(maint, externalLinks, writer);
-        }
+        }      
+
     }
 }

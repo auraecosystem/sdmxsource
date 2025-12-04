@@ -19,7 +19,7 @@
         "names": {
           "en": "TEST"
         },
-        "version": "1.0",
+        "version": "1.0.0",
         "agencyID": "TEST",
         "isExternalReference": false,
         "isPartial": false,
@@ -33,7 +33,7 @@
             "links": [
               {
                 "rel": "self",
-                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).FREQ",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0.0).FREQ",
                 "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
                 "type": "concept"
               }
@@ -48,7 +48,7 @@
             "links": [
               {
                 "rel": "self",
-                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).REF_AREA",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0.0).REF_AREA",
                 "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
                 "type": "concept"
               }
@@ -63,7 +63,7 @@
             "links": [
               {
                 "rel": "self",
-                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).INDICATOR",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0.0).INDICATOR",
                 "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
                 "type": "concept"
               }
@@ -78,7 +78,7 @@
             "links": [
               {
                 "rel": "self",
-                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).TIME_PERIOD",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0.0).TIME_PERIOD",
                 "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
                 "type": "concept"
               }
@@ -93,7 +93,7 @@
             "links": [
               {
                 "rel": "self",
-                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).OBS_VALUE",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0.0).OBS_VALUE",
                 "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
                 "type": "concept"
               }
@@ -108,7 +108,7 @@
             "links": [
               {
                 "rel": "self",
-                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).OBS_STATUS",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0.0).OBS_STATUS",
                 "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
                 "type": "concept"
               }
@@ -123,7 +123,7 @@
             "links": [
               {
                 "rel": "self",
-                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).OBS_CONF",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0.0).OBS_CONF",
                 "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
                 "type": "concept"
               }
@@ -138,7 +138,7 @@
             "links": [
               {
                 "rel": "self",
-                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).OBS_PRE_BREAK",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0.0).OBS_PRE_BREAK",
                 "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
                 "type": "concept"
               }
@@ -153,7 +153,7 @@
             "links": [
               {
                 "rel": "self",
-                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).SERIES_TITLE",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0.0).SERIES_TITLE",
                 "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
                 "type": "concept"
               }
@@ -168,7 +168,7 @@
             "links": [
               {
                 "rel": "self",
-                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).COLLECTION",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0.0).COLLECTION",
                 "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
                 "type": "concept"
               }
@@ -178,7 +178,7 @@
         "links": [
           {
             "rel": "self",
-            "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.ConceptScheme=TEST:TEST(1.0)",
+            "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.ConceptScheme=TEST:TEST(1.0.0)",
             "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
             "type": "conceptscheme"
           }

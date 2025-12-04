@@ -40,7 +40,7 @@ namespace SdmxCoreTests.TestUtils
     {
         public static IConceptSchemeObject GenerateConceptScheme(params string[] concepts)
         {
-            return GenerateConceptSchemeWithProps(null, null, null, "-Name", concepts);
+            return GenerateConceptSchemeWithProps(null, null, "1.0.0", "-Name", concepts);
         }
 
         /// <summary> 

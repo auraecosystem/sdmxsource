@@ -17,7 +17,7 @@
         </message:Structure>
         <message:DataSetID>DMBB_SIMS_A_1708341923636</message:DataSetID>
     </message:Header>
-    <message:MetadataSet id="SIMS_MSD" agencyID="ESTAT" version="1.0">
+    <message:MetadataSet id="SIMS_MSD" agencyID="ESTAT" version="1.0.0">
         <common:Annotations>
             <common:Annotation>
                 <common:AnnotationTitle>Eurostat Website</common:AnnotationTitle>

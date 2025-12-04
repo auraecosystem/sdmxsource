@@ -9,82 +9,82 @@
 	</message:Header>
 	<message:Structures>
 		<str:MetadataStructures>
-			<str:MetadataStructure id="Id" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataStructure=Test:Id(1.0)" version="1.0" agencyID="Test" isExternalReference="false">
+			<str:MetadataStructure id="Id" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataStructure=Test:Id(1.0.0)" version="1.0.0" agencyID="Test" isExternalReference="false">
 				<com:Name xml:lang="en">TEST</com:Name>
 				<str:MetadataStructureComponents>
 					<str:MetadataAttributeList>
-						<str:MetadataAttribute id="QUALITY" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=Test:Id(1.0).QUALITY" isPresentational="true">
+						<str:MetadataAttribute id="QUALITY" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=Test:Id(1.0.0).QUALITY" isPresentational="true">
 							<str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SDMX:MSD_CONCEPTS(1.0).QUALITY</str:ConceptIdentity>
 							<str:LocalRepresentation>
 								<str:TextFormat />
 							</str:LocalRepresentation>
-							<str:MetadataAttribute id="LEGAL" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=Test:Id(1.0).QUALITY.LEGAL" minOccurs ="1" maxOccurs="1">
+							<str:MetadataAttribute id="LEGAL" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=Test:Id(1.0.0).QUALITY.LEGAL" minOccurs ="1" maxOccurs="1">
 								<str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SDMX:MSD_CONCEPTS(1.0).LEGAL</str:ConceptIdentity>
 								<str:LocalRepresentation>
 									<str:TextFormat isMultiLingual="true" textType="XHTML" />
 								</str:LocalRepresentation>
 							</str:MetadataAttribute>
-							<str:MetadataAttribute id="RESOURCE" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=Test:Id(1.0).QUALITY.RESOURCE" minOccurs ="1" maxOccurs="1">
+							<str:MetadataAttribute id="RESOURCE" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=Test:Id(1.0.0).QUALITY.RESOURCE" minOccurs ="1" maxOccurs="1">
 								<str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SDMX:MSD_CONCEPTS(1.0).RESOURCE</str:ConceptIdentity>
 								<str:LocalRepresentation>
 									<str:TextFormat isMultiLingual="true" textType="XHTML" />
 								</str:LocalRepresentation>
 							</str:MetadataAttribute>
-							<str:MetadataAttribute id="RELEVANCE" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=Test:Id(1.0).QUALITY.RELEVANCE" minOccurs ="1" maxOccurs="1">
+							<str:MetadataAttribute id="RELEVANCE" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=Test:Id(1.0.0).QUALITY.RELEVANCE" minOccurs ="1" maxOccurs="1">
 								<str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SDMX:MSD_CONCEPTS(1.0).RELEVANCE</str:ConceptIdentity>
 								<str:LocalRepresentation>
 									<str:TextFormat isMultiLingual="true" textType="XHTML" />
 								</str:LocalRepresentation>
 							</str:MetadataAttribute>
 						</str:MetadataAttribute>
-						<str:MetadataAttribute id="INTEGRITY" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=Test:Id(1.0).INTEGRITY" isPresentational="true">
+						<str:MetadataAttribute id="INTEGRITY" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=Test:Id(1.0.0).INTEGRITY" isPresentational="true">
 							<str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SDMX:MSD_CONCEPTS(1.0).INTEGRITY</str:ConceptIdentity>
 							<str:LocalRepresentation>
 								<str:TextFormat />
 							</str:LocalRepresentation>
-							<str:MetadataAttribute id="INST" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=Test:Id(1.0).INTEGRITY.INST" minOccurs ="1" maxOccurs="1">
+							<str:MetadataAttribute id="INST" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=Test:Id(1.0.0).INTEGRITY.INST" minOccurs ="1" maxOccurs="1">
 								<str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SDMX:MSD_CONCEPTS(1.0).INST</str:ConceptIdentity>
 								<str:LocalRepresentation>
 									<str:TextFormat isMultiLingual="true" textType="XHTML" />
 								</str:LocalRepresentation>
 							</str:MetadataAttribute>
-							<str:MetadataAttribute id="TRANSPARENCY" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=Test:Id(1.0).INTEGRITY.TRANSPARENCY" minOccurs ="1" maxOccurs="1">
+							<str:MetadataAttribute id="TRANSPARENCY" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=Test:Id(1.0.0).INTEGRITY.TRANSPARENCY" minOccurs ="1" maxOccurs="1">
 								<str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SDMX:MSD_CONCEPTS(1.0).TRANSPARENCY</str:ConceptIdentity>
 								<str:LocalRepresentation>
 									<str:TextFormat isMultiLingual="true" textType="XHTML" />
 								</str:LocalRepresentation>
 							</str:MetadataAttribute>
-							<str:MetadataAttribute id="ETHICAL" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=Test:Id(1.0).INTEGRITY.ETHICAL" minOccurs ="1" maxOccurs="1">
+							<str:MetadataAttribute id="ETHICAL" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=Test:Id(1.0.0).INTEGRITY.ETHICAL" minOccurs ="1" maxOccurs="1">
 								<str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SDMX:MSD_CONCEPTS(1.0).ETHICAL</str:ConceptIdentity>
 								<str:LocalRepresentation>
 									<str:TextFormat isMultiLingual="true" textType="XHTML" />
 								</str:LocalRepresentation>
 							</str:MetadataAttribute>
 						</str:MetadataAttribute>
-						<str:MetadataAttribute id="METHODOLOGY" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=Test:Id(1.0).METHODOLOGY" isPresentational="true">
+						<str:MetadataAttribute id="METHODOLOGY" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=Test:Id(1.0.0).METHODOLOGY" isPresentational="true">
 							<str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SDMX:MSD_CONCEPTS(1.0).METHODOLOGY</str:ConceptIdentity>
 							<str:LocalRepresentation>
 								<str:TextFormat />
 							</str:LocalRepresentation>
-							<str:MetadataAttribute id="SCOPE" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=Test:Id(1.0).METHODOLOGY.SCOPE" minOccurs ="1" maxOccurs="1">
+							<str:MetadataAttribute id="SCOPE" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=Test:Id(1.0.0).METHODOLOGY.SCOPE" minOccurs ="1" maxOccurs="1">
 								<str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SDMX:MSD_CONCEPTS(1.0).SCOPE</str:ConceptIdentity>
 								<str:LocalRepresentation>
 									<str:TextFormat isMultiLingual="true" textType="XHTML" />
 								</str:LocalRepresentation>
 							</str:MetadataAttribute>
-							<str:MetadataAttribute id="CLASSIFICATION" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=Test:Id(1.0).METHODOLOGY.CLASSIFICATION" minOccurs ="1" maxOccurs="1">
+							<str:MetadataAttribute id="CLASSIFICATION" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=Test:Id(1.0.0).METHODOLOGY.CLASSIFICATION" minOccurs ="1" maxOccurs="1">
 								<str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SDMX:MSD_CONCEPTS(1.0).CLASSIFICATION</str:ConceptIdentity>
 								<str:LocalRepresentation>
 									<str:TextFormat isMultiLingual="true" textType="XHTML" />
 								</str:LocalRepresentation>
 							</str:MetadataAttribute>
-							<str:MetadataAttribute id="BASIS" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=Test:Id(1.0).METHODOLOGY.BASIS" minOccurs ="1" maxOccurs="1">
+							<str:MetadataAttribute id="BASIS" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=Test:Id(1.0.0).METHODOLOGY.BASIS" minOccurs ="1" maxOccurs="1">
 								<str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SDMX:MSD_CONCEPTS(1.0).BASIS</str:ConceptIdentity>
 								<str:LocalRepresentation>
 									<str:TextFormat isMultiLingual="true" textType="XHTML" />
 								</str:LocalRepresentation>
 							</str:MetadataAttribute>
-							<str:MetadataAttribute id="SOURCE" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=Test:Id(1.0).METHODOLOGY.SOURCE" minOccurs ="1" maxOccurs="1">
+							<str:MetadataAttribute id="SOURCE" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=Test:Id(1.0.0).METHODOLOGY.SOURCE" minOccurs ="1" maxOccurs="1">
 								<str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SDMX:MSD_CONCEPTS(1.0).SOURCE</str:ConceptIdentity>
 								<str:LocalRepresentation>
 									<str:TextFormat maxLength="10" minLength="3" isMultiLingual="false" textType="String" />

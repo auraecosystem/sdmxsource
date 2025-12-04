@@ -49,6 +49,19 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util
             WriteObject(nameable, externalLinks, writer);
         }
 
+        public static void WriteObject(IMaintainableObject maintainable, IExternalMaintainableLinks externalLinks, StaxWriter writer)
+        {
+            StaxAnnotableWriterUtilV3.WriteObject(maintainable, writer);
+            WriteNameableObjectElements(maintainable, externalLinks, writer);
+        }
+
+        private static void WriteNameableObjectElements(INameableObject nameable, IExternalMaintainableLinks externalLinks, StaxWriter writer)
+        {
+            StaxIdentifiableWriterUtilV3.WriteLinks(nameable, externalLinks, writer);
+            StaxTextWriterUtilV3.WriteTextTypes(nameable.Names, writer, "Name");
+            StaxTextWriterUtilV3.WriteTextTypes(nameable.Descriptions, writer, "Description");
+        }
+
         public static void WriteObject(INameableObject nameable, IExternalMaintainableLinks externalLinks, StaxWriter writer)
         {
             StaxAnnotableWriterUtilV3.WriteObject(nameable, writer);

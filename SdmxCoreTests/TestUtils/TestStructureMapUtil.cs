@@ -49,6 +49,7 @@ namespace SdmxCoreTests.TestUtils
             var mutableMap = new StructureMapV3MutableCore();
             mutableMap.AgencyId = "ACY";
             mutableMap.Id = "ID";
+            mutableMap.Version = "1.0.0";
             mutableMap.AddName("en", "Test");
             mutableMap.SetSourceRef(isDSDSource ? SOURCE_DSD_REF : SOURCE_FLOW_REF);
             mutableMap.SetTargetRef(isDSDSource ? TARGET_DSD_REF : TARGET_FLOW_REF);
