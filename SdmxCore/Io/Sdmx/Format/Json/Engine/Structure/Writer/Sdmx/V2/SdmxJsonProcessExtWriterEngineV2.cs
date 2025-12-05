@@ -30,10 +30,12 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
     using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
     using Io.Sdmx.Format.Json.Util;
     using Io.Sdmx.Utils.Core.Application;
+    using Io.Sdmx.Utils.Json;
     using Org.Sdmxsource.Json;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.ProcessExt;
+    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
 
     public class SdmxJsonProcessExtWriterEngineV2 : SdmxJsonMaintainableStructureWriterEngineV2<IProcessExtObject>, IFusionSingleton
@@ -87,8 +89,8 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
         private static void WriteProcessExtProperties(JsonGenerator jsonGenerator, IProcessExtObject process)
         {           
             WriteDictionary(jsonGenerator, process.Listen, "listen");           
-            WriteDictionary(jsonGenerator, process.Variables, "variables");      
-            WriteArray(jsonGenerator, process.Associations, "associations");          
+            WriteDictionary(jsonGenerator, process.Variables, "variables");                 
+            JsonWriterUtil.WriteStringArray(jsonGenerator, "associations", [.. process.Associations.Select(e => e.GetTargetUrn(true))]); 
             SdmxJsonStaticHelper.WriteNonNullString(jsonGenerator, "technicalErrorStep", process.TechnicalErrorStep);
         }
 
@@ -162,7 +164,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             {
                 jsonGenerator.WriteStartObject();
                 SdmxJsonStaticHelper.WriteNonNullString(jsonGenerator, "localID", inOut.LocalId);
-                SdmxJsonStaticHelper.WriteNonNullString(jsonGenerator, "href", inOut.Href);
+                SdmxJsonStaticHelper.WriteNonNullString(jsonGenerator, "href", inOut.Href.ToString());
                 if (inOut.IsWait)
                 {
                     SdmxJsonStaticHelper.WriteNonNullString(jsonGenerator, "type", inOut.Type);

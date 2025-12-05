@@ -26,6 +26,8 @@ namespace SdmxCoreTests.TestInstances
 {
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.ProcessExt;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ProcessExt;
+    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+
     public class TestProcessInstances
     {
 
@@ -55,7 +57,7 @@ namespace SdmxCoreTests.TestInstances
             var mutableProcess = process.MutableInstance;
             mutableProcess.AddName("en", "STRUVAL process");
 
-            mutableProcess.Associations.Add("urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=ECB:EXR(1.0)");
+            mutableProcess.Associations.Add(new StructureReferenceImpl("urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=ECB:EXR(1.0)"));
 
             mutableProcess.Listen.Add("path", "dataflow/ECB/EXR/1.0");
 
@@ -75,8 +77,8 @@ namespace SdmxCoreTests.TestInstances
                 Parameters = {
                     { "format", "application/vnd.sdmx.structure+xml;version=3.0.0" }
                 }
-            }, true);
-
+            }, true); 
+                  
             process = TestProcessExtUtil.AddInputOutput(process, "GetStructures", new InputOutputExtMutableCore
             {
                 Href = "s3://structures/${dataflow.path}",
@@ -105,7 +107,7 @@ namespace SdmxCoreTests.TestInstances
             {
                 Href = "s3://build-config/struval/${dataflow.path}/${transmission.uuid}.json",
             }, false);
-
+           
             process = TestProcessExtUtil.AddComputation(process, "BuildConfiguration",
               "ConfigurationMappingManager",
               "1.0.0",

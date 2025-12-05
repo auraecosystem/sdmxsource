@@ -29,6 +29,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.ProcessExt
     using System.Collections.Generic;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ProcessExt;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
     #endregion
 
@@ -83,7 +84,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.ProcessExt
         /// <summary>
         ///  Artefact association​
         /// </summary>
-        public IList<string> Associations { get; }
+        public IList<IStructureReference> Associations { get; }
 
         /// <summary>
         ///  Specific process step for technical errors

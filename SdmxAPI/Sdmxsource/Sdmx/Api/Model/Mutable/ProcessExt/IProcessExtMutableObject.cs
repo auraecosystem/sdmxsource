@@ -26,6 +26,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.ProcessExt
     using System.Collections.Generic;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.ProcessExt;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
     /// <summary>
     /// The Process Ext Mutable Object Interface.
@@ -63,9 +64,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.ProcessExt
         IDictionary<string, string> Variables { get; set; }
 
         /// <summary>
-        /// Gets or sets the associations dictionary.
+        /// Gets or sets the associations list.
         /// </summary>
-        IList<string> Associations { get; set; }
+        IList<IStructureReference> Associations { get; set; }
 
         /// <summary>
         /// Gets or sets the technical error step.

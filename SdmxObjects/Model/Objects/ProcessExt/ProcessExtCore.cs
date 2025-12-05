@@ -34,6 +34,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ProcessExt
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.ProcessExt;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ProcessExt;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
 
@@ -66,7 +67,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ProcessExt
         /// <summary>
         ///     The _associations dictionary.
         /// </summary>
-        private IList<string> _associations;
+        private IList<IStructureReference> _associations;
 
         /// <summary>
         ///     The _technical error step.
@@ -92,14 +93,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ProcessExt
         private ProcessExtCore(IProcessExtObject agencyScheme, Uri actualLocation, bool isServiceUrl,
             IDictionary<string, string> listen = null,
             IDictionary<string, string> variables = null,
-            IList<string> associations = null,
+            IList<IStructureReference> associations = null,
             string technicalErrorStep = null)
             : base(agencyScheme, actualLocation, isServiceUrl)
         {
             this._processExtSteps = new List<IProcessStepExtObject>();
             this._listen = listen ?? new Dictionary<string, string>();
             this._variables = variables ?? new Dictionary<string, string>();
-            this._associations = associations ?? new List<string>();
+            this._associations = associations ?? new List<IStructureReference>();
             this._technicalErrorStep = technicalErrorStep;
             Log.Debug("Stub IProcessExtObject Built");
         }
@@ -129,14 +130,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ProcessExt
             IProcessExtMutableObject processMutableObject,
             IDictionary<string, string> listen = null,
             IDictionary<string, string> variables = null,
-            IList<string> associations = null,
+            IList<IStructureReference> associations = null,
             string technicalErrorStep = null)
             : base(processMutableObject)
         {
             this._processExtSteps = new List<IProcessStepExtObject>();
             this._listen = listen ?? new Dictionary<string, string>();
             this._variables = variables ?? new Dictionary<string, string>();
-            this._associations = associations ?? new List<string>();
+            this._associations = associations ?? new List<IStructureReference>();
             this._technicalErrorStep = technicalErrorStep;
 
             Log.Debug("Building IProcessExtObject from Mutable Object");
@@ -228,11 +229,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ProcessExt
         /// <summary>
         ///     Gets or sets the associations dictionary.
         /// </summary>
-        public IList<string> Associations
+        public IList<IStructureReference> Associations
         {
             get
             {
-                return [.. this._associations];
+                return [..this._associations];
             }        
         }
 

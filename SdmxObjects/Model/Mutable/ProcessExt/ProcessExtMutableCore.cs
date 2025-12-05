@@ -27,6 +27,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ProcessExt
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ProcessExt;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.ProcessExt;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ProcessExt;
 
@@ -48,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ProcessExt
         /// <summary>
         ///     The associations dictionary.
         /// </summary>
-        private IList<string> _associations;
+        private IList<IStructureReference> _associations;
 
         /// <summary>
         ///     The technical error step.
@@ -68,7 +69,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ProcessExt
         {
             this._listen = new Dictionary<string, string>();
             this._variables = new Dictionary<string, string>();
-            this._associations = new List<string>();
+            this._associations = new List<IStructureReference>();
             this._processExtStpes = new List<IProcessStepExtMutableObject>();
         }
 
@@ -140,7 +141,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ProcessExt
         /// <summary>
         ///     Gets or sets the associations dictionary.
         /// </summary>
-        public IList<string> Associations
+        public IList<IStructureReference> Associations
         {
             get
             {
@@ -148,7 +149,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ProcessExt
             }
             set
             {
-                this._associations = value ?? new List<string>();
+                this._associations = value ?? new List<IStructureReference>();
             }
         }
 

@@ -7,6 +7,7 @@ using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ProcessExt;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Util;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ProcessExt;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 using SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util;
 
 namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
@@ -279,7 +280,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
                 {
                     break;
                 }
-                mutableObject.Associations.Add(jReader.GetValueAsString());
+                mutableObject.Associations.Add(new StructureReferenceImpl(jReader.GetValueAsString()));
             }
         }
     }
