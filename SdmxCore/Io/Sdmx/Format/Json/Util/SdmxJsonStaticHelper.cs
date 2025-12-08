@@ -24,21 +24,23 @@
 
 namespace Io.Sdmx.Format.Json.Util
 {
-    using Io.Sdmx.Api.Sdmx.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
-    using Org.Sdmxsource.Json;
-    using SdmxCore.IO.Sdmx.Format.Json.Constant;
     using System;
-    using System.Linq;
     using System.Collections.Generic;
-    using Org.Sdmxsource.Util;
+    using System.Linq;
+    using Io.Sdmx.Api.Sdmx.Constants;
+    using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
+    using Io.Sdmx.Utils.Core.Object;
+    using Io.Sdmx.Utils.Sdmx.Xs;
+    using Org.Sdmxsource.Json;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
-    using Io.Sdmx.Utils.Sdmx.Xs;
-    using Io.Sdmx.Utils.Core.Object;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Util;
+    using SdmxCore.IO.Sdmx.Format.Json.Constant;
 
     public class SdmxJsonStaticHelper
     {
@@ -46,7 +48,7 @@ namespace Io.Sdmx.Format.Json.Util
             IExternalMaintainableLinks externalLinks, IIdentifiableObject identifiable, SdmxJsonSchema schema)
         {
             WriteLinks(identifiable, schema, externalLinks, jsonGenerator);
-            jsonGenerator.WriteStringField("id", identifiable.Id);
+            jsonGenerator.WriteStringField("id", identifiable.Id);         
             WriteAnnotable(jsonGenerator, identifiable);
         }
 
@@ -161,12 +163,18 @@ namespace Io.Sdmx.Format.Json.Util
         }
 
         public static void WriteAnnotable(JsonGenerator jsonGenerator, IAnnotableObject annotable)
-        {
-            if (!annotable.Annotations.Any())
+        {            
+            IList<IAnnotation> annotations = annotable.Annotations;   
+            if(annotable is IMaintainableObject maint)
+            {
+                AddSdmx3Annotation(maint, annotations);
+            }
+
+            if (!annotations.Any())
             {
                 return;
             }
-            IList<IAnnotation> annotations = annotable.Annotations;
+
             jsonGenerator.WriteArrayFieldStart("annotations");
             foreach (IAnnotation IannotationObject in annotations)
             {
@@ -199,6 +207,25 @@ namespace Io.Sdmx.Format.Json.Util
             //TODO: Link object contains props from Maintainable (urn). but can be attached to anything, and also is an array, Annotables do not have any fields that a Link object has yet, so we shall ignore it for now
             //WriteLinkableObject(jsonGenerator, annotable);
             jsonGenerator.WriteEndArray();
+        }
+
+        private static void AddSdmx3Annotation(IMaintainableObject maint, IList<IAnnotation> annotations)
+        {
+            if (!maint.IsFixedVersion && VersionableUtil.IsValid2XOnly(maint.Version)
+                    && !maint.Annotations.Any(ann => ann.Type.Equals(CustomV3Annotation.GetFromEnum(CustomV3AnnotationEnumType.NonFinalArtefact).Type)))
+            {
+                IAnnotationMutableObject nonFinalAnnotation = new AnnotationMutableCore();
+                nonFinalAnnotation.Type = CustomV3Annotation.GetFromEnum(CustomV3AnnotationEnumType.NonFinalArtefact).Type;
+                if (maint.IsFinal.IsTrue)
+                {
+                    nonFinalAnnotation.AddText("en", "false");
+                }
+                else
+                {
+                    nonFinalAnnotation.AddText("en", "true");
+                }
+                annotations.Add(new AnnotationObjectCore(nonFinalAnnotation, maint));
+            }
         }
 
         public static void WriteNameable(JsonGenerator jsonGenerator, INameableObject nameable)
