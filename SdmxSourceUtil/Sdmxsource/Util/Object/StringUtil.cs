@@ -43,8 +43,8 @@ namespace Org.Sdmxsource.Util.Object
         /// @since 2.2 
         /// </summary> 
         public static readonly char CR = '\r';
-        private static readonly IDictionary<string, WeakReference<string>> s_manualCache
-            = new ConcurrentDictionary<string, WeakReference<string>>(Environment.ProcessorCount, 100000);
+        private static readonly ConcurrentDictionary<string, WeakReference<string>> s_manualCache
+                                = new(Environment.ProcessorCount, 100000, StringComparer.Ordinal);
 
         /// <summary> 
         /// Get string from the local cache so that only one copy of the string exists 
@@ -56,30 +56,33 @@ namespace Org.Sdmxsource.Util.Object
         /// </returns> 
         public static string ManualIntern(string str)
         {
-            if (str == null)
+            if (str is null)
             {
-                return str;
+                return null;
             }
-            WeakReference<string> cached = s_manualCache.ContainsKey(str) ? s_manualCache[str] : null;
-            if (cached != null)
-            {
-                if (cached.TryGetTarget(out string value))
-                {
-                    return value;
-                }
-            }
-            s_manualCache.Add(str, new WeakReference<string>(str));
-            return str;
+
+            var wr = s_manualCache.AddOrUpdate(
+                str,
+                static key => new WeakReference<string>(key),
+                static (key, existing) =>
+                    existing.TryGetTarget(out _) ? existing : new WeakReference<string>(key)
+            );
+
+            return wr.TryGetTarget(out var value) ? value : str;
         }
+
         public static string[] ManualIntern(string[] str)
         {
-            if (str != null)
+            if (str is null)
             {
-                for (int i = 0; i < str.Length; i++)
-                {
-                    str[i] = StringUtil.ManualIntern(str[i]);
-                }
+                return null;
             }
+
+            for (int i = 0; i < str.Length; i++)
+            {
+                str[i] = ManualIntern(str[i]);
+            }
+
             return str;
         }
 
