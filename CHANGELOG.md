@@ -1,5 +1,18 @@
 # Changelog
 
+
+## sdmxsource.net v10.10.1 (2025-12-16)
+
+### Details v10.10.1
+
+1. Fix end period in available constraints
+
+### Tickets v10.10.1
+
+The following bugs have been corrected:
+
+- SDMXRI-2872: Available constraint wrong endPeriod
+
 ## sdmxsource.net v10.10.0 (2025-12-01)
 
 ### Details v10.10.0
