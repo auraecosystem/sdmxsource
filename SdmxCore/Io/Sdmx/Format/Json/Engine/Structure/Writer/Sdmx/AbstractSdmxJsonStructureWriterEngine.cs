@@ -91,13 +91,14 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx
                 case SdmxStructureEnumType.StructureSet: return "structureSets";
                 case SdmxStructureEnumType.ContentConstraint: return "contentConstraints";
                 case SdmxStructureEnumType.Process: return "processes";
+                case SdmxStructureEnumType.ProcessExt: return "processes_ext";
                 case SdmxStructureEnumType.CodeList: return "codelists";
                 case SdmxStructureEnumType.Dataflow: return "dataflows";
                 case SdmxStructureEnumType.MetadataFlow: return "metadataflows";
                 case SdmxStructureEnumType.Msd: return "metadataStructures";
                 case SdmxStructureEnumType.MetadataProviderScheme: return "metadataProviderSchemes";
                 case SdmxStructureEnumType.MetadataProvisionAgreement: return "metadataprovisionagreements";
-                case SdmxStructureEnumType.Categorisation: return "categorisations";
+                case SdmxStructureEnumType.Categorisation: return "categorisations";              
                 default:
                     return maintainableType.UrnClass.ToLower() + "s";
             }

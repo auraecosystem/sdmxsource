@@ -307,6 +307,39 @@ namespace Io.Sdmx.Format.Json.Util
             jsonGenerator.WriteStringField(fieldName, value);
         }
 
+        public static void WriteObjectValue(JsonGenerator jsonGenerator, string fieldName, object value)
+        {
+            if(value == null)
+            {
+                return;
+            }
+
+            if (value is string stringValue)
+            {
+                jsonGenerator.WriteStringField(fieldName, stringValue);
+            }               
+            else if (value is int intValue)
+            {
+                jsonGenerator.WriteNumberField(fieldName, intValue);
+            }
+            else if (value is double doubleValue)
+            {
+                jsonGenerator.WriteNumberField(fieldName, doubleValue);
+            }
+            else if (value is bool boolValue)
+            {
+                jsonGenerator.WriteBooleanField(fieldName, boolValue);
+            }
+            else if (value is DateTime)
+            {
+                jsonGenerator.WriteStringField(fieldName, new SdmxDateCore(value).DateInSdmxFormat);            
+            }
+            else
+            {
+                //
+            }
+        }
+
         public static void WriteRepresentation(JsonGenerator jsonGenerator, IRepresentation representation, bool isV2, string fieldName)
         {
             if (representation == null)
