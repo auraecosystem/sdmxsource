@@ -28,7 +28,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
     using System;
     using System.Collections;
     using System.Collections.Generic;
-
+    using System.Linq;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Util;
@@ -429,6 +431,37 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
                 }
             }
             return false;
+        }
+
+        /// <summary>
+        /// Checks for a non-final annotation on a maintainable object and updates its final structure property accordingly.
+        /// This method only processes objects with valid 2.x versions.
+        /// </summary>
+        /// <param name="maint">The maintainable mutable object to check and potentially modify</param>        
+        public static void CheckForNonFinalAnnotation(IMaintainableMutableObject maint)
+        {
+            if (VersionableUtil.IsValid2XOnly(maint.Version))
+            {
+                var nonFinalAnnotation = maint.Annotations
+                    .FirstOrDefault(a =>
+                        a.Type.Equals(CustomV3Annotation.GetFromEnum(CustomV3AnnotationEnumType.NonFinalArtefact).Type));
+
+                if (nonFinalAnnotation != default(IAnnotationMutableObject))
+                {
+                    if (nonFinalAnnotation.Text[0].Value.Equals("false"))
+                    {
+                        maint.FinalStructure = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.True);
+                    }
+                    else if(nonFinalAnnotation.Text[0].Value.Equals("true"))
+                    {
+                        maint.FinalStructure = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.False);
+                    }
+
+                    // Avoid saving annotation since final flag is already set
+                    maint.Annotations.Remove(nonFinalAnnotation);
+                }
+            }
+
         }
 
     }

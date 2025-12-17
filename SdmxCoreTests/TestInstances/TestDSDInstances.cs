@@ -129,7 +129,7 @@ namespace SdmxCoreTests.TestInstances
                 obsAttr = new List<string>();
             }
 
-            return TestDSDUtil.GenerateDSDSb(dimensions, serAttr, true, true, obsAttr, null, representations, testAcy, "TEST_DSD", "1.0");
+            return TestDSDUtil.GenerateDSDSb(dimensions, serAttr, true, true, obsAttr, null, representations, testAcy, "TEST_DSD", "1.0.0");
         }
 
         private static ISdmxObjects CreateCodedInstance(bool includeDsAttributes, bool includeCodedSeriesAttributes, bool includeCodedObsAttributes)

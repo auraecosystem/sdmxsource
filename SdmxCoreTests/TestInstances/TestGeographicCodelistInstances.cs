@@ -33,20 +33,20 @@ namespace SdmxCoreTests.TestInstances
 
     public class TestGeographicCodelistInstances
     {
-        public static IGeographicCodelistObject GeographicCodelist => TestGeographicCodelistUtil.GenerateCodelist("ACY", "CL_GEO", "1.0", "UK:asd");
+        public static IGeographicCodelistObject GeographicCodelist => TestGeographicCodelistUtil.GenerateCodelist("ACY", "CL_GEO", "1.0.0", "UK:asd");
 
         public static IGeographicCodelistObject[] GeographicCodelists => new IGeographicCodelistObject[]
         {
-           TestGeographicCodelistUtil.GenerateCodelist("ACY", "CL_GEO", "1.0", "UK:asd"),
-           TestGeographicCodelistUtil.GenerateCodelist("ESTAT", "CL_GEO", "1.0", "US:bsd"),
+           TestGeographicCodelistUtil.GenerateCodelist("ACY", "CL_GEO", "1.0.0", "UK:asd"),
+           TestGeographicCodelistUtil.GenerateCodelist("ESTAT", "CL_GEO", "1.0.0", "US:bsd"),
         };
 
         public static IGeographicCodelistObject CreateSingleGeoFeature()
         {
-            String geoCodeId = "UK";
-            String geoFeatureSet = "asd";
+            string geoCodeId = "UK";
+            string geoFeatureSet = "asd";
 
-            var geoCl = TestGeographicCodelistUtil.GenerateCodelist("ACY", "CL_GEO", "1.0", geoCodeId + ":" + geoFeatureSet);
+            var geoCl = TestGeographicCodelistUtil.GenerateCodelist("ACY", "CL_GEO", "1.0.0", geoCodeId + ":" + geoFeatureSet);
             return geoCl;
         }
 

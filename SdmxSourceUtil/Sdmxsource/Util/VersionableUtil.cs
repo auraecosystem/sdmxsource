@@ -484,6 +484,18 @@ namespace Org.Sdmxsource.Util
         }
 
         /// <summary>
+        ///     Check if version valid only in 2.x 
+        /// 
+        ///   X.Y is valid in 3.0.0
+        ///   X.Y.Z is valid in 2.x
+        ///  What is not valid in 2.1 is X.Y.Z-extension
+        /// </summary>
+        public static bool IsValid2XOnly(string version)
+        {
+            return _valid2xOnly.IsMatch(version);
+        }
+
+        /// <summary>
         /// Tests if the given version is final according to sdmx 3.0 schema.
         /// </summary>
         /// <param name="version">The version to test.</param>

@@ -11,6 +11,7 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.Util.Objects;
 using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 using SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util;
 
@@ -67,6 +68,9 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
                         break;
                 }
             }
+
+            MaintainableUtil<IMaintainableObject>.CheckForNonFinalAnnotation(dsdBean);
+
             return dsdBean.ImmutableInstance;
         }
 

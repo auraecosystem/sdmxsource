@@ -44,7 +44,7 @@ namespace SdmxCoreTests.TestInstances
         /// <param name="isValueList"> null if no reference, true for valuelist reference, false for codelist reference </param> 
         public static IRepresentationMapObject Get1To1Mapping(bool? isValuelist)
         {
-            IRepresentationMapMutableObject repMap = TestRepresentationMapUtil.GenerateMap(new MaintainableRefObjectImpl("ACY", "ONE2ONE_REPMAP", "1.0"), 1, 1, isValuelist);
+            IRepresentationMapMutableObject repMap = TestRepresentationMapUtil.GenerateMap(new MaintainableRefObjectImpl("ACY", "ONE2ONE_REPMAP", "1.0.0"), 1, 1, isValuelist);
             TestRepresentationMapUtil.MapValues(repMap, "GB", "GBR");
             TestRepresentationMapUtil.MapValues(repMap, "US", "USA");
             TestRepresentationMapUtil.MapValues(repMap, "FR", "FRA");
@@ -66,7 +66,7 @@ namespace SdmxCoreTests.TestInstances
         /// </summary> 
         public static IRepresentationMapObject GetMultiTargetMapping()
         {
-            IRepresentationMapMutableObject repMap = TestRepresentationMapUtil.GenerateMap(new MaintainableRefObjectImpl("ACY", "ONE2MANY_REPMAP", "1.0"), 1, 4);
+            IRepresentationMapMutableObject repMap = TestRepresentationMapUtil.GenerateMap(new MaintainableRefObjectImpl("ACY", "ONE2MANY_REPMAP", "1.0.0"), 1, 4);
 
             TestRepresentationMapUtil.MapValues(repMap, "A", "A", "UK", "EMP", "EMPL");
             TestRepresentationMapUtil.MapValues(repMap, "B", "A", "UK", "UEMP", "EMPL");
@@ -82,7 +82,7 @@ namespace SdmxCoreTests.TestInstances
 
         public static IRepresentationMapObject GetRegEx()
         {
-            IRepresentationMapMutableObject map = TestRepresentationMapUtil.GenerateMap(new MaintainableRefObjectImpl("ACY", "ID", "1.0"), 1, 1);
+            IRepresentationMapMutableObject map = TestRepresentationMapUtil.GenerateMap(new MaintainableRefObjectImpl("ACY", "ID", "1.0.0"), 1, 1);
             TestRepresentationMapUtil.MapValues(map, "GB", "GBR").SourceValue[0].RegEx = true ;
             TestRepresentationMapUtil.MapValues(map, "US", "USA");
             return map.ImmutableInstance;
@@ -90,7 +90,7 @@ namespace SdmxCoreTests.TestInstances
 
         public static IRepresentationMapObject GetSubstringWithRegex()
         {
-            IRepresentationMapMutableObject map = TestRepresentationMapUtil.GenerateMap(new MaintainableRefObjectImpl("ACY", "ID", "1.0"), 1, 1);          
+            IRepresentationMapMutableObject map = TestRepresentationMapUtil.GenerateMap(new MaintainableRefObjectImpl("ACY", "ID", "1.0.0"), 1, 1);          
             var test1 = TestRepresentationMapUtil.MapValues(map, "GB", "GBR").SourceValue[0];
             test1.StartIndex = 1;
             test1.RegEx = true;
@@ -110,7 +110,7 @@ namespace SdmxCoreTests.TestInstances
 
         public static IRepresentationMapObject GetMappingWithValidity()
         {
-            IRepresentationMapMutableObject repMap = TestRepresentationMapUtil.GenerateMap(new MaintainableRefObjectImpl("ACY", "ONE2MANY_REPMAP", "1.0"), 1, 1);
+            IRepresentationMapMutableObject repMap = TestRepresentationMapUtil.GenerateMap(new MaintainableRefObjectImpl("ACY", "ONE2MANY_REPMAP", "1.0.0"), 1, 1);
             var map1 = repMap.AddMappedRelationship();
             map1.ValidTo = "2008-S2";
             map1.AddSourceValue().Value = "C";

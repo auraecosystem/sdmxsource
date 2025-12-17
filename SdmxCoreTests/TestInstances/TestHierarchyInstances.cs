@@ -44,7 +44,8 @@ namespace SdmxCoreTests.TestInstances
             var hierarchy = new HierarchyMutableCoreV30()
             {
                 AgencyId = "EXAMPLE",
-                Id = "HCL_AGE",
+                Id = "HCL_AGE", 
+                Version = "1.0.0"
                 
             };
 
@@ -73,19 +74,19 @@ namespace SdmxCoreTests.TestInstances
             {
                 Id = "Y"
             };
-            hierarchicalCodeY.CodeReference = new StructureReferenceImpl("SDMX", "CL_AGE", "1.0", Org.Sdmxsource.Sdmx.Api.Constants.SdmxStructureEnumType.Code,"Y");
+            hierarchicalCodeY.CodeReference = new StructureReferenceImpl("SDMX", "CL_AGE", "1.0.0", Org.Sdmxsource.Sdmx.Api.Constants.SdmxStructureEnumType.Code,"Y");
             
             var hierarchicalCodeM = new CodeRefMutableCore()
             {
                 Id = "M"
             };
-            hierarchicalCodeM.CodeReference = new StructureReferenceImpl("SDMX", "CL_AGE", "1.0", Org.Sdmxsource.Sdmx.Api.Constants.SdmxStructureEnumType.Code,"M");
+            hierarchicalCodeM.CodeReference = new StructureReferenceImpl("SDMX", "CL_AGE", "1.0.0", Org.Sdmxsource.Sdmx.Api.Constants.SdmxStructureEnumType.Code,"M");
             hierarchicalCodeM.LevelReference = "LEV2";
             var hierarchicalCodeS = new CodeRefMutableCore()
             {
                 Id = "S"
             };
-            hierarchicalCodeS.CodeReference = new StructureReferenceImpl("SDMX", "CL_AGE", "1.0", Org.Sdmxsource.Sdmx.Api.Constants.SdmxStructureEnumType.Code,"M");
+            hierarchicalCodeS.CodeReference = new StructureReferenceImpl("SDMX", "CL_AGE", "1.0.0", Org.Sdmxsource.Sdmx.Api.Constants.SdmxStructureEnumType.Code,"M");
             hierarchicalCodeS.LevelReference = "LEV2";
             hierarchicalCodeY.CodeRefs.Add(hierarchicalCodeM);
             hierarchicalCodeY.CodeRefs.Add(hierarchicalCodeS);
@@ -102,9 +103,10 @@ namespace SdmxCoreTests.TestInstances
             {
                 AgencyId = "EXAMPLE", 
                 Id = "HA_DIMENSION_EXAMPLE",
+                Version = "1.0.0",
             };
             hierarchyAssociation.AddName("en", "Example hiearchical association that links to a dimension in a dataflow");
-            hierarchyAssociation.SetHierarchyRef(new StructureReferenceImpl("EXAMPLE", "HCL_AGE","1.0",Org.Sdmxsource.Sdmx.Api.Constants.SdmxStructureEnumType.HierarchyV30));
+            hierarchyAssociation.SetHierarchyRef(new StructureReferenceImpl("EXAMPLE", "HCL_AGE","1.0.0",Org.Sdmxsource.Sdmx.Api.Constants.SdmxStructureEnumType.HierarchyV30));
             hierarchyAssociation.SetLinkedStructure(new StructureReferenceImpl("EXAMPLE", "DSD_EX", "1.0",Org.Sdmxsource.Sdmx.Api.Constants.SdmxStructureEnumType.Dimension, "AGE"));
             hierarchyAssociation.SetContextStructure(new StructureReferenceImpl("EXAMPLE", "DF_EX", "1.0",Org.Sdmxsource.Sdmx.Api.Constants.SdmxStructureEnumType.Dataflow));
             return hierarchyAssociation.ImmutableInstance;

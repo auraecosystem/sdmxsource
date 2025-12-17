@@ -19,13 +19,13 @@
         "names": {
           "en": "CONS9 Name"
         },
-        "version": "1.0",
+        "version": "1.0.0",
         "agencyID": "ACY",
         "isExternalReference": false,
         "role": "Allowed",
         "constraintAttachment": {
           "dataStructures": [
-            "urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ACY:EXR(1.0)"
+            "urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ACY:EXR(1.0.0)"
           ]
         },
         "cubeRegions": [

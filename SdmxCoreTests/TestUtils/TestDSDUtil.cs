@@ -143,7 +143,7 @@ namespace SdmxCoreTests.TestUtils
             IDataStructureMutableObject dsdMutable = new DataStructureMutableCore();
             dsdMutable.AgencyId = agency == null ? "TEST" : agency;
             dsdMutable.Id = id == null ? "TEST" : id;
-            dsdMutable.Version = version == null ? "1.0" : version;
+            dsdMutable.Version = version == null ? "1.0.0" : version;
             dsdMutable.AddName("en", "TEST");
             if (dimensions != null)
             {

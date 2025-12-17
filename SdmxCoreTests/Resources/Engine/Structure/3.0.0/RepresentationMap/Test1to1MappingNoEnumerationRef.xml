@@ -9,7 +9,7 @@
     </message:Header>
     <message:Structures>
         <str:RepresentationMaps>
-            <str:RepresentationMap agencyID="ACY" id="ONE2ONE_REPMAP" isExternalReference="false" urn="urn:sdmx:org.sdmx.infomodel.structuremapping.RepresentationMap=ACY:ONE2ONE_REPMAP(1.0)" version="1.0">
+            <str:RepresentationMap agencyID="ACY" id="ONE2ONE_REPMAP" isExternalReference="false" urn="urn:sdmx:org.sdmx.infomodel.structuremapping.RepresentationMap=ACY:ONE2ONE_REPMAP(1.0.0)" version="1.0.0">
                 <com:Name xml:lang="en">Test: ONE2ONE_REPMAP</com:Name>
                 <str:SourceDataType>String</str:SourceDataType>
                 <str:TargetDataType>String</str:TargetDataType>

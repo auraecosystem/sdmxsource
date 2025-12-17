@@ -7,6 +7,7 @@ using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
+using Org.Sdmxsource.Sdmx.Util.Objects;
 using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 using SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util;
 
@@ -57,6 +58,9 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
                     df.DataStructureRef = new StructureReferenceImpl(value);
                 }
             }
+
+            MaintainableUtil<IMaintainableObject>.CheckForNonFinalAnnotation(df);
+
             return df.ImmutableInstance;
         }
     }

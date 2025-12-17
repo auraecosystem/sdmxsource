@@ -209,7 +209,7 @@
                         "rel": "self",
                         "type": "codelist",
                         "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
-                        "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ACY:CL_REF_AREA(1.0)"
+                        "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ACY:CL_REF_AREA(1.0.0)"
                     }
                 ],
                 "id": "CL_REF_AREA",
@@ -217,7 +217,7 @@
                 "names": {
                     "en": "TEST"
                 },
-                "version": "1.0",
+                "version": "1.0.0",
                 "agencyID": "ACY",
                 "isExternalReference": false,
                 "gridDefinition": "4326:UL;9.580078,55.103516;1000,1000:W3W",
@@ -229,7 +229,7 @@
                                 "rel": "self",
                                 "type": "code",
                                 "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
-                                "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Code=ACY:CL_REF_AREA(1.0).UK"
+                                "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Code=ACY:CL_REF_AREA(1.0.0).UK"
                             }
                         ],
                         "id": "UK",
@@ -249,7 +249,7 @@
                         "rel": "self",
                         "type": "codelist",
                         "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
-                        "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ACY:CL_GEO(1.0)"
+                        "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ACY:CL_GEO(1.0.0)"
                     }
                 ],
                 "id": "CL_GEO",
@@ -257,7 +257,7 @@
                 "names": {
                     "en": "TEST"
                 },
-                "version": "1.0",
+                "version": "1.0.0",
                 "agencyID": "ACY",
                 "isExternalReference": false,
                 "geoType": "GeographicCodelist",
@@ -269,7 +269,7 @@
                                 "rel": "self",
                                 "type": "code",
                                 "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
-                                "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Code=ACY:CL_GEO(1.0).UK"
+                                "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Code=ACY:CL_GEO(1.0.0).UK"
                             }
                         ],
                         "id": "UK",
