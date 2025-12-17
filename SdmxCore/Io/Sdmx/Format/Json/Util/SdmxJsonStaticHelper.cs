@@ -24,21 +24,21 @@
 
 namespace Io.Sdmx.Format.Json.Util
 {
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
     using Io.Sdmx.Api.Sdmx.Constants;
+    using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
+    using Io.Sdmx.Utils.Core.Object;
+    using Io.Sdmx.Utils.Sdmx.Xs;
+    using Org.Sdmxsource.Json;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
-    using Org.Sdmxsource.Json;
-    using SdmxCore.IO.Sdmx.Format.Json.Constant;
-    using System;
-    using System.Linq;
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
-    using Io.Sdmx.Utils.Sdmx.Xs;
-    using Io.Sdmx.Utils.Core.Object;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Util;
+    using SdmxCore.IO.Sdmx.Format.Json.Constant;
 
     public class SdmxJsonStaticHelper
     {
@@ -278,6 +278,39 @@ namespace Io.Sdmx.Format.Json.Util
                 return;
             }
             jsonGenerator.WriteStringField(fieldName, value);
+        }
+
+        public static void WriteObjectValue(JsonGenerator jsonGenerator, string fieldName, object value)
+        {
+            if(value == null)
+            {
+                return;
+            }
+
+            if (value is string stringValue)
+            {
+                jsonGenerator.WriteStringField(fieldName, stringValue);
+            }               
+            else if (value is int intValue)
+            {
+                jsonGenerator.WriteNumberField(fieldName, intValue);
+            }
+            else if (value is double doubleValue)
+            {
+                jsonGenerator.WriteNumberField(fieldName, doubleValue);
+            }
+            else if (value is bool boolValue)
+            {
+                jsonGenerator.WriteBooleanField(fieldName, boolValue);
+            }
+            else if (value is DateTime)
+            {
+                jsonGenerator.WriteStringField(fieldName, new SdmxDateCore(value).DateInSdmxFormat);            
+            }
+            else
+            {
+                //
+            }
         }
 
         public static void WriteRepresentation(JsonGenerator jsonGenerator, IRepresentation representation, bool isV2, string fieldName)

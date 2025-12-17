@@ -43,6 +43,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.ProcessExt;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Valuelist;
@@ -159,6 +160,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         private readonly HashSet<IProcessObject> _processes;
 
         /// <summary>
+        /// The _processesExt
+        /// </summary>
+        private readonly HashSet<IProcessExtObject> _processesExt;
+
+        /// <summary>
         ///     The _provision agreement.
         /// </summary>
         private readonly HashSet<IProvisionAgreementObject> _provisionAgreement;
@@ -202,6 +208,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </summary>
         private readonly HashSet<IMetadataProvisionAgreement> _metadataProvisionAgreements;
 
+        /// <summary>
+        ///  The _representationMaps
+        /// </summary>
         private readonly HashSet<IRepresentationMapObject> _representationMaps;
 
         /// <summary>
@@ -243,6 +252,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             _metadataflows = new HashSet<IMetadataFlow>();
             _metadataStructures = new HashSet<IMetadataStructureDefinitionObject>();
             _processes = new HashSet<IProcessObject>();
+            _processesExt = new HashSet<IProcessExtObject>();
             _structureSet = new HashSet<IStructureSetObject>();
             _reportingTaxonomy = new HashSet<IReportingTaxonomyObject>();
             _categorisation = new HashSet<ICategorisationObject>();
@@ -252,7 +262,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             _hierarchies = new HashSet<IHierarchyV30>();
             _hierarchyAssociations = new HashSet<IHierarchyAssociation>();
             _metadataProviderSchemes = new HashSet<IMetadataProviderScheme>();
-            _metadataProvisionAgreements = new HashSet<IMetadataProvisionAgreement>();
+            _metadataProvisionAgreements = new HashSet<IMetadataProvisionAgreement>();          
             _structureMaps = new HashSet<IStructureMapV3Object>();
             _representationMaps = new HashSet<IRepresentationMapObject>();
         }
@@ -785,6 +795,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
+        ///   Gets a value indicating whether there are processes Extend in this container
+        /// </summary>
+        public bool HasProcessesExt
+        {
+            get
+            {
+                return ObjectUtil.ValidCollection(_processesExt);
+            }
+        }
+
+        /// <summary>
         ///     Gets a value indicating whether there are provision agreements in this container
         /// </summary>
         public bool HasProvisionAgreements
@@ -921,6 +942,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
+        ///     Gets the processes.
+        /// </summary>
+        public ISet<IProcessExtObject> ProcessesExt
+        {
+            get
+            {
+                return RetrunSetCreator<IProcessExtObject>.CreateReturnSet(_processesExt);
+            }
+        }
+
+        /// <summary>
         ///     Gets the provision agreements.
         /// </summary>
         public ISet<IProvisionAgreementObject> ProvisionAgreements
@@ -1049,8 +1081,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 _agencySchemes.Add(obj);
             }
         }
-
-
+       
         /// <summary>
         ///     The structure map v30.
         /// </summary>
@@ -1461,6 +1492,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 return;
             }
 
+            var processExt = identifiableObject as IProcessExtObject;
+            if (processExt != null)
+            {
+                AddProcessExt(processExt);
+                return;
+            }
+
             var reportingTaxonomyObject = identifiableObject as IReportingTaxonomyObject;
             if (reportingTaxonomyObject != null)
             {
@@ -1510,7 +1548,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 AddMetadataProvisionAgreement(metadataProvisionAgreement);
                 return;
             }
-
+           
             var structureMapV3 = identifiableObject as IStructureMapV3Object;
             if (structureMapV3 != null)
             {
@@ -1612,6 +1650,18 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             if (process != null)
             {
                 _processes.Add(process);
+            }
+        }
+
+        /// <summary>
+        ///   The add process extend.
+        /// </summary>
+        /// <param name="obj"></param>
+        public void AddProcessExt(IProcessExtObject obj)
+        {
+            if (obj != null)
+            {
+                _processesExt.Add(obj);
             }
         }
 
@@ -2230,6 +2280,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             AddAgencyMaintainedStructuresToSet(returnSet, agency, _metadataStructures);
             AddAgencyMaintainedStructuresToSet(returnSet, agency, _organisationUnitSchemes);
             AddAgencyMaintainedStructuresToSet(returnSet, agency, _processes);
+            AddAgencyMaintainedStructuresToSet(returnSet, agency, _processesExt);
             AddAgencyMaintainedStructuresToSet(returnSet, agency, _structureSet);
             AddAgencyMaintainedStructuresToSet(returnSet, agency, _reportingTaxonomy);
             AddAgencyMaintainedStructuresToSet(returnSet, agency, _categorisation);
@@ -2351,6 +2402,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 case SdmxStructureEnumType.Process:
                     {
                         returnSet.AddAll(_processes);
+                        break;
+                    }
+
+                case SdmxStructureEnumType.ProcessExt:
+                    {
+                        returnSet.AddAll(_processesExt);
                         break;
                     }
 
@@ -2572,6 +2629,20 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
+        ///     Gets the processes extend.
+        /// </summary>
+        /// <param name="agencyId">
+        ///     The agency id.
+        /// </param>
+        /// <returns>
+        ///     A copy of the set of requested objects
+        /// </returns>
+        public ISet<IProcessExtObject> GetProcessesExt(string agencyId)
+        {
+            return AgencyFilter<IProcessExtObject>.FilterSet(agencyId, _processesExt);
+        }
+
+        /// <summary>
         ///     Gets the processes.
         /// </summary>
         /// <param name="xref">
@@ -2585,6 +2656,20 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             return Filter<IProcessObject>.FilterSet(_processes, xref, SdmxStructureEnumType.Process);
         }
 
+        /// <summary>
+        ///     Gets the processes extend.
+        /// </summary>
+        /// <param name="xref">
+        ///     The <see cref="IMaintainableRefObject" />..
+        /// </param>
+        /// <returns>
+        ///     A copy of the set of requested objects
+        /// </returns>
+        public ISet<IProcessExtObject> GetProcessesExt(IMaintainableRefObject xref)
+        {
+            return Filter<IProcessExtObject>.FilterSet(_processesExt, xref, SdmxStructureEnumType.ProcessExt);
+        }
+     
         /// <summary>
         ///     Gets the provision agreements.
         /// </summary>
@@ -2820,6 +2905,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             _metadataStructures.UnionWith(sdmxObjects.MetadataStructures);
             _organisationUnitSchemes.UnionWith(sdmxObjects.OrganisationUnitSchemes);
             _processes.UnionWith(sdmxObjects.Processes);
+            _processesExt.UnionWith(sdmxObjects.ProcessesExt);
             _structureSet.UnionWith(sdmxObjects.StructureSets);
             _reportingTaxonomy.UnionWith(sdmxObjects.ReportingTaxonomys);
             _categorisation.UnionWith(sdmxObjects.Categorisations);
@@ -3233,6 +3319,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
+        ///     The remove process extend.
+        /// </summary>
+        /// <param name="process">
+        ///     The agencyScheme.
+        /// </param>
+        public void RemoveProcessExt(IProcessExtObject process)
+        {
+            _processesExt.Remove(process);
+        }
+
+        /// <summary>
         ///     The remove provision agreement.
         /// </summary>
         /// <param name="provisionAgreement">
@@ -3522,5 +3619,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             }
             return this;
         }
+       
     }
 }
