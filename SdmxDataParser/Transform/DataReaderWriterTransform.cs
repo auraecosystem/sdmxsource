@@ -574,7 +574,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
             }
         }
 
-        private void WriteAttribute(IKeyValue kv, IDataWriterEngine dataWriterEngine)
+        private static void WriteAttribute(IKeyValue kv, IDataWriterEngine dataWriterEngine)
         {
             if (kv.ComplexNodeValues != null && kv.ComplexNodeValues.Any())
             {

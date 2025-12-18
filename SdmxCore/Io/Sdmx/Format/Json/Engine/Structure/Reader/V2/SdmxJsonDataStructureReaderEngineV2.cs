@@ -246,7 +246,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             return rtestList;
         }
 
-        private DimensionMutableCore ReadDimension(JsonReader jReader, SdmxStructureEnumType dimensionType)
+        private static DimensionMutableCore ReadDimension(JsonReader jReader, SdmxStructureEnumType dimensionType)
         {
             var dim = new DimensionMutableCore();
             if (dimensionType == SdmxStructureEnumType.TimeDimension)
