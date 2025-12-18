@@ -95,7 +95,7 @@ namespace SdmxObjectsTests
             Assert.AreEqual(stub.Version, expected.Version);
         }
 
-        private void SetMaintainableStubProperties(IMaintainableMutableObject mutableObject)
+        private static void SetMaintainableStubProperties(IMaintainableMutableObject mutableObject)
         {
             mutableObject.Id = "TEST";
             mutableObject.AgencyId = "TEST_AGENCY_ID";

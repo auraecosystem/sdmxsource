@@ -34,7 +34,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Diff
             }
         }
 
-        private int CompareStrings(string str1, string str2)
+        private static int CompareStrings(string str1, string str2)
         {
             if (str1 == null)
             {
@@ -76,9 +76,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Diff
 
         public override bool Equals(object obj)
         {
-            if (obj is Diff)
+            if (obj is Diff diff)
             {
-                return ((Diff)obj).ToString() == ToString();
+                return diff.ToString() == ToString();
             }
             return false;
         }

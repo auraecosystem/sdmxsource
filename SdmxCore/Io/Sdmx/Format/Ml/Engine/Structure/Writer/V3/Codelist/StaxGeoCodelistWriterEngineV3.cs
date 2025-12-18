@@ -74,7 +74,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Codelist
             writer.WriteElement(StaxStructureWriterUtil.StrcutureNs3_0, "GridDefinition", maint.GridDefinition);
         }
 
-        private void WriteCodes(IList<IGeoGridCode> codes, IExternalMaintainableLinks externalMaintainableLinks, StaxWriter writer)
+        private static void WriteCodes(IList<IGeoGridCode> codes, IExternalMaintainableLinks externalMaintainableLinks, StaxWriter writer)
         {
             foreach (IGeoGridCode code in codes)
             {               

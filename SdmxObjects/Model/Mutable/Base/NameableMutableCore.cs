@@ -177,7 +177,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 
             return null;
         }
-        private Func<ITextTypeWrapperMutableObject, bool> GetLocaleFromStream(string locale)
+        private static Func<ITextTypeWrapperMutableObject, bool> GetLocaleFromStream(string locale)
         {
             string localeStr = locale != null ? locale.Trim() : null;
             return streamValue => !streamValue.Locale.Equals(localeStr);

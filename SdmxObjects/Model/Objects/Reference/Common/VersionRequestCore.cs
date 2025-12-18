@@ -211,7 +211,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
             public VersionQueryTypeEnum? wildCardType = null;
         }
 
-        private Wildcard GetWildcard(string[] particles)
+        private static Wildcard GetWildcard(string[] particles)
         {
             Wildcard wildCardInt = new Wildcard();
 
@@ -272,7 +272,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
             }
         }
 
-        private int VersionAsInt(string particle)
+        private static int VersionAsInt(string particle)
         {
             // Define regex to match any wildcard character
             Regex wildCardRegex = new Regex(@"[+~*]");
@@ -321,9 +321,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
         /// <inheritdoc/>
         public int? VersionPart(VersionPosition position)
         {
-            if (_versionParticles.ContainsKey(position))
+            if (_versionParticles.TryGetValue(position, out var versionPart))
             {
-                return _versionParticles[position];
+                return versionPart;
             }
             return null;
         }

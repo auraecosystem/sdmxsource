@@ -705,7 +705,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         protected virtual void StoreComponentValue(string componentId, string componentValue, bool isDimension)
         {
-            if (codesForComponentMap.ContainsKey(componentId) && !codesForComponentMap[componentId].Contains(componentValue))
+            if (codesForComponentMap.TryGetValue(componentId, out var componentValues) && !componentValues.Contains(componentValue))
             {
                 codesForComponentMap[componentId].Add(componentValue);
             }

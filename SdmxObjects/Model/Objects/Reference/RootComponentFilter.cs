@@ -278,8 +278,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 {
                     throw new ArgumentNullException(nameof(queryOperator));
                 }
-                if ((values == null || !values.Any()) &&
-                    (multipleValues == null || !multipleValues.Any()))
+                if ((values == null || values.Count == 0) &&
+                    (multipleValues == null || multipleValues.Count == 0))
                 {
                     throw new InvalidOperationException("Component filter must have at least one value.");
                 }
@@ -302,7 +302,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     throw new ArgumentNullException(nameof(_componentName));
                 }
 
-                if (!_innerFilters.Any())
+                if (_innerFilters.Count == 0)
                 {
                     throw new ArgumentNullException(nameof(RootComponentFilter) + " must have at least one inner filter.");
                 }

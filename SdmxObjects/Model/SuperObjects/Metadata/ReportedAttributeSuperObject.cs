@@ -270,7 +270,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// <param name="attributeBeans">The m attribute beans.</param>
         /// <returns>The attribute object</returns>
         /// <exception cref="SdmxReferenceException">SDMX Reference exception</exception>
-        private IMetadataAttributeObject GetMetadataAttributeForReportedAttribute(
+        private static IMetadataAttributeObject GetMetadataAttributeForReportedAttribute(
             IReportedAttributeObject reportedAttribute, 
             IList<IMetadataAttributeObject> attributeBeans)
         {

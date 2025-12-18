@@ -285,7 +285,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
             List<string> requiredCalls = new List<string>();
             List<string> ignoreTypes = new List<string>();
             requestTypes.Push(structureString);
-            while (requestTypes.Any())
+            while (requestTypes.Count > 0)
             {
                 var structureTypeString = requestTypes.Pop();
                 var structureType = SdmxStructureType.ParseClass(structureTypeString);

@@ -343,7 +343,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             return false;
         }
 
-        private void ProcessComplexNode()
+        private static void ProcessComplexNode()
         {
             //while(reader.)
         }
@@ -440,7 +440,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             try
             {
                 TryReadingComplexObservationInformation();
-                if (_complexObsAttributeValues.Any())
+                if (_complexObsAttributeValues.Count > 0)
                 {
                     _attributes.AddAll(_complexObsAttributeValues);
                 }

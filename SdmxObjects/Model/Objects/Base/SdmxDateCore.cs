@@ -26,6 +26,7 @@ using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Sdmx.Api.Model.Base;
 using Org.Sdmxsource.Sdmx.Util.Date;
+using static log4net.Appender.RollingFileAppender;
 
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
@@ -108,10 +109,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <exception cref="SdmxNotImplementedException"></exception>
         protected SdmxDateCore(DateTimeOffset dateWithOffset, TimeFormat timeFormat, bool isStartPeriod, RangeType rangeType)
         {
-            if(dateWithOffset == null)
-            {
-                throw new ArgumentNullException(nameof(dateWithOffset));
-            }
             if (timeFormat == null)
             {
                 throw new ArgumentNullException(nameof(timeFormat));
@@ -267,16 +264,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 _timeFormat = DateUtil.GetTimeFormatOfDate(dateStr);
                 _dateInSdmx = dateStr;
             }
-            else if (dateInSdmx is DateTimeOffset)
+            else if (dateInSdmx is DateTimeOffset dateTimeOffset)
             {
                 _timeFormat = TimeFormat.GetFromEnum(TimeFormatEnumType.DateTime);
 
-                _dateInSdmx = DateUtil.FormatDate((DateTimeOffset)dateInSdmx, TimeFormatEnumType.DateTime);
+                _dateInSdmx = DateUtil.FormatDate(dateTimeOffset, TimeFormatEnumType.DateTime);
             }
-            else if (dateInSdmx is DateTime)
+            else if (dateInSdmx is DateTime dateTime)
             {
                 _timeFormat = TimeFormat.GetFromEnum(TimeFormatEnumType.DateTime);
-                _dateInSdmx = DateUtil.FormatDate((DateTime)dateInSdmx, TimeFormatEnumType.DateTime);
+                _dateInSdmx = DateUtil.FormatDate(dateTime, TimeFormatEnumType.DateTime);
             }
 
             if(_timeFormat.IsoDuration != null)
@@ -579,7 +576,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="rangeType">The range type.</param>
         /// <param name="isStartPeriod">A value indicating if this is a start period.</param>
         /// <returns>true if we need the first moment, else false.</returns>
-        private bool NeedsFirstMomentOfPeriod(RangeType rangeType, bool isStartPeriod)
+        private static bool NeedsFirstMomentOfPeriod(RangeType rangeType, bool isStartPeriod)
         {
             switch (rangeType)
             {

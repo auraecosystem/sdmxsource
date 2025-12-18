@@ -91,7 +91,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Metadata
             return returnSet;
         }
 
-        private IMetadataProvisionAgreement ProcessMetadataProvision(IStaxReader reader)
+        private static IMetadataProvisionAgreement ProcessMetadataProvision(IStaxReader reader)
         {
             var provision = new MetadataProvisionAgreementMutableCore();
             StaxMaintainableUtilV3.ProcessObject(provision, reader);

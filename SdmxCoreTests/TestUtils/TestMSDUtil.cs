@@ -128,9 +128,8 @@ namespace SdmxCoreTests.TestInstances
                     // Tie all parents to children
                     foreach (string attParent in attMap.Keys)
                     {
-                        if (attParent != null && parentIdToAttributeMap.ContainsKey(attParent))
+                        if (attParent != null && parentIdToAttributeMap.TryGetValue(attParent, out var att))
                         {
-                            var att = parentIdToAttributeMap[attParent];
                             att.SetMetadataAttributes(attMap[attParent].ToList());
                         }
                     }

@@ -10,8 +10,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
     {
         public IStructureQueryWriter<T> GetStructureQueryWriter<T>(IStructureQueryWithWriterFormat<T> format)
         {
-            if (format is RestV2QueryWithWriterFormat) {
-                return (IStructureQueryWriter<T>) new RestStructureQueryWriterV2(((RestV2QueryWithWriterFormat)format).GetWriter());
+            if (format is RestV2QueryWithWriterFormat restV2QueryWithWriterFormat) {
+                return (IStructureQueryWriter<T>) new RestStructureQueryWriterV2(restV2QueryWithWriterFormat.GetWriter());
             }
 
             return null;

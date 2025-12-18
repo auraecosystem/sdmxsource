@@ -39,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
             return new DataStructureParserConfig(ParseDataStructureComponents2, ParseURN);
         }
 
-        private Dictionary<string, XmlParsingConsumer<T>> ParseAttributeRelationship<T>()
+        private static Dictionary<string, XmlParsingConsumer<T>> ParseAttributeRelationship<T>()
             where T : IAttributeRelationshipMutableObject
         {
             Dictionary<string, XmlParsingConsumer<T>> consumerMap = new Dictionary<string, XmlParsingConsumer<T>>();
@@ -93,7 +93,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
             return component;
         }
 
-        private Dictionary<string, XmlParsingConsumer<IAttributeMutableObject>> ParseMeasureRelationShip()
+        private static Dictionary<string, XmlParsingConsumer<IAttributeMutableObject>> ParseMeasureRelationShip()
         {
             Dictionary<string, XmlParsingConsumer<IAttributeMutableObject>> consumerMap = 
                 new Dictionary<string, XmlParsingConsumer<IAttributeMutableObject>>();

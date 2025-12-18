@@ -619,7 +619,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         ///     The generate id.
         /// </summary>
         /// <returns> The <see cref="string" /> . </returns>
-        private string GenerateId()
+        private static string GenerateId()
         {
             return RandomUtil.GenerateRandomString();
         }

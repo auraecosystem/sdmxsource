@@ -160,9 +160,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             {
                 return false;
             }
-            if (obj is IGeoGridCode)
+            if (obj is IGeoGridCode that)
             {
-                IGeoGridCode that = (IGeoGridCode)obj;
                 bool returnVal = true;
                 if (!base.Equivalent(_geoCell, that.GeoCell, "Geo Cell", diff))
                 {

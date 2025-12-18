@@ -85,7 +85,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
 
         }
 
-        private void WriteEpochMaps(IList<IEpochMapObject> maps, JsonGenerator writer)
+        private static void WriteEpochMaps(IList<IEpochMapObject> maps, JsonGenerator writer)
         {
             if (ObjectUtil.ValidCollection(maps))
             {
@@ -102,7 +102,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             }
         }
 
-        private void WriteTimePatternMaps(IList<ITimePatternMapObject> maps, JsonGenerator writer)
+        private static void WriteTimePatternMaps(IList<ITimePatternMapObject> maps, JsonGenerator writer)
         {
             if (ObjectUtil.ValidCollection(maps))
             {
@@ -119,7 +119,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             }
         }
 
-        private void WriteAbstractTimePatternMap(ITimeComponentMapObject map, JsonGenerator writer)
+        private static void WriteAbstractTimePatternMap(ITimeComponentMapObject map, JsonGenerator writer)
         {
             if (map.PeriodResolution != null)
             {
@@ -156,7 +156,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             }
         }
 
-        private void WriteComponentMaps(IList<IComponentMapV3Object> maps, JsonGenerator writer)
+        private static void WriteComponentMaps(IList<IComponentMapV3Object> maps, JsonGenerator writer)
         {
             if (ObjectUtil.ValidCollection(maps))
             {
@@ -177,7 +177,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             }
         }
 
-        private void WriteFixedValues(IDictionary<string, string> values, string refLabel, JsonGenerator writer)
+        private static void WriteFixedValues(IDictionary<string, string> values, string refLabel, JsonGenerator writer)
         {
             foreach (string compId in values.Keys)
             {

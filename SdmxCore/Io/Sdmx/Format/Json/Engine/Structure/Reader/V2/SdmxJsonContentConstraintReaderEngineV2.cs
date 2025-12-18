@@ -128,7 +128,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             return ret.ImmutableInstance;
         }
 
-        private List<IKeyValuesMutable> ReadKeyValues(JsonReader jReader)
+        private static List<IKeyValuesMutable> ReadKeyValues(JsonReader jReader)
         {
             var ret = new List<IKeyValuesMutable>();
             while (jReader.MoveNext())
@@ -168,7 +168,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             return ret;
         }
 
-        private void ReadValues(IKeyValuesMutable kv, JsonReader jReader)
+        private static void ReadValues(IKeyValuesMutable kv, JsonReader jReader)
         {
             while (jReader.MoveNext())
             {
@@ -183,7 +183,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             }
         }
 
-        private void ReadValue(IKeyValuesMutable kv, JsonReader jReader)
+        private static void ReadValue(IKeyValuesMutable kv, JsonReader jReader)
         {
             string constrainedValue = null;
             bool excludeRoot = false;
@@ -238,7 +238,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             }
         }
 
-        private IList<DescribedCube> ReadCubeReg(JsonReader jReader)
+        private static IList<DescribedCube> ReadCubeReg(JsonReader jReader)
         {
             IList<DescribedCube> ret = new List<DescribedCube>();
             while (jReader.MoveNext())
@@ -280,7 +280,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
         }
 
         //NOTE SDMXSOURCE_SDMXCORE CHANGE added this method to properly handle time period values
-        private void ReadTimeRange(KeyValuesMutableImpl kv, JsonReader jReader)
+        private static void ReadTimeRange(KeyValuesMutableImpl kv, JsonReader jReader)
         {
             var timeRangeBean = new TimeRangeMutableCore();
             while (jReader.MoveNext())
@@ -310,7 +310,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             kv.TimeRange = timeRangeBean;
         }
 
-        private void ReadDateValue(TimeRangeMutableCore timeRangeBean, JsonReader jReader, bool isStart)
+        private static void ReadDateValue(TimeRangeMutableCore timeRangeBean, JsonReader jReader, bool isStart)
         {
             string date = null;
             bool? isInclusive = null;

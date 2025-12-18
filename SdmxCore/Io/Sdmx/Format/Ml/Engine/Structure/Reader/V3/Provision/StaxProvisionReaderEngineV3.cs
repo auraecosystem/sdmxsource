@@ -93,7 +93,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Provision
             return retrunSet;
         }
 
-        private IProvisionAgreementObject ProcessProvisionAgreement(IStaxReader reader)
+        private static IProvisionAgreementObject ProcessProvisionAgreement(IStaxReader reader)
         {
             var provisonAgreement = new ProvisionAgreementMutableCore();
             StaxMaintainableUtilV3.ProcessObject(provisonAgreement, reader);

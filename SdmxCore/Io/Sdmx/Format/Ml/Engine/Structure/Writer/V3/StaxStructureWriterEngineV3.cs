@@ -432,7 +432,8 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
                         maint = ItemValidityPeriodHelper.PotentiallyMutateIt((IValidatableObject<T>) maint);
                     }
                     */
-                    var additionalLinksForMaint = additionalLinks.ContainsKey(maint.Urn.AbsoluteUri) ? additionalLinks[maint.Urn.AbsoluteUri] : null;
+                    additionalLinks.TryGetValue(maint.Urn.AbsoluteUri, out var additionalLinksForMaint);
+                    additionalLinks ??= null;
                     writerEngine.WriteMaintainable(maint, additionalLinksForMaint, writer);
                 }
                 writer.WriteEndElement();

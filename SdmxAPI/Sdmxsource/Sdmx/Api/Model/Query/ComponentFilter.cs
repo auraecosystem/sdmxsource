@@ -77,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         /// <summary>
         /// Indicates whether the filter has array values.
         /// </summary>
-        public bool HasArrayValues => ArrayValues.Any();
+        public bool HasArrayValues => ArrayValues.Count > 0;
 
         private readonly Lazy<List<ComponentFilter>> _componentFilters = new Lazy<List<ComponentFilter>>();
         /// <summary>

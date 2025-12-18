@@ -29,7 +29,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure
     /// <summary>
     ///  Represents an SDMX Provision Agreement
     /// </summary>
-    public interface IMetadataProvisionAgreement:IMaintainableObject,IConstrainableObject, IMetadataTargetIdentifier
+    public interface IMetadataProvisionAgreement: IConstrainableObject, IMetadataTargetIdentifier
     {
 
         /// <summary>

@@ -43,7 +43,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
             ParseAnnotableNext(reader, obj, consumerMap);
         }
 
-        private void ParseXmlAttribute(XmlReader reader, IIdentifiableMutableObject identifiableMutableObject)
+        private static void ParseXmlAttribute(XmlReader reader, IIdentifiableMutableObject identifiableMutableObject)
         {
             if (ObjectUtil.ValidString(identifiableMutableObject.Id))
             {

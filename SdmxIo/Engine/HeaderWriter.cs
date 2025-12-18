@@ -608,7 +608,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         }
 
 
-        private ElementNameTable GetStructureElement(SdmxStructureEnumType type)
+        private static ElementNameTable GetStructureElement(SdmxStructureEnumType type)
         {
             switch(type)
             {

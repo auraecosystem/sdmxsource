@@ -86,9 +86,9 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
                     if (staxReader.ElementName.Equals("SubmitStructureRequest"))
                     {
                         IDictionary<string, string> attrs = staxReader.GetAttributes();
-                        if (attrs.ContainsKey("action"))
+                        if (attrs.TryGetValue("action", out var action))
                         {
-                            IsdmxObjects.Action = DatasetAction.GetAction(attrs["action"]);
+                            IsdmxObjects.Action = DatasetAction.GetAction(action);
                         }
                     }
 
