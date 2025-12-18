@@ -259,8 +259,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             if (constraintAttachment.DataSources != null && constraintAttachment.DataSources.Any())
             {
                 IDataSource simpleDs = constraintAttachment.DataSources
-                    .Where(dataSource => dataSource.SimpleDatasource)
-                    .FirstOrDefault();
+                    .FirstOrDefault(dataSource => dataSource.SimpleDatasource);
 
                 if (simpleDs != null)
                 {

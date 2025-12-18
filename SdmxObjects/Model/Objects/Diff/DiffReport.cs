@@ -87,15 +87,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Diff
 
             bool isSourceIdentifiable = identifiable == source;
             Diff diff = new Diff(sRef, isSourceIdentifiable, property, sourceStr, targetStr);
-            if (diffMap.ContainsKey(diff.Modification))
+            if (diffMap.TryGetValue(diff.Modification, out var diffModification))
             {
-                diffMap[diff.Modification].Add(diff);
+                diffModification.Add(diff);
             }
             else
             {
                 diffMap.Add(diff.Modification, new SortedSet<Diff> { diff });
             }
-
         }
 
         private static string ToString(object val)
@@ -105,9 +104,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Diff
                 return null;
             }
 
-            if (val is INameableObject)
+            if (val is INameableObject nameable)
             {
-                var nameable = (INameableObject)val;
                 string description = nameable.Description != null ? $"<br/><strong>Description</strong>: {nameable.Description}" : "";
                 return $"<strong>Id</strong>: {nameable.Id}<br/><strong>Name</strong>: {nameable.Name}{description}";
             }

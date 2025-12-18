@@ -102,10 +102,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Valuelist
             {
                 return false;
             }
-            if (sdmxObject is IValueItemObject)
+            if (sdmxObject is IValueItemObject that)
             {
                 //If the user has choosen not to include readonly properties, then ignore the name and description
-                IValueItemObject that = (IValueItemObject)sdmxObject;
                 bool returnVal = true;
                 if (!base.Equivalent(_id, that.Id, "Id", diff))
                 {

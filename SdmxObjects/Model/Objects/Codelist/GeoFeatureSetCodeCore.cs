@@ -140,9 +140,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 return false;
             }
 
-            if (obj is IGeoFeatureSetCode)
+            if (obj is IGeoFeatureSetCode that)
             {
-                IGeoFeatureSetCode that = (IGeoFeatureSetCode)obj;
                 bool returnVal = true;
                 if (!Equivalent(_geoFeatureSet, that.GeoFeatureSet, "Geo Feature Set", diff))
                 {

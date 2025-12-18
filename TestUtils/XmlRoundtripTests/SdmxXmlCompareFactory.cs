@@ -39,10 +39,8 @@ namespace Sdmx.TestUtils.XmlRoundtripTests
         /// <returns>The engine</returns>
         public XmlCompareEngine GetEngine(SdmxSchemaEnumType sdmxSchema)
         {
-            XmlCompareEngine engine;
-            if (_engines.ContainsKey(sdmxSchema))
+            if (_engines.TryGetValue(sdmxSchema, out var engine))
             {
-                engine = _engines[sdmxSchema];
                 if (engine == null)
                 {
                     engine = BuildEngine(sdmxSchema);

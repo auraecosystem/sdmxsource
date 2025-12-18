@@ -126,11 +126,11 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.StructureMap
             IDictionary<string, string> attributes = reader.GetAttributes();
 
             returnBean.BasePeriod = attributes["basePeriod"];
-            if (attributes.ContainsKey("epochPeriod") && Enum.TryParse<EPOCH>(attributes["epochPeriod"], out var periodEpoch))
+            if (attributes.TryGetValue("epochPeriod", out var epochValue) && Enum.TryParse<EPOCH>(epochValue, out var periodEpoch))
             {
                 returnBean.EpochInterval = periodEpoch;
             }
-            if (attributes.ContainsKey("resolvePeriod") && Enum.TryParse<PERIOD_POSITION>(attributes["resolvePeriod"].ToUpperInvariant(), out var periodResolution))
+            if (attributes.TryGetValue("resolvePeriod", out var periodValue) && Enum.TryParse<PERIOD_POSITION>(periodValue.ToUpperInvariant(), out var periodResolution))
             {
                 returnBean.PeriodResolution = periodResolution;
             }
@@ -142,7 +142,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.StructureMap
         {
             var returnBean = map.AddTimePatternMap();
             IDictionary<string, string> attributes = reader.GetAttributes();
-            if (attributes.ContainsKey("resolvePeriod") && Enum.TryParse<PERIOD_POSITION>(attributes["resolvePeriod"].ToUpperInvariant(),out var periodResolution))
+            if (attributes.TryGetValue("resolvePeriod", out var periodValue) && Enum.TryParse<PERIOD_POSITION>(periodValue.ToUpperInvariant(),out var periodResolution))
             {
                 returnBean.PeriodResolution = periodResolution;
             }

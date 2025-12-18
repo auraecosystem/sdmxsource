@@ -678,9 +678,9 @@ namespace Xml.Schema.Linq {
                 Debug.Assert(qName != null);
                 stringValue = XTypedServices.QNameToString(qName, element);
             }
-            else if (value is DateTime)
+            else if (value is DateTime dateTime)
             {
-                stringValue = XmlConvert.ToString((DateTime)value, XmlDateTimeSerializationMode.RoundtripKind);
+                stringValue = XmlConvert.ToString(dateTime, XmlDateTimeSerializationMode.RoundtripKind);
             }
             else {
 
@@ -985,7 +985,7 @@ namespace Xml.Schema.Linq {
                 throw new ArgumentNullException("Argument value should not be null.");
             }
             XElement element = GetElementForValue(value, false);
-            XElement x = containerElement.Elements(element.Name).Where(e => e == element).FirstOrDefault();
+            XElement x = containerElement.Elements(element.Name).FirstOrDefault(e => e == element);
             if (x != null) { //Found it in the list
                 element.Remove();
                 return true;

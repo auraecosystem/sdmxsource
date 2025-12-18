@@ -167,9 +167,8 @@ namespace Io.Sdmx.Utils.Sdmx.Xs
             {
                 return true;
             }
-            if (obj is SdmxVersion)
+            if (obj is SdmxVersion that)
             {
-                SdmxVersion that = (SdmxVersion)obj;
                 return _version.Equals(that._version);
             }
             return false;

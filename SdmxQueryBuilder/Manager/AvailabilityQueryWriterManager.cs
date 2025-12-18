@@ -52,8 +52,7 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Manager.Common
         {
             IAvailabilityQueryWriter availabilityQueryWriter = _availabilityQueryWriterFactories
                  .Select(factory => factory.GetAvailabilityQueryWriter(availabilityQueryFormat))
-                 .Where(writer => writer != null)
-                 .FirstOrDefault() ?? throw new NotImplementedException($"Unsupported data query format: {availabilityQueryFormat}");
+                 .FirstOrDefault(writer => writer != null) ?? throw new NotImplementedException($"Unsupported data query format: {availabilityQueryFormat}");
 
             availabilityQueryWriter.WriteAvailabilityQuery(dataQuery);
         }

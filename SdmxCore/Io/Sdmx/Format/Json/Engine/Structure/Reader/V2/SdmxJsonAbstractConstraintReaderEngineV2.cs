@@ -213,7 +213,8 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
                                             Dictionary<string, string> readStringMap = jReader.ReadStringMap();
                                             string conceptId = readStringMap["id"];
                                             string codeId = readStringMap["value"];
-                                            string rmPrfix = readStringMap.ContainsKey("removePrefix") ? readStringMap["removePrefix"] : string.Empty;
+                                            readStringMap.TryGetValue("removePrefix", out string rmPrfix);
+                                            rmPrfix ??= string.Empty;
                                             bool removePrefix = "true".Equals(rmPrfix, StringComparison.OrdinalIgnoreCase);
                                             if (!ObjectUtil.ValidString(conceptId, codeId))
                                             {

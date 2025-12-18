@@ -76,9 +76,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Diff
 
         public override bool Equals(object obj)
         {
-            if (obj is Diff)
+            if (obj is Diff diff)
             {
-                return ((Diff)obj).ToString() == ToString();
+                return diff.ToString() == ToString();
             }
             return false;
         }

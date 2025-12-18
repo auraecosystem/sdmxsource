@@ -892,7 +892,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             var codelist = isTime ? null : component.GetCodelist(true);
             var map = !isTime && _useHierarchicalCodelists
-                ? _hclDictionary.ContainsKey(component.Id) ? _hclDictionary[component.Id] : HclSupport.RetrieveCodes(codelist)
+                ? _hclDictionary.TryGetValue(component.Id, out var hclValues) ? hclValues : HclSupport.RetrieveCodes(codelist)
                 : null;
 
             if (map != null)

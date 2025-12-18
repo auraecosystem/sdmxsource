@@ -924,10 +924,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
 
                     var currentObsCode = fromIsTimeSeries ? obs.ObsTime : obs.CrossSectionalValue.Code;
                     var newKeyShortCode = GetKeyShortCode(key, currentObsCode, pivotDimension);
-                    var observations = obsMap.ContainsKey(newKeyShortCode) ? obsMap[newKeyShortCode] : new Set<IObservation>();
-                    if (!shortCodes.Contains(newKeyShortCode))
+                    obsMap.TryGetValue(newKeyShortCode, out var observations);
+                    observations ??= new Set<IObservation>();
+                    if (shortCodes.Add(newKeyShortCode))
                     {
-                        shortCodes.Add(newKeyShortCode);
                         keyMap.Add(newKeyShortCode, CreateNewKey(key, pivotDimension, currentCrossSectionConcept, currentObsCode, pivotIsTime, seriesAttributeConcepts));
                         observations = new Set<IObservation>();
                         obsMap.Add(newKeyShortCode, observations);
@@ -940,9 +940,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
 
             foreach (var currentKey in keyMap.Keys)
             {
-                IKeyable key = keyMap.ContainsKey(currentKey) ? keyMap[currentKey] : null;
+                keyMap.TryGetValue(currentKey, out var key);
+                key ??= null;
                 WriteKeyableToWriter(dataWriterEngine, key);
-                var observations = obsMap.ContainsKey(currentKey) ? obsMap[currentKey] : new Set<IObservation>();
+                obsMap.TryGetValue(currentKey, out var observations);
+                observations ??= new Set<IObservation>();
                 foreach (var obs in observations)
                 {
                     WriteObsToWriter(dataWriterEngine, key, obs);

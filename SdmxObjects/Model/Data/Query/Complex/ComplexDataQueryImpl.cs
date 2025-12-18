@@ -566,19 +566,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 
             _hasExplicitMeasures = hasExplicitMeasures;
             SetDataQueryDetail(queryDetail);
-            if (ObjectUtil.ValidCollection(complexSelections) || dateFrom != null || dateTo != null)
+            if (ObjectUtil.ValidCollection(complexSelections))
             {
                 ISdmxDate sdmxDateFrom = null;
-                if (dateFrom != null)
-                {
-                    sdmxDateFrom = new SdmxDateCore(dateFrom, TimeFormatEnumType.Date);
-                }
+                sdmxDateFrom = new SdmxDateCore(dateFrom, TimeFormatEnumType.Date);
 
                 ISdmxDate sdmxDateTo = null;
-                if (dateFrom != null)
-                {
-                    sdmxDateTo = new SdmxDateCore(dateTo, TimeFormatEnumType.Date);
-                }
+                sdmxDateTo = new SdmxDateCore(dateTo, TimeFormatEnumType.Date);
 
                 _complexDataQuerySelectionGroups.Add(
                     new ComplexDataQuerySelectionGroupImpl(
@@ -690,19 +684,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 
             _hasExplicitMeasures = hasExplicitMeasures;
             SetDataQueryDetail(queryDetail);
-            if (ObjectUtil.ValidCollection(complexSelections) || dateFrom != null || dateTo != null)
+            if (ObjectUtil.ValidCollection(complexSelections))
             {
                 ISdmxDate sdmxDateFrom = null;
-                if (dateFrom != null)
-                {
-                    sdmxDateFrom = new SdmxDateCore(dateFrom, TimeFormatEnumType.Date);
-                }
+                sdmxDateFrom = new SdmxDateCore(dateFrom, TimeFormatEnumType.Date);
 
                 ISdmxDate sdmxDateTo = null;
-                if (dateFrom != null)
-                {
-                    sdmxDateTo = new SdmxDateCore(dateTo, TimeFormatEnumType.Date);
-                }
+                sdmxDateTo = new SdmxDateCore(dateTo, TimeFormatEnumType.Date);
 
                 _complexDataQuerySelectionGroups.Add(
                     new ComplexDataQuerySelectionGroupImpl(

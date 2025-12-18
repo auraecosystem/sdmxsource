@@ -403,9 +403,8 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
                 structure.Add(header.DataStructureReference);
                 sender = reader.SendingAgency;
                 string recievingAgency = reader.RecievingAgency;
-                if (!allreceivers.Contains(recievingAgency))
+                if (allreceivers.Add(recievingAgency))
                 {
-                    allreceivers.Add(recievingAgency);
                     receiver.Add(new PartyCore(null, recievingAgency, null, null));
                 }
             }

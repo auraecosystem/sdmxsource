@@ -90,9 +90,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
             {
                 return false;
             }
-            if (sdmxObject is IRepresentationMapRefObject)
+            if (sdmxObject is IRepresentationMapRefObject that)
             {
-                IRepresentationMapRefObject that = (IRepresentationMapRefObject)sdmxObject;
                 bool returnVal = true;
                 if (!base.Equivalent(enumerationRef, that.EnumerationRef, "Reference", diff))
                 {

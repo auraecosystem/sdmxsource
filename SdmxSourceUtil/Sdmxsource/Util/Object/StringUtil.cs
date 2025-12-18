@@ -60,8 +60,8 @@ namespace Org.Sdmxsource.Util.Object
             {
                 return str;
             }
-            WeakReference<string> cached = s_manualCache.ContainsKey(str) ? s_manualCache[str] : null;
-            if (cached != null)
+            
+            if (s_manualCache.TryGetValue(str, out WeakReference<string> cached))
             {
                 if (cached.TryGetTarget(out string value))
                 {
