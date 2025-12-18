@@ -9,13 +9,13 @@
 	</message:Header>
 	<message:Structures>
 		<str:GeographicCodelists>
-			<str:GeographicCodelist agencyID="ACY" geoType="GeographicCodelist" id="CL_GEO" isExternalReference="false" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ACY:CL_GEO(1.0)" version="1.0">
+			<str:GeographicCodelist agencyID="ACY" geoType="GeographicCodelist" id="CL_GEO" isExternalReference="false" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ACY:CL_GEO(1.0.0)" version="1.0.0">
 				<com:Name xml:lang="en">TEST</com:Name>
 				<str:GeoFeatureSetCode id="UK" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ACY:CL_GEO(1.0).UK" value="asd">
 					<com:Name xml:lang="en">UK-name</com:Name>
 				</str:GeoFeatureSetCode>
 			</str:GeographicCodelist>
-			<str:GeographicCodelist agencyID="ESTAT" geoType="GeographicCodelist" id="CL_GEO" isExternalReference="false" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_GEO(1.0)" version="1.0">
+			<str:GeographicCodelist agencyID="ESTAT" geoType="GeographicCodelist" id="CL_GEO" isExternalReference="false" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_GEO(1.0.0)" version="1.0.0">
 				<com:Name xml:lang="en">TEST</com:Name>
 				<str:GeoFeatureSetCode id="US" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_GEO(1.0).US" value="bsd">
 					<com:Name xml:lang="en">US-name</com:Name>

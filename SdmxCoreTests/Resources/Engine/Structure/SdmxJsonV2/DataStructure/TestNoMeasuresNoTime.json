@@ -19,7 +19,7 @@
 				"names": {
 					"en": "TEST"
 				},
-				"version": "1.0",
+				"version": "1.0.0",
 				"agencyID": "TEST",
 				"isExternalReference": false,
 				"dataStructureComponents": {
@@ -28,7 +28,7 @@
 						"links": [
 							{
 								"rel": "self",
-								"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.DimensionDescriptor=TEST:TEST(1.0).DimensionDescriptor",
+								"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.DimensionDescriptor=TEST:TEST(1.0.0).DimensionDescriptor",
 								"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
 								"type": "dimensiondescriptor"
 							}
@@ -42,7 +42,7 @@
 								"links": [
 									{
 										"rel": "self",
-										"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=TEST:TEST(1.0).FREQ",
+										"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=TEST:TEST(1.0.0).FREQ",
 										"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
 										"type": "dimension"
 									}
@@ -56,7 +56,7 @@
 								"links": [
 									{
 										"rel": "self",
-										"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=TEST:TEST(1.0).REF_AREA",
+										"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=TEST:TEST(1.0.0).REF_AREA",
 										"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
 										"type": "dimension"
 									}
@@ -70,7 +70,7 @@
 								"links": [
 									{
 										"rel": "self",
-										"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=TEST:TEST(1.0).INDICATOR",
+										"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=TEST:TEST(1.0.0).INDICATOR",
 										"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
 										"type": "dimension"
 									}
@@ -82,7 +82,7 @@
 				"links": [
 					{
 						"rel": "self",
-						"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=TEST:TEST(1.0)",
+						"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=TEST:TEST(1.0.0)",
 						"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
 						"type": "datastructure"
 					}

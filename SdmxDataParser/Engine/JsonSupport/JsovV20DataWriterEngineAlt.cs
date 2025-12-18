@@ -205,7 +205,9 @@ public class JsovV20DataWriterEngineAlt : IDataWriterEngine
         var dimensionAtObservation = GetDimensionAtObservation(dsd, header);
         
         _isFlat = dimensionAtObservation == DatasetStructureReference.AllDimensions;
-        _dimensionAtObservation = _isFlat ? dsd.GetDimensions().Last().Id : dimensionAtObservation;
+        _dimensionAtObservation = _isFlat
+                        ? Util.Sdmx.DimensionAtObservationHelper.BuildEffectiveDimensionAtObservation(dimensionAtObservation, dsd, dsd.TimeDimension!=null)
+                        : dimensionAtObservation;
          
         _datasetWriter.Start();
         _datasetWriter.SetAction(header.Action);

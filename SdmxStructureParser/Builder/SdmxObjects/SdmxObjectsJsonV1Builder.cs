@@ -1173,15 +1173,20 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     agencyID = jo.Value<string>("agencyID");
                 }//todo: Else throw exception because field is mandatory
 
+                if (jo["version"] != null)
+                {
+                    this.version = jo.Value<string>("version");
+                }//todo: Else throw exception because field is mandatory
+
                 if (jo["isFinal"] != null)
                 {
                     isFinal = jo.Value<bool>("isFinal");
                 }
-
-                if (jo["version"] != null)
+                //might be version 3.0
+                else
                 {
-                    version = jo.Value<string>("version");
-                }//todo: Else throw exception because field is mandatory
+                    isFinal = VersionableUtil.IsSemanticArtefactVersion(version) && VersionableUtil.IsFinal(this.version);
+                }
 
                 if (jo["validFrom"] != null)
                 {

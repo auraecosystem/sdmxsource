@@ -193,8 +193,19 @@ namespace Org.Sdmxsource.Util
             }
             else
             {
-                return firstVersion.Equals(secondVersion);
+                return VersionsEqual(firstVersion,secondVersion);
             }
+        }
+
+        public static bool VersionsEqual(string v1, string v2)
+        {
+            return BaseVersion(v1) == BaseVersion(v2);
+        }
+
+        private static string BaseVersion(string v)
+        {
+            int dash = v.IndexOf('-');
+            return dash >= 0 ? v.Substring(0, dash) : v;
         }
 
         private static bool HandleWildcardVersion(string wildcardVersion, string versionToMatchString)
@@ -465,6 +476,18 @@ namespace Org.Sdmxsource.Util
         public static bool IsSdmxV30Valid(string version)
         {
             return VerifyWildcardVersion(version) && !_valid2xOnly.IsMatch(version);
+        }
+
+        /// <summary>
+        ///     Check if version valid only in 2.x 
+        /// 
+        ///   X.Y is valid in 3.0.0
+        ///   X.Y.Z is valid in 2.x
+        ///  What is not valid in 2.1 is X.Y.Z-extension
+        /// </summary>
+        public static bool IsValid2XOnly(string version)
+        {
+            return _valid2xOnly.IsMatch(version);
         }
 
         /// <summary>

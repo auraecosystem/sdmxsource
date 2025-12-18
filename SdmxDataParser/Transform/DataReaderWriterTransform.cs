@@ -411,7 +411,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
             {
                 foreach (IKeyValue kv in obs.Attributes)
                 {
-                    dataWriterEngine.WriteAttributeValue(kv.Concept, kv.Code);
+                    WriteAttribute(kv, dataWriterEngine);
                 }
             }
         }
@@ -477,7 +477,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
 
                     foreach (var kv in dataReaderEngine.DatasetAttributes)
                     {
-                        dataWriterEngine.WriteAttributeValue(kv.Concept, kv.Code);
+                        WriteAttribute(kv,dataWriterEngine);
                     }
 
                     IKeyable currentKey = null;
@@ -571,6 +571,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
                 {
                     dataWriterEngine.Close();
                 }
+            }
+        }
+
+        private void WriteAttribute(IKeyValue kv, IDataWriterEngine dataWriterEngine)
+        {
+            if (kv.ComplexNodeValues != null && kv.ComplexNodeValues.Any())
+            {
+                dataWriterEngine.WriteComplexAttributeValue(kv);
+            }
+            else
+            {
+                dataWriterEngine.WriteAttributeValue(kv.Concept, kv.Code);
             }
         }
 
@@ -995,7 +1007,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
             {
                 foreach (var kv in keyable.Attributes)
                 {
-                    dataWriterEngine.WriteAttributeValue(kv.Concept, kv.Code);
+                    WriteAttribute(kv, dataWriterEngine);
                 }
             }
         }

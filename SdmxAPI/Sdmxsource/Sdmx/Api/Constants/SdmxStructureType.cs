@@ -39,6 +39,7 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.ProcessExt;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Valuelist;
 using Org.Sdmxsource.Sdmx.Api.Model.Refmetadata;
@@ -149,9 +150,19 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         Computation,
 
         /// <summary>
+        ///    The computationExt
+        /// </summary>
+        ComputationExt,
+
+        /// <summary>
         ///     The input output.
         /// </summary>
         InputOutput,
+
+        /// <summary>
+        ///     The input output extented.
+        /// </summary>
+        InputOutputExt,
 
         /// <summary>
         ///     The constrained data key.
@@ -521,6 +532,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         ProcessStep,
 
         /// <summary>
+        ///    The Process Extra
+        /// </summary>
+        ProcessExt,
+
+        /// <summary>
+        ///    The process extra step
+        /// </summary>
+        ProcessStepExt,
+
+        /// <summary>
         ///     The transition.
         /// </summary>
         Transition,
@@ -858,10 +879,22 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         "Computation")
                     },
                     {
+                        SdmxStructureEnumType.ComputationExt,
+                        new SdmxStructureType(
+                        SdmxStructureEnumType.ComputationExt,
+                        "ComputationExt")
+                    },
+                    {
                         SdmxStructureEnumType.InputOutput,
                         new SdmxStructureType(
                         SdmxStructureEnumType.InputOutput,
                         "Input/Output")
+                    },
+                    {
+                        SdmxStructureEnumType.InputOutputExt,
+                        new SdmxStructureType(
+                        SdmxStructureEnumType.InputOutputExt,
+                        "InputExt/OutputExt")
                     },
                     {
                         SdmxStructureEnumType.ConstrainedDataKey,
@@ -1454,6 +1487,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         "process",
                         "Process",
                         "Process")
+                    },
+                    {
+                        // PROCESS EXTRA       
+                        SdmxStructureEnumType.ProcessExt,
+                        new SdmxStructureType(
+                        SdmxStructureEnumType.ProcessExt,
+                        typeof(IProcessExtObject),
+                        "processext",
+                        "ProcessExt",
+                        "ProcessExt")
                     },
                     {
                         SdmxStructureEnumType.ProcessStep,
@@ -2363,6 +2406,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             if (structureClass.Equals("Attribute"))
             {
                 return GetFromEnum(SdmxStructureEnumType.DataAttribute);
+            }
+
+            if(structureClass.Contains("processes_ex"))
+            {
+                return GetFromEnum(SdmxStructureEnumType.ProcessExt);
             }
 
             throw new ArgumentException("Could not find structure type with class '" + structureClass + "'");

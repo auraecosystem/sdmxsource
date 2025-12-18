@@ -112,7 +112,7 @@ namespace SdmxCoreTests.Format.Ml.Reader.Generic
         [Test]
         public void TestMappingWithValidity()
         {
-            IRepresentationMapMutableObject repMap = TestRepresentationMapUtil.GenerateMap(new MaintainableRefObjectImpl("ACY", "ONE2MANY_REPMAP", "1.0"), 1, 1);
+            IRepresentationMapMutableObject repMap = TestRepresentationMapUtil.GenerateMap(new MaintainableRefObjectImpl("ACY", "ONE2MANY_REPMAP", "1.0.0"), 1, 1);
             var map1 = repMap.AddMappedRelationship();
             map1.ValidTo = "2008-12-31";
             map1.AddTargetValue("Cx");

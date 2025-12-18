@@ -9,25 +9,25 @@
 	</message:Header>
 	<message:Structures>
 		<str:Hierarchies>
-			<str:Hierarchy hasFormalLevels="false" id="HCL_AGE" urn="urn:sdmx:org.sdmx.infomodel.codelist.Hierarchy=EXAMPLE:HCL_AGE(1.0)" version="1.0" agencyID="EXAMPLE" isExternalReference="false">
+			<str:Hierarchy hasFormalLevels="false" id="HCL_AGE" urn="urn:sdmx:org.sdmx.infomodel.codelist.Hierarchy=EXAMPLE:HCL_AGE(1.0.0)" version="1.0.0" agencyID="EXAMPLE" isExternalReference="false">
 				<com:Name xml:lang="en">Example hierarchy using codes from CL_AGE</com:Name>
-				<str:Level id="LEV1" urn="urn:sdmx:org.sdmx.infomodel.codelist.Level=EXAMPLE:HCL_AGE(1.0).LEV1">
+				<str:Level id="LEV1" urn="urn:sdmx:org.sdmx.infomodel.codelist.Level=EXAMPLE:HCL_AGE(1.0.0).LEV1">
 					<com:Name xml:lang="en">Root level</com:Name>
-					<str:Level id="LEV2" urn="urn:sdmx:org.sdmx.infomodel.codelist.Level=EXAMPLE:HCL_AGE(1.0).LEV2">
+					<str:Level id="LEV2" urn="urn:sdmx:org.sdmx.infomodel.codelist.Level=EXAMPLE:HCL_AGE(1.0.0).LEV2">
 						<com:Name xml:lang="en">Level 2</com:Name>
-						<str:Level id="LEV3" urn="urn:sdmx:org.sdmx.infomodel.codelist.Level=EXAMPLE:HCL_AGE(1.0).LEV3">
+						<str:Level id="LEV3" urn="urn:sdmx:org.sdmx.infomodel.codelist.Level=EXAMPLE:HCL_AGE(1.0.0).LEV3">
 							<com:Name xml:lang="en">LEV3</com:Name>
 						</str:Level>
 					</str:Level>
 				</str:Level>
-				<str:HierarchicalCode id="Y" urn="urn:sdmx:org.sdmx.infomodel.codelist.HierarchicalCode=EXAMPLE:HCL_AGE(1.0).Y">
-					<str:Code>urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_AGE(1.0).Y</str:Code>
-					<str:HierarchicalCode id="M" urn="urn:sdmx:org.sdmx.infomodel.codelist.HierarchicalCode=EXAMPLE:HCL_AGE(1.0).M">
-						<str:Code>urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_AGE(1.0).M</str:Code>
+				<str:HierarchicalCode id="Y" urn="urn:sdmx:org.sdmx.infomodel.codelist.HierarchicalCode=EXAMPLE:HCL_AGE(1.0.0).Y">
+					<str:Code>urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_AGE(1.0.0).Y</str:Code>
+					<str:HierarchicalCode id="M" urn="urn:sdmx:org.sdmx.infomodel.codelist.HierarchicalCode=EXAMPLE:HCL_AGE(1.0.0).M">
+						<str:Code>urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_AGE(1.0.0).M</str:Code>
 						<str:Level>LEV2</str:Level>
 					</str:HierarchicalCode>
-					<str:HierarchicalCode id="S" urn="urn:sdmx:org.sdmx.infomodel.codelist.HierarchicalCode=EXAMPLE:HCL_AGE(1.0).S">
-						<str:Code>urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_AGE(1.0).M</str:Code>
+					<str:HierarchicalCode id="S" urn="urn:sdmx:org.sdmx.infomodel.codelist.HierarchicalCode=EXAMPLE:HCL_AGE(1.0.0).S">
+						<str:Code>urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_AGE(1.0.0).M</str:Code>
 						<str:Level>LEV2</str:Level>
 					</str:HierarchicalCode>
 					<str:Level>LEV1</str:Level>

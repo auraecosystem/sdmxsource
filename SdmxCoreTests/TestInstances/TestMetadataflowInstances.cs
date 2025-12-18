@@ -35,7 +35,7 @@ namespace SdmxCoreTests.TestInstances
         public static IMetadataFlow MetadataWithAnnotation()
         {
             IStructureReference ref1 = new StructureReferenceImpl("TEST", "TEST_MSD", "1.0", SdmxStructureEnumType.Msd);
-            return TestMetadataflowUtil.GenerateMetaDataflow("TEST", "TEST_MDF", "2.4", true ,ref1);
+            return TestMetadataflowUtil.GenerateMetaDataflow("TEST", "TEST_MDF", "2.4.0", true ,ref1);
         }
     }
 }

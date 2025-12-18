@@ -64,8 +64,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
         /// Creates a new instance of the class, from a version literal.
         /// </summary>
         /// <param name="version">The version literal to create the instance from.</param>
+        /// <param name="defaultQueryType">By default we get all versions (stable and draft) </param>
         /// <exception cref="SdmxSemmanticException">Only versions with 2 or 3 parts are supported.</exception>
-        public VersionRequestCore(string version, VersionQueryTypeEnum defaultQueryType = VersionQueryTypeEnum.AllStable)
+        public VersionRequestCore(string version, VersionQueryTypeEnum defaultQueryType = VersionQueryTypeEnum.All)
         {
             // WARNING SOAP 2.1 requests default to 1.0
             // but REST to latest version

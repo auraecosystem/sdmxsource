@@ -34,7 +34,7 @@ namespace SdmxCoreTests.TestInstances
             string gridDefinition = "4326:UL;9.580078,55.103516;1000,1000:W3W";
             string geoCodeId = "UK";
             string geoCell = "0,1:chats.loyal.equal";
-            return TestGeoGridCodelistUtil.GenerateCodelist("ACY", "CL_REF_AREA", "1.0", gridDefinition, ToCode(geoCodeId, geoCell));
+            return TestGeoGridCodelistUtil.GenerateCodelist("ACY", "CL_REF_AREA", "1.0.0", gridDefinition, ToCode(geoCodeId, geoCell));
         }
 
         private static string ToCode(string codeId, string geoCell)

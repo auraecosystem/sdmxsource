@@ -10,6 +10,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Format\Json\Writer\Generic\AbstractWriterTestsProcessExt.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
     <PackageReference Include="NUnit" />
     <PackageReference Include="NUnit3TestAdapter" />
@@ -173,6 +177,12 @@
     </None>
     <None Update="Resources\Engine\Structure\3.0.0\ProvisionAgreement\TestSimpleProvision.xml">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Engine\Structure\3.0.0\SSTSCONS_PROD_M_TUTORIAL-3.0.0 11.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Engine\Structure\3.0.0\SSTSCONS_PROD_M_TUTORIAL-3.0.0-draft 4.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="Resources\Engine\Structure\3.0.0\StructureMap\TestEpochMapMillis.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
@@ -409,6 +419,9 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Update="Resources\Engine\Structure\SdmxJsonV2\MetadataProvisionAgreement\testSingleWildcardTargetOfType.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Engine\Structure\SdmxJsonV2\ProcessExt\TestProcessExt.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Update="Resources\Engine\Structure\SdmxJsonV2\StructureMap\TestEpochMapOutputFreqDim.json">

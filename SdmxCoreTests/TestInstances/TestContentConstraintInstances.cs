@@ -43,7 +43,7 @@ namespace SdmxCoreTests.TestInstances
         /// <returns></returns>
         public static IContentConstraintObject GetCascade(bool isIncluded)
         {
-            IContentConstraintMutableObject tCons = TestContentConstraintUtil.Create("ACY", "CONS1", "1.0", new StructureReferenceImpl("ACY", "EXR", "1.0", SdmxStructureEnumType.Dsd));
+            IContentConstraintMutableObject tCons = TestContentConstraintUtil.Create("ACY", "CONS1", "1.0.0", new StructureReferenceImpl("ACY", "EXR", "1.0", SdmxStructureEnumType.Dsd));
             Dictionary<string, List<string>> restrictedValues = new Dictionary<string, List<string>>();
             CollectionUtil.AddToMappedList(restrictedValues, "REF_AREA", "EUR");
             IKeyValuesMutable kvs = TestContentConstraintUtil.AddCubeRegion(tCons, isIncluded, restrictedValues).KeyValues[0];
@@ -59,7 +59,7 @@ namespace SdmxCoreTests.TestInstances
         /// <returns></returns>
         public static IContentConstraintObject GetCubeWithWildcard(bool isIncluded)
         {
-            IContentConstraintMutableObject tCons = TestContentConstraintUtil.Create("ACY", "CONS1", "1.0", new StructureReferenceImpl("ACY", "EXR", "1.0", SdmxStructureEnumType.Dsd));
+            IContentConstraintMutableObject tCons = TestContentConstraintUtil.Create("ACY", "CONS1", "1.0.0", new StructureReferenceImpl("ACY", "EXR", "1.0", SdmxStructureEnumType.Dsd));
             Dictionary<string, List<string>> restrictedValues = new Dictionary<string, List<string>>();
             CollectionUtil.AddToMappedList(restrictedValues, "REF_AREA", "%UK%");
             _ = TestContentConstraintUtil.AddCubeRegion(tCons, isIncluded, restrictedValues).KeyValues[0];
@@ -83,7 +83,7 @@ namespace SdmxCoreTests.TestInstances
         /// <returns></returns>
         public static IContentConstraintObject GetMultipleCubes()
         {
-            IContentConstraintMutableObject tCons = TestContentConstraintUtil.Create("ACY", "CONS2", "1.0", new StructureReferenceImpl("ACY", "EXR", "1.0", SdmxStructureEnumType.Dsd));
+            IContentConstraintMutableObject tCons = TestContentConstraintUtil.Create("ACY", "CONS2", "1.0.0", new StructureReferenceImpl("ACY", "EXR", "1.0", SdmxStructureEnumType.Dsd));
             Dictionary<string, List<string>> includeValues = new Dictionary<string, List<string>>();
             CollectionUtil.AddToMappedList(includeValues, "REF_AREA", "EUR");
             CollectionUtil.AddToMappedList(includeValues, "REF_AREA", "ASIA");
@@ -102,7 +102,7 @@ namespace SdmxCoreTests.TestInstances
         /// <returns></returns>
         public static IContentConstraintObject GetCubesRemovePrefix()
         {
-            IContentConstraintMutableObject tCons = TestContentConstraintUtil.Create("ACY", "CONS2", "1.0", new StructureReferenceImpl("ACY", "EXR", "1.0", SdmxStructureEnumType.Dsd));
+            IContentConstraintMutableObject tCons = TestContentConstraintUtil.Create("ACY", "CONS2", "1.0.0", new StructureReferenceImpl("ACY", "EXR", "1.0", SdmxStructureEnumType.Dsd));
             Dictionary<string, List<string>> includeValues = new Dictionary<string, List<string>>();
             CollectionUtil.AddToMappedList(includeValues, "REF_AREA", "EUR");
             CollectionUtil.AddToMappedList(includeValues, "REF_AREA", "ASIA");
@@ -116,7 +116,7 @@ namespace SdmxCoreTests.TestInstances
         /// <returns></returns>
         public static IContentConstraintObject GetSeriesRemovePrefix()
         {
-            IContentConstraintMutableObject tCons = TestContentConstraintUtil.Create("ACY", "CONS2", "1.0", new StructureReferenceImpl("ACY", "EXR", "1.0", SdmxStructureEnumType.Dsd));
+            IContentConstraintMutableObject tCons = TestContentConstraintUtil.Create("ACY", "CONS2", "1.0.0", new StructureReferenceImpl("ACY", "EXR", "1.0", SdmxStructureEnumType.Dsd));
             TestContentConstraintUtil.AddKeyset(tCons, true, "FREQ:A,REF_AREA:UK,%INDICATOR:ABC");  //indicators starts with a % to indicate remove prefix
             return tCons.ImmutableInstance;
         }
@@ -127,7 +127,7 @@ namespace SdmxCoreTests.TestInstances
         /// <returns></returns>
         public static IContentConstraintObject GetSeriesConstraint()
         {
-            IContentConstraintMutableObject tCons = TestContentConstraintUtil.Create("ACY", "CONS3", "1.0", new StructureReferenceImpl("ACY", "EXR", "1.0", SdmxStructureEnumType.Dsd));
+            IContentConstraintMutableObject tCons = TestContentConstraintUtil.Create("ACY", "CONS3", "1.0.0", new StructureReferenceImpl("ACY", "EXR", "1.0", SdmxStructureEnumType.Dsd));
             TestContentConstraintUtil.AddKeyset(tCons, true, "FREQ:A,REF_AREA:UK,INDICATOR:ABC");
             TestContentConstraintUtil.AddKeyset(tCons, false, "FREQ:M,INDICATOR:ABC,%INDUSTRY:REV1_%");
             return tCons.ImmutableInstance;
@@ -139,7 +139,7 @@ namespace SdmxCoreTests.TestInstances
         /// <returns></returns>
         public static IContentConstraintObject GetSeriesConstraintWithAttrValues()
         {
-            IContentConstraintMutableObject tCons = TestContentConstraintUtil.Create("ACY", "CONS3", "1.0", new StructureReferenceImpl("ACY", "EXR", "1.0", SdmxStructureEnumType.Dsd));
+            IContentConstraintMutableObject tCons = TestContentConstraintUtil.Create("ACY", "CONS3", "1.0.0", new StructureReferenceImpl("ACY", "EXR", "1.0", SdmxStructureEnumType.Dsd));
             TestContentConstraintUtil.AddKeyset(tCons, true, "FREQ:A,REF_AREA:UK,INDICATOR:ABC;COLLECTION:A,UNIT:0");
             TestContentConstraintUtil.AddKeyset(tCons, false, "FREQ:M,INDICATOR:ABC,INDUSTRY:REV1_%;COLLECTION:B,UNIT:1");
             return tCons.ImmutableInstance;
@@ -153,7 +153,7 @@ namespace SdmxCoreTests.TestInstances
         /// <returns></returns>
         public static IContentConstraintObject GetSeriesConstraintWithMultiValues()
         {
-            IContentConstraintMutableObject tCons = TestContentConstraintUtil.Create("ACY", "CONS4", "1.0", new StructureReferenceImpl("ACY", "EXR", "1.0", SdmxStructureEnumType.Dataflow));
+            IContentConstraintMutableObject tCons = TestContentConstraintUtil.Create("ACY", "CONS4", "1.0.0", new StructureReferenceImpl("ACY", "EXR", "1.0", SdmxStructureEnumType.Dataflow));
             TestContentConstraintUtil.AddKeyset(tCons, true, "FREQ:A,REF_AREA:UK+FR+DE,INDICATOR:ABC");
             TestContentConstraintUtil.AddKeyset(tCons, false, "FREQ:M,INDICATOR:ABC");
             return tCons.ImmutableInstance;
@@ -165,7 +165,7 @@ namespace SdmxCoreTests.TestInstances
         /// <returns></returns>
         public static IContentConstraintObject GetSeriesConstraintWithValidity()
         {
-            IContentConstraintMutableObject tCons = TestContentConstraintUtil.Create("ACY", "CONS4", "1.0", new StructureReferenceImpl("ACY", "EXR", "1.0", SdmxStructureEnumType.Dataflow));
+            IContentConstraintMutableObject tCons = TestContentConstraintUtil.Create("ACY", "CONS4", "1.0.0", new StructureReferenceImpl("ACY", "EXR", "1.0", SdmxStructureEnumType.Dataflow));
 
             IConstraintDataKeySetMutableObject keys = TestContentConstraintUtil.AddKeyset(tCons, true, "FREQ:A,REF_AREA:UK,INDICATOR:ABC",
                     "FREQ:A,REF_AREA:FR,INDICATOR:ABC",
@@ -204,7 +204,7 @@ namespace SdmxCoreTests.TestInstances
         /// <returns></returns>
         public static IContentConstraintObject GetCubeConstraintWithValidity(bool isInclude)
         {
-            IContentConstraintMutableObject tCons = TestContentConstraintUtil.Create("ACY", "CONS5", "1.0", new StructureReferenceImpl("ACY", "EXR", "1.0", SdmxStructureEnumType.ProvisionAgreement));
+            IContentConstraintMutableObject tCons = TestContentConstraintUtil.Create("ACY", "CONS5", "1.0.0", new StructureReferenceImpl("ACY", "EXR", "1.0", SdmxStructureEnumType.ProvisionAgreement));
             IKeyValuesMutable keyValues1 = new KeyValuesMutableImpl();
 
             ICubeRegionMutableObject cubeRegion = new CubeRegionMutableCore();
@@ -235,7 +235,7 @@ namespace SdmxCoreTests.TestInstances
         /// <returns>constraint with cube region, where the constraints are against the attribute / component</returns>
         public static IContentConstraintObject GetCubeConstraintOnComponent()
         {
-            IContentConstraintMutableObject tCons = TestContentConstraintUtil.Create("ACY", "CONS9", "1.0", new StructureReferenceImpl("ACY", "EXR", "1.0", SdmxStructureEnumType.Dsd));
+            IContentConstraintMutableObject tCons = TestContentConstraintUtil.Create("ACY", "CONS9", "1.0.0", new StructureReferenceImpl("ACY", "EXR", "1.0", SdmxStructureEnumType.Dsd));
 
             ICubeRegionMutableObject cubeRegionInc = new CubeRegionMutableCore();
             IKeyValuesMutable keyValues1 = new KeyValuesMutableImpl();
@@ -263,7 +263,7 @@ namespace SdmxCoreTests.TestInstances
 
         public static IContentConstraintObject GetTimeRange()
         {
-            IContentConstraintMutableObject tCons = TestContentConstraintUtil.Create("SDMX", "CC", "1.0", new StructureReferenceImpl("ESTAT", "SSTSIND_PROD_M", "2.0", SdmxStructureEnumType.Dataflow));
+            IContentConstraintMutableObject tCons = TestContentConstraintUtil.Create("SDMX", "CC", "1.0.0", new StructureReferenceImpl("ESTAT", "SSTSIND_PROD_M", "2.0", SdmxStructureEnumType.Dataflow));
             tCons.IsDefiningActualDataPresent = true;
             tCons.AddAnnotation(new AnnotationMutableCore() { Id = "obs_count", Title = "624", Type = "sdmx_metrics" });
             ICubeRegionMutableObject cubeRegionInc = new CubeRegionMutableCore();

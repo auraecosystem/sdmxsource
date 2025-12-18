@@ -170,7 +170,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         public override DateTimeOffset ToDateTimeOffSet(string sdmxPeriod, bool start)
         {
             var date = PeriodicityHelper.ConvertGregorianToDateTime(sdmxPeriod, SdmxDateTimeFormat, SdmxDateTimeFormatWithOffset);
-            return start ? date : date.AddMonths(1).AddDays(-1);
+            return start ? date : date.AddMonths(1).AddSeconds(-1);
         }
 
         public override DateTimeOffset EnsureBeginingOfPeriod(DateTimeOffset startPeriod)

@@ -9,12 +9,12 @@
 	</message:Header>
 	<message:Structures>
 		<str:Metadataflows>
-			<str:Metadataflow id="TEST_MDF" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.Metadataflow=TEST:TEST_MDF(2.4)" version="2.4" agencyID="TEST" isExternalReference="false">
+			<str:Metadataflow id="TEST_MDF" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.Metadataflow=TEST:TEST_MDF(2.4.0)" version="2.4.0" agencyID="TEST" isExternalReference="false">
 				<com:Annotations>
 					<com:Annotation id="annotationId" />
 				</com:Annotations>
 				<com:Name xml:lang="en">TEST_MDF</com:Name>
-				<str:Structure>urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataStructure=TEST:TEST_MDF(2.4)</str:Structure>
+				<str:Structure>urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataStructure=TEST:TEST_MDF(2.4.0)</str:Structure>
 				<str:Target>urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataStructure=TEST:TEST_MSD(1.0)</str:Target>
 			</str:Metadataflow>
 		</str:Metadataflows>

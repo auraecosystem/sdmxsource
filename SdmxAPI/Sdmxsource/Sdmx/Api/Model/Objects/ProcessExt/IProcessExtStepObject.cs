@@ -1,0 +1,68 @@
+// -----------------------------------------------------------------------
+// <copyright file="IProcessStepExtObject.cs" company="EUROSTAT">
+//   Date Created : 2025-11-24
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxAPI.
+//     SdmxAPI is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxAPI is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
+// </copyright>
+// -----------------------------------------------------------------------
+namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.ProcessExt
+{
+    #region Using directives
+
+
+    using System.Collections.Generic;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
+
+    #endregion
+
+    /// <summary>
+    ///     Represents an SDMX Process Step
+    /// </summary>
+    public interface IProcessStepExtObject : INameableObject
+    {
+        
+        /// <summary>
+        ///     Gets the computation.
+        /// </summary>
+        IComputationExtObject Computation { get; }
+
+        /// <summary>
+        ///     Gets the inputs of this Process Step as a copy of the underlying list.
+        ///     <p />
+        ///     Gets an empty list if no inputs exist
+        /// </summary>
+        /// <value> </value>
+        IList<IInputOutputExtObject> Input { get; }
+
+        /// <summary>
+        ///     Gets the outputs of this process step as a copy of the underlying list.
+        ///     <p />
+        ///     Gets an empty list if no outputs exist
+        /// </summary>
+        /// <value> </value>
+        IList<IInputOutputExtObject> Output { get; }
+
+        /// <summary>
+        ///     Gets the required of this specific process step for technical errors 
+        /// </summary>
+        IList<string> Required { get; }      
+        
+    }
+}
