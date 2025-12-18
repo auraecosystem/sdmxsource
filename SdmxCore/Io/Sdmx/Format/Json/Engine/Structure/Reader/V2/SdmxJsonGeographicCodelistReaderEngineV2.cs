@@ -56,7 +56,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             return returnList;
         }
 
-        private GeoFeatureSetCodeMutableCore ReadGeoCode(JsonReader jReader)
+        private static GeoFeatureSetCodeMutableCore ReadGeoCode(JsonReader jReader)
         {
             var aCode = new GeoFeatureSetCodeMutableCore();
             while (jReader.MoveNext())

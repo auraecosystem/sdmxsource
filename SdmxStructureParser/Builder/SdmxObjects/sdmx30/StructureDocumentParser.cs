@@ -180,7 +180,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects.sdmx30
         /// <param name="sender">The sender.</param>
         /// <param name="test">if set to <c>true</c> [test].</param>
         /// <returns>The <see cref="HeaderImpl"/>.</returns>
-        private HeaderImpl BuildHeader(
+        private static HeaderImpl BuildHeader(
             string id,
             DateTime? prepared,
             IList<ITextTypeWrapper> name,
@@ -208,7 +208,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects.sdmx30
                 test);
         }
 
-        private void AddItemToLang(List<ITextTypeWrapper> texts, string value, string lang)
+        private static void AddItemToLang(List<ITextTypeWrapper> texts, string value, string lang)
         {
             texts.Add(new TextTypeWrapperImpl(lang, value, null));
         }

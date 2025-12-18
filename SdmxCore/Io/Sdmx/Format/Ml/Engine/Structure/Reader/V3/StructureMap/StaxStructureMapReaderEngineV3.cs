@@ -75,7 +75,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.StructureMap
          * @param reader
          * @return
          */
-        private IStructureMapV3Object ProcessMaint(IStaxReader reader)
+        private static IStructureMapV3Object ProcessMaint(IStaxReader reader)
         {
             var returnBean = new StructureMapV3MutableCore();
             StaxMaintainableUtilV3.ProcessObject(returnBean, reader);
@@ -120,17 +120,17 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.StructureMap
             return returnBean.ImmutableInstance;
         }
 
-        private void ProcessEpochMap(IStaxReader reader, StructureMapV3MutableCore map)
+        private static void ProcessEpochMap(IStaxReader reader, StructureMapV3MutableCore map)
         {
             IEpochMapMutableObject returnBean = map.AddEpochMap();
             IDictionary<string, string> attributes = reader.GetAttributes();
 
             returnBean.BasePeriod = attributes["basePeriod"];
-            if (attributes.ContainsKey("epochPeriod") && Enum.TryParse<EPOCH>(attributes["epochPeriod"], out var periodEpoch))
+            if (attributes.TryGetValue("epochPeriod", out var epochValue) && Enum.TryParse<EPOCH>(epochValue, out var periodEpoch))
             {
                 returnBean.EpochInterval = periodEpoch;
             }
-            if (attributes.ContainsKey("resolvePeriod") && Enum.TryParse<PERIOD_POSITION>(attributes["resolvePeriod"].ToUpperInvariant(), out var periodResolution))
+            if (attributes.TryGetValue("resolvePeriod", out var periodValue) && Enum.TryParse<PERIOD_POSITION>(periodValue.ToUpperInvariant(), out var periodResolution))
             {
                 returnBean.PeriodResolution = periodResolution;
             }
@@ -138,11 +138,11 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.StructureMap
         }
 
 
-        private void ProcessTimePatternMap(IStaxReader reader, StructureMapV3MutableCore map)
+        private static void ProcessTimePatternMap(IStaxReader reader, StructureMapV3MutableCore map)
         {
             var returnBean = map.AddTimePatternMap();
             IDictionary<string, string> attributes = reader.GetAttributes();
-            if (attributes.ContainsKey("resolvePeriod") && Enum.TryParse<PERIOD_POSITION>(attributes["resolvePeriod"].ToUpperInvariant(),out var periodResolution))
+            if (attributes.TryGetValue("resolvePeriod", out var periodValue) && Enum.TryParse<PERIOD_POSITION>(periodValue.ToUpperInvariant(),out var periodResolution))
             {
                 returnBean.PeriodResolution = periodResolution;
             }
@@ -151,7 +151,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.StructureMap
             ProcessBaseTimeMap(reader, returnBean);
         }
 
-        private void ProcessBaseTimeMap(IStaxReader reader, ITimeComponentMapMutableObject returnBean)
+        private static void ProcessBaseTimeMap(IStaxReader reader, ITimeComponentMapMutableObject returnBean)
         {
             StaxAnnotableUtilV3.ProcessObject(returnBean, reader);
 
@@ -187,7 +187,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.StructureMap
             }
         }
 
-        private void ProcessFrequencyFormatMap(IStaxReader reader, IStructureMapV3Mutable map)
+        private static void ProcessFrequencyFormatMap(IStaxReader reader, IStructureMapV3Mutable map)
         {
             //TODO
             while (reader.MoveNextNode())
@@ -211,7 +211,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.StructureMap
             }
         }
 
-        private void ProcessComponentMap(IStaxReader reader, StructureMapV3MutableCore map)
+        private static void ProcessComponentMap(IStaxReader reader, StructureMapV3MutableCore map)
         {
             IComponentMapV3MutableObject returnBean = map.AddComponentMap();
             StaxAnnotableUtilV3.ProcessObject(returnBean, reader);
@@ -238,7 +238,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.StructureMap
             }
         }
 
-        private void ProcessFixedValueMap(IStaxReader reader, StructureMapV3MutableCore map)
+        private static void ProcessFixedValueMap(IStaxReader reader, StructureMapV3MutableCore map)
         {
             StaxAnnotableUtilV3.ProcessObject(map, reader);
 

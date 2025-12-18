@@ -437,7 +437,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// <summary>
         ///     The validate.
         /// </summary>
-        private void Validate()
+        private static void Validate()
         {
             // NO VALIDATION REQUIRED
         }

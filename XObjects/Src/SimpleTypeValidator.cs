@@ -339,12 +339,11 @@ namespace Xml.Schema.Linq
         //Two helper functions for the two-way conversions between list and string
         internal static Exception ToList(object value, ref IList list) {
             Exception e = null;
-            if (value is IList) {
-                list = (IList)value;
+            if (value is IList listValue) {
+                list = listValue;
             }
-            else if (value is string) {
-                string strValue = value as string;
-                string[] items = strValue.Split(' ');
+            else if (value is string stringValue) {
+                string[] items = stringValue.Split(' ');
                 list = new List<object>(items);
             }
             else e = new InvalidCastException();

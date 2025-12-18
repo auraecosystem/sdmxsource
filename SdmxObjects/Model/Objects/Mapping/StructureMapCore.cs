@@ -388,7 +388,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
-        private void VerifyTypes(HashSet<SdmxStructureType> allowedTypes, SdmxStructureType actualType)
+        private static void VerifyTypes(HashSet<SdmxStructureType> allowedTypes, SdmxStructureType actualType)
         {
             if (!allowedTypes.Contains(actualType))
             {

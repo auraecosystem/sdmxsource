@@ -780,7 +780,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             StructureJsonGenerator.WriteEndObject();
         }
 
-        private JToken ParseMetaAsJson(string content)
+        private static JToken ParseMetaAsJson(string content)
         {
             if (string.IsNullOrEmpty(content))
             {
@@ -892,7 +892,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             var codelist = isTime ? null : component.GetCodelist(true);
             var map = !isTime && _useHierarchicalCodelists
-                ? _hclDictionary.ContainsKey(component.Id) ? _hclDictionary[component.Id] : HclSupport.RetrieveCodes(codelist)
+                ? _hclDictionary.TryGetValue(component.Id, out var hclValues) ? hclValues : HclSupport.RetrieveCodes(codelist)
                 : null;
 
             if (map != null)
@@ -1087,7 +1087,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             }
         }
 
-        private IList<IAnnotation> MergeStructureAnnotations(IList<IAnnotation> dataflowAnnotations, IList<IAnnotation> dsdAnnotations)
+        private static IList<IAnnotation> MergeStructureAnnotations(IList<IAnnotation> dataflowAnnotations, IList<IAnnotation> dsdAnnotations)
         {
             if (!ObjectUtil.ValidCollection(dataflowAnnotations))
                 return dsdAnnotations;

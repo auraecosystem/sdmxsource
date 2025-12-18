@@ -135,7 +135,7 @@ namespace Xml.Schema.Linq
             return returnValue;
         }
 
-        internal Exception CheckTotalAndFractionDigits(decimal value, int totalDigits, int fractionDigits, bool checkTotal, bool checkFraction)
+        internal static Exception CheckTotalAndFractionDigits(decimal value, int totalDigits, int fractionDigits, bool checkTotal, bool checkFraction)
         {
             decimal maxValue = FacetsChecker.Power(10, totalDigits) - 1; //(decimal)Math.Pow(10, totalDigits) - 1 ;
             int powerCnt = 0;
@@ -253,7 +253,7 @@ namespace Xml.Schema.Linq
             return CheckPatternFacets(patterns, parsedString);
         }
 
-        internal Exception CheckPatternFacets(ArrayList patterns, string value)
+        internal static Exception CheckPatternFacets(ArrayList patterns, string value)
         {
            if (patterns == null) return null;
            foreach (object pattern in patterns)
@@ -271,7 +271,7 @@ namespace Xml.Schema.Linq
             return new LinqToXsdFacetException(RestrictionFlags.Pattern, patterns, value);
         }
 
-        internal void CheckWhitespaceFacets(ref string s, 
+        internal static void CheckWhitespaceFacets(ref string s, 
                                             SimpleTypeValidator type,
                                             XmlSchemaWhiteSpace wsPattern)
         {
@@ -430,7 +430,7 @@ namespace Xml.Schema.Linq
             return MatchEnumeration((decimal)datatype.ChangeType(value, typeof(decimal)), enumeration, datatype);
         }
 
-        internal bool MatchEnumeration(decimal value, ArrayList enumeration, XmlSchemaDatatype datatype) {
+        internal static bool MatchEnumeration(decimal value, ArrayList enumeration, XmlSchemaDatatype datatype) {
             
             foreach (object correctValue in enumeration)
             {
@@ -529,7 +529,7 @@ namespace Xml.Schema.Linq
         {
             return MatchEnumeration((double)datatype.ChangeType(value, typeof(double)), enumeration, datatype);
         }
-        private bool MatchEnumeration(double value, ArrayList enumeration, XmlSchemaDatatype datatype)
+        private static bool MatchEnumeration(double value, ArrayList enumeration, XmlSchemaDatatype datatype)
         {
             foreach (object correctValue in enumeration)
             {
@@ -622,7 +622,7 @@ namespace Xml.Schema.Linq
             return MatchEnumeration((TimeSpan)value, enumeration, datatype);
         }
 
-        private bool MatchEnumeration(TimeSpan value, ArrayList enumeration, XmlSchemaDatatype datatype)
+        private static bool MatchEnumeration(TimeSpan value, ArrayList enumeration, XmlSchemaDatatype datatype)
         {
             foreach (TimeSpan correctValue in enumeration)
             {
@@ -714,7 +714,7 @@ namespace Xml.Schema.Linq
             return MatchEnumeration((DateTime)datatype.ChangeType(value, typeof(DateTime)), enumeration, datatype);
         }
 
-        private bool MatchEnumeration(DateTime value, ArrayList enumeration, XmlSchemaDatatype datatype)
+        private static bool MatchEnumeration(DateTime value, ArrayList enumeration, XmlSchemaDatatype datatype)
         {
             foreach (DateTime correctValue in enumeration)
             {
@@ -766,7 +766,7 @@ namespace Xml.Schema.Linq
             return CheckValueFacets(value, type, true);
         }
 
-        internal Exception CheckValueFacets(string value, SimpleTypeValidator type, bool verifyUri)
+        internal static Exception CheckValueFacets(string value, SimpleTypeValidator type, bool verifyUri)
         {
             //Length, MinLength, MaxLength
             int length = value.Length;
@@ -826,7 +826,7 @@ namespace Xml.Schema.Linq
             return MatchEnumeration((string)datatype.ChangeType(value, XTypedServices.typeOfString), enumeration, datatype);
         }
 
-        private bool MatchEnumeration(string value, ArrayList enumeration, XmlSchemaDatatype datatype)
+        private static bool MatchEnumeration(string value, ArrayList enumeration, XmlSchemaDatatype datatype)
         {
             if (datatype.TypeCode == XmlTypeCode.AnyUri) {
                 foreach (Uri correctValue in enumeration){
@@ -847,7 +847,7 @@ namespace Xml.Schema.Linq
             return false;
         }
 
-        private Exception CheckBuiltInFacets(string s, XmlTypeCode typeCode, bool verifyUri)
+        private static Exception CheckBuiltInFacets(string s, XmlTypeCode typeCode, bool verifyUri)
         {
             Exception exception = null;
 
@@ -1006,7 +1006,7 @@ namespace Xml.Schema.Linq
             return MatchEnumeration((XmlQualifiedName)datatype.ChangeType(value, typeof(XmlQualifiedName)), enumeration, datatype);
         }
 
-        private bool MatchEnumeration(XmlQualifiedName value, ArrayList enumeration, XmlSchemaDatatype datatype)
+        private static bool MatchEnumeration(XmlQualifiedName value, ArrayList enumeration, XmlSchemaDatatype datatype)
         {
             foreach (XmlQualifiedName correctValue in enumeration)
             {
@@ -1096,7 +1096,7 @@ namespace Xml.Schema.Linq
             return MatchEnumeration((byte[])value, enumeration, datatype);
         }
 
-        private bool MatchEnumeration(byte[] value, ArrayList enumeration, XmlSchemaDatatype datatype)
+        private static bool MatchEnumeration(byte[] value, ArrayList enumeration, XmlSchemaDatatype datatype)
         {
             foreach (byte[] correctValue in enumeration)
             {
@@ -1108,7 +1108,7 @@ namespace Xml.Schema.Linq
             return false;
         }
 
-        private bool IsEqual(byte[] b1, byte[] b2) {
+        private static bool IsEqual(byte[] b1, byte[] b2) {
             if (b1.Length != b2.Length)  return false;
 
             for(int i = 0; i< b1.Length; i++) {

@@ -52,7 +52,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             WriteKeySet(constraintList, jsonGenerator, maint);
         }
 
-        private List<IConstraintDataKeySet> GetAsList(T maint)
+        private static List<IConstraintDataKeySet> GetAsList(T maint)
         {
             var retList = new List<IConstraintDataKeySet>();
             IConstraintDataKeySet includedSeriesKeys = maint.IncludedSeriesKeys;
@@ -178,7 +178,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
         }
 
         //TODO: check this
-        private void WriteConstraintAttachement(IConstraintAttachment constraintAttachment, JsonGenerator jsonGenerator)
+        private static void WriteConstraintAttachement(IConstraintAttachment constraintAttachment, JsonGenerator jsonGenerator)
         {
             if (constraintAttachment == null)
             {
@@ -259,8 +259,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             if (constraintAttachment.DataSources != null && constraintAttachment.DataSources.Any())
             {
                 IDataSource simpleDs = constraintAttachment.DataSources
-                    .Where(dataSource => dataSource.SimpleDatasource)
-                    .FirstOrDefault();
+                    .FirstOrDefault(dataSource => dataSource.SimpleDatasource);
 
                 if (simpleDs != null)
                 {

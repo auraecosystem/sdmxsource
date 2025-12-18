@@ -148,7 +148,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
             return constraint.ImmutableInstance; 
         }
 
-        private ReleaseCalendarMutableCore ProcessReleaseCalendar(IStaxReader reader)
+        private static ReleaseCalendarMutableCore ProcessReleaseCalendar(IStaxReader reader)
         {
             var returnBean = new ReleaseCalendarMutableCore();
 
@@ -182,7 +182,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
             return returnBean;
         }
 
-        private void ProcessCubeRegion(IStaxReader reader,
+        private static void ProcessCubeRegion(IStaxReader reader,
                                   ICubeRegionMutableObject includedCubeRegion,
                                   ICubeRegionMutableObject excludedCubeRegion)
         {
@@ -260,7 +260,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
             }
         }
 
-        private KeyValuesMutableImpl ProcessCubeRegionKeyValues(IStaxReader reader)
+        private static KeyValuesMutableImpl ProcessCubeRegionKeyValues(IStaxReader reader)
         {
             var returnBean = new KeyValuesMutableImpl();
             returnBean.Id = StaxStructureUtil.GetAttribute(reader.GetAttributes(), "id", true);
@@ -315,7 +315,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
             return returnBean;
         }
        
-        private TimeRangeMutableCore ProcessTimeRange(IStaxReader reader)
+        private static TimeRangeMutableCore ProcessTimeRange(IStaxReader reader)
         {
             var returnBean = new TimeRangeMutableCore();
 

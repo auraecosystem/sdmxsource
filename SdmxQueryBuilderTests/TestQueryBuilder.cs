@@ -418,7 +418,7 @@ namespace SdmxQueryBuilderTests
             Assert.True(filterCount == 2);
         }
 
-        private string  GetStructureQueryFormat(IStructureReference dataflowRef, string version, StructureQueryDetailEnumType structureQueryDetail, StructureReferenceDetailEnumType structureReference )
+        private static string  GetStructureQueryFormat(IStructureReference dataflowRef, string version, StructureQueryDetailEnumType structureQueryDetail, StructureReferenceDetailEnumType structureReference )
         {
             IStructureQueryFormat<string> structureQueryFormat = new RestQueryFormat();
             IStructureQueryFactory factory = new RestStructureQueryFactory();

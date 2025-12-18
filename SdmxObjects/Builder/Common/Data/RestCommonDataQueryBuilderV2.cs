@@ -115,7 +115,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
             return commonDataQueryBuilder.Build();
         }
 
-        private Context GetContext(RestDataQueryParamsV2 queryParams)
+        private static Context GetContext(RestDataQueryParamsV2 queryParams)
         {
 
             IDataflowObject dataflow;
@@ -205,7 +205,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
             return new Context(dataflows, dataStructures);
         }
 
-        private string GetDimensionAtObservation(string dimensionAtObservationParam, IDataStructureObject dataStructure)
+        private static string GetDimensionAtObservation(string dimensionAtObservationParam, IDataStructureObject dataStructure)
         {
             string dimensionAtObservation = null;
             if (ObjectUtil.ValidString(dimensionAtObservationParam))
@@ -244,7 +244,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
             return dimensionAtObservation;
         }
 
-        private List<ISet<string>> GetSelectionsList(string key)
+        private static List<ISet<string>> GetSelectionsList(string key)
         {
             var queryList = new List<ISet<string>>();
             if (!key.Equals(All, StringComparison.OrdinalIgnoreCase) && !key.Equals(Wildcard))

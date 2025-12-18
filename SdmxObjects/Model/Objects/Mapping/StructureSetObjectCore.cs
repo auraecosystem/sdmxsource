@@ -501,7 +501,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <summary>
         ///     The validate.
         /// </summary>
-        private void Validate()
+        private static void Validate()
         {
         }
 

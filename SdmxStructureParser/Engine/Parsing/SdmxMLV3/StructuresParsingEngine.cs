@@ -88,13 +88,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
             return structureMap;
         }
 
-        private void Parse(ISdmxObjects sdmxObjects, XmlReader reader, IMaintainableArtefactParsingEngine parsingEngine)
+        private static void Parse(ISdmxObjects sdmxObjects, XmlReader reader, IMaintainableArtefactParsingEngine parsingEngine)
         {
             IMutableObjects objects = parsingEngine.Parse(reader);
             sdmxObjects.Merge(objects.ImmutableObjects);
         }
 
-        private void SkipNode(ISdmxObjects sdmxBeans, XmlReader reader)
+        private static void SkipNode(ISdmxObjects sdmxBeans, XmlReader reader)
         {
             StaxUtil.SkipToEndNode(reader, reader.LocalName);
         }

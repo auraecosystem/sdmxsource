@@ -463,11 +463,11 @@ namespace Xml.Schema.Linq.CodeGen
             }
         }
 
-        private bool ForwardProperty(CodeMemberProperty property) {
+        private static bool ForwardProperty(CodeMemberProperty property) {
             return property != null && property.ImplementationTypes.Count == 0; //Its not an interface impl (IXMetaData)
         }
 
-        private CodeTypeDeclaration GetCodeTypeDeclaration(string typeName, CodeNamespace innerTypeCodeNamespace) {
+        private static CodeTypeDeclaration GetCodeTypeDeclaration(string typeName, CodeNamespace innerTypeCodeNamespace) {
             if (innerTypeCodeNamespace == null) {
                 return null;
             }

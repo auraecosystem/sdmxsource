@@ -64,7 +64,7 @@ namespace Xml.Fxt
 
         public static XmlSchema XmlSchema(this XmlSchemaObject o)
         {
-            if (o is XmlSchema) return (o as XmlSchema);
+            if (o is XmlSchema xmlSchema) return xmlSchema;
             else return o.Parent.XmlSchema();
         }
 

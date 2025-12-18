@@ -672,7 +672,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
         /// <returns>
         /// The <see cref="KeyableImpl"/>.
         /// </returns>
-        private KeyableImpl CreateNewKey(IKeyable keyable, string ignoreConcept, string includeNewConcept, string newConceptValue, bool movingToTimeSeries, List<string> seriesAttributeConcepts)
+        private static KeyableImpl CreateNewKey(IKeyable keyable, string ignoreConcept, string includeNewConcept, string newConceptValue, bool movingToTimeSeries, List<string> seriesAttributeConcepts)
         {
             var newKeyList = keyable.Key;
             IKeyValue removeKv = keyable.Key.FirstOrDefault(kv => kv.Concept.Equals(ignoreConcept));
@@ -689,7 +689,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
         /// <returns>
         /// The array <see cref="IAnnotation" />.
         /// </returns>
-        private IAnnotation[] GetAnnotations(IList<IAnnotation> annotationList)
+        private static IAnnotation[] GetAnnotations(IList<IAnnotation> annotationList)
         {
             if (annotationList.Count == 0)
             {
@@ -720,7 +720,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
         /// <returns>
         /// The <see cref="string"/>.
         /// </returns>
-        private string GetKeyShortCode(IKeyable currentKey, string promoteCode, string ignoreConcept)
+        private static string GetKeyShortCode(IKeyable currentKey, string promoteCode, string ignoreConcept)
         {
             var returnString = currentKey.Key.Where(kv => !kv.Concept.Equals(ignoreConcept)).Aggregate(string.Empty, (current, kv) => current + (kv.Code + ":"));
             returnString += promoteCode;
@@ -740,7 +740,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
         /// <returns>
         /// The <see cref="List{String}" />.
         /// </returns>
-        private List<string> GetSeriesAttributes(string pivotDimension, IDataStructureObject keyFamily)
+        private static List<string> GetSeriesAttributes(string pivotDimension, IDataStructureObject keyFamily)
         {
             return keyFamily.GetSeriesAttributes(pivotDimension).Select(currentAttribute => currentAttribute.Id).ToList();
         }
@@ -757,7 +757,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
         /// <returns>
         /// The <see cref="bool"/>.
         /// </returns>
-        private bool IsHeaderEqual(IDatasetHeader one, IDatasetHeader two)
+        private static bool IsHeaderEqual(IDatasetHeader one, IDatasetHeader two)
         {
             if (one == null)
             {
@@ -830,7 +830,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
         /// <returns>
         /// True if they are equal; false otherwise
         /// </returns>
-        private bool IsHeaderEqual(IDatasetStructureReference one, IDatasetStructureReference two)
+        private static bool IsHeaderEqual(IDatasetStructureReference one, IDatasetStructureReference two)
         {
             if (one == null)
             {
@@ -924,10 +924,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
 
                     var currentObsCode = fromIsTimeSeries ? obs.ObsTime : obs.CrossSectionalValue.Code;
                     var newKeyShortCode = GetKeyShortCode(key, currentObsCode, pivotDimension);
-                    var observations = obsMap.ContainsKey(newKeyShortCode) ? obsMap[newKeyShortCode] : new Set<IObservation>();
-                    if (!shortCodes.Contains(newKeyShortCode))
+                    obsMap.TryGetValue(newKeyShortCode, out var observations);
+                    observations ??= new Set<IObservation>();
+                    if (shortCodes.Add(newKeyShortCode))
                     {
-                        shortCodes.Add(newKeyShortCode);
                         keyMap.Add(newKeyShortCode, CreateNewKey(key, pivotDimension, currentCrossSectionConcept, currentObsCode, pivotIsTime, seriesAttributeConcepts));
                         observations = new Set<IObservation>();
                         obsMap.Add(newKeyShortCode, observations);
@@ -940,9 +940,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
 
             foreach (var currentKey in keyMap.Keys)
             {
-                IKeyable key = keyMap.ContainsKey(currentKey) ? keyMap[currentKey] : null;
+                keyMap.TryGetValue(currentKey, out var key);
+                key ??= null;
                 WriteKeyableToWriter(dataWriterEngine, key);
-                var observations = obsMap.ContainsKey(currentKey) ? obsMap[currentKey] : new Set<IObservation>();
+                obsMap.TryGetValue(currentKey, out var observations);
+                observations ??= new Set<IObservation>();
                 foreach (var obs in observations)
                 {
                     WriteObsToWriter(dataWriterEngine, key, obs);
@@ -962,7 +964,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
         /// <exception cref="SdmxSemmanticException">
         /// Dataset is cross sectional, cross section is missing a time
         /// </exception>
-        private void WriteKeyableToWriter(IDataWriterEngine dataWriterEngine, IKeyable keyable)
+        private static void WriteKeyableToWriter(IDataWriterEngine dataWriterEngine, IKeyable keyable)
         {
             if (keyable.Series)
             {

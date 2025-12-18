@@ -482,7 +482,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             var sourceExcept = sourceUrnMap.Keys.Except(targetUrnMap.Keys);
             var targetExcept = targetUrnMap.Keys.Except(sourceKeys);
 
-            bool equivalent = sourceExcept.Count() == 0 && targetExcept.Count() == 0;
+            bool equivalent = sourceExcept.Any() && targetExcept.Any();
 
             if (diffReport != null)
             {
@@ -507,7 +507,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </summary>
         /// <param name="refList">The ref list.</param>
         /// <returns>A Dictionary.</returns>
-        private Dictionary<string, ICrossReference> ToMap(List<ICrossReference> refList)
+        private static Dictionary<string, ICrossReference> ToMap(List<ICrossReference> refList)
         {
             return refList.ToDictionary(xsRef => xsRef.TargetUrn.ToString(), xsRef => xsRef);
         }
@@ -517,7 +517,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </summary>
         /// <param name="refBean">The ref bean.</param>
         /// <returns>A string.</returns>
-        private string FormatRef(ICrossReference refBean)
+        private static string FormatRef(ICrossReference refBean)
         {
             if (refBean == null)
             {

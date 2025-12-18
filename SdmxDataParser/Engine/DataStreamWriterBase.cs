@@ -645,7 +645,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             }
         }
 
-        private IMaintainableObject GetHeaderStructure(IDataflowObject dataflow, IDataStructureObject dataStructure, IDatasetHeader datasetHeader)
+        private static IMaintainableObject GetHeaderStructure(IDataflowObject dataflow, IDataStructureObject dataStructure, IDatasetHeader datasetHeader)
         {
             if (dataflow != null && datasetHeader != null)
             {

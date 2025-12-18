@@ -214,7 +214,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </summary>
         /// <param name="locale">The locale.</param>
         /// <returns>True if parse</returns>
-        private bool ParseLocale(string locale)
+        private static bool ParseLocale(string locale)
         {
             return LocaleConstants.ValidLocaleSet.Contains(locale);
         }

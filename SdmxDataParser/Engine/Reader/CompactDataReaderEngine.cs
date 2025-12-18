@@ -343,7 +343,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             return false;
         }
 
-        private void ProcessComplexNode()
+        private static void ProcessComplexNode()
         {
             //while(reader.)
         }

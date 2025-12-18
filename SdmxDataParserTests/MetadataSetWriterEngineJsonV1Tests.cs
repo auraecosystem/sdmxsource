@@ -260,7 +260,7 @@ namespace SdmxDataParserTests
             Assert.AreEqual(NormalizeJson(strJson), NormalizeJson(strJson2));
         }
 
-        private string NormalizeJson(string json)
+        private static string NormalizeJson(string json)
         {
             json = json.Replace("{\"meta\":{\"schema\":\"https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/metadata-message/tools/schemas/1.0/sdmx-json-metadata-schema.json\",\"id\":", "");
             return json.Substring(45);

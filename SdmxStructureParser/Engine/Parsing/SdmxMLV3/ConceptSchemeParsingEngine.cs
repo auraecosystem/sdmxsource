@@ -31,14 +31,14 @@ using Org.Sdmxsource.Util.Extensions;
 
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
 {
-    public class ConceptSchemeParsingEngine : ItemSchemeParsingEngine<IConceptSchemeMutableObject, IConceptMutableObject>, IMaintainableArtefactParsingEngine
+    public class ConceptSchemeParsingEngine : ItemSchemeParsingEngine<IConceptSchemeMutableObject, IConceptMutableObject>
     {
         internal override IItemSchemeParserConfig<IConceptSchemeMutableObject, IConceptMutableObject> GetItemSchemeParserConfig()
         {
             return new ConceptSchemeParserConfig(ParseIsoConceptReference, ParseRepresentation);
         }
 
-        private void ParseIsoConceptReference(IConceptMutableObject obj, XmlReader reader)
+        private static void ParseIsoConceptReference(IConceptMutableObject obj, XmlReader reader)
         {
             StructureReferenceImpl s = new StructureReferenceImpl();
             Dictionary<string, XmlParsingConsumer<StructureReferenceImpl>> consumerMap = new Dictionary<string, XmlParsingConsumer<StructureReferenceImpl>>();

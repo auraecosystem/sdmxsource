@@ -552,7 +552,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
-        private IConceptObject GetConcept(IList<IConceptObject> concepts, string id)
+        private static IConceptObject GetConcept(IList<IConceptObject> concepts, string id)
         {
             foreach (IConceptObject current in concepts)
             {
@@ -576,7 +576,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         ///     The parent.
         /// </param>
         /// <param name="parentChildMap">Parent list. </param>
-        private void RecurseParentMap(
+        private static void RecurseParentMap(
             ISet<IConceptObject> children, 
             IConceptObject parent, 
             IDictionary<IConceptObject, ISet<IConceptObject>> parentChildMap)

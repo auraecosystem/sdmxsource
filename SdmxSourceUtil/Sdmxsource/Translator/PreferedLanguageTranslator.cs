@@ -250,7 +250,7 @@ namespace Org.Sdmxsource.Translator
         /// <returns>
         /// The selected language as a <see cref="CultureInfo"/>
         /// </returns>
-        private CultureInfo GetSelectedLanguage(IList<CultureInfo> preferredLanguages, IList<CultureInfo> availableLanguages)
+        private static CultureInfo GetSelectedLanguage(IList<CultureInfo> preferredLanguages, IList<CultureInfo> availableLanguages)
         {
             if (preferredLanguages == null || availableLanguages == null)
             {

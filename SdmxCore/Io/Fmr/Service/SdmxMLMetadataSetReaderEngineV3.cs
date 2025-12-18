@@ -176,12 +176,12 @@ namespace Io.Fmr.Validation.Service
             return names;
         }
 
-        private void ParseMetadataSets(IStaxReader reader, IReferenceMetadataContainer returnContainer, IList<ITextTypeWrapperMutableObject> names)
+        private static void ParseMetadataSets(IStaxReader reader, IReferenceMetadataContainer returnContainer, IList<ITextTypeWrapperMutableObject> names)
         {
             ParseMetadataSets(reader, returnContainer, names, new GenericMetadataException());
         }
 
-        private void ParseMetadataSets(IStaxReader reader, IReferenceMetadataContainer returnContainer, IList<ITextTypeWrapperMutableObject> names, GenericMetadataException errHandler)
+        private static void ParseMetadataSets(IStaxReader reader, IReferenceMetadataContainer returnContainer, IList<ITextTypeWrapperMutableObject> names, GenericMetadataException errHandler)
         {
             var mds = new ReportedMetadataSetMutableCore();
 
@@ -250,7 +250,7 @@ namespace Io.Fmr.Validation.Service
             }
         }
 
-        private void TrySetFrom(IStaxReader reader, string xmlAttribute, Action<string> setValue)
+        private static void TrySetFrom(IStaxReader reader, string xmlAttribute, Action<string> setValue)
         {
             string value = reader.GetAttributeValue(xmlAttribute);
             if (ObjectUtil.ValidString(value))
@@ -259,7 +259,7 @@ namespace Io.Fmr.Validation.Service
             }
         }
 
-        private void ParseTarget(IStaxReader jReader, ReportedMetadataSetMutableCore mds)
+        private static void ParseTarget(IStaxReader jReader, ReportedMetadataSetMutableCore mds)
         {
             string urn = jReader.GetElementText();
             mds.AddTarget(StructureReferenceImpl.BuildAndVerify(urn));

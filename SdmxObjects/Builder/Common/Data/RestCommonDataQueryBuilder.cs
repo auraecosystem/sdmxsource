@@ -333,7 +333,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
             return commonDataQueryBuilder.Build();
         }
 
-        private List<IContentConstraintObject> GetAllowedContentConstraints(RestDataQueryParams queryParams)
+        private static List<IContentConstraintObject> GetAllowedContentConstraints(RestDataQueryParams queryParams)
         {
 
             try
@@ -371,7 +371,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
             }
         }
 
-        private ComplexDataQuerySelectionImpl GetComplexDataQuerySelection(IList<string> constraintAttributeValues, string constraintAttributeId)
+        private static ComplexDataQuerySelectionImpl GetComplexDataQuerySelection(IList<string> constraintAttributeValues, string constraintAttributeId)
         {
             var complexComponentValues = new HashSet<IComplexComponentValue>();
 

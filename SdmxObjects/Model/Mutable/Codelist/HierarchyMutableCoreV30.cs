@@ -56,7 +56,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         {
             if (bean.HierarchicalCodeObjects != null)
             {
-                codeRefs = bean.HierarchicalCodeObjects.ToList()
+                codeRefs = bean.HierarchicalCodeObjects
                             .Select(currentBean => new CodeRefMutableCore(currentBean))
                             .Cast<ICodeRefMutableObject>().ToList();
             }
@@ -119,7 +119,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
             return this;
         }
 
-        private List<ICodeRefMutableObject> EvaluateCodeRefs(IList<ICodeRefMutableObject> hierarchicalCodeBeans, DateTime aDate)
+        private static List<ICodeRefMutableObject> EvaluateCodeRefs(IList<ICodeRefMutableObject> hierarchicalCodeBeans, DateTime aDate)
         {
             List<ICodeRefMutableObject> retVal = new List<ICodeRefMutableObject>();
             foreach (ICodeRefMutableObject aCodeRef in hierarchicalCodeBeans)

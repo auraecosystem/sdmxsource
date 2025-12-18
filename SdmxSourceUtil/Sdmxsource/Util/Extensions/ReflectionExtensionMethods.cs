@@ -60,11 +60,10 @@ namespace Org.Sdmxsource.Util.Extensions
                     var subType = queue.Dequeue();
                     foreach (var subInterface in subType.GetInterfaces())
                     {
-                        if (!considered.Contains(subInterface))
+                        if (considered.Add(subInterface))
                         {
-                            considered.Add(subInterface);
                             queue.Enqueue(subInterface);
-                        }
+                        }                                             
                     }
 
                     var typeProperties =

@@ -48,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     ///     The component core.
     /// </summary>
     [Serializable]
-    public abstract class ComponentCore : IdentifiableCore, IComponent, IUsage
+    public abstract class ComponentCore : IdentifiableCore, IComponent
     {
         /// <summary>
         ///     The _concept ref.

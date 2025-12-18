@@ -101,7 +101,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
         /// <param name="updateReferences">
         ///     The update references.
         /// </param>
-        private void UpdateReportingCategories(
+        private static void UpdateReportingCategories(
             IEnumerable<IReportingCategoryMutableObject> reportingCategories, 
             IDictionary<IStructureReference, IStructureReference> updateReferences)
         {

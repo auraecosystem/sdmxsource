@@ -403,7 +403,7 @@ namespace SdmxQueryBuilderTests
             Assert.AreEqual("CHR2", commonStructureQuery.SpecificItems[1].Id.SearchParameter);               
         }
 
-        private Dictionary<string, string> CreateQueryParameters(string detail, string references)
+        private static Dictionary<string, string> CreateQueryParameters(string detail, string references)
         {
             Dictionary<string, string> queryParameters = new Dictionary<string, string>();
 
