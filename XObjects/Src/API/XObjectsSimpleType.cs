@@ -134,9 +134,8 @@ namespace Xml.Schema.Linq
             }
             else
             {
-                if (matchingType is ListSimpleTypeValidator)
+                if (matchingType is ListSimpleTypeValidator listType)
                 {
-                    ListSimpleTypeValidator listType = matchingType as ListSimpleTypeValidator;
                     switch (origin)
                     {
                         case SchemaOrigin.Element:

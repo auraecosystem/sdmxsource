@@ -249,7 +249,7 @@ namespace Xml.Schema.Linq.CodeGen {
          
         }
 
-        internal void AddGetStatements(CodeStatementCollection getStatements) {
+        internal static void AddGetStatements(CodeStatementCollection getStatements) {
             getStatements.Add(
                 new CodeMethodReturnStatement(CodeDomHelper.CreateMethodCall(CodeDomHelper.This(), "GetWildCards", 
                                                CodeDomHelper.CreateFieldReference(Constants.WildCard, "DefaultWildCard")))
@@ -1184,7 +1184,7 @@ namespace Xml.Schema.Linq.CodeGen {
             getStatements.Add(new CodeMethodReturnStatement(new CodeCastExpression(ReturnType, new CodeVariableReferenceExpression("x"))));                                
         }
         
-        private void AddMemberField(string memberName, CodeTypeReference memberType, CodeTypeDeclaration parentType) {
+        private static void AddMemberField(string memberName, CodeTypeReference memberType, CodeTypeDeclaration parentType) {
             // Construct private field
             CodeMemberField mem = new CodeMemberField(memberType, memberName);
             mem.Attributes = MemberAttributes.Private;
@@ -1373,7 +1373,7 @@ namespace Xml.Schema.Linq.CodeGen {
                             
         }
 
-        private CodeStatement[] ToStmtArray(CodeStatementCollection collection) {
+        private static CodeStatement[] ToStmtArray(CodeStatementCollection collection) {
             CodeStatement[] stmts = new CodeStatement[collection.Count];
 
             for(int i = 0; i<collection.Count; i++) {

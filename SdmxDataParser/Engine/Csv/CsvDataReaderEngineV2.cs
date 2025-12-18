@@ -137,7 +137,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         {
             var attributes = BuildKey(_obsAttributes);
 
-            if (_metadataAttributes != null && _metadataAttributes.Any())
+            if (_metadataAttributes != null && _metadataAttributes.Count > 0)
             {
                 attributes.AddRange(BuildKey(_metadataAttributes));
             }

@@ -271,12 +271,12 @@ namespace Org.Sdmxsource.Translator
             // If there are no matches found for the preferred languages and at least one item is requested (e.g. for names where name is mandatory for nameable objects) then
             // - first try to find a translation matching with the default language
             // - if still no match found then take the first item with any localization
-            if (provideAtLeastOneItem && !selectedTexts.Any())
+            if (provideAtLeastOneItem && selectedTexts.Count == 0)
             {
                 var defaultText =
                     textTypeWrapperList.FirstOrDefault(t => LanguageTagComparer.CompareLanguageAndRegionTag(DefaultLanguage, t.Locale).Equals(LanguageTagMatch.LanguageAndRegionMatch)) ??
                     textTypeWrapperList.FirstOrDefault(t => LanguageTagComparer.CompareLanguageAndRegionTag(DefaultLanguage, t.Locale).Equals(LanguageTagMatch.LanguageMatchOnly)) ??
-                    textTypeWrapperList.First();
+                    textTypeWrapperList[0];
 
                 selectedTexts.Add(defaultText);
             }
@@ -317,7 +317,7 @@ namespace Org.Sdmxsource.Translator
             // If there are no matches found for the preferred languages and at least one item is requested (e.g. for names where name is mandatory for nameable objects) then
             // - first try to find a translation matching with the default language
             // - if still no match found then take the first item with any localisation
-            if (provideAtLeastOneItem && !selectedTexts.Any())
+            if (provideAtLeastOneItem && selectedTexts.Count <= 0)
             {
                 var defaultText = translationDictionary.FirstOrDefault(t => LanguageTagComparer.CompareLanguageAndRegionTag(DefaultLanguage, t.Key).Equals(LanguageTagMatch.LanguageAndRegionMatch));
 

@@ -147,7 +147,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common
             return new CommonTimePeriodFilter(logicalOperator, startSdmxDate, endSdmxDate);
         }
 
-        private SdmxDateCore GetSdmxDateOrNull(string period, bool isStartPeriod, RESTQueryOperator periodOperator)
+        private static SdmxDateCore GetSdmxDateOrNull(string period, bool isStartPeriod, RESTQueryOperator periodOperator)
         {
             if (ObjectUtil.ValidString(period))
             {
@@ -157,7 +157,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common
             return null;
         }
 
-        private RangeType GetRangeType(RESTQueryOperator periodOperator)
+        private static RangeType GetRangeType(RESTQueryOperator periodOperator)
         {
             switch (periodOperator.EnumType)
             {
@@ -173,7 +173,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common
             }
         }
 
-        private bool ValidateOperator(RESTQueryOperator restQueryOperator, bool isEndPeriod)
+        private static bool ValidateOperator(RESTQueryOperator restQueryOperator, bool isEndPeriod)
         {
             if (restQueryOperator == null)
             {

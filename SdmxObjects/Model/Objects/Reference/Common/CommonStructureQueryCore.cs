@@ -379,7 +379,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                 {
                     throw new ArgumentNullException(nameof(versionRequests));
                 }
-                if (!versionRequests.Any())
+                if (versionRequests.Length == 0)
                 {
                     throw new ArgumentException("empty list not allowed");
                 }
@@ -400,7 +400,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                 {
                     throw new ArgumentNullException(nameof(maintainableIds));
                 }
-                if (!maintainableIds.Any())
+                if (maintainableIds.Length == 0)
                 {
                     throw new ArgumentException("empty list not allowed");
                 }
@@ -421,7 +421,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                 {
                     throw new ArgumentNullException(nameof(agencyIds));
                 }
-                if (!agencyIds.Any())
+                if (agencyIds.Length == 0)
                 {
                     throw new ArgumentException("empty list not allowed");
                 }
@@ -442,7 +442,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                 {
                     throw new ArgumentNullException(nameof(specificReferences));
                 }
-                if (!specificReferences.Any())
+                if (specificReferences.Length == 0)
                 {
                     throw new ArgumentException("empty list not allowed");
                 }
@@ -463,7 +463,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                 {
                     throw new ArgumentNullException(nameof(specificReferences));
                 }
-                if (!specificReferences.Any())
+                if (specificReferences.Length == 0)
                 {
                     throw new ArgumentException("empty list not allowed");
                 }

@@ -79,7 +79,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             return false;
         }
 
-        private ContentConstraintAttachmentMutableCore ReadAttachments(JsonReader jReader)
+        private static ContentConstraintAttachmentMutableCore ReadAttachments(JsonReader jReader)
         {
             var attach = new ContentConstraintAttachmentMutableCore();
             while (jReader.MoveNext())
@@ -155,7 +155,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
 
 
 
-        private IList<DescribedDataKeySet> ReadDataKeySets(JsonReader jReader)
+        private static IList<DescribedDataKeySet> ReadDataKeySets(JsonReader jReader)
         {
             IList<DescribedDataKeySet> retList = new List<DescribedDataKeySet>();
             while (jReader.MoveNext())
@@ -213,7 +213,8 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
                                             Dictionary<string, string> readStringMap = jReader.ReadStringMap();
                                             string conceptId = readStringMap["id"];
                                             string codeId = readStringMap["value"];
-                                            string rmPrfix = readStringMap.ContainsKey("removePrefix") ? readStringMap["removePrefix"] : string.Empty;
+                                            readStringMap.TryGetValue("removePrefix", out string rmPrfix);
+                                            rmPrfix ??= string.Empty;
                                             bool removePrefix = "true".Equals(rmPrfix, StringComparison.OrdinalIgnoreCase);
                                             if (!ObjectUtil.ValidString(conceptId, codeId))
                                             {
@@ -248,7 +249,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             return retList;
         }
 
-        private void ProcessConstrainedComponentValue(JsonReader jReader, ConstrainedDataKeyMutableCore dataKeyMut)
+        private static void ProcessConstrainedComponentValue(JsonReader jReader, ConstrainedDataKeyMutableCore dataKeyMut)
         {
             string concept = null;
             bool removePrefix = false;
@@ -279,7 +280,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             }
         }
 
-        private List<string> ReadConstrainedCodes(JsonReader jReader)
+        private static List<string> ReadConstrainedCodes(JsonReader jReader)
         {
             var codes = new List<string>();
             while (jReader.MoveNext())

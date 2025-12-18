@@ -62,7 +62,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.CategoryScheme
             WriteCategories(maint.Items.ToList(), externalLinks, writer);
         }
 
-        private void WriteCategories(List<ICategoryObject> categories, IExternalMaintainableLinks externalLinks, StaxWriter writer)
+        private static void WriteCategories(List<ICategoryObject> categories, IExternalMaintainableLinks externalLinks, StaxWriter writer)
         {
             foreach (ICategoryObject cat in categories)
             {

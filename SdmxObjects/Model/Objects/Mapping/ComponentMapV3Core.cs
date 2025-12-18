@@ -60,12 +60,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
 
         private void Validate()
         {
-            if (!_sourceComponents.Any())
+            if (_sourceComponents.Count == 0)
             {
                 throw new SdmxSemmanticException("Component Map missing source component");
             }
 
-            if (!_targetComponents.Any())
+            if (_targetComponents.Count == 0)
             {
                 throw new SdmxSemmanticException("Component Map missing target component");
             }

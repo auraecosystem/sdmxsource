@@ -131,7 +131,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         { 
             get
             {
-                if (!_urls.Any() && _uri != null)
+                if (_urls.Count == 0 && _uri != null)
                 {
                     return new List<IAnnotationUrlSuperObject>() { new AnnotationUrlSuperObject(_uri, null) }.AsReadOnly();
                 }

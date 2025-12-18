@@ -72,7 +72,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
             }
         }
 
-        private void ProcessConstraintKey(IStaxReader reader,
+        private static void ProcessConstraintKey(IStaxReader reader,
                                     ConstraintDataKeySetMutableCore includedKeys,
                                     ConstraintDataKeySetMutableCore excludedKeys)
         {
@@ -133,7 +133,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
             }
         }
 
-        private ConstrainedDataKeyMutableCore ProcessConstraintKeyValues(IStaxReader reader)
+        private static ConstrainedDataKeyMutableCore ProcessConstraintKeyValues(IStaxReader reader)
         {
             var key = new ConstrainedDataKeyMutableCore();
 
@@ -188,7 +188,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
             return key;
         }
 
-        private DataSourceMutableCore ProcessQueryableDataSourceType(IStaxReader reader)
+        private static DataSourceMutableCore ProcessQueryableDataSourceType(IStaxReader reader)
         {
             var dataSourceMutableBean = new DataSourceMutableCore();
 

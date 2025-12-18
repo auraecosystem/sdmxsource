@@ -802,12 +802,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                 return;
             }
 
-            if (!_dataQuerySelectionGroups.Any())
+            if (_dataQuerySelectionGroups.Count == 0)
             {
                 _dataQuerySelectionGroups.Add(new DataQuerySelectionGroupImpl(new HashSet<IDataQuerySelection>(), null, null));
             }
 
-            var dataQuerySelectionGroup = _dataQuerySelectionGroups.First();
+            var dataQuerySelectionGroup = _dataQuerySelectionGroups[0];
 
             foreach (var allowedContentConstraint in allowedContentConstraintObjects)
             {
@@ -859,7 +859,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                             // Get the intersection of the constraint and the user filter.
                             var filtersIntersect = constraintCubeRegion.Values.Intersect(dataQuerySelection.Values).ToList();
 
-                            if (!filtersIntersect.Any())
+                            if (filtersIntersect.Count == 0)
                             {
                                 throw new SdmxException(SdmxErrorCodeEnumType.NoResultsFound.ToString(), SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.NoResultsFound));
                             }

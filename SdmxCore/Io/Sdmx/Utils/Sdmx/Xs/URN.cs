@@ -118,9 +118,8 @@ namespace Io.Sdmx.Utils.Sdmx.Xs
             {
                 return true;
             }
-            if (obj is IURN)
+            if (obj is IURN that)
             {
-                IURN that = (IURN)obj;
                 if (!ObjectUtil.Equivalent(GetURN(), that.GetURN()))
                 {
                     return false;

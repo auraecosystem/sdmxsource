@@ -206,7 +206,7 @@ namespace Sdmx.TestUtils.XmlRoundtripTests
         /// <param name="xsdSchemas">The xsd schema(s) the xml files are built on.</param>
         private void PrepareSchemaValidator(ICollection<Stream> xsdSchemas)
         {
-            if (xsdSchemas == null || !xsdSchemas.Any())
+            if (xsdSchemas == null || xsdSchemas.Count == 0)
             {
                 throw new ArgumentException($"{nameof(xsdSchemas)} doesn't contain any schemas.");
             }

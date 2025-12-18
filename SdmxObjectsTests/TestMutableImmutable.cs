@@ -225,7 +225,7 @@ namespace SdmxObjectsTests
             return maintainableObjects;
         }
 
-        private IDataStructureMutableObject BuildTestDataStructureMutableBean()
+        private static IDataStructureMutableObject BuildTestDataStructureMutableBean()
         {
             IDataStructureMutableObject dsd = new DataStructureMutableCore();
             // Mandatory information

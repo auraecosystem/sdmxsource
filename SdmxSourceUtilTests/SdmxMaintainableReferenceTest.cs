@@ -61,7 +61,7 @@ namespace SdmxSourceUtilTests
         {
             var requiredCalls = SdmxMaintainableReferenceTree.GetChildrenCallsForDescendants(structureString);
             
-            var stringCalls = requiredCalls.Any()?requiredCalls.Aggregate((i,j)=>i + "," +j).TrimEnd(','):string.Empty;
+            var stringCalls = requiredCalls.Count > 0 ? requiredCalls.Aggregate((i,j)=>i + "," +j).TrimEnd(',') : string.Empty;
             Console.WriteLine(stringCalls);
             Assert.AreEqual(stringCalls, expectedCalls);
             

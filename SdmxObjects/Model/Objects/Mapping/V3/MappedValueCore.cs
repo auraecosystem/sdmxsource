@@ -122,9 +122,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
         private bool Equals(object obj, IDiffReport diffReport)
         {
             bool returnVal = true;
-            if (obj is IMappedValueObject)
+            if (obj is IMappedValueObject mappedValue)
             {
-                IMappedValueObject mappedValue = (IMappedValueObject)obj;
                 if (!base.Equivalent(IsRegEx, mappedValue.IsRegEx, MappedValueProperties.IsRegEx.ToString(), diffReport))
                 {
                     returnVal = false;

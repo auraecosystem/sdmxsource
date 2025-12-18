@@ -25,14 +25,13 @@ using System;
 using System.Text;
 
 using Org.Sdmxsource.Sdmx.Api.Constants;
-using Org.Sdmxsource.Sdmx.Api.Model.Format;
 
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
 {
     /// <summary>
     ///     SdmxStructureFormat class
     /// </summary>
-    public class SdmxStructureFormat : AbstractSdmxStructureFormat, IStructureFormat
+    public class SdmxStructureFormat : AbstractSdmxStructureFormat
     {
         /// <summary>
         /// The output Encoding

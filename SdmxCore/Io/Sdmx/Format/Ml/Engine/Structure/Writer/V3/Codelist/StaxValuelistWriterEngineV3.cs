@@ -42,7 +42,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Codelist
             WriteValues(maint.Items, externalLinks, writer);
         }
 
-        private void WriteValues(IList<IValueItemObject> codes, IExternalMaintainableLinks externalLinks, StaxWriter writer)
+        private static void WriteValues(IList<IValueItemObject> codes, IExternalMaintainableLinks externalLinks, StaxWriter writer)
         {
             foreach (IValueItemObject code in codes)
             {

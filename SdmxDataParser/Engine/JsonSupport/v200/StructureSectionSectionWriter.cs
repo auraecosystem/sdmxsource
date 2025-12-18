@@ -444,7 +444,7 @@ internal class StructureSectionSectionWriter
     {
         var allCodes = new List<string>(specificDataSetStateIndex.GetReportedValues(component.Id));
 
-        if (!allCodes.Any())
+        if (allCodes.Count == 0)
         {
             _jsonGenerator.WriteNullField("values");
             return;
@@ -509,7 +509,7 @@ internal class StructureSectionSectionWriter
                             ? hcl.Parents
                             : null;
 
-                        if (parents != null && parents.Any())
+                        if (parents != null && parents.Count > 0)
                         {
                             _jsonGenerator.WriteArrayFieldStart("parents");
                             foreach (var p in parents)

@@ -135,10 +135,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager.CrossReference
                     crossReference, 
                     returnStub, 
                     false);
-                if (!returnList.Contains(maint))
-                {
-                    returnList.Add(maint);
-                }
+
+                    returnList.Add(maint);                
             }
 
             return returnList;

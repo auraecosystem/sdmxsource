@@ -77,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
 
             this.stringBuilder = stringBuilder;
         }
-        private string GetResource(ICommonStructureQuery structureQuery)
+        private static string GetResource(ICommonStructureQuery structureQuery)
         {
             maint2PathV2.TryGetValue(structureQuery.MaintainableTarget, out var resource);
             if (ObjectUtil.ValidString(resource))
@@ -87,17 +87,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
             // copied from SdmxCore
             return structureQuery.MaintainableTarget.UrnClass.ToLower();
         }
-        private void AppendPathPart(StringBuilder sb, string append)
+        private static void AppendPathPart(StringBuilder sb, string append)
         {
             sb.Append(append).Append("/");
         }
 
-        private void AppendPathPart(StringBuilder sb, IList<string> append)
+        private static void AppendPathPart(StringBuilder sb, IList<string> append)
         {
             AppendPathPart(sb, string.Join(",", append));
         }
 
-        private void AppendPathWildCard(StringBuilder sb)
+        private static void AppendPathWildCard(StringBuilder sb)
         {
             AppendPathPart(sb, "*");
         }

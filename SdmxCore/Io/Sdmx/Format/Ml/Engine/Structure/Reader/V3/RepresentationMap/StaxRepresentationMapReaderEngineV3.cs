@@ -111,7 +111,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.RepresentationMap
         /// </param>
         /// <returns>
         /// </returns> 
-        private IRepresentationMapObject ProcessMaint(IStaxReader reader)
+        private static IRepresentationMapObject ProcessMaint(IStaxReader reader)
         {
             var IreturnObject = new RepresentationMapMutableCore();
 
@@ -158,7 +158,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.RepresentationMap
         /// <returns>
         /// 
         /// </returns> 
-        private void ProcessMappedRelationship(IStaxReader reader, RepresentationMapMutableCore mutable)
+        private static void ProcessMappedRelationship(IStaxReader reader, RepresentationMapMutableCore mutable)
         {
             IMappedRelationshipMutableObject mr = mutable.AddMappedRelationship();
 

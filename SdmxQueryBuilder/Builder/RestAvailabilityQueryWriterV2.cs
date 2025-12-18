@@ -165,7 +165,7 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Builder
                     values.Add(filter.EndPeriod.DateInSdmxFormat);
                 }
             }
-            if (values.Any())
+            if (values.Count > 0)
             {
                 queryParameters.Put(GetCompParameter(DimensionObject.TimeDimensionFixedId), string.Join("", values));
             }
@@ -191,7 +191,7 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Builder
                     }
                     else
                     {
-                        string value = selectionsForConcept[0].Values.First(); //Get(0);
+                        string value = selectionsForConcept[0].Values[0]; //Get(0);
                         dimensionValues.Add(value);
                     }
                 }
@@ -200,7 +200,7 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Builder
                     dimensionValues.Add("*");
                 }
             }
-            if (dimensionValues.Where(e => e.Equals("*")).Count() == dimensionValues.Count)
+            if (dimensionValues.Count(e => e.Equals("*")) == dimensionValues.Count)
             {
                 return "*";
             }
@@ -257,7 +257,7 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Builder
 
         private static void AppendLogicalOperatorIfNotEmpty(List<string> values, LogicalOperator logicalOperator)
         {
-            if (values.Any())
+            if (values.Count > 0)
             {
                 if (logicalOperator == LogicalOperator.And)
                 {
@@ -318,7 +318,7 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Builder
             }
         }
 
-        private string GetResource(IAvailableConstraintQueryWithComponentFilters structureQuery)
+        private static string GetResource(IAvailableConstraintQueryWithComponentFilters structureQuery)
         {
             // TODO add support for provisionagreement/datastructure
             return "dataflow";

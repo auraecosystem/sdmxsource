@@ -147,7 +147,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             return new StructureMapV3Core(this, actualLocation, isServiceUrl);
         }
 
-        private void ValidateReference(CrossReferenceImpl reference)
+        private static void ValidateReference(CrossReferenceImpl reference)
         {
             if (reference != null)
             {

@@ -3454,7 +3454,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                     }
                 }
 
-                if (crossReferences.Any())
+                if (crossReferences.Count > 0)
                 {
                     foreach (var crossReference in crossReferences)
                     {

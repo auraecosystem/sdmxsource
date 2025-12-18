@@ -56,7 +56,7 @@ namespace Io.Fmr.Validation.Service.Report
             }
         }
 
-        private JsonGenerator GetJsonGenerator(Stream output)
+        private static JsonGenerator GetJsonGenerator(Stream output)
         {         
             try
             {
@@ -68,7 +68,7 @@ namespace Io.Fmr.Validation.Service.Report
             }
         }
 
-        private void WriteErrors(IList<string> errors, JsonGenerator jsonGenerator)
+        private static void WriteErrors(IList<string> errors, JsonGenerator jsonGenerator)
         {
             foreach (string currentError in errors)
             {

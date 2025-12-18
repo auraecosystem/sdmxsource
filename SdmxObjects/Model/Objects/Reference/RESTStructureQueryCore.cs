@@ -286,7 +286,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </summary>
         /// <param name="query">The query.</param>
         /// <returns>The parsed query string</returns>
-        private string ParseQueryString(string query)
+        private static string ParseQueryString(string query)
         {
             if (!ObjectUtil.ValidString(query))
             {

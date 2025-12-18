@@ -183,7 +183,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
                     if (ObjectUtil.ValidCollection(attRelationShip.AttachmentGroup))
                     {
-                        _attachmentGroup = RefUtil.CreateLocalIdReference(attRelationShip.AttachmentGroup.First());
+                        _attachmentGroup = RefUtil.CreateLocalIdReference(attRelationShip.AttachmentGroup[0]);
                         _attachmentLevel = AttributeAttachmentLevel.Group;
                     }
                 }
@@ -622,7 +622,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             return false;
         }
 
-        private string[] GetAllMeasures(AttributeObjectCore attribute)
+        private static string[] GetAllMeasures(AttributeObjectCore attribute)
         {
 
             var parent = (IDataStructureObject)attribute.MaintainableParent;

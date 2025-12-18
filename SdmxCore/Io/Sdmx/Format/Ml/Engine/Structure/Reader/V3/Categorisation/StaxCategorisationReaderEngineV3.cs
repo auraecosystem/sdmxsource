@@ -92,7 +92,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Categorisation
             return returnSet;
         }
 
-        private ICategorisationObject ProcessCategorisationObject(IStaxReader reader)
+        private static ICategorisationObject ProcessCategorisationObject(IStaxReader reader)
         {
             var sdmxObject = new CategorisationMutableCore();
             StaxMaintainableUtilV3.ProcessObject(sdmxObject, reader);

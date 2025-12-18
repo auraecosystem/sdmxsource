@@ -474,7 +474,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// </summary>
         /// <param name="result">The result list.</param>
         /// <param name="metadataAttributeObject">The metadataAttributeObject.</param>
-        private void AddMetadataAttribute(ICollection<IMetadataAttributeObject> result, IMetadataAttributeObject metadataAttributeObject)
+        private static void AddMetadataAttribute(ICollection<IMetadataAttributeObject> result, IMetadataAttributeObject metadataAttributeObject)
         {
             if (!metadataAttributeObject.Presentational.IsTrue)
             {

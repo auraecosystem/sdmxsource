@@ -216,7 +216,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
             throw new SdmxSyntaxException("Unexpected root node '" + rootNode + "'");
         }
 
-        private SdmxDataFormatCore ProcessV30(MessageEnumType messageEnumType)
+        private static SdmxDataFormatCore ProcessV30(MessageEnumType messageEnumType)
         {
             switch (messageEnumType)
             {
