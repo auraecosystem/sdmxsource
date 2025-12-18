@@ -1,17 +1,4 @@
-using System;
-using System.Collections.Generic;
 using System.Globalization;
-using System.IO;
-using System.Linq;
-using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
-using System.Xml;
-using Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2;
-using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3;
-using Io.Sdmx.Utils.Sdmx.Xs;
-using Microsoft.VisualStudio.TestPlatform.PlatformAbstractions.Interfaces;
-using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Manager.Output;
@@ -20,14 +7,11 @@ using Org.Sdmxsource.Sdmx.Api.Model.Format;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects;
 using Org.Sdmxsource.Sdmx.Api.Util;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
-using Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing;
 using Org.Sdmxsource.Sdmx.Structureparser.Factory;
 using Org.Sdmxsource.Sdmx.Structureparser.Manager;
 using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
 using Org.Sdmxsource.Sdmx.Util.Objects.Container;
 using Org.Sdmxsource.Translator;
-using Org.Sdmxsource.Util;
-using Org.Sdmxsource.Util.Extensions;
 using Org.Sdmxsource.Util.Io;
 
 namespace SdmxCoreTests.Format.Json.RoundTrip

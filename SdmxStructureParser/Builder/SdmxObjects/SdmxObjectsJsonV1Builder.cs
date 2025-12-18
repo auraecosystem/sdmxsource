@@ -55,6 +55,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Org.Sdmxsource.Util;
 
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
 {

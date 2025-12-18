@@ -279,7 +279,7 @@ namespace Org.Sdmxsource
                 //we want to remove the artefacts of the same type with the same URN(agency, id, version)
                 // and if there are such artefacts we remove the one that is not final
                 ISet<IMaintainableObject> maintanable = sdmxObjects.GetAllMaintainables();
-                var duplicatesWhereNotFinal = maintanable.GroupBy(x => (x.AgencyId,x.Id,VersionableUtil.FormatVersionForSdmx21(x.Version)))
+                var duplicatesWhereNotFinal = maintanable.GroupBy(x => (x.StructureType, x.AgencyId,x.Id,VersionableUtil.FormatVersionForSdmx21(x.Version)))
                                                          .Where(g => g.Count() > 1) // only duplicates
                                                          .Select(g =>g.FirstOrDefault(x => !x.IsFinal.IsTrue))
                                                          .Where(x => x != null)      // remove nulls if no such item found
