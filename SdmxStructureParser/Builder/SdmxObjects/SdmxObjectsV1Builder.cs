@@ -111,7 +111,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <exception cref="MaintainableObjectException">Maintainable parsing error</exception>
         private void BuildConcepts(StructureType structures, ISdmxObjects beans, ISet<Uri> urns)
         {
-            IDictionary<string, IList<ConceptType>> conceptAgencyMap = new Dictionary<string, IList<ConceptType>>();
+            var conceptAgencyMap = new Dictionary<string, IList<ConceptType>>();
             if (structures.Concepts != null && structures.Concepts.Concept != null)
             {
                 foreach (ConceptType currentType0 in structures.Concepts.Concept)

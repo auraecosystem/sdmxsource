@@ -65,7 +65,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query.Common
             return BuildCommonStructureQuery(queryWorkspace.SimpleStructureQueries, queryWorkspace.ResolveReferences, false);
         }
 
-        private ISoap20CommonStructureQuery BuildCommonStructureQuery(IList<IStructureReference> simpleStructureQueries, bool resolveReferences, bool returnStub)
+        private static Soap20CommonStructureQueryCore BuildCommonStructureQuery(IList<IStructureReference> simpleStructureQueries, bool resolveReferences, bool returnStub)
         {
             return new Soap20CommonStructureQueryCore(simpleStructureQueries, resolveReferences, returnStub);
         }

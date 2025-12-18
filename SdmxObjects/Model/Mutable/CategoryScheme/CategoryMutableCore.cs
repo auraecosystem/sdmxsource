@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
         /// <summary>
         ///     The _categories.
         /// </summary>
-        private readonly IList<ICategoryMutableObject> _categories;
+        private readonly List<ICategoryMutableObject> _categories;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CategoryMutableCore" /> class.

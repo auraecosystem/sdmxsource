@@ -188,7 +188,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder
         /// </returns>
         private static ISet<ICategorisationObject> GetCategorisations(IMaintainableObject maintainable, ISet<ICategorisationObject> categorisations)
         {
-            ISet<ICategorisationObject> returnSet = new HashSet<ICategorisationObject>();
+            var returnSet = new HashSet<ICategorisationObject>();
             if (maintainable.IsExternalReference.IsTrue)
             {
                 return returnSet;

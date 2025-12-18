@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         /// <summary>
         ///     The metadata attributes.
         /// </summary>
-        private readonly IList<IMetadataAttributeMutableObject> _metadataAttributes;
+        private readonly List<IMetadataAttributeMutableObject> _metadataAttributes;
 
         /// <summary>
         ///     The target metadatas.

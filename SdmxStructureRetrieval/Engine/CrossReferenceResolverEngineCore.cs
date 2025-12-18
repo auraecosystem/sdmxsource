@@ -54,7 +54,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         /// <summary>
         ///     The map that contains all identifiable objet, with URN used a key.
         /// </summary>
-        private readonly IDictionary<Uri, IIdentifiableObject> _allIdentifiables;
+        private readonly Dictionary<Uri, IIdentifiableObject> _allIdentifiables;
 
         /// <summary>
         ///     The log.
@@ -69,12 +69,12 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         /// <summary>
         ///     The agencies.
         /// </summary>
-        private IDictionary<string, IAgency> _agencies;
+        private Dictionary<string, IAgency> _agencies;
 
         /// <summary>
         ///     The cross references.
         /// </summary>
-        private IDictionaryOfSets<IIdentifiableObject, IIdentifiableObject> _crossReferences;
+        private DictionaryOfSets<IIdentifiableObject, IIdentifiableObject> _crossReferences;
 
         /// <summary>
         ///     The resolve agencies.
@@ -129,7 +129,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                 throw new ArgumentNullException("sdmxObjects");
             }
 
-            ISet<string> agencyIds = new HashSet<string>();
+            var agencyIds = new HashSet<string>();
 
             /* foreach */
             ISet<IAgency> agencies = sdmxObjects.Agencies;
@@ -138,7 +138,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                 agencyIds.Add(acy.FullId);
             }
 
-            IDictionary<string, ISet<IMaintainableObject>> returnMap = new Dictionary<string, ISet<IMaintainableObject>>();
+            var returnMap = new Dictionary<string, ISet<IMaintainableObject>>();
 
             /* foreach */
             ISet<IMaintainableObject> maintainableObjects = sdmxObjects.GetAllMaintainables();
@@ -272,7 +272,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                 throw new ArgumentNullException("structRetrievalManager");
             }
 
-            ISet<IIdentifiableObject> returnSet = new HashSet<IIdentifiableObject>();
+            var returnSet = new HashSet<IIdentifiableObject>();
             if (provision.StructureUseage != null)
             {
                 IIdentifiableObject structureUseage = structRetrievalManager.GetIdentifiableObject(provision.StructureUseage);
@@ -317,7 +317,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                 throw new ArgumentNullException("registration");
             }
 
-            ISet<IIdentifiableObject> returnSet = new HashSet<IIdentifiableObject>();
+            var returnSet = new HashSet<IIdentifiableObject>();
 
             if (registration.ProvisionAgreementRef != null)
             {
@@ -386,7 +386,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         public virtual ISet<IIdentifiableObject> ResolveReferences(IMaintainableObject bean, bool resolveAgencies, int numberLevelsDeep, IIdentifiableRetrievalManager retrievalManager)
         {
             ResetMaps();
-            ISdmxObjects beans = new SdmxObjectsImpl();
+            var beans = new SdmxObjectsImpl();
             beans.AddIdentifiable(bean);
             IDictionary<IIdentifiableObject, ISet<IIdentifiableObject>> references = ResolveReferences(beans, resolveAgencies, numberLevelsDeep, retrievalManager);
 
@@ -406,7 +406,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         /// </summary>
         /// <param name="agencyId">The agency id</param>
         /// <returns>The IStructureReference</returns>
-        private static IStructureReference AgencyRef(string agencyId)
+        private static StructureReferenceImpl AgencyRef(string agencyId)
         {
             string parentAgency = Agency.DefaultAgency;
             if (agencyId.Contains("."))
@@ -683,7 +683,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         /// <param name="populateMissingMap"> The populate missing map. </param>
         /// <returns> The <see cref="IIdentifiableObject" /> dictionary. </returns>
         /// <exception cref="CrossReferenceException">Reference error</exception>
-        private IDictionaryOfSets<IIdentifiableObject, IIdentifiableObject> ResolveReferencesInternal(
+        private DictionaryOfSets<IIdentifiableObject, IIdentifiableObject> ResolveReferencesInternal(
             ISdmxObjects sdmxObjects, 
             IIdentifiableRetrievalManager retrievalManager, 
             IDictionary<IIdentifiableObject, ISet<ICrossReference>> populateMissingMap)

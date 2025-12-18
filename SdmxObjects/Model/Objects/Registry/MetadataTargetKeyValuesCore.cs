@@ -44,12 +44,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     The _dataset references
         /// </summary>
-        private readonly IList<IDataSetReference> _datasetReferences;
+        private readonly List<IDataSetReference> _datasetReferences;
 
         /// <summary>
         ///     The _object references
         /// </summary>
-        private readonly IList<ICrossReference> _objectReferences;
+        private readonly List<ICrossReference> _objectReferences;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MetadataTargetKeyValuesCore" /> class.

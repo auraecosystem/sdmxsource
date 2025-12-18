@@ -81,7 +81,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Constraint
             return returnMap;
         }
 
-        private void WriteReleaseCalendar(IReleaseCalendar relCal, StaxWriter writer)
+        private static void WriteReleaseCalendar(IReleaseCalendar relCal, StaxWriter writer)
         {
             if (relCal != null)
             {
@@ -93,7 +93,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Constraint
             }
         }
 
-        private void WriteCubeRegion(ICubeRegion cubeRegion, bool isIncluded, StaxWriter writer)
+        private static void WriteCubeRegion(ICubeRegion cubeRegion, bool isIncluded, StaxWriter writer)
         {
             if (cubeRegion != null)
             {
@@ -105,7 +105,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Constraint
             }
         }
 
-        private void WriteKeyValues(IList<IKeyValues> kvsList, string nodeName, StaxWriter writer)
+        private static void WriteKeyValues(IList<IKeyValues> kvsList, string nodeName, StaxWriter writer)
         {
             foreach (var kvs in kvsList)
             {
@@ -115,7 +115,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Constraint
             }
         }
 
-        private void WriteStartKeyValues(IKeyValues kvs, string nodeName, StaxWriter writer)
+        private static void WriteStartKeyValues(IKeyValues kvs, string nodeName, StaxWriter writer)
         {
             writer.WriteStartElement(Ns, nodeName);
             writer.WriteAttribute("id", kvs.Id);
@@ -136,7 +136,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Constraint
             }
         }
 
-        private void WriteKeyValues(string val, string cascde, ISdmxPeriod period, string nodeName, StaxWriter writer)
+        private static void WriteKeyValues(string val, string cascde, ISdmxPeriod period, string nodeName, StaxWriter writer)
         {
             writer.WriteStartElement(Ns, "Value");
             if (cascde != null)
@@ -158,7 +158,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Constraint
             writer.WriteEndElement(); // End Value
         }
 
-        private void WriteTimeRange(ITimeRange timeRange, StaxWriter writer)
+        private static void WriteTimeRange(ITimeRange timeRange, StaxWriter writer)
         {
             if (timeRange != null)
             {

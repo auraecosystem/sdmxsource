@@ -41,9 +41,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
     /// </summary>
     public class HierarchyAssociationCore : MaintainableObjectCore<IHierarchyAssociation,IHierarchyAssociationMutableObject>, IHierarchyAssociation
     {
-        private ICrossReference hierarchyRef;
-        private ICrossReference linkRef;
-        private ICrossReference contextRef;
+        private CrossReferenceImpl hierarchyRef;
+        private CrossReferenceImpl linkRef;
+        private CrossReferenceImpl contextRef;
 
         /// <summary>
         /// <inheritdoc/>

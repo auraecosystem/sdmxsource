@@ -49,7 +49,7 @@ namespace Io.Sdmx.Im.Objects.Codelist
         /// <summary>
         /// The _code set. Note this does not exist in Java but included in .NET for performance reasons.
         /// </summary>
-        private IDictionary<string, IGeoGridCode> _codeSet;
+        private Dictionary<string, IGeoGridCode> _codeSet;
 
         /// <summary>
         /// The codelist extensions field.
@@ -175,9 +175,8 @@ namespace Io.Sdmx.Im.Objects.Codelist
             {
                 return false;
             }
-            if (sdmxObject is IGeoGridCodelistObject)
+            if (sdmxObject is IGeoGridCodelistObject that)
             {
-                IGeoGridCodelistObject that = (IGeoGridCodelistObject)sdmxObject;
                 bool returnVal = true;
                 if (!base.Equivalent(_gridDefinition, that.GridDefinition, "Grid Definition", diff))
                 {
@@ -250,16 +249,16 @@ namespace Io.Sdmx.Im.Objects.Codelist
         ///     The parent Child Map.
         /// </param>
         private static void IterateParentMap(
-            ISet<IGeoGridCode> children,
+            HashSet<IGeoGridCode> children,
             IGeoGridCode parentCode,
-            IDictionary<IGeoGridCode, HashSet<IGeoGridCode>> parentChildMap)
+            Dictionary<IGeoGridCode, HashSet<IGeoGridCode>> parentChildMap)
         {
             if (children == null)
             {
                 return;
             }
 
-            var stack = new Stack<ISet<IGeoGridCode>>();
+            var stack = new Stack<HashSet<IGeoGridCode>>();
             stack.Push(children);
             while (stack.Count > 0)
             {
@@ -297,7 +296,7 @@ namespace Io.Sdmx.Im.Objects.Codelist
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
-        private static IGeoGridCode GetCode(IDictionary<string, IGeoGridCode> codes, string id)
+        private static IGeoGridCode GetCode(Dictionary<string, IGeoGridCode> codes, string id)
         {
             // NOT in Java. Added for performance reasons in .NET do not replace blindly in the next sync
             IGeoGridCode code;

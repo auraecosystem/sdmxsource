@@ -48,48 +48,48 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <summary>
         ///     The _categorySchemes
         /// </summary>
-        private readonly ISet<ICategorySchemeSuperObject> _categorySchemes = new HashSet<ICategorySchemeSuperObject>();
+        private readonly HashSet<ICategorySchemeSuperObject> _categorySchemes = new HashSet<ICategorySchemeSuperObject>();
 
         /// <summary>
         ///     The _codelists
         /// </summary>
-        private readonly ISet<ICodelistSuperObject> _codelists = new HashSet<ICodelistSuperObject>();
+        private readonly HashSet<ICodelistSuperObject> _codelists = new HashSet<ICodelistSuperObject>();
 
         /// <summary>
         ///     The _conceptSchemes
         /// </summary>
-        private readonly ISet<IConceptSchemeSuperObject> _conceptSchemes = new HashSet<IConceptSchemeSuperObject>();
+        private readonly HashSet<IConceptSchemeSuperObject> _conceptSchemes = new HashSet<IConceptSchemeSuperObject>();
 
         /// <summary>
         ///     The _dataflows
         /// </summary>
-        private readonly ISet<IDataflowSuperObject> _dataflows = new HashSet<IDataflowSuperObject>();
+        private readonly HashSet<IDataflowSuperObject> _dataflows = new HashSet<IDataflowSuperObject>();
 
         /// <summary>
         ///     The _dataStructures
         /// </summary>
-        private readonly ISet<IDataStructureSuperObject> _dataStructures = new HashSet<IDataStructureSuperObject>();
+        private readonly HashSet<IDataStructureSuperObject> _dataStructures = new HashSet<IDataStructureSuperObject>();
 
         /// <summary>
         ///     The _hcls
         /// </summary>
-        private readonly ISet<IHierarchicalCodelistSuperObject> _hcls = new HashSet<IHierarchicalCodelistSuperObject>();
+        private readonly HashSet<IHierarchicalCodelistSuperObject> _hcls = new HashSet<IHierarchicalCodelistSuperObject>();
 
         /// <summary>
         ///     The _processes
         /// </summary>
-        private readonly ISet<IProcessSuperObject> _processes = new HashSet<IProcessSuperObject>();
+        private readonly HashSet<IProcessSuperObject> _processes = new HashSet<IProcessSuperObject>();
 
         /// <summary>
         ///     The _provisionAgreement
         /// </summary>
-        private readonly ISet<IProvisionAgreementSuperObject> _provisionAgreement =
+        private readonly HashSet<IProvisionAgreementSuperObject> _provisionAgreement =
             new HashSet<IProvisionAgreementSuperObject>();
 
         /// <summary>
         ///     The _registrations
         /// </summary>
-        private readonly ISet<IRegistrationSuperObject> _registrations = new HashSet<IRegistrationSuperObject>();
+        private readonly HashSet<IRegistrationSuperObject> _registrations = new HashSet<IRegistrationSuperObject>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="SuperObjects" /> class.
@@ -161,7 +161,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                ISet<IMaintainableSuperObject> returnSet = new HashSet<IMaintainableSuperObject>();
+                HashSet<IMaintainableSuperObject> returnSet = new HashSet<IMaintainableSuperObject>();
 
                 returnSet.UnionWith(_categorySchemes);
                 returnSet.UnionWith(_codelists);

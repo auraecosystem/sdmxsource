@@ -44,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
         /// <summary>
         ///     The document positions.
         /// </summary>
-        private readonly IList<IEdiDocumentPosition> _documentPositions = new List<IEdiDocumentPosition>();
+        private readonly List<IEdiDocumentPosition> _documentPositions = new List<IEdiDocumentPosition>();
 
         /// <summary>
         ///     The interchange reference.

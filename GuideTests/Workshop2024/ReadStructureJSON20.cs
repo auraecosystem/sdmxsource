@@ -45,7 +45,7 @@ namespace GuideTests.Workshop2024
             IReadableDataLocation rdl = new ReadableDataLocationTmp(fileInfo);
             ISdmxObjects sdmxBeans = SdmxJsonStructureReaderManagerV2.Instance.ReadJson(rdl, new InMemoryRetrievalManager());
             Assert.IsNotNull(sdmxBeans);
-            Assert.AreEqual(sdmxBeans.GetAllMaintainables().Count(), 2);
+            Assert.AreEqual(sdmxBeans.GetAllMaintainables().Count, 2);
         }
     }
 }

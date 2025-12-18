@@ -181,7 +181,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             {
                 foreach (CategorySchemeType currentType in catSchemes.CategoryScheme)
                 {
-                    ICategorySchemeObject categorySchemeObject = new CategorySchemeObjectCore(currentType);
+                    CategorySchemeObjectCore categorySchemeObject = new CategorySchemeObjectCore(currentType);
                     AddIfNotDuplicateURN(beans, urns, categorySchemeObject);
                     if (currentType.Category != null)
                     {
@@ -320,7 +320,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             }
 
             // CONCEPTS
-            IDictionary<string, IList<ConceptType>> conceptAgencyMap = new Dictionary<string, IList<ConceptType>>(StringComparer.Ordinal);
+            Dictionary<string, IList<ConceptType>> conceptAgencyMap = new Dictionary<string, IList<ConceptType>>(StringComparer.Ordinal);
             {
                 foreach (ConceptType currentType2 in structures.Concept)
                 {
@@ -538,7 +538,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// </returns>
         private static ICrossSectionalDataStructureMutableObject BuildCrossSectionalDataStructure(KeyFamilyType currentType, IBuilder<IStructureReference, ComponentRole> conceptRoleBuilder)
         {
-            ICrossSectionalDataStructureObject xsdBean = new CrossSectionalDataStructureObjectCore(currentType, conceptRoleBuilder);
+            CrossSectionalDataStructureObjectCore xsdBean = new CrossSectionalDataStructureObjectCore(currentType, conceptRoleBuilder);
             ICrossSectionalDataStructureMutableObject mutable = xsdBean.MutableInstance;
             if (currentType.Components.CrossSectionalMeasure.Count > 0)
             {
@@ -576,7 +576,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         {
             // use mutable for now until the following issue is fixed. 
             // http://www.metadatatechnology.com/mantis/view.php?id=1341
-            ICategorisationMutableObject mutable = new CategorisationMutableCore();
+            CategorisationMutableCore mutable = new CategorisationMutableCore();
             mutable.AgencyId = categoryBean.MaintainableParent.AgencyId;
 
             mutable.CategoryReference = categoryBean.AsReference;
@@ -612,7 +612,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 {
                     // use mutable for now until the following issue is fixed. 
                     // http://www.metadatatechnology.com/mantis/view.php?id=1341
-                    ICategorisationMutableObject mutable = new CategorisationMutableCore();
+                    var mutable = new CategorisationMutableCore();
                     mutable.AgencyId = currentDataflow.AgencyId;
                     mutable.CategoryReference = RefUtil.CreateCategoryRef(cateogryRefType);
 

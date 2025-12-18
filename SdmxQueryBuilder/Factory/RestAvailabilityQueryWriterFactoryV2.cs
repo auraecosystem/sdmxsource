@@ -44,9 +44,9 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Factory.Common
         /// </returns> 
         public IAvailabilityQueryWriter GetAvailabilityQueryWriter<T>(IAvailabilityQueryWithWriterFormat<T> format)
         {
-            if (format is RestV2QueryWithWriterFormat)
+            if (format is RestV2QueryWithWriterFormat restV2QueryWithWriterFormat)
             {
-                return new RestAvailabilityQueryWriterV2(((RestV2QueryWithWriterFormat)format).GetWriter());
+                return new RestAvailabilityQueryWriterV2(restV2QueryWithWriterFormat.GetWriter());
             }
 
             return null;

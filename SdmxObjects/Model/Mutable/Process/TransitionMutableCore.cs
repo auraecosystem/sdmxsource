@@ -41,7 +41,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         /// <summary>
         ///     The condition.
         /// </summary>
-        private readonly IList<ITextTypeWrapperMutableObject> _conditions;
+        private readonly List<ITextTypeWrapperMutableObject> _conditions;
 
         /// <summary>
         ///     The local id.

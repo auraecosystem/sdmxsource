@@ -64,7 +64,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Provision
 
         public override ISet<IProvisionAgreementObject> ProcessSDMX(IStaxReader reader)
         {
-            ISet<IProvisionAgreementObject> retrunSet = new HashSet<IProvisionAgreementObject>();
+            var retrunSet = new HashSet<IProvisionAgreementObject>();
 
             string containerElement = reader.ElementName;
             while (reader.MoveNextNode())
@@ -93,9 +93,9 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Provision
             return retrunSet;
         }
 
-        private IProvisionAgreementObject ProcessProvisionAgreement(IStaxReader reader)
+        private static IProvisionAgreementObject ProcessProvisionAgreement(IStaxReader reader)
         {
-            IProvisionAgreementMutableObject provisonAgreement = new ProvisionAgreementMutableCore();
+            var provisonAgreement = new ProvisionAgreementMutableCore();
             StaxMaintainableUtilV3.ProcessObject(provisonAgreement, reader);
             while (reader.IsStartElement)
             {

@@ -98,7 +98,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
         /// <param name="updateReferences">
         ///     The update references.
         /// </param>
-        private void UpdateCodeRefs(
+        private static void UpdateCodeRefs(
             IList<ICodeRefMutableObject> codeRef, 
             IDictionary<IStructureReference, IStructureReference> updateReferences)
         {

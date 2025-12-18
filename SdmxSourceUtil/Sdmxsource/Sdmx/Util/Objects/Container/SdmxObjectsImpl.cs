@@ -3440,7 +3440,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             /// <returns>
             ///     A copy of the set of requested objects
             /// </returns>
-            public static ISet<T> FilterSet(string agencyId, IEnumerable<T> walkSet)
+            public static SortedSet<T> FilterSet(string agencyId, IEnumerable<T> walkSet)
             {
                 var returnSet = new SortedSet<T>(new MaintainableSortByIdentifiers<T>());
 
@@ -3478,7 +3478,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             /// <returns>
             ///     A copy of the set of requested objects
             /// </returns>
-            public static ISet<T> FilterSet(IEnumerable<T> input, IMaintainableRefObject maintainableRefObject, SdmxStructureEnumType structureType)
+            public static SortedSet<T> FilterSet(IEnumerable<T> input, IMaintainableRefObject maintainableRefObject, SdmxStructureEnumType structureType)
             {
                 var returnSet = new SortedSet<T>(new MaintainableSortByIdentifiers<T>());
                 if (maintainableRefObject == null)
@@ -3521,7 +3521,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             /// <returns>
             ///     A copy of the set of requested objects
             /// </returns>
-            public static ISet<T> CreateReturnSet(IEnumerable<T> immutableSet)
+            public static SortedSet<T> CreateReturnSet(IEnumerable<T> immutableSet)
             {
                 var returnSet = new SortedSet<T>(new MaintainableSortByIdentifiers<T>());
                 returnSet.AddAll(immutableSet);
@@ -3551,7 +3551,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                     }
                 }
 
-                if (crossReferences.Any())
+                if (crossReferences.Count > 0)
                 {
                     foreach (var crossReference in crossReferences)
                     {

@@ -296,7 +296,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 throw new SdmxSemmanticException("Component Map missing target component");
             }
 
-            ISet<SdmxStructureType> allowedTypes = new HashSet<SdmxStructureType>();
+            var allowedTypes = new HashSet<SdmxStructureType>();
             allowedTypes.Add(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AttributeDescriptor));
             allowedTypes.Add(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConstraintContentTarget));
             allowedTypes.Add(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DatasetTarget));

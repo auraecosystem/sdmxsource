@@ -41,7 +41,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <summary>
         ///     The annotations.
         /// </summary>
-        private IList<IAnnotationMutableObject> _annotations;
+        private List<IAnnotationMutableObject> _annotations;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="AnnotableMutableCore" /> class.
@@ -118,7 +118,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// </returns>
         public virtual IAnnotationMutableObject AddAnnotation(string title, string type, string url)
         {
-            IAnnotationMutableObject mutable = new AnnotationMutableCore();
+            var mutable = new AnnotationMutableCore();
             mutable.Title = title;
             mutable.Type = type;
 
@@ -162,7 +162,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <returns></returns>
         public ISet<IAnnotationMutableObject> GetAnnotationsByType(string type)
         {
-            ISet<IAnnotationMutableObject> returnSet = new HashSet<IAnnotationMutableObject>();
+            var returnSet = new HashSet<IAnnotationMutableObject>();
             foreach (IAnnotationMutableObject currentAnnotation in _annotations)
             {
                 if (currentAnnotation.Type != null && currentAnnotation.Type.Equals(type))

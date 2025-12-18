@@ -42,12 +42,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         /// <summary>
         ///     The metadata targets.
         /// </summary>
-        private readonly IList<IMetadataTargetMutableObject> _metadataTargets;
+        private readonly List<IMetadataTargetMutableObject> _metadataTargets;
 
         /// <summary>
         ///     The report structures.
         /// </summary>
-        private readonly IList<IReportStructureMutableObject> _reportStructures;
+        private readonly List<IReportStructureMutableObject> _reportStructures;
         /// <summary>
         /// The metadata attributes
         /// </summary>

@@ -73,7 +73,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     The objects.
         /// </summary>
-        private readonly ISdmxObjects _objects;
+        private readonly SdmxObjectsImpl _objects;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="NotificationEventCore" /> class.

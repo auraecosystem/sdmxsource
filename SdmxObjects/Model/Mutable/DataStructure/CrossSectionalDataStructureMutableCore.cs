@@ -45,37 +45,37 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// <summary>
         ///     The attribute to measure map.
         /// </summary>
-        private readonly IDictionaryOfLists<string, string> _attributeToMeasureMap;
+        private readonly DictionaryOfLists<string, string> _attributeToMeasureMap;
 
         /// <summary>
         ///     The cross sectional attach data set.
         /// </summary>
-        private readonly IList<string> _crossSectionalAttachDataSet;
+        private readonly List<string> _crossSectionalAttachDataSet;
 
         /// <summary>
         ///     The cross sectional attach group.
         /// </summary>
-        private readonly IList<string> _crossSectionalAttachGroup;
+        private readonly List<string> _crossSectionalAttachGroup;
 
         /// <summary>
         ///     The cross sectional attach observation.
         /// </summary>
-        private readonly IList<string> _crossSectionalAttachObservation;
+        private readonly List<string> _crossSectionalAttachObservation;
 
         /// <summary>
         ///     The cross sectional attach section.
         /// </summary>
-        private readonly IList<string> _crossSectionalAttachSection;
+        private readonly List<string> _crossSectionalAttachSection;
 
         /// <summary>
         ///     The cross sectional measures.
         /// </summary>
-        private readonly IList<ICrossSectionalMeasureMutableObject> _crossSectionalMeasures;
+        private readonly List<ICrossSectionalMeasureMutableObject> _crossSectionalMeasures;
 
         /// <summary>
         ///     The measure codelist mapping.
         /// </summary>
-        private readonly IDictionary<string, IStructureReference> _measureCodelistMapping =
+        private readonly Dictionary<string, IStructureReference> _measureCodelistMapping =
             new Dictionary<string, IStructureReference>(StringComparer.Ordinal);
 
         /// <summary>
@@ -113,7 +113,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
 
             foreach (IAttributeObject attribute in objTarget.Attributes)
             {
-                IList<string> measureIds = new List<string>();
+                var measureIds = new List<string>();
 
                 foreach (ICrossSectionalMeasure xsMeasure in objTarget.GetAttachmentMeasures(attribute))
                 {
@@ -301,7 +301,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// <param name="components">
         ///     The components.
         /// </param>
-        private static void PopulateList(ICollection<string> toPopulateList, IEnumerable<IComponent> components)
+        private static void PopulateList(List<string> toPopulateList, IEnumerable<IComponent> components)
         {
             foreach (IComponent currentComponent in components)
             {

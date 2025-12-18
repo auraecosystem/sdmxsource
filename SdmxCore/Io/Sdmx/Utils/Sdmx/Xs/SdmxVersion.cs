@@ -32,7 +32,7 @@ namespace Io.Sdmx.Utils.Sdmx.Xs
 {
     public class SdmxVersion : ISdmxVersion
     {
-        private static readonly IDictionary<string, SdmxVersion> _cache = new Dictionary<string, SdmxVersion>();
+        private static readonly Dictionary<string, SdmxVersion> _cache = new Dictionary<string, SdmxVersion>();
         private readonly string _version;
         private readonly string _suffix;
         private readonly int _major;
@@ -167,9 +167,8 @@ namespace Io.Sdmx.Utils.Sdmx.Xs
             {
                 return true;
             }
-            if (obj is SdmxVersion)
+            if (obj is SdmxVersion that)
             {
-                SdmxVersion that = (SdmxVersion)obj;
                 return _version.Equals(that._version);
             }
             return false;

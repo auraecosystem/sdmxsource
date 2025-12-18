@@ -44,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
         public IList<ICommonTimePeriodFilter> ParseTime(string input)
         {
-            IList<ICommonTimePeriodFilter> results = new List<ICommonTimePeriodFilter>();
+            var results = new List<ICommonTimePeriodFilter>();
             MatchCollection filterMatchers = _regex.Matches(input);
             CommonTimePeriodBuilder builder = null;
             foreach (Match filterMatch in filterMatchers)

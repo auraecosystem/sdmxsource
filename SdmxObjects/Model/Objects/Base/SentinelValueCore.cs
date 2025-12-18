@@ -40,9 +40,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     {
         private readonly string _value;
 
-        private readonly IList<ITextTypeWrapper> _name = new List<ITextTypeWrapper>();
+        private readonly List<ITextTypeWrapper> _name = new List<ITextTypeWrapper>();
 
-        private readonly IList<ITextTypeWrapper> _description = new List<ITextTypeWrapper>();
+        private readonly List<ITextTypeWrapper> _description = new List<ITextTypeWrapper>();
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////BUILD FROM MUTABLE BEAN				 //////////////////////////////////////////////////

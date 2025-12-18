@@ -58,7 +58,7 @@ namespace SdmxObjectsTests
             Assert.AreEqual(annotation.Value, immutable.Value);
 
             // test also from immutable to mutable
-            IAnnotationMutableObject roundtripAnnotation = new AnnotationMutableCore(immutable);
+            var roundtripAnnotation = new AnnotationMutableCore(immutable);
             Assert.AreEqual(uri, roundtripAnnotation.Uri.ToString());
             Assert.AreEqual(1, roundtripAnnotation.Urls.Count);
             Assert.IsNull(roundtripAnnotation.Urls.Single().Locale);
@@ -67,7 +67,7 @@ namespace SdmxObjectsTests
 
             // TEST ALSO THE SUPER BEAN
 
-            IAnnotationSuperObject annotationSuperObject = new AnnotationSuperObject(immutable);
+            var annotationSuperObject = new AnnotationSuperObject(immutable);
 
             Assert.AreEqual(uri, annotationSuperObject.Url.ToString());
             Assert.AreEqual(1, annotationSuperObject.Urls.Count);
@@ -76,7 +76,7 @@ namespace SdmxObjectsTests
             Assert.AreEqual(annotation.Value, annotationSuperObject.Value);
 
             // test also from immutable to mutable
-            IAnnotationMutableSuperObject annotationMutableSuperObject = new AnnotationMutableSuperObject(annotationSuperObject);
+            var annotationMutableSuperObject = new AnnotationMutableSuperObject(annotationSuperObject);
             Assert.AreEqual(uri, annotationMutableSuperObject.Url.ToString());
             Assert.AreEqual(1, annotationMutableSuperObject.Urls.Count);
             Assert.IsNull(annotationMutableSuperObject.Urls.First().Locale);
@@ -100,7 +100,7 @@ namespace SdmxObjectsTests
             Assert.AreEqual(defaultUri, immutable.Uri);
 
             // test also from immutable to mutable
-            IAnnotationMutableObject roundtripAnnotation = new AnnotationMutableCore(immutable);
+            var roundtripAnnotation = new AnnotationMutableCore(immutable);
             Assert.AreEqual(3, roundtripAnnotation.Urls.Count);
             Assert.AreEqual(defaultUri, roundtripAnnotation.Uri);
 
@@ -126,7 +126,7 @@ namespace SdmxObjectsTests
             Assert.IsNull(immutable.Uri);
 
             // test also from immutable to mutable
-            IAnnotationMutableObject roundtripAnnotation = new AnnotationMutableCore(immutable);
+            var roundtripAnnotation = new AnnotationMutableCore(immutable);
             Assert.AreEqual(0, roundtripAnnotation.Urls.Count);
             Assert.IsNull(roundtripAnnotation.Uri);
 

@@ -44,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// <summary>
         ///     The annotation urls
         /// </summary>
-        private readonly IList<IAnnotationUrlSuperObject> _urls = new List<IAnnotationUrlSuperObject>();
+        private readonly List<IAnnotationUrlSuperObject> _urls = new List<IAnnotationUrlSuperObject>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="AnnotationSuperObject" /> class.
@@ -131,7 +131,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         { 
             get
             {
-                if (!_urls.Any() && _uri != null)
+                if (_urls.Count == 0 && _uri != null)
                 {
                     return new List<IAnnotationUrlSuperObject>() { new AnnotationUrlSuperObject(_uri, null) }.AsReadOnly();
                 }

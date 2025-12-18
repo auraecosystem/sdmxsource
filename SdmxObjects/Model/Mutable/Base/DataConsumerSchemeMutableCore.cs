@@ -80,7 +80,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <returns>The data consumer.</returns>
         public override IDataConsumerMutableObject CreateItem(string id, string name)
         {
-            IDataConsumerMutableObject consumerMutableCore = new DataConsumerMutableCore();
+            var consumerMutableCore = new DataConsumerMutableCore();
             consumerMutableCore.Id = id;
             consumerMutableCore.AddName("en", name);
             AddItem(consumerMutableCore);

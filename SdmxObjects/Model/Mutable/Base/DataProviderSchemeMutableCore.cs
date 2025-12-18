@@ -80,7 +80,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <returns>The data provider object</returns>
         public override IDataProviderMutableObject CreateItem(string id, string name)
         {
-            IDataProviderMutableObject dataProviderMutableCore = new DataProviderMutableCore();
+            var dataProviderMutableCore = new DataProviderMutableCore();
             dataProviderMutableCore.Id = id;
             dataProviderMutableCore.AddName("en", name);
             AddItem(dataProviderMutableCore);

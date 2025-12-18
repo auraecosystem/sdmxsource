@@ -53,7 +53,7 @@ namespace Org.Sdmxsource.XmlHelper
         /// <summary>
         ///     The _schema locations.
         /// </summary>
-        private static readonly IDictionary<SdmxSchemaEnumType, XmlSchemaSet> _schemaLocations =
+        private static readonly Dictionary<SdmxSchemaEnumType, XmlSchemaSet> _schemaLocations =
             new Dictionary<SdmxSchemaEnumType, XmlSchemaSet>();
 
         /// <summary>

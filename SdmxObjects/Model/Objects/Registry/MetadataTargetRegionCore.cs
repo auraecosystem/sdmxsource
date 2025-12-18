@@ -45,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     The _attributes
         /// </summary>
-        private readonly IList<IKeyValues> _attributes;
+        private readonly List<IKeyValues> _attributes;
 
         /// <summary>
         ///     The _is include
@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     The _key
         /// </summary>
-        private readonly IList<IMetadataTargetKeyValues> _key;
+        private readonly List<IMetadataTargetKeyValues> _key;
 
         /// <summary>
         ///     The _metadata target

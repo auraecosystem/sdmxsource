@@ -52,16 +52,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="tf"></param>
         public SdmxPeriodCore(DateTime startPeriod, DateTime endPeriod, TimeFormat tf)
         {
-            if (startPeriod != null)
-            {
-                // NOTE SDMXSOURCE-SDMXCORE CHANGE: passed startOfPeriod = true
-                _startPeriod = new SdmxDateCore(startPeriod, tf);
-            }
-            if (endPeriod != null)
-            {
-                // NOTE SDMXSOURCE-SDMXCORE CHANGE: passed startOfPeriod = false
-                _endPeriod = new SdmxDateCore(endPeriod, tf);
-            }
+            // NOTE SDMXSOURCE-SDMXCORE CHANGE: passed startOfPeriod = true
+            _startPeriod = new SdmxDateCore(startPeriod, tf);
+            // NOTE SDMXSOURCE-SDMXCORE CHANGE: passed startOfPeriod = false
+            _endPeriod = new SdmxDateCore(endPeriod, tf);
             Validate();
         }
 
@@ -139,7 +133,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
         public ISet<ISdmxPeriod> Split(ISdmxPeriod that)
         {
-            ISet<ISdmxPeriod> periods = new HashSet<ISdmxPeriod>();
+            var periods = new HashSet<ISdmxPeriod>();
             if (that == null)
             {
                 periods.Add(this);
@@ -385,7 +379,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 return true;
             }
-            if ((dateTo != null && IsBeforeStartPeriod(dateTo)) || (dateFrom != null && IsAfterEndPeriod(dateFrom)))
+            if (IsBeforeStartPeriod(dateTo) || (IsAfterEndPeriod(dateFrom)))
             {
                 return false;
             }
@@ -399,15 +393,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 return false;
             }
-            if (date != null)
+            if (!HasStartPeriod())
             {
-                if (!HasStartPeriod())
-                {
-                    return false;
-                }
-                return date < GetStartPeriod().Date;
+                return false;
             }
-            return _startPeriod != null;
+            return date < GetStartPeriod().Date;
         }
 
 
@@ -417,15 +407,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 return false;
             }
-            if (date != null)
+            if (!HasEndPeriod())
             {
-                if (!HasEndPeriod())
-                {
-                    return false;
-                }
-                return date > GetEndPeriod().Date;
+                return false;
             }
-            return false;
+            return date > GetEndPeriod().Date;
         }
 
 
@@ -503,9 +489,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
         public bool Equals(object obj)
         {
-            if (obj is ISdmxPeriod)
+            if (obj is ISdmxPeriod that)
             {
-                ISdmxPeriod that = (ISdmxPeriod)obj;
                 if (!ObjectUtil.Equivalent(that.GetStartPeriod(), GetStartPeriod()))
                 {
                     return false;

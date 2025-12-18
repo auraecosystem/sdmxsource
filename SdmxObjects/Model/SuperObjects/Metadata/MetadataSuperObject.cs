@@ -44,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// <summary>
         ///     The metadata set
         /// </summary>
-        private readonly IList<IMetadataSetSuperObject> _metadataSet = new List<IMetadataSetSuperObject>();
+        private readonly List<IMetadataSetSuperObject> _metadataSet = new List<IMetadataSetSuperObject>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MetadataSuperObject" /> class.

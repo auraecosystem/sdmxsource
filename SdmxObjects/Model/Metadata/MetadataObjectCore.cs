@@ -50,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// <summary>
         ///     The metadata sets.
         /// </summary>
-        private readonly IList<IMetadataSet> _metadataSets;
+        private readonly List<IMetadataSet> _metadataSets;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MetadataObjectCore" /> class.

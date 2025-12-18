@@ -52,7 +52,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SubscriptionObjects
                 throw new ArgumentNullException("buildFrom");
             }
 
-            IList<ISubscriptionObject> returnList = new List<ISubscriptionObject>();
+            var returnList = new List<ISubscriptionObject>();
 
             /* foreach */
             foreach (SubscriptionRequestType subscription in buildFrom.SubscriptionRequest)

@@ -66,14 +66,14 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Metadata
     
         public ISdmxObjects ObtainObjectsFromSDMX(IStaxReader reader)
         {
-            ISdmxObjects objects = new SdmxObjectsImpl();
+            var objects = new SdmxObjectsImpl();
             objects.AddIdentifiables(ProcessSDMX(reader));
             return objects;
         }
 
         public ISet<IMetadataFlow> ProcessSDMX(IStaxReader reader)
         {
-            ISet<IMetadataFlow> returnSet = new HashSet<IMetadataFlow>();
+            var returnSet = new HashSet<IMetadataFlow>();
 
             string containerElement = reader.ElementName;
             while (reader.MoveNextNode())
@@ -102,9 +102,9 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Metadata
             return returnSet;
         }
 
-        private IMetadataFlow ProcessMetadataflow(IStaxReader reader)
+        private static IMetadataFlow ProcessMetadataflow(IStaxReader reader)
         {
-            IMetadataFlowMutableObject metadataflow = new MetadataflowMutableCore();
+            MetadataflowMutableCore metadataflow = new MetadataflowMutableCore();
 
             StaxMaintainableUtilV3.ProcessObject(metadataflow, reader);
 

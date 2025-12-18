@@ -45,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <summary>
         ///     The _data sources.
         /// </summary>
-        private readonly IList<IDataSourceMutableObject> _dataSources;
+        private readonly List<IDataSourceMutableObject> _dataSources;
 
         /// <summary>
         ///     The _data or metadata set reference.
@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <summary>
         ///     The _structure reference.
         /// </summary>
-        private ISet<IStructureReference> _structureReference;
+        private HashSet<IStructureReference> _structureReference;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ContentConstraintAttachmentMutableCore" /> class.
@@ -164,7 +164,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {           
             if (url != null)
             {
-                IDataSourceMutableObject simpleDs = new DataSourceMutableCore();
+                var simpleDs = new DataSourceMutableCore();
                 simpleDs.DataUrl = new Uri(url);
                 simpleDs.SimpleDatasource = true; 
                 _dataSources.Add(simpleDs);

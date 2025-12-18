@@ -52,7 +52,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <summary>
         ///     The _builder.
         /// </summary>
-        private static readonly IDataStructureFromCrossBuilder _builder = new DataStructureFromCrossBuilder();
+        private static readonly DataStructureFromCrossBuilder _builder = new DataStructureFromCrossBuilder();
 
         /// <summary>
         /// The _component role builder

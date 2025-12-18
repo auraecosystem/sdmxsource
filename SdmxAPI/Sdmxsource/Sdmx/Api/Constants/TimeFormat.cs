@@ -512,7 +512,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// </returns>
         public static TimeFormat GetTimeFormatFromCodeId(string codeId)
         {
-            return GetTimeFormatsFromCodeId(codeId).First();
+            return GetTimeFormatsFromCodeId(codeId)[0];
         }
     }
 }

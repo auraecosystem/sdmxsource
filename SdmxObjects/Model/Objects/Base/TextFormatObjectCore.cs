@@ -114,7 +114,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     The _start time.
         /// </summary>
-        private readonly ISdmxDate _startTime;
+        private readonly SdmxDateCore _startTime;
 
         /// <summary>
         ///     The _start value.

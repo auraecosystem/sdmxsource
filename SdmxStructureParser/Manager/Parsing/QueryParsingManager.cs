@@ -349,9 +349,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         ///     The value of <paramref name="schemaVersion" /> is not supported.
         /// </exception>
         /// <returns>
-        ///     The <see cref="IQueryWorkspace" />.
+        ///     The <see cref="QueryWorkspace" />.
         /// </returns>
-        private IQueryWorkspace ProcessQueryMessage(XmlReader reader, SdmxSchemaEnumType schemaVersion)
+        private QueryWorkspace ProcessQueryMessage(XmlReader reader, SdmxSchemaEnumType schemaVersion)
         {
             IList<IStructureReference> structureReferences;
 

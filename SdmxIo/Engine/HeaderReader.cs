@@ -397,13 +397,13 @@ namespace Estat.Sri.SdmxParseBase.Engine
             /// <summary>
             ///     The _additional attributes.
             /// </summary>
-            private readonly IDictionary<string, string> _additionalAttributes =
+            private readonly Dictionary<string, string> _additionalAttributes =
                 new Dictionary<string, string>(StringComparer.Ordinal);
 
             /// <summary>
             ///     The _name.
             /// </summary>
-            private readonly IList<ITextTypeWrapper> _name = new List<ITextTypeWrapper>();
+            private readonly List<ITextTypeWrapper> _name = new List<ITextTypeWrapper>();
 
             /// <summary>
             ///     The _receiver.
@@ -413,7 +413,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             /// <summary>
             ///     The _source.
             /// </summary>
-            private readonly IList<ITextTypeWrapper> _source = new List<ITextTypeWrapper>();
+            private readonly List<ITextTypeWrapper> _source = new List<ITextTypeWrapper>();
 
             /// <summary>
             ///     The _structure references.
@@ -429,7 +429,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             /// <summary>
             ///     Gets the additional attributes.
             /// </summary>
-            public IDictionary<string, string> AdditionalAttribtues
+            public Dictionary<string, string> AdditionalAttribtues
             {
                 get
                 {
@@ -508,7 +508,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             /// <summary>
             ///     Gets the name.
             /// </summary>
-            public IList<ITextTypeWrapper> Name
+            public List<ITextTypeWrapper> Name
             {
                 get
                 {
@@ -524,7 +524,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             /// <summary>
             ///     Gets the receiver.
             /// </summary>
-            public IList<IParty> Receiver
+            public List<IParty> Receiver
             {
                 get
                 {
@@ -550,7 +550,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             /// <summary>
             ///     Gets the source.
             /// </summary>
-            public IList<ITextTypeWrapper> Source
+            public List<ITextTypeWrapper> Source
             {
                 get
                 {
@@ -734,7 +734,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             /// <summary>
             ///     Gets the contacts.
             /// </summary>
-            public IList<IContact> Contacts
+            public List<IContact> Contacts
             {
                 get
                 {

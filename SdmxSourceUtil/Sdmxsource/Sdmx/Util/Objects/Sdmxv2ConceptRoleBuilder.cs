@@ -67,7 +67,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         /// <summary>
         /// The _reverse map.
         /// </summary>
-        private readonly IDictionary<IStructureReference, ComponentRole> _reverseMap;
+        private readonly Dictionary<IStructureReference, ComponentRole> _reverseMap;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="Sdmxv2ConceptRoleBuilder"/> class.

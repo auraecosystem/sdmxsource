@@ -52,9 +52,9 @@ namespace Io.Fmr.Validation.Service
       
         public IReferenceMetadataContainer Parse(IReadableDataLocation rdl)
         {
-            IReferenceMetadataContainer returnContainer = new ReferenceMetadataContainer();
+            var returnContainer = new ReferenceMetadataContainer();
            
-            IStaxReader reader = new StaxReader(rdl);          
+            var reader = new StaxReader(rdl);          
             returnContainer.Header = StaxMetadataHeaderReaderEngineV3.ReaderHeader(reader);
 
             while (reader.MoveNextNode())
@@ -74,8 +74,8 @@ namespace Io.Fmr.Validation.Service
 
         public IReferenceMetadataContainer Parse(IReadableDataLocation rdl, GenericMetadataException errHandler)
         {
-            IReferenceMetadataContainer returnContainer = new ReferenceMetadataContainer();
-            IStaxReader reader = new StaxReader(rdl);
+            var returnContainer = new ReferenceMetadataContainer();
+            var reader = new StaxReader(rdl);
 
             returnContainer.Header = StaxMetadataHeaderReaderEngineV3.ReaderHeader(reader);
 
@@ -105,8 +105,8 @@ namespace Io.Fmr.Validation.Service
         /// </returns> 
         public static IList<IStructureReference> GetReferences(IReadableDataLocation rdl)
         {
-            IStaxReader reader = new StaxReader(rdl);
-            IList<IStructureReference> references = new List<IStructureReference>();
+            var reader = new StaxReader(rdl);
+            var references = new List<IStructureReference>();
             while (reader.MoveNextNode())
             {
                 if (reader.IsStartElement)
@@ -125,8 +125,8 @@ namespace Io.Fmr.Validation.Service
 
         public static IList<IStructureReference> GetTargets(IReadableDataLocation rdl)
         {
-            IStaxReader reader = new StaxReader(rdl);
-            IList<IStructureReference> targets = new List<IStructureReference>();
+            var reader = new StaxReader(rdl);
+            var targets = new List<IStructureReference>();
             while (reader.MoveNextNode())
             {
                 if (reader.IsStartElement)
@@ -145,9 +145,9 @@ namespace Io.Fmr.Validation.Service
 
         public static IList<ITextTypeWrapperMutableObject> GetNames(IReadableDataLocation rdl)
         {
-            IList<ITextTypeWrapperMutableObject> names = new List<ITextTypeWrapperMutableObject>();
+            var names = new List<ITextTypeWrapperMutableObject>();
 
-            IStaxReader reader = new StaxReader(rdl);
+            var reader = new StaxReader(rdl);
             while (reader.MoveNextNode())
             {
                 if (reader.IsStartElement)
@@ -176,14 +176,14 @@ namespace Io.Fmr.Validation.Service
             return names;
         }
 
-        private void ParseMetadataSets(IStaxReader reader, IReferenceMetadataContainer returnContainer, IList<ITextTypeWrapperMutableObject> names)
+        private static void ParseMetadataSets(IStaxReader reader, IReferenceMetadataContainer returnContainer, IList<ITextTypeWrapperMutableObject> names)
         {
             ParseMetadataSets(reader, returnContainer, names, new GenericMetadataException());
         }
 
-        private void ParseMetadataSets(IStaxReader reader, IReferenceMetadataContainer returnContainer, IList<ITextTypeWrapperMutableObject> names, GenericMetadataException errHandler)
+        private static void ParseMetadataSets(IStaxReader reader, IReferenceMetadataContainer returnContainer, IList<ITextTypeWrapperMutableObject> names, GenericMetadataException errHandler)
         {
-            IReportedMetadataSetMutableObject mds = new ReportedMetadataSetMutableCore();
+            var mds = new ReportedMetadataSetMutableCore();
 
             try
             {
@@ -250,7 +250,7 @@ namespace Io.Fmr.Validation.Service
             }
         }
 
-        private void TrySetFrom(IStaxReader reader, string xmlAttribute, Action<string> setValue)
+        private static void TrySetFrom(IStaxReader reader, string xmlAttribute, Action<string> setValue)
         {
             string value = reader.GetAttributeValue(xmlAttribute);
             if (ObjectUtil.ValidString(value))
@@ -259,7 +259,7 @@ namespace Io.Fmr.Validation.Service
             }
         }
 
-        private void ParseTarget(IStaxReader jReader, IReportedMetadataSetMutableObject mds)
+        private static void ParseTarget(IStaxReader jReader, ReportedMetadataSetMutableCore mds)
         {
             string urn = jReader.GetElementText();
             mds.AddTarget(StructureReferenceImpl.BuildAndVerify(urn));
@@ -267,9 +267,9 @@ namespace Io.Fmr.Validation.Service
 
         public static IList<IReportedMetadataAttributeMutableObject> GetAttributes(IReadableDataLocation rdl)
         {
-            IStaxReader reader = new StaxReader(rdl);
+            var reader = new StaxReader(rdl);
 
-            IList<IReportedMetadataAttributeMutableObject> attributes = new List<IReportedMetadataAttributeMutableObject>();
+            var attributes = new List<IReportedMetadataAttributeMutableObject>();
             while (reader.MoveNextNode())
             {
                 if (reader.IsStartElement)
@@ -306,7 +306,7 @@ namespace Io.Fmr.Validation.Service
                     switch (elementName)
                     {
                         case "Attribute":
-                            IReportedMetadataAttributeMutableObject current = new ReportedMetadataAttributeMutableCore();
+                            var current = new ReportedMetadataAttributeMutableCore();
                             current.Id = reader.GetAttributeValue("id");
                             if (stack.Count > 0)
                             {

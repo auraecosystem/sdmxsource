@@ -105,7 +105,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// <inheritdoc/>
         public void WriteStructure(IMaintainableObject obj, string appVersion, string appId)
         {
-            ISdmxObjects beans = new SdmxObjectsImpl();
+            var beans = new SdmxObjectsImpl();
             beans.AddIdentifiable(obj);
             WriteStructures(beans, appVersion, appId);
         }
@@ -133,7 +133,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             }
         }
 
-        private XmlWriter CreateXMLStreamWriter(Stream writerOut)
+        private static XmlWriter CreateXMLStreamWriter(Stream writerOut)
         {
             var xmlWriterSeetings = new XmlWriterSettings
             {

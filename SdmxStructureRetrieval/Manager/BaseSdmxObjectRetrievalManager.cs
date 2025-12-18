@@ -823,7 +823,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             }
 
             SdmxStructureType type = SdmxStructureType.ParseClass(typeof(T));
-            IStructureReference structureReference = new StructureReferenceImpl(maintainableReference, type);
+            var structureReference = new StructureReferenceImpl(maintainableReference, type);
             switch (structureReference.TargetReference.EnumType)
             {
                 case SdmxStructureEnumType.AgencyScheme:
@@ -918,7 +918,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             //}
 
             SdmxStructureType type = SdmxStructureType.ParseClass(typeof(T));
-            IStructureReference structureReference = new StructureReferenceImpl(maintainableReference, type);
+            var structureReference = new StructureReferenceImpl(maintainableReference, type);
             switch (structureReference.TargetReference.EnumType)
             {
                 case SdmxStructureEnumType.AgencyScheme:
@@ -1019,7 +1019,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
 
             var queryResultMaintainables = GetQueryResultMaintainables(type, xref, isLatest, false);
 
-            ISet<IMaintainableObject> resolvedStubs = new HashSet<IMaintainableObject>();
+            var resolvedStubs = new HashSet<IMaintainableObject>();
             if (ExternalReferenceRetrievalManager != null && !isAllStubs)
             {
                 foreach (IMaintainableObject currentMaint in queryResultMaintainables)
@@ -1045,7 +1045,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                 header = HeaderRetrievalManager.Header;
             }
 
-            ISdmxObjects referencedBeans = new SdmxObjectsImpl(header);
+            var referencedBeans = new SdmxObjectsImpl(header);
             ISdmxObjects referenceMerge = new SdmxObjectsImpl();
 
             switch (restquery.StructureQueryMetadata.StructureReferenceDetail.EnumType)
@@ -1094,7 +1094,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                     throw new SdmxNotImplementedException("Cannot return stubs since no ServiceRetrievalManager has been supplied!");
                 }
 
-                ISet<IMaintainableObject> stubSet = new HashSet<IMaintainableObject>();
+                var stubSet = new HashSet<IMaintainableObject>();
 
                 foreach (IMaintainableObject currentMaint in referencedBeans.GetAllMaintainables(null))
                 {
@@ -1309,7 +1309,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                     structureReference.MaintainableReference, 
                     false, 
                     false);
-            ISdmxObjects beans = new SdmxObjectsImpl();
+            var beans = new SdmxObjectsImpl();
             beans.AddIdentifiables(maintainables);
 
             switch (resolveCrossReferences)
@@ -1387,7 +1387,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <exception cref="SdmxNotImplementedException">Unsupported artefacts.</exception>
         protected virtual ISet<IMaintainableObject> GetAllMaintainables(IMaintainableRefObject maintainableRef, bool returnLatest, bool returnStubs)
         {
-            ISet<IMaintainableObject> q = new HashSet<IMaintainableObject>();
+            var q = new HashSet<IMaintainableObject>();
             foreach (SdmxStructureType currentMaintainable in SdmxStructureType.MaintainableStructureTypes)
             {
                 if (currentMaintainable != SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Registration) && currentMaintainable != SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Subscription))
@@ -1538,7 +1538,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             }
             else if (type.EnumType == SdmxStructureEnumType.OrganisationScheme)
             {
-                ISdmxObjects beans = new SdmxObjectsImpl();
+                var beans = new SdmxObjectsImpl();
                 beans.AddIdentifiables(GetMaintainableObjects<IAgencyScheme>(maintainableRef, retrieveStubs, isLatest));
                 beans.AddIdentifiables(GetMaintainableObjects<IDataProviderScheme>(maintainableRef, retrieveStubs, isLatest));
                 beans.AddIdentifiables(GetMaintainableObjects<IOrganisationUnitSchemeObject>(maintainableRef, retrieveStubs, isLatest));
@@ -1564,7 +1564,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         {
             if (returnStub && _serviceRetrievalManager != null)
             {
-                ISet<T> stubSet = new HashSet<T>();
+                var stubSet = new HashSet<T>();
                 foreach (T returnItm in returnSet)
                 {
                     if (returnItm.IsExternalReference.IsTrue)
@@ -1594,7 +1594,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         {
             if (returnStub && _serviceRetrievalManager != null)
             {
-                ISet<T> stubSet = new HashSet<T>();
+                var stubSet = new HashSet<T>();
                 foreach (T returnItm in returnSet)
                 {
                     if (returnItm.IsExternalReference.IsTrue)
@@ -1651,7 +1651,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             while (resolveStack.Count > 0)
             {
                 var currentPossibleParent = new HashSet<IMaintainableObject> { resolveStack.Pop() };
-                ISdmxObjects resolvedObjects = new SdmxObjectsImpl();
+                var resolvedObjects = new SdmxObjectsImpl();
                 ResolveChildren(currentPossibleParent, resolvedObjects, returnStub);
                 foreach (var maintainableObject in resolvedObjects.GetAllMaintainables())
                 {
@@ -1674,7 +1674,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <param name="referencedBeans">The referenced objects.</param>
         /// <param name="returnStub">If true then a stub object will be returned</param>
         /// <exception cref="SdmxNotImplementedException">Resolve parents not supported</exception>
-        private void ResolveParents<T>(IEnumerable<T> resolveFor, ISdmxObjects referencedBeans, bool returnStub) where T : IMaintainableObject
+        private void ResolveParents<T>(IEnumerable<T> resolveFor, SdmxObjectsImpl referencedBeans, bool returnStub) where T : IMaintainableObject
         {
             _log.Debug("Resolving Parents Structures");
             foreach (T currentMaintainable in resolveFor)
@@ -1700,10 +1700,10 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <param name="resolveAgencies">
         ///     If true the agencies will be included
         /// </param>
-        private void ResolveReferences(ISdmxObjects beans0, bool resolveAgencies)
+        private void ResolveReferences(SdmxObjectsImpl beans0, bool resolveAgencies)
         {
             _log.Debug("resolve references for beans create new cross reference resolver engine");
-            ICrossReferenceResolverEngine resolver = new CrossReferenceResolverEngineCore();
+            var resolver = new CrossReferenceResolverEngineCore();
             IDictionary<IIdentifiableObject, ISet<IIdentifiableObject>> crossReferenceMap = resolver.ResolveReferences(beans0, resolveAgencies, 0, this);
 
             foreach (var keyValuePair in crossReferenceMap)
@@ -1727,7 +1727,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <param name="referencedBeans">The referenced objects.</param>
         /// <param name="specificType">The specific type.</param>
         /// <param name="returnStub">If true then a stub object will be returned</param>
-        private void ResolveSpecific<T>(ISet<T> resolveFor, ISdmxObjects referencedBeans, SdmxStructureType specificType, bool returnStub) where T : IMaintainableObject
+        private void ResolveSpecific<T>(ISet<T> resolveFor, SdmxObjectsImpl referencedBeans, SdmxStructureType specificType, bool returnStub) where T : IMaintainableObject
         {
             _log.Debug("Resolving Child Structures");
             foreach (T currentMaintainable in resolveFor)

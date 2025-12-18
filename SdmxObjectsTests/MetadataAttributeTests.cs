@@ -88,7 +88,7 @@ namespace SdmxObjectsTests
             Assert.AreEqual(attr.DimensionReferences[0], immutableAttribute.DimensionReferences[0]);
         }
 
-        private IDataStructureMutableObject CreateDataStructure(IMetadataAttributeUsageMutableObject metadataAttribute)
+        private static IDataStructureMutableObject CreateDataStructure(IMetadataAttributeUsageMutableObject metadataAttribute)
         {
             IDataStructureMutableObject dsd = SampleObjectsBuilder.BuildDataStructureMutableObject();
             dsd.MetadataStructure = new StructureReferenceImpl("EXAMPLE", "TEST_MSD", "1.0.0", SdmxStructureEnumType.Msd);

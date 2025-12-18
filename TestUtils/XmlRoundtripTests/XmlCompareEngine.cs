@@ -66,7 +66,7 @@ namespace Sdmx.TestUtils.XmlRoundtripTests
         /// <summary>
         /// Each evaluator is a rule on how to evaluate certain differemces.
         /// </summary>
-        private readonly IList<DifferenceEvaluator> _evaluators
+        private readonly List<DifferenceEvaluator> _evaluators
             = new List<DifferenceEvaluator>();
 
         /// <summary>
@@ -206,7 +206,7 @@ namespace Sdmx.TestUtils.XmlRoundtripTests
         /// <param name="xsdSchemas">The xsd schema(s) the xml files are built on.</param>
         private void PrepareSchemaValidator(ICollection<Stream> xsdSchemas)
         {
-            if (xsdSchemas == null || !xsdSchemas.Any())
+            if (xsdSchemas == null || xsdSchemas.Count == 0)
             {
                 throw new ArgumentException($"{nameof(xsdSchemas)} doesn't contain any schemas.");
             }

@@ -62,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// <summary>
         ///     The _XML reader builder
         /// </summary>
-        private readonly IXmlReaderBuilder _xmlReaderBuilder;
+        private readonly XmlReaderBuilder _xmlReaderBuilder;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="DataInformationManager" /> class.
@@ -216,7 +216,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
             throw new SdmxSyntaxException("Unexpected root node '" + rootNode + "'");
         }
 
-        private IDataFormat ProcessV30(MessageEnumType messageEnumType)
+        private static SdmxDataFormatCore ProcessV30(MessageEnumType messageEnumType)
         {
             switch (messageEnumType)
             {
@@ -282,8 +282,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// Processes the V21.
         /// </summary>
         /// <param name="messageEnumType">Type of the message.</param>
-        /// <returns>The <see cref="IDataFormat"/>.</returns>
-        private static IDataFormat ProcessV21(MessageEnumType messageEnumType)
+        /// <returns>The <see cref="SdmxDataFormatCore"/>.</returns>
+        private static SdmxDataFormatCore ProcessV21(MessageEnumType messageEnumType)
         {
             switch (messageEnumType)
             {
@@ -385,9 +385,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// </summary>
         /// <param name="sourceData">The source data.</param>
         /// <param name="messageEnumType">Type of the message</param>
-        /// <returns>The <see cref="IDataFormat"/>.</returns>
+        /// <returns>The <see cref="SdmxDataFormatCore"/>.</returns>
         /// <exception cref="SdmxSyntaxException">Unknown Message Group Format</exception>
-        private IDataFormat ProcessV10(IReadableDataLocation sourceData, MessageEnumType messageEnumType)
+        private SdmxDataFormatCore ProcessV10(IReadableDataLocation sourceData, MessageEnumType messageEnumType)
         {
             switch (messageEnumType)
             {
@@ -422,9 +422,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// </summary>
         /// <param name="sourceData">The source data.</param>
         /// <param name="messageEnumType">Type of the message.</param>
-        /// <returns>The <see cref="IDataFormat"/>.</returns>
+        /// <returns>The <see cref="SdmxDataFormatCore"/>.</returns>
         /// <exception cref="SdmxSyntaxException">Unknown Message Group Format</exception>
-        private IDataFormat ProcessV20(IReadableDataLocation sourceData, MessageEnumType messageEnumType)
+        private SdmxDataFormatCore ProcessV20(IReadableDataLocation sourceData, MessageEnumType messageEnumType)
         {
             switch (messageEnumType)
             {

@@ -61,12 +61,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     The concept roles.
         /// </summary>
-        private readonly IList<ICrossReference> _conceptRoles = new List<ICrossReference>();
+        private readonly List<ICrossReference> _conceptRoles = new List<ICrossReference>();
 
         /// <summary>
         ///     The dimension reference.
         /// </summary>
-        private readonly IList<string> _dimensionReferences = new List<string>();
+        private readonly List<string> _dimensionReferences = new List<string>();
 
         /// <summary>
         ///     The attachment level.
@@ -183,7 +183,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
                     if (ObjectUtil.ValidCollection(attRelationShip.AttachmentGroup))
                     {
-                        _attachmentGroup = RefUtil.CreateLocalIdReference(attRelationShip.AttachmentGroup.First());
+                        _attachmentGroup = RefUtil.CreateLocalIdReference(attRelationShip.AttachmentGroup[0]);
                         _attachmentLevel = AttributeAttachmentLevel.Group;
                     }
                 }
@@ -622,7 +622,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             return false;
         }
 
-        private IList<string> GetAllMeasures(IAttributeObject attribute)
+        private static string[] GetAllMeasures(AttributeObjectCore attribute)
         {
 
             var parent = (IDataStructureObject)attribute.MaintainableParent;
@@ -640,7 +640,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </returns>
         protected internal override IList<string> GetParentIds(bool includeDifferentTypes)
         {
-            IList<string> returnList = new List<string>();
+            var returnList = new List<string>();
             returnList.Add(Id);
             return returnList;
         }
@@ -661,7 +661,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
             if (_attachmentLevel == AttributeAttachmentLevel.Observation)
             {
-                if (!ObjectUtil.ValidCollection(_dimensionReferences))
+                if (!ObjectUtil.ValidCollection<string>(_dimensionReferences))
                 {
                     // Ensure that the primary measure reference is set if the dimension references are empty
                     _primaryMeasureReference = PrimaryMeasure.FixedId;
@@ -713,7 +713,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
             if (_attachmentLevel == AttributeAttachmentLevel.DimensionGroup)
             {
-                if (!ObjectUtil.ValidCollection(_dimensionReferences))
+                if (!ObjectUtil.ValidCollection<string>(_dimensionReferences))
                 {
                     throw new SdmxSemmanticException(
                         "Attribute specifies attachment level of 'Dimensions Group' but does not specify any dimensions");

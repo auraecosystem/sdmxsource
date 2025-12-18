@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <summary>
         ///     The attributes on dataset node
         /// </summary>
-        private IDictionary<string, string> _attributesOnDatasetNode = new Dictionary<string, string>(StringComparer.Ordinal);
+        private Dictionary<string, string> _attributesOnDatasetNode = new Dictionary<string, string>(StringComparer.Ordinal);
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="GenericDataReaderEngine" /> class.
@@ -532,11 +532,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         ///     The end element.
         /// </param>
         /// <returns>
-        ///     The <see cref="IList{IKeyValue}" />.
+        ///     The <see cref="List{IKeyValue}" />.
         /// </returns>
-        private IList<IKeyValue> GetKeyValues(ElementNameTable endElement)
+        private List<IKeyValue> GetKeyValues(ElementNameTable endElement)
         {
-            IList<IKeyValue> returnList = new List<IKeyValue>();
+            var returnList = new List<IKeyValue>();
             var reader = Parser;
             while (reader.Read())
             {

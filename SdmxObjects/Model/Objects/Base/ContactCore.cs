@@ -48,17 +48,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     The departments
         /// </summary>
-        private readonly IList<ITextTypeWrapper> _departments = new List<ITextTypeWrapper>();
+        private readonly List<ITextTypeWrapper> _departments = new List<ITextTypeWrapper>();
 
         /// <summary>
         ///     The email
         /// </summary>
-        private readonly IList<string> _email = new List<string>();
+        private readonly List<string> _email = new List<string>();
 
         /// <summary>
         ///     The fax
         /// </summary>
-        private readonly IList<string> _fax = new List<string>();
+        private readonly List<string> _fax = new List<string>();
 
         /// <summary>
         ///     The identifier
@@ -68,27 +68,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     The name
         /// </summary>
-        private readonly IList<ITextTypeWrapper> _name = new List<ITextTypeWrapper>();
+        private readonly List<ITextTypeWrapper> _name = new List<ITextTypeWrapper>();
 
         /// <summary>
         ///     The role
         /// </summary>
-        private readonly IList<ITextTypeWrapper> _role = new List<ITextTypeWrapper>();
+        private readonly List<ITextTypeWrapper> _role = new List<ITextTypeWrapper>();
 
         /// <summary>
         ///     The telephone
         /// </summary>
-        private readonly IList<string> _telephone = new List<string>();
+        private readonly List<string> _telephone = new List<string>();
 
         /// <summary>
         ///     The URI
         /// </summary>
-        private readonly IList<string> _uri = new List<string>();
+        private readonly List<string> _uri = new List<string>();
 
         /// <summary>
         ///     The X400
         /// </summary>
-        private readonly IList<string> _x400 = new List<string>();
+        private readonly List<string> _x400 = new List<string>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ContactCore" /> class.
@@ -642,7 +642,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </summary>
         /// <param name="copyTo">The copy to.</param>
         /// <param name="mutable">The mutable.</param>
-        private void CopyTextTypes(IList<ITextTypeWrapper> copyTo, IList<ITextTypeWrapperMutableObject> mutable)
+        private void CopyTextTypes(List<ITextTypeWrapper> copyTo, IList<ITextTypeWrapperMutableObject> mutable)
         {
             if (mutable != null)
             {

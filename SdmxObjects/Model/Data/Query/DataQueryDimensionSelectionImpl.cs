@@ -47,7 +47,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// <summary>
         ///     The _values.
         /// </summary>
-        private readonly ISet<string> _values;
+        private readonly HashSet<string> _values;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="DataQueryDimensionSelectionImpl" /> class.

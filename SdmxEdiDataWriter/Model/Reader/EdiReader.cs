@@ -69,7 +69,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         /// <summary>
         ///     The TMP store.
         /// </summary>
-        private IList<string> _tmpStore;
+        private List<string> _tmpStore;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="EdiReader" /> class.

@@ -126,7 +126,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         /// </returns>
         public override IGeoGridCodeMutableObject CreateItem(string id, string name)
         {
-            IGeoGridCodeMutableObject code = new GeoGridCodeMutableCore();
+            var code = new GeoGridCodeMutableCore();
             code.Id = id;
             code.AddName("en", name);
             AddItem(code);

@@ -46,7 +46,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// <summary>
         ///     The subscription beans builder.
         /// </summary>
-        private readonly ISubscriptionObjectsBuilder _subscriptionObjectsBuilder = new SubscriptionObjectsBuilder();
+        private readonly SubscriptionObjectsBuilder _subscriptionObjectsBuilder = new SubscriptionObjectsBuilder();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="SubscriptionParsingManager" /> class.

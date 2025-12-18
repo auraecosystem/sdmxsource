@@ -97,7 +97,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
                 throw new ArgumentNullException("dataStructureObject");
             }
 
-            IList<string> keyConcepts = new List<string>();
+            var keyConcepts = new List<string>();
             foreach (IAttributeObject currentBean in dataStructureObject.GroupAttributes)
             {
                 keyConcepts.Add(currentBean.Id);
@@ -123,7 +123,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
                 throw new ArgumentNullException("dataStructureObject");
             }
 
-            IDictionary<string, IList<string>> returnMap = new Dictionary<string, IList<string>>();
+            var returnMap = new Dictionary<string, IList<string>>();
             if (dataStructureObject.Groups != null)
             {
                 foreach (IGroup currentBean in dataStructureObject.Groups)
@@ -175,7 +175,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
                 throw new ArgumentNullException("dataStructureObject");
             }
 
-            IList<string> obsConcepts = new List<string>();
+            var obsConcepts = new List<string>();
             obsConcepts.Add(GetMeasureConcept(dataStructureObject));
             if (dataStructureObject.Attributes != null)
             {
@@ -217,7 +217,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
                 throw new ArgumentNullException("dataStructureObject");
             }
 
-            IList<string> attributeConcepts = new List<string>();
+            var attributeConcepts = new List<string>();
             if (dataStructureObject.DimensionGroupAttributes != null)
             {
                 foreach (IAttributeObject currentAttribute in dataStructureObject.DimensionGroupAttributes)
@@ -254,7 +254,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
                 throw new ArgumentNullException("dataStructureObject");
             }
 
-            IList<string> keyConcepts = new List<string>();
+            var keyConcepts = new List<string>();
 
             foreach (IAttributeObject currentBean in dataStructureObject.DimensionGroupAttributes)
             {
@@ -281,7 +281,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
                 throw new ArgumentNullException("dataStructureObject");
             }
 
-            IList<string> keyConcepts = new List<string>();
+            var keyConcepts = new List<string>();
             foreach (IDimension currentDimension in
                 dataStructureObject.GetDimensions(
                     SdmxStructureEnumType.Dimension, 

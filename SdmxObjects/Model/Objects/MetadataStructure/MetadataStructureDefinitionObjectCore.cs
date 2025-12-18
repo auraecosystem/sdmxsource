@@ -58,17 +58,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <summary>
         ///     The metadata target.
         /// </summary>
-        private readonly IList<IMetadataTarget> _metadataTarget;
+        private readonly List<IMetadataTarget> _metadataTarget;
 
         /// <summary>
         ///     The report structures.
         /// </summary>
-        private readonly IList<IReportStructure> _reportStructures;
+        private readonly List<IReportStructure> _reportStructures;
 
         /// <summary>
         /// The metadata attributes.
         /// </summary>
-        private readonly IList<IMetadataAttributeObject> _metadataAttributes;
+        private readonly List<IMetadataAttributeObject> _metadataAttributes;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MetadataStructureDefinitionObjectCore" /> class.
@@ -474,7 +474,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// </summary>
         /// <param name="result">The result list.</param>
         /// <param name="metadataAttributeObject">The metadataAttributeObject.</param>
-        private void AddMetadataAttribute(ICollection<IMetadataAttributeObject> result, IMetadataAttributeObject metadataAttributeObject)
+        private static void AddMetadataAttribute(ICollection<IMetadataAttributeObject> result, IMetadataAttributeObject metadataAttributeObject)
         {
             if (!metadataAttributeObject.Presentational.IsTrue)
             {
@@ -513,7 +513,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                 //}
             }
 
-            ISet<string> metadataTargetIds = new HashSet<string>();
+            var metadataTargetIds = new HashSet<string>();
 
             foreach (IMetadataTarget currentTarget in _metadataTarget)
             {

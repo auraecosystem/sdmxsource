@@ -65,7 +65,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             jsonGenerator.WriteEndObject();
         }
 
-        private void WriteDate(JsonGenerator jsonGenerator, string fieldName, ISdmxDate aDate)
+        private static void WriteDate(JsonGenerator jsonGenerator, string fieldName, ISdmxDate aDate)
         {
             if (aDate == null)
             {

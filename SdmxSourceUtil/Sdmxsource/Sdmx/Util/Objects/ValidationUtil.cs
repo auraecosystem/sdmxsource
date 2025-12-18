@@ -120,7 +120,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
                 regex = new Regex(validPatternStr, RegexOptions.Compiled);
             }
 
-            ISet<string> languages = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var languages = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             if (textTypes != null)
             {
                 foreach (ITextTypeWrapper currentTextType in textTypes)

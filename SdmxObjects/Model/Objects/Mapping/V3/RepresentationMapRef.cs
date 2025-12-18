@@ -39,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
     public class RepresentationMapRef : SdmxObjectCore, IRepresentationMapRefObject
     {
         private static readonly long serialVersionUID = 1L;
-        private ICrossReference enumerationRef;
+        private CrossReferenceImpl enumerationRef;
         private TextType tt;
 
         public RepresentationMapRef(IRepresentationMapRefMutableObject ImutableObject, ISdmxObject parent)
@@ -90,9 +90,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
             {
                 return false;
             }
-            if (sdmxObject is IRepresentationMapRefObject)
+            if (sdmxObject is IRepresentationMapRefObject that)
             {
-                IRepresentationMapRefObject that = (IRepresentationMapRefObject)sdmxObject;
                 bool returnVal = true;
                 if (!base.Equivalent(enumerationRef, that.EnumerationRef, "Reference", diff))
                 {

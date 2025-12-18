@@ -244,7 +244,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parentBean">The parent bean.</param>
         /// <param name="parentChildMap">The parent child map.</param>
         /// <exception cref="SdmxSemmanticException">The parent recursive loop exception</exception>
-        private void RecurseParentMap(
+        private static void RecurseParentMap(
             ISet<IOrganisationUnit> children, 
             IOrganisationUnit parentBean, 
             IDictionary<IOrganisationUnit, ISet<IOrganisationUnit>> parentChildMap)
@@ -274,7 +274,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         private void Validate()
         {
             // CHECK FOR DUPLICATION OF URN & ILLEGAL PARENTING
-            IDictionary<IOrganisationUnit, ISet<IOrganisationUnit>> parentChildMap =
+            var parentChildMap =
                 new Dictionary<IOrganisationUnit, ISet<IOrganisationUnit>>();
 
             /* foreach */

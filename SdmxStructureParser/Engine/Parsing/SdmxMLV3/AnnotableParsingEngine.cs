@@ -41,7 +41,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
             consumerMap.Put("Annotations", (l, r) => { });
             consumerMap.Put("Annotation", (l, r) =>
             {
-                IAnnotationMutableObject current = new AnnotationMutableCore();
+                var current = new AnnotationMutableCore();
                 l.AddAnnotation(current);
                 current.Id = r.GetAttribute("id");
                 ParseNext(r, current, ParseAnnotation);

@@ -43,7 +43,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// <summary>
         ///     The concept roles.
         /// </summary>
-        private readonly IList<IStructureReference> _conceptRoles;
+        private readonly List<IStructureReference> _conceptRoles;
 
         /// <summary>
         ///     The dimension reference.

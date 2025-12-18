@@ -74,7 +74,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
             /// <summary>
             ///     The EDI reader.
             /// </summary>
-            private readonly IEdiReader _ediReader;
+            private readonly EdiReader _ediReader;
 
             /// <summary>
             ///     The _two letter ISO language name.
@@ -316,7 +316,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
             ///     or
             ///     or
             /// </exception>
-            private IParty ProcessMessageSender()
+            private PartyCore ProcessMessageSender()
             {
                 // Seventh Line is the sending agency
                 ReadNextLine();
@@ -324,7 +324,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                 string sendingAgency = _currentLine;
 
                 //// this.ReadNextLine();
-                IList<ITextTypeWrapper> partyNames = new List<ITextTypeWrapper>();
+                var partyNames = new List<ITextTypeWrapper>();
 
                 // Note possible bug in SdmxSource.Java. IDE+10 is conditional. But SdmxSource.Java treats it as mandatory.
                 // This is fixed here.
@@ -341,15 +341,15 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                 int contactInfoCount = 0;
                 int communicationChannellInfoCount = 0;
 
-                IList<IContact> contacts = new List<IContact>();
+                List<IContact> contacts = new List<IContact>();
 
-                IList<ITextTypeWrapper> contactName = null;
-                IList<ITextTypeWrapper> contactRole = null;
-                IList<string> email = null;
-                IList<string> fax = null;
-                IList<string> telephone = null;
-                IList<string> uri = null;
-                IList<string> x400 = null;
+                List<ITextTypeWrapper> contactName = null;
+                List<ITextTypeWrapper> contactRole = null;
+                List<string> email = null;
+                List<string> fax = null;
+                List<string> telephone = null;
+                List<string> uri = null;
+                List<string> x400 = null;
 
                 while (_ediReader.MoveNext())
                 {
@@ -693,7 +693,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                 }
 
                 bool inRecursive = false;
-                IList<IKeyValue> datasetAttributes = new List<IKeyValue>();
+                var datasetAttributes = new List<IKeyValue>();
                 while (_currentLine != null)
                 {
                     try

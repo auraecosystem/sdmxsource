@@ -62,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// <summary>
         ///     The reported attributes
         /// </summary>
-        private readonly IList<IReportedAttributeSuperObject> _reportedAttributes =
+        private readonly List<IReportedAttributeSuperObject> _reportedAttributes =
             new List<IReportedAttributeSuperObject>();
 
         /// <summary>
@@ -270,7 +270,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// <param name="attributeBeans">The m attribute beans.</param>
         /// <returns>The attribute object</returns>
         /// <exception cref="SdmxReferenceException">SDMX Reference exception</exception>
-        private IMetadataAttributeObject GetMetadataAttributeForReportedAttribute(
+        private static IMetadataAttributeObject GetMetadataAttributeForReportedAttribute(
             IReportedAttributeObject reportedAttribute, 
             IList<IMetadataAttributeObject> attributeBeans)
         {
@@ -284,7 +284,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
 
             IMaintainableObject maint = reportedAttribute.GetParent<IMaintainableObject>(false);
 
-            IList<string> ids = new List<string>();
+            var ids = new List<string>();
             ids.Add(reportedAttribute.Id);
             IStructureReference sref = new StructureReferenceImpl(
                 maint, 

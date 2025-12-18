@@ -61,7 +61,7 @@ namespace SdmxCoreTests.TestInstances
             IAgencyScheme acySch = TestAgencySchemeUtil.GenerateAgencyScheme(parentAgency, "HR", "IT", "STATISTICS", "MANAGEMENT");
             IAgencySchemeMutableObject mutable = acySch.MutableInstance;
 
-            IContactMutableObject contact = new ContactMutableObjectCore();
+            var contact = new ContactMutableObjectCore();
             contact.AddEmail("hr@gmail.com");
             contact.AddName(TextTypeWrapperMutableCore.GetInstance("en", "Alexie Plexie"));
             contact.AddDepartment(TextTypeWrapperMutableCore.GetInstance("en", "HR"));

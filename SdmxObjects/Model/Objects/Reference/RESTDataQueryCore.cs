@@ -84,7 +84,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <summary>
         ///     The end period
         /// </summary>
-        private ISdmxDate _endPeriod;
+        private SdmxDateCore _endPeriod;
 
         /// <summary>
         ///     The first n observation
@@ -94,7 +94,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <summary>
         ///     The flow ref
         /// </summary>
-        private IStructureReference _flowRef;
+        private StructureReferenceImpl _flowRef;
 
         /// <summary>
         ///     The last n observation
@@ -104,7 +104,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <summary>
         ///     The provider ref
         /// </summary>
-        private IStructureReference _providerRef;
+        private StructureReferenceImpl _providerRef;
 
         /// <summary>
         ///     The query detail
@@ -114,12 +114,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <summary>
         ///     The start period
         /// </summary>
-        private ISdmxDate _startPeriod;
+        private SdmxDateCore _startPeriod;
 
         /// <summary>
         ///     The updated after
         /// </summary>
-        private ISdmxDate _updatedAfter;
+        private SdmxDateCore _updatedAfter;
 
         private bool _includeHistory;
 
@@ -552,7 +552,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         ///     Unexpected number of reference arguments (, separated) for reference:
         ///     expecting a maximum of three arguments (Agency Id, Id, and Version)
         /// </exception>
-        private IStructureReference ParseFlowRef(string str)
+        private StructureReferenceImpl ParseFlowRef(string str)
         {
             string[] split = str.Split(',');
             if (split.Length > 3)
@@ -613,7 +613,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         ///     Unexpected number of data provider reference arguments (, separated) for reference:
         ///     expecting a maximum of two arguments (Agency Id, Id)
         /// </exception>
-        private static IStructureReference ParseProviderRef(string str)
+        private static StructureReferenceImpl ParseProviderRef(string str)
         {
             string[] split = str.Split(',');
             if (split.Length > 2)
@@ -857,7 +857,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
                 foreach (string currentKey in split)
                 {
-                    ISet<string> selectionsList = new HashSet<string>();
+                    var selectionsList = new HashSet<string>();
                     _queryList.Add(selectionsList);
 
                     // NOTE in .NET Split does not accept regex like in Java.

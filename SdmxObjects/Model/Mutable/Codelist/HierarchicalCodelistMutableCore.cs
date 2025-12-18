@@ -45,12 +45,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         /// <summary>
         ///     The codelist ref.
         /// </summary>
-        private readonly IList<ICodelistRefMutableObject> _codelistRef;
+        private readonly List<ICodelistRefMutableObject> _codelistRef;
 
         /// <summary>
         ///     The hierarchies.
         /// </summary>
-        private readonly IList<IHierarchyMutableObject> _hierarchies;
+        private readonly List<IHierarchyMutableObject> _hierarchies;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="HierarchicalCodelistMutableCore" /> class.

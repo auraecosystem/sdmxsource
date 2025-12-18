@@ -104,7 +104,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <summary>
         ///     The concept automatic component unique identifier
         /// </summary>
-        private readonly IDictionary<string, string> _conceptToComponentId =
+        private readonly Dictionary<string, string> _conceptToComponentId =
             new Dictionary<string, string>(StringComparer.Ordinal);
 
         /// <summary> The given Dataflow </summary>
@@ -145,7 +145,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <summary>
         ///     The _XML builder
         /// </summary>
-        private readonly IXmlReaderBuilder _xmlBuilder;
+        private readonly XmlReaderBuilder _xmlBuilder;
 
         /// <summary>
         ///     If there are Cross Sectional measures then observation tag looks like this: <PJANT value="34444" SEX="F" />
@@ -165,7 +165,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <summary>
         ///     The current key.
         /// </summary>
-        private IKeyable _currentKey;
+        private KeyableImpl _currentKey;
 
         /// <summary>
         ///     The _current observation.
@@ -625,7 +625,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 _runAheadInputStream = _dataLocation.InputStream;
                 _runAheadParser = _xmlBuilder.Build(_runAheadInputStream);
 
-                IHeaderRetrievalManager headerRetrievalManager = new DataHeaderRetrievalManager(
+                var headerRetrievalManager = new DataHeaderRetrievalManager(
                     _runAheadParser, 
                     _defaultDsd);
                 _headerObject = headerRetrievalManager.Header;
@@ -842,7 +842,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 var crossSectionalAttachObservation = _currentDsd.GetCrossSectionalAttachObservation(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dimension)).FirstOrDefault() 
                     ?? _currentDsd.GetCrossSectionalAttachSection(true, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dimension)).FirstOrDefault()
                     ?? _currentDsd.GetCrossSectionalAttachGroup(true, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dimension)).FirstOrDefault()
-                    ?? _currentDsd.GetDimensions().First();
+                    ?? _currentDsd.GetDimensions()[0];
 
 
                 _crossSectionalComponentId = crossSectionalAttachObservation.Id;
@@ -1246,8 +1246,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         ///     The set attributes.
         /// </param>
         private void ProcessAttributes(
-            IDictionary<string, string> setConcepts, 
-            IDictionary<string, string> setAttributes)
+            Dictionary<string, string> setConcepts, 
+            Dictionary<string, string> setAttributes)
         {
             int attributesNumber = _runAheadParser.AttributeCount;
             for (int i = 0; i < attributesNumber; i++)

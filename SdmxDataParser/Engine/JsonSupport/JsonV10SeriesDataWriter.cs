@@ -533,7 +533,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             WriteObservationValue(obs.ObservationValue);
 
             // Write the attribute values.
-            IList<int?> obsAttrs = new List<int?>();
+            var obsAttrs = new List<int?>();
 
             var seriesAttributes = CurrentDsdSuperObject.Attributes.Where(a =>
                 a.AttachmentLevel == AttributeAttachmentLevel.DimensionGroup ||
@@ -589,7 +589,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             }
 
             // Only write out the attributes, if they are not all null and there are no annotations following.
-            if (ObjectUtil.ValidCollection(obsAttrs))
+            if (ObjectUtil.ValidCollection<int?>(obsAttrs))
             {
                 if (obsAttrs.Any(a => a.HasValue) || obs.Annotations.Count > 0)
                 {

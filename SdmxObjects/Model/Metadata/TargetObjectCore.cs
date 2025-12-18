@@ -50,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// <summary>
         ///     The reference values.
         /// </summary>
-        private readonly IList<IReferenceValue> _referenceValues;
+        private readonly List<IReferenceValue> _referenceValues;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="TargetObjectCore" /> class.

@@ -59,7 +59,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
         /// <summary>
         ///     The date map.
         /// </summary>
-        private readonly IDictionary<string, string> _dateMap = new Dictionary<string, string>(StringComparer.Ordinal);
+        private readonly Dictionary<string, string> _dateMap = new Dictionary<string, string>(StringComparer.Ordinal);
 
         // EDI date string to date
 
@@ -81,13 +81,13 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
         /// <summary>
         ///     The time range cache.
         /// </summary>
-        private readonly IDictionary<TimeFormat, CachedTimeRanges> _timeRangeCache =
+        private readonly Dictionary<TimeFormat, CachedTimeRanges> _timeRangeCache =
             new Dictionary<TimeFormat, CachedTimeRanges>();
 
         /// <summary>
         ///     The current key.
         /// </summary>
-        private IKeyable _currentKey;
+        private KeyableImpl _currentKey;
 
         /// <summary>
         ///     The currently processing reader index.
@@ -718,12 +718,12 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
         ///     Illegal observation level attribute reported against a wild carded series key ' <c> key </c> '.  Observation
         ///     attributes must be reported against the full key.
         /// </exception>
-        private string BuildObsDateAsSdmxString(IList<string> keySplit, string key, bool isGroup)
+        private string BuildObsDateAsSdmxString(string[] keySplit, string key, bool isGroup)
         {
             string obsDateAsSdmxString = null;
-            if (keySplit.Count > _dimensions.Length)
+            if (keySplit.Length > _dimensions.Length)
             {
-                if (keySplit.Count != _dimensions.Length + 2)
+                if (keySplit.Length != _dimensions.Length + 2)
                 {
                     throw new SdmxSemmanticException(
                         "Reported attributes '" + key + "' unexpected information, expecting length '"
@@ -836,7 +836,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
         ///     Processes the attribute values.
         /// </summary>
         /// <returns>The list of attribute values.</returns>
-        private IList<IKeyValue> ProcessAttributeValues()
+        private List<IKeyValue> ProcessAttributeValues()
         {
             var returnList = new List<IKeyValue>();
             while (true)
@@ -955,7 +955,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
             string key = posKeySplit[1];
 
             string[] keySplit = EDIUtil.SplitOnColon(key);
-            IList<IKeyValue> keyableKey = new List<IKeyValue>();
+            var keyableKey = new List<IKeyValue>();
             if (keySplit.Length < _dimensions.Length)
             {
                 throw new SdmxSemmanticException(
@@ -1164,7 +1164,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
                     string obsDate = _obsDates.Count > _currentObsPos
                                          ? _obsDates[_currentObsPos]
                                          : null;
-                    IList<IKeyValue> attributes = new List<IKeyValue>();
+                    var attributes = new List<IKeyValue>();
 
                     // If there is no observation, and no date, don't output anything.
                     if (!ObjectUtil.ValidString(currentObsLine))
@@ -1343,10 +1343,10 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
         /// <param name="dataLineSplit">
         ///     The data line split.
         /// </param>
-        private void ProcessObservations(IList<string> dataLineSplit)
+        private void ProcessObservations(string[] dataLineSplit)
         {
             _obsDates = new List<string>();
-            if (dataLineSplit.Count > _dimensions.Length)
+            if (dataLineSplit.Length > _dimensions.Length)
             {
                 string reportedDate = dataLineSplit[_dimensions.Length];
                 string dateFormat = dataLineSplit[_dimensions.Length + 1];

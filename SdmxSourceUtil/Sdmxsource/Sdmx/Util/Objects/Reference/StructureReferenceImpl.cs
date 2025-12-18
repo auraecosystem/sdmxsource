@@ -1134,7 +1134,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// </param> 
         public static IStructureReference BuildAndVerify(string urn, params SdmxStructureEnumType[] expectedTypes)
         {
-            IStructureReference sRef = new StructureReferenceImpl(urn);
+            var sRef = new StructureReferenceImpl(urn);
             if (expectedTypes != null && expectedTypes.Length > 0)
             {
                 bool isExpectedType = false;

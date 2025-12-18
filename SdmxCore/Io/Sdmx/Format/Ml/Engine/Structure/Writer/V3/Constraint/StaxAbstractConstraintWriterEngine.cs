@@ -44,7 +44,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Constraint
                 WriteKeySet(maint.ExcludedSeriesKeys, "DataKeySet", false, writer);
             }
 
-            private void WriteConstraintAttachement(IConstraintAttachment constraintAttachment, StaxWriter writer)
+            private static void WriteConstraintAttachement(IConstraintAttachment constraintAttachment, StaxWriter writer)
             {
                 if (constraintAttachment != null && (constraintAttachment.StructureReference.Count > 0 || constraintAttachment.DataSources.Count > 0))
                 {
@@ -124,7 +124,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Constraint
                 }
             }
 
-            private void WriteKeySet(IConstraintDataKeySet keySet, string nodeName, bool isIncluded, StaxWriter writer)
+            private static void WriteKeySet(IConstraintDataKeySet keySet, string nodeName, bool isIncluded, StaxWriter writer)
             {
                 if (keySet != null)
                 {
@@ -158,7 +158,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Constraint
                 }
             }
 
-        private void WriteKeySetKeyValue(List<IConstrainedKeyValue> kvs, string elementName, StaxWriter writer)
+        private static void WriteKeySetKeyValue(List<IConstrainedKeyValue> kvs, string elementName, StaxWriter writer)
         {
             foreach (IConstrainedKeyValue kv in kvs)
             {
@@ -169,7 +169,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Constraint
                 {
                     writer.WriteAttribute("removePrefix", kv.IsRemovePrefix().ToString().ToLower());
                 }
-                if (kv.ComplexNodeValues.Any())
+                if (kv.ComplexNodeValues.Count > 0)
                 {
                     foreach (var complex in kv.ComplexNodeValues)
                     {

@@ -47,12 +47,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <summary>
         ///     The _annotations.
         /// </summary>
-        private readonly IList<IAnnotation> _annotations = new List<IAnnotation>();
+        private readonly List<IAnnotation> _annotations = new List<IAnnotation>();
 
         /// <summary>
         ///     The attribute map.
         /// </summary>
-        private readonly IDictionary<string, IKeyValue> _attributeMap =
+        private readonly Dictionary<string, IKeyValue> _attributeMap =
             new Dictionary<string, IKeyValue>(StringComparer.Ordinal);
 
         /// <summary>

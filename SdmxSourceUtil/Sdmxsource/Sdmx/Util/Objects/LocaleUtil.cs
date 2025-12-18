@@ -67,7 +67,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
                 return null;
             }
 
-            IDictionary<CultureInfo, string> buildLocalMap = new Dictionary<CultureInfo, string>();
+            var buildLocalMap = new Dictionary<CultureInfo, string>();
 
             /* foreach */
             foreach (ITextTypeWrapper currentTextType in textTypes)

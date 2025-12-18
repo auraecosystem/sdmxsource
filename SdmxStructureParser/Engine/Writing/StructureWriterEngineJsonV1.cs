@@ -537,7 +537,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         }
 
 
-        private IStructureReference NormalizedStructureReference(IStructureReference structureReference)
+        private static IStructureReference NormalizedStructureReference(IStructureReference structureReference)
         {
             if (structureReference != null)
             {
@@ -1309,20 +1309,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             {
                 WriteIdentifiableObject(component);
 
-                if (component is IDimension)
+                if (component is IDimension dimension)
                 {
-                    var dimension = component as IDimension;
-
                     // Note that a Dimensions' position is 1 indexed, but we need it 0-indexed, so subtract 1
                     _jsonGenerator.WriteNumberField("position", dimension.Position - 1);
                     _jsonGenerator.WriteStringField("type", component.StructureType.UrnClass);
 
                     WriteConceptRoles(dimension.ConceptRole);
                 }
-                else if (component is IAttributeObject)
+                else if (component is IAttributeObject attribute)
                 {
-                    var attribute = component as IAttributeObject;
-
                     WriteConceptRoles(attribute.ConceptRoles);
                 }
 
@@ -1555,7 +1551,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         private void WriteValues(string propertyName, IEnumerable<string> values)
         {
             var valuesArray = values == null ? null : values as string[] ?? values.ToArray();
-            if (valuesArray == null || !valuesArray.Any())
+            if (valuesArray == null || valuesArray.Length == 0)
             {
                 return;
             }
@@ -1900,7 +1896,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// <param name="beans">
         /// The Header to write.
         /// </param>
-        private StructureHeaderType WriteDocumentHeader(ISdmxObjects beans)
+        private static StructureHeaderType WriteDocumentHeader(ISdmxObjects beans)
         {
             //IHeader header = beans.Header;
 
@@ -2028,7 +2024,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             var maintainableObject = identifiableObject as IMaintainableObject;
 
             var shouldWriteSelfReference = HeaderScope.WriteUrn;
-            var shouldWriteCrossReferences = HeaderScope.WriteUrn && crossReferences.Any();
+            var shouldWriteCrossReferences = HeaderScope.WriteUrn && crossReferences.Count > 0;
             var shouldWriteExternalReference = maintainableObject?.IsExternalReference != null && maintainableObject.IsExternalReference.IsTrue;
 
             if (!shouldWriteSelfReference && !shouldWriteExternalReference && !shouldWriteCrossReferences)
@@ -2112,7 +2108,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                     return;
                 }
 
-                _jsonGenerator.WriteStringField(propertyName, preferredTranslations.First().Value);
+                _jsonGenerator.WriteStringField(propertyName, preferredTranslations[0].Value);
 
                 _jsonGenerator.WriteObjectFieldStart(arrayPropertyName);
 

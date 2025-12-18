@@ -112,8 +112,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager.CrossReference
                 throw new ArgumentNullException("identifiable");
             }
 
-            ISet<IMaintainableObject> returnList = new HashSet<IMaintainableObject>();
-            IDictionaryOfSets<SdmxStructureEnumType, IMaintainableRefObject> map =
+            var returnList = new HashSet<IMaintainableObject>();
+            var map =
                 new DictionaryOfSets<SdmxStructureEnumType, IMaintainableRefObject>();
             foreach (var crossReference in identifiable.CrossReferences)
             {
@@ -135,10 +135,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager.CrossReference
                     crossReference, 
                     returnStub, 
                     false);
-                if (!returnList.Contains(maint))
-                {
-                    returnList.Add(maint);
-                }
+
+                    returnList.Add(maint);                
             }
 
             return returnList;

@@ -50,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     The dimensions.
         /// </summary>
-        private readonly IList<IDimension> _dimensions;
+        private readonly List<IDimension> _dimensions;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="DimensionListCore" /> class.
@@ -339,7 +339,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         private void ValidateDimensionList()
         {
             // TODO The validation code doesn't work 
-            IList<string> idList = new List<string>();
+            var idList = new List<string>();
 
             ////((List<IDimension>)this._dimensions).Sort(); SDMXCONV-125 sorting changes the original position of Dimensions which is very important
 

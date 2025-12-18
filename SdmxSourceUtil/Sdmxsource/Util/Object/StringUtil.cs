@@ -60,8 +60,8 @@ namespace Org.Sdmxsource.Util.Object
             {
                 return str;
             }
-            WeakReference<string> cached = s_manualCache.ContainsKey(str) ? s_manualCache[str] : null;
-            if (cached != null)
+            
+            if (s_manualCache.TryGetValue(str, out WeakReference<string> cached))
             {
                 if (cached.TryGetTarget(out string value))
                 {
@@ -417,7 +417,7 @@ namespace Org.Sdmxsource.Util.Object
             {
                 return new string[] { source };
             }
-            IList<string> targetsList = new List<string>(5);
+            var targetsList = new List<string>(5);
             StringBuilder sbx = new StringBuilder();
             char colon = splitOn[0];
             char openbracket = '[';

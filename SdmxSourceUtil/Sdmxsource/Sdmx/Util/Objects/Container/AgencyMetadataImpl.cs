@@ -39,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <summary>
         ///     The _structure map.
         /// </summary>
-        private readonly IDictionary<SdmxStructureEnumType, int> _structureMap;
+        private readonly Dictionary<SdmxStructureEnumType, int> _structureMap;
 
         /// <summary>
         ///     The _agency id.

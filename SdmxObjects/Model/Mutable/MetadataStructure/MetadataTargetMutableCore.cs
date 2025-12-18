@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         /// <summary>
         ///     The _identifiable target.
         /// </summary>
-        private readonly IList<IIdentifiableTargetMutableObject> _identifiableTarget;
+        private readonly List<IIdentifiableTargetMutableObject> _identifiableTarget;
 
         /// <summary>
         ///     The _constraint content target.

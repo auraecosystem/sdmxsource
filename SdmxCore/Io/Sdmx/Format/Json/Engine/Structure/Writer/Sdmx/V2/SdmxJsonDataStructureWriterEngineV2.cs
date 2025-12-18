@@ -127,7 +127,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             }
         }
 
-        private void WriteConceptRoles(JsonGenerator jsonGenerator, IList<ICrossReference> roles)
+        private static void WriteConceptRoles(JsonGenerator jsonGenerator, IList<ICrossReference> roles)
         {
             jsonGenerator.WriteArrayFieldStart("conceptRoles");
             foreach (ICrossReference reference in roles)
@@ -150,7 +150,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
         /// <param name=" jsonGenerator"> 
         /// @ 
         /// </param> 
-        private void WriteAttributeRelationship(IAttributeObject attr, JsonGenerator jsonGenerator)
+        private static void WriteAttributeRelationship(IAttributeObject attr, JsonGenerator jsonGenerator)
         {
             jsonGenerator.WriteObjectFieldStart("attributeRelationship");
             switch (attr.AttachmentLevel)

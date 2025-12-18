@@ -87,7 +87,7 @@ namespace Sdmx.TestUtils.XmlRoundtripTests
         /// <param name="xmlAttribute">The <see cref="XmlAttribute"/> to test match.</param>
         /// <param name="optionalAttribute">The <see cref="OptionalXmlAttribute"/> to match against.</param>
         /// <returns><c>true</c> if is a match, <c>false</c> otherwise.</returns>
-        private bool IsMatch(XmlAttribute xmlAttribute, OptionalXmlAttribute optionalAttribute)
+        private static bool IsMatch(XmlAttribute xmlAttribute, OptionalXmlAttribute optionalAttribute)
         {
             if (xmlAttribute.LocalName != optionalAttribute.Name)
             {

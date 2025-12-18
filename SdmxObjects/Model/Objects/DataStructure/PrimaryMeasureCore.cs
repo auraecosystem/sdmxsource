@@ -179,7 +179,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </returns>
         protected internal override IList<string> GetParentIds(bool includeDifferentTypes)
         {
-            IList<string> returnList = new List<string>();
+            var returnList = new List<string>();
             returnList.Add(Id);
             return returnList;
         }

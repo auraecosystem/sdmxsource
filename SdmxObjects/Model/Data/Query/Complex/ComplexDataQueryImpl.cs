@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         /// <summary>
         ///     The _complex data query selection groups
         /// </summary>
-        private readonly IList<IComplexDataQuerySelectionGroup> _complexDataQuerySelectionGroups =
+        private readonly List<IComplexDataQuerySelectionGroup> _complexDataQuerySelectionGroups =
             new List<IComplexDataQuerySelectionGroup>();
 
         /// <summary>
@@ -566,19 +566,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 
             _hasExplicitMeasures = hasExplicitMeasures;
             SetDataQueryDetail(queryDetail);
-            if (ObjectUtil.ValidCollection(complexSelections) || dateFrom != null || dateTo != null)
+            if (ObjectUtil.ValidCollection(complexSelections))
             {
                 ISdmxDate sdmxDateFrom = null;
-                if (dateFrom != null)
-                {
-                    sdmxDateFrom = new SdmxDateCore(dateFrom, TimeFormatEnumType.Date);
-                }
+                sdmxDateFrom = new SdmxDateCore(dateFrom, TimeFormatEnumType.Date);
 
                 ISdmxDate sdmxDateTo = null;
-                if (dateFrom != null)
-                {
-                    sdmxDateTo = new SdmxDateCore(dateTo, TimeFormatEnumType.Date);
-                }
+                sdmxDateTo = new SdmxDateCore(dateTo, TimeFormatEnumType.Date);
 
                 _complexDataQuerySelectionGroups.Add(
                     new ComplexDataQuerySelectionGroupImpl(
@@ -690,19 +684,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 
             _hasExplicitMeasures = hasExplicitMeasures;
             SetDataQueryDetail(queryDetail);
-            if (ObjectUtil.ValidCollection(complexSelections) || dateFrom != null || dateTo != null)
+            if (ObjectUtil.ValidCollection(complexSelections))
             {
                 ISdmxDate sdmxDateFrom = null;
-                if (dateFrom != null)
-                {
-                    sdmxDateFrom = new SdmxDateCore(dateFrom, TimeFormatEnumType.Date);
-                }
+                sdmxDateFrom = new SdmxDateCore(dateFrom, TimeFormatEnumType.Date);
 
                 ISdmxDate sdmxDateTo = null;
-                if (dateFrom != null)
-                {
-                    sdmxDateTo = new SdmxDateCore(dateTo, TimeFormatEnumType.Date);
-                }
+                sdmxDateTo = new SdmxDateCore(dateTo, TimeFormatEnumType.Date);
 
                 _complexDataQuerySelectionGroups.Add(
                     new ComplexDataQuerySelectionGroupImpl(
@@ -861,7 +849,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         /// </returns>
         protected override ISet<string> GetQueryComponentIds()
         {
-            ISet<string> returnSet = new HashSet<string>();
+            var returnSet = new HashSet<string>();
             foreach (IComplexDataQuerySelectionGroup dqsg in SelectionGroups)
             {
                 foreach (IComplexDataQuerySelection dqs in dqsg.Selections)
@@ -884,7 +872,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         ///     Can not create DataQuery, The dimension at observation is not included in the
         ///     Dimension list of the DSD
         /// </exception>
-        private void CheckDimensionExistence(string dimensionAtObs, IDataStructureObject dataStructure)
+        private static void CheckDimensionExistence(string dimensionAtObs, IDataStructureObject dataStructure)
         {
             IDimension dimension = dataStructure.GetDimension(dimensionAtObs);
             if (dimension == null)
@@ -904,7 +892,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         /// </summary>
         /// <param name="dataStructure">The data structure.</param>
         /// <returns>The dimension at observation level</returns>
-        private string GetDimensionAtObservationLevel(IDataStructureObject dataStructure)
+        private static string GetDimensionAtObservationLevel(IDataStructureObject dataStructure)
         {
             //// Change from the SdmxSource Java. 
             //// MAT-675 : Not all DSD have either time or measure dimension. The standard says in that case 

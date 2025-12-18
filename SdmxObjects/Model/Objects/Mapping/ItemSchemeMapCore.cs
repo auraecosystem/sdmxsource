@@ -46,7 +46,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <summary>
         ///     The items.
         /// </summary>
-        private readonly IList<IItemMap> _items; // Package Protected
+        private readonly List<IItemMap> _items; // Package Protected
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ItemSchemeMapCore" /> class.

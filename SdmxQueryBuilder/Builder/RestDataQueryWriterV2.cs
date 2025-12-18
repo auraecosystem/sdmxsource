@@ -69,14 +69,14 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Builder
 
             if (!query.Dataflows.Any())
             {
-                IList<IDataStructureObject> dataStructures = query.DataStructures;
+                var dataStructures = query.DataStructures;
                 IrefObject.AgencyId = ExtractMaintainableInfo(dataStructures, ds => ds.AgencyId);
                 IrefObject.MaintainableId = ExtractMaintainableInfo(dataStructures, ds => ds.Id);
                 IrefObject.Version = ExtractMaintainableInfo(dataStructures, ds => ds.Version);
             }
             else
             {
-                IList<IDataflowObject> dataflows = query.Dataflows;
+                var dataflows = query.Dataflows;
                 IrefObject.AgencyId = ExtractMaintainableInfo(dataflows, ds => ds.AgencyId);
                 IrefObject.MaintainableId = ExtractMaintainableInfo(dataflows, ds => ds.Id);
                 IrefObject.Version = ExtractMaintainableInfo(dataflows, ds => ds.Version);
@@ -86,13 +86,13 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Builder
                 .DataStructures
                 .FirstOrDefault(dsd => dsd.IsExternalReference != TertiaryBool.GetFromEnum(TertiaryBoolEnumType.True));
 
-            IList<IDimension> dimensionObjects = dataStructureObject != null
+            var dimensionObjects = dataStructureObject != null
                  ? dataStructureObject.GetDimensions(SdmxStructureEnumType.Dimension, SdmxStructureEnumType.MeasureDimension)
                  : new List<IDimension>();
 
             string key = ExtractSeriesKey(query, dimensionObjects);
 
-            IDictionary<string, string> queryParameters = new Dictionary<string, string>();
+            var queryParameters = new Dictionary<string, string>();
             ExtractComponentFilter(query, queryParameters);
 
             AddMultiValuedDimensionsToComponentFilters(query, queryParameters);
@@ -155,7 +155,7 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Builder
             return dataStructures.Select(method).Distinct().Aggregate((current, next) => current + "," + next);
         }
 
-        private static void TryAddAttributes(IDictionary<string, string> queryParameters, Attributes attributes, IList<string> specificAttributes)
+        private static void TryAddAttributes(Dictionary<string, string> queryParameters, Attributes attributes, IList<string> specificAttributes)
         {
             if (attributes != null && attributes != Attributes.GetFromEnum(AttributesEnumType.Dsd))
             {
@@ -170,7 +170,7 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Builder
             }
         }
 
-        private static void TryAddMeasures(IDictionary<string, string> queryParameters, Measures measures, IList<string> specificMeasures)
+        private static void TryAddMeasures(Dictionary<string, string> queryParameters, Measures measures, IList<string> specificMeasures)
         {
             if (measures != null && measures != Measures.GetFromEnum(MeasuresEnumType.All))
             {
@@ -184,9 +184,9 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Builder
                 }
             }
         }
-        private static void ExtractTimeFilters(ICommonDataQuery query, IDictionary<string, string> queryParameters)
+        private static void ExtractTimeFilters(ICommonDataQuery query, Dictionary<string, string> queryParameters)
         {
-            IList<string> values = new List<string>();
+            var values = new List<string>();
             foreach (ICommonTimePeriodFilter filter in query.TimeFilters)
             {
                 AppendLogicalOperatorIfNotEmpty(values, filter.LogicalOperator);
@@ -230,15 +230,15 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Builder
                     values.Add(filter.EndPeriod.DateInSdmxFormat);
                 }
             }
-            if (values.Any())
+            if (values.Count > 0)
             {
                 queryParameters.Put(GetCompParameter("TIME_PERIOD"), string.Join("", values)); // TIME_DIMENSION_FIXED_ID = "TIME_PERIOD"
             }
         }
 
-        private static void AddMultiValuedDimensionsToComponentFilters(ICommonDataQuery query, IDictionary<string, string> queryParameters)
+        private static void AddMultiValuedDimensionsToComponentFilters(ICommonDataQuery query, Dictionary<string, string> queryParameters)
         {
-            IDictionary<string, ISet<string>> multiValueDimensions = GetMultiValueDimensions(query);
+            Dictionary<string, ISet<string>> multiValueDimensions = GetMultiValueDimensions(query);
             foreach (KeyValuePair<string, ISet<string>> multiValuesOfDim in multiValueDimensions)
             {
                 string cparam = GetCompParameter(multiValuesOfDim.Key);
@@ -266,7 +266,7 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Builder
                     seriesKeyBuilder.Append(",");
                 }
 
-                IList<string> dimensionValues = new List<string>();
+                var dimensionValues = new List<string>();
                 // it must in the order of the dimensions in the DSD
                 foreach (IDimension dimension in IdimensionObjects)
                 {
@@ -296,7 +296,7 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Builder
             return seriesKeyBuilder.ToString();
         }
 
-        private static IDictionary<string, ISet<string>> GetMultiValueDimensions(ICommonDataQuery query)
+        private static Dictionary<string, ISet<string>> GetMultiValueDimensions(ICommonDataQuery query)
         {
             // get any dimensions with multiple values from selections.
             // Important ! NOT TO BE CONFUSED WITH ARRAY VALUES
@@ -304,9 +304,9 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Builder
             // so we will put them in c query parameters and use wild
             // we store them in multiValueDimensions, where the dimension id is the key and the multiple values the value
             // NOTE this is not full proof, that needs cartesian product
-            IList<IComplexDataQuerySelection> selections = query.SelectionGroups.SelectMany(s => s.Selections).ToList();
-            IList<IComplexDataQuerySelection> multiValuesSelections = selections.Where(x => x.HasMultipleValues()).ToList();
-            IDictionary<string, ISet<string>> multiValueDimensions = multiValuesSelections.ToDictionary(key => key.ComponentId, values => (ISet<string>)values.Values.Select(x=>x.Value));
+            var selections = query.SelectionGroups.SelectMany(s => s.Selections).ToList();
+            var multiValuesSelections = selections.Where(x => x.HasMultipleValues()).ToList();
+            Dictionary<string, ISet<string>> multiValueDimensions = multiValuesSelections.ToDictionary(key => key.ComponentId, values => (ISet<string>)values.Values.Select(x=>x.Value));
                        
             query.SelectionGroups
                  .SelectMany(complexDataQuerySelectionGroup => complexDataQuerySelectionGroup.Selections)
@@ -320,7 +320,7 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Builder
             return multiValueDimensions;
         }
 
-        private static void ExtractComponentFilter(ICommonDataQuery query, IDictionary<string, string> queryParameters)
+        private static void ExtractComponentFilter(ICommonDataQuery query, Dictionary<string, string> queryParameters)
         {
             if (!ObjectUtil.ValidCollection(query.ComponentFilters))
             {
@@ -329,7 +329,7 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Builder
             foreach (ComponentFilter componentFilter in query.ComponentFilters)
             {
                 string id = componentFilter.ComponentName;
-                IList<string> values = new List<string>();
+                var values = new List<string>();
                 ComponentFilterIterator iterator = (ComponentFilterIterator)componentFilter.StartIterator();
                 while (iterator.MoveNext())
                 {
@@ -369,9 +369,9 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Builder
             return string.Format($"c[{id}]", id);
         }
 
-        private static void AppendLogicalOperatorIfNotEmpty(IList<string> values, LogicalOperator logicalOperator)
+        private static void AppendLogicalOperatorIfNotEmpty(List<string> values, LogicalOperator logicalOperator)
         {
-            if (values.Any())
+            if (values.Count > 0)
             {
                 if (logicalOperator == LogicalOperator.And)
                 {
@@ -418,7 +418,7 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Builder
             }
         }
 
-        private string GetResource(ICommonDataQuery structureQuery)
+        private static string GetResource(ICommonDataQuery structureQuery)
         {
             // TODO add support for context when CommonDataQuery
             return !structureQuery.Dataflows.Any() ? "datastructure" : "dataflow";

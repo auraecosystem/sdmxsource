@@ -32,7 +32,7 @@ namespace Xml.Schema.Linq.CodeGen {
             return fsm;
         }
         
-        private FSM MakePlusFSM(FSM origFsm, StateNameSource stateNames) {
+        private static FSM MakePlusFSM(FSM origFsm, StateNameSource stateNames) {
             //Clone transitions in the initial state into each final state
             int origStart = origFsm.Start;
             foreach(int s in origFsm.Accept) {
@@ -109,14 +109,14 @@ namespace Xml.Schema.Linq.CodeGen {
                 currTrans.wildCardTransitions, start, currState, fsm, visited);
         }
 
-        private void SimulatePlusQMark(FSM fsm, int start, int currState) {
+        private static void SimulatePlusQMark(FSM fsm, int start, int currState) {
             //Simulate * using Plus and QMark
             if (currState != start) {
                 FSM.CloneTransitions(fsm, start, fsm, currState);                
             }
         }
         
-        private bool HasNextStates(int state, FSM fsm) {
+        private static bool HasNextStates(int state, FSM fsm) {
             Transitions currTrans = null;
             fsm.Trans.TryGetValue(state, out currTrans);
             if (currTrans == null || currTrans.Count == 0) return false;
@@ -124,7 +124,7 @@ namespace Xml.Schema.Linq.CodeGen {
 
         }
 
-        private FSM MakeQMarkFSM(FSM origFsm, StateNameSource stateNames) {
+        private static FSM MakeQMarkFSM(FSM origFsm, StateNameSource stateNames) {
              //Change the start state to the final states
             origFsm.Accept.Add(origFsm.Start);
             return origFsm;

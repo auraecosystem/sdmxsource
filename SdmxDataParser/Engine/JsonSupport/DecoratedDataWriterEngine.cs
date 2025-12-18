@@ -56,7 +56,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <summary>
         /// The _attribute list.
         /// </summary>
-        private IList<IKeyValue> _attributeList;
+        private List<IKeyValue> _attributeList;
 
         /// <summary>
         /// The _current annotations.
@@ -96,7 +96,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <summary>
         /// The _key list.
         /// </summary>
-        private IList<IKeyValue> _keyList;
+        private List<IKeyValue> _keyList;
 
         /// <summary>
         /// The _obs concept id.
@@ -705,7 +705,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         protected virtual void StoreComponentValue(string componentId, string componentValue, bool isDimension)
         {
-            if (codesForComponentMap.ContainsKey(componentId) && !codesForComponentMap[componentId].Contains(componentValue))
+            if (codesForComponentMap.TryGetValue(componentId, out var componentValues) && !componentValues.Contains(componentValue))
             {
                 codesForComponentMap[componentId].Add(componentValue);
             }

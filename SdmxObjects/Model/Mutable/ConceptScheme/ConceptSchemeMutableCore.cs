@@ -86,7 +86,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme
         /// </returns>
         public override IConceptMutableObject CreateItem(string id, string name)
         {
-            IConceptMutableObject concept = new ConceptMutableCore();
+            var concept = new ConceptMutableCore();
             concept.Id = id;
             concept.AddName("en", name);
             AddItem(concept);

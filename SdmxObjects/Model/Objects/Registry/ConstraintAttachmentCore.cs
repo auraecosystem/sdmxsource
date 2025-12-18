@@ -51,7 +51,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     The cross reference.
         /// </summary>
-        private readonly ISet<ICrossReference> _crossReference;
+        private readonly HashSet<ICrossReference> _crossReference;
 
         /// <summary>
         ///     The data or metadata set reference.
@@ -61,7 +61,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     The data sources.
         /// </summary>
-        private readonly IList<IDataSource> _dataSources;
+        private readonly List<IDataSource> _dataSources;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ConstraintAttachmentCore" /> class.
@@ -303,7 +303,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             // Checking that there is at least something in this Attachment
             if (_dataOrMetadataSetReference == null && !ObjectUtil.ValidCollection(_crossReference)
-                && !ObjectUtil.ValidCollection(_dataSources))
+                && !ObjectUtil.ValidCollection<IDataSource>(_dataSources))
             {
                 throw new SdmxSemmanticException("The ContentConstraint doesn't have a Constraint Attachment defined");
             }

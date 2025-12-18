@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         /// <summary>
         ///     The components.
         /// </summary>
-        private readonly IList<IComponentMapMutableObject> _components;
+        private readonly List<IComponentMapMutableObject> _components;
 
         /// <summary>
         ///     The extension.

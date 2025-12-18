@@ -49,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <summary>
         ///     The codelist reference.
         /// </summary>
-        private readonly ICrossReference _codelistReference;
+        private readonly CrossReferenceImpl _codelistReference;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CodelistRefCore" /> class.

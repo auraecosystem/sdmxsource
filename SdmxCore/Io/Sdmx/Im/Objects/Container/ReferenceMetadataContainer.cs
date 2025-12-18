@@ -33,7 +33,7 @@ namespace Io.Sdmx.Im.Objects.Container
     public class ReferenceMetadataContainer : MetadataContainer, IReferenceMetadataContainer
     {
 
-        private ISet<IReportedMetadataSetObject> _set;
+        private HashSet<IReportedMetadataSetObject> _set;
 
         public ISet<IReportedMetadataSetObject> ReferenceMetadata
         {

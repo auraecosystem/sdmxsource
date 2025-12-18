@@ -39,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
     [Serializable]
     public class ConstrainedDataKeyMutableCore : MutableCore, IConstrainedDataKeyMutableObject
     {       
-        private IList<IConstrainedKeyValue> _keyValues;
+        private List<IConstrainedKeyValue> _keyValues;
         private IList<IConstrainedKeyValue> _componentValues = new List<IConstrainedKeyValue>();
         private string _validFrom;
         private string _validTo;

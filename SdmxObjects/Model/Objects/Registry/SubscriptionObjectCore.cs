@@ -63,12 +63,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     The _http post to.
         /// </summary>
-        private readonly IList<string> _httpPostTo;
+        private readonly List<string> _httpPostTo;
 
         /// <summary>
         ///     The _mail to.
         /// </summary>
-        private readonly IList<string> _mailTo;
+        private readonly List<string> _mailTo;
 
         /// <summary>
         ///     The _owner.
@@ -78,7 +78,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     The _references.
         /// </summary>
-        private readonly IList<IStructureReference> _references;
+        private readonly List<IStructureReference> _references;
 
         /// <summary>
         ///     The urn.
@@ -628,7 +628,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 _subscriptionType = SubscriptionEnumType.Structure;
 
-                IList<string> agencies = repositoryEvent.AgencyID.Cast<string>().ToList();
+                List<string> agencies = repositoryEvent.AgencyID.Cast<string>().ToList();
 
                 foreach (string currentAgency in agencies)
                 {

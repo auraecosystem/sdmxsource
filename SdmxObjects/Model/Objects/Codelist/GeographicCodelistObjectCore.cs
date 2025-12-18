@@ -49,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <summary>
         /// The _code set. Note this does not exist in Java but included in .NET for performance reasons.
         /// </summary>
-        private IDictionary<string, IGeoFeatureSetCode> _codeSet;
+        private Dictionary<string, IGeoFeatureSetCode> _codeSet;
 
         /// <summary>
         /// The codelist extensions field.
@@ -303,16 +303,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         ///     The parent Child Map.
         /// </param>
         private static void IterateParentMap(
-            ISet<IGeoFeatureSetCode> children,
+            HashSet<IGeoFeatureSetCode> children,
             IGeoFeatureSetCode parentCode,
-            IDictionary<IGeoFeatureSetCode, HashSet<IGeoFeatureSetCode>> parentChildMap)
+            Dictionary<IGeoFeatureSetCode, HashSet<IGeoFeatureSetCode>> parentChildMap)
         {
             if (children == null)
             {
                 return;
             }
 
-            var stack = new Stack<ISet<IGeoFeatureSetCode>>();
+            var stack = new Stack<HashSet<IGeoFeatureSetCode>>();
             stack.Push(children);
             while (stack.Count > 0)
             {
@@ -373,7 +373,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
-        private static IGeoFeatureSetCode GetCode(IDictionary<string, IGeoFeatureSetCode> codes, string id)
+        private static IGeoFeatureSetCode GetCode(Dictionary<string, IGeoFeatureSetCode> codes, string id)
         {
             // NOT in Java. Added for performance reasons in .NET do not replace blindly in the next sync
             IGeoFeatureSetCode code;

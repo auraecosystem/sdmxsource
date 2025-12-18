@@ -468,7 +468,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <param name="cubeRegion">The cube region.</param>
         /// <param name="kv">The key value</param>
         /// <returns>true if contains the key.</returns>
-        private bool ContainsKey(ICubeRegion cubeRegion, IKeyValue kv)
+        private static bool ContainsKey(ICubeRegion cubeRegion, IKeyValue kv)
         {
             if (cubeRegion != null)
             {
@@ -490,7 +490,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <returns>
         ///     The <see cref="IKeyValuesMutable" /> .
         /// </returns>
-        private IKeyValuesMutable GetKeyValues(string id, IList<IKeyValuesMutable> kvs)
+        private static IKeyValuesMutable GetKeyValues(string id, IList<IKeyValuesMutable> kvs)
         {
             foreach (IKeyValuesMutable keyValuesMutable in kvs)
             {
@@ -514,7 +514,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// </param>
         private void MergeCubeRegion(bool mergeIncluded, ICubeRegion toMerge)
         {
-            ICubeRegionMutableObject mutable = null;
+            CubeRegionMutableCore mutable = null;
             if (mergeIncluded)
             {
                 mutable = new CubeRegionMutableCore(_includedCubeRegion);
@@ -549,7 +549,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
-        private void MergeKeyValues(IList<IKeyValuesMutable> existingKeyValues, IList<IKeyValues> toMerge)
+        private static void MergeKeyValues(IList<IKeyValuesMutable> existingKeyValues, IList<IKeyValues> toMerge)
         {
             foreach (IKeyValues currentKeyValues in toMerge)
             {
@@ -651,8 +651,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             ValidateMaintainableAttributes();
 
-            IDictionary<string, ISet<string>> includedCodesForKey = new Dictionary<string, ISet<string>>();
-            ISet<string> wildcardedConcepts = new HashSet<string>();
+            var includedCodesForKey = new Dictionary<string, ISet<string>>();
+            var wildcardedConcepts = new HashSet<string>();
 
             if (IncludedSeriesKeys != null)
             {
@@ -745,7 +745,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
-        private void ValidateNoKeyValuesDuplicates(IKeyValues kvs, IList<IKeyValues> kvsList)
+        private static void ValidateNoKeyValuesDuplicates(IKeyValues kvs, IList<IKeyValues> kvsList)
         {
             foreach (IKeyValues currentKvs in kvsList)
             {

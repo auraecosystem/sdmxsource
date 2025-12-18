@@ -161,7 +161,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.ReportStructure))
             {
-                IReportStructureMutableObject reportStructure = new ReportStructureMutableCore();
+                var reportStructure = new ReportStructureMutableCore();
                 ParseAttributes(reportStructure, Attributes);
                 parent.ReportStructures.Add(reportStructure);
                 string target = Helper.TrySetFromAttribute(Attributes, AttributeNameTable.target, (string)null);
@@ -321,7 +321,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <param name="fullTarget">The full target.</param>
         /// <param name="localName">The local name of the element.</param>
         private void HandlePartialChildElement(
-            IMetadataTargetMutableObject partialTarget, 
+            MetadataTargetMutableCore partialTarget, 
             IMetadataTargetMutableObject fullTarget, 
             object localName)
         {

@@ -62,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// <summary>
         ///     The _data query selection groups.
         /// </summary>
-        private readonly IList<IDataQuerySelectionGroup> _dataQuerySelectionGroups =
+        private readonly List<IDataQuerySelectionGroup> _dataQuerySelectionGroups =
             new List<IDataQuerySelectionGroup>();
 
         /// <summary>
@@ -621,7 +621,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// </returns>
         protected override ISet<string> GetQueryComponentIds()
         {
-            ISet<string> returnSet = new HashSet<string>();
+            var returnSet = new HashSet<string>();
             foreach (IDataQuerySelectionGroup dqsg in SelectionGroups)
             {
                 foreach (IDataQuerySelection dqs in dqsg.Selections)
@@ -640,7 +640,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// <param name="retrievalManager">The retrieval manager.</param>
         private static void RetrieveDataProviders(IRestDataQuery dataQuery, ISdmxObjectRetrievalManager retrievalManager)
         {
-            ISet<IDataProvider> dataProviders = new HashSet<IDataProvider>();
+            var dataProviders = new HashSet<IDataProvider>();
             if (dataQuery.ProviderRef != null)
             {
                 ISet<IDataProviderScheme> dataProviderSchemes = retrievalManager.GetMaintainableObjects<IDataProviderScheme>(dataQuery.ProviderRef.MaintainableReference);
@@ -666,7 +666,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         {
             _dataQuerySelectionGroups.Clear();
 
-            ISet<IDataQuerySelection> selections = new HashSet<IDataQuerySelection>();
+            var selections = new HashSet<IDataQuerySelection>();
             if (dataQuery.QueryList.Count > 0)
             {
                 int i = 0;
@@ -802,12 +802,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                 return;
             }
 
-            if (!_dataQuerySelectionGroups.Any())
+            if (_dataQuerySelectionGroups.Count == 0)
             {
                 _dataQuerySelectionGroups.Add(new DataQuerySelectionGroupImpl(new HashSet<IDataQuerySelection>(), null, null));
             }
 
-            var dataQuerySelectionGroup = _dataQuerySelectionGroups.First();
+            var dataQuerySelectionGroup = _dataQuerySelectionGroups[0];
 
             foreach (var allowedContentConstraint in allowedContentConstraintObjects)
             {
@@ -859,7 +859,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                             // Get the intersection of the constraint and the user filter.
                             var filtersIntersect = constraintCubeRegion.Values.Intersect(dataQuerySelection.Values).ToList();
 
-                            if (!filtersIntersect.Any())
+                            if (filtersIntersect.Count == 0)
                             {
                                 throw new SdmxException(SdmxErrorCodeEnumType.NoResultsFound.ToString(), SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.NoResultsFound));
                             }

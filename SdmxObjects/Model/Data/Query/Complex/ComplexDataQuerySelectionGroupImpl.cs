@@ -41,7 +41,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         /// <summary>
         ///     The _complex selection for concept
         /// </summary>
-        private readonly IDictionary<string, IComplexDataQuerySelection> _complexSelectionForConcept =
+        private readonly Dictionary<string, IComplexDataQuerySelection> _complexSelectionForConcept =
             new Dictionary<string, IComplexDataQuerySelection>();
 
         /// <summary>

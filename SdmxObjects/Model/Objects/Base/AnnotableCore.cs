@@ -45,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     The annotations.
         /// </summary>
-        private readonly IList<IAnnotation> _annotations = new List<IAnnotation>();
+        private readonly List<IAnnotation> _annotations = new List<IAnnotation>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="AnnotableCore" /> class.
@@ -193,7 +193,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </returns>
         public ISet<IAnnotation> GetAnnotationsByTitle(string title)
         {
-            ISet<IAnnotation> returnSet = new HashSet<IAnnotation>();
+            var returnSet = new HashSet<IAnnotation>();
             foreach (IAnnotation currentAnnotation in _annotations)
             {
                 if (currentAnnotation.Title != null && currentAnnotation.Title.Equals(title))
@@ -215,7 +215,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </returns>
         public ISet<IAnnotation> GetAnnotationsByType(string type)
         {
-            ISet<IAnnotation> returnSet = new HashSet<IAnnotation>();
+            var returnSet = new HashSet<IAnnotation>();
             foreach (IAnnotation currentAnnotation in _annotations)
             {
                 if (currentAnnotation.Type != null && currentAnnotation.Type.Equals(type))

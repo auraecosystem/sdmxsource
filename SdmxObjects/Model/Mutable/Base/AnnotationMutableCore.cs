@@ -45,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <summary>
         ///     The textValue.
         /// </summary>
-        private IList<ITextTypeWrapperMutableObject> _text = new List<ITextTypeWrapperMutableObject>();
+        private List<ITextTypeWrapperMutableObject> _text = new List<ITextTypeWrapperMutableObject>();
 
         /// <summary>
         ///     The title.
@@ -65,7 +65,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <summary>
         ///     The annotation urls
         /// </summary>
-        private readonly IList<IAnnotationUrlMutableObject> _urls = new List<IAnnotationUrlMutableObject>();
+        private readonly List<IAnnotationUrlMutableObject> _urls = new List<IAnnotationUrlMutableObject>();
 
         /// <summary>
         ///     The value
@@ -276,7 +276,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// </param>
         public void AddText(string locale, string textValue)
         {
-            ITextTypeWrapperMutableObject tt = new TextTypeWrapperMutableCore();
+            var tt = new TextTypeWrapperMutableCore();
             tt.Locale = locale;
             tt.Value = textValue;
             _text.Add(tt);

@@ -41,7 +41,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme
         /// <summary>
         ///     The concepts
         /// </summary>
-        private readonly ISet<IConceptSuperObject> _concepts;
+        private readonly HashSet<IConceptSuperObject> _concepts;
 
         /// <summary>
         ///     The concept scheme bean

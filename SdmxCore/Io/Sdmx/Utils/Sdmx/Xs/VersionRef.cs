@@ -35,15 +35,15 @@ namespace Io.Sdmx.Utils.Sdmx.Xs
     /// </summary> 
     public class VersionRef : IVersionRef
     {
-        private static readonly IDictionary<string, VersionRef> _refIDictionary = new Dictionary<string, VersionRef>();
+        private static readonly Dictionary<string, VersionRef> _refIDictionary = new Dictionary<string, VersionRef>();
         private readonly string _versionRef;
         private readonly bool _isAll = false;
         private readonly bool _isLatest = false;
         private readonly bool _isAbsolute = true;
         private readonly string _versionSuffix;
         private readonly bool _allSuffix = false;
-        private readonly ISdmxVersion _minVersion;
-        private readonly ISdmxVersion _maxVersion;
+        private readonly SdmxVersion _minVersion;
+        private readonly SdmxVersion _maxVersion;
 
         public static VersionRef GetInstance(string versionRef)
         {

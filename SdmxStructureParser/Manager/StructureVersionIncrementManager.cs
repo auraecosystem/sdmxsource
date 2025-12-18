@@ -107,12 +107,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             _log.Debug("Update Versions of Structures if existing structures found");
 
             // Store a map of old versions vs the new version
-            IDictionary<IStructureReference, IStructureReference> oldVsNew =
+            var oldVsNew =
                 new Dictionary<IStructureReference, IStructureReference>();
-            IDictionary<IMaintainableObject, IMaintainableObject> oldMaintVsNew =
+            var oldMaintVsNew =
                 new Dictionary<IMaintainableObject, IMaintainableObject>();
-            ISet<IMaintainableObject> updatedMaintainables = new HashSet<IMaintainableObject>();
-            ISet<IMaintainableObject> oldMaintainables = new HashSet<IMaintainableObject>();
+            var updatedMaintainables = new HashSet<IMaintainableObject>();
+            var oldMaintainables = new HashSet<IMaintainableObject>();
 
             foreach (IMaintainableObject currentMaint in sdmxObjects.GetAllMaintainables())
             {
@@ -263,7 +263,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// <param name="oldVersionNumber">The old version number.</param>
         /// <param name="newVersion">The new version object.</param>
         /// <param name="oldVsNew">The old versus new map.</param>
-        private void AddOldVsNewReferences(
+        private static void AddOldVsNewReferences(
             string oldVersionNumber, 
             IMaintainableObject newVersion, 
             IDictionary<IStructureReference, IStructureReference> oldVsNew)
@@ -287,7 +287,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// <param name="oldVsNew">
         ///     The old versus new map.
         /// </param>
-        private void AddOldVsNewReferencesToMap(
+        private static void AddOldVsNewReferencesToMap(
             string oldVersionNumber, 
             IIdentifiableObject newVersion, 
             IDictionary<IStructureReference, IStructureReference> oldVsNew)
@@ -308,11 +308,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// </summary>
         /// <param name="refereningStructures">The collection of referencing structures.</param>
         /// <param name="alreadyReversionedMaintainables">The set of already reversion maintainables.</param>
-        private void FilterReferencingStructures(
+        private static void FilterReferencingStructures(
             ICollection<IMaintainableObject> refereningStructures, 
             ISet<IMaintainableObject> alreadyReversionedMaintainables)
         {
-            ISet<IMaintainableObject> removeSet = new HashSet<IMaintainableObject>();
+            var removeSet = new HashSet<IMaintainableObject>();
             foreach (IMaintainableObject currentReference in refereningStructures)
             {
                 foreach (IMaintainableObject alreadyReversionedReference in alreadyReversionedMaintainables)
@@ -342,7 +342,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// <returns>
         /// The maintainable object with incremented version
         /// </returns>
-        private IMaintainableObject IncrmentVersion(
+        private static IMaintainableObject IncrmentVersion(
             IMaintainableObject currentMaint, 
             string incrementFromVersion, 
             bool majorIncrement)
@@ -364,7 +364,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// <returns>
         /// The referenced structures.
         /// </returns>
-        private IEnumerable<IMaintainableObject> RecurseUpTree(
+        private List<IMaintainableObject> RecurseUpTree(
             IEnumerable<IMaintainableObject> getParentsFor, 
             ISet<IMaintainableObject> ignoreParents, 
             ISet<IMaintainableObject> filterSet)

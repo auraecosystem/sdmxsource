@@ -404,7 +404,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                IList<ICrossReference> returnList = new List<ICrossReference>();
+                var returnList = new List<ICrossReference>();
                 returnList.Add(ProvisionAgreementRef);
                 return returnList;
             }
@@ -619,7 +619,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         ///     The generate id.
         /// </summary>
         /// <returns> The <see cref="string" /> . </returns>
-        private string GenerateId()
+        private static string GenerateId()
         {
             return RandomUtil.GenerateRandomString();
         }

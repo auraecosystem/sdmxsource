@@ -95,7 +95,7 @@ namespace Xml.Schema.Linq {
             
         }
 
-        private XTypedElement GetContentType(XTypedElement clrRootObject) {
+        private static XTypedElement GetContentType(XTypedElement clrRootObject) {
             IXMetaData childMetaData = clrRootObject as IXMetaData;
             Debug.Assert(childMetaData.TypeOrigin == SchemaOrigin.Element);
             XTypedElement content = childMetaData.Content;
@@ -144,7 +144,7 @@ namespace Xml.Schema.Linq {
             }
         }
 
-        private XTypedElement TypeChildElement(XElement element, Dictionary<XName, System.Type> localElementsDict, ILinqToXsdTypeManager typeManager) {
+        private static XTypedElement TypeChildElement(XElement element, Dictionary<XName, System.Type> localElementsDict, ILinqToXsdTypeManager typeManager) {
             Type clrType = null;
             XTypedElement childTypedElement = null;
             if (localElementsDict.TryGetValue(element.Name, out clrType)) {
@@ -162,7 +162,7 @@ namespace Xml.Schema.Linq {
             return childTypedElement;
         }
         
-        private bool IsAnnoatedElemTypeOf<T>(XElement element, out XTypedElement childTypedElement) where T : XTypedElement {
+        private static bool IsAnnoatedElemTypeOf<T>(XElement element, out XTypedElement childTypedElement) where T : XTypedElement {
             childTypedElement = null;
             T typedChild = XTypedServices.GetAnnotation<T>(element); 
             if (typedChild != null) {

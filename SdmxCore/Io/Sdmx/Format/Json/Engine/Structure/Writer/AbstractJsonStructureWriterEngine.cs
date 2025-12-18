@@ -97,11 +97,11 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer
                         {
                             case SdmxStructureEnumType.CodeList:
                                 {
-                                    ISet<ICodelistObject> standardCodelists = 
+                                    SortedSet<ICodelistObject> standardCodelists = 
                                         new SortedSet<ICodelistObject>(MaintainableSortByIdentifiers<ICodelistObject>.Instance);
-                                    ISet<IGeographicCodelistObject> geographicalCodelists =
+                                    SortedSet<IGeographicCodelistObject> geographicalCodelists =
                                         new SortedSet<IGeographicCodelistObject>(MaintainableSortByIdentifiers<IGeographicCodelistObject>.Instance);
-                                    ISet<IGeoGridCodelistObject> geoCodelists =
+                                    SortedSet<IGeoGridCodelistObject> geoCodelists =
                                         new SortedSet<IGeoGridCodelistObject>(MaintainableSortByIdentifiers<IGeoGridCodelistObject>.Instance);
                                     //TODO SDMXCORE GEO
                                     //ISet<IGeographicCodelistObject> geographicalCodelists = new TreeSet<>(MaintainableSortByIdentifiers.INSTANCE);
@@ -231,7 +231,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer
             }
         }
 
-        private void WriteStructuresOfType<T>(JsonGenerator jsonGenerator, ISet<T> maintainables, IDictionary<string, 
+        private static void WriteStructuresOfType<T>(JsonGenerator jsonGenerator, ISet<T> maintainables, IDictionary<string, 
             IExternalMaintainableLinks> additionalLinks, string arrayName, IJsonMaintainableStructureWriterEngine<T> writer)
             where T : IMaintainableObject
         {

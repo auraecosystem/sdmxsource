@@ -88,9 +88,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private readonly Dictionary<string, Dictionary<string, Tuple<ICode, int>>> _codelistItemOrderMap;
-        private readonly IList<IAnnotation> _annotations;
-        private readonly IList<IFooterMessage> _errors;
-        private readonly ISet<string> _missingCodelistCodes;
+        private readonly List<IAnnotation> _annotations;
+        private readonly List<IFooterMessage> _errors;
+        private readonly HashSet<string> _missingCodelistCodes;
         private int _structureIndex = -1;
         private int _datasetIndex = -1;
         private List<int> _currentStructureDatasets;
@@ -780,7 +780,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             StructureJsonGenerator.WriteEndObject();
         }
 
-        private JToken ParseMetaAsJson(string content)
+        private static JToken ParseMetaAsJson(string content)
         {
             if (string.IsNullOrEmpty(content))
             {
@@ -892,7 +892,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             var codelist = isTime ? null : component.GetCodelist(true);
             var map = !isTime && _useHierarchicalCodelists
-                ? _hclDictionary.ContainsKey(component.Id) ? _hclDictionary[component.Id] : HclSupport.RetrieveCodes(codelist)
+                ? _hclDictionary.TryGetValue(component.Id, out var hclValues) ? hclValues : HclSupport.RetrieveCodes(codelist)
                 : null;
 
             if (map != null)
@@ -946,7 +946,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                                 ? hcl.Parents 
                                 : null;
 
-                            if (parents!=null && parents.Any())
+                            if (parents!=null && parents.Count > 0)
                             {
                                 StructureJsonGenerator.WriteArrayFieldStart("parents");
                                 foreach (var p in parents)
@@ -1087,7 +1087,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             }
         }
 
-        private IList<IAnnotation> MergeStructureAnnotations(IList<IAnnotation> dataflowAnnotations, IList<IAnnotation> dsdAnnotations)
+        private static IList<IAnnotation> MergeStructureAnnotations(IList<IAnnotation> dataflowAnnotations, IList<IAnnotation> dsdAnnotations)
         {
             if (!ObjectUtil.ValidCollection(dataflowAnnotations))
                 return dsdAnnotations;
@@ -1139,7 +1139,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 return;
             }
 
-            jsonGenerator.WriteStringField(propertyName, translations.First().Value);
+            jsonGenerator.WriteStringField(propertyName, translations[0].Value);
 
 
             jsonGenerator.WriteObjectFieldStart(arrayPropertyName);
@@ -1177,7 +1177,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 return;
             }
 
-            jsonGenerator.WriteStringField(propertyName, translations.First().Value);
+            jsonGenerator.WriteStringField(propertyName, translations[0].Value);
 
             jsonGenerator.WriteObjectFieldStart(arrayPropertyName);
 

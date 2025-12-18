@@ -43,7 +43,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         /// The default value for the locale
         /// </summary>
-        public static string DefaultLocale = LocaleUtil.DefaultLocales.First().TwoLetterISOLanguageName;
+        public static string DefaultLocale = LocaleUtil.DefaultLocales[0].TwoLetterISOLanguageName;
 
         /// <summary>
         /// The locale.
@@ -214,7 +214,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </summary>
         /// <param name="locale">The locale.</param>
         /// <returns>True if parse</returns>
-        private bool ParseLocale(string locale)
+        private static bool ParseLocale(string locale)
         {
             return LocaleConstants.ValidLocaleSet.Contains(locale);
         }

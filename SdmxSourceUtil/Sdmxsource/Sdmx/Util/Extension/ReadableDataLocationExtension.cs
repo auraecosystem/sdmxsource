@@ -41,7 +41,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Extension
         /// <summary>
         ///     The _data location factory
         /// </summary>
-        private static readonly IReadableDataLocationFactory _dataLocationFactory;
+        private static readonly ReadableDataLocationFactory _dataLocationFactory;
 
         /// <summary>
         ///     Initializes static members of the <see cref="ReadableDataLocationExtension" /> class.

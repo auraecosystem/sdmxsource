@@ -45,8 +45,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
     {
         private static readonly ILog _log = LogManager.GetLogger(typeof(MetadataProvisionAgreementCore));
         private static readonly long serialVersionUID = 184L;
-        private ICrossReference metadataflowRef;
-        private ICrossReference metaDataProviderRef;
+        private CrossReferenceImpl metadataflowRef;
+        private CrossReferenceImpl metaDataProviderRef;
         private List<IStructureReference> targets = new List<IStructureReference>();
 
         /// <summary>
@@ -223,7 +223,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             return mutable.ImmutableInstance;
         }
 
-        private ISet<ICrossReference> GetCrossReferences()
+        private HashSet<ICrossReference> GetCrossReferences()
         {
             var references = new HashSet<ICrossReference>();
             if (metaDataProviderRef != null)

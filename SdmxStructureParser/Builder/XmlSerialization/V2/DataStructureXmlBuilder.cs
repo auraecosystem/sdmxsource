@@ -155,10 +155,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <param name="componentsType">Type of the components.</param>
         private void HandleAttributes(
             IDataStructureObject buildFrom, 
-            ICollection<IComponent> crossSectionalAttachDataSet, 
-            ICollection<IComponent> crossSectionalAttachGroup, 
-            ICollection<IComponent> crossSectionalAttachSection, 
-            ICollection<IComponent> crossSectionalAttachObservation, 
+            List<IComponent> crossSectionalAttachDataSet, 
+            List<IComponent> crossSectionalAttachGroup, 
+            List<IComponent> crossSectionalAttachSection, 
+            List<IComponent> crossSectionalAttachObservation, 
             ICrossSectionalDataStructureObject crossSectionalDataStructureObject, 
             ComponentsType componentsType)
         {
@@ -247,10 +247,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <param name="componentsType">Type of the components.</param>
         private void HandleTimeDimension(
             IDataStructureObject buildFrom, 
-            ICollection<IComponent> crossSectionalAttachDataSet, 
-            ICollection<IComponent> crossSectionalAttachGroup, 
-            ICollection<IComponent> crossSectionalAttachSection, 
-            ICollection<IComponent> crossSectionalAttachObservation, 
+            List<IComponent> crossSectionalAttachDataSet, 
+            List<IComponent> crossSectionalAttachGroup, 
+            List<IComponent> crossSectionalAttachSection, 
+            List<IComponent> crossSectionalAttachObservation, 
             ComponentsType componentsType)
         {
             if (buildFrom.TimeDimension != null)
@@ -293,10 +293,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         private void HandleDimensions(
             ICollection<IDimension> currentDims, 
             ICrossSectionalDataStructureObject crossSectionalDataStructureObject, 
-            ICollection<IComponent> crossSectionalAttachDataSet, 
-            ICollection<IComponent> crossSectionalAttachGroup, 
-            ICollection<IComponent> crossSectionalAttachSection, 
-            ICollection<IComponent> crossSectionalAttachObservation, 
+            List<IComponent> crossSectionalAttachDataSet, 
+            List<IComponent> crossSectionalAttachGroup, 
+            List<IComponent> crossSectionalAttachSection, 
+            List<IComponent> crossSectionalAttachObservation, 
             ComponentsType componentsType)
         {
             if (ObjectUtil.ValidCollection(currentDims))

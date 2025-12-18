@@ -189,7 +189,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <summary>
         /// Collection of value lists
         /// </summary>
-        private readonly ISet<IValueListMutableObject> _valueLists;
+        private readonly HashSet<IValueListMutableObject> _valueLists;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MutableObjectsImpl" /> class.

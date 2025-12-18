@@ -47,7 +47,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     The case cade list.
         /// </summary>
-        private readonly IList<string> _caseCadeList;
+        private readonly List<string> _caseCadeList;
 
         /// <summary>
         ///     The id.
@@ -66,13 +66,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         /// warnings 
         /// </summary>
-        private readonly IList<string> _warnings = new List<string>();
+        private readonly List<string> _warnings = new List<string>();
         /// <summary>
         /// True if the code prefix should be removed before validation; otherwise, false.
         /// </summary>
         private bool _removePrefix;
 
-        private IDictionary<string, ISdmxPeriod> _validity = new Dictionary<string, ISdmxPeriod>();
+        private Dictionary<string, ISdmxPeriod> _validity = new Dictionary<string, ISdmxPeriod>();
 
 
         /// <summary>
@@ -96,7 +96,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             _caseCadeList = new List<string>();
             _id = mutable.Id;
             _removePrefix = mutable.IsRemovePrefix;
-            ISet<string> ensureUnique = new HashSet<string>(StringComparer.Ordinal);
+            var ensureUnique = new HashSet<string>(StringComparer.Ordinal);
             foreach(var value in mutable.KeyValues)
             {
                 // ISet.Add returns true if the item doesn't exist already in the Set

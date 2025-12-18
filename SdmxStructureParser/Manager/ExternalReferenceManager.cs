@@ -104,7 +104,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             bool isLienient)
         {
             _log.DebugFormat("Check for External References, Substititue={0} Lienient={1}", isSubstitute, isLienient);
-            ISdmxObjects returnBeans = new SdmxObjectsImpl();
+            var returnBeans = new SdmxObjectsImpl();
             if (structures == null)
             {
                 return returnBeans;

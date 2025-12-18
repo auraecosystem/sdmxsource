@@ -50,12 +50,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     The _key values.
         /// </summary>
-        private readonly IList<IConstrainedKeyValue> _keyValues;
+        private readonly List<IConstrainedKeyValue> _keyValues;
 
         /// <summary>
         ///     The _component values
         /// </summary>
-        private readonly IList<IConstrainedKeyValue> _componentValues;
+        private readonly List<IConstrainedKeyValue> _componentValues;
 
         /// <summary>
         ///     The validity Period
@@ -341,7 +341,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            ISet<string> idSet = new HashSet<string>();
+            var idSet = new HashSet<string>();
             int count = 0;
             int coundWildCard = 0;
 

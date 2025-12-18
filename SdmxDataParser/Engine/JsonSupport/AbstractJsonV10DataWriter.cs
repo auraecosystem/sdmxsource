@@ -67,9 +67,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private readonly Dictionary<string, Dictionary<string, Tuple<ICode, int>>> _codelistItemOrderMap;
-        private readonly IList<IAnnotation> _annotations;
-        private readonly IList<IFooterMessage> _errors;
-        private readonly ISet<string> _missingCodelistCodes;
+        private readonly List<IAnnotation> _annotations;
+        private readonly List<IFooterMessage> _errors;
+        private readonly HashSet<string> _missingCodelistCodes;
 
         /// <summary>
         /// Dictionary used for storing group attribute values provided in non-series keyables
@@ -642,7 +642,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 return;
             }
 
-            JsonGenerator.WriteStringField(propertyName, translations.First().Value);
+            JsonGenerator.WriteStringField(propertyName, translations[0].Value);
 
             JsonGenerator.WriteObjectFieldStart(arrayPropertyName);
 
@@ -678,7 +678,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 return;
             }
 
-            JsonGenerator.WriteStringField(propertyName, translations.First().Value);
+            JsonGenerator.WriteStringField(propertyName, translations[0].Value);
 
             JsonGenerator.WriteObjectFieldStart(arrayPropertyName);
 
@@ -890,7 +890,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             }
         }
 
-        private IList<IAnnotation> MergeStructureAnnotations(IList<IAnnotation> dataflowAnnotations, IList<IAnnotation> dsdAnnotations)
+        private static IList<IAnnotation> MergeStructureAnnotations(IList<IAnnotation> dataflowAnnotations, IList<IAnnotation> dsdAnnotations)
         {
             if (!ObjectUtil.ValidCollection(dataflowAnnotations))
                 return dsdAnnotations;

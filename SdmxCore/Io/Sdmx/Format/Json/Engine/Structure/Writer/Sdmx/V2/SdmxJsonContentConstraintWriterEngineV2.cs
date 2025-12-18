@@ -88,7 +88,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             }
         }
 
-        private void WriteCubeRegion(IList<ICubeRegion> asList, JsonGenerator jsonGenerator, IContentConstraintObject maint)
+        private static void WriteCubeRegion(IList<ICubeRegion> asList, JsonGenerator jsonGenerator, IContentConstraintObject maint)
         {
             if (!asList.Any())
             {
@@ -106,7 +106,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             jsonGenerator.WriteEndArray();
         }
 
-        private void WriteKeyValues(IList<IKeyValues> kvsList, string nodeName, JsonGenerator jsonGenerator)
+        private static void WriteKeyValues(IList<IKeyValues> kvsList, string nodeName, JsonGenerator jsonGenerator)
         {
             if (!ObjectUtil.ValidCollection(kvsList))
             {
@@ -120,7 +120,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             jsonGenerator.WriteEndArray();
         }
 
-        private void WriteKeyValues(IKeyValues kvs, JsonGenerator jsonGenerator)
+        private static void WriteKeyValues(IKeyValues kvs, JsonGenerator jsonGenerator)
         {
             jsonGenerator.WriteStartObject();
             SdmxJsonStaticHelper.WriteNonNullString(jsonGenerator, "id", kvs.Id);
@@ -169,7 +169,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             }
         }
 
-        private void WriteTimeRange(JsonGenerator jsonGenerator, ITimeRange timeRange)
+        private static void WriteTimeRange(JsonGenerator jsonGenerator, ITimeRange timeRange)
         {
             if (timeRange == null)
             {
@@ -210,9 +210,9 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             jsonGenerator.WriteEndObject();
         }
 
-        private IList<ICubeRegion> GetAsList(IContentConstraintObject maint)
+        private static List<ICubeRegion> GetAsList(IContentConstraintObject maint)
         {
-            IList<ICubeRegion> retList = new List<ICubeRegion>();
+            var retList = new List<ICubeRegion>();
             ICubeRegion includeCube = maint.IncludedCubeRegion;
             ICubeRegion excludeCube = maint.ExcludedCubeRegion;
             if (includeCube != null)
@@ -227,7 +227,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             return retList;
         }
 
-        private bool IsCubeIncluded(ICubeRegion cube, IContentConstraintObject maint)
+        private static bool IsCubeIncluded(ICubeRegion cube, IContentConstraintObject maint)
         {
             if (cube == maint.IncludedCubeRegion)
             {

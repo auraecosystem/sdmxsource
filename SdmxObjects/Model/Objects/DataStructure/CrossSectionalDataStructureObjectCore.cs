@@ -55,12 +55,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     The _attribute to measures map.
         /// </summary>
-        private readonly IDictionary<string, IList<ICrossSectionalMeasure>> _attributeToMeasuresMap = new Dictionary<string, IList<ICrossSectionalMeasure>>();
+        private readonly Dictionary<string, IList<ICrossSectionalMeasure>> _attributeToMeasuresMap = new Dictionary<string, IList<ICrossSectionalMeasure>>();
 
         /// <summary>
         ///     The codelist map.
         /// </summary>
-        private readonly IDictionary<string, ICrossReference> _codelistMap = new Dictionary<string, ICrossReference>();
+        private readonly Dictionary<string, ICrossReference> _codelistMap = new Dictionary<string, ICrossReference>();
 
         /// <summary>
         ///     The _cross sectional attach data set.
@@ -85,12 +85,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     The _cross sectional measures.
         /// </summary>
-        private readonly IList<ICrossSectionalMeasure> _crossSectionalMeasures = new List<ICrossSectionalMeasure>();
+        private readonly List<ICrossSectionalMeasure> _crossSectionalMeasures = new List<ICrossSectionalMeasure>();
 
         /// <summary>
         ///     The measure dimensions.
         /// </summary>
-        private readonly IList<string> _measureDimensions = new List<string>();
+        private readonly List<string> _measureDimensions = new List<string>();
 
         #endregion
         
@@ -497,11 +497,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///     The return types.
         /// </param>
         /// <returns>
-        ///     The <see cref="IList{T}" /> .
+        ///     The <see cref="List{T}" /> .
         /// </returns>
-        private static IList<IComponent> GetComponets(IEnumerable<IComponent> listToGetFrom, params SdmxStructureType[] returnTypes)
+        private static List<IComponent> GetComponets(IEnumerable<IComponent> listToGetFrom, params SdmxStructureType[] returnTypes)
         {
-            IList<IComponent> returnList = new List<IComponent>();
+            var returnList = new List<IComponent>();
 
             foreach (IComponent currentComponent in listToGetFrom)
             {
@@ -865,7 +865,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                         "Cross Sectional Measure attributeObject reference id '" + attributeId + "' " + "is referencing structure of type '" + component.StructureType.StructureType + "'");
                 }
 
-                IList<ICrossSectionalMeasure> measureList = new List<ICrossSectionalMeasure>();
+                var measureList = new List<ICrossSectionalMeasure>();
 
                 foreach (string measureId in measureIds)
                 {
@@ -912,7 +912,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
             //// Reverted changes that were made during sync
             //// Please do not change unless you are sure.
-            ISet<IComponent> crossSectionalAttached = new HashSet<IComponent>(_crossSectionalAttachDataSet);
+            var crossSectionalAttached = new HashSet<IComponent>(_crossSectionalAttachDataSet);
             crossSectionalAttached.UnionWith(_crossSectionalAttachGroup);
             crossSectionalAttached.UnionWith(_crossSectionalAttachSection);
             crossSectionalAttached.UnionWith(_crossSectionalAttachObservation);

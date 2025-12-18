@@ -52,27 +52,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <summary>
         ///     The identifiable target.
         /// </summary>
-        private readonly IList<IIdentifiableTarget> _identifiableTarget = new List<IIdentifiableTarget>();
+        private readonly List<IIdentifiableTarget> _identifiableTarget = new List<IIdentifiableTarget>();
 
         /// <summary>
         ///     The iconstraint content target.
         /// </summary>
-        private readonly IConstraintContentTarget _constraintContentTarget;
+        private readonly ConstraintContentTargetCore _constraintContentTarget;
 
         /// <summary>
         ///     The idata set target.
         /// </summary>
-        private readonly IDataSetTarget _dataSetTarget;
+        private readonly DataSetTargetCore _dataSetTarget;
 
         /// <summary>
         ///     The ikey descriptor values target.
         /// </summary>
-        private readonly IKeyDescriptorValuesTarget _keyDescriptorValuesTarget;
+        private readonly KeyDescriptorValuesTargetCore _keyDescriptorValuesTarget;
 
         /// <summary>
         ///     The ireport period target.
         /// </summary>
-        private readonly IReportPeriodTarget _reportPeriodTarget;
+        private readonly ReportPeriodTargetCore _reportPeriodTarget;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MetadataTargetCore" /> class.
@@ -476,7 +476,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         private void Validate()
         {
             if (_keyDescriptorValuesTarget == null && _dataSetTarget == null && _reportPeriodTarget == null
-                && _constraintContentTarget == null && !ObjectUtil.ValidCollection(_identifiableTarget))
+                && _constraintContentTarget == null && !ObjectUtil.ValidCollection<IIdentifiableTarget>(_identifiableTarget))
             {
                 throw new SdmxSemmanticException(
                     "Metadata Target must provide at least one target (key descriptor values, dataset, constraint content, report period, or identifiable object)");

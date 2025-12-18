@@ -94,7 +94,7 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Builder
 
             if (query.LastUpdatedDate != null)
             {
-                ISdmxDate sdmxDate = new SdmxDateCore(query.LastUpdatedDate.Date);
+                var sdmxDate = new SdmxDateCore(query.LastUpdatedDate.Date);
                 queryParameters.Put("updatedAfter",
                                 sdmxDate.Convert(TimeFormat.DateTime).DateInSdmxFormat);
             }
@@ -121,7 +121,7 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Builder
 
         private static void ExtractTimeFilters(IAvailableConstraintQueryWithComponentFilters query, IDictionary<string, string> queryParameters)
         {
-            IList<string> values = new List<string>();
+            var values = new List<string>();
             foreach (ICommonTimePeriodFilter filter in query.TimeFilters)
             {
                 AppendLogicalOperatorIfNotEmpty(values, filter.LogicalOperator);
@@ -165,7 +165,7 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Builder
                     values.Add(filter.EndPeriod.DateInSdmxFormat);
                 }
             }
-            if (values.Any())
+            if (values.Count > 0)
             {
                 queryParameters.Put(GetCompParameter(DimensionObject.TimeDimensionFixedId), string.Join("", values));
             }
@@ -174,14 +174,14 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Builder
         private static string ExtractSeriesKey(IAvailableConstraintQueryWithComponentFilters query, IList<IDimension> IdimensionObjects)
         {
             StringBuilder seriesKeyBuilder = new StringBuilder();
-            IList<IKeyValues> selections = query.Selections.ToList();
+            List<IKeyValues> selections = query.Selections.ToList();
 
-            IList<string> dimensionValues = new List<string>();
+            var dimensionValues = new List<string>();
             // it must in the order of the dimensions in the DSD
             foreach (IDimension dimension in IdimensionObjects)
             {
                 string id = dimension.Id;
-                IList<IKeyValues> selectionsForConcept = selections.Where(e => e.Id.Equals(dimension.Id)).ToList();
+                var selectionsForConcept = selections.Where(e => e.Id.Equals(dimension.Id)).ToList();
 
                 if (query.HasSelectionForConcept(id))
                 {
@@ -191,7 +191,7 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Builder
                     }
                     else
                     {
-                        string value = selectionsForConcept[0].Values.First(); //Get(0);
+                        string value = selectionsForConcept[0].Values[0]; //Get(0);
                         dimensionValues.Add(value);
                     }
                 }
@@ -200,7 +200,7 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Builder
                     dimensionValues.Add("*");
                 }
             }
-            if (dimensionValues.Where(e => e.Equals("*")).Count() == dimensionValues.Count)
+            if (dimensionValues.Count(e => e.Equals("*")) == dimensionValues.Count)
             {
                 return "*";
             }
@@ -217,7 +217,7 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Builder
             foreach (ComponentFilter componentFilter in query.ComponentFilters)
             {
                 string id = componentFilter.ComponentName;
-                IList<string> values = new List<string>();
+                var values = new List<string>();
                 IComponentFilterIterator iterator = componentFilter.StartIterator();
                 while (iterator.MoveNext())
                 {
@@ -255,9 +255,9 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Builder
             return $"c[{id}]";
         }
 
-        private static void AppendLogicalOperatorIfNotEmpty(IList<string> values, LogicalOperator logicalOperator)
+        private static void AppendLogicalOperatorIfNotEmpty(List<string> values, LogicalOperator logicalOperator)
         {
-            if (values.Any())
+            if (values.Count > 0)
             {
                 if (logicalOperator == LogicalOperator.And)
                 {
@@ -318,7 +318,7 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Builder
             }
         }
 
-        private string GetResource(IAvailableConstraintQueryWithComponentFilters structureQuery)
+        private static string GetResource(IAvailableConstraintQueryWithComponentFilters structureQuery)
         {
             // TODO add support for provisionagreement/datastructure
             return "dataflow";

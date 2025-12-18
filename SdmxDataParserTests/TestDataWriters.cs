@@ -2079,7 +2079,7 @@ namespace SdmxDataParserTests
             }
         }
 
-        private List<string> WriteCsvFile(string filePath, DataEnumType dataEnumType, SdmxCsvOptions csvOptions, bool clearAttributes, out IDataStructureObject dsd, Action<IDataWriterEngine> writeCsv)
+        private static List<string> WriteCsvFile(string filePath, DataEnumType dataEnumType, SdmxCsvOptions csvOptions, bool clearAttributes, out IDataStructureObject dsd, Action<IDataWriterEngine> writeCsv)
         {
             var dataType = DataType.GetFromEnum(dataEnumType);
             var sdmxObjects = GetSdmxObjects(filePath);

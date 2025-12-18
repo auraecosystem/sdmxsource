@@ -60,7 +60,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             return base.ProcessItemSchemeField(itmSch, jReader, fieldName, value);
         }
 
-        private void ProcessCodelistExtension(ICodelistMutableObject itmSch, JsonReader jReader)
+        private static void ProcessCodelistExtension(ICodelistMutableObject itmSch, JsonReader jReader)
         {
             var rule = new CodelistInheritanceRuleMutableCore();
             while (jReader.MoveNext())
@@ -91,7 +91,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             itmSch.CodelistExtensions.Add(rule);
         }
 
-        private void HandleCodeSelection(JsonReader jReader, CodelistInheritanceRuleMutableCore rule, bool exclusive)
+        private static void HandleCodeSelection(JsonReader jReader, CodelistInheritanceRuleMutableCore rule, bool exclusive)
         {
             //NOTE SDMXSOURCE_SDMXCORE CHANGE: USING EXISTING ICodelistInheritanceRuleBean instead of sdmxcore's ICodelistInheritanceRuleBean
             List<IMemberValueMutableObject> memberValues = new List<IMemberValueMutableObject>();
@@ -105,7 +105,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             rule.CodeSelection = codeSelection;
         }
 
-        private void ProcessCodelistExtensionValues(List<IMemberValueMutableObject> memberValues, JsonReader jReader)
+        private static void ProcessCodelistExtensionValues(List<IMemberValueMutableObject> memberValues, JsonReader jReader)
         {
             while (jReader.MoveNext())
             {
@@ -132,7 +132,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             }
         }
 
-        private void ProcessCodelistMemberValues(List<IMemberValueMutableObject> includedValues, JsonReader jReader)
+        private static void ProcessCodelistMemberValues(List<IMemberValueMutableObject> includedValues, JsonReader jReader)
         {
             while (jReader.MoveNext())
             {
@@ -147,7 +147,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             }
         }
 
-        private void ProcessCodelistMemberValue(List<IMemberValueMutableObject> includedValues, JsonReader jReader)
+        private static void ProcessCodelistMemberValue(List<IMemberValueMutableObject> includedValues, JsonReader jReader)
         {
             bool cascade = false;
             string value = null;
@@ -177,7 +177,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             }
         }
 
-        private ICodeMutableObject ReadCodeBean(JsonReader jReader)
+        private static CodeMutableCore ReadCodeBean(JsonReader jReader)
         {
             var aCode = new CodeMutableCore();
             while (jReader.MoveNext())

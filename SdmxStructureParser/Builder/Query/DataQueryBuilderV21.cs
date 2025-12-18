@@ -80,7 +80,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 throw new ArgumentNullException("structureRetrievalManager");
             }
 
-            IList<IComplexDataQuery> returnList = new List<IComplexDataQuery>();
+            var returnList = new List<IComplexDataQuery>();
             DataReturnDetailsType returnDetails = dataQueryType.ReturnDetails;
             DataParametersAndType dataWhere = dataQueryType.DataWhere;
 
@@ -90,7 +90,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             int? lastNObs = GetReturnDetailsLastNobs(returnDetails);
             int defaultLimit = GetReturnDetailsDefaultLimit(returnDetails);
             ObservationAction obsAction = GetReturnDetailsObsAction(returnDetails);
-            IList<object> structureReferenceDetails = GetStructureRefDetails(returnDetails);
+            List<object> structureReferenceDetails = GetStructureRefDetails(returnDetails);
             string dimensionAtObservation = (structureReferenceDetails != null) ? (string)structureReferenceDetails[0] : null;
             bool hasExplicitMeasures = (structureReferenceDetails != null && structureReferenceDetails.Count > 1) && (bool)structureReferenceDetails[1];
 
@@ -163,7 +163,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 }
             }
 
-            IList<IComplexComponentValue> values = new List<IComplexComponentValue>();
+            var values = new List<IComplexComponentValue>();
             values.Add(value);
             IComplexDataQuerySelection newSelection = new ComplexDataQuerySelectionImpl(conceptId, values);
             complexSelections.Add(newSelection);
@@ -218,7 +218,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             ISdmxDate dateTo, 
             OrderedOperator dateToOperator, 
             ISet<IComplexComponentValue> primaryMeasureValues, 
-            ISet<IComplexDataQuerySelectionGroup> complexDataQuerySelectionGroups)
+            HashSet<IComplexDataQuerySelectionGroup> complexDataQuerySelectionGroups)
         {
             if (ObjectUtil.ValidCollection(complexSelections) || dateFrom != null || dateTo != null || ObjectUtil.ValidCollection(primaryMeasureValues))
             {
@@ -235,7 +235,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// <returns>
         ///     The time range object.
         /// </returns>
-        private static ITimeRange BuildTimeRange(TimeRangeValueType timeRangeValueType)
+        private static TimeRangeCore BuildTimeRange(TimeRangeValueType timeRangeValueType)
         {
             bool range = false;
             ISdmxDate startDate = null;
@@ -341,9 +341,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// <returns>
         /// The set with the ComplexComponentValue objects.
         /// </returns>
-        private static ISet<IComplexComponentValue> GetComplexComponentValues(DataStructureComponentValueQueryType compValue, SdmxStructureEnumType compType)
+        private static HashSet<IComplexComponentValue> GetComplexComponentValues(DataStructureComponentValueQueryType compValue, SdmxStructureEnumType compType)
         {
-            ISet<IComplexComponentValue> comValues = new HashSet<IComplexComponentValue>();
+            var comValues = new HashSet<IComplexComponentValue>();
             IComplexComponentValue comValue;
 
             // Numeric Values
@@ -535,9 +535,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// <returns>
         /// A list of time range objects.
         /// </returns>
-        private static IList<ITimeRange> GetDataWhereUpdatedDates(DataParametersAndType dataWhere)
+        private static List<ITimeRange> GetDataWhereUpdatedDates(DataParametersAndType dataWhere)
         {
-            IList<ITimeRange> updatedDates = new List<ITimeRange>();
+            var updatedDates = new List<ITimeRange>();
             if (dataWhere.Updated.Count > 0)
             {
                 // there should exist one or 2 time range values
@@ -689,9 +689,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         ///     and second element of the list the hasExplicitMeasures value if exists. Can be NULL if a structure Ref is not
         ///     specified
         /// </returns>
-        private static IList<object> GetStructureRefDetails(DataReturnDetailsType returnDetails)
+        private static List<object> GetStructureRefDetails(DataReturnDetailsType returnDetails)
         {
-            IList<object> structureRefDetails = null;
+            List<object> structureRefDetails = null;
 
             // string dimensionAtObservation = null;
             if (returnDetails.Structure != null && returnDetails.Structure.Count > 0)
@@ -892,14 +892,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// <returns>
         ///     The complex data query groups.
         /// </returns>
-        private static ISet<IComplexDataQuerySelectionGroup> BuildComplexDataQueryGroups(
+        private static HashSet<IComplexDataQuerySelectionGroup> BuildComplexDataQueryGroups(
             DataParametersAndType dataWhere, 
             ISdmxObjectRetrievalManager structureRetrievalManager, 
             ISet<IDataProvider> dataProviders)
         {
-            ISet<IComplexDataQuerySelectionGroup> complexDataQuerySelectionGroups = new HashSet<IComplexDataQuerySelectionGroup>();
-            ISet<IComplexDataQuerySelection> complexSelections = new HashSet<IComplexDataQuerySelection>();
-            ISet<IComplexComponentValue> primaryMeasureValues = new HashSet<IComplexComponentValue>();
+            var complexDataQuerySelectionGroups = new HashSet<IComplexDataQuerySelectionGroup>();
+            var complexSelections = new HashSet<IComplexDataQuerySelection>();
+            var primaryMeasureValues = new HashSet<IComplexComponentValue>();
             OrderedOperator dateFromOperator = OrderedOperator.GetFromEnum(OrderedOperatorEnumType.Equal);
             OrderedOperator dateToOperator = OrderedOperator.GetFromEnum(OrderedOperatorEnumType.Equal);
             ISdmxDate dateFrom = null;
@@ -1023,9 +1023,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// <returns>
         ///     The data providers, an empty list if unspecified in the data query.
         /// </returns>
-        private static ISet<IDataProvider> GetDataWhereDataProviders(DataParametersAndType dataWhere, ISdmxObjectRetrievalManager structureRetrievalManager)
+        private static HashSet<IDataProvider> GetDataWhereDataProviders(DataParametersAndType dataWhere, ISdmxObjectRetrievalManager structureRetrievalManager)
         {
-            ISet<IDataProvider> dataProviders = new HashSet<IDataProvider>();
+            var dataProviders = new HashSet<IDataProvider>();
             if (dataWhere.DataProvider != null && dataWhere.DataProvider.Count > 0)
             {
                 foreach (DataProviderReferenceType dataProviderRefType in dataWhere.DataProvider)

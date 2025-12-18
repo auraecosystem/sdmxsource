@@ -54,17 +54,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// <summary>
         ///     The provisioning metadata.
         /// </summary>
-        private readonly IList<ICrossReference> _provisioningMetadata;
+        private readonly List<ICrossReference> _provisioningMetadata;
 
         /// <summary>
         ///     The reporting categories.
         /// </summary>
-        private readonly IList<IReportingCategoryObject> _reportingCategories;
+        private readonly List<IReportingCategoryObject> _reportingCategories;
 
         /// <summary>
         ///     The structural metadata.
         /// </summary>
-        private readonly IList<ICrossReference> _structuralMetadata;
+        private readonly List<ICrossReference> _structuralMetadata;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ReportingCategoryCore" /> class.
@@ -396,8 +396,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (ObjectUtil.ValidCollection(_provisioningMetadata)
-                && ObjectUtil.ValidCollection(_structuralMetadata))
+            if (ObjectUtil.ValidCollection<ICrossReference>(_provisioningMetadata)
+                && ObjectUtil.ValidCollection<ICrossReference>(_structuralMetadata))
             {
                 throw new SdmxSemmanticException(
                     "Reporting Category can not have both structural metadata and provisioning metadata");

@@ -70,7 +70,7 @@ namespace Org.Sdmxsource.Util.Io
                 throw new ArgumentNullException("stream");
             }
 
-            TextReader reader = new StreamReader(stream);
+            var reader = new StreamReader(stream);
             string line;
             var firstXRows = new List<string>();
             while (firstXRows.Count < numLines && (line = reader.ReadLine()) != null)

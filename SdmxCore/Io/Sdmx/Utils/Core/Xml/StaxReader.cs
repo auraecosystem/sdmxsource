@@ -40,7 +40,7 @@ namespace Io.Sdmx.Utils.Core.Xml
         private Stream _stream;
         private XmlReader _streamReader;
 
-        private IDictionary<string, string> _attributes;
+        private Dictionary<string, string> _attributes;
         private string _elementName;
         private bool _isStartElement;
         private bool _pop;

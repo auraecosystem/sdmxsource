@@ -69,7 +69,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
 
             AppendDataflow(dataQuery, sb);
 
-            IDictionary<string, ISet<string>> selections = new Dictionary<string, ISet<string>>();
+            var selections = new Dictionary<string, ISet<string>>();
 
             DateTime? dateFrom = null;
             DateTime? dateTo = null;
@@ -115,7 +115,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
         /// <param name="keyFamily">The key family.</param>
         /// <param name="sb">The buffer to append to.</param>
         /// <param name="selections">The selections.</param>
-        private static void AppendDimensions(IDataStructureObject keyFamily, StringBuilder sb, IDictionary<string, ISet<string>> selections)
+        private static void AppendDimensions(IDataStructureObject keyFamily, StringBuilder sb, Dictionary<string, ISet<string>> selections)
         {
             string concatPeriod = string.Empty;
 
@@ -222,7 +222,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
         /// <param name="sb">The buffer to append to.</param>
         /// <param name="dateFrom">The date from.</param>
         /// <param name="dateTo">The date to.</param>
-        private void AppendParameter(IDataQuery dataQuery, StringBuilder sb, DateTime? dateFrom, DateTime? dateTo)
+        private static void AppendParameter(IDataQuery dataQuery, StringBuilder sb, DateTime? dateFrom, DateTime? dateTo)
         {
             bool firstAppend = true;
             if (dataQuery.FirstNObservations != null && dataQuery.FirstNObservations != 0)
@@ -283,7 +283,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
         /// <param name="param">The parameter</param>
         /// <param name="value">The value</param>
         /// <param name="sb">The string builder</param>
-        private void AppendParam(bool firstAppend, string param, object value, StringBuilder sb)
+        private static void AppendParam(bool firstAppend, string param, object value, StringBuilder sb)
         {
             if (firstAppend)
             {

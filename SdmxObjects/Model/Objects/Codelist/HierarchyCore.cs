@@ -51,7 +51,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <summary>
         ///     The _code refs.
         /// </summary>
-        private readonly IList<IHierarchicalCode> _codeRefs;
+        private readonly List<IHierarchicalCode> _codeRefs;
 
         /// <summary>
         ///     The _has formal levels.
@@ -208,7 +208,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                     levelMap.Add(Convert.ToInt32(levl.Order), levl);
                 }
 
-                IList<LevelType> levelList = new List<LevelType>();
+                var levelList = new List<LevelType>();
 
                 for (int i = 1; i <= levelMap.Count; i++)
                 {
@@ -414,7 +414,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (!ObjectUtil.ValidCollection(_codeRefs))
+            if (!ObjectUtil.ValidCollection<IHierarchicalCode>(_codeRefs))
             {
                 throw new SdmxSemmanticException("Hierarchy must contain at least one hierarchical code");
             }
@@ -434,7 +434,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
-        private void ValidateHasLevel(IList<IHierarchicalCode> codeRefs0)
+        private static void ValidateHasLevel(IList<IHierarchicalCode> codeRefs0)
         {
             if (codeRefs0 != null)
             {

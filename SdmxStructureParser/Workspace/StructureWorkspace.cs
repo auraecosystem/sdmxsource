@@ -80,7 +80,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         /// <summary>
         ///     The structure writing manager.
         /// </summary>
-        private readonly IStructureWriterManager _structureWritingManager = new StructureWriterManager();
+        private readonly StructureWriterManager _structureWritingManager = new StructureWriterManager();
 
         /// <summary>
         /// The super beans builder
@@ -90,7 +90,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         /// <summary>
         ///     The all sdmxObjects.
         /// </summary>
-        private ISdmxObjects _allSdmxObjects;
+        private SdmxObjectsImpl _allSdmxObjects;
 
         /// <summary>
         ///     The cross referenced sdmxObjects.
@@ -252,7 +252,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
             }
 
             ISet<IMaintainableObject> maintainablesSubset = new HashSet<IMaintainableObject>();
-            IDictionaryOfSets<IIdentifiableObject, IIdentifiableObject> crossReferencedSubset = new DictionaryOfSets<IIdentifiableObject, IIdentifiableObject>();
+            var crossReferencedSubset = new DictionaryOfSets<IIdentifiableObject, IIdentifiableObject>();
 
             for (int i = 0; i < query.Length; i++)
             {
@@ -373,7 +373,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         {
             if (_retrieveCrossRefefences)
             {
-                ICrossReferenceResolverEngine crossRefResolver = new CrossReferenceResolverEngineCore();
+                var crossRefResolver = new CrossReferenceResolverEngineCore();
                 _crossReferencedObjects = crossRefResolver.ResolveReferences(_sdmxObjects, _retrieveAgencies, _resolutionDepth, _retrievalManager);
             }
 

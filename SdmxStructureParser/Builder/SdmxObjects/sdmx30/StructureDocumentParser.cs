@@ -58,7 +58,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects.sdmx30
 
         private IHeader _headerObject;
 
-        private ISdmxObjects _sdmxObjects;
+        private SdmxObjectsImpl _sdmxObjects;
 
         private readonly StructuresParsingEngine _structures = new StructuresParsingEngine();
 
@@ -99,7 +99,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects.sdmx30
         /// Process Structure Header
         /// </summary>
         /// <returns></returns>
-        private IHeader ProcessHeader()
+        private HeaderImpl ProcessHeader()
         {
             string id = null;
             DateTime? prepared = null;
@@ -179,8 +179,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects.sdmx30
         /// <param name="receiver">The receiver.</param>
         /// <param name="sender">The sender.</param>
         /// <param name="test">if set to <c>true</c> [test].</param>
-        /// <returns>The <see cref="IHeader"/>.</returns>
-        private IHeader BuildHeader(
+        /// <returns>The <see cref="HeaderImpl"/>.</returns>
+        private static HeaderImpl BuildHeader(
             string id,
             DateTime? prepared,
             IList<ITextTypeWrapper> name,
@@ -208,12 +208,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects.sdmx30
                 test);
         }
 
-        private void AddItemToLang(ICollection<ITextTypeWrapper> texts, string value, string lang)
+        private static void AddItemToLang(List<ITextTypeWrapper> texts, string value, string lang)
         {
             texts.Add(new TextTypeWrapperImpl(lang, value, null));
         }
 
-        private IContact ProcessContact()
+        private ContactCore ProcessContact()
         {
             var name = new List<ITextTypeWrapper>();
             var role = new List<ITextTypeWrapper>();
@@ -282,8 +282,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects.sdmx30
         /// Process Party XML element
         /// </summary>
         /// <param name="partyNodeName">Xml Node</param>
-        /// <returns>IParty</returns>
-        private IParty ProcessParty(ElementNameTable partyNodeName)
+        /// <returns>PartyCore</returns>
+        private PartyCore ProcessParty(ElementNameTable partyNodeName)
         {
             bool isEmptyElement = reader.IsEmptyElement;
             string id = reader.GetAttribute(AttributeNameTable.id);

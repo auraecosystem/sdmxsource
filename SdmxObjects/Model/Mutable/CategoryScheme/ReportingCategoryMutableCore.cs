@@ -41,17 +41,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
         /// <summary>
         ///     The reporting categories.
         /// </summary>
-        private readonly IList<IReportingCategoryMutableObject> _reportingCategories;
+        private readonly List<IReportingCategoryMutableObject> _reportingCategories;
 
         /// <summary>
         ///     The provisioning metadata.
         /// </summary>
-        private IList<IStructureReference> _provisioningMetadata;
+        private List<IStructureReference> _provisioningMetadata;
 
         /// <summary>
         ///     The structural metadata.
         /// </summary>
-        private IList<IStructureReference> _structuralMetadata;
+        private List<IStructureReference> _structuralMetadata;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ReportingCategoryMutableCore" /> class.

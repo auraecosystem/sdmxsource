@@ -172,7 +172,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme
         /// <returns>The concept mutable object</returns>
         public static IConceptMutableObject GetInstance(string id, string name)
         {
-            IConceptMutableObject newInstance = new ConceptMutableCore();
+            var newInstance = new ConceptMutableCore();
             newInstance.Id = id;
             newInstance.AddName("en", name);
             return newInstance;

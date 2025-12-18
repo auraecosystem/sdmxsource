@@ -66,7 +66,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 throw new ArgumentNullException("queryType");
             }
 
-            IList<IDataQuery> returnList = new List<IDataQuery>();
+            var returnList = new List<IDataQuery>();
 
             foreach (DataWhereType dataWhere in queryType.DataWhere)
             {
@@ -137,7 +137,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             /// <summary>
             ///     The data query selection groups.
             /// </summary>
-            private readonly ISet<IDataQuerySelectionGroup> _dataQuerySelectionGroups;
+            private readonly HashSet<IDataQuerySelectionGroup> _dataQuerySelectionGroups;
 
             /// <summary>
             ///     The default limit
@@ -194,9 +194,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             ///     The structure Retrieval Manager.
             /// </param>
             /// <returns>
-            ///     The <see cref="IDataQuery" />.
+            ///     The <see cref="DataQueryImpl" />.
             /// </returns>
-            public IDataQuery BuildDataQuery(
+            public DataQueryImpl BuildDataQuery(
                 DataWhereType dataWhereType, 
                 ISdmxObjectRetrievalManager structureRetrievalManager)
             {
@@ -288,12 +288,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             /// <param name="dataQuerySelectionGroups">The data query selection groups.</param>
             /// <param name="dataStructureBean">The data structure bean.</param>
             /// <returns>The selections groups with concept i</returns>
-            private static ISet<IDataQuerySelectionGroup> ConvertConceptIdToComponentId(
+            private static HashSet<IDataQuerySelectionGroup> ConvertConceptIdToComponentId(
                 IEnumerable<IDataQuerySelectionGroup> dataQuerySelectionGroups, 
                 IDataStructureObject dataStructureBean)
             {
                 // build
-                IDictionary<string, string> idDictionary = new Dictionary<string, string>(StringComparer.Ordinal);
+                var idDictionary = new Dictionary<string, string>(StringComparer.Ordinal);
                 foreach (var component in dataStructureBean.Components)
                 {
                     if (!string.Equals(component.Id, component.ConceptRef.ChildReference.Id))
@@ -302,11 +302,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                     }
                 }
 
-                ISet<IDataQuerySelectionGroup> newDataQuerySelectionGroups = new HashSet<IDataQuerySelectionGroup>();
+                var newDataQuerySelectionGroups = new HashSet<IDataQuerySelectionGroup>();
 
                 foreach (var dataQuerySelectionGroup in dataQuerySelectionGroups)
                 {
-                    ISet<IDataQuerySelection> selections = new HashSet<IDataQuerySelection>();
+                    var selections = new HashSet<IDataQuerySelection>();
                     foreach (var dataQuerySelection in dataQuerySelectionGroup.Selections)
                     {
                         string componentId;
@@ -435,7 +435,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             /// </exception>
             private void ProcessAnd(AndType andType)
             {
-                ISet<IDataQuerySelection> selections = new HashSet<IDataQuerySelection>();
+                var selections = new HashSet<IDataQuerySelection>();
                 ISdmxDate dateFrom = null;
                 ISdmxDate dateTo = null;
 
@@ -579,7 +579,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             /// </param>
             private void ProcessDataWhere(DataWhereType dataWhereType)
             {
-                ISet<IDataQuerySelection> selections = new HashSet<IDataQuerySelection>();
+                var selections = new HashSet<IDataQuerySelection>();
                 ISdmxDate dateFrom = null;
                 ISdmxDate dateTo = null;
 
@@ -753,15 +753,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             }
 
             /// <summary>
-            ///     Parse <paramref name="obj" /> <c>ToString()</c> method and return it as <see cref="ISdmxDate" />
+            ///     Parse <paramref name="obj" /> <c>ToString()</c> method and return it as <see cref="SdmxDateCore" />
             /// </summary>
             /// <param name="obj">
             ///     The input object.
             /// </param>
             /// <returns>
-            ///     The <see cref="ISdmxDate" />.
+            ///     The <see cref="SdmxDateCore" />.
             /// </returns>
-            private static ISdmxDate ParseDate(object obj)
+            private static SdmxDateCore ParseDate(object obj)
             {
                 return new SdmxDateCore(obj.ToString());
             }

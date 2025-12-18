@@ -114,7 +114,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                     return;
                 }
             }
-            ITextTypeWrapperMutableObject tt = new TextTypeWrapperMutableCore();
+            var tt = new TextTypeWrapperMutableCore();
             tt.Locale = locale;
             tt.Value = name;
             _descriptions.Add(tt);
@@ -135,7 +135,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                     return;
                 }
             }
-            ITextTypeWrapperMutableObject tt = new TextTypeWrapperMutableCore();
+            var tt = new TextTypeWrapperMutableCore();
             tt.Locale = locale;
             tt.Value = name;
             _names.Add(tt);

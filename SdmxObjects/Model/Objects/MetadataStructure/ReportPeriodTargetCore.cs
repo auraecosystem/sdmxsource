@@ -49,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <summary>
         ///     The start time.
         /// </summary>
-        private readonly ISdmxDate _startTime;
+        private readonly SdmxDateCore _startTime;
 
         /// <summary>
         ///     The text type.

@@ -133,7 +133,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Manager
         /// </exception>
         private static void ValidateSupport(ISdmxObjects beans)
         {
-            IList<SdmxStructureEnumType> supportedStructres = new List<SdmxStructureEnumType>();
+            var supportedStructres = new List<SdmxStructureEnumType>();
             supportedStructres.Add(SdmxStructureEnumType.AgencyScheme);
             supportedStructres.Add(SdmxStructureEnumType.Dsd);
             supportedStructres.Add(SdmxStructureEnumType.ConceptScheme);

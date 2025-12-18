@@ -66,7 +66,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 
         private void Validate()
         {
-            if (!_memberValues.Any())
+            if (_memberValues.Count == 0)
             {
                 // TODO ExceptionCode
                 throw new SdmxSemmanticException("Member Value list cannot be empty");

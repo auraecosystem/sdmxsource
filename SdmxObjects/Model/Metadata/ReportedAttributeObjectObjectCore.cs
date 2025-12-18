@@ -49,12 +49,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// <summary>
         ///     The metadata text.
         /// </summary>
-        private readonly IList<ITextTypeWrapper> _metadataText;
+        private readonly List<ITextTypeWrapper> _metadataText;
 
         /// <summary>
         ///     The reported attributeObject.
         /// </summary>
-        private readonly IList<IReportedAttributeObject> _reportedAttribute;
+        private readonly List<IReportedAttributeObject> _reportedAttribute;
 
         /// <summary>
         ///     The simple value.
@@ -64,7 +64,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// <summary>
         ///     The annotations.
         /// </summary>
-        private readonly IList<IAnnotation> _annotations = new List<IAnnotation>();
+        private readonly List<IAnnotation> _annotations = new List<IAnnotation>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ReportedAttributeObjectObjectCore" /> class.

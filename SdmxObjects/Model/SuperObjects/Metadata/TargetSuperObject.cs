@@ -44,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// <summary>
         ///     The reference values
         /// </summary>
-        private readonly IList<IReferenceValueSuperObject> _referenceValues = new List<IReferenceValueSuperObject>();
+        private readonly List<IReferenceValueSuperObject> _referenceValues = new List<IReferenceValueSuperObject>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="TargetSuperObject" /> class.

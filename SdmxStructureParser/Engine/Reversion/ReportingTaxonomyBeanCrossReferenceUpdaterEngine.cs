@@ -71,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
             ICollection<IStructureReference> references, 
             IDictionary<IStructureReference, IStructureReference> updateReferences)
         {
-            IList<IStructureReference> newReferences = new List<IStructureReference>();
+            var newReferences = new List<IStructureReference>();
             if (references != null)
             {
                 foreach (IStructureReference currentSRef in references)
@@ -101,7 +101,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
         /// <param name="updateReferences">
         ///     The update references.
         /// </param>
-        private void UpdateReportingCategories(
+        private static void UpdateReportingCategories(
             IEnumerable<IReportingCategoryMutableObject> reportingCategories, 
             IDictionary<IStructureReference, IStructureReference> updateReferences)
         {

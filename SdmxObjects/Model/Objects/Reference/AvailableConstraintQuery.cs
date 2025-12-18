@@ -332,7 +332,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <returns>ISet&lt;IDataProvider&gt;.</returns>
         protected static ISet<IDataProvider> RetrieveDataProviders(IRestAvailableConstraintQuery dataQuery, ISdmxObjectRetrievalManager retrievalManager)
         {
-            ISet<IDataProvider> dataProviders = new HashSet<IDataProvider>();
+            var dataProviders = new HashSet<IDataProvider>();
             if (dataQuery.ProviderRef != null)
             {
                 ISet<IDataProviderScheme> dataProviderSchemes = retrievalManager.GetMaintainableObjects<IDataProviderScheme>(dataQuery.ProviderRef.MaintainableReference);

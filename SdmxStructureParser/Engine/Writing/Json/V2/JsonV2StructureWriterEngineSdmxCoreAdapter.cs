@@ -39,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.Json.V2
     /// </summary> 
     public class JsonV2StructureWriterEngineSdmxCoreAdapter : IStructureWriterEngine
     {
-        private readonly Io.Sdmx.Core.Sdmx.Api.Engine.Structure.IStructureWriterEngine _sdmxCoreStructureWriterEngine;
+        private readonly SdmxJsonStructureWriterEngineV2 _sdmxCoreStructureWriterEngine;
         private readonly Stream _outputStream;
 
         private readonly string selectedLanguage;
@@ -57,7 +57,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.Json.V2
 
         public void WriteStructures(ISdmxObjects objects)
         {
-            ISet<string> selectedLocaleSet = new HashSet<string>();
+            var selectedLocaleSet = new HashSet<string>();
             selectedLocaleSet.Add(selectedLanguage);
             objects.SetSelectedLocales(selectedLocaleSet);
             _sdmxCoreStructureWriterEngine.WriteStructures(objects, null, _outputStream);

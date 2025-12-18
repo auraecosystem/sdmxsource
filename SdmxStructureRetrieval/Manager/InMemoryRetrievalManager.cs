@@ -2180,12 +2180,12 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         ///     The query.
         /// </param>
         /// <returns>
-        ///     The <see cref="ISet{IMaintainableObject}" />.
+        ///     The <see cref="HashSet{IMaintainableObject}" />.
         /// </returns>
         /// <exception cref="SdmxNotImplementedException">
         ///     <paramref name="query" /> is not for a maintainable.
         /// </exception>
-        private ISet<IMaintainableObject> GetMaintainables(IStructureReference query)
+        private HashSet<IMaintainableObject> GetMaintainables(IStructureReference query)
         {
             if (!query.TargetReference.IsMaintainable)
             {
@@ -2258,14 +2258,14 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
 
                 ISdmxObjects allBeans = beans0;
                 ISdmxObjects referencesToResolve = beans0;
-                ISdmxObjects newReferencesToResolve = new SdmxObjectsImpl();
+                var newReferencesToResolve = new SdmxObjectsImpl();
 
                 int numberBeansLast;
                 do
                 {
                     numberBeansLast = numberBeansCurrent;
 
-                    ISet<string> agencyReferences = new HashSet<string>(StringComparer.Ordinal);
+                    var agencyReferences = new HashSet<string>(StringComparer.Ordinal);
 
                     foreach (IMaintainableObject maint in referencesToResolve.GetAllMaintainables())
                     {
@@ -2301,7 +2301,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             else
             {
                 _log.Debug("resolve references for beans create new cross reference resolver engine");
-                ICrossReferenceResolverEngine resolver = new CrossReferenceResolverEngineCore();
+                var resolver = new CrossReferenceResolverEngineCore();
                 IDictionary<IIdentifiableObject, ISet<IIdentifiableObject>> crossReferenceMap =
                     resolver.ResolveReferences(beans0, false, 0, this);
 
@@ -2390,7 +2390,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
 
                 if (returnStub && ServiceRetrieval != null)
                 {
-                    ISet<T> newSet = new HashSet<T>();
+                    var newSet = new HashSet<T>();
                     foreach (T result in results)
                     {
                         newSet.Add((T)ServiceRetrieval.CreateStub(result));

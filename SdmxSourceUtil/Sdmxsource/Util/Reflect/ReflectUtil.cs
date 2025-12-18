@@ -61,7 +61,7 @@ namespace Org.Sdmxsource.Util.Reflect
                 throw new ArgumentNullException("inputObject");
             }
 
-            ISet<T> returnSet = new HashSet<T>();
+            HashSet<T> returnSet = new HashSet<T>();
             Type referencedClass = typeof(T);
 
             var currentProperties = inputObject.GetType().GetPublicProperties();

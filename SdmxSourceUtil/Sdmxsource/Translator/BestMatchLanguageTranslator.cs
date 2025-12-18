@@ -35,7 +35,7 @@ namespace Org.Sdmxsource.Translator
             }
         }
 
-        private readonly ISet<string> _usedLanguages;
+        private readonly HashSet<string> _usedLanguages;
 
         private readonly ISet<string> _calculatedUsedLanguages;
 
@@ -271,12 +271,12 @@ namespace Org.Sdmxsource.Translator
             // If there are no matches found for the preferred languages and at least one item is requested (e.g. for names where name is mandatory for nameable objects) then
             // - first try to find a translation matching with the default language
             // - if still no match found then take the first item with any localization
-            if (provideAtLeastOneItem && !selectedTexts.Any())
+            if (provideAtLeastOneItem && selectedTexts.Count == 0)
             {
                 var defaultText =
                     textTypeWrapperList.FirstOrDefault(t => LanguageTagComparer.CompareLanguageAndRegionTag(DefaultLanguage, t.Locale).Equals(LanguageTagMatch.LanguageAndRegionMatch)) ??
                     textTypeWrapperList.FirstOrDefault(t => LanguageTagComparer.CompareLanguageAndRegionTag(DefaultLanguage, t.Locale).Equals(LanguageTagMatch.LanguageMatchOnly)) ??
-                    textTypeWrapperList.First();
+                    textTypeWrapperList[0];
 
                 selectedTexts.Add(defaultText);
             }
@@ -317,7 +317,7 @@ namespace Org.Sdmxsource.Translator
             // If there are no matches found for the preferred languages and at least one item is requested (e.g. for names where name is mandatory for nameable objects) then
             // - first try to find a translation matching with the default language
             // - if still no match found then take the first item with any localisation
-            if (provideAtLeastOneItem && !selectedTexts.Any())
+            if (provideAtLeastOneItem && selectedTexts.Count <= 0)
             {
                 var defaultText = translationDictionary.FirstOrDefault(t => LanguageTagComparer.CompareLanguageAndRegionTag(DefaultLanguage, t.Key).Equals(LanguageTagMatch.LanguageAndRegionMatch));
 
@@ -376,7 +376,7 @@ namespace Org.Sdmxsource.Translator
             return selectedTextKvp.Value;
         }
 
-        private ISet<string> CalculateUsedLanguagesFromAvailableLanguages(IList<CultureInfo> availableLanguages)
+        private HashSet<string> CalculateUsedLanguagesFromAvailableLanguages(IList<CultureInfo> availableLanguages)
         {
             var usedLanguages = CalculateUsedLanguagesFromAvailableLanguageTags(availableLanguages.Select(al => al.Name));
 
@@ -385,7 +385,7 @@ namespace Org.Sdmxsource.Translator
             return usedLanguages;
         }
 
-        private ISet<string> CalculateUsedLanguagesFromSdmxObjects(ISdmxObjects sdmxObjects)
+        private HashSet<string> CalculateUsedLanguagesFromSdmxObjects(ISdmxObjects sdmxObjects)
         {
             var usedLanguages = new HashSet<string>(StringComparer.InvariantCultureIgnoreCase);
 
@@ -428,7 +428,7 @@ namespace Org.Sdmxsource.Translator
             return usedLanguages;
         }
 
-        private ISet<string> CalculateUsedLanguagesFromNameable(INameableObject nameableObject)
+        private HashSet<string> CalculateUsedLanguagesFromNameable(INameableObject nameableObject)
         {
             HashSet<string> availableLanguages = new HashSet<string>(StringComparer.InvariantCultureIgnoreCase);
 
@@ -447,7 +447,7 @@ namespace Org.Sdmxsource.Translator
             return availableLanguages;
         }
 
-        private ISet<string> CalculateUsedLanguagesFromAvailableLanguageTags(IEnumerable<string> availableLanguages)
+        private HashSet<string> CalculateUsedLanguagesFromAvailableLanguageTags(IEnumerable<string> availableLanguages)
         {
             var usedLanguages = new HashSet<string>(StringComparer.InvariantCultureIgnoreCase);
 

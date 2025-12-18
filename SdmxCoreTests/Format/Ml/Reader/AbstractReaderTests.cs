@@ -58,7 +58,7 @@ namespace SdmxCoreTests.Format.Ml.Reader
             IReadableDataLocation rdl = new ReadableDataLocationTmp(f);
             ISdmxObjects IsdmxObjects = _readerEngine.GetSdmxObjects(rdl);
 
-            IDictionary<string, IMaintainableObject> expected = maint.ToDictionary(m => m.Urn.AbsoluteUri, maint => maint);
+            Dictionary<string, IMaintainableObject> expected = maint.ToDictionary(m => m.Urn.AbsoluteUri, maint => maint);
             IDictionary<string, IMaintainableObject> actual = IsdmxObjects.GetMaintainables(_structureType).ToDictionary(m => m.Urn.AbsoluteUri, maint => maint);
 
             CollectionAssert.AreEquivalent(expected, actual);

@@ -42,7 +42,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     The contstrained keys.
         /// </summary>
-        private readonly IList<IConstrainedDataKey> _contstrainedKeys;
+        private readonly List<IConstrainedDataKey> _contstrainedKeys;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ConstraintDataKeySetCore" /> class.
@@ -66,7 +66,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             foreach (IConstrainedDataKeyMutableObject each in mutable.ConstrainedDataKeys)
             {
-                IConstrainedDataKey cdk = new ConstrainedDataKeyCore(each, this);
+                var cdk = new ConstrainedDataKeyCore(each, this);
                 if (ObjectUtil.ValidCollection(cdk.KeyValues))
                 {
                     _contstrainedKeys.Add(cdk);
@@ -102,7 +102,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 foreach (var currentKey in dataKeyTypes)
                 {
-                    IConstrainedDataKey cdk = new ConstrainedDataKeyCore(currentKey, this);
+                    var cdk = new ConstrainedDataKeyCore(currentKey, this);
                     if (ObjectUtil.ValidCollection(cdk.KeyValues))
                     {
                         _contstrainedKeys.Add(cdk);
@@ -129,7 +129,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 foreach (var currentKey in metadataKeyTypes)
                 {
-                    IConstrainedDataKey cdk = new ConstrainedDataKeyCore(currentKey, this);
+                    var cdk = new ConstrainedDataKeyCore(currentKey, this);
                     if (ObjectUtil.ValidCollection(cdk.KeyValues))
                     {
                         _contstrainedKeys.Add(cdk);

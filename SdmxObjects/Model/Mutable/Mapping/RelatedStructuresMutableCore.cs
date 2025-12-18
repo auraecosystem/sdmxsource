@@ -168,9 +168,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         /// <returns>
         ///     The <see cref="IList{IStructureReference}" /> .
         /// </returns>
-        private static IList<IStructureReference> ConvertList(IEnumerable<ICrossReference> inputList)
+        private static List<IStructureReference> ConvertList(IEnumerable<ICrossReference> inputList)
         {
-            IList<IStructureReference> returnList = new List<IStructureReference>();
+            var returnList = new List<IStructureReference>();
             if (inputList != null)
             {
                 foreach (ICrossReference currentCrossReference in inputList)

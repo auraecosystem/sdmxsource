@@ -72,7 +72,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Hcl
             WriteHierarchicalCode(maint.HierarchicalCodeObjects, externalLinks, writer);
         }
 
-        private void WriteHierarchicalCode(IList<IHierarchicalCode> hCode, IExternalMaintainableLinks externalLinks, StaxWriter writer)
+        private static void WriteHierarchicalCode(IList<IHierarchicalCode> hCode, IExternalMaintainableLinks externalLinks, StaxWriter writer)
         {
             foreach (var currentHCode in hCode)
             {
@@ -98,7 +98,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Hcl
             }
         }
 
-        private void WriteLevel(ILevelObject level, IExternalMaintainableLinks externalLinks, StaxWriter writer)
+        private static void WriteLevel(ILevelObject level, IExternalMaintainableLinks externalLinks, StaxWriter writer)
         {
             if (level != null)
             {

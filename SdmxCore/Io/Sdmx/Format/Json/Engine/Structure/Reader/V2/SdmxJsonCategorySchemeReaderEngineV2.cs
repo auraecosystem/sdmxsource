@@ -56,7 +56,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             return returnList;
         }
 
-        private ICategoryMutableObject ReadCategoryBean(JsonReader jReader)
+        private CategoryMutableCore ReadCategoryBean(JsonReader jReader)
         {
             var aCategory = new CategoryMutableCore();
             while (jReader.MoveNext())

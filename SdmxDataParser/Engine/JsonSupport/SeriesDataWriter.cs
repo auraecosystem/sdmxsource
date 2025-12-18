@@ -480,7 +480,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             JsonGenerator.WriteRawValue(GetObservationValueRawJsonString(obs.ObservationValue));
 
             // Write the attribute values.
-            IList<int?> obsAttrs = new List<int?>();
+            var obsAttrs = new List<int?>();
 
             foreach (var attr in CurrentDsdSuperObject.ObservationAttributes)
             {
@@ -499,7 +499,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             }
 
             // Only write out the attributes, if they are not all null and there are no annotations following.
-            if (ObjectUtil.ValidCollection(obsAttrs))
+            if (ObjectUtil.ValidCollection<int?>(obsAttrs))
             {
                 if (obsAttrs.Any(a => a.HasValue) || obs.Annotations.Count > 0)
                 {

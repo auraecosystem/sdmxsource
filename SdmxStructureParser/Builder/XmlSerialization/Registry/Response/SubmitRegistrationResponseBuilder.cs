@@ -45,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// <summary>
         ///     The error response builder.
         /// </summary>
-        private readonly IErrorResponseBuilder _errorResponseBuilder = new ErrorResponseBuilder();
+        private readonly ErrorResponseBuilder _errorResponseBuilder = new ErrorResponseBuilder();
 
         /// <summary>
         ///     The v 2 builder.

@@ -38,7 +38,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <summary>
         ///     The attributes
         /// </summary>
-        private readonly IList<IKeyValuesMutable> _attributes = new List<IKeyValuesMutable>();
+        private readonly List<IKeyValuesMutable> _attributes = new List<IKeyValuesMutable>();
 
         /// <summary>
         ///     The include
@@ -48,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <summary>
         ///     The key
         /// </summary>
-        private readonly IList<IMetadataTargetKeyValuesMutable> _key = new List<IMetadataTargetKeyValuesMutable>();
+        private readonly List<IMetadataTargetKeyValuesMutable> _key = new List<IMetadataTargetKeyValuesMutable>();
 
         /// <summary>
         ///     The metadata target

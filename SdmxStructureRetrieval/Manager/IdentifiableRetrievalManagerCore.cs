@@ -189,9 +189,9 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         public T GetIdentifiableObject<T>(ICrossReference crossReference)
         {
             var identifiable = GetIdentifiableObject(crossReference);
-            if (identifiable is T)
+            if (identifiable is T TIdentifiable)
             {
-                return (T)identifiable;
+                return TIdentifiable;
             }
 
             throw new CrossReferenceException(crossReference);
@@ -223,9 +223,9 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                 return default(T);
             }
 
-            if (identifiable is T)
+            if (identifiable is T TIdentifiable)
             {
-                return (T)identifiable;
+                return TIdentifiable;
             }
 
             throw new SdmxReferenceException(crossReference);

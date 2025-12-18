@@ -39,42 +39,42 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <summary>
         ///     The _departments
         /// </summary>
-        private readonly IList<ITextTypeWrapperMutableObject> _departments = new List<ITextTypeWrapperMutableObject>();
+        private readonly List<ITextTypeWrapperMutableObject> _departments = new List<ITextTypeWrapperMutableObject>();
 
         /// <summary>
         ///     The _email
         /// </summary>
-        private readonly IList<string> _email = new List<string>();
+        private readonly List<string> _email = new List<string>();
 
         /// <summary>
         ///     The _fax
         /// </summary>
-        private readonly IList<string> _fax = new List<string>();
+        private readonly List<string> _fax = new List<string>();
 
         /// <summary>
         ///     The _names
         /// </summary>
-        private readonly IList<ITextTypeWrapperMutableObject> _names = new List<ITextTypeWrapperMutableObject>();
+        private readonly List<ITextTypeWrapperMutableObject> _names = new List<ITextTypeWrapperMutableObject>();
 
         /// <summary>
         ///     The _roles
         /// </summary>
-        private readonly IList<ITextTypeWrapperMutableObject> _roles = new List<ITextTypeWrapperMutableObject>();
+        private readonly List<ITextTypeWrapperMutableObject> _roles = new List<ITextTypeWrapperMutableObject>();
 
         /// <summary>
         ///     The _telephone
         /// </summary>
-        private readonly IList<string> _telephone = new List<string>();
+        private readonly List<string> _telephone = new List<string>();
 
         /// <summary>
         ///     The _uri
         /// </summary>
-        private readonly IList<string> _uri = new List<string>();
+        private readonly List<string> _uri = new List<string>();
 
         /// <summary>
         ///     The X400
         /// </summary>
-        private readonly IList<string> _x400 = new List<string>();
+        private readonly List<string> _x400 = new List<string>();
 
         /// <summary>
         ///     The _id
@@ -295,7 +295,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// </summary>
         /// <param name="textType">Type of the text.</param>
         /// <param name="copyTo">The copy to.</param>
-        private void CopyTextTypes(IList<ITextTypeWrapper> textType, IList<ITextTypeWrapperMutableObject> copyTo)
+        private static void CopyTextTypes(IList<ITextTypeWrapper> textType, List<ITextTypeWrapperMutableObject> copyTo)
         {
             if (textType != null)
             {

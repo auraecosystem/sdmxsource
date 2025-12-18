@@ -72,7 +72,7 @@ namespace Org.Sdmxsource.Sdmx.Sdmxobjects.Builder.Common.Availabledata
             IList<IDataStructureObject> dataStructure = commonDataQuery.DataStructures;
 
             CommonAvailableDataQueryCore.CommonAvailableDataQueryBuilder commonAvailableDataQueryBuilder = new CommonAvailableDataQueryCore.CommonAvailableDataQueryBuilder(
-                    dataStructure.First(), dataflow.First());
+                    dataStructure[0], dataflow[0]);
 
             //TODO getRestQuery needed ?
             //TODO No startPeriod, endPeriod in V2 queries as query param. Will be used via c param
@@ -113,17 +113,15 @@ namespace Org.Sdmxsource.Sdmx.Sdmxobjects.Builder.Common.Availabledata
 
         private static string GetReferenceValue(IDictionary<string, string> queryParameters)
         {
-            string referenceValue = null;
-            if (queryParameters.ContainsKey(ReferencesQueryParameter))
+            if (queryParameters.TryGetValue(ReferencesQueryParameter, out var referenceValue))
             {
-                referenceValue = queryParameters[ReferencesQueryParameter];
                 queryParameters.Remove(ReferencesQueryParameter);
             }
 
             return referenceValue;
         }
 
-        private SdmxStructureType ParseReference(string referenceValue)
+        private static SdmxStructureType ParseReference(string referenceValue)
         {
 
             if (referenceValue == null || referenceValue.Trim().Length == 0)
@@ -142,10 +140,8 @@ namespace Org.Sdmxsource.Sdmx.Sdmxobjects.Builder.Common.Availabledata
 
         private static AvailableConstraintQueryMode GetMode(IDictionary<string, string> queryParameters)
         {
-            string mode = null;
-            if (queryParameters.ContainsKey(ModeQueryParameter))
+            if (queryParameters.TryGetValue(ModeQueryParameter, out var mode))
             {
-                mode = queryParameters[ModeQueryParameter];
                 queryParameters.Remove(ModeQueryParameter);
             }
          
@@ -161,15 +157,15 @@ namespace Org.Sdmxsource.Sdmx.Sdmxobjects.Builder.Common.Availabledata
         }
 
         //TODO availability : if we keep this, then extract in util class this method which is similar code to RestCommonDataQueryBuilderV2.getSelectionsList
-        private IList<ISet<string>> GetSelectionsList(string key)
+        private static List<ISet<string>> GetSelectionsList(string key)
         {
-            IList<ISet<string>> queryList = new List<ISet<string>>();
+            var queryList = new List<ISet<string>>();
             if (!key.Equals(All, StringComparison.OrdinalIgnoreCase) && !key.Equals(Wildcard))
             {
                 string[] split = Regex.Split(key, "\\.");
                 foreach (string currentKey in split)
                 {
-                    ISet<string> selectionsList = new HashSet<string>();
+                    HashSet<string> selectionsList = new HashSet<string>();
                     queryList.Add(selectionsList);
 
                     if (!ObjectUtil.ValidString(currentKey))
@@ -186,7 +182,7 @@ namespace Org.Sdmxsource.Sdmx.Sdmxobjects.Builder.Common.Availabledata
             return queryList;
         }
 
-        private IList<string> ProcessComponents(string componentIdsString)
+        private static List<string> ProcessComponents(string componentIdsString)
         {
 
             if (componentIdsString == null || componentIdsString.Trim().Length == 0)

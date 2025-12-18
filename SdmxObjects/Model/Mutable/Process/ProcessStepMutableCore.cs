@@ -41,22 +41,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         /// <summary>
         ///     The _input.
         /// </summary>
-        private readonly IList<IInputOutputMutableObject> _input;
+        private readonly List<IInputOutputMutableObject> _input;
 
         /// <summary>
         ///     The _output.
         /// </summary>
-        private readonly IList<IInputOutputMutableObject> _output;
+        private readonly List<IInputOutputMutableObject> _output;
 
         /// <summary>
         ///     The _process steps.
         /// </summary>
-        private readonly IList<IProcessStepMutableObject> _processSteps;
+        private readonly List<IProcessStepMutableObject> _processSteps;
 
         /// <summary>
         ///     The _transitions.
         /// </summary>
-        private readonly IList<ITransitionMutableObject> _transitions;
+        private readonly List<ITransitionMutableObject> _transitions;
 
         /// <summary>
         ///     The _computation.

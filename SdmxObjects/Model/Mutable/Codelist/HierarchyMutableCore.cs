@@ -43,7 +43,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         /// <summary>
         ///     The _code refs.
         /// </summary>
-        private readonly IList<ICodeRefMutableObject> _codeRefs;
+        private readonly List<ICodeRefMutableObject> _codeRefs;
 
         /// <summary>
         ///     The _has formal levels.

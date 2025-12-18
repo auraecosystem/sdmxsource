@@ -53,7 +53,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// <summary>
         ///     The _additional attribtues.
         /// </summary>
-        private readonly IDictionary<string, string> _additionalAttributes;
+        private readonly Dictionary<string, string> _additionalAttributes;
 
         /// <summary>
         ///     The _embargo date.
@@ -68,22 +68,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// <summary>
         ///     The _name.
         /// </summary>
-        private readonly IList<ITextTypeWrapper> _name;
+        private readonly List<ITextTypeWrapper> _name;
 
         /// <summary>
         ///     The _receiver.
         /// </summary>
-        private readonly IList<IParty> _receiver;
+        private readonly List<IParty> _receiver;
 
         /// <summary>
         ///     The _source.
         /// </summary>
-        private readonly IList<ITextTypeWrapper> _source;
+        private readonly List<ITextTypeWrapper> _source;
 
         /// <summary>
         ///     The _structure references.
         /// </summary>
-        private readonly IList<IDatasetStructureReference> _structureReferences;
+        private readonly List<IDatasetStructureReference> _structureReferences;
 
         /// <summary>
         ///     The _data provider reference.

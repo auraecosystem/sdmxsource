@@ -140,7 +140,7 @@ namespace SdmxCoreTests.Format.Json.RoundTrip
             mutable.ConstraintAttachment.AddStructureReference(new StructureReferenceImpl("EXAMPLE", "DF_EXAMPLE", "2.3", SdmxStructureEnumType.Dataflow));
             mutable.ConstraintAttachment.AddDataSources(contentConstraint.ConstraintAttachment.DataSources.ElementAt(0).CreateMutableInstance());
 
-            ISdmxObjects sdmxObjectNon30 = new SdmxObjectsImpl();
+            var sdmxObjectNon30 = new SdmxObjectsImpl();
             sdmxObjectNon30.AddContentConstraintObject(mutable.ImmutableInstance);
 
             //write and read xml 2.1

@@ -71,8 +71,8 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
         /// </summary> 
         public ISdmxObjects GetSdmxObjects(IReadableDataLocation rdl)
         {
-            ISdmxObjects IsdmxObjects = new SdmxObjectsImpl();
-            IStaxReader staxReader = new StaxReader(rdl);
+            SdmxObjectsImpl IsdmxObjects = new SdmxObjectsImpl();
+            StaxReader staxReader = new StaxReader(rdl);
             try
             {
                 if (!staxReader.JumpToNode("Header"))
@@ -86,9 +86,9 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3
                     if (staxReader.ElementName.Equals("SubmitStructureRequest"))
                     {
                         IDictionary<string, string> attrs = staxReader.GetAttributes();
-                        if (attrs.ContainsKey("action"))
+                        if (attrs.TryGetValue("action", out var action))
                         {
-                            IsdmxObjects.Action = DatasetAction.GetAction(attrs["action"]);
+                            IsdmxObjects.Action = DatasetAction.GetAction(action);
                         }
                     }
 

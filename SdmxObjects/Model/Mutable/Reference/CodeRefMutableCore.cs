@@ -41,7 +41,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         /// <summary>
         ///     The code refs.
         /// </summary>
-        private readonly IList<ICodeRefMutableObject> _codeRefs;
+        private readonly List<ICodeRefMutableObject> _codeRefs;
 
         /// <summary>
         ///     The code id.

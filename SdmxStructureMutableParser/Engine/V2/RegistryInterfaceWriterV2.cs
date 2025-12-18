@@ -173,9 +173,9 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 throw new ArgumentNullException("maintainableObject");
             }
 
-            IMutableObjects mutableObjects = new MutableObjectsImpl();
+            var mutableObjects = new MutableObjectsImpl();
             mutableObjects.AddIdentifiable(maintainableObject.MutableInstance);
-            IRegistryInfo registry = new RegistryInfo();
+            var registry = new RegistryInfo();
             registry.QueryStructureResponse = new QueryStructureResponseInfo { Structure = mutableObjects, StatusMessage = new StatusMessageInfo { Status = Status.Success } };
             WriteRegistryInterface(registry);
         }
@@ -194,7 +194,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 throw new ArgumentNullException("sdmxObjects");
             }
 
-            IRegistryInfo registry = new RegistryInfo();
+            var registry = new RegistryInfo();
             registry.QueryStructureResponse = new QueryStructureResponseInfo
                                                   {
                                                       Structure = sdmxObjects.MutableObjects, 

@@ -33,7 +33,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
         private bool iterating;
         private JsonStackItem currentStackItem;
         private string fieldName;
-        private TextReader streamReader;
+        private StreamReader streamReader;
 
         public interface Iterator
         {

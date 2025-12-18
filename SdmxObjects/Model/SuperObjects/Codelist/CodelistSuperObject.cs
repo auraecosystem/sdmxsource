@@ -46,7 +46,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
         /// <summary>
         ///     The _code value map
         /// </summary>
-        private readonly IDictionary<string, ICodeSuperObject> _codeValueMap =
+        private readonly Dictionary<string, ICodeSuperObject> _codeValueMap =
             new Dictionary<string, ICodeSuperObject>();
 
         /// <summary>

@@ -115,13 +115,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
                 }
                 return removePrefix == that.IsRemovePrefix();
             }
-            if (obj is IKeyValue)
+            if (obj is IKeyValue t)
             {
                 if (removePrefix)
                 {
                     return false;
                 }
-                IKeyValue t = (IKeyValue)obj;
                 return kv.Equals(t);
             }
             return false;

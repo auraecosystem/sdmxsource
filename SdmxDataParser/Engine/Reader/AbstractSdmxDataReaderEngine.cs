@@ -65,7 +65,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <summary>
         ///     The concept automatic component unique identifier
         /// </summary>
-        private readonly IDictionary<string, string> _conceptToComponentId =
+        private readonly Dictionary<string, string> _conceptToComponentId =
             new Dictionary<string, string>(StringComparer.Ordinal);
 
         /// <summary>
@@ -86,7 +86,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <summary>
         ///     The XML reader builder
         /// </summary>
-        private readonly IXmlReaderBuilder _xmlReaderBuilder = new XmlReaderBuilder();
+        private readonly XmlReaderBuilder _xmlReaderBuilder = new XmlReaderBuilder();
 
         /// <summary>
         /// The _sdmx schema version.
@@ -347,7 +347,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 _parser = _xmlReaderBuilder.Build(_parseInputStream);
                 _runAheadParserInputStream = DataLocation.InputStream;
                 _runAheadParser = _xmlReaderBuilder.Build(_runAheadParserInputStream);
-                IHeaderRetrievalManager headerRetrievalManager = new DataHeaderRetrievalManager(
+                var headerRetrievalManager = new DataHeaderRetrievalManager(
                     _parser, 
                     DefaultDsd);
                 Header = headerRetrievalManager.Header;

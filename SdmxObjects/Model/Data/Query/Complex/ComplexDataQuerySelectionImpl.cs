@@ -47,7 +47,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         /// <summary>
         ///     The _values
         /// </summary>
-        private readonly ISet<IComplexComponentValue> _values = new HashSet<IComplexComponentValue>();
+        private readonly HashSet<IComplexComponentValue> _values = new HashSet<IComplexComponentValue>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ComplexDataQuerySelectionImpl" /> class.

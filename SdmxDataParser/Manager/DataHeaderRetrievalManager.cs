@@ -96,7 +96,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// <param name="lang">
         ///     The language.
         /// </param>
-        private static void AddItemToLang(ICollection<ITextTypeWrapper> texts, string value, string lang)
+        private static void AddItemToLang(List<ITextTypeWrapper> texts, string value, string lang)
         {
             texts.Add(new TextTypeWrapperImpl(lang, value, null));
         }
@@ -180,12 +180,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         ///     The parser.
         /// </param>
         /// <returns>
-        ///     The <see cref="IContact" />.
+        ///     The <see cref="ContactCore" />.
         /// </returns>
         /// <exception cref="SdmxSyntaxException">
         ///     End element Contact not found.
         /// </exception>
-        private static IContact ProcessContact(XmlReader parser)
+        private static ContactCore ProcessContact(XmlReader parser)
         {
             var name = new List<ITextTypeWrapper>();
             var role = new List<ITextTypeWrapper>();
@@ -260,13 +260,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         ///     The default data structure object.
         /// </param>
         /// <returns>
-        ///     The <see cref="IHeader" />.
+        ///     The <see cref="HeaderImpl" />.
         /// </returns>
         /// <exception cref="System.ArgumentException">
         ///     DataSet does not contain a Header
         /// </exception>
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity", Justification = "It is OK. SDMX Headers can be very complex")]
-        private static IHeader ProcessHeader(XmlReader parser, IDataStructureObject defaultDataStructureObject)
+        private static HeaderImpl ProcessHeader(XmlReader parser, IDataStructureObject defaultDataStructureObject)
         {
             var additionalAttributes = new Dictionary<string, string>(StringComparer.Ordinal);
             IStructureReference dataProviderReference = null;
@@ -401,11 +401,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// <param name="receiver">The receiver.</param>
         /// <param name="sender">The sender.</param>
         /// <param name="test">if set to <c>true</c> [test].</param>
-        /// <returns>The <see cref="IHeader"/>.</returns>
-        private static IHeader BuildHeader(
+        /// <returns>The <see cref="HeaderImpl"/>.</returns>
+        private static HeaderImpl BuildHeader(
             IDataStructureObject defaultDataStructureObject, 
             string dsdId, 
-            IList<IDatasetStructureReference> structure, 
+            List<IDatasetStructureReference> structure, 
             string dsdAgency, 
             IDictionary<string, string> additionalAttributes, 
             IStructureReference dataProviderReference, 
@@ -464,13 +464,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         ///     The parser.
         /// </param>
         /// <returns>
-        ///     The <see cref="IParty" />.
+        ///     The <see cref="PartyCore" />.
         /// </returns>
         /// <exception cref="System.InvalidOperationException">
         ///     Could not find end element specified at
         ///     <paramref name="rootElementName" />
         /// </exception>
-        private static IParty ProcessParty(ElementNameTable rootElementName, XmlReader parser)
+        private static PartyCore ProcessParty(ElementNameTable rootElementName, XmlReader parser)
         {
             bool isEmptyElement = parser.IsEmptyElement;
             string id = parser.GetAttribute(AttributeNameTable.id);
@@ -537,14 +537,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         ///     The XML reader.
         /// </param>
         /// <returns>
-        ///     The <see cref="IDatasetStructureReference" />.
+        ///     The <see cref="DatasetStructureReferenceCore" />.
         /// </returns>
         /// <exception cref="SdmxSyntaxException">
         ///     Dataset Header.Structure expected to have one of the following nodes present
         ///     (ProvisionAgreement|StructureUsage|Structure) to reference either a provision agreement, dataflow, or data
         ///     structure definition
         /// </exception>
-        private static IDatasetStructureReference ProcessStructure(XmlReader xmlReader)
+        private static DatasetStructureReferenceCore ProcessStructure(XmlReader xmlReader)
         {
             string id = xmlReader.GetAttribute(AttributeNameTable.structureID);
             string serviceUrl = xmlReader.GetAttribute(AttributeNameTable.serviceURL);
@@ -617,14 +617,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         ///     The parser.
         /// </param>
         /// <returns>
-        ///     The <see cref="IStructureReference" />.
+        ///     The <see cref="StructureReferenceImpl" />.
         /// </returns>
         /// <exception cref="SdmxSemmanticException">
         ///     DataSet structure reference incomplete, missing agencyId
         ///     or
         ///     Dataset structure reference incomplete, missing maintainableParentId
         /// </exception>
-        private static IStructureReference ProcessStructureReferenceRef(
+        private static StructureReferenceImpl ProcessStructureReferenceRef(
             SdmxStructureEnumType sdmxStructureEnumType, 
             XmlReader parser)
         {
@@ -661,17 +661,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         ///     The text.
         /// </param>
         /// <returns>
-        ///     The <see cref="IStructureReference" />.
+        ///     The <see cref="StructureReferenceImpl" />.
         /// </returns>
         /// <exception cref="SdmxSemmanticException">
         ///     Dataset Structure reference invalid, reference does not match
         ///     <paramref name="sdmxStructureEnumType" />
         /// </exception>
-        private static IStructureReference ProcessStructureReferenceUrn(
+        private static StructureReferenceImpl ProcessStructureReferenceUrn(
             SdmxStructureEnumType sdmxStructureEnumType, 
             string text)
         {
-            IStructureReference structureReference = null;
+            StructureReferenceImpl structureReference = null;
             string urn = text;
             if (!string.IsNullOrWhiteSpace(urn))
             {

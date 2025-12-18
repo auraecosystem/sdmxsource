@@ -136,7 +136,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
                     response = _queryProvisionResponseBuilderV2.BuildSuccessResponse(provisions);
                     break;
                 case SdmxSchemaEnumType.VersionTwoPointOne:
-                    ISdmxObjects beans = new SdmxObjectsImpl();
+                    var beans = new SdmxObjectsImpl();
                     beans.AddIdentifiables(provisions);
                     response = _queryStructureResponseBuilder.BuildSuccessResponse(beans, schemaVersion, false);
                     break;
