@@ -23,9 +23,14 @@
 // -----------------------------------------------------------------------
 
 using System.Collections.Generic;
+    using System.Linq;
 using Io.Sdmx.Format.Ml.Constant;
 using Io.Sdmx.Utils.Core.Xml;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
 using Org.Sdmxsource.Util;
 
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util
@@ -35,6 +40,13 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util
         public static void WriteObject(IAnnotableObject IannotableObject, StaxWriter writer)
         {
             WriteAnnotations(IannotableObject.Annotations, writer);
+        }
+
+        public static void WriteObject(IMaintainableObject maint, StaxWriter writer)
+        {
+            IList<IAnnotation> annotations = maint.Annotations;
+            AddSdmx3Annotation(maint, annotations);
+            WriteAnnotations(annotations, writer);
         }
 
         public static void WriteAnnotations(IList<IAnnotation> annotations, StaxWriter writer)
@@ -62,6 +74,25 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util
             }
             StaxTextWriterUtilV3.WriteTextTypes(IannotationObject.Text, writer, "AnnotationText");
             writer.WriteEndElement();
+        }
+
+        private static void AddSdmx3Annotation(IMaintainableObject maint, IList<IAnnotation> annotations)
+        {
+            if (!maint.IsFixedVersion && VersionableUtil.IsValid2XOnly(maint.Version)
+                    && !maint.Annotations.Any(ann=>ann.Type.Equals(CustomV3Annotation.GetFromEnum(CustomV3AnnotationEnumType.NonFinalArtefact).Type)))
+            {
+                IAnnotationMutableObject nonFinalAnnotation = new AnnotationMutableCore();
+                nonFinalAnnotation.Type = CustomV3Annotation.GetFromEnum(CustomV3AnnotationEnumType.NonFinalArtefact).Type;
+                if (maint.IsFinal.IsTrue)
+                {
+                    nonFinalAnnotation.AddText("en", "false");
+                }
+                else
+                {
+                    nonFinalAnnotation.AddText("en", "true");
+                }
+                annotations.Add(new AnnotationObjectCore(nonFinalAnnotation, maint));
+            }
         }
     }
 }

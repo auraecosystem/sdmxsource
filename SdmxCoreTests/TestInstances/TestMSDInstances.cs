@@ -54,7 +54,7 @@ namespace SdmxCoreTests.TestInstances
         /// <returns></returns>
         public static IMetadataStructureDefinitionObject GetMixedHierarchy()
         {
-            IMetadataStructureDefinitionObject msd = TestMSDUtil.GenerateMetadataStructure(0, "ACY", "MSD1", "1.1");
+            IMetadataStructureDefinitionObject msd = TestMSDUtil.GenerateMetadataStructure(0, "ACY", "MSD1", "1.1.0");
             msd = TestMSDUtil.AddAttributes(msd.MutableInstance, 1, 1, true, new TextFormatMutableCore(), "COUNTRY", "COUNTRY.STATE");
             msd = TestMSDUtil.AddAttributes(msd.MutableInstance, -1, -1, false, new TextFormatMutableCore(), "CONTACT"); // presentational -1
             msd = TestMSDUtil.AddAttributes(msd.MutableInstance, 1, 1, false, new TextFormatMutableCore(), "CONTACT.FIRST_NAME", "CONTACT.LAST_NAME");

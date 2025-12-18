@@ -7,6 +7,7 @@ using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util;
+using Org.Sdmxsource.Sdmx.Util.Objects;
 
 namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
 {
@@ -67,6 +68,8 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
                     aCategorisation.CategoryReference = categoryRef;
                 }
             }
+
+            MaintainableUtil<IMaintainableObject>.CheckForNonFinalAnnotation(aCategorisation);
 
             return aCategorisation.ImmutableInstance;
         }

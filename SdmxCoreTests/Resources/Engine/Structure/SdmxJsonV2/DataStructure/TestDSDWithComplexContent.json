@@ -19,7 +19,7 @@
 				"names": {
 					"en": "TEST"
 				},
-				"version": "1.0",
+				"version": "1.0.0",
 				"agencyID": "TEST",
 				"isExternalReference": false,
 				"dataStructureComponents": {
@@ -47,7 +47,7 @@
 								"links": [
 									{
 										"rel": "self",
-										"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=TEST:TEST(1.0).AT1_MULTILINGUAL_STRING_MULTI",
+										"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=TEST:TEST(1.0.0).AT1_MULTILINGUAL_STRING_MULTI",
 										"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
 										"type": "dataattribute"
 									}
@@ -75,7 +75,7 @@
 								"links": [
 									{
 										"rel": "self",
-										"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=TEST:TEST(1.0).AT1_MULTILINGUAL_XHTML_MULTI",
+										"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=TEST:TEST(1.0.0).AT1_MULTILINGUAL_XHTML_MULTI",
 										"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
 										"type": "dataattribute"
 									}
@@ -102,7 +102,7 @@
 								"links": [
 									{
 										"rel": "self",
-										"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=TEST:TEST(1.0).AT1_STRING_MULTI",
+										"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=TEST:TEST(1.0.0).AT1_STRING_MULTI",
 										"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
 										"type": "dataattribute"
 									}
@@ -129,7 +129,7 @@
 								"links": [
 									{
 										"rel": "self",
-										"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=TEST:TEST(1.0).AT2_DOUBLE_MULTI",
+										"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=TEST:TEST(1.0.0).AT2_DOUBLE_MULTI",
 										"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
 										"type": "dataattribute"
 									}
@@ -159,7 +159,7 @@
 								"links": [
 									{
 										"rel": "self",
-										"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=TEST:TEST(1.0).ATT_OBS_CODED_MULTI",
+										"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=TEST:TEST(1.0.0).ATT_OBS_CODED_MULTI",
 										"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
 										"type": "dataattribute"
 									}
@@ -169,7 +169,7 @@
 						"links": [
 							{
 								"rel": "self",
-								"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.AttributeDescriptor=TEST:TEST(1.0).AttributeDescriptor",
+								"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.AttributeDescriptor=TEST:TEST(1.0.0).AttributeDescriptor",
 								"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
 								"type": "attributedescriptor"
 							}
@@ -180,7 +180,7 @@
 						"links": [
 							{
 								"rel": "self",
-								"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.DimensionDescriptor=TEST:TEST(1.0).DimensionDescriptor",
+								"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.DimensionDescriptor=TEST:TEST(1.0.0).DimensionDescriptor",
 								"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
 								"type": "dimensiondescriptor"
 							}
@@ -194,7 +194,7 @@
 								"links": [
 									{
 										"rel": "self",
-										"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=TEST:TEST(1.0).FREQ",
+										"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=TEST:TEST(1.0.0).FREQ",
 										"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
 										"type": "dimension"
 									}
@@ -208,7 +208,7 @@
 								"links": [
 									{
 										"rel": "self",
-										"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=TEST:TEST(1.0).REF_AREA",
+										"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=TEST:TEST(1.0.0).REF_AREA",
 										"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
 										"type": "dimension"
 									}
@@ -222,14 +222,14 @@
 								"links": [
 									{
 										"rel": "self",
-										"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=TEST:TEST(1.0).INDICATOR",
+										"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=TEST:TEST(1.0.0).INDICATOR",
 										"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
 										"type": "dimension"
 									}
 								]
 							}
 						],
-						"timeDimensions": [
+						"timeDimension": [
 							{
 								"position": 4,
 								"type": "TimeDimension",
@@ -243,7 +243,7 @@
 								"links": [
 									{
 										"rel": "self",
-										"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.TimeDimension=TEST:TEST(1.0).TIME_PERIOD",
+										"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.TimeDimension=TEST:TEST(1.0.0).TIME_PERIOD",
 										"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
 										"type": "timedimension"
 									}
@@ -256,7 +256,7 @@
 						"links": [
 							{
 								"rel": "self",
-								"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.MeasureDescriptor=TEST:TEST(1.0).MeasureDescriptor",
+								"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.MeasureDescriptor=TEST:TEST(1.0.0).MeasureDescriptor",
 								"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
 								"type": "measuredescriptor"
 							}
@@ -269,7 +269,7 @@
 								"links": [
 									{
 										"rel": "self",
-										"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.Measure=TEST:TEST(1.0).OBS_VALUE",
+										"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.Measure=TEST:TEST(1.0.0).OBS_VALUE",
 										"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
 										"type": "measure"
 									}
@@ -289,7 +289,7 @@
 								"links": [
 									{
 										"rel": "self",
-										"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.Measure=TEST:TEST(1.0).M1_INTEGER_MULTI",
+										"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.Measure=TEST:TEST(1.0.0).M1_INTEGER_MULTI",
 										"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
 										"type": "measure"
 									}
@@ -309,7 +309,7 @@
 								"links": [
 									{
 										"rel": "self",
-										"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.Measure=TEST:TEST(1.0).M1_HTML_1_MULTI",
+										"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.Measure=TEST:TEST(1.0.0).M1_HTML_1_MULTI",
 										"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
 										"type": "measure"
 									}
@@ -327,7 +327,7 @@
 								"links": [
 									{
 										"rel": "self",
-										"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.Measure=TEST:TEST(1.0).M1_HTML_2_SINGLE",
+										"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.Measure=TEST:TEST(1.0.0).M1_HTML_2_SINGLE",
 										"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
 										"type": "measure"
 									}
@@ -339,7 +339,7 @@
 				"links": [
 					{
 						"rel": "self",
-						"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=TEST:TEST(1.0)",
+						"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=TEST:TEST(1.0.0)",
 						"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
 						"type": "datastructure"
 					}

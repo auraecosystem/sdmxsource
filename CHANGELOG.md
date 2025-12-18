@@ -1,5 +1,39 @@
 # Changelog
 
+
+## sdmxsource.net v10.10.1 (2025-12-16)
+
+### Details v10.10.1
+
+1. Fix end period in available constraints
+
+### Tickets v10.10.1
+
+The following bugs have been corrected:
+
+- SDMXRI-2872: Available constraint wrong endPeriod
+
+## sdmxsource.net v10.10.0 (2025-12-01)
+
+### Details v10.10.0
+
+### Tickets v10.10.0
+
+The following new features added:
+
+- SDMXRI-2859: Revert supporting storing both draft/final versions of the same artefact
+- SDMXRI-2711: Support for  the specific Cross Sectional Census hub data with no time dimension in NSI Client frontend
+- SDMXRI-2812: Small performance fixes in retrieving of structures
+- SDMXRI-2233: SDMXRI.NET retrieve/persist ValueList (SDMX3.0,ValueList)
+- SDMXRI-2837: Cleanup estat_sdmxsource_extension
+
+The following bugs have been corrected:
+
+- SDMXRI-2833: Uploading non final codelist is changed into final codelist
+- SDMXRI-2838: RE: Issue in the Estat.SdmxSource.SdmxDataParser library (ver. 10.4)
+- SDMXRI-2829: Hierarchical referential metadata attributes not returned
+
+
 ## sdmxsource.net v10.8.0 (2025-08-08)
 
 ### Tickets v10.8.0

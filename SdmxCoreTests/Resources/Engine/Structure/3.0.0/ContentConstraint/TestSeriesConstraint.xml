@@ -9,7 +9,7 @@
 	</message:Header>
 	<message:Structures>
 		<str:DataConstraints>
-			<str:DataConstraint agencyID="ACY" id="CONS3" isExternalReference="false" role="Allowed" urn="urn:sdmx:org.sdmx.infomodel.registry.DataConstraint=ACY:CONS3(1.0)" version="1.0">
+			<str:DataConstraint agencyID="ACY" id="CONS3" isExternalReference="false" role="Allowed" urn="urn:sdmx:org.sdmx.infomodel.registry.DataConstraint=ACY:CONS3(1.0.0)" version="1.0.0">
 				<com:Name xml:lang="en">CONS3 Name</com:Name>
 				<str:ConstraintAttachment>
 					<str:DataStructure>urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ACY:EXR(1.0)</str:DataStructure>

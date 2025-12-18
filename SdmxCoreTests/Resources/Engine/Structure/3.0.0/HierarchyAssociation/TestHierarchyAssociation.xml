@@ -9,9 +9,9 @@
 	</message:Header>
 	<message:Structures>
 		<str:HierarchyAssociations>
-			<str:HierarchyAssociation id="HA_DIMENSION_EXAMPLE" urn="urn:sdmx:org.sdmx.infomodel.codelist.HierarchyAssociation=EXAMPLE:HA_DIMENSION_EXAMPLE(1.0)" version="1.0" agencyID="EXAMPLE" isExternalReference="false">
+			<str:HierarchyAssociation id="HA_DIMENSION_EXAMPLE" urn="urn:sdmx:org.sdmx.infomodel.codelist.HierarchyAssociation=EXAMPLE:HA_DIMENSION_EXAMPLE(1.0.0)" version="1.0.0" agencyID="EXAMPLE" isExternalReference="false">
 				<com:Name xml:lang="en">Example hiearchical association that links to a dimension in a dataflow</com:Name>
-				<str:LinkedHierarchy>urn:sdmx:org.sdmx.infomodel.codelist.Hierarchy=EXAMPLE:HCL_AGE(1.0)</str:LinkedHierarchy>
+				<str:LinkedHierarchy>urn:sdmx:org.sdmx.infomodel.codelist.Hierarchy=EXAMPLE:HCL_AGE(1.0.0)</str:LinkedHierarchy>
 				<str:LinkedObject>urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=EXAMPLE:DSD_EX(1.0).AGE</str:LinkedObject>
 				<str:ContextObject>urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=EXAMPLE:DF_EX(1.0)</str:ContextObject>
 			</str:HierarchyAssociation>

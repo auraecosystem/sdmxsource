@@ -62,7 +62,7 @@ namespace SdmxCoreTests.Format.Ml.Writer.Generic
         [Test]
         public void TestDataQualityReport()
         {
-            AssertReader(TestMSDInstances.GetDataQualityReport("Test", "Id", "1.0"));
+            AssertReader(TestMSDInstances.GetDataQualityReport("Test", "Id", "1.0.0"));
         }
         [Test]
         public void TestMsdImportOccurs()

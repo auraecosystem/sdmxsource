@@ -84,6 +84,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                     short year = Convert.ToInt16(dateFields[0].Substring(0, 4), CultureInfo.InvariantCulture);
                     int day = 1;
                     int endMonth = 0;
+                    int hour = 0;
+                    int minute = 0;
+                    int second = 0;
+
                     if (start)
                     {
                         checked
@@ -96,9 +100,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                     if (!start)
                     {
                         day = DateTime.DaysInMonth(year, month);
+                        hour = 23;
+                        minute = 59;
+                        second = 59;
                     }
 
-                    return new DateTimeOffset(year, month, day, 0, 0, 0, offset);
+                    return new DateTimeOffset(year, month, day, hour, minute, second, offset);
                 }
 
                 // TODO Shouldn't with throw an exception?

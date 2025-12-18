@@ -57,6 +57,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common
             // CommonStructureQueryCore validates wildcards with the REST v2 api
             // they must be converted here
             // TODO - common structure query - better build a pattern for wildcard rules
+            // TODO FIXME REST v1 doesn't support wildcards like +.
             if (ObjectUtil.ValidString(queryParams.AgencyId))
             {
                 builder.SetAgencyIds(ParseString(queryParams.AgencyId).Split('+'));
@@ -67,7 +68,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common
             }
             if (ObjectUtil.ValidString(queryParams.Version))
             {
-                builder.SetVersionRequests(ParseString(queryParams.Version).Split('+').Select(s => new VersionRequestCore(s)).ToArray<IVersionRequest>());
+                builder.SetVersionRequests(ParseString(queryParams.Version).Split('+').Select(s => new VersionRequestCore(s, defaultQueryType: VersionQueryTypeEnum.All)).ToArray<IVersionRequest>());
             }
             else
             {

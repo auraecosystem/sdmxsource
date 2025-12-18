@@ -1,0 +1,201 @@
+{
+	"meta": {
+		"id": "IREF658201",
+		"test": false,
+		"schema": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+		"prepared": "2022-02-19T10:17:08Z",
+		"contentLanguages": [
+			"en"
+		],
+		"sender": {
+			"id": "FusionRegistry"
+		}
+	},
+	"data": {
+		"processes_ext": [
+			{
+				"id": "TEST",
+				"agencyID": "STRUVAL_PROCESS",
+				"version": "1.0.0",
+				"name": "STRUVAL process",
+				"names": {
+					"en": "STRUVAL process"
+				},
+				"isExternalReference": false,
+				"links": [
+					{
+						"rel": "self",
+						"type": "processext",
+						"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+						"urn": "urn:sdmx:org.sdmx.infomodel.processext.ProcessExt=STRUVAL_PROCESS:TEST(1.0.0)"
+					}
+				],
+				"listen": {
+					"path": "dataflow/ECB/EXR/1.0"
+				},
+				"variables": {
+					"dataflow.urn": "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=ECB:EXR(1.0)",
+					"dataflow.path": "dataflow/ECB/EXR/1.0",
+					"dataflow.owner": "domain.manager@example.com"
+				},
+				"associations": [
+					"urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=ECB:EXR(1.0)"
+				],
+				"technicalErrorStep": "ErrorHandling",
+				"processSteps": [
+					{
+						"id": "GetStructures",
+						"name": "get structures from registry, optional",
+						"inputs": [
+							{
+								"href": "${dataflow.urn}",
+								"parameters": {
+									"format": "application/vnd.sdmx.structure+xml;version=3.0.0"
+								}
+							}
+						],
+						"outputs": [ { "href": "s3://structures/${dataflow.path}" } ],
+						"computation": {
+							"softwarePackage": "sdmx-rest-client",
+							"softwareVersion": "2.0.0"
+						}
+					},
+					{
+						"id": "BuildConfiguration",
+						"name": "Build configuration",
+						"inputs": [
+							{
+								"localID": "configuration",
+								"href": "s3://config/${dataflow.path}/config-${data.format}.json",
+								"parameters": {
+									"errorIfEmpty": true,
+									"maxErrorNumber": 100,
+									"dsd_file": "s3://structures/${dataflow.path}",
+									"inputFile": "${data.location}"
+								}
+							}
+						],
+						"outputs": [
+							{
+								"href": "s3://build-config/struval/${dataflow.path}/${transmission.uuid}.json"
+							}
+						],
+						"computation": {
+							"softwarePackage": "ConfigurationMappingManager",
+							"softwareVersion": "1.0.0",
+							"description": "This package is responsible for the transformation / mapping of Process Management configuration to the appropriate software configuration (i.e. STRUVAL, CONVAL, etc.)"
+						}
+					},
+					{
+						"id": "SendRequestToSTRUVAL",
+						"name": "Send request to STRUVAL API",
+						"computation": {
+							"softwarePackage": "struval-client",
+							"softwareVersion": "11.2.0"
+						},
+						"inputs": [
+							{
+								"href": "s3://build-config/struval/${dataflow.path}/${transmission.uuid}.json"
+							}
+						],
+						"outputs": [
+							{
+								"localID": "report",
+								"href": "s3://report/struval/${dataflow.path}/${transmission.uuid}.txt"
+							},
+							{
+								"localID": "notify",
+								"href": "urn:broker:struval-response-topic",
+								"parameters": {
+									"key": "struval/${dataflow.path}/${transmission.uuid}"
+								}
+							}
+						]
+					},
+					{
+						"id": "parseresult",
+						"name": "parse results",
+						"computation": {
+							"softwarePackage": "struval-result-router",
+							"softwareVersion": "11.2.0",
+							"description": "Check if a result has a technical error else inform consumers"
+						},
+						"inputs": [
+							{
+								"localID": "notify",
+								"href": "urn:broker:struval-response-topic",
+								"type": "wait",
+								"parameters": {
+									"key": "struval/${dataflow.path}/${transmission.uuid}",
+									"timeout": "3600s"
+								}
+							},
+							{
+								"localID": "report",
+								"href": "s3://report/struval/${dataflow.path}/${transmission.uuid}.txt"
+							}
+						],
+						"outputs": [
+							{
+								"localID": "target",
+								"href": "urn:broker:struval.mrr.consumers",
+								"parameters": {
+									"key": "struval/${dataflow.path}/${transmission.uuid}",
+									"report": "s3://report/struval/${dataflow.path}/${transmission.uuid}.txt",
+									"contact": "${dataflow.owner}",
+									"dsd_file": "s3://structures/${dataflow.path}",
+									"inputFile": "${data.location}",
+									"format": "${data.format}"
+								}
+							}
+						]
+					},
+					{
+						"id": "ErrorHandling",
+						"name": "Technical Error Management",
+						"required": [
+							"last_step.urn",
+							"data.location",
+							"error.technical",
+							"error.type"
+						],
+						"inputs": [
+							{
+								"href": "${data.location}",
+								"parameters": {
+									"state": "EMBARGO"
+								}
+							}
+						],
+						"outputs": [
+							{
+								"href": "urn:broker:validation.technical.errors",
+								"parameters": {
+									"retry_attempts": 3,
+									"retry_delay": "60s",
+									"retry_backoffMultiplier": 2,
+									"transmission": "${transmission.uuid}",
+									"source": "${last_step.urn}",
+									"error": "${error.technical}",
+									"dsd_file": "s3://structures/${dataflow.path}",
+									"inputFile": "${data.location}",
+									"format": "${data.format}"
+								}
+							},
+							{
+								"href": "mailto:tech-support@example.com",
+								"parameters": {
+									"template": "s3://templates/error/technical/mail/${error.type}template.yaml"
+								}
+							}
+						],
+						"computation": {
+							"softwarePackage": "server-error-handler",
+							"softwareVersion": "*"
+						}
+					}
+				]
+			}
+		]
+	}
+}

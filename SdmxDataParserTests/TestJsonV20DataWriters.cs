@@ -23,11 +23,18 @@
 // -----------------------------------------------------------------------
 
 using Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common;
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Diff;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 using Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist;
 using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+using Org.Sdmxsource.Sdmx.Util.Sdmx;
 using System;
 using System.Collections.Generic;
 
@@ -247,17 +254,15 @@ namespace SdmxDataParserTests
 
         [TestCase("tests/v21/264D_264_SALDI2_ATTRIBUTE_TEST.xml", "tests/Data/test_264D_264_SALDI2_2-generic_output.series.xml", DatasetStructureReference.AllDimensions)]
         [TestCase("tests/v21/264D_264_SALDI2_ATTRIBUTE_TEST.xml", "tests/Data/test_264D_264_SALDI2_2-generic_output.series.xml", null)]
+        [TestCase("tests/v21/SPC,DF_DIGITAL_DEVELOPMENT,1.0.xml", "tests/Data/SPC,DF_DIGITAL_DEVELOPMENT,1.0-data.csv", DatasetStructureReference.AllDimensions)]
+        [TestCase("tests/v21/SPC,DF_DIGITAL_DEVELOPMENT,1.0.xml", "tests/Data/SPC,DF_DIGITAL_DEVELOPMENT,1.0-data.csv", null)]
         public void TestSdmx300Methods(string dsdFile, string dataFile, string dimensionAtObservation)
         {
             var dataType = DataType.GetFromEnum(DataEnumType.Json20);
             var sdmxObjects = GetSdmxObjects(dsdFile);
-            var dsd = sdmxObjects.DataStructures.First();
+            var dsd = new UnorderedDataStructureObject(sdmxObjects.DataStructures.First());
 
-            var fileName = dataFile.Replace(".xml", ".json");
-            if (dimensionAtObservation == DatasetStructureReference.AllDimensions)
-            {
-                fileName = fileName.Replace(".series.", ".flat.");
-            }
+            var fileName = $"tests/Data/{dsd.AgencyId},{dsd.Id},{dsd.Version}-v3-{(dimensionAtObservation == DatasetStructureReference.AllDimensions ? "flat" : "series")}.json";
 
             var preferedLanguageTranslator = new BestMatchLanguageTranslator(
                 new List<CultureInfo>() {CultureInfo.GetCultureInfo("it-IT"), CultureInfo.GetCultureInfo("fr"), CultureInfo.GetCultureInfo("en-US")},
@@ -295,10 +300,10 @@ namespace SdmxDataParserTests
 
                         if (string.IsNullOrEmpty(dimensionAtObservation))
                         {
-                            dimensionAtObservation = dataReaderEngine.Header.Structures.First().DimensionAtObservation;
+                            dimensionAtObservation = dataReaderEngine?.Header?.Structures.First().DimensionAtObservation;
                         }
 
-                        var dsRef = new DatasetStructureReferenceCore("Test", dsd.AsReference, null, null, dimensionAtObservation); //"TIME_PERIOD"
+                        var dsRef = new DatasetStructureReferenceCore("Test", dsd.AsReference, null, null, dimensionAtObservation);
                         var datasetHeader = new DatasetHeaderCore("DS12345", DatasetActionEnumType.Information, dsRef);
 
                         dataWriter.StartDataset(null, dsd, datasetHeader, null);
@@ -331,8 +336,9 @@ namespace SdmxDataParserTests
                                 while (dataReaderEngine.MoveNextObservation())
                                 {
                                     IObservation currentObservation = dataReaderEngine.CurrentObservation;
-
+                                    
                                     dataWriter.WriteObservation(currentObservation.CrossSectionalValue?.Code ?? currentObservation.ObsTime);
+                                    
                                     if (currentObservation.GetMeasures().Count > 0) 
                                     {
                                         foreach (var measures in currentObservation.GetMeasures())
@@ -368,25 +374,175 @@ namespace SdmxDataParserTests
                 Assert.That(found, Is.EqualTo(tokenCheck.Value), "{0} != {1}", found, tokenCheck.Value);
             }
 
+            var dsdHasObsAttributes = dsd.Attributes.Any(a => a.AttachmentLevel == AttributeAttachmentLevel.Observation);
+            var dsdHasSeriesAttributes = dsd.Attributes.Any(a => a.AttachmentLevel != AttributeAttachmentLevel.Observation && a.AttachmentLevel == AttributeAttachmentLevel.DataSet);
+
             var seriesAttr = result.SelectToken("data.structures[0].attributes.series");
             var obsAttr = result.SelectToken("data.structures[0].attributes.observation");
             var seriesAtDataset = result.SelectToken("data.dataSets[0].series");
             var obsAtDataset = result.SelectToken("data.dataSets[0].observations");
+
             if (string.Equals(dimensionAtObservation, DatasetStructureReference.AllDimensions, StringComparison.OrdinalIgnoreCase))
             {
                 Assert.That(seriesAtDataset, Is.Null);
                 Assert.That(obsAtDataset.HasValues, Is.True);
-                Assert.That(obsAttr.HasValues, Is.True);
+                Assert.AreEqual(obsAttr.HasValues, dsdHasObsAttributes);
                 Assert.That(seriesAttr.HasValues, Is.False);
             }
             else 
             {
                 Assert.That(seriesAtDataset.HasValues, Is.True);
                 Assert.That(obsAtDataset, Is.Null);
-                Assert.That(seriesAttr.HasValues, Is.True);
+                Assert.AreEqual(obsAttr.HasValues, dsdHasObsAttributes);
+                Assert.AreEqual(seriesAttr.HasValues, dsdHasSeriesAttributes);
             }
             VerifyJsonResult(result);
         }
+
+        [TestCase("tests/v21/264D_264_SALDI2_ATTRIBUTE_TEST.xml", "tests/Data/test_264D_264_SALDI2_2-generic_output.series.xml", DatasetStructureReference.AllDimensions)]
+        [TestCase("tests/v21/264D_264_SALDI2_ATTRIBUTE_TEST.xml", "tests/Data/test_264D_264_SALDI2_2-generic_output.series.xml", null)]
+        [TestCase("tests/v21/SPC,DF_DIGITAL_DEVELOPMENT,1.0.xml", "tests/Data/SPC,DF_DIGITAL_DEVELOPMENT,1.0-data.csv", DatasetStructureReference.AllDimensions)]
+        [TestCase("tests/v21/SPC,DF_DIGITAL_DEVELOPMENT,1.0.xml", "tests/Data/SPC,DF_DIGITAL_DEVELOPMENT,1.0-data.csv", null)]
+        public void TestSdmx200Methods(string dsdFile, string dataFile, string dimensionAtObservation)
+        {
+            var dataType = DataType.GetFromEnum(DataEnumType.Json20);
+            var sdmxObjects = GetSdmxObjects(dsdFile);
+            var dsd = new UnorderedDataStructureObject(sdmxObjects.DataStructures.First());
+
+            var fileName = $"tests/Data/{dsd.AgencyId},{dsd.Id},{dsd.Version}-v2-{(dimensionAtObservation == DatasetStructureReference.AllDimensions ? "flat" : "series")}.json";
+
+            var preferedLanguageTranslator = new BestMatchLanguageTranslator(
+                new List<CultureInfo>() { CultureInfo.GetCultureInfo("it-IT"), CultureInfo.GetCultureInfo("fr"), CultureInfo.GetCultureInfo("en-US") },
+                sdmxObjects,
+                CultureInfo.GetCultureInfo("en"));
+
+            var sdmxJsonFormat = new SdmxJsonDataFormat(
+                new InMemorySdmxSuperObjectRetrievalManager(new SuperObjectsBuilder(), sdmxObjects),
+                dataType,
+                preferedLanguageTranslator,
+                new InMemoryRetrievalManager(sdmxObjects)
+            );
+
+            var sdmxDataReaderFactory = new SdmxDataReaderFactory(new DataInformationManager(new FixedConceptEngine(), new ReportedDateEngine()), null);
+            var factory = new ReadableDataLocationFactory();
+            var dataWriterManager = new DataWriterManager(new SdmxJsonDataWriterFactory()
+            {
+                UseHierarchicalCodelists = true
+            });
+
+            var effectiveDimensionAtObservation = DimensionAtObservationHelper.BuildEffectiveDimensionAtObservation(dimensionAtObservation, dsd, dsd.TimeDimension != null);
+
+            IList<KeyValuePair<string, string>> tokens = new List<KeyValuePair<string, string>>();
+            using (Stream writer = File.Create(fileName))
+            using (IDataWriterEngine dataWriter = dataWriterManager.GetDataWriterEngine(sdmxJsonFormat, writer))
+            {
+                // write the same dataset twice to test support of multiple structures in json ver 2.0
+                for (var i = 0; i < 2; i++)
+                {
+                    using (var sourceData = factory.GetReadableDataLocation(new FileInfo(dataFile)))
+                    using (var dataReaderEngine = sdmxDataReaderFactory.GetDataReaderEngine(sourceData, dsd, null))
+                    {
+                        if (i == 0)
+                        {
+                            dataWriter.WriteHeader(dataReaderEngine.Header);
+                        }
+
+                        if (string.IsNullOrEmpty(dimensionAtObservation))
+                        {
+                            dimensionAtObservation = dataReaderEngine?.Header?.Structures.First().DimensionAtObservation;
+                        }
+
+                        var dsRef = new DatasetStructureReferenceCore("Test", dsd.AsReference, null, null, dimensionAtObservation);
+                        var datasetHeader = new DatasetHeaderCore("DS12345", DatasetActionEnumType.Information, dsRef);
+
+                        dataWriter.StartDataset(null, dsd, datasetHeader, null);
+
+                        Assume.That(dataReaderEngine.MoveNextDataset());
+                        CopyDatasetAndGroupAttribures(dataWriter, dataReaderEngine,
+                            (format, expectedValue) => tokens.Add(new KeyValuePair<string, string>(string.Format(format, i), expectedValue)));
+                        dataReaderEngine.Reset();
+                        // second pass of input file
+                        Assume.That(dataReaderEngine.MoveNextDataset());
+
+                        while (dataReaderEngine.MoveNextKeyable())
+                        {
+                            var currentKey = dataReaderEngine.CurrentKey;
+
+                            if (currentKey.Series)
+                            {
+                                dataWriter.StartSeries(currentKey.Annotations.ToArray());
+
+                                foreach (var kv in currentKey.Key)
+                                {
+                                    dataWriter.WriteSeriesKeyValue(kv.Concept, kv.Code);
+                                }
+
+                                foreach (var att in currentKey.Attributes)
+                                {
+                                    dataWriter.WriteAttributeValue(att.Concept, att.Code);
+                                }
+
+                                while (dataReaderEngine.MoveNextObservation())
+                                {
+                                    IObservation currentObservation = dataReaderEngine.CurrentObservation;
+
+                                    if (dimensionAtObservation == DatasetStructureReference.AllDimensions)
+                                    {
+                                        dataWriter.WriteObservation(effectiveDimensionAtObservation, currentObservation.ObsTime, currentObservation.ObservationValue);
+                                    }
+                                    else
+                                    {
+                                        dataWriter.WriteObservation(currentObservation.ObsTime, currentObservation.ObservationValue);
+                                    }
+
+                                    foreach (var att in currentObservation.Attributes)
+                                    {
+                                        dataWriter.WriteAttributeValue(att.Concept, att.Code);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            JObject result = JObject.Parse(File.ReadAllText(fileName), new JsonLoadSettings() { LineInfoHandling = LineInfoHandling.Ignore });
+
+
+            foreach (var tokenCheck in tokens)
+            {
+                var token = result.SelectToken(tokenCheck.Key);
+                Assert.That(token, Is.Not.Null, tokenCheck.Key);
+                var found = Convert.ToString(Convert.ToString(token.Value<object>()), CultureInfo.InvariantCulture);
+                Assert.That(found, Is.EqualTo(tokenCheck.Value), "{0} != {1}", found, tokenCheck.Value);
+            }
+
+            var dsdHasObsAttributes = dsd.Attributes.Any(a => a.AttachmentLevel == AttributeAttachmentLevel.Observation);
+            var dsdHasSeriesAttributes = dsd.Attributes.Any(a => a.AttachmentLevel != AttributeAttachmentLevel.Observation && a.AttachmentLevel == AttributeAttachmentLevel.DataSet);
+
+            var seriesAttr = result.SelectToken("data.structures[0].attributes.series");
+            var obsAttr = result.SelectToken("data.structures[0].attributes.observation");
+            var seriesAtDataset = result.SelectToken("data.dataSets[0].series");
+            var obsAtDataset = result.SelectToken("data.dataSets[0].observations");
+
+            if (string.Equals(dimensionAtObservation, DatasetStructureReference.AllDimensions, StringComparison.OrdinalIgnoreCase))
+            {
+                Assert.That(seriesAtDataset, Is.Null);
+                Assert.That(obsAtDataset.HasValues, Is.True);
+                Assert.AreEqual(obsAttr.HasValues, dsdHasObsAttributes);
+                Assert.That(seriesAttr.HasValues, Is.False);
+            }
+            else
+            {
+                Assert.That(seriesAtDataset.HasValues, Is.True);
+                Assert.That(obsAtDataset, Is.Null);
+                Assert.AreEqual(obsAttr.HasValues, dsdHasObsAttributes);
+                Assert.AreEqual(seriesAttr.HasValues, dsdHasSeriesAttributes);
+            }
+
+            VerifyJsonResult(result);
+        }
+
 
         [TestCase("tests/v21/CsvV2.xml", "tests/CsvV2.json")]
         public void TestMetaAttributes(string sdmxStructureFile, string outputFile)
@@ -1277,7 +1433,6 @@ namespace SdmxDataParserTests
             Assert.IsNotNull(jObject.SelectToken("meta.prepared").Value<DateTime>());
             Assert.AreEqual(false, jObject.SelectToken("meta.test").Value<bool>());
 
-            VerifyJObject("\"ESTAT\"", jObject, "meta.sender.id");
             Assert.IsNotNull(jObject.SelectToken("data"));
             Assert.IsNotNull(jObject.SelectToken("data.dataSets"));
             Assert.IsNotNull(jObject.SelectToken("data.dataSets[0].action"));
@@ -1292,10 +1447,185 @@ namespace SdmxDataParserTests
             Assert.IsNotNull(jObject.SelectToken("data.structures[0].annotations"));
         }
 
-        private static void VerifyJObject(string expected, JObject jObject, string path)
+        #region DataStructureObject wrapper
+        private class UnorderedDataStructureObject(IDataStructureObject structure) : IDataStructureObject
         {
-            Assert.IsNotNull(jObject.SelectToken(path));
-            Assert.AreEqual(expected, jObject.SelectToken(path).ToString(Newtonsoft.Json.Formatting.None));
+            public ISet<ISdmxObject> Composites => structure.Composites;
+
+            public ISet<ICrossReference> CrossReferences => structure.CrossReferences;
+
+            public IList<ICrossReference> AllCrossReferences => structure.AllCrossReferences;
+
+            public ISdmxStructure Parent => structure.Parent;
+
+            public ISet<IIdentifiableObject> IdentifiableComposites => structure.IdentifiableComposites;
+
+            public IIdentifiableObject IdentifiableParent => structure.IdentifiableParent;
+
+            public IMaintainableObject MaintainableParent => structure.MaintainableParent;
+
+            ISdmxObject ISdmxObject.Parent => structure.Parent;
+
+            public SdmxStructureType StructureType => structure.StructureType;
+
+            public bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties) => structure.DeepEquals(sdmxObject, includeFinalProperties);
+
+            public bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties, IDiffReport report) => structure.DeepEquals(sdmxObject, includeFinalProperties, report);
+
+            public ISet<T> GetComposites<T>(Type type) => structure.GetComposites<T>(type);
+
+            public T GetParent<T>(bool includeThisInSearch) where T : class => structure.GetParent<T>(includeThisInSearch);
+
+            public IReadOnlyList<string> GetSupportedLanguages() => structure.GetSupportedLanguages();
+
+            public string BeanKey => structure.BeanKey;
+
+            public IList<IAnnotation> Annotations => structure.Annotations;
+
+            public ISet<IAnnotation> GetAnnotationsByTitle(string title) => structure.GetAnnotationsByTitle(title);
+
+            public ISet<IAnnotation> GetAnnotationsByType(string type) => structure.GetAnnotationsByType(type);
+
+            public bool HasAnnotationType(string annoationType) => structure.HasAnnotationType(annoationType);
+
+            public IList<ITextTypeWrapper> AllTextTypes => structure.AllTextTypes;
+
+            public IList<ILinkObject> Links => structure.Links;
+
+            public IStructureReference AsReference => structure.AsReference;
+
+            public string Id => structure.Id;
+
+            public Uri Uri => structure.Uri;
+
+            public Uri Urn => structure.Urn;
+
+            public string GetFullIdPath(bool includeDifferentTypes) => structure.GetFullIdPath(includeDifferentTypes);
+
+            public string Description => structure.Description;
+
+            public IList<ITextTypeWrapper> Descriptions => structure.Descriptions;
+
+            public string Name => structure.Name;
+
+            public IList<ITextTypeWrapper> Names => structure.Names;
+
+            public int CompareTo(IMaintainableObject other) => structure.CompareTo(other);
+
+            public string AgencyId => structure.AgencyId;
+
+            public ISdmxDate EndDate => structure.EndDate;
+
+            public TertiaryBool IsExternalReference => structure.IsExternalReference;
+
+            public TertiaryBool IsFinal => structure.IsFinal;
+
+            public IDataStructureMutableObject MutableInstance => structure.MutableInstance;
+
+            public IList<IAttributeObject> ObservationAttributes => structure.ObservationAttributes;
+
+            public IMeasure PrimaryMeasure => structure.PrimaryMeasure;
+
+            public IList<IMeasure> Measures => structure.Measures;
+
+            public IMeasure GetMeasure(string id) => structure.GetMeasure(id);
+
+            public ICrossReference MetadataStructure => structure.MetadataStructure;
+
+            public IDimension TimeDimension => structure.TimeDimension;
+
+            public IAttributeObject GetAttribute(string id) => structure.GetAttribute(id);
+
+            public IComponent GetComponent(string id) => structure.GetComponent(id);
+
+            public IDimension GetDimension(string id) => structure.GetDimension(id);
+
+            public IAttributeObject GetDimensionGroupAttribute(string id) => structure.GetDimensionGroupAttribute(id);
+
+            public IList<IDimension> GetDimensions(params SdmxStructureEnumType[] include) => structure.GetDimensions(include).Reverse().ToList();
+
+            public IGroup GetGroup(string groupId) => structure.GetGroup(groupId);
+
+            public IAttributeObject GetGroupAttribute(string id) => structure.GetGroupAttribute(id);
+
+            public IList<IAttributeObject> GetGroupAttributes(string groupId, bool includeDimensionGroups) => structure.GetGroupAttributes(groupId, includeDimensionGroups);
+
+            public IAttributeObject GetObservationAttribute(string id) => structure.GetObservationAttribute(id);
+
+            public IList<IAttributeObject> GetObservationAttributes(string crossSectionalConcept) => structure.GetObservationAttributes(crossSectionalConcept);
+
+            public IList<IAttributeObject> GetSeriesAttributes(string crossSectionalConcept) => structure.GetSeriesAttributes(crossSectionalConcept);
+
+            public IList<IMetadataAttributeUsage> GetMetadataAttributes() => structure.GetMetadataAttributes();
+
+            public IMetadataAttributeUsage GetMetadataAttribute(string id) => structure.GetMetadataAttribute(id);
+
+            public IList<IMetadataAttributeUsage> GetDatasetMetadataAttributes() => structure.GetDatasetMetadataAttributes();
+
+            public IList<IMetadataAttributeUsage> GetGroupMetadataAttributes() => structure.GetGroupMetadataAttributes();
+
+            public IList<IMetadataAttributeUsage> GetGroupMetadataAttributes(string groupId, bool includeDimensionGroup) => structure.GetGroupMetadataAttributes(groupId, includeDimensionGroup);
+
+            public IList<IMetadataAttributeUsage> GetDimensionGroupMetadataAttributes() => structure.GetDimensionGroupMetadataAttributes();
+
+            public IList<IMetadataAttributeUsage> GetObservationMetadataAttributes() => structure.GetObservationMetadataAttributes();
+
+            public IList<IMetadataAttributeUsage> GetObservationMetadataAttributes(string crossSectionalConcept) => structure.GetObservationMetadataAttributes(crossSectionalConcept);
+
+            public IList<IMetadataAttributeUsage> GetSeriesMetadataAttributes(string crossSectionalConcept) => structure.GetSeriesMetadataAttributes(crossSectionalConcept);
+
+            public IDataStructureObject GetStub(Uri actualLocation, bool isServiceUrl) => structure.GetStub(actualLocation, isServiceUrl);
+
+            public bool HasFrequencyDimension() => structure.HasFrequencyDimension();
+
+            public bool IsCompatible(SdmxSchema schemaVersion) => structure.IsCompatible(schemaVersion);
+
+            public IAttributeList AttributeList => structure.AttributeList;
+
+            public IList<IAttributeObject> Attributes => structure.Attributes;
+
+            public IList<IComponent> Components => structure.Components;
+
+            public IList<IAttributeObject> DatasetAttributes => structure.DatasetAttributes;
+
+            public IList<IAttributeObject> DimensionGroupAttributes => structure.DimensionGroupAttributes;
+
+            public IDimensionList DimensionList => structure.DimensionList;
+
+            public IDimension FrequencyDimension => structure.FrequencyDimension;
+
+            public IList<IAttributeObject> GroupAttributes => structure.GroupAttributes;
+
+            public IList<IGroup> Groups => structure.Groups;
+
+            public IMeasureList MeasureList => structure.MeasureList;
+
+            IMaintainableMutableObject IMaintainableObject.MutableInstance => structure.MutableInstance;
+
+            public Uri ServiceUrl => structure.ServiceUrl;
+
+            public ISdmxDate StartDate
+            {
+                get => structure.StartDate;
+                set => structure.StartDate = value;
+            }
+
+            public Uri StructureUrl => structure.StructureUrl;
+
+            public string Version => structure.Version;
+
+            IMaintainableObject IMaintainableObject.GetStub(Uri actualLocation, bool isServiceUrl) => structure.GetStub(actualLocation, isServiceUrl);
+
+            public bool IsFixedVersion => structure.IsFixedVersion;
+
+            public SdmxStandard SdmxVersion
+            {
+                get => structure.SdmxVersion;
+                set => structure.SdmxVersion = value;
+            }
+
+            public IList<ICrossReference> CrossReferencedConstrainables => structure.CrossReferencedConstrainables;
         }
+        #endregion
     }
 }

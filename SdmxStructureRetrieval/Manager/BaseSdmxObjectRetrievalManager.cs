@@ -42,6 +42,7 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.ProcessExt;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
 using Org.Sdmxsource.Sdmx.Api.Model.Query;
@@ -1198,6 +1199,27 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             }
 
             throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "GetProcessObjects");
+        }
+
+        /// <summary>
+        /// Returns ProcessExtObjects that match the parameters in the ref object.  If the ref object is null or
+        /// has no attributes set, then this will be interpreted as a search for all ProcessExtObjects
+        /// </summary>
+        /// <param name="xref">The reference object defining the search parameters, can be empty or null</param>
+        /// <param name="returnLatest">If true then the latest versions of the structures that match the query will be returned.  If version information
+        /// is supplied
+        /// then it will be ignored</param>
+        /// <param name="returnStub">If true then a stub object will be returned</param>
+        /// <returns>Set of sdmxObjects that match the search criteria</returns>
+        /// <exception cref="SdmxNotImplementedException">Unsupported artefact.</exception>
+        public virtual ISet<IProcessExtObject> GetProcessExtObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
+        {
+            if (this.Proxy != null)
+            {
+                return this.Proxy.GetMaintainableObjects<IProcessExtObject>(xref, returnStub, returnLatest);
+            }
+
+            throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "GetProcessExtObjects");
         }
 
         /// <summary>

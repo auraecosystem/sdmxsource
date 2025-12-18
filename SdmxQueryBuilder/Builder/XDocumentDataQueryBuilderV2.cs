@@ -342,6 +342,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
 
             // set dataflow
             root.Dataflow.Add(query.Dataflow.Id);
+            root.Version.Add(query.Dataflow.Version);
+            root.AgencyID.Add(query.Dataflow.AgencyId);
 
             if (query.HasSelections())
             {

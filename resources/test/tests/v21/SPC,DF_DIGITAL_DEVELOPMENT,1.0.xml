@@ -1,0 +1,2231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--NSI Web Service v10.9.0.0-->
+<message:Structure xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:structure="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure" xmlns:common="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">
+  <message:Header>
+    <message:ID>IDREF43</message:ID>
+    <message:Test>false</message:Test>
+    <message:Prepared>2025-11-21T21:20:04.264945+00:00</message:Prepared>
+    <message:Sender id="Unknown" />
+    <message:Receiver id="Unknown" />
+  </message:Header>
+  <message:Structures>
+    <structure:Dataflows>
+      <structure:Dataflow id="DF_DIGITAL_DEVELOPMENT" agencyID="SPC" version="1.0" isFinal="false">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+          <common:Annotation>
+            <common:AnnotationType>NonFinalDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+          <common:Annotation>
+            <common:AnnotationTitle>GEO_PICT</common:AnnotationTitle>
+            <common:AnnotationType>ROW_SECTION</common:AnnotationType>
+          </common:Annotation>
+          <common:Annotation>
+            <common:AnnotationTitle>TIME_PERIOD</common:AnnotationTitle>
+            <common:AnnotationType>LAYOUT_COLUMN</common:AnnotationType>
+          </common:Annotation>
+          <common:Annotation>
+            <common:AnnotationTitle>INDICATOR</common:AnnotationTitle>
+            <common:AnnotationType>LAYOUT_ROW</common:AnnotationType>
+          </common:Annotation>
+          <common:Annotation>
+            <common:AnnotationTitle>FREQ=A</common:AnnotationTitle>
+            <common:AnnotationType>DEFAULT</common:AnnotationType>
+          </common:Annotation>
+          <common:Annotation>
+            <common:AnnotationTitle>PDH.STAT,ECONOMY,E-COMMERCE,ITU</common:AnnotationTitle>
+            <common:AnnotationType>TAGS</common:AnnotationType>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">Digital development</common:Name>
+        <common:Name xml:lang="fr">Développement numérique</common:Name>
+        <common:Description xml:lang="en">Digital develoment indicators collected from ITU Digital Develoment Dashboard.</common:Description>
+        <common:Description xml:lang="fr">Indicateurs de développement numérique collectés à partir du tableau de bord du développement numérique de l'UIT.</common:Description>
+        <structure:Structure>
+          <Ref id="DSD_DIGITAL_DEVELOPMENT" version="1.0" agencyID="SPC" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+    </structure:Dataflows>
+    <structure:CategorySchemes>
+      <structure:CategoryScheme id="CAS_COM_TOPIC" agencyID="SPC" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">Topic</common:Name>
+        <common:Name xml:lang="fr">Thème</common:Name>
+        <structure:Category id="ECO">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">10</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">10</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Economy</common:Name>
+          <common:Name xml:lang="fr">Économie</common:Name>
+        </structure:Category>
+        <structure:Category id="ENV">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">20</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">20</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Environment</common:Name>
+          <common:Name xml:lang="fr">Environnement</common:Name>
+        </structure:Category>
+        <structure:Category id="HEA">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">30</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">30</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Health</common:Name>
+          <common:Name xml:lang="fr">Santé</common:Name>
+        </structure:Category>
+        <structure:Category id="IND">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">40</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">40</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Industry and Services</common:Name>
+          <common:Name xml:lang="fr">Industrie et services</common:Name>
+        </structure:Category>
+        <structure:Category id="POP">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">50</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">50</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Population</common:Name>
+          <common:Name xml:lang="fr">Population</common:Name>
+        </structure:Category>
+        <structure:Category id="SOC">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">60</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">60</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Social</common:Name>
+          <common:Name xml:lang="fr">Social</common:Name>
+        </structure:Category>
+        <structure:Category id="XDO">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">70</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">70</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Multi-domain</common:Name>
+          <common:Name xml:lang="fr">Multi-domaine</common:Name>
+        </structure:Category>
+      </structure:CategoryScheme>
+    </structure:CategorySchemes>
+    <structure:Categorisations>
+      <structure:Categorisation id="CAT_DIGITAL_DEVELOPMENT" agencyID="SPC" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">Categorisation for DF_DIGITAL_DEVELOPMENT</common:Name>
+        <structure:Source>
+          <Ref id="DF_DIGITAL_DEVELOPMENT" version="1.0" agencyID="SPC" package="datastructure" class="Dataflow" />
+        </structure:Source>
+        <structure:Target>
+          <Ref id="ECO" maintainableParentID="CAS_COM_TOPIC" maintainableParentVersion="1.0" agencyID="SPC" package="categoryscheme" class="Category" />
+        </structure:Target>
+      </structure:Categorisation>
+    </structure:Categorisations>
+    <structure:Codelists>
+      <structure:Codelist id="CL_COM_FREQ" agencyID="SPC" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">Common codelist for data frequencies</common:Name>
+        <common:Name xml:lang="fr">Liste de codes commune pour la fréquence des données</common:Name>
+        <structure:Code id="X">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">10</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">10</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Non-periodic</common:Name>
+          <common:Name xml:lang="fr">Non-périodique</common:Name>
+        </structure:Code>
+        <structure:Code id="A">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">20</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">20</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Annual</common:Name>
+          <common:Name xml:lang="fr">Annuel</common:Name>
+        </structure:Code>
+        <structure:Code id="Q">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">30</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">30</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Quarterly</common:Name>
+          <common:Name xml:lang="fr">Trimestriel</common:Name>
+        </structure:Code>
+        <structure:Code id="M">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">40</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">40</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Monthly</common:Name>
+          <common:Name xml:lang="fr">Mensuel</common:Name>
+        </structure:Code>
+        <structure:Code id="D">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">60</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">60</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Daily</common:Name>
+          <common:Name xml:lang="fr">Quotidien</common:Name>
+        </structure:Code>
+        <structure:Code id="W">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">50</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">50</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Weekly</common:Name>
+          <common:Name xml:lang="fr">Hebdomadaire</common:Name>
+        </structure:Code>
+        <structure:Code id="S">
+          <common:Name xml:lang="en">Semestrial</common:Name>
+          <common:Name xml:lang="fr">Semestriel</common:Name>
+        </structure:Code>
+      </structure:Codelist>
+      <structure:Codelist id="CL_COM_GEO_PICT" agencyID="SPC" version="2.0" isFinal="false">
+        <common:Name xml:lang="en">Common hierarchical codelist for PICTs</common:Name>
+        <common:Name xml:lang="fr">Liste hiérarchique de codes commune pour les PICTs</common:Name>
+        <structure:Code id="_T">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">1000</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">1000</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Pacific region</common:Name>
+          <common:Name xml:lang="fr">Région du Pacifique</common:Name>
+        </structure:Code>
+        <structure:Code id="MEL">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">2000</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">2000</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Melanesia</common:Name>
+          <common:Name xml:lang="fr">Mélanésie</common:Name>
+        </structure:Code>
+        <structure:Code id="MIC">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">3000</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">3000</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Micronesia</common:Name>
+          <common:Name xml:lang="fr">Micronésie</common:Name>
+        </structure:Code>
+        <structure:Code id="POL">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">4000</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">4000</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Polynesia</common:Name>
+          <common:Name xml:lang="fr">Polynésie</common:Name>
+        </structure:Code>
+        <structure:Code id="AS">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">10</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">170</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">American Samoa</common:Name>
+          <common:Name xml:lang="fr">Samoa américaines</common:Name>
+          <structure:Parent>
+            <Ref id="POL" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="CK">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">20</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">40</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Cook Islands</common:Name>
+          <common:Name xml:lang="fr">Îles Cook</common:Name>
+          <structure:Parent>
+            <Ref id="POL" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="FJ">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">30</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">20</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Fiji</common:Name>
+          <common:Name xml:lang="fr">Fidji</common:Name>
+          <structure:Parent>
+            <Ref id="MEL" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="FM">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">80</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">10</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Micronesia (Federated States of)</common:Name>
+          <common:Name xml:lang="fr">États fédérés de Micronésie (pays)</common:Name>
+          <structure:Parent>
+            <Ref id="MIC" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="GU">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">50</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">30</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Guam</common:Name>
+          <common:Name xml:lang="fr">Guam</common:Name>
+          <structure:Parent>
+            <Ref id="MIC" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="KI">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">60</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">80</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Kiribati</common:Name>
+          <common:Name xml:lang="fr">Kiribati</common:Name>
+          <structure:Parent>
+            <Ref id="MIC" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="MH">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">70</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">60</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Marshall Islands</common:Name>
+          <common:Name xml:lang="fr">Îles Marshall (pays)</common:Name>
+          <structure:Parent>
+            <Ref id="MIC" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="MP">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">120</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">50</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Northern Mariana Islands</common:Name>
+          <common:Name xml:lang="fr">Îles Mariannes du Nord</common:Name>
+          <structure:Parent>
+            <Ref id="MIC" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="NC">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">100</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">110</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">New Caledonia</common:Name>
+          <common:Name xml:lang="fr">Nouvelle-Calédonie</common:Name>
+          <structure:Parent>
+            <Ref id="MEL" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="NR">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">90</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">90</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Nauru</common:Name>
+          <common:Name xml:lang="fr">Nauru</common:Name>
+          <structure:Parent>
+            <Ref id="MIC" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="NU">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">110</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">100</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Niue</common:Name>
+          <common:Name xml:lang="fr">Niue</common:Name>
+          <structure:Parent>
+            <Ref id="POL" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="PF">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">40</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">140</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">French Polynesia</common:Name>
+          <common:Name xml:lang="fr">Polynésie française</common:Name>
+          <structure:Parent>
+            <Ref id="POL" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="PG">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">140</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">130</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Papua New Guinea</common:Name>
+          <common:Name xml:lang="fr">Papouasie-Nouvelle-Guinée</common:Name>
+          <structure:Parent>
+            <Ref id="MEL" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="PN">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">150</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">70</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Pitcairn</common:Name>
+          <common:Name xml:lang="fr">Îles Pitcairn</common:Name>
+          <structure:Parent>
+            <Ref id="POL" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="PW">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">130</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">120</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Palau</common:Name>
+          <common:Name xml:lang="fr">Palaos</common:Name>
+          <structure:Parent>
+            <Ref id="MIC" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="SB">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">170</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">150</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Solomon Islands</common:Name>
+          <common:Name xml:lang="fr">Salomon</common:Name>
+          <structure:Parent>
+            <Ref id="MEL" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="TK">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">180</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">180</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Tokelau</common:Name>
+          <common:Name xml:lang="fr">Tokelau</common:Name>
+          <structure:Parent>
+            <Ref id="POL" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="TO">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">190</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">190</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Tonga</common:Name>
+          <common:Name xml:lang="fr">Tonga</common:Name>
+          <structure:Parent>
+            <Ref id="POL" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="TV">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">200</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">200</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Tuvalu</common:Name>
+          <common:Name xml:lang="fr">Tuvalu</common:Name>
+          <structure:Parent>
+            <Ref id="POL" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="VU">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">210</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">210</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Vanuatu</common:Name>
+          <common:Name xml:lang="fr">Vanuatu</common:Name>
+          <structure:Parent>
+            <Ref id="MEL" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="WF">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">220</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">220</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Wallis and Futuna</common:Name>
+          <common:Name xml:lang="fr">Wallis-et-Futuna</common:Name>
+          <structure:Parent>
+            <Ref id="POL" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="WS">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">160</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">160</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Samoa</common:Name>
+          <common:Name xml:lang="fr">Samoa</common:Name>
+          <structure:Parent>
+            <Ref id="POL" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="_TXPNG">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">5000</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">5000</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Pacific region (excluding PNG)</common:Name>
+          <common:Name xml:lang="fr">Région du Pacifique (sans PNG)</common:Name>
+        </structure:Code>
+        <structure:Code id="MELXPNG">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">6000</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">6000</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Melanesia (excluding PNG)</common:Name>
+          <common:Name xml:lang="fr">Mélanésie (sans PNG)</common:Name>
+        </structure:Code>
+      </structure:Codelist>
+      <structure:Codelist id="CL_COM_OBS_STATUS" agencyID="SPC" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">Common codelist for observation statuses</common:Name>
+        <common:Name xml:lang="fr">Liste de codes commune pour le statut des observations</common:Name>
+        <structure:Code id="A">
+          <common:Name xml:lang="en">Normal value</common:Name>
+          <common:Name xml:lang="fr">Valeur normale</common:Name>
+        </structure:Code>
+        <structure:Code id="B">
+          <common:Name xml:lang="en">Time series break</common:Name>
+          <common:Name xml:lang="fr">Rupture de série chronologique</common:Name>
+        </structure:Code>
+        <structure:Code id="E">
+          <common:Name xml:lang="en">Estimated value</common:Name>
+          <common:Name xml:lang="fr">Valeur estimée</common:Name>
+        </structure:Code>
+        <structure:Code id="F">
+          <common:Name xml:lang="en">Forecasted value</common:Name>
+          <common:Name xml:lang="fr">Valeur prévisionnelle</common:Name>
+        </structure:Code>
+        <structure:Code id="I">
+          <common:Name xml:lang="en">Value imputed by a receiving agency</common:Name>
+          <common:Name xml:lang="fr">Valeur imputée par une agence réceptrice</common:Name>
+        </structure:Code>
+        <structure:Code id="L">
+          <common:Name xml:lang="en">Missing value, data exist but was not collected</common:Name>
+          <common:Name xml:lang="fr">Valeur manquante, les données existent mais n'ont pas été collectées</common:Name>
+        </structure:Code>
+        <structure:Code id="M">
+          <common:Name xml:lang="en">Missing value, data cannot exist</common:Name>
+          <common:Name xml:lang="fr">Valeur manquante, les données ne peuvent exister</common:Name>
+        </structure:Code>
+        <structure:Code id="O">
+          <common:Name xml:lang="en">Missing value</common:Name>
+          <common:Name xml:lang="fr">Valeur manquante</common:Name>
+        </structure:Code>
+        <structure:Code id="P">
+          <common:Name xml:lang="en">Provisional value</common:Name>
+          <common:Name xml:lang="fr">Valeur provisoire</common:Name>
+        </structure:Code>
+        <structure:Code id="U">
+          <common:Name xml:lang="en">Low reliability</common:Name>
+          <common:Name xml:lang="fr">Faible fiabilité</common:Name>
+        </structure:Code>
+        <structure:Code id="R">
+          <common:Name xml:lang="en">Revised</common:Name>
+          <common:Name xml:lang="fr">Révisé</common:Name>
+        </structure:Code>
+        <structure:Code id="UO">
+          <common:Name xml:lang="en">Unofficial figure</common:Name>
+          <common:Name xml:lang="fr">Chiffre non officiel</common:Name>
+        </structure:Code>
+        <structure:Code id="AG">
+          <common:Name xml:lang="en">Aggregate</common:Name>
+          <common:Name xml:lang="fr">Agrégat</common:Name>
+        </structure:Code>
+        <structure:Code id="CA">
+          <common:Name xml:lang="en">Calculated data</common:Name>
+          <common:Name xml:lang="fr">Données calculées</common:Name>
+        </structure:Code>
+        <structure:Code id="IM">
+          <common:Name xml:lang="en">Imputed</common:Name>
+          <common:Name xml:lang="fr">Imputé</common:Name>
+        </structure:Code>
+        <structure:Code id="NA">
+          <common:Name xml:lang="en">Data not available</common:Name>
+          <common:Name xml:lang="fr">Données non disponibles</common:Name>
+        </structure:Code>
+        <structure:Code id="D">
+          <common:Name xml:lang="en">Definition differs</common:Name>
+          <common:Name xml:lang="fr">Définition diffère</common:Name>
+        </structure:Code>
+        <structure:Code id="G">
+          <common:Name xml:lang="en">Experimental value</common:Name>
+          <common:Name xml:lang="fr">Valeur expérimentale</common:Name>
+        </structure:Code>
+        <structure:Code id="X">
+          <common:Name xml:lang="en">Figure from international organizations</common:Name>
+          <common:Name xml:lang="fr">Chiffre des organisations internationales</common:Name>
+        </structure:Code>
+        <structure:Code id="OF">
+          <common:Name xml:lang="en">Official figure</common:Name>
+          <common:Name xml:lang="fr">Chiffre officiel</common:Name>
+        </structure:Code>
+      </structure:Codelist>
+      <structure:Codelist id="CL_COM_UNIT_MEASURE" agencyID="SPC" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">Common codelist for units of measure</common:Name>
+        <common:Name xml:lang="fr">Liste de codes commune pour les unités de mesure</common:Name>
+        <structure:Code id="N">
+          <common:Name xml:lang="en">units</common:Name>
+          <common:Name xml:lang="fr">unités</common:Name>
+        </structure:Code>
+        <structure:Code id="PERCENT">
+          <common:Name xml:lang="en">percent</common:Name>
+          <common:Name xml:lang="fr">pourcents</common:Name>
+        </structure:Code>
+        <structure:Code id="KM2">
+          <common:Name xml:lang="en">square kilometre</common:Name>
+          <common:Name xml:lang="fr">kilomètre carré</common:Name>
+        </structure:Code>
+        <structure:Code id="POP_KM2">
+          <common:Name xml:lang="en">persons per square kilometre</common:Name>
+          <common:Name xml:lang="fr">personnes par kilomètre carré</common:Name>
+        </structure:Code>
+        <structure:Code id="RATIO_POP">
+          <common:Name xml:lang="en">ratio to total population</common:Name>
+          <common:Name xml:lang="fr">rapport à la population totale</common:Name>
+        </structure:Code>
+        <structure:Code id="INDEX">
+          <common:Name xml:lang="en">index</common:Name>
+          <common:Name xml:lang="fr">indice</common:Name>
+        </structure:Code>
+        <structure:Code id="PER_100000_LIVE_BIRTHS">
+          <common:Name xml:lang="en">per 100,000 live births</common:Name>
+          <common:Name xml:lang="fr">pour 100 000 naissances vivantes</common:Name>
+        </structure:Code>
+        <structure:Code id="PER_1000_LIVE_BIRTHS">
+          <common:Name xml:lang="en">per 1,000 live births</common:Name>
+          <common:Name xml:lang="fr">pour 1000 naissances vivantes</common:Name>
+        </structure:Code>
+        <structure:Code id="PER_10000_POP">
+          <common:Name xml:lang="en">per 10,000 population</common:Name>
+          <common:Name xml:lang="fr">pour 10 000 habitants</common:Name>
+        </structure:Code>
+        <structure:Code id="PER_100000_POP">
+          <common:Name xml:lang="en">per 100,000 population</common:Name>
+          <common:Name xml:lang="fr">pour 100 000 habitants</common:Name>
+        </structure:Code>
+        <structure:Code id="PER_1000_POP">
+          <common:Name xml:lang="en">per 1,000 population</common:Name>
+          <common:Name xml:lang="fr">pour 1000 habitants</common:Name>
+        </structure:Code>
+        <structure:Code id="LITRES_PURE_ALCOHOL">
+          <common:Name xml:lang="en">litres pure alcohol</common:Name>
+          <common:Name xml:lang="fr">litres d'alcool pur</common:Name>
+        </structure:Code>
+        <structure:Code id="PER_100_POP">
+          <common:Name xml:lang="en">per 100 population</common:Name>
+          <common:Name xml:lang="fr">pour 100 habitants</common:Name>
+        </structure:Code>
+        <structure:Code id="USD_MILLIONS">
+          <common:Name xml:lang="en">usd in millions</common:Name>
+          <common:Name xml:lang="fr">usd en millions</common:Name>
+        </structure:Code>
+        <structure:Code id="T">
+          <common:Name xml:lang="en">metric tons</common:Name>
+          <common:Name xml:lang="fr">tonnes métriques</common:Name>
+        </structure:Code>
+        <structure:Code id="CUR_LCU">
+          <common:Name xml:lang="en">local currency</common:Name>
+          <common:Name xml:lang="fr">monnaie locale</common:Name>
+        </structure:Code>
+        <structure:Code id="USDBBL">
+          <common:Name xml:lang="en">$/bbl</common:Name>
+          <common:Name xml:lang="fr">$/bbl</common:Name>
+        </structure:Code>
+        <structure:Code id="USDMT">
+          <common:Name xml:lang="en">$/mt</common:Name>
+          <common:Name xml:lang="fr">$/mt</common:Name>
+        </structure:Code>
+        <structure:Code id="USDMMBTU">
+          <common:Name xml:lang="en">$/mmbtu</common:Name>
+          <common:Name xml:lang="fr">$/mmbtu</common:Name>
+        </structure:Code>
+        <structure:Code id="BASE2010">
+          <common:Name xml:lang="en">2010=100</common:Name>
+          <common:Name xml:lang="fr">2010=100</common:Name>
+        </structure:Code>
+        <structure:Code id="USDKG">
+          <common:Name xml:lang="en">$/kg</common:Name>
+          <common:Name xml:lang="fr">$/kg</common:Name>
+        </structure:Code>
+        <structure:Code id="USDCM">
+          <common:Name xml:lang="en">$/cubic meter</common:Name>
+          <common:Name xml:lang="fr">$/cubic meter</common:Name>
+        </structure:Code>
+        <structure:Code id="USHSHEET">
+          <common:Name xml:lang="en">¢/sheet</common:Name>
+          <common:Name xml:lang="fr">¢/sheet</common:Name>
+        </structure:Code>
+        <structure:Code id="USDDMTU">
+          <common:Name xml:lang="en">$/dmtu</common:Name>
+          <common:Name xml:lang="fr">$/dmtu</common:Name>
+        </structure:Code>
+        <structure:Code id="USDTROYOZ">
+          <common:Name xml:lang="en">$/troy oz</common:Name>
+          <common:Name xml:lang="fr">$/troy oz</common:Name>
+        </structure:Code>
+        <structure:Code id="BASE2005">
+          <common:Name xml:lang="en">2005=100</common:Name>
+          <common:Name xml:lang="fr">2005=100</common:Name>
+        </structure:Code>
+        <structure:Code id="CENTSKG">
+          <common:Name xml:lang="en">cents/kg</common:Name>
+          <common:Name xml:lang="fr">cents/kg</common:Name>
+        </structure:Code>
+        <structure:Code id="USD">
+          <common:Name xml:lang="en">USD</common:Name>
+          <common:Name xml:lang="fr">USD</common:Name>
+        </structure:Code>
+        <structure:Code id="NZD">
+          <common:Name xml:lang="en">New Zealand Dollar</common:Name>
+          <common:Name xml:lang="fr">Dollar néo-zélandais</common:Name>
+        </structure:Code>
+        <structure:Code id="FJD">
+          <common:Name xml:lang="en">Fiji Dollar</common:Name>
+          <common:Name xml:lang="fr">Dollar fidjien</common:Name>
+        </structure:Code>
+        <structure:Code id="AUD">
+          <common:Name xml:lang="en">Australian Dollar</common:Name>
+          <common:Name xml:lang="fr">Dollar australien</common:Name>
+        </structure:Code>
+        <structure:Code id="XPF">
+          <common:Name xml:lang="en">CFP Franc</common:Name>
+          <common:Name xml:lang="fr">Franc CFP</common:Name>
+        </structure:Code>
+        <structure:Code id="PGK">
+          <common:Name xml:lang="en">Kina</common:Name>
+          <common:Name xml:lang="fr">Kina</common:Name>
+        </structure:Code>
+        <structure:Code id="SBD">
+          <common:Name xml:lang="en">Solomon Islands Dollar</common:Name>
+          <common:Name xml:lang="fr">Dollar des Îles Salomon</common:Name>
+        </structure:Code>
+        <structure:Code id="TOP">
+          <common:Name xml:lang="en">Pa’anga</common:Name>
+          <common:Name xml:lang="fr">Pa’anga</common:Name>
+        </structure:Code>
+        <structure:Code id="VUV">
+          <common:Name xml:lang="en">Vatu</common:Name>
+          <common:Name xml:lang="fr">Vatu</common:Name>
+        </structure:Code>
+        <structure:Code id="WST">
+          <common:Name xml:lang="en">Tala</common:Name>
+          <common:Name xml:lang="fr">Tala</common:Name>
+        </structure:Code>
+        <structure:Code id="USD_POP">
+          <common:Name xml:lang="en">USD per person</common:Name>
+          <common:Name xml:lang="fr">USD par personne</common:Name>
+        </structure:Code>
+        <structure:Code id="NZD_POP">
+          <common:Name xml:lang="en">New Zealand Dollar per person</common:Name>
+          <common:Name xml:lang="fr">Dollar néo-zélandais par personne</common:Name>
+        </structure:Code>
+        <structure:Code id="FJD_POP">
+          <common:Name xml:lang="en">Fiji Dollar per person</common:Name>
+          <common:Name xml:lang="fr">Dollar fidjien par personne</common:Name>
+        </structure:Code>
+        <structure:Code id="AUD_POP">
+          <common:Name xml:lang="en">Australian Dollar per person</common:Name>
+          <common:Name xml:lang="fr">Dollar australien par personne</common:Name>
+        </structure:Code>
+        <structure:Code id="XPF_POP">
+          <common:Name xml:lang="en">CFP Franc per person</common:Name>
+          <common:Name xml:lang="fr">Franc CFP par personne</common:Name>
+        </structure:Code>
+        <structure:Code id="PGK_POP">
+          <common:Name xml:lang="en">Kina per person</common:Name>
+          <common:Name xml:lang="fr">Kina par personne</common:Name>
+        </structure:Code>
+        <structure:Code id="SBD_POP">
+          <common:Name xml:lang="en">Solomon Islands Dollar per person</common:Name>
+          <common:Name xml:lang="fr">Dollar des Îles Salomon par personne</common:Name>
+        </structure:Code>
+        <structure:Code id="TOP_POP">
+          <common:Name xml:lang="en">Pa’anga per person</common:Name>
+          <common:Name xml:lang="fr">Pa’anga par personne</common:Name>
+        </structure:Code>
+        <structure:Code id="VUV_POP">
+          <common:Name xml:lang="en">Vatu per person</common:Name>
+          <common:Name xml:lang="fr">Vatu par personne</common:Name>
+        </structure:Code>
+        <structure:Code id="WST_POP">
+          <common:Name xml:lang="en">Tala per person</common:Name>
+          <common:Name xml:lang="fr">Tala par personne</common:Name>
+        </structure:Code>
+        <structure:Code id="YEAR">
+          <common:Name xml:lang="en">years</common:Name>
+          <common:Name xml:lang="fr">années</common:Name>
+        </structure:Code>
+        <structure:Code id="BOOL">
+          <common:Name xml:lang="en">Boolean or binary measure</common:Name>
+          <common:Name xml:lang="fr">Mesure booléenne ou binaire</common:Name>
+        </structure:Code>
+        <structure:Code id="CON_USD">
+          <common:Name xml:lang="en">Constant USD</common:Name>
+          <common:Name xml:lang="fr">USD constant</common:Name>
+        </structure:Code>
+        <structure:Code id="HA">
+          <common:Name xml:lang="en">Hectares</common:Name>
+          <common:Name xml:lang="fr">Hectares</common:Name>
+        </structure:Code>
+        <structure:Code id="MJ_PER_GDP_CON_PPP_USD">
+          <common:Name xml:lang="en">Megajoules per USD constant PPP GDP</common:Name>
+          <common:Name xml:lang="fr">Mégajoules par USD PIB PPA constant</common:Name>
+        </structure:Code>
+        <structure:Code id="KWH">
+          <common:Name xml:lang="en">Kilowatt-hour</common:Name>
+          <common:Name xml:lang="fr">Kilowatt-heure</common:Name>
+        </structure:Code>
+        <structure:Code id="PERCENT_GDP">
+          <common:Name xml:lang="en">% of GDP</common:Name>
+          <common:Name xml:lang="fr">% du PIB</common:Name>
+        </structure:Code>
+        <structure:Code id="PERCENT_GDPPC">
+          <common:Name xml:lang="en">% of GDP per capita</common:Name>
+          <common:Name xml:lang="fr">% du PIB par habitant</common:Name>
+        </structure:Code>
+        <structure:Code id="GRAM">
+          <common:Name xml:lang="en">g</common:Name>
+          <common:Name xml:lang="fr">g</common:Name>
+        </structure:Code>
+        <structure:Code id="KCAL">
+          <common:Name xml:lang="en">kcal</common:Name>
+          <common:Name xml:lang="fr">kcal</common:Name>
+        </structure:Code>
+        <structure:Code id="KJ">
+          <common:Name xml:lang="en">kJ</common:Name>
+          <common:Name xml:lang="fr">kJ</common:Name>
+        </structure:Code>
+        <structure:Code id="MILLIGRAM">
+          <common:Name xml:lang="en">mg</common:Name>
+          <common:Name xml:lang="fr">mg</common:Name>
+        </structure:Code>
+        <structure:Code id="MICROGRAM">
+          <common:Name xml:lang="en">µg</common:Name>
+          <common:Name xml:lang="fr">µg</common:Name>
+        </structure:Code>
+        <structure:Code id="GY">
+          <common:Name xml:lang="en">Growth Rate, Over 1 Year</common:Name>
+          <common:Name xml:lang="fr">Taux de croissance, sur 1 an</common:Name>
+        </structure:Code>
+        <structure:Code id="USD_R_POP">
+          <common:Name xml:lang="en">Per Capita, US $, Exchange Rates Converted</common:Name>
+          <common:Name xml:lang="fr">Par habitant, US $, taux de change convertis</common:Name>
+        </structure:Code>
+        <structure:Code id="YR">
+          <common:Name xml:lang="en">Years</common:Name>
+          <common:Name xml:lang="fr">Années</common:Name>
+        </structure:Code>
+        <structure:Code id="RF">
+          <common:Name xml:lang="en">Relative frequency (% of total)</common:Name>
+          <common:Name xml:lang="fr">Fréquence relative (% du total)</common:Name>
+        </structure:Code>
+        <structure:Code id="MONTH">
+          <common:Name xml:lang="en">months</common:Name>
+          <common:Name xml:lang="fr">mois</common:Name>
+        </structure:Code>
+        <structure:Code id="PER_WOMEN">
+          <common:Name xml:lang="en">per wormen</common:Name>
+          <common:Name xml:lang="fr">par femme</common:Name>
+        </structure:Code>
+        <structure:Code id="PER_1000_WOMEN">
+          <common:Name xml:lang="en">per 1,000 women</common:Name>
+          <common:Name xml:lang="fr">pour 1000 femmes</common:Name>
+        </structure:Code>
+        <structure:Code id="RATING">
+          <common:Name xml:lang="en">Rating</common:Name>
+          <common:Name xml:lang="fr">Score</common:Name>
+        </structure:Code>
+        <structure:Code id="KG">
+          <common:Name xml:lang="en">kg</common:Name>
+          <common:Name xml:lang="fr">kg</common:Name>
+        </structure:Code>
+        <structure:Code id="KWPC">
+          <common:Name xml:lang="en">kW per capita</common:Name>
+          <common:Name xml:lang="fr">kW par habitant</common:Name>
+        </structure:Code>
+        <structure:Code id="KWHPCY">
+          <common:Name xml:lang="en">kWh per capita per year</common:Name>
+          <common:Name xml:lang="fr">kWh par habitant et par an</common:Name>
+        </structure:Code>
+        <structure:Code id="NCY">
+          <common:Name xml:lang="en">Number per customer per year</common:Name>
+          <common:Name xml:lang="fr">Nombre par client par an</common:Name>
+        </structure:Code>
+        <structure:Code id="MCY">
+          <common:Name xml:lang="en">Minutes per customer per year</common:Name>
+          <common:Name xml:lang="fr">Minutes par client par an</common:Name>
+        </structure:Code>
+        <structure:Code id="MJUSD">
+          <common:Name xml:lang="en">MJ/USD</common:Name>
+          <common:Name xml:lang="fr">MJ/USD</common:Name>
+        </structure:Code>
+        <structure:Code id="USDKWH">
+          <common:Name xml:lang="en">USD/kWh</common:Name>
+          <common:Name xml:lang="fr">USD/kWh</common:Name>
+        </structure:Code>
+        <structure:Code id="USDL">
+          <common:Name xml:lang="en">USD/liter</common:Name>
+          <common:Name xml:lang="fr">USD/litre</common:Name>
+        </structure:Code>
+        <structure:Code id="KWHL">
+          <common:Name xml:lang="en">kWh/l</common:Name>
+          <common:Name xml:lang="fr">kWh/l</common:Name>
+        </structure:Code>
+        <structure:Code id="TON">
+          <common:Name xml:lang="en">tonnes</common:Name>
+          <common:Name xml:lang="fr">tonnes</common:Name>
+        </structure:Code>
+        <structure:Code id="HGHA">
+          <common:Name xml:lang="en">hg/ha</common:Name>
+          <common:Name xml:lang="fr">hg/ha</common:Name>
+        </structure:Code>
+        <structure:Code id="METER">
+          <common:Name xml:lang="en">meter</common:Name>
+          <common:Name xml:lang="fr">mètre</common:Name>
+        </structure:Code>
+        <structure:Code id="MGAN">
+          <common:Name xml:lang="en">milligrams per animal</common:Name>
+          <common:Name xml:lang="fr">milligrammes par animal</common:Name>
+        </structure:Code>
+        <structure:Code id="HGAN">
+          <common:Name xml:lang="en">hectograms per animal</common:Name>
+          <common:Name xml:lang="fr">hectogrammes par animal</common:Name>
+        </structure:Code>
+        <structure:Code id="HG">
+          <common:Name xml:lang="en">hectogram</common:Name>
+          <common:Name xml:lang="fr">hectogramme</common:Name>
+        </structure:Code>
+        <structure:Code id="RATIO">
+          <common:Name xml:lang="en">Ratio</common:Name>
+          <common:Name xml:lang="fr">Ratio</common:Name>
+        </structure:Code>
+        <structure:Code id="MB">
+          <common:Name xml:lang="en">Megabyte</common:Name>
+          <common:Name xml:lang="fr">Megabyte</common:Name>
+        </structure:Code>
+        <structure:Code id="PER_CAPITA">
+          <common:Name xml:lang="en">per capita</common:Name>
+          <common:Name xml:lang="fr">par habitant</common:Name>
+        </structure:Code>
+        <structure:Code id="KBPS">
+          <common:Name xml:lang="en">kbit/s</common:Name>
+          <common:Name xml:lang="fr">kbit/s</common:Name>
+        </structure:Code>
+        <structure:Code id="PERCENT_GNI_PER_CAPITA">
+          <common:Name xml:lang="en">percentage of GNI per capita</common:Name>
+          <common:Name xml:lang="fr">pourcentage du RNB par habitant</common:Name>
+        </structure:Code>
+        <structure:Code id="RANK">
+          <common:Name xml:lang="en">Rank</common:Name>
+          <common:Name xml:lang="fr">Classement</common:Name>
+        </structure:Code>
+        <structure:Code id="USD_TON">
+          <common:Name xml:lang="en">USD/tonne</common:Name>
+          <common:Name xml:lang="fr">USD/tonne</common:Name>
+        </structure:Code>
+        <structure:Code id="NZD_TON">
+          <common:Name xml:lang="en">NZD/tonne</common:Name>
+          <common:Name xml:lang="fr">NZD/tonne</common:Name>
+        </structure:Code>
+        <structure:Code id="FJD_TON">
+          <common:Name xml:lang="en">FJD/tonne</common:Name>
+          <common:Name xml:lang="fr">FJD/tonne</common:Name>
+        </structure:Code>
+        <structure:Code id="AUD_TON">
+          <common:Name xml:lang="en">AUD/tonne</common:Name>
+          <common:Name xml:lang="fr">AUD/tonne</common:Name>
+        </structure:Code>
+        <structure:Code id="XPF_TON">
+          <common:Name xml:lang="en">XPF/tonne</common:Name>
+          <common:Name xml:lang="fr">XPF/tonne</common:Name>
+        </structure:Code>
+        <structure:Code id="PGK_TON">
+          <common:Name xml:lang="en">PGK/tonne</common:Name>
+          <common:Name xml:lang="fr">PGK/tonne</common:Name>
+        </structure:Code>
+        <structure:Code id="SBD_TON">
+          <common:Name xml:lang="en">SBD/tonne</common:Name>
+          <common:Name xml:lang="fr">SBD/tonne</common:Name>
+        </structure:Code>
+        <structure:Code id="TOP_TON">
+          <common:Name xml:lang="en">TOP/tonne</common:Name>
+          <common:Name xml:lang="fr">TOP/tonne</common:Name>
+        </structure:Code>
+        <structure:Code id="VUV_TON">
+          <common:Name xml:lang="en">VUV/tonne</common:Name>
+          <common:Name xml:lang="fr">VUV/tonne</common:Name>
+        </structure:Code>
+        <structure:Code id="WST_TON">
+          <common:Name xml:lang="en">WST/tonne</common:Name>
+          <common:Name xml:lang="fr">WST/tonne</common:Name>
+        </structure:Code>
+        <structure:Code id="USD_KG">
+          <common:Name xml:lang="en">USD/kg</common:Name>
+          <common:Name xml:lang="fr">USD/kg</common:Name>
+        </structure:Code>
+        <structure:Code id="NZD_KG">
+          <common:Name xml:lang="en">NZD/kg</common:Name>
+          <common:Name xml:lang="fr">NZD/kg</common:Name>
+        </structure:Code>
+        <structure:Code id="FJD_KG">
+          <common:Name xml:lang="en">FJD/kg</common:Name>
+          <common:Name xml:lang="fr">FJD/kg</common:Name>
+        </structure:Code>
+        <structure:Code id="AUD_KG">
+          <common:Name xml:lang="en">AUD/kg</common:Name>
+          <common:Name xml:lang="fr">AUD/kg</common:Name>
+        </structure:Code>
+        <structure:Code id="XPF_KG">
+          <common:Name xml:lang="en">XPF/kg</common:Name>
+          <common:Name xml:lang="fr">XPF/kg</common:Name>
+        </structure:Code>
+        <structure:Code id="PGK_KG">
+          <common:Name xml:lang="en">PGK/kg</common:Name>
+          <common:Name xml:lang="fr">PGK/kg</common:Name>
+        </structure:Code>
+        <structure:Code id="SBD_KG">
+          <common:Name xml:lang="en">SBD/kg</common:Name>
+          <common:Name xml:lang="fr">SBD/kg</common:Name>
+        </structure:Code>
+        <structure:Code id="TOP_KG">
+          <common:Name xml:lang="en">TOP/kg</common:Name>
+          <common:Name xml:lang="fr">TOP/kg</common:Name>
+        </structure:Code>
+        <structure:Code id="VUV_KG">
+          <common:Name xml:lang="en">VUV/kg</common:Name>
+          <common:Name xml:lang="fr">VUV/kg</common:Name>
+        </structure:Code>
+        <structure:Code id="WST_KG">
+          <common:Name xml:lang="en">WST/kg</common:Name>
+          <common:Name xml:lang="fr">WST/kg</common:Name>
+        </structure:Code>
+        <structure:Code id="G_POP_DAY">
+          <common:Name xml:lang="en">g/capita/day</common:Name>
+          <common:Name xml:lang="fr">g/capita/day</common:Name>
+        </structure:Code>
+        <structure:Code id="KCAL_POP_DAY">
+          <common:Name xml:lang="en">kcal/capita/day</common:Name>
+          <common:Name xml:lang="fr">kcal/capita/day</common:Name>
+        </structure:Code>
+        <structure:Code id="USD_POP_DAY">
+          <common:Name xml:lang="en">$/capita/day</common:Name>
+          <common:Name xml:lang="fr">$/capita/day</common:Name>
+        </structure:Code>
+        <structure:Code id="HR_PER_DAY">
+          <common:Name xml:lang="en">Hours per day</common:Name>
+          <common:Name xml:lang="fr">Heures par jour</common:Name>
+        </structure:Code>
+        <structure:Code id="PPP">
+          <common:Name xml:lang="en">Purchasing power parity</common:Name>
+          <common:Name xml:lang="fr">Parité de pouvoir d'achat</common:Name>
+        </structure:Code>
+        <structure:Code id="GAN">
+          <common:Name xml:lang="en">grams per animal</common:Name>
+          <common:Name xml:lang="fr">hectogrammes par animal</common:Name>
+        </structure:Code>
+        <structure:Code id="NAN">
+          <common:Name xml:lang="en">number per animal</common:Name>
+          <common:Name xml:lang="fr">nombre par animal</common:Name>
+        </structure:Code>
+        <structure:Code id="WPC">
+          <common:Name xml:lang="en">Watt per capita</common:Name>
+          <common:Name xml:lang="fr">Watt par habitant</common:Name>
+        </structure:Code>
+        <structure:Code id="PER_1000_ADULTS">
+          <common:Name xml:lang="en">per 1,000 adults</common:Name>
+          <common:Name xml:lang="fr">pour 1000 adultes</common:Name>
+        </structure:Code>
+      </structure:Codelist>
+      <structure:Codelist id="CL_COM_UNIT_MULT" agencyID="SPC" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">Common codelist for unit multipliers</common:Name>
+        <common:Name xml:lang="fr">Liste de codes commune pour les mulltiplicateurs d'unité</common:Name>
+        <structure:Code id="0">
+          <common:Name xml:lang="en">units</common:Name>
+          <common:Name xml:lang="fr">unités</common:Name>
+        </structure:Code>
+        <structure:Code id="3">
+          <common:Name xml:lang="en">thousands</common:Name>
+          <common:Name xml:lang="fr">milliers</common:Name>
+        </structure:Code>
+        <structure:Code id="6">
+          <common:Name xml:lang="en">millions</common:Name>
+          <common:Name xml:lang="fr">millions</common:Name>
+        </structure:Code>
+        <structure:Code id="1">
+          <common:Name xml:lang="en">tens</common:Name>
+          <common:Name xml:lang="fr">dizaines</common:Name>
+        </structure:Code>
+        <structure:Code id="2">
+          <common:Name xml:lang="en">centaines</common:Name>
+          <common:Name xml:lang="fr">hundreds</common:Name>
+        </structure:Code>
+        <structure:Code id="-1">
+          <common:Name xml:lang="en">tenth</common:Name>
+          <common:Name xml:lang="fr">dixième</common:Name>
+        </structure:Code>
+        <structure:Code id="-2">
+          <common:Name xml:lang="en">hundredth</common:Name>
+          <common:Name xml:lang="fr">centième</common:Name>
+        </structure:Code>
+        <structure:Code id="-3">
+          <common:Name xml:lang="en">thousandth</common:Name>
+          <common:Name xml:lang="fr">millième</common:Name>
+        </structure:Code>
+      </structure:Codelist>
+      <structure:Codelist id="CL_DIGITAL_DEVELOPMENT_INDICATORS" agencyID="SPC" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">Codelist for DIGITAL_DEVELOPMENT indicators</common:Name>
+        <common:Name xml:lang="fr">Liste de codes pour les indicateurs DIGITAL_DEVELOPMENT</common:Name>
+        <structure:Code id="DD001">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">10</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">10</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Monthly fixed broadband Internet traffic per fixed broadband subscription (MB)</common:Name>
+          <common:Name xml:lang="fr">Trafic internet haut débit fixe mensuel par abonnement haut débit fixe (MB)</common:Name>
+        </structure:Code>
+        <structure:Code id="DD002">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">20</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">20</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Monthly mobile broadband Internet traffic per mobile broadband subscription (MB)</common:Name>
+          <common:Name xml:lang="fr">Trafic Internet haut débit mobile mensuel par abonnement haut débit mobile (Mo)</common:Name>
+        </structure:Code>
+        <structure:Code id="DD003">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">30</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">30</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Fixed broadband basket as a % of GNI p.c.</common:Name>
+          <common:Name xml:lang="fr">Panier haut débit fixe en % du RNB par habitant</common:Name>
+        </structure:Code>
+        <structure:Code id="DD004">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">40</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">40</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Mobile cellular basket as a % of GNI p.c.</common:Name>
+          <common:Name xml:lang="fr">Panier de téléphonie mobile en % du RNB p.c.</common:Name>
+        </structure:Code>
+        <structure:Code id="DD005">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">50</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">50</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Population covered by at least a 3G mobile network (%)</common:Name>
+          <common:Name xml:lang="fr">Population couverte par au moins un réseau mobile 3G (%)</common:Name>
+        </structure:Code>
+        <structure:Code id="DD006">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">60</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">60</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Population covered by at least a 4G mobile network (%)</common:Name>
+          <common:Name xml:lang="fr">Population couverte par au moins un réseau mobile 4G (%)</common:Name>
+        </structure:Code>
+        <structure:Code id="DD007">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">70</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">70</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Mobile broadband basket as a % of GNI p.c.</common:Name>
+          <common:Name xml:lang="fr">Panier haut débit mobile en % du RNB p.c.</common:Name>
+        </structure:Code>
+        <structure:Code id="DD008">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">80</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">80</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Mobile data and voice basket (high consumption) as a % of GNI p.c.</common:Name>
+          <common:Name xml:lang="fr">Panier voix et données mobiles (consommation élevée) en % du RNB p.c.</common:Name>
+        </structure:Code>
+        <structure:Code id="DD009">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">90</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">90</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Mobile data and voice basket (low consumption) as a % of GNI p.c.</common:Name>
+          <common:Name xml:lang="fr">Panier voix et données mobiles (basse consommation) en % du RNB p.c.</common:Name>
+        </structure:Code>
+        <structure:Code id="DD010">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">100</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">100</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Population covered by a mobile-cellular network (%)</common:Name>
+          <common:Name xml:lang="fr">Population couverte par un réseau mobile-cellulaire (%)</common:Name>
+        </structure:Code>
+        <structure:Code id="DD011">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">110</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">110</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Fixed broadband subscriptions: 256kbit/s - &lt;2Mbit/s</common:Name>
+          <common:Name xml:lang="fr">Abonnements haut débit fixe : 256kbit/s - &lt;2Mbit/s</common:Name>
+        </structure:Code>
+        <structure:Code id="DD012">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">120</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">120</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Fixed broadband subscriptions: 2 to 10 Mbit/s</common:Name>
+          <common:Name xml:lang="fr">Abonnements haut débit fixe : 2 à 10 Mbit/s</common:Name>
+        </structure:Code>
+        <structure:Code id="DD013">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">130</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">130</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Fixed broadband subscriptions: &gt;10 Mbit/s</common:Name>
+          <common:Name xml:lang="fr">Abonnements haut débit fixe : &gt;10 Mbit/s</common:Name>
+        </structure:Code>
+        <structure:Code id="DD014">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">140</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">140</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Total fixed broadband subscriptions</common:Name>
+          <common:Name xml:lang="fr">Total des abonnements haut débit fixe</common:Name>
+        </structure:Code>
+        <structure:Code id="DD015">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">150</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">150</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Fixed-telephone subscriptions per 100 inhabitants</common:Name>
+          <common:Name xml:lang="fr">Abonnements au téléphone fixe pour 100 habitants</common:Name>
+        </structure:Code>
+        <structure:Code id="DD016">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">160</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">160</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Mobile-cellular subscriptions per 100 inhabitants</common:Name>
+          <common:Name xml:lang="fr">Abonnements au cellulaire mobile pour 100 habitants</common:Name>
+        </structure:Code>
+        <structure:Code id="DD017">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">170</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">170</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Active mobile-broadband subscriptions per 100 inhabitants</common:Name>
+          <common:Name xml:lang="fr">Abonnements actifs au large bande mobile pour 100 habitants</common:Name>
+        </structure:Code>
+        <structure:Code id="DD018">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">180</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">180</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Fixed broadband subscriptions per 100 inhabitants</common:Name>
+          <common:Name xml:lang="fr">Abonnements haut débit fixe pour 100 habitants</common:Name>
+        </structure:Code>
+        <structure:Code id="DD019">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">190</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">190</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">International bandwidth per Internet user (kbit/s)</common:Name>
+          <common:Name xml:lang="fr">Bande passante internationale par internaute (kbit/s)</common:Name>
+        </structure:Code>
+        <structure:Code id="DD020">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">200</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">200</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Households with a computer at home (%)</common:Name>
+          <common:Name xml:lang="fr">Ménages disposant d'un ordinateur à la maison (%)</common:Name>
+        </structure:Code>
+        <structure:Code id="DD021">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">210</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">210</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Households with Internet access at home (%)</common:Name>
+          <common:Name xml:lang="fr">Ménages ayant accès à Internet à la maison (%)</common:Name>
+        </structure:Code>
+        <structure:Code id="DD022">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">220</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">220</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Households with Internet access at home, rural (%)</common:Name>
+          <common:Name xml:lang="fr">Ménages ayant accès à Internet à la maison, en milieu rural (%)</common:Name>
+        </structure:Code>
+        <structure:Code id="DD023">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">230</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">230</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Households with Internet access at home, urban (%)</common:Name>
+          <common:Name xml:lang="fr">Ménages ayant accès à Internet à la maison, urbain (%)</common:Name>
+        </structure:Code>
+        <structure:Code id="DD024">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">240</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">240</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Individuals using the Internet, total (%)</common:Name>
+          <common:Name xml:lang="fr">Individus utilisant Internet, total (%)</common:Name>
+        </structure:Code>
+        <structure:Code id="IPB001">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">250</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">250</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Fixed-broadband basket (5GB) as a % of GNI p.c.</common:Name>
+          <common:Name xml:lang="fr">Panier haut-débit fixe (5 Go) en % du RNB par habitant</common:Name>
+        </structure:Code>
+        <structure:Code id="IPB002">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">260</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">260</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Fixed-broadband basket (5GB) in PPP</common:Name>
+          <common:Name xml:lang="fr">Panier haut-débit fixe (5 Go) en PPA</common:Name>
+        </structure:Code>
+        <structure:Code id="IPB003">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">270</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">270</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Fixed-broadband basket (5GB) in USD</common:Name>
+          <common:Name xml:lang="fr">Panier haut-débit fixe (5GB) en USD</common:Name>
+        </structure:Code>
+        <structure:Code id="IPB004">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">280</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">280</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Data-only mobile-broadband basket (2GB) as a % of GNI p.c.</common:Name>
+          <common:Name xml:lang="fr">Panier haut-débit mobile data-only (2 Go) en % du RNB par habitant</common:Name>
+        </structure:Code>
+        <structure:Code id="IPB005">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">290</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">290</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Data-only mobile-broadband basket (2GB) in PPP</common:Name>
+          <common:Name xml:lang="fr">Panier haut-débit mobile data-only (2 Go) en PPA</common:Name>
+        </structure:Code>
+        <structure:Code id="IPB006">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">300</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">300</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Data-only mobile-broadband basket (2GB) in USD</common:Name>
+          <common:Name xml:lang="fr">Panier haut-débit mobile données uniquement (2 Go) en USD</common:Name>
+        </structure:Code>
+        <structure:Code id="IPB007">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">310</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">310</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Mobile-cellular low-usage basket (70 min + 20 SMS) as a % of GNI p.c.</common:Name>
+          <common:Name xml:lang="fr">Panier mobile-cellulaire à faible consommation (70 min + 20 SMS) en % du RNB p.c.</common:Name>
+        </structure:Code>
+        <structure:Code id="IPB008">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">320</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">320</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Mobile-cellular low-usage basket (70 min + 20 SMS) in PPP</common:Name>
+          <common:Name xml:lang="fr">Panier mobile-cellulaire faible consommation (70 min + 20 SMS) en PPP</common:Name>
+        </structure:Code>
+        <structure:Code id="IPB009">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">330</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">330</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Mobile-cellular low-usage basket (70 min + 20 SMS) in USD</common:Name>
+          <common:Name xml:lang="fr">Panier mobile-cellulaire à faible consommation (70 min + 20 SMS) en USD</common:Name>
+        </structure:Code>
+        <structure:Code id="IPB010">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">340</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">340</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Mobile data and voice low-consumption basket (70 min + 20 SMS + 500 MB) as a % of GNI p.c.</common:Name>
+          <common:Name xml:lang="fr">Panier basse consommation data et voix mobile (70 min + 20 SMS + 500 Mo) en % du RNB p.c.</common:Name>
+        </structure:Code>
+        <structure:Code id="IPB011">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">350</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">350</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Mobile data and voice low-consumption basket (70 min + 20 SMS + 500 MB) in PPP</common:Name>
+          <common:Name xml:lang="fr">Panier basse consommation data et voix mobile (70 min + 20 SMS + 500 Mo) en PPP</common:Name>
+        </structure:Code>
+        <structure:Code id="IPB012">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">360</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">360</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Mobile data and voice low-consumption basket (70 min + 20 SMS + 500 MB) in USD</common:Name>
+          <common:Name xml:lang="fr">Panier basse consommation data et voix mobile (70 min + 20 SMS + 500 Mo) en USD</common:Name>
+        </structure:Code>
+        <structure:Code id="IPB013">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">370</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">370</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Mobile data and voice high-consumption basket (140 min + 70 SMS + 2 GB) as a % of GNI p.c.</common:Name>
+          <common:Name xml:lang="fr">Panier haute consommation data et voix mobile (140 min + 70 SMS + 2 Go) en % du RNB p.c.</common:Name>
+        </structure:Code>
+        <structure:Code id="IPB014">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">380</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">380</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Mobile data and voice high-consumption basket (140 min + 70 SMS + 2 GB) in PPP</common:Name>
+          <common:Name xml:lang="fr">Panier haute consommation data et voix mobile (140 min + 70 SMS + 2 Go) en PPP</common:Name>
+        </structure:Code>
+        <structure:Code id="IPB015">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">390</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">390</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Mobile data and voice high-consumption basket (140 min + 70 SMS + 2 GB) in USD</common:Name>
+          <common:Name xml:lang="fr">Panier haute consommation data et voix mobile (140 min + 70 SMS + 2 Go) en USD</common:Name>
+        </structure:Code>
+      </structure:Codelist>
+    </structure:Codelists>
+    <structure:Concepts>
+      <structure:ConceptScheme id="CS_COMMON" agencyID="SPC" version="2.0" isFinal="false">
+        <common:Name xml:lang="en">Common concepts for SPC .Stat data</common:Name>
+        <common:Name xml:lang="fr">Concepts communs pour les données .Stat de la CPS</common:Name>
+        <structure:Concept id="TIME_PERIOD">
+          <common:Name xml:lang="en">Time</common:Name>
+          <common:Name xml:lang="fr">Période</common:Name>
+        </structure:Concept>
+        <structure:Concept id="FREQ">
+          <common:Name xml:lang="en">Frequency</common:Name>
+          <common:Name xml:lang="fr">Fréquence</common:Name>
+        </structure:Concept>
+        <structure:Concept id="OBS_VALUE">
+          <common:Name xml:lang="en">Observation value</common:Name>
+          <common:Name xml:lang="fr">Valeur observée</common:Name>
+        </structure:Concept>
+        <structure:Concept id="OBS_SATUS">
+          <common:Name xml:lang="en">Observation Status</common:Name>
+          <common:Name xml:lang="fr">Statut de l'observation</common:Name>
+        </structure:Concept>
+        <structure:Concept id="CONF_STATUS">
+          <common:Name xml:lang="en">Confidentiality status</common:Name>
+          <common:Name xml:lang="fr">Confidentialité</common:Name>
+        </structure:Concept>
+        <structure:Concept id="UNIT_MEASURE">
+          <common:Name xml:lang="en">Unit of measure</common:Name>
+          <common:Name xml:lang="fr">Unité de mesure</common:Name>
+        </structure:Concept>
+        <structure:Concept id="UNIT_MULT">
+          <common:Name xml:lang="en">Unit multiplier</common:Name>
+          <common:Name xml:lang="fr">Multiplicateur d'unités</common:Name>
+        </structure:Concept>
+        <structure:Concept id="BASE_PER">
+          <common:Name xml:lang="en">Base period</common:Name>
+          <common:Name xml:lang="fr">Période de base</common:Name>
+        </structure:Concept>
+        <structure:Concept id="COMMENT">
+          <common:Name xml:lang="en">Comment</common:Name>
+          <common:Name xml:lang="fr">Commentaire</common:Name>
+        </structure:Concept>
+        <structure:Concept id="DECIMALS">
+          <common:Name xml:lang="en">Decimals</common:Name>
+          <common:Name xml:lang="fr">Décimales</common:Name>
+        </structure:Concept>
+        <structure:Concept id="GEO_AREA">
+          <common:Name xml:lang="en">Geographical area</common:Name>
+          <common:Name xml:lang="fr">Zone géographique</common:Name>
+        </structure:Concept>
+        <structure:Concept id="GEO_PICT">
+          <common:Name xml:lang="en">Pacific Island Countries and territories</common:Name>
+          <common:Name xml:lang="fr">Pays et territoires insulaires du Pacifique</common:Name>
+        </structure:Concept>
+        <structure:Concept id="SEX">
+          <common:Name xml:lang="en">Sex</common:Name>
+          <common:Name xml:lang="fr">Sexe</common:Name>
+        </structure:Concept>
+        <structure:Concept id="AGE">
+          <common:Name xml:lang="en">Age</common:Name>
+          <common:Name xml:lang="fr">Âge</common:Name>
+        </structure:Concept>
+        <structure:Concept id="CURRENCY">
+          <common:Name xml:lang="en">Currency</common:Name>
+          <common:Name xml:lang="fr">Devise</common:Name>
+        </structure:Concept>
+        <structure:Concept id="DATA_SOURCE">
+          <common:Name xml:lang="en">Data source</common:Name>
+          <common:Name xml:lang="fr">Source de données</common:Name>
+        </structure:Concept>
+        <structure:Concept id="INDICATOR">
+          <common:Name xml:lang="en">Indicator</common:Name>
+          <common:Name xml:lang="fr">Indicateur</common:Name>
+        </structure:Concept>
+        <structure:Concept id="COMMODITY">
+          <common:Name xml:lang="en">Commodity</common:Name>
+          <common:Name xml:lang="fr">Marchandise</common:Name>
+        </structure:Concept>
+        <structure:Concept id="URBANIZATION">
+          <common:Name xml:lang="en">Urbanization</common:Name>
+          <common:Name xml:lang="fr">Urbanisation</common:Name>
+        </structure:Concept>
+        <structure:Concept id="EDUCATION">
+          <common:Name xml:lang="en">Education level</common:Name>
+          <common:Name xml:lang="fr">Niveau d'éducation</common:Name>
+        </structure:Concept>
+        <structure:Concept id="OCCUPATION">
+          <common:Name xml:lang="en">Occupation</common:Name>
+          <common:Name xml:lang="fr">Profession</common:Name>
+        </structure:Concept>
+        <structure:Concept id="DISABILITY">
+          <common:Name xml:lang="en">Disability</common:Name>
+          <common:Name xml:lang="fr">Invalidité</common:Name>
+        </structure:Concept>
+        <structure:Concept id="INCOME">
+          <common:Name xml:lang="en">Income</common:Name>
+          <common:Name xml:lang="fr">Revenu</common:Name>
+        </structure:Concept>
+        <structure:Concept id="COMPOSITE_BREAKDOWN">
+          <common:Name xml:lang="en">Composite breakdown</common:Name>
+          <common:Name xml:lang="fr">Ventilation composite</common:Name>
+        </structure:Concept>
+        <structure:Concept id="ECONOMIC_SECTOR">
+          <common:Name xml:lang="en">Economic sector</common:Name>
+          <common:Name xml:lang="fr">Secteur économique</common:Name>
+        </structure:Concept>
+        <structure:Concept id="LABOUR_FORCE_STATUS">
+          <common:Name xml:lang="en">Labour force status</common:Name>
+          <common:Name xml:lang="fr">Statut d'activité professionnelle</common:Name>
+        </structure:Concept>
+        <structure:Concept id="EMPLOYMENT_STATUS">
+          <common:Name xml:lang="en">Employment status</common:Name>
+          <common:Name xml:lang="fr">Statut d'emploi</common:Name>
+        </structure:Concept>
+        <structure:Concept id="LABEMP_STATUS">
+          <common:Name xml:lang="en">Labour and employment status</common:Name>
+          <common:Name xml:lang="fr">Statut d'activité professionnelle et d'emploi</common:Name>
+        </structure:Concept>
+        <structure:Concept id="BUDGET">
+          <common:Name xml:lang="en">Budget</common:Name>
+          <common:Name xml:lang="fr">Budget</common:Name>
+        </structure:Concept>
+        <structure:Concept id="TRANSACTION">
+          <common:Name xml:lang="en">Transaction</common:Name>
+          <common:Name xml:lang="fr">Transaction</common:Name>
+        </structure:Concept>
+        <structure:Concept id="DATA_TIME">
+          <common:Name xml:lang="en">Data time</common:Name>
+          <common:Name xml:lang="fr">Temps des données</common:Name>
+        </structure:Concept>
+        <structure:Concept id="TRANSFORMATION">
+          <common:Name xml:lang="en">Transformation</common:Name>
+          <common:Name xml:lang="fr">Transformation</common:Name>
+        </structure:Concept>
+        <structure:Concept id="DISABILITY_TYPE">
+          <common:Name xml:lang="en">Disability type</common:Name>
+          <common:Name xml:lang="fr">Type de handicap</common:Name>
+        </structure:Concept>
+        <structure:Concept id="DISABILITY_CUTOFF">
+          <common:Name xml:lang="en">Disability cut-off point</common:Name>
+          <common:Name xml:lang="fr">Degré d'invalidité</common:Name>
+        </structure:Concept>
+        <structure:Concept id="ACCOUNT">
+          <common:Name xml:lang="en">Account</common:Name>
+          <common:Name xml:lang="fr">Compte</common:Name>
+        </structure:Concept>
+        <structure:Concept id="FOOD">
+          <common:Name xml:lang="en">Food category</common:Name>
+          <common:Name xml:lang="fr">Catégorie d'aliment</common:Name>
+        </structure:Concept>
+        <structure:Concept id="SCINAME">
+          <common:Name xml:lang="en">Scientifc name</common:Name>
+          <common:Name xml:lang="fr">Nom scientifique</common:Name>
+        </structure:Concept>
+        <structure:Concept id="DATA_TYPE">
+          <common:Name xml:lang="en">Data type</common:Name>
+          <common:Name xml:lang="fr">Type de données</common:Name>
+        </structure:Concept>
+        <structure:Concept id="TOPIC">
+          <common:Name xml:lang="en">Topic</common:Name>
+          <common:Name xml:lang="fr">Thème</common:Name>
+        </structure:Concept>
+        <structure:Concept id="RATE">
+          <common:Name xml:lang="en">Rate</common:Name>
+          <common:Name xml:lang="fr">Score</common:Name>
+        </structure:Concept>
+        <structure:Concept id="RANGE">
+          <common:Name xml:lang="en">Range</common:Name>
+          <common:Name xml:lang="fr">Distance</common:Name>
+        </structure:Concept>
+        <structure:Concept id="DRILLDOWN">
+          <common:Name xml:lang="en">Drilldown level</common:Name>
+          <common:Name xml:lang="fr">Niveau de détail</common:Name>
+        </structure:Concept>
+        <structure:Concept id="UNIT_ID">
+          <common:Name xml:lang="en">Unit identifier</common:Name>
+          <common:Name xml:lang="fr">Identifiant de l'unité</common:Name>
+        </structure:Concept>
+        <structure:Concept id="CROP">
+          <common:Name xml:lang="en">Crop</common:Name>
+          <common:Name xml:lang="fr">Récolte</common:Name>
+        </structure:Concept>
+        <structure:Concept id="USE">
+          <common:Name xml:lang="en">Use</common:Name>
+          <common:Name xml:lang="fr">Utilisation</common:Name>
+        </structure:Concept>
+        <structure:Concept id="TRADE_FLOW">
+          <common:Name xml:lang="en">Trade flow</common:Name>
+          <common:Name xml:lang="fr">Flux commercial</common:Name>
+        </structure:Concept>
+        <structure:Concept id="COUNTERPART">
+          <common:Name xml:lang="en">Counterpart area</common:Name>
+          <common:Name xml:lang="fr">Espace partenaire</common:Name>
+        </structure:Concept>
+        <structure:Concept id="TRANSPORT">
+          <common:Name xml:lang="en">Transport mode</common:Name>
+          <common:Name xml:lang="fr">Mode de transport</common:Name>
+        </structure:Concept>
+        <structure:Concept id="TYPE">
+          <common:Name xml:lang="en">Type</common:Name>
+          <common:Name xml:lang="fr">Type</common:Name>
+        </structure:Concept>
+        <structure:Concept id="MARITAL_STATUS">
+          <common:Name xml:lang="en">Marital status</common:Name>
+          <common:Name xml:lang="fr">État civil</common:Name>
+        </structure:Concept>
+        <structure:Concept id="CITIZENSHIP">
+          <common:Name xml:lang="en">Citizenship</common:Name>
+          <common:Name xml:lang="fr">Citoyenneté</common:Name>
+        </structure:Concept>
+        <structure:Concept id="ETHNICITY">
+          <common:Name xml:lang="en">Ethnicity</common:Name>
+          <common:Name xml:lang="fr">Ethnicité</common:Name>
+        </structure:Concept>
+        <structure:Concept id="RELIGION">
+          <common:Name xml:lang="en">Religion</common:Name>
+          <common:Name xml:lang="fr">Religion</common:Name>
+        </structure:Concept>
+        <structure:Concept id="REASON_NOT_SEARCHING_JOB">
+          <common:Name xml:lang="en">reason for not searching for a job</common:Name>
+          <common:Name xml:lang="fr">Motif de non-recherche d'emploi</common:Name>
+        </structure:Concept>
+        <structure:Concept id="ATTEND_SCHOOL">
+          <common:Name xml:lang="en">Attends school</common:Name>
+          <common:Name xml:lang="fr">Va à l'école</common:Name>
+        </structure:Concept>
+        <structure:Concept id="ATTEND_GRADE">
+          <common:Name xml:lang="en">Grade attended</common:Name>
+          <common:Name xml:lang="fr">Classe fréquentée</common:Name>
+        </structure:Concept>
+        <structure:Concept id="READING">
+          <common:Name xml:lang="en">Reading skills</common:Name>
+          <common:Name xml:lang="fr">Compétences en lecture</common:Name>
+        </structure:Concept>
+        <structure:Concept id="WRITING">
+          <common:Name xml:lang="en">Writing skills</common:Name>
+          <common:Name xml:lang="fr">Compétences en écriture</common:Name>
+        </structure:Concept>
+        <structure:Concept id="ELEVATION">
+          <common:Name xml:lang="en">Elevation</common:Name>
+          <common:Name xml:lang="fr">Altitude</common:Name>
+        </structure:Concept>
+        <structure:Concept id="GEO_CENSUS">
+          <common:Name xml:lang="en">Geographical area</common:Name>
+          <common:Name xml:lang="fr">Zone géographiques</common:Name>
+        </structure:Concept>
+        <structure:Concept id="AVAILABILITY_FOR_WORK">
+          <common:Name xml:lang="en">Available for work</common:Name>
+          <common:Name xml:lang="fr">Disponible pour travailler</common:Name>
+        </structure:Concept>
+        <structure:Concept id="ACTIVELY_LOOKING_TO_WORK">
+          <common:Name xml:lang="en">Actively looking to work</common:Name>
+          <common:Name xml:lang="fr">Recherche activement du travail</common:Name>
+        </structure:Concept>
+        <structure:Concept id="WILLING_TO_WORK">
+          <common:Name xml:lang="en">Willing to work</common:Name>
+          <common:Name xml:lang="fr">Veut travailler</common:Name>
+        </structure:Concept>
+        <structure:Concept id="ANIMAL">
+          <common:Name xml:lang="en">Animal</common:Name>
+          <common:Name xml:lang="fr">Animal</common:Name>
+        </structure:Concept>
+        <structure:Concept id="HERD_SIZE">
+          <common:Name xml:lang="en">Herd size</common:Name>
+          <common:Name xml:lang="fr">Taille du cheptel</common:Name>
+        </structure:Concept>
+        <structure:Concept id="VARIANT">
+          <common:Name xml:lang="en">Variant</common:Name>
+          <common:Name xml:lang="fr">Variant</common:Name>
+        </structure:Concept>
+        <structure:Concept id="ICT_PRDSRV">
+          <common:Name xml:lang="en">ICT products and services</common:Name>
+          <common:Name xml:lang="fr">Produits et services TIC</common:Name>
+        </structure:Concept>
+        <structure:Concept id="POVERTY">
+          <common:Name xml:lang="en">Poverty</common:Name>
+          <common:Name xml:lang="fr">Pauvreté</common:Name>
+        </structure:Concept>
+        <structure:Concept id="FOOD_SECURITY">
+          <common:Name xml:lang="en">Food security</common:Name>
+          <common:Name xml:lang="fr">Sécurité alimentaire</common:Name>
+        </structure:Concept>
+        <structure:Concept id="FOOD_ACTIVITY">
+          <common:Name xml:lang="en">Activity</common:Name>
+          <common:Name xml:lang="fr">Activité</common:Name>
+        </structure:Concept>
+        <structure:Concept id="WEALTH">
+          <common:Name xml:lang="en">Wealth</common:Name>
+          <common:Name xml:lang="fr">Niveau de vie</common:Name>
+        </structure:Concept>
+        <structure:Concept id="RATING">
+          <common:Name xml:lang="en">Rating</common:Name>
+          <common:Name xml:lang="fr">Evaluation</common:Name>
+        </structure:Concept>
+        <structure:Concept id="COLOR">
+          <common:Name xml:lang="en">Color</common:Name>
+          <common:Name xml:lang="fr">Couleur</common:Name>
+        </structure:Concept>
+        <structure:Concept id="SERVICE_SECTOR">
+          <common:Name xml:lang="en">Service sector</common:Name>
+          <common:Name xml:lang="fr">Secteur de service</common:Name>
+        </structure:Concept>
+        <structure:Concept id="SERVICE_MODE">
+          <common:Name xml:lang="en">Service mode</common:Name>
+          <common:Name xml:lang="fr">Mode de service</common:Name>
+        </structure:Concept>
+        <structure:Concept id="DONOR">
+          <common:Name xml:lang="en">Donor</common:Name>
+          <common:Name xml:lang="fr">Doneur</common:Name>
+        </structure:Concept>
+        <structure:Concept id="COMMITTED_SPENT">
+          <common:Name xml:lang="en">Committed/Spent</common:Name>
+          <common:Name xml:lang="fr">Engagé/Dépensé</common:Name>
+        </structure:Concept>
+        <structure:Concept id="AID_TYPE">
+          <common:Name xml:lang="en">Aid type</common:Name>
+          <common:Name xml:lang="fr">Type d'aide</common:Name>
+        </structure:Concept>
+        <structure:Concept id="WASTE_TYPE">
+          <common:Name xml:lang="en">Waste type</common:Name>
+          <common:Name xml:lang="fr">Type de déchet</common:Name>
+        </structure:Concept>
+        <structure:Concept id="FLOW_TYPE">
+          <common:Name xml:lang="en">Flow type</common:Name>
+          <common:Name xml:lang="fr">Type de flux</common:Name>
+          <common:Description xml:lang="en">Type of development resource flow</common:Description>
+          <common:Description xml:lang="fr">Type de flux de ressources de développement</common:Description>
+        </structure:Concept>
+        <structure:Concept id="INCOTERMS">
+          <common:Name xml:lang="en">Terms of delivery</common:Name>
+          <common:Name xml:lang="fr">Termes commerciaux</common:Name>
+        </structure:Concept>
+        <structure:Concept id="TRADE_AGREEMENT">
+          <common:Name xml:lang="en">Trade agreement</common:Name>
+          <common:Name xml:lang="fr">Accords commerciaux</common:Name>
+        </structure:Concept>
+        <structure:Concept id="HOUSEHOLD_TYPE">
+          <common:Name xml:lang="en">Household type</common:Name>
+          <common:Name xml:lang="fr">Type de ménage</common:Name>
+        </structure:Concept>
+        <structure:Concept id="CITIZEN_TYPE">
+          <common:Name xml:lang="en">Citizen type</common:Name>
+          <common:Name xml:lang="fr">Type de citoyen</common:Name>
+        </structure:Concept>
+      </structure:ConceptScheme>
+    </structure:Concepts>
+    <structure:DataStructures>
+      <structure:DataStructure id="DSD_DIGITAL_DEVELOPMENT" agencyID="SPC" version="1.0" isFinal="false">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationTitle>500</common:AnnotationTitle>
+            <common:AnnotationType>MAXTEXTATTRIBUTELENGTH</common:AnnotationType>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">DSD for DIGITAL_DEVELOPMENT</common:Name>
+        <structure:DataStructureComponents>
+          <structure:DimensionList id="DimensionDescriptor">
+            <structure:Dimension id="FREQ" position="1">
+              <structure:ConceptIdentity>
+                <Ref id="FREQ" maintainableParentID="CS_COMMON" maintainableParentVersion="2.0" agencyID="SPC" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_COM_FREQ" version="1.0" agencyID="SPC" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+            </structure:Dimension>
+            <structure:TimeDimension id="TIME_PERIOD" position="2">
+              <structure:ConceptIdentity>
+                <Ref id="TIME_PERIOD" maintainableParentID="CS_COMMON" maintainableParentVersion="2.0" agencyID="SPC" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:TextFormat textType="ObservationalTimePeriod" />
+              </structure:LocalRepresentation>
+            </structure:TimeDimension>
+            <structure:Dimension id="GEO_PICT" position="3">
+              <structure:ConceptIdentity>
+                <Ref id="GEO_PICT" maintainableParentID="CS_COMMON" maintainableParentVersion="2.0" agencyID="SPC" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_COM_GEO_PICT" version="2.0" agencyID="SPC" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+            </structure:Dimension>
+            <structure:Dimension id="INDICATOR" position="4">
+              <structure:ConceptIdentity>
+                <Ref id="INDICATOR" maintainableParentID="CS_COMMON" maintainableParentVersion="2.0" agencyID="SPC" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_DIGITAL_DEVELOPMENT_INDICATORS" version="1.0" agencyID="SPC" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+            </structure:Dimension>
+          </structure:DimensionList>
+          <structure:AttributeList id="AttributeDescriptor">
+            <structure:Attribute id="UNIT_MEASURE" assignmentStatus="Mandatory">
+              <structure:ConceptIdentity>
+                <Ref id="UNIT_MEASURE" maintainableParentID="CS_COMMON" maintainableParentVersion="2.0" agencyID="SPC" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_COM_UNIT_MEASURE" version="1.0" agencyID="SPC" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+              <structure:AttributeRelationship>
+                <structure:Dimension>
+                  <Ref id="INDICATOR" />
+                </structure:Dimension>
+              </structure:AttributeRelationship>
+            </structure:Attribute>
+            <structure:Attribute id="UNIT_MULT" assignmentStatus="Conditional">
+              <structure:ConceptIdentity>
+                <Ref id="UNIT_MULT" maintainableParentID="CS_COMMON" maintainableParentVersion="2.0" agencyID="SPC" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_COM_UNIT_MULT" version="1.0" agencyID="SPC" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+              <structure:AttributeRelationship>
+                <structure:Dimension>
+                  <Ref id="INDICATOR" />
+                </structure:Dimension>
+              </structure:AttributeRelationship>
+            </structure:Attribute>
+            <structure:Attribute id="OBS_STATUS" assignmentStatus="Conditional">
+              <structure:ConceptIdentity>
+                <Ref id="OBS_SATUS" maintainableParentID="CS_COMMON" maintainableParentVersion="2.0" agencyID="SPC" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_COM_OBS_STATUS" version="1.0" agencyID="SPC" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+              <structure:AttributeRelationship>
+                <structure:PrimaryMeasure>
+                  <Ref id="OBS_VALUE" />
+                </structure:PrimaryMeasure>
+              </structure:AttributeRelationship>
+            </structure:Attribute>
+            <structure:Attribute id="DATA_SOURCE" assignmentStatus="Conditional">
+              <structure:ConceptIdentity>
+                <Ref id="DATA_SOURCE" maintainableParentID="CS_COMMON" maintainableParentVersion="2.0" agencyID="SPC" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:TextFormat textType="String" />
+              </structure:LocalRepresentation>
+              <structure:AttributeRelationship>
+                <structure:PrimaryMeasure>
+                  <Ref id="OBS_VALUE" />
+                </structure:PrimaryMeasure>
+              </structure:AttributeRelationship>
+            </structure:Attribute>
+            <structure:Attribute id="OBS_COMMENT" assignmentStatus="Conditional">
+              <structure:ConceptIdentity>
+                <Ref id="COMMENT" maintainableParentID="CS_COMMON" maintainableParentVersion="2.0" agencyID="SPC" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:TextFormat textType="String" />
+              </structure:LocalRepresentation>
+              <structure:AttributeRelationship>
+                <structure:PrimaryMeasure>
+                  <Ref id="OBS_VALUE" />
+                </structure:PrimaryMeasure>
+              </structure:AttributeRelationship>
+            </structure:Attribute>
+          </structure:AttributeList>
+          <structure:MeasureList id="MeasureDescriptor">
+            <structure:PrimaryMeasure id="OBS_VALUE">
+              <structure:ConceptIdentity>
+                <Ref id="OBS_VALUE" maintainableParentID="CS_COMMON" maintainableParentVersion="2.0" agencyID="SPC" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:TextFormat textType="Double" />
+              </structure:LocalRepresentation>
+            </structure:PrimaryMeasure>
+          </structure:MeasureList>
+        </structure:DataStructureComponents>
+      </structure:DataStructure>
+    </structure:DataStructures>
+    <structure:Constraints>
+      <structure:ContentConstraint id="CON_DIGITAL_DEVELOPMENT" agencyID="SPC" version="1.0" isFinal="false" type="Allowed">
+        <common:Name xml:lang="en">Content constraint for DF_DIGITAL_DEVELOPMENT</common:Name>
+        <structure:ConstraintAttachment>
+          <structure:Dataflow>
+            <Ref id="DF_DIGITAL_DEVELOPMENT" version="1.0" agencyID="SPC" package="datastructure" class="Dataflow" />
+          </structure:Dataflow>
+        </structure:ConstraintAttachment>
+        <structure:CubeRegion include="true">
+          <common:KeyValue id="GEO_PICT">
+            <common:Value>AS</common:Value>
+            <common:Value>CK</common:Value>
+            <common:Value>FJ</common:Value>
+            <common:Value>FM</common:Value>
+            <common:Value>GU</common:Value>
+            <common:Value>KI</common:Value>
+            <common:Value>MH</common:Value>
+            <common:Value>MP</common:Value>
+            <common:Value>NC</common:Value>
+            <common:Value>NR</common:Value>
+            <common:Value>NU</common:Value>
+            <common:Value>PF</common:Value>
+            <common:Value>PG</common:Value>
+            <common:Value>PN</common:Value>
+            <common:Value>PW</common:Value>
+            <common:Value>SB</common:Value>
+            <common:Value>TK</common:Value>
+            <common:Value>TO</common:Value>
+            <common:Value>TV</common:Value>
+            <common:Value>VU</common:Value>
+            <common:Value>WF</common:Value>
+            <common:Value>WS</common:Value>
+          </common:KeyValue>
+        </structure:CubeRegion>
+      </structure:ContentConstraint>
+      <structure:ContentConstraint id="CR_A_DF_DIGITAL_DEVELOPMENT" agencyID="SPC" version="1.0" validFrom="2023-11-13T22:03:40.48Z" isFinal="false" type="Actual">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationTitle>A</common:AnnotationTitle>
+            <common:AnnotationType>ReleaseVersion</common:AnnotationType>
+          </common:Annotation>
+          <common:Annotation id="obs_count">
+            <common:AnnotationTitle>2404</common:AnnotationTitle>
+            <common:AnnotationType>sdmx_metrics</common:AnnotationType>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">Availability (A) for DF_DIGITAL_DEVELOPMENT</common:Name>
+        <structure:ConstraintAttachment>
+          <structure:Dataflow>
+            <Ref id="DF_DIGITAL_DEVELOPMENT" version="1.0" agencyID="SPC" package="datastructure" class="Dataflow" />
+          </structure:Dataflow>
+        </structure:ConstraintAttachment>
+        <structure:CubeRegion include="true">
+          <common:KeyValue id="FREQ">
+            <common:Value>A</common:Value>
+          </common:KeyValue>
+          <common:KeyValue id="TIME_PERIOD">
+            <common:TimeRange>
+              <common:StartPeriod isInclusive="true">2008-01-01T00:00:00</common:StartPeriod>
+              <common:EndPeriod isInclusive="true">2022-12-31T00:00:00</common:EndPeriod>
+            </common:TimeRange>
+          </common:KeyValue>
+          <common:KeyValue id="GEO_PICT">
+            <common:Value>FJ</common:Value>
+            <common:Value>FM</common:Value>
+            <common:Value>KI</common:Value>
+            <common:Value>MH</common:Value>
+            <common:Value>NR</common:Value>
+            <common:Value>PG</common:Value>
+            <common:Value>PW</common:Value>
+            <common:Value>SB</common:Value>
+            <common:Value>TO</common:Value>
+            <common:Value>TV</common:Value>
+            <common:Value>VU</common:Value>
+            <common:Value>WS</common:Value>
+          </common:KeyValue>
+          <common:KeyValue id="INDICATOR">
+            <common:Value>DD001</common:Value>
+            <common:Value>DD002</common:Value>
+            <common:Value>DD003</common:Value>
+            <common:Value>DD004</common:Value>
+            <common:Value>DD005</common:Value>
+            <common:Value>DD006</common:Value>
+            <common:Value>DD007</common:Value>
+            <common:Value>DD008</common:Value>
+            <common:Value>DD009</common:Value>
+            <common:Value>DD010</common:Value>
+            <common:Value>DD011</common:Value>
+            <common:Value>DD012</common:Value>
+            <common:Value>DD013</common:Value>
+            <common:Value>DD014</common:Value>
+            <common:Value>DD015</common:Value>
+            <common:Value>DD016</common:Value>
+            <common:Value>DD017</common:Value>
+            <common:Value>DD018</common:Value>
+            <common:Value>DD019</common:Value>
+            <common:Value>DD020</common:Value>
+            <common:Value>DD021</common:Value>
+            <common:Value>DD022</common:Value>
+            <common:Value>DD023</common:Value>
+            <common:Value>DD024</common:Value>
+            <common:Value>IPB001</common:Value>
+            <common:Value>IPB002</common:Value>
+            <common:Value>IPB003</common:Value>
+            <common:Value>IPB004</common:Value>
+            <common:Value>IPB005</common:Value>
+            <common:Value>IPB006</common:Value>
+            <common:Value>IPB007</common:Value>
+            <common:Value>IPB008</common:Value>
+            <common:Value>IPB009</common:Value>
+            <common:Value>IPB010</common:Value>
+            <common:Value>IPB011</common:Value>
+            <common:Value>IPB012</common:Value>
+            <common:Value>IPB013</common:Value>
+            <common:Value>IPB014</common:Value>
+            <common:Value>IPB015</common:Value>
+          </common:KeyValue>
+        </structure:CubeRegion>
+      </structure:ContentConstraint>
+    </structure:Constraints>
+  </message:Structures>
+</message:Structure>

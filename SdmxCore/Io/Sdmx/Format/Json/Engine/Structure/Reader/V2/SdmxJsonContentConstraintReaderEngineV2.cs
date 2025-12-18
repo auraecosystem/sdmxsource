@@ -34,6 +34,7 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Util.Objects;
 using Org.Sdmxsource.Util;
 
 namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
@@ -125,6 +126,9 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
                         break;
                 }
             }
+
+            MaintainableUtil<IMaintainableObject>.CheckForNonFinalAnnotation(ret);
+
             return ret.ImmutableInstance;
         }
 

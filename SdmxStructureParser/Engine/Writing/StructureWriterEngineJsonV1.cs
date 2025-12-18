@@ -1577,23 +1577,23 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
             if (timeRange.StartDate != null)
             {
-                WriteTimePeriodRange(timeRange.Range ? "startPeriod" : "afterPeriod", timeRange.StartDate, timeRange.StartInclusive);
+                WriteTimePeriodRange(timeRange.Range ? "startPeriod" : "afterPeriod", timeRange.StartDate.DateWithOffset, timeRange.StartInclusive);
             }
 
             if (timeRange.EndDate != null)
             {
-                WriteTimePeriodRange(timeRange.Range ? "endPeriod" : "beforePeriod", timeRange.EndDate, timeRange.EndInclusive);
+                WriteTimePeriodRange(timeRange.Range ? "endPeriod" : "beforePeriod", timeRange.EndDate.DateWithOffset, timeRange.EndInclusive);
             }
 
             _jsonGenerator.WriteEndObject();
 
         }
 
-        private void WriteTimePeriodRange(string propertyName, ISdmxDate date, bool isInclusive)
+        private void WriteTimePeriodRange(string propertyName, DateTimeOffset date, bool isInclusive)
         {
             _jsonGenerator.WriteObjectFieldStart(propertyName);
 
-            WriteDateProperty("period", date.Date, false);
+            WriteDateProperty("period", date.DateTime, false);
             _jsonGenerator.WriteBooleanField("isInclusive", isInclusive);
 
             _jsonGenerator.WriteEndObject();

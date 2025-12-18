@@ -5,6 +5,7 @@ using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Util.Objects;
 using SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util;
 
 namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
@@ -34,6 +35,9 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
                 ProcessItemSchemeField(itmSch, jReader, fieldName, value);
 
             }
+
+            MaintainableUtil<IMaintainableObject>.CheckForNonFinalAnnotation(itmSch);
+
             return (T)itmSch.ImmutableInstance;
         }
 

@@ -22,21 +22,22 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
 using System.Collections.Generic;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
 using System.IO;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using io.sdmx.format.json.engine.structure.writer.sdmx.v2;
+using Io.Sdmx.Core.Sdmx.Api.Engine.Structure;
+using Io.Sdmx.Core.Sdmx.Engine.Structure;
 using Io.Sdmx.Core.Sdmx.Util;
-using System;
 using Org.Sdmxsource.Json;
 using Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Util;
-using Io.Sdmx.Core.Sdmx.Engine.Structure;
-using Io.Sdmx.Core.Sdmx.Api.Engine.Structure;
 using Org.Sdmxsource.Sdmx.Util.Sort;
 using Org.Sdmxsource.Util.Extensions;
 using Io.Sdmx.Utils.Json;
@@ -47,11 +48,11 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
 using Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2;
 using log4net;
 using SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2;
-using io.sdmx.format.json.engine.structure.writer.sdmx.v2;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
 using Org.Sdmxsource.Sdmx.Api.Util;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.ProcessExt;
 
 namespace Io.Sdmx.Format.Json.Engine.Structure.Writer
 {
@@ -179,6 +180,14 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer
                                 contentConstraints.AddAll(objects.GetMaintainables(maintainableType).Cast<IContentConstraintObject>());
                                 WriteStructuresOfType(jsonGenerator, contentConstraints, additionalLinks, arrayName,
                                     SdmxJsonContentConstraintWriterEngineV2.Instance);
+                                break;
+
+                            case SdmxStructureEnumType.ProcessExt:
+                                ISet<IProcessExtObject> processExtObjects =
+                                    new SortedSet<IProcessExtObject>(MaintainableSortByIdentifiers<IProcessExtObject>.Instance);
+                                processExtObjects.AddAll(objects.GetMaintainables(maintainableType).Cast<IProcessExtObject>());
+                                WriteStructuresOfType(jsonGenerator, processExtObjects, additionalLinks, arrayName,
+                                    SdmxJsonProcessExtWriterEngineV2.Instance);
                                 break;
 
                             case SdmxStructureEnumType.StructureMapV30:

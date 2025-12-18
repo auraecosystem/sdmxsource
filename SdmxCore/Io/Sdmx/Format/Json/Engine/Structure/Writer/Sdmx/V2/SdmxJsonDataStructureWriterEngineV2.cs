@@ -234,7 +234,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             IList<IDimension> timeDims = dsd.GetDimensions(SdmxStructureEnumType.TimeDimension);
             if (timeDims.Any())
             {
-                jsonGenerator.WriteArrayFieldStart("timeDimensions");
+                jsonGenerator.WriteArrayFieldStart("timeDimension");
                 foreach (IDimension dim in timeDims)
                 {
                     WriteDimension(dim, externalLinks, jsonGenerator);
