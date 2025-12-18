@@ -156,7 +156,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         {
             if (!dataQuery.HasSelections())
             {
-                return new ITimeRange[0];
+                return Array.Empty<ITimeRange>();
             }
 
             if (dataQuery is IDataQueryV2 queryV2)
@@ -173,7 +173,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
                 return ExtractTimeRangeSoapV21(querySoap21);
             }
 
-            return new ITimeRange[0];
+            return Array.Empty<ITimeRange>();
         }
 
         private static IList<ITimeRange> ExtractTimeRangeSoapV21(IComplexDataQuery querySoap21)
@@ -218,7 +218,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
             ComponentFilter componentFilter = queryV2.ComponentFilters.FirstOrDefault(c => c.IsTimeRange);
             if (componentFilter == null)
             {
-                return new ITimeRange[0];
+                return Array.Empty<ITimeRange>();
             }
 
             return componentFilter.GetTimeRange();

@@ -89,7 +89,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
                 case RelStatus.DataSet:
 
                     // no dimension
-                    _dimensionValues = new string[0];
+                    _dimensionValues = Array.Empty<string>();
                     _level = AttachmentLevel.DataSet;
                     break;
                 case RelStatus.Sibling:

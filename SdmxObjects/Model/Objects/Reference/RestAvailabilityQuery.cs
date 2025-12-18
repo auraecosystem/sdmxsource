@@ -31,6 +31,7 @@ using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 using Org.Sdmxsource.Sdmx.Api.Model.Query;
+using Org.Sdmxsource.Sdmx.Api.Util;
 using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 using Org.Sdmxsource.Util;
 
@@ -130,9 +131,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
             _contextHolder = GetStructureType(queryString[1]);
 
-            string[] agencyIds = {};
-            string[] resourceIds = {};
-            string[] versions = {};
+            string[] agencyIds = Array.Empty<string>();
+            string[] resourceIds = Array.Empty<string>();
+            string[] versions = Array.Empty<string>();
             if (queryString.Count > 2)
             {
                 agencyIds = queryString[2].Split(',');

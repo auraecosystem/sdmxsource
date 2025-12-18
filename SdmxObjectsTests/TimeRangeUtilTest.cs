@@ -22,6 +22,7 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
 using System.Collections.Generic;
 using NUnit.Framework;
 using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -128,9 +129,7 @@ namespace SdmxObjectsTests
         [TestCase(TimeFormatEnumType.Month, 208)]
         public void ShouldEstimateNoQuery(TimeFormatEnumType timeFormatEnumType, int expectedEstimate)
         {
-            var list1 = new ITimeRange[]
-            {
-            };
+            var list1 = Array.Empty<ITimeRange>();
             var list2 = new ITimeRange[]
             {
                 Build("1990-01-01", "2007-04-30", true, true)
