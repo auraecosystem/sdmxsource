@@ -21,17 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme
 {
-    #region Using directives
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
-
-    #endregion
-
     /// <summary>
     ///     A concept is a characteristic.  It is the basic building block of data and metadata structures e.g all dimensions,
     ///     attributes and

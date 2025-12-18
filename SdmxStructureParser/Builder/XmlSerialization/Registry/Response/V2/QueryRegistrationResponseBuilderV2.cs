@@ -21,19 +21,19 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V2
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Util;
-
     /// <summary>
     ///     The query registration response builder v 2.
     /// </summary>
@@ -86,7 +86,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             var statusMessage = new StatusMessageType();
             queryResult.StatusMessage = statusMessage;
 
-            this.AddStatus(statusMessage, ex);
+            AddStatus(statusMessage, ex);
 
             return responseType;
         }
@@ -133,7 +133,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
 
                     var statusMessage1 = new StatusMessageType();
                     queryResult0.StatusMessage = statusMessage1;
-                    this.AddStatus(statusMessage1, null);
+                    AddStatus(statusMessage1, null);
 
                     queryResult0.timeSeriesMatch = false; // FUNC 1 - when is this true?  Also We need MetadataResult
 

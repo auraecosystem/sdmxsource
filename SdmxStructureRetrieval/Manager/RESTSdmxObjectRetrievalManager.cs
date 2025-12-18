@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="RESTSdmxObjectRetrievalManager.cs" company="EUROSTAT">
 //   Date Created : 2014-03-25
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,27 +21,27 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Factory;
+using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
+using Org.Sdmxsource.Sdmx.Api.Model;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Query;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util.Io;
+
 namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Factory;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
-    using Org.Sdmxsource.Sdmx.Api.Model;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util.Io;
-
     /// <summary>
     ///     The rest SDMX object retrieval manager.
     /// </summary>
@@ -95,10 +95,10 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                 throw new ArgumentNullException("structureParsingManager");
             }
 
-            this._restUrl = restUrl;
-            this._restQueryBuilder = restQueryBuilder;
-            this._structureParsingManager = structureParsingManager;
-            this._rdlFactory = rdlFactory ?? new ReadableDataLocationFactory();
+            _restUrl = restUrl;
+            _restQueryBuilder = restQueryBuilder;
+            _structureParsingManager = structureParsingManager;
+            _rdlFactory = rdlFactory ?? new ReadableDataLocationFactory();
         }
 
         /// <summary>
@@ -109,7 +109,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         {
             get
             {
-                return this._restUrl;
+                return _restUrl;
             }
         }
 
@@ -134,7 +134,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         {
             SdmxStructureType type = SdmxStructureType.ParseClass(typeof(T));
 
-            IStructureReference structureReference = new StructureReferenceImpl(maintainableReference, type);
+            var structureReference = new StructureReferenceImpl(maintainableReference, type);
             StructureReferenceDetail refDetail =
                 StructureReferenceDetail.GetFromEnum(StructureReferenceDetailEnumType.None);
             StructureQueryDetail queryDetail = returnStub
@@ -142,7 +142,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                                                        StructureQueryDetailEnumType.AllStubs)
                                                    : StructureQueryDetail.GetFromEnum(StructureQueryDetailEnumType.Full);
             IRestStructureQuery query = new RESTStructureQueryCore(queryDetail, refDetail, null, structureReference, returnLatest);
-            return new HashSet<T>(this.GetMaintainables(query).GetMaintainables(structureReference.MaintainableStructureEnumType).Cast<T>());
+            return new HashSet<T>(GetMaintainables(query).GetMaintainables(structureReference.MaintainableStructureEnumType).Cast<T>());
         }
 
         /// <summary>
@@ -179,12 +179,12 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             // TODO implement.
             SdmxStructureType type = SdmxStructureType.ParseClass(maintainableInterface);
 
-            IStructureReference structureReference = new StructureReferenceImpl(maintainableReference, type);
+            var structureReference = new StructureReferenceImpl(maintainableReference, type);
             StructureReferenceDetail refDetail =
                 StructureReferenceDetail.GetFromEnum(StructureReferenceDetailEnumType.None);
             StructureQueryDetail queryDetail = StructureQueryDetail.GetFromEnum(StructureQueryDetailEnumType.Full);
             IRestStructureQuery query = new RESTStructureQueryCore(queryDetail, refDetail, null, structureReference, false);
-            return new HashSet<T>(this.GetMaintainables(query).GetMaintainables(structureReference.MaintainableStructureEnumType).Cast<T>());
+            return new HashSet<T>(GetMaintainables(query).GetMaintainables(structureReference.MaintainableStructureEnumType).Cast<T>());
         }
 
         /// <summary>
@@ -197,12 +197,12 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <exception cref="SdmxSemmanticException">- If the structure message is syntactically correct, but the content is illegal</exception>
         public override ISdmxObjects GetMaintainables(IRestStructureQuery restquery)
         {
-            string slash = this._restUrl.EndsWith("/") ? string.Empty : "/";
-            string restQuery = this._restUrl + slash + this._restQueryBuilder.BuildStructureQuery(restquery);
+            string slash = _restUrl.EndsWith("/") ? string.Empty : "/";
+            string restQuery = _restUrl + slash + _restQueryBuilder.BuildStructureQuery(restquery);
 
-            using (IReadableDataLocation rdl = this._rdlFactory.GetReadableDataLocation(restQuery))
+            using (IReadableDataLocation rdl = _rdlFactory.GetReadableDataLocation(restQuery))
             {
-                return this._structureParsingManager.ParseStructures(rdl).GetStructureObjects(false);
+                return _structureParsingManager.ParseStructures(rdl).GetStructureObjects(false);
             }
         }
 
@@ -243,7 +243,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
 
             StructureQueryDetail queryDetail = StructureQueryDetail.GetFromEnum(StructureQueryDetailEnumType.Full);
             IRestStructureQuery query = new RESTStructureQueryCore(queryDetail, refDetail, null, structureReference, false);
-            return this.GetMaintainables(query);
+            return GetMaintainables(query);
         }
     }
 }

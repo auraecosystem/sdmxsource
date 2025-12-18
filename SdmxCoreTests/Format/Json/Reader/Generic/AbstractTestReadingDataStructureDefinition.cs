@@ -13,7 +13,6 @@ using NUnit.Framework;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure;
 using SdmxCore.Io.Sdmx.Parsers;
 using SdmxCoreTests.TestInstances;
 using SdmxCoreTests.TestUtils;

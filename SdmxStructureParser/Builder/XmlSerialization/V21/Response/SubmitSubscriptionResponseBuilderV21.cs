@@ -21,24 +21,22 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry;
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Model;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.SubmissionResponse;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SubmissionResponse;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Response
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Model;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.SubmissionResponse;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SubmissionResponse;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-
-    using StatusMessageType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.StatusMessageType;
-
     /// <summary>
     ///     Parses and SDMX Document to build the submit subscription response, can either be a RegistryInterfaceDocument or a
     ///     SubmitSubscriptionResponse Document
@@ -64,14 +62,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Respo
                 throw new ArgumentNullException("registryInterface");
             }
 
-            IList<ISubmitSubscriptionResponse> returnList = new List<ISubmitSubscriptionResponse>();
+            var returnList = new List<ISubmitSubscriptionResponse>();
 
             foreach (SubscriptionStatusType subscriptionStatusType in
                 registryInterface.Content.SubmitSubscriptionsResponse.SubscriptionStatus)
             {
                 if (subscriptionStatusType.StatusMessage != null && subscriptionStatusType.StatusMessage.status != null)
                 {
-                    IList<string> messages = new List<string>();
+                    var messages = new List<string>();
                     if (subscriptionStatusType.StatusMessage.MessageText != null)
                     {
                         // TODO Message Codes and Multilingual

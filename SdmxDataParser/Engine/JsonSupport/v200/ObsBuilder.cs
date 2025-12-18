@@ -76,7 +76,7 @@ internal class ObsBuilder : IKeyBuilder
     {
         if (ObjectUtil.ValidArray(annotations))
         {
-            this._annotations = annotations;
+            _annotations = annotations;
         }
                 
         return this;
@@ -84,7 +84,7 @@ internal class ObsBuilder : IKeyBuilder
 
     public IKeyBuilder WithDataflow(IDataflowObject dataflowObject)
     {
-        this._dataflow = dataflowObject;
+        _dataflow = dataflowObject;
         return this;
     }
 

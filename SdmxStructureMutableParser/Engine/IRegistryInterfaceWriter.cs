@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IRegistryInterfaceWriter.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,10 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Estat.Sri.SdmxStructureMutableParser.Model;
+
 namespace Estat.Sri.SdmxStructureMutableParser.Engine
 {
-    using Estat.Sri.SdmxStructureMutableParser.Model;
-
     /// <summary>
     ///     The RegistryInterfaceWriterV2 interface.
     /// </summary>

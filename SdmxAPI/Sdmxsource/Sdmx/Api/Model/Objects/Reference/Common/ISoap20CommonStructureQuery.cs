@@ -22,10 +22,10 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common
 {
-    using System.Collections.Generic;
-
     /// <summary>
     /// Contains all properties needed for a Soap 2.0 structure query.
     /// </summary>

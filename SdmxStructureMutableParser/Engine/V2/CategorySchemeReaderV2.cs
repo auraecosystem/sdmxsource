@@ -21,23 +21,23 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+
+using Estat.Sri.SdmxParseBase.Model;
+using Estat.Sri.SdmxStructureMutableParser.Model;
+using Estat.Sri.SdmxXmlConstants;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Globalization;
-
-    using Estat.Sri.SdmxParseBase.Model;
-    using Estat.Sri.SdmxStructureMutableParser.Model;
-    using Estat.Sri.SdmxXmlConstants;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme;
-    using Org.Sdmxsource.Util.Extensions;
-
     /// <summary>
     ///     The category scheme reader v 2.
     /// </summary>
@@ -46,7 +46,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <summary>
         ///     The current category scheme
         /// </summary>
-        private ICategorySchemeMutableObject _currentCategoryScheme;
+        private CategorySchemeMutableCore _currentCategoryScheme;
 
         /// <summary>
         ///     The current reference info.
@@ -74,18 +74,18 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         {
             if (NameTableCache.IsElement(localname, ElementNameTable.DataflowRef))
             {
-                if (this._currentDataflowReference != null)
+                if (_currentDataflowReference != null)
                 {
                     IStructureReference categoryReference = CreateReference(
-                        this._currentCategoryScheme, 
+                        _currentCategoryScheme, 
                         SdmxStructureEnumType.Category, 
-                        this._currentDataflowReference.ReferenceFrom.Id);
-                    IStructureReference dataflowReference = this._currentDataflowReference.CreateReference();
+                        _currentDataflowReference.ReferenceFrom.Id);
+                    IStructureReference dataflowReference = _currentDataflowReference.CreateReference();
                     var categorisation = new CategorisationMutableCore
                                              {
                                                  CategoryReference = categoryReference, 
                                                  StructureReference = dataflowReference, 
-                                                 AgencyId = this._currentCategoryScheme.AgencyId
+                                                 AgencyId = _currentCategoryScheme.AgencyId
                                              };
                     categorisation.Id = string.Format(
                         CultureInfo.InvariantCulture, 
@@ -93,9 +93,9 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                         categorisation.CategoryReference.GetHashCode(), 
                         categorisation.StructureReference.GetHashCode());
 
-                    if (this._currentDataflowReference.ReferenceFrom.Names.Count > 0)
+                    if (_currentDataflowReference.ReferenceFrom.Names.Count > 0)
                     {
-                        categorisation.Names.AddAll(this._currentDataflowReference.ReferenceFrom.Names);
+                        categorisation.Names.AddAll(_currentDataflowReference.ReferenceFrom.Names);
                     }
                     else
                     {
@@ -107,8 +107,8 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                         categorisation.AddName("en", name);
                     }
 
-                    this.Structure.AddCategorisation(categorisation);
-                    this._currentDataflowReference = null;
+                    Structure.AddCategorisation(categorisation);
+                    _currentDataflowReference = null;
                 }
             }
         }
@@ -138,10 +138,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             if (NameTableCache.IsElement(localName, ElementNameTable.CategoryScheme))
             {
                 var cs = new CategorySchemeMutableCore();
-                ParseAttributes(cs, this.Attributes);
+                ParseAttributes(cs, Attributes);
                 parent.AddCategoryScheme(cs);
-                this._currentCategoryScheme = cs;
-                actions = this.AddNameableAction(cs, this.HandleChildElements);
+                _currentCategoryScheme = cs;
+                actions = AddNameableAction(cs, HandleChildElements);
             }
 
             return actions;
@@ -154,9 +154,9 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         ///     The dictionary contains the attributes of the element
         /// </param>
         /// <returns>
-        ///     The created ICategoryMutableObject
+        ///     The created CategoryMutableCore
         /// </returns>
-        private static ICategoryMutableObject HandleCategory(IDictionary<string, string> attributes)
+        private static CategoryMutableCore HandleCategory(IDictionary<string, string> attributes)
         {
             var category = new CategoryMutableCore();
             ParseAttributes(category, attributes);
@@ -180,15 +180,15 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             ElementActions actions = null;
             if (NameTableCache.IsElement(localName, ElementNameTable.Category))
             {
-                ICategoryMutableObject category = HandleCategory(this.Attributes);
+                ICategoryMutableObject category = HandleCategory(Attributes);
                 parent.AddItem(category);
-                actions = this.AddNameableAction(category, this.HandleChildElements);
+                actions = AddNameableAction(category, HandleChildElements);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.DataflowRef))
             {
                 IReferenceInfo reference = new ReferenceInfo(SdmxStructureEnumType.Dataflow) { ReferenceFrom = parent };
-                this._currentDataflowReference = reference;
-                actions = this.AddSimpleAction(reference, this.HandleTextChildElement);
+                _currentDataflowReference = reference;
+                actions = AddSimpleAction(reference, HandleTextChildElement);
             }
 
             return actions;
@@ -211,9 +211,9 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             ElementActions actions = null;
             if (NameTableCache.IsElement(localName, ElementNameTable.Category))
             {
-                ICategoryMutableObject category = HandleCategory(this.Attributes);
+                ICategoryMutableObject category = HandleCategory(Attributes);
                 parent.AddItem(category);
-                actions = this.AddNameableAction(category, this.HandleChildElements);
+                actions = AddNameableAction(category, HandleChildElements);
             }
 
             return actions;
@@ -230,18 +230,18 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </param>
         private void HandleTextChildElement(IReferenceInfo parent, object localName)
         {
-            if (this.HandleReferenceTextChildElement(parent, localName))
+            if (HandleReferenceTextChildElement(parent, localName))
             {
                 return;
             }
 
             if (NameTableCache.IsElement(localName, ElementNameTable.DataflowID))
             {
-                parent.ID = this.Text;
+                parent.ID = Text;
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.AgencyID))
             {
-                parent.AgencyId = this.Text;
+                parent.AgencyId = Text;
             }
         }
 

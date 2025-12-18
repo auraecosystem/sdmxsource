@@ -21,46 +21,46 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.IO;
+using System.Linq;
+using System.Xml;
+
+using Estat.Sri.SdmxStructureMutableParser.Factory;
+using Estat.Sri.SdmxStructureMutableParser.Model;
+
+using NUnit.Framework;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+using Org.Sdmxsource.Sdmx.Api.Manager.Output;
+using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Process;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
+using Org.Sdmxsource.Sdmx.Structureparser.Factory;
+using Org.Sdmxsource.Sdmx.Structureparser.Manager;
+using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
+using Org.Sdmxsource.Sdmx.Util.Extension;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util.Io;
+using Org.Sdmxsource.XmlHelper;
+
 namespace SdmxStructureParserTests
 {
-    using System;
-    using System.IO;
-    using System.Linq;
-    using System.Xml;
-
-    using Estat.Sri.SdmxStructureMutableParser.Factory;
-    using Estat.Sri.SdmxStructureMutableParser.Model;
-
-    using NUnit.Framework;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Output;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Process;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
-    using Org.Sdmxsource.Sdmx.Structureparser.Factory;
-    using Org.Sdmxsource.Sdmx.Structureparser.Manager;
-    using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
-    using Org.Sdmxsource.Sdmx.Util.Extension;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Io;
-    using Org.Sdmxsource.XmlHelper;
-
     /// <summary>
     /// Test unit for <see cref="StructureWriterManager"/>
     /// </summary>
@@ -83,8 +83,8 @@ namespace SdmxStructureParserTests
         [SetUp]
         public void Setup()
         {
-            this._writerManager = new StructureWriterManager();
-            this._parsingManager = new StructureParsingManager();
+            _writerManager = new StructureWriterManager();
+            _parsingManager = new StructureParsingManager();
         }
 
         /// <summary>
@@ -102,7 +102,7 @@ namespace SdmxStructureParserTests
             var immutable = BuildDataStructureObject(dimension);
             using (var stream = new MemoryStream())
             {
-                this._writerManager.WriteStructure(immutable, new HeaderImpl("TEST", "TEST"), new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV2StructureDocument)), stream);
+                _writerManager.WriteStructure(immutable, new HeaderImpl("TEST", "TEST"), new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV2StructureDocument)), stream);
 
                 stream.Position = 0;
                 using (var location = new MemoryReadableLocation(stream.ToArray()))
@@ -122,7 +122,7 @@ namespace SdmxStructureParserTests
         public void TestWriteProvisionAgreement()
         {
             // load DSD and deps
-            var sdmxObjects = new FileInfo(@"tests/v21/Structure/test-sdmxv2.1-ESTAT+STS+2.0.xml").GetSdmxObjects(this._parsingManager);
+            var sdmxObjects = new FileInfo(@"tests/v21/Structure/test-sdmxv2.1-ESTAT+STS+2.0.xml").GetSdmxObjects(_parsingManager);
 
             // build PA
             IProvisionAgreementMutableObject provisionAgreement = new ProvisionAgreementMutableCore();
@@ -161,13 +161,13 @@ namespace SdmxStructureParserTests
             // write PA and deps
             using (var stream = File.Create("test-pa.xml"))
             {
-                this._writerManager.WriteStructures(sdmxObjects, new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument)), stream);
+                _writerManager.WriteStructures(sdmxObjects, new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument)), stream);
             }
 
             ISdmxObjects loaded;
             using (var fileReadableDataLocation = new FileReadableDataLocation("test-pa.xml"))
             {
-                var structureWorkspace = this._parsingManager.ParseStructures(fileReadableDataLocation);
+                var structureWorkspace = _parsingManager.ParseStructures(fileReadableDataLocation);
                 loaded = structureWorkspace.GetStructureObjects(false);
             }
 
@@ -196,7 +196,7 @@ namespace SdmxStructureParserTests
             organisation.AddItem(item2);
             using (var stream = new MemoryStream())
             {
-                this._writerManager.WriteStructure(organisation.ImmutableInstance, new HeaderImpl("TEST", "TEST"), new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument)), stream);
+                _writerManager.WriteStructure(organisation.ImmutableInstance, new HeaderImpl("TEST", "TEST"), new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument)), stream);
 
                 stream.Position = 0;
                 using (var location = new MemoryReadableLocation(stream.ToArray()))
@@ -217,7 +217,7 @@ namespace SdmxStructureParserTests
         {
 
             // load PA and deps
-            var sdmxObjects = new FileInfo(@"tests/v21/Structure/test-pa.xml").GetSdmxObjects(this._parsingManager);
+            var sdmxObjects = new FileInfo(@"tests/v21/Structure/test-pa.xml").GetSdmxObjects(_parsingManager);
             IRegistrationMutableObject registration = new RegistrationMutableCore();
             registration.DataSource = new DataSourceMutableCore() { DataUrl = new Uri("http://webservice.org/ws/rest/data/DF_TEST"), RESTDatasource = true };
             registration.ProvisionAgreementRef = sdmxObjects.ProvisionAgreements.First().AsReference;
@@ -229,13 +229,13 @@ namespace SdmxStructureParserTests
             // write PA and deps
             using (var stream = File.Create("test-registration.xml"))
             {
-                this._writerManager.WriteStructures(registrationContainer, new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument)), stream);
+                _writerManager.WriteStructures(registrationContainer, new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument)), stream);
             }
 
             ISdmxObjects loaded;
             using (var fileReadableDataLocation = new FileReadableDataLocation("test-registration.xml"))
             {
-                var structureWorkspace = this._parsingManager.ParseStructures(fileReadableDataLocation);
+                var structureWorkspace = _parsingManager.ParseStructures(fileReadableDataLocation);
                 loaded = structureWorkspace.GetStructureObjects(false);
             }
 
@@ -291,13 +291,13 @@ namespace SdmxStructureParserTests
             container.AddProcess(process.ImmutableInstance);
             using (var stream = File.Create("test-process.xml"))
             {
-                this._writerManager.WriteStructures(container, new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument)), stream);
+                _writerManager.WriteStructures(container, new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument)), stream);
             }
 
             ISdmxObjects loaded;
             using (var fileReadableDataLocation = new FileReadableDataLocation("test-process.xml"))
             {
-                var structureWorkspace = this._parsingManager.ParseStructures(fileReadableDataLocation);
+                var structureWorkspace = _parsingManager.ParseStructures(fileReadableDataLocation);
                 loaded = structureWorkspace.GetStructureObjects(false);
             }
 
@@ -320,7 +320,7 @@ namespace SdmxStructureParserTests
             var immutable = BuildDataStructureObject(dimension);
             using (var stream = new MemoryStream())
             {
-                this._writerManager.WriteStructure(immutable, new HeaderImpl("TEST", "TEST"), new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument)), stream);
+                _writerManager.WriteStructure(immutable, new HeaderImpl("TEST", "TEST"), new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument)), stream);
 
                 stream.Position = 0;
                 using (var location = new MemoryReadableLocation(stream.ToArray()))
@@ -346,7 +346,7 @@ namespace SdmxStructureParserTests
             var fileInfo = new FileInfo(file);
             using (IReadableDataLocation location = new FileReadableDataLocation(fileInfo))
             {
-                var structureWorkspace = this._parsingManager.ParseStructures(location);
+                var structureWorkspace = _parsingManager.ParseStructures(location);
                 objects = structureWorkspace.GetStructureObjects(false);
             }
 
@@ -355,7 +355,7 @@ namespace SdmxStructureParserTests
             var outputFileName = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}-output.xml", fileInfo.Name);
             using (var stream = File.Create(outputFileName))
             {
-                this._writerManager.WriteStructures(objects, sdmxStructureFormat, stream);    
+                _writerManager.WriteStructures(objects, sdmxStructureFormat, stream);    
             }
 
             using (var stream = File.OpenRead(outputFileName))
@@ -396,7 +396,7 @@ namespace SdmxStructureParserTests
             var fileInfo = new FileInfo(file);
             using (IReadableDataLocation location = new FileReadableDataLocation(fileInfo))
             {
-                var structureWorkspace = this._parsingManager.ParseStructures(location);
+                var structureWorkspace = _parsingManager.ParseStructures(location);
                 objects = structureWorkspace.GetStructureObjects(false);
             }
 
@@ -467,7 +467,7 @@ namespace SdmxStructureParserTests
             var fileInfo = new FileInfo(file);
             using (IReadableDataLocation location = new FileReadableDataLocation(fileInfo))
             {
-                var structureWorkspace = this._parsingManager.ParseStructures(location);
+                var structureWorkspace = _parsingManager.ParseStructures(location);
                 objects = structureWorkspace.GetStructureObjects(false);
             }
 
@@ -488,7 +488,7 @@ namespace SdmxStructureParserTests
             ISdmxObjects objects2;
             using (IReadableDataLocation location = new FileReadableDataLocation(outputFileName))
             {
-                var structureWorkspace = this._parsingManager.ParseStructures(location);
+                var structureWorkspace = _parsingManager.ParseStructures(location);
                 objects2 = structureWorkspace.GetStructureObjects(false);
             }
 
@@ -534,7 +534,7 @@ namespace SdmxStructureParserTests
             var fileInfo = new FileInfo(file);
             using (IReadableDataLocation location = new FileReadableDataLocation(fileInfo))
             {
-                var structureWorkspace = this._parsingManager.ParseStructures(location);
+                var structureWorkspace = _parsingManager.ParseStructures(location);
                 objects = structureWorkspace.GetStructureObjects(false);
             }
 
@@ -593,7 +593,7 @@ namespace SdmxStructureParserTests
             var fileInfo = new FileInfo(file);
             using (IReadableDataLocation location = new FileReadableDataLocation(fileInfo))
             {
-                var structureWorkspace = this._parsingManager.ParseStructures(location);
+                var structureWorkspace = _parsingManager.ParseStructures(location);
                 objects = structureWorkspace.GetStructureObjects(false);
             }
 
@@ -614,7 +614,7 @@ namespace SdmxStructureParserTests
             ISdmxObjects objects2;
             using (IReadableDataLocation location = new FileReadableDataLocation(outputFileName))
             {
-                var structureWorkspace = this._parsingManager.ParseStructures(location);
+                var structureWorkspace = _parsingManager.ParseStructures(location);
                 objects2 = structureWorkspace.GetStructureObjects(false);
             }
 

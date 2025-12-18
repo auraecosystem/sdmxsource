@@ -24,18 +24,15 @@
 
 using System.Linq;
 
+
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+using Org.Sdmxsource.Sdmx.Api.Exception;
+
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    #region Using directives
-
-    using System;
-    using System.Collections.Generic;
-    using System.Text;
-
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-
-    #endregion
-
     /// <summary>
     ///     The special dimension values.
     /// </summary>
@@ -94,7 +91,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private SpecialDimensionValue(SpecialDimensionValueEnumType enumType, string dimensionValue)
             : base(enumType)
         {
-            this._dimensionValue = dimensionValue;
+            _dimensionValue = dimensionValue;
         }
 
         /// <summary>
@@ -105,7 +102,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     Gets the dimension value.
         /// </summary>
-        public string DimensionValue => this._dimensionValue;
+        public string DimensionValue => _dimensionValue;
 
         /// <summary>
         ///     Gets the instance of <see cref="SpecialDimensionValue" /> mapped to <paramref name="enumType" />

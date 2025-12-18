@@ -23,32 +23,31 @@
 // -----------------------------------------------------------------------
 
 using Org.Sdmxsource.Sdmx.Util.Objects.Annotation;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util.Attributes;
+using Org.Sdmxsource.Util.Io;
 
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
 {
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Linq;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Attributes;
-    using Org.Sdmxsource.Util.Io;
-
     /// <summary>
     ///     The abstract data reader engine.
     /// </summary>
@@ -183,11 +182,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             IDataStructureObject defaultDsd,
             IMetadataStructureDefinitionObject defaultMsd = null)
         {
-            this._dataLocation = dataLocation;
-            this._objectRetrieval = objectRetrieval;
-            this._defaultDataflow = defaultDataflow;
-            this._defaultDsd = defaultDsd;
-            this._defaultMsd = defaultMsd;
+            _dataLocation = dataLocation;
+            _objectRetrieval = objectRetrieval;
+            _defaultDataflow = defaultDataflow;
+            _defaultDsd = defaultDsd;
+            _defaultMsd = defaultMsd;
 
             if (objectRetrieval == null && defaultDsd == null)
             {
@@ -203,12 +202,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                if (this._datasetHeader == null)
+                if (_datasetHeader == null)
                 {
                     return DimensionObject.TimeDimensionFixedId;
                 }
 
-                if (DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.All).Value.Equals(this._datasetHeader.DataStructureReference.DimensionAtObservation))
+                if (DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.All).Value.Equals(_datasetHeader.DataStructureReference.DimensionAtObservation))
                 {
                     var measures = _currentDsd.GetDimensions(SdmxStructureEnumType.MeasureDimension, SdmxStructureEnumType.Dimension, SdmxStructureEnumType.TimeDimension);
                     if (ObjectUtil.ValidCollection(measures))
@@ -219,7 +218,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                     //return this.DataStructure.DimensionList.Dimensions.Last().Id;
                 }
 
-                return this._datasetHeader.DataStructureReference.DimensionAtObservation;
+                return _datasetHeader.DataStructureReference.DimensionAtObservation;
             }
         }
 
@@ -232,7 +231,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._datasetHeader;
+                return _datasetHeader;
             }
         }
 
@@ -244,7 +243,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._datasetHeader?.Action;
+                return _datasetHeader?.Action;
             }
         }
 
@@ -258,18 +257,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                if (this._currentKey != null)
+                if (_currentKey != null)
                 {
-                    return this._currentKey;
+                    return _currentKey;
                 }
 
-                if (this._keyableIndex < 0)
+                if (_keyableIndex < 0)
                 {
                     return null;
                 }
 
-                this._currentKey = this.LazyLoadKey();
-                return this._currentKey;
+                _currentKey = LazyLoadKey();
+                return _currentKey;
             }
         }
 
@@ -292,18 +291,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                if (this._currentObs != null)
+                if (_currentObs != null)
                 {
-                    return this._currentObs;
+                    return _currentObs;
                 }
 
-                if (this._obsIndex < 0)
+                if (_obsIndex < 0)
                 {
                     return null;
                 }
 
-                this._currentObs = this.LazyLoadObservation();
-                return this._currentObs;
+                _currentObs = LazyLoadObservation();
+                return _currentObs;
             }
         }
 
@@ -318,7 +317,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._currentDataflow??this._defaultDataflow;
+                return _currentDataflow??_defaultDataflow;
             }
         }
 
@@ -334,7 +333,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         ///     Index starts at -1, (no datasets have been read)
         /// </summary>
         /// <value> </value>
-        public int DatasetPosition => this._datasetIndex;
+        public int DatasetPosition => _datasetIndex;
 
         /// <summary>
         ///     Gets the data structure definition that this reader engine is currently reading data for
@@ -347,7 +346,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._currentDsd;
+                return _currentDsd;
             }
         }
 
@@ -362,7 +361,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._currentMsd;
+                return _currentMsd;
             }
         }
 
@@ -376,12 +375,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._headerObject;
+                return _headerObject;
             }
 
             protected set
             {
-                this._headerObject = value;
+                _headerObject = value;
             }
         }
 
@@ -392,10 +391,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this.DataStructure?.TimeDimension != null && (
-                    this.CrossSectionConcept.Equals(
+                return DataStructure?.TimeDimension != null && (
+                    CrossSectionConcept.Equals(
                         DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.Time).Value)
-                    || this.CrossSectionConcept.Equals(
+                    || CrossSectionConcept.Equals(
                         DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.All).Value));
             }
         }
@@ -409,7 +408,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._keyableIndex;
+                return _keyableIndex;
             }
         }
 
@@ -423,7 +422,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._obsIndex;
+                return _obsIndex;
             }
         }
 
@@ -443,7 +442,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._currentProvisionAgreement;
+                return _currentProvisionAgreement;
             }
         }
 
@@ -457,7 +456,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._currentDataflow;
+                return _currentDataflow;
             }
         }
 
@@ -471,7 +470,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._currentDsd;
+                return _currentDsd;
             }
         }
 
@@ -485,12 +484,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._currentKey;
+                return _currentKey;
             }
 
             set
             {
-                this._currentKey = value;
+                _currentKey = value;
             }
         }
 
@@ -504,12 +503,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._currentObs;
+                return _currentObs;
             }
 
             set
             {
-                this._currentObs = value;
+                _currentObs = value;
             }
         }
 
@@ -523,12 +522,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._dataLocation;
+                return _dataLocation;
             }
 
             set
             {
-                this._dataLocation = value;
+                _dataLocation = value;
             }
         }
 
@@ -542,12 +541,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._datasetHeader;
+                return _datasetHeader;
             }
 
             set
             {
-                this._datasetHeader = value;
+                _datasetHeader = value;
             }
         }
 
@@ -561,12 +560,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._datasetPosition;
+                return _datasetPosition;
             }
 
             set
             {
-                this._datasetPosition = value;
+                _datasetPosition = value;
             }
         }
 
@@ -580,7 +579,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._defaultDataflow;
+                return _defaultDataflow;
             }
         }
 
@@ -594,7 +593,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._defaultDsd;
+                return _defaultDsd;
             }
         }
 
@@ -608,7 +607,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._defaultMsd;
+                return _defaultMsd;
             }
         }
 
@@ -622,12 +621,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._hasNext;
+                return _hasNext;
             }
 
             set
             {
-                this._hasNext = value;
+                _hasNext = value;
             }
         }
 
@@ -641,7 +640,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._objectRetrieval;
+                return _objectRetrieval;
             }
         }
 
@@ -650,7 +649,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </summary>
         public void Close()
         {
-            this.Dispose();
+            Dispose();
         }
 
         /// <summary>
@@ -661,7 +660,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </param>
         public void CopyToOutputStream(Stream outputStream)
         {
-            StreamUtil.CopyStream(this._dataLocation.InputStream, outputStream);
+            StreamUtil.CopyStream(_dataLocation.InputStream, outputStream);
         }
 
         /// <summary>
@@ -677,7 +676,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </summary>
         public void Dispose()
         {
-            this.Dispose(true);
+            Dispose(true);
             GC.SuppressFinalize(this);
         }
 
@@ -689,16 +688,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </returns>
         public bool MoveNextDataset()
         {
-            this._currentKey = null;
-            this._hasNextObs = true;
-            this._obsIndex = -1;
-            this._keyableIndex = -1;
+            _currentKey = null;
+            _hasNextObs = true;
+            _obsIndex = -1;
+            _keyableIndex = -1;
 
-            bool moveSuccessful = this.MoveNextDatasetInternal();
+            bool moveSuccessful = MoveNextDatasetInternal();
             if (moveSuccessful)
             {
-                this._datasetIndex++;
-                this.DetermineCurrentDataStructure();
+                _datasetIndex++;
+                DetermineCurrentDataStructure();
             }
 
             return moveSuccessful;
@@ -713,25 +712,25 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         public bool MoveNextKeyable()
         {
             // If the dataset has not been read, then read it!
-            if (this._datasetIndex == -1)
+            if (_datasetIndex == -1)
             {
-                this.MoveNextDataset();
+                MoveNextDataset();
             }
 
-            this._currentKey = null;
+            _currentKey = null;
 
             // Set the current key to null, this is so when the user reads the observation it can generate it on demand 
 
             // If there is no more information left at all, then we return false
-            if (!this._hasNext)
+            if (!_hasNext)
             {
                 return false;
             }
 
-            this._hasNextObs = true;
-            this._obsIndex = -1;
-            this._keyableIndex++;
-            return this.MoveNextKeyableInternal();
+            _hasNextObs = true;
+            _obsIndex = -1;
+            _keyableIndex++;
+            return MoveNextKeyableInternal();
         }
 
         /// <summary>
@@ -740,23 +739,23 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <returns> true if series has more observation values </returns>
         public bool MoveNextObservation()
         {
-            this._currentObs = null;
+            _currentObs = null;
 
             // If we are at the end of the file, or the observations for the key, then return false, there is no point in processing anything
-            if (!this._hasNext && !this._hasNextObs)
+            if (!_hasNext && !_hasNextObs)
             {
                 return false;
             }
 
-            this._obsIndex++;
+            _obsIndex++;
 
-            if (this._currentKey == null)
+            if (_currentKey == null)
             {
-                this._currentKey = this.CurrentKey;
+                _currentKey = CurrentKey;
             }
 
-            this._hasNextObs = this.MoveNextObservationInternal();
-            return this._hasNextObs;
+            _hasNextObs = MoveNextObservationInternal();
+            return _hasNextObs;
         }
 
         /// <summary>
@@ -765,12 +764,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </summary>
         public virtual void Reset()
         {
-            this._hasNext = true;
-            this._keyableIndex = -1;
-            this._datasetIndex = -1;
-            this._obsIndex = -1;
-            this._currentObs = null;
-            this._currentKey = null;
+            _hasNext = true;
+            _keyableIndex = -1;
+            _datasetIndex = -1;
+            _obsIndex = -1;
+            _currentObs = null;
+            _currentKey = null;
         }
 
         /// <summary>
@@ -790,7 +789,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </returns>
         protected IKeyable CreateKeyable(IList<IKeyValue> keyValues, IList<IKeyValue> attributes, TimeFormat timeFormat)
         {
-            return new KeyableImpl(this._currentDataflow, this._currentDsd, keyValues, attributes, timeFormat);
+            return new KeyableImpl(_currentDataflow, _currentDsd, keyValues, attributes, timeFormat);
         }
 
         /// <summary>
@@ -810,7 +809,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </returns>
         protected IKeyable CreateKeyable(IList<IKeyValue> keyValues, IList<IKeyValue> attributes, string id)
         {
-            return new KeyableImpl(this._currentDataflow, this._currentDsd, keyValues, attributes, id);
+            return new KeyableImpl(_currentDataflow, _currentDsd, keyValues, attributes, id);
         }
 
         /// <summary>
@@ -838,12 +837,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             string timeValue)
         {
             return new KeyableImpl(
-                this._currentDataflow, 
-                this._currentDsd, 
+                _currentDataflow, 
+                _currentDsd, 
                 keyValues, 
                 attributes, 
                 timeFormat, 
-                this.CrossSectionConcept, 
+                CrossSectionConcept, 
                 timeValue);
         }
 
@@ -912,14 +911,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 throw new ArgumentNullException("currentDsd");
             }
 
-            this._currentDsd = currentDsd;
+            _currentDsd = currentDsd;
 
             // If the current dataset header does not reference a DSD then amend it
-            if (this._datasetHeader.DataStructureReference == null)
+            if (_datasetHeader.DataStructureReference == null)
             {
                 IDatasetStructureReference datasetStructureReference =
                     new DatasetStructureReferenceCore(currentDsd.AsReference);
-                this._datasetHeader = this._datasetHeader.ModifyDataStructureReference(datasetStructureReference);
+                _datasetHeader = _datasetHeader.ModifyDataStructureReference(datasetStructureReference);
             }
         }
 
@@ -937,7 +936,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 throw new ArgumentNullException("currentMsd");
             }
 
-            this._currentMsd = currentMsd;
+            _currentMsd = currentMsd;
         }
 
         /// <summary>
@@ -959,19 +958,19 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         private void DetermineCurrentDataStructure()
         {
             // 1. Set the current DSD to null before trying to resolve it
-            this._currentDsd = null;
-            this._currentMsd = null;
-            this._currentDataflow = null;
-            this._currentProvisionAgreement = null;
+            _currentDsd = null;
+            _currentMsd = null;
+            _currentDataflow = null;
+            _currentProvisionAgreement = null;
 
             IDatasetStructureReference datasetStructureReference = null;
-            if (this._datasetHeader != null)
+            if (_datasetHeader != null)
             {
-                datasetStructureReference = this._datasetHeader.DataStructureReference;
-                if (datasetStructureReference == null && this._headerObject != null
-                    && this._headerObject.Structures.Count == 1)
+                datasetStructureReference = _datasetHeader.DataStructureReference;
+                if (datasetStructureReference == null && _headerObject != null
+                    && _headerObject.Structures.Count == 1)
                 {
-                    datasetStructureReference = this._headerObject.Structures[0];
+                    datasetStructureReference = _headerObject.Structures[0];
                 }
             }
 
@@ -985,69 +984,69 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 switch (structureReference.TargetReference.EnumType)
                 {
                     case SdmxStructureEnumType.Dsd:
-                        if (this._defaultDsd != null && structureReference.IsMatch(this._defaultDsd))
+                        if (_defaultDsd != null && structureReference.IsMatch(_defaultDsd))
                         {
-                            this.SetCurrentDsd(this._defaultDsd);
+                            SetCurrentDsd(_defaultDsd);
                         }
-                        else if (this.ObjectRetrieval != null)
+                        else if (ObjectRetrieval != null)
                         {
-                            this.SetCurrentDsd(structureReference.MaintainableReference);
+                            SetCurrentDsd(structureReference.MaintainableReference);
                         }
 
                         break;
                     case SdmxStructureEnumType.Dataflow:
-                        if (this.ObjectRetrieval != null)
+                        if (ObjectRetrieval != null)
                         {
-                            this._currentDataflow =
-                                this.ObjectRetrieval.GetMaintainableObject<IDataflowObject>(
+                            _currentDataflow =
+                                ObjectRetrieval.GetMaintainableObject<IDataflowObject>(
                                     structureReference.MaintainableReference);
-                            if (this._currentDataflow == null)
+                            if (_currentDataflow == null)
                             {
                                 throw new SdmxNoResultsException(
                                     "Could not read dataset, the data set references dataflow '" + errorString
                                     + "' which could not be resolved");
                             }
 
-                            this.SetCurrentDsd(this._currentDataflow.DataStructureRef.MaintainableReference);
+                            SetCurrentDsd(_currentDataflow.DataStructureRef.MaintainableReference);
                         }
                         else
                         {
                             // Use the "header" values 
-                            this.SetCurrentDsd(this._defaultDsd);
+                            SetCurrentDsd(_defaultDsd);
 
-                            if (this._defaultMsd != null)
+                            if (_defaultMsd != null)
                             {
-                                this.SetCurrentMsd(this._defaultMsd);
+                                SetCurrentMsd(_defaultMsd);
                             }
 
-                            this._currentDataflow = this._defaultDataflow;
+                            _currentDataflow = _defaultDataflow;
                         }
 
                         break;
                     case SdmxStructureEnumType.ProvisionAgreement:
-                        if (this.ObjectRetrieval != null)
+                        if (ObjectRetrieval != null)
                         {
-                            this._currentProvisionAgreement =
-                                this.ObjectRetrieval.GetMaintainableObject<IProvisionAgreementObject>(
+                            _currentProvisionAgreement =
+                                ObjectRetrieval.GetMaintainableObject<IProvisionAgreementObject>(
                                     structureReference.MaintainableReference);
-                            if (this._currentProvisionAgreement == null)
+                            if (_currentProvisionAgreement == null)
                             {
                                 throw new SdmxNoResultsException(
                                     "Could not read dataset, the data set references provision '" + errorString
                                     + "' which could not be resolved");
                             }
 
-                            this._currentDataflow =
-                                this.ObjectRetrieval.GetMaintainableObject<IDataflowObject>(
-                                    this._currentProvisionAgreement.StructureUseage.MaintainableReference);
-                            if (this._currentDataflow == null)
+                            _currentDataflow =
+                                ObjectRetrieval.GetMaintainableObject<IDataflowObject>(
+                                    _currentProvisionAgreement.StructureUseage.MaintainableReference);
+                            if (_currentDataflow == null)
                             {
                                 throw new SdmxNoResultsException(
                                     "Could not read dataset, the data set references dataflow '" + errorString
                                     + "' which could not be resolved");
                             }
 
-                            this.SetCurrentDsd(this._currentDataflow.DataStructureRef.MaintainableReference);
+                            SetCurrentDsd(_currentDataflow.DataStructureRef.MaintainableReference);
                         }
 
                         break;
@@ -1056,27 +1055,27 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                             "Can not write dataset for structure of type: " + structureReference);
                 }
 
-                if (this._currentDsd == null)
+                if (_currentDsd == null)
                 {
                     throw new SdmxNoResultsException(
                         "Can not read dataset, the data set references the DSD '" + errorString
                         + "' which could not be resolved");
                 }
             }
-            else if (this._defaultDsd == null)
+            else if (_defaultDsd == null)
             {
                 throw new SdmxNoResultsException(
                     "Can not read dataset, the data set does no reference any data structures, and there was no default data structure definition provided");
             }
             else
             {
-                if (this._defaultDataflow != null)
+                if (_defaultDataflow != null)
                 {
-                    this.SetCurrentDataflow(this._defaultDataflow);
+                    SetCurrentDataflow(_defaultDataflow);
                 }
                 else
                 {
-                    this.SetCurrentDsd(this._defaultDsd);
+                    SetCurrentDsd(_defaultDsd);
                 }
             }
         }
@@ -1089,31 +1088,31 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </param>
         private void SetCurrentDataflow(IDataflowObject currentDataflow)
         {
-            this._currentDataflow = currentDataflow;
+            _currentDataflow = currentDataflow;
 
             // If the current dataset header does not reference a Dataflow then amend it
-            if (this._datasetHeader == null)
+            if (_datasetHeader == null)
             {
-                this._datasetHeader = new DatasetHeaderCore(
+                _datasetHeader = new DatasetHeaderCore(
                     Guid.NewGuid().ToString(), 
                     DatasetActionEnumType.Information, 
                     new DatasetStructureReferenceCore(currentDataflow.AsReference));
             }
-            else if (this._datasetHeader.DataProviderReference == null)
+            else if (_datasetHeader.DataProviderReference == null)
             {
                 IDatasetStructureReference datasetStructureReference =
                     new DatasetStructureReferenceCore(currentDataflow.AsReference);
-                this._datasetHeader = this._datasetHeader.ModifyDataStructureReference(datasetStructureReference);
+                _datasetHeader = _datasetHeader.ModifyDataStructureReference(datasetStructureReference);
             }
 
-            if (this._defaultDsd != null && this._defaultDsd.Urn.Equals(currentDataflow.DataStructureRef.TargetUrn))
+            if (_defaultDsd != null && _defaultDsd.Urn.Equals(currentDataflow.DataStructureRef.TargetUrn))
             {
-                this.SetCurrentDsd(this._defaultDsd);
+                SetCurrentDsd(_defaultDsd);
             }
-            else if (this.ObjectRetrieval != null)
+            else if (ObjectRetrieval != null)
             {
-                this.SetCurrentDsd(
-                    this.ObjectRetrieval.GetMaintainableObject<IDataStructureObject>(
+                SetCurrentDsd(
+                    ObjectRetrieval.GetMaintainableObject<IDataStructureObject>(
                         currentDataflow.DataStructureRef.MaintainableReference));
             }
         }
@@ -1130,7 +1129,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </exception>
         private void SetCurrentDsd(IMaintainableRefObject dsdRef)
         {
-            var dsd = this.ObjectRetrieval.GetMaintainableObject<IDataStructureObject>(dsdRef);
+            var dsd = ObjectRetrieval.GetMaintainableObject<IDataStructureObject>(dsdRef);
 
             if (dsd == null)
             {
@@ -1138,9 +1137,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                     "Can not read dataset, the data set references the DSD '" + dsdRef + "' which could not be resolved");
             }
 
-            this.SetCurrentDsd(dsd);
+            SetCurrentDsd(dsd);
 
-            this.SetCurrentMsd(dsd);
+            SetCurrentMsd(dsd);
         }
 
         private void SetCurrentMsd(IDataStructureObject dsd)
@@ -1157,7 +1156,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 return;
             }
 
-            var msd = this.ObjectRetrieval.GetMaintainableObject<IMetadataStructureDefinitionObject>(new StructureReferenceImpl(msdAnnotation.Title));
+            var msd = ObjectRetrieval.GetMaintainableObject<IMetadataStructureDefinitionObject>(new StructureReferenceImpl(msdAnnotation.Title));
 
             if (msd == null)
             {
@@ -1165,7 +1164,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                     "Can not read dataset, the data set references the MSD '" + msdAnnotation.Title + "' which could not be resolved");
             }
 
-            this.SetCurrentMsd(msd);
+            SetCurrentMsd(msd);
         }
 
     }

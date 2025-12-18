@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="HeaderRetrievalManager.cs" company="EUROSTAT">
 //   Date Created : 2014-03-25
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,14 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+
 namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
-
     /// <summary>
     /// Class Header Retrieval Manager.
     /// </summary>
@@ -47,7 +47,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         {
             get
             {
-                return new HeaderImpl("IDREF" + Guid.NewGuid(), this._senderId);
+                return new HeaderImpl("IDREF" + Guid.NewGuid(), _senderId);
             }
         }
 
@@ -58,12 +58,12 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         {
             get
             {
-                return this._senderId;
+                return _senderId;
             }
 
             set
             {
-                this._senderId = value;
+                _senderId = value;
             }
         }
     }

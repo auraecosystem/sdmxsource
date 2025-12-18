@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="SdmxSuperObjectRetrievalManager.cs" company="EUROSTAT">
 //   Date Created : 2016-02-12
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,26 +21,26 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.CategoryScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Registry;
+using Org.Sdmxsource.Sdmx.Util.Objects;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Registry;
-    using Org.Sdmxsource.Sdmx.Util.Objects;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util;
-
     /// <summary>
     /// Sdmx Super Object Retrieval Manager
     /// </summary>
@@ -64,8 +64,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <param name="superObjectsBuilder">The super object builder.</param>
         public SdmxSuperObjectRetrievalManager(ISdmxObjectRetrievalManager sdmxObjectRetrievalManager, ISuperObjectsBuilder superObjectsBuilder)
         {
-            this._sdmxObjectRetrievalManager = sdmxObjectRetrievalManager;
-            this._superObjectsBuilder = superObjectsBuilder;
+            _sdmxObjectRetrievalManager = sdmxObjectRetrievalManager;
+            _superObjectsBuilder = superObjectsBuilder;
         }
 
         /// <summary>
@@ -75,7 +75,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>The <see cref="ICategorisationSuperObject" />.</returns>
         public ICategorySchemeSuperObject GetCategorySchemeSuperObject(IMaintainableRefObject maintainableRef)
         {
-            var superObjects = this.GetCategorySchemeSuperObjects(maintainableRef);
+            var superObjects = GetCategorySchemeSuperObjects(maintainableRef);
 
             if (!ObjectUtil.ValidCollection(superObjects))
             {
@@ -92,7 +92,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>The <see cref="ISet{ICategorySchemeSuperObject}" />.</returns>
         public ISet<ICategorySchemeSuperObject> GetCategorySchemeSuperObjects(IMaintainableRefObject x)
         {
-            return this.GetSuperObjects(new StructureReferenceImpl(x, SdmxStructureEnumType.CategoryScheme)).CategorySchemes;
+            return GetSuperObjects(new StructureReferenceImpl(x, SdmxStructureEnumType.CategoryScheme)).CategorySchemes;
         }
 
         /// <summary>
@@ -102,7 +102,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>The <see cref="ICodelistSuperObject" />.</returns>
         public ICodelistSuperObject GetCodelistSuperObject(IMaintainableRefObject maintainableRef)
         {
-            var superObjects = this.GetCodelistSuperObjects(maintainableRef);
+            var superObjects = GetCodelistSuperObjects(maintainableRef);
 
             if (!ObjectUtil.ValidCollection(superObjects))
             {
@@ -119,7 +119,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>The <see cref="ISet{ICodelistSuperObject}" />.</returns>
         public ISet<ICodelistSuperObject> GetCodelistSuperObjects(IMaintainableRefObject maintainableRef)
         {
-            return this.GetSuperObjects(new StructureReferenceImpl(maintainableRef, SdmxStructureEnumType.CodeList)).Codelists;
+            return GetSuperObjects(new StructureReferenceImpl(maintainableRef, SdmxStructureEnumType.CodeList)).Codelists;
         }
 
         /// <summary>
@@ -129,7 +129,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>The <see cref="IConceptSchemeSuperObject" />.</returns>
         public IConceptSchemeSuperObject GetConceptSchemeSuperObject(IMaintainableRefObject maintainableRef)
         {
-            var superObjects = this.GetConceptSchemeSuperObjects(maintainableRef);
+            var superObjects = GetConceptSchemeSuperObjects(maintainableRef);
 
             if (!ObjectUtil.ValidCollection(superObjects))
             {
@@ -146,7 +146,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>The <see cref="ISet{IConceptSchemeSuperObject}" />.</returns>
         public ISet<IConceptSchemeSuperObject> GetConceptSchemeSuperObjects(IMaintainableRefObject maintainableRef)
         {
-            return this.GetSuperObjects(new StructureReferenceImpl(maintainableRef, SdmxStructureEnumType.ConceptScheme)).ConceptSchemes;
+            return GetSuperObjects(new StructureReferenceImpl(maintainableRef, SdmxStructureEnumType.ConceptScheme)).ConceptSchemes;
         }
 
         /// <summary>
@@ -156,7 +156,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>The <see cref="IDataflowSuperObject" />.</returns>
         public IDataflowSuperObject GetDataflowSuperObject(IMaintainableRefObject maintainableRef)
         {
-            var superObjects = this.GetDataflowSuperObjects(maintainableRef);
+            var superObjects = GetDataflowSuperObjects(maintainableRef);
 
             if (!ObjectUtil.ValidCollection(superObjects))
             {
@@ -173,7 +173,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>The <see cref="ISet{IDataflowSuperObject}" />.</returns>
         public ISet<IDataflowSuperObject> GetDataflowSuperObjects(IMaintainableRefObject maintainableRef)
         {
-            return this.GetSuperObjects(new StructureReferenceImpl(maintainableRef, SdmxStructureEnumType.Dataflow)).Dataflows;
+            return GetSuperObjects(new StructureReferenceImpl(maintainableRef, SdmxStructureEnumType.Dataflow)).Dataflows;
         }
 
         /// <summary>
@@ -183,7 +183,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>The <see cref="IDataStructureSuperObject" />.</returns>
         public IDataStructureSuperObject GetDataStructureSuperObject(IMaintainableRefObject maintainableRef)
         {
-            var superObjects = this.GetDataStructureSuperObjects(maintainableRef);
+            var superObjects = GetDataStructureSuperObjects(maintainableRef);
 
             if (!ObjectUtil.ValidCollection(superObjects))
             {
@@ -200,7 +200,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>The <see cref="ISet{IDataStructureSuperObject}" />.</returns>
         public ISet<IDataStructureSuperObject> GetDataStructureSuperObjects(IMaintainableRefObject maintainableRef)
         {
-            return this.GetSuperObjects(new StructureReferenceImpl(maintainableRef, SdmxStructureEnumType.Dsd)).DataStructures;
+            return GetSuperObjects(new StructureReferenceImpl(maintainableRef, SdmxStructureEnumType.Dsd)).DataStructures;
         }
 
         /// <summary>
@@ -210,7 +210,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>The <see cref="IHierarchicalCodelistSuperObject" />.</returns>
         public IHierarchicalCodelistSuperObject GetHierarchicCodeListSuperObject(IMaintainableRefObject maintainableRef)
         {
-            var superObjects = this.GetHierarchicCodeListSuperObjects(maintainableRef);
+            var superObjects = GetHierarchicCodeListSuperObjects(maintainableRef);
 
             if (!ObjectUtil.ValidCollection(superObjects))
             {
@@ -227,7 +227,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>The <see cref="ISet{IHierarchicalCodelistSuperObject}" />.</returns>
         public ISet<IHierarchicalCodelistSuperObject> GetHierarchicCodeListSuperObjects(IMaintainableRefObject maintainableRef)
         {
-            return this.GetSuperObjects(new StructureReferenceImpl(maintainableRef, SdmxStructureEnumType.HierarchicalCode)).HierarchicalCodelists;
+            return GetSuperObjects(new StructureReferenceImpl(maintainableRef, SdmxStructureEnumType.HierarchicalCode)).HierarchicalCodelists;
         }
 
         /// <summary>
@@ -237,7 +237,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>The <see cref="IProvisionAgreementSuperObject" />.</returns>
         public IProvisionAgreementSuperObject GetProvisionAgreementSuperObject(IMaintainableRefObject maintainableRef)
         {
-            var superObjects = this.GetProvisionAgreementSuperObjects(maintainableRef);
+            var superObjects = GetProvisionAgreementSuperObjects(maintainableRef);
 
             if (!ObjectUtil.ValidCollection(superObjects))
             {
@@ -254,7 +254,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>The <see cref="ISet{IProvisionAgreementSuperObject}" />.</returns>
         public ISet<IProvisionAgreementSuperObject> GetProvisionAgreementSuperObjects(IMaintainableRefObject maintainableRef)
         {
-            return this.GetSuperObjects(new StructureReferenceImpl(maintainableRef, SdmxStructureEnumType.ProvisionAgreement)).Provisions;
+            return GetSuperObjects(new StructureReferenceImpl(maintainableRef, SdmxStructureEnumType.ProvisionAgreement)).Provisions;
         }
 
         /// <summary>
@@ -265,14 +265,14 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <exception cref="System.InvalidOperationException">SdmxObjectBuilder not set at the constructor</exception>
         private ISuperObjects GetSuperObjects(IStructureReference structureReference)
         {
-            if (this._superObjectsBuilder == null)
+            if (_superObjectsBuilder == null)
             {
                 throw new InvalidOperationException("SdmxObjectBuilder not set at the constructor");
             }
 
-            var sdmxObjects = this._sdmxObjectRetrievalManager.GetSdmxObjects(structureReference, ResolveCrossReferences.ResolveExcludeAgencies);
+            var sdmxObjects = _sdmxObjectRetrievalManager.GetSdmxObjects(structureReference, ResolveCrossReferences.ResolveExcludeAgencies);
 
-            return this._superObjectsBuilder.Build(sdmxObjects);
+            return _superObjectsBuilder.Build(sdmxObjects);
         }
     }
 }

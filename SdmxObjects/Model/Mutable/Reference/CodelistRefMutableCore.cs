@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-
     /// <summary>
     ///     The codelist ref mutable core.
     /// </summary>
@@ -64,8 +64,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         public CodelistRefMutableCore(ICodelistRef codelistRef)
             : base(codelistRef)
         {
-            this._alias = codelistRef.Alias;
-            this._structureReference = codelistRef.CodelistReference.CreateMutableInstance();
+            _alias = codelistRef.Alias;
+            _structureReference = codelistRef.CodelistReference.CreateMutableInstance();
         }
 
         /// <summary>
@@ -75,12 +75,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         {
             get
             {
-                return this._alias;
+                return _alias;
             }
 
             set
             {
-                this._alias = value;
+                _alias = value;
             }
         }
 
@@ -91,12 +91,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         {
             get
             {
-                return this._structureReference;
+                return _structureReference;
             }
 
             set
             {
-                this._structureReference = value;
+                _structureReference = value;
             }
         }
     }

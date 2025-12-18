@@ -21,12 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping.V3;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3
 {
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping.V3;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
     /// <summary> 
     ///  Represents a SDMX v3.0 representation map, where source and target can be one of the following:  
     /// <ul> 

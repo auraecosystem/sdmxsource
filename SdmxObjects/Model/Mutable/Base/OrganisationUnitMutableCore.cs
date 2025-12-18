@@ -21,14 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
     /// <summary>
     ///     The organisation unit mutable core.
     /// </summary>
@@ -49,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         public OrganisationUnitMutableCore(IOrganisationUnit objTarget)
             : base(objTarget)
         {
-            this._parentUnit = objTarget.ParentUnit;
+            _parentUnit = objTarget.ParentUnit;
         }
 
         /// <summary>
@@ -67,12 +67,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._parentUnit;
+                return _parentUnit;
             }
 
             set
             {
-                this._parentUnit = value;
+                _parentUnit = value;
             }
         }
     }

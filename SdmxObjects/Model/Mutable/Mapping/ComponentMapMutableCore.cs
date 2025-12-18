@@ -21,15 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-
     /// <summary>
     ///     The component map mutable core.
     /// </summary>
@@ -70,17 +70,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             if (compMap.MapConceptRef != null)
             {
-                this._mapConceptRef = compMap.MapConceptRef;
+                _mapConceptRef = compMap.MapConceptRef;
             }
 
             if (compMap.MapTargetConceptRef != null)
             {
-                this._mapTargetConceptRef = compMap.MapTargetConceptRef;
+                _mapTargetConceptRef = compMap.MapTargetConceptRef;
             }
 
             if (compMap.RepMapRef != null)
             {
-                this._repMapRef = new RepresentationMapRefMutableCore(compMap.RepMapRef);
+                _repMapRef = new RepresentationMapRefMutableCore(compMap.RepMapRef);
             }
         }
 
@@ -91,12 +91,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this._mapConceptRef;
+                return _mapConceptRef;
             }
 
             set
             {
-                this._mapConceptRef = value;
+                _mapConceptRef = value;
             }
         }
 
@@ -107,12 +107,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this._mapTargetConceptRef;
+                return _mapTargetConceptRef;
             }
 
             set
             {
-                this._mapTargetConceptRef = value;
+                _mapTargetConceptRef = value;
             }
         }
 
@@ -123,12 +123,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this._repMapRef;
+                return _repMapRef;
             }
 
             set
             {
-                this._repMapRef = value;
+                _repMapRef = value;
             }
         }
     }

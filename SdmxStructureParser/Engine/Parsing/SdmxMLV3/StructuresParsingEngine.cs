@@ -22,17 +22,15 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using System.Xml;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+using Org.Sdmxsource.Sdmx.Util.Xml;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Text;
-    using System.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-    using Org.Sdmxsource.Sdmx.Util.Xml;
-
     public class StructuresParsingEngine : CommonParsingEngine
     {
         private readonly IMaintainableArtefactParsingEngine _dataStructureParsingEngine = new DataStructureParsingEngine();
@@ -90,13 +88,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
             return structureMap;
         }
 
-        private void Parse(ISdmxObjects sdmxObjects, XmlReader reader, IMaintainableArtefactParsingEngine parsingEngine)
+        private static void Parse(ISdmxObjects sdmxObjects, XmlReader reader, IMaintainableArtefactParsingEngine parsingEngine)
         {
             IMutableObjects objects = parsingEngine.Parse(reader);
             sdmxObjects.Merge(objects.ImmutableObjects);
         }
 
-        private void SkipNode(ISdmxObjects sdmxBeans, XmlReader reader)
+        private static void SkipNode(ISdmxObjects sdmxBeans, XmlReader reader)
         {
             StaxUtil.SkipToEndNode(reader, reader.LocalName);
         }

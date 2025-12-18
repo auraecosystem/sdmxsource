@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ComplexNameableReferenceCore.cs" company="EUROSTAT">
 //   Date Created : 2013-05-31
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,18 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
 {
-    #region Using directives
-
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
-
-    #endregion
-
     /// <summary>
     ///     The complex nameable reference.
     /// </summary>
@@ -85,20 +81,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
                 throw new SdmxSemmanticException("Null structure type provided for reference in query.");
             }
 
-            this._structureType = structureType;
+            _structureType = structureType;
             if (annotationRef != null)
             {
-                this._annotationRef = annotationRef;
+                _annotationRef = annotationRef;
             }
 
             if (nameRef != null)
             {
-                this._nameRef = nameRef;
+                _nameRef = nameRef;
             }
 
             if (descriptionRef != null)
             {
-                this._descriptionRef = descriptionRef;
+                _descriptionRef = descriptionRef;
             }
         }
 
@@ -109,7 +105,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return this._annotationRef;
+                return _annotationRef;
             }
         }
 
@@ -120,7 +116,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return this._descriptionRef;
+                return _descriptionRef;
             }
         }
 
@@ -131,7 +127,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return this._nameRef;
+                return _nameRef;
             }
         }
 
@@ -142,7 +138,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return this._structureType;
+                return _structureType;
             }
         }
     }

@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ReUsingQueryParsingManager.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -22,16 +22,16 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
+using Org.Sdmxsource.Sdmx.Structureparser.Workspace;
+using Org.Sdmxsource.Util.Io;
+
 namespace ReUsingExamples.StructureQuery
 {
-    using System;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
-    using Org.Sdmxsource.Sdmx.Structureparser.Workspace;
-    using Org.Sdmxsource.Util.Io;
-
     /// <summary>
     ///     The re using query parsing manager.
     /// </summary>

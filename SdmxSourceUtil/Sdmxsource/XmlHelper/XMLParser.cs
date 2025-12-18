@@ -21,27 +21,25 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Globalization;
+using System.IO;
+using System.Runtime.CompilerServices;
+using System.Xml;
+using System.Xml.Schema;
+
+using log4net;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Util;
+
 namespace Org.Sdmxsource.XmlHelper
 {
-    #region Using directives
-
-    using System;
-    using System.Collections.Generic;
-    using System.Diagnostics;
-    using System.Globalization;
-    using System.IO;
-    using System.Runtime.CompilerServices;
-    using System.Xml;
-    using System.Xml.Schema;
-
-    using log4net;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-
-    #endregion
-
     /// <summary>
     ///     The xml parser.
     /// </summary>
@@ -55,7 +53,7 @@ namespace Org.Sdmxsource.XmlHelper
         /// <summary>
         ///     The _schema locations.
         /// </summary>
-        private static readonly IDictionary<SdmxSchemaEnumType, XmlSchemaSet> _schemaLocations =
+        private static readonly Dictionary<SdmxSchemaEnumType, XmlSchemaSet> _schemaLocations =
             new Dictionary<SdmxSchemaEnumType, XmlSchemaSet>();
 
         /// <summary>

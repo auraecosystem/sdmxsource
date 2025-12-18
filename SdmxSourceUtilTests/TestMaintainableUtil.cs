@@ -23,22 +23,20 @@
 // -----------------------------------------------------------------------
 
 using NSubstitute;
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+
+using NUnit.Framework;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Util.Objects;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
 namespace SdmxSourceUtilTests
 {
-    using System;
-    using System.Linq;
-    using System.Collections.Generic;
-    using System.Globalization;
-
-    using NUnit.Framework;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Util.Objects;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-
     /// <summary>
     ///     Test unit class for <see cref="MaintainableUtil{T}" />
     /// </summary>

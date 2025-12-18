@@ -21,19 +21,19 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+
+using ConstraintContentTarget = Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant.ConstraintContentTarget;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
 {
-    using System;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-
-    using ConstraintContentTarget = Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant.ConstraintContentTarget;
-
     /// <summary>
     ///     The constraint content target core.
     /// </summary>
@@ -54,7 +54,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             IConstraintContentTargetMutableObject itemMutableObject)
             : base(itemMutableObject, parent)
         {
-            this.Validate();
+            Validate();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -73,7 +73,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         protected internal ConstraintContentTargetCore(ConstraintContentTargetType target, IMetadataTarget parent)
             : base(target, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConstraintContentTarget), parent)
         {
-            this.Validate();
+            Validate();
         }
 
         /// <summary>
@@ -105,9 +105,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject != null && sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject != null && sdmxObject.StructureType == StructureType)
             {
-                return this.DeepEqualsIdentifiable((IConstraintContentTarget)sdmxObject, includeFinalProperties);
+                return DeepEqualsIdentifiable((IConstraintContentTarget)sdmxObject, includeFinalProperties);
             }
 
             return false;
@@ -118,7 +118,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// </summary>
         private void Validate()
         {
-            this.OriginalId = ConstraintContentTarget.FixedId;
+            OriginalId = ConstraintContentTarget.FixedId;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////

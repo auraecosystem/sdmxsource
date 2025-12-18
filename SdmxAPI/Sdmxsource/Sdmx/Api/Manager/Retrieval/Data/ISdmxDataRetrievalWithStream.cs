@@ -23,14 +23,13 @@
 // -----------------------------------------------------------------------
 
 using System.Threading.Tasks;
+using System.IO;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
 
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Data
 {
-    using System.IO;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Data;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
-
     /// <summary>
     ///     The SdmxDataRetrievalWithStream is capable of executing a DataQuery and writing the response to
     ///     the OutputStream in the requested response format.

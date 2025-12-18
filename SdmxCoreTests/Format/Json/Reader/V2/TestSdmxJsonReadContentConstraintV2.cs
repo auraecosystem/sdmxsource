@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using NUnit.Framework;
+using SdmxCore.Io.Sdmx.Parsers;
+using SdmxCoreTests.Format.Json.Reader.Generic;
+using SdmxCoreTests.TestInstances;
+
 namespace SdmxCoreTests.Format.Json.Reader.V2
 {
-    using NUnit.Framework;
-    using SdmxCore.Io.Sdmx.Parsers;
-    using SdmxCoreTests.Format.Json.Reader.Generic;
-    using SdmxCoreTests.TestInstances;
-
     /// <summary> 
     /// Reads in SDMX-JSON version 2.0 format - the files are in src/test/resources/engine/structure/SdmxJsonV2/DataConstraint 
     /// and the names follow the test names, which are in the abstract supertype 

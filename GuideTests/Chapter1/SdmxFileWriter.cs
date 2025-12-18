@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="SdmxFileWriter.cs" company="EUROSTAT">
 //   Date Created : 2014-04-28
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,17 +21,17 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.IO;
+
+using Org.Sdmxsource.Sdmx.Api.Manager.Output;
+using Org.Sdmxsource.Sdmx.Api.Model.Format;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Structureparser.Manager;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+
 namespace GuideTests.Chapter1
 {
-    using System.IO;
-
-    using Org.Sdmxsource.Sdmx.Api.Manager.Output;
-    using Org.Sdmxsource.Sdmx.Api.Model.Format;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Structureparser.Manager;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-
     /// <summary>
     ///     Description of SdmxFileWriter.
     /// </summary>
@@ -58,9 +58,9 @@ namespace GuideTests.Chapter1
         /// </summary>
         public SdmxFileWriter()
         {
-            this.structuresCreator = new StructuresCreator();
+            structuresCreator = new StructuresCreator();
 
-            this.swm = new StructureWriterManager();
+            swm = new StructureWriterManager();
         }
 
         #endregion
@@ -76,16 +76,16 @@ namespace GuideTests.Chapter1
         {
             ISdmxObjects sdmxObjects = new SdmxObjectsImpl();
 
-            sdmxObjects.AddAgencyScheme(this.structuresCreator.BuildAgencyScheme());
-            sdmxObjects.AddCodelist(this.structuresCreator.BuildCountryCodelist());
-            sdmxObjects.AddCodelist(this.structuresCreator.BuildIndicatorCodelist());
-            sdmxObjects.AddConceptScheme(this.structuresCreator.BuildConceptScheme());
+            sdmxObjects.AddAgencyScheme(structuresCreator.BuildAgencyScheme());
+            sdmxObjects.AddCodelist(structuresCreator.BuildCountryCodelist());
+            sdmxObjects.AddCodelist(structuresCreator.BuildIndicatorCodelist());
+            sdmxObjects.AddConceptScheme(structuresCreator.BuildConceptScheme());
 
-            IDataStructureObject dsd = this.structuresCreator.BuildDataStructure();
+            IDataStructureObject dsd = structuresCreator.BuildDataStructure();
             sdmxObjects.AddDataStructure(dsd);
-            sdmxObjects.AddDataflow(this.structuresCreator.BuildDataflow("DF_WDI", "World Development Indicators", dsd));
+            sdmxObjects.AddDataflow(structuresCreator.BuildDataflow("DF_WDI", "World Development Indicators", dsd));
 
-            this.swm.WriteStructures(sdmxObjects, outputFormat, outputStream);
+            swm.WriteStructures(sdmxObjects, outputFormat, outputStream);
         }
 
         #endregion

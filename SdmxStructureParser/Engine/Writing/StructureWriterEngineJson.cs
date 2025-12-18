@@ -21,29 +21,29 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Reflection;
+using System.Text;
+
+using log4net;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
+using Org.Sdmxsource.Json;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
+using Org.Sdmxsource.Sdmx.Util.Date;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Reflection;
-    using System.Text;
-
-    using log4net;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
-    using Org.Sdmxsource.Json;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
-    using Org.Sdmxsource.Sdmx.Util.Date;
-    using Org.Sdmxsource.Util;
-
     /// <summary>
     ///     The Json structure writing engine for SDMX.
     /// </summary>
@@ -92,10 +92,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 throw new ArgumentNullException("sdmxStructureJsonFormat");
             }
 
-            this._jsonGenerator = new JsonGenerator(new StreamWriter(outputStream, new UTF8Encoding(false)));
-            this._jsonGenerator.WriteStartObject(); // The container for the message
+            _jsonGenerator = new JsonGenerator(new StreamWriter(outputStream, new UTF8Encoding(false)));
+            _jsonGenerator.WriteStartObject(); // The container for the message
 
-            this._sdmxStructureJsonFormat = sdmxStructureJsonFormat;
+            _sdmxStructureJsonFormat = sdmxStructureJsonFormat;
         }
 
         /// <summary>
@@ -124,19 +124,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
             if (sdmxObjects.Header != null)
             {
-                this.WriteDocumentHeader(sdmxObjects.Header);
+                WriteDocumentHeader(sdmxObjects.Header);
             }
 
             _log.Debug("{resources}");
-            this._jsonGenerator.WriteArrayFieldStart("resources");
+            _jsonGenerator.WriteArrayFieldStart("resources");
 
-            switch (this._sdmxStructureJsonFormat.RequestedStructureType)
+            switch (_sdmxStructureJsonFormat.RequestedStructureType)
             {
                 case SdmxStructureEnumType.Dataflow:
                     {
                         foreach (var df in sdmxObjects.Dataflows)
                         {
-                            this.WriteDataflow(df, false);
+                            WriteDataflow(df, false);
                         }
 
                         break;
@@ -146,7 +146,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                     {
                         foreach (var catSch in sdmxObjects.CategorySchemes)
                         {
-                            this.WriteCategoryScheme(catSch, sdmxObjects.Categorisations, false);
+                            WriteCategoryScheme(catSch, sdmxObjects.Categorisations, false);
                         }
 
                         break;
@@ -156,32 +156,32 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                     {
                         foreach (var agSch in sdmxObjects.AgenciesSchemes)
                         {
-                            this.WriteAgencyScheme(agSch, false);
+                            WriteAgencyScheme(agSch, false);
                         }
 
                         break;
                     }
             }
 
-            this._jsonGenerator.WriteEndArray();
+            _jsonGenerator.WriteEndArray();
             _log.Debug("{/resources}");
 
             _log.Debug("{references}");
-            this._jsonGenerator.WriteObjectFieldStart("references");
+            _jsonGenerator.WriteObjectFieldStart("references");
 
-            if (this._sdmxStructureJsonFormat.RequestedStructureType != SdmxStructureEnumType.Dataflow)
+            if (_sdmxStructureJsonFormat.RequestedStructureType != SdmxStructureEnumType.Dataflow)
             {
                 foreach (var df in sdmxObjects.Dataflows)
                 {
-                    this.WriteDataflow(df, true);
+                    WriteDataflow(df, true);
                 }
             }
 
-            if (this._sdmxStructureJsonFormat.RequestedStructureType != SdmxStructureEnumType.CategoryScheme)
+            if (_sdmxStructureJsonFormat.RequestedStructureType != SdmxStructureEnumType.CategoryScheme)
             {
                 foreach (var catSch in sdmxObjects.CategorySchemes)
                 {
-                    this.WriteCategoryScheme(catSch, sdmxObjects.Categorisations, true);
+                    WriteCategoryScheme(catSch, sdmxObjects.Categorisations, true);
                 }
             }
 
@@ -190,19 +190,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             /*foreach (ICategorisationObject cat in sdmxObjects.Categorisations)
                 WriteCategorisation(cat);
              */
-            if (this._sdmxStructureJsonFormat.RequestedStructureType != SdmxStructureEnumType.AgencyScheme)
+            if (_sdmxStructureJsonFormat.RequestedStructureType != SdmxStructureEnumType.AgencyScheme)
             {
                 foreach (var agSch in sdmxObjects.AgenciesSchemes)
                 {
-                    this.WriteAgencyScheme(agSch, true);
+                    WriteAgencyScheme(agSch, true);
                 }
             }
 
-            this._jsonGenerator.WriteEndObject();
+            _jsonGenerator.WriteEndObject();
             _log.Debug("{/references}");
 
-            this._jsonGenerator.Flush();
-            this._jsonGenerator.Close(); // Todo: We should Close on Dispose?
+            _jsonGenerator.Flush();
+            _jsonGenerator.Close(); // Todo: We should Close on Dispose?
         }
 
         /// <summary>
@@ -210,7 +210,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// </summary>
         public void Dispose()
         {
-            this.Dispose(true);
+            Dispose(true);
             GC.SuppressFinalize(this);
         }
 
@@ -222,9 +222,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         {
             if (managed)
             {
-                if (this._jsonGenerator != null)
+                if (_jsonGenerator != null)
                 {
-                    this._jsonGenerator.Close();
+                    _jsonGenerator.Close();
                 }
             }
         }
@@ -289,19 +289,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 if (dataflowRefTypes.Count > 0)
                 {
                     // Todo: create a method for writting links !
-                    this._jsonGenerator.WriteArrayFieldStart("links");
+                    _jsonGenerator.WriteArrayFieldStart("links");
 
                     foreach (var drt in dataflowRefTypes)
                     {
-                        this._jsonGenerator.WriteStartObject();
+                        _jsonGenerator.WriteStartObject();
 
-                        this._jsonGenerator.WriteStringField("href", drt.URN.ToString());
-                        this._jsonGenerator.WriteStringField("rel", "dataflow");
+                        _jsonGenerator.WriteStringField("href", drt.URN.ToString());
+                        _jsonGenerator.WriteStringField("rel", "dataflow");
 
-                        this._jsonGenerator.WriteEndObject();
+                        _jsonGenerator.WriteEndObject();
                     }
 
-                    this._jsonGenerator.WriteEndArray();
+                    _jsonGenerator.WriteEndArray();
                 }
             }
         }
@@ -321,21 +321,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             {
                 if (isReference)
                 {
-                    this._jsonGenerator.WriteObjectFieldStart(agencyScheme.Urn.ToString());
+                    _jsonGenerator.WriteObjectFieldStart(agencyScheme.Urn.ToString());
                 }
                 else
                 {
-                    this._jsonGenerator.WriteStartObject();
+                    _jsonGenerator.WriteStartObject();
                 }
 
-                this.WriteIMaintainableObject(agencyScheme);
+                WriteIMaintainableObject(agencyScheme);
 
                 if (agencyScheme.Items != null)
                 {
-                    this.WriteItems(agencyScheme.Items);
+                    WriteItems(agencyScheme.Items);
                 }
 
-                this._jsonGenerator.WriteEndObject();
+                _jsonGenerator.WriteEndObject();
             }
         }
 
@@ -348,36 +348,36 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         private void WriteAnnotation(IAnnotation annotation)
         {
             _log.Debug("{}");
-            this._jsonGenerator.WriteStartObject();
+            _jsonGenerator.WriteStartObject();
 
             if (annotation.Id != null)
             {
-                this._jsonGenerator.WriteStringField("id", annotation.Id);
+                _jsonGenerator.WriteStringField("id", annotation.Id);
             }
 
             if (annotation.Title != null)
             {
-                this._jsonGenerator.WriteStringField("title", annotation.Title);
+                _jsonGenerator.WriteStringField("title", annotation.Title);
             }
 
             if (annotation.Type != null)
             {
-                this._jsonGenerator.WriteStringField("type", annotation.Type);
+                _jsonGenerator.WriteStringField("type", annotation.Type);
             }
 
             if (annotation.Uri != null)
             {
-                this._jsonGenerator.WriteStringField("uri", annotation.Uri.ToString());
+                _jsonGenerator.WriteStringField("uri", annotation.Uri.ToString());
             }
 
             if (annotation.Text.Count > 0)
             {
-                this._jsonGenerator.WriteStringField(
-                    "text", this._sdmxStructureJsonFormat.Translator.GetTranslation(annotation.Text));
+                _jsonGenerator.WriteStringField(
+                    "text", _sdmxStructureJsonFormat.Translator.GetTranslation(annotation.Text));
             }
 
             _log.Debug("{/}");
-            this._jsonGenerator.WriteEndObject();
+            _jsonGenerator.WriteEndObject();
         }
 
         /// <summary>
@@ -390,14 +390,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         {
             if (ObjectUtil.ValidCollection(annotations))
             {
-                this._jsonGenerator.WriteArrayFieldStart("annotations");
+                _jsonGenerator.WriteArrayFieldStart("annotations");
 
                 foreach (var annotation in annotations)
                 {
-                    this.WriteAnnotation(annotation);
+                    WriteAnnotation(annotation);
                 }
 
-                this._jsonGenerator.WriteEndArray();
+                _jsonGenerator.WriteEndArray();
             }
         }
 
@@ -414,13 +414,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         {
             if (categories != null)
             {
-                this._jsonGenerator.WriteArrayFieldStart("items");
+                _jsonGenerator.WriteArrayFieldStart("items");
                 foreach (var cat in categories)
                 {
-                    this.WriteCategory(cat, categorisations);
+                    WriteCategory(cat, categorisations);
                 }
 
-                this._jsonGenerator.WriteEndArray();
+                _jsonGenerator.WriteEndArray();
             }
         }
 
@@ -437,52 +437,52 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         {
             if (category != null)
             {
-                this._jsonGenerator.WriteStartObject();
+                _jsonGenerator.WriteStartObject();
 
                 if (category.Id != null)
                 {
-                    this._jsonGenerator.WriteStringField("id", category.Id);
+                    _jsonGenerator.WriteStringField("id", category.Id);
                 }
 
                 if (category.Name != null)
                 {
-                    this._jsonGenerator.WriteStringField(
-                        "name", this._sdmxStructureJsonFormat.Translator.GetTranslation(category.Names));
+                    _jsonGenerator.WriteStringField(
+                        "name", _sdmxStructureJsonFormat.Translator.GetTranslation(category.Names));
                 }
 
                 if (category.Description != null)
                 {
-                    this._jsonGenerator.WriteStringField(
-                        "description", this._sdmxStructureJsonFormat.Translator.GetTranslation(category.Descriptions));
+                    _jsonGenerator.WriteStringField(
+                        "description", _sdmxStructureJsonFormat.Translator.GetTranslation(category.Descriptions));
                 }
 
                 if (category.Urn != null)
                 {
-                    this._jsonGenerator.WriteStringField("urn", category.Urn.ToString());
+                    _jsonGenerator.WriteStringField("urn", category.Urn.ToString());
                 }
 
                 if (category.Uri != null)
                 {
-                    this._jsonGenerator.WriteStringField("uri", category.Uri.ToString());
+                    _jsonGenerator.WriteStringField("uri", category.Uri.ToString());
                 }
 
-                this.WriteAnnotations(category.Annotations);
+                WriteAnnotations(category.Annotations);
 
-                this.PopulatedCategorisations(category, categorisations);
+                PopulatedCategorisations(category, categorisations);
 
                 if (category.Items.Count > 0)
                 {
-                    this._jsonGenerator.WriteArrayFieldStart("items");
+                    _jsonGenerator.WriteArrayFieldStart("items");
 
                     foreach (var cat in category.Items)
                     {
-                        this.WriteCategory(cat, categorisations);
+                        WriteCategory(cat, categorisations);
                     }
 
-                    this._jsonGenerator.WriteEndArray();
+                    _jsonGenerator.WriteEndArray();
                 }
 
-                this._jsonGenerator.WriteEndObject();
+                _jsonGenerator.WriteEndObject();
             }
         }
 
@@ -507,17 +507,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             {
                 if (isReference)
                 {
-                    this._jsonGenerator.WriteObjectFieldStart(categoryScheme.Urn.ToString());
+                    _jsonGenerator.WriteObjectFieldStart(categoryScheme.Urn.ToString());
                 }
                 else
                 {
-                    this._jsonGenerator.WriteStartObject();
+                    _jsonGenerator.WriteStartObject();
                 }
 
-                this.WriteIMaintainableObject(categoryScheme);
-                this.WriteCategories(categoryScheme.Items, categorisations);
+                WriteIMaintainableObject(categoryScheme);
+                WriteCategories(categoryScheme.Items, categorisations);
 
-                this._jsonGenerator.WriteEndObject();
+                _jsonGenerator.WriteEndObject();
             }
         }
 
@@ -531,56 +531,56 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         {
             if (contact != null)
             {
-                this._jsonGenerator.WriteStartObject();
+                _jsonGenerator.WriteStartObject();
                 _log.Debug("{contact}");
 
                 if (contact.Id != null)
                 {
-                    this._jsonGenerator.WriteStringField("id", contact.Id);
+                    _jsonGenerator.WriteStringField("id", contact.Id);
                 }
 
                 if (ObjectUtil.ValidCollection(contact.Name))
                 {
-                    this._jsonGenerator.WriteStringField("name", contact.Name[0].Value);
+                    _jsonGenerator.WriteStringField("name", contact.Name[0].Value);
                 }
 
                 if (ObjectUtil.ValidCollection(contact.Departments))
                 {
-                    this._jsonGenerator.WriteStringField("department", contact.Departments[0].Value);
+                    _jsonGenerator.WriteStringField("department", contact.Departments[0].Value);
                 }
 
                 if (ObjectUtil.ValidCollection(contact.Role))
                 {
-                    this._jsonGenerator.WriteStringField("role", contact.Role[0].Value);
+                    _jsonGenerator.WriteStringField("role", contact.Role[0].Value);
                 }
 
                 if (ObjectUtil.ValidCollection(contact.Email))
                 {
-                    this._jsonGenerator.WriteStringField("email", contact.Email[0]);
+                    _jsonGenerator.WriteStringField("email", contact.Email[0]);
                 }
 
                 if (ObjectUtil.ValidCollection(contact.Fax))
                 {
-                    this._jsonGenerator.WriteStringField("fax", contact.Fax[0]);
+                    _jsonGenerator.WriteStringField("fax", contact.Fax[0]);
                 }
 
                 if (ObjectUtil.ValidCollection(contact.Telephone))
                 {
-                    this._jsonGenerator.WriteStringField("telephone", contact.Telephone[0]);
+                    _jsonGenerator.WriteStringField("telephone", contact.Telephone[0]);
                 }
 
                 if (ObjectUtil.ValidCollection(contact.Uri))
                 {
-                    this._jsonGenerator.WriteStringField("uri", contact.Uri[0]);
+                    _jsonGenerator.WriteStringField("uri", contact.Uri[0]);
                 }
 
                 if (ObjectUtil.ValidCollection(contact.X400))
                 {
-                    this._jsonGenerator.WriteStringField("x400", contact.X400[0]);
+                    _jsonGenerator.WriteStringField("x400", contact.X400[0]);
                 }
 
                 _log.Debug("{/contact}");
-                this._jsonGenerator.WriteEndObject();
+                _jsonGenerator.WriteEndObject();
             }
         }
 
@@ -597,21 +597,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         {
             if (isReference)
             {
-                this._jsonGenerator.WriteObjectFieldStart(dataflow.Urn.ToString());
+                _jsonGenerator.WriteObjectFieldStart(dataflow.Urn.ToString());
             }
             else
             {
-                this._jsonGenerator.WriteStartObject();
+                _jsonGenerator.WriteStartObject();
             }
 
-            this.WriteIMaintainableObject(dataflow);
+            WriteIMaintainableObject(dataflow);
 
             // Write DSD Ref
-            this._jsonGenerator.WriteObjectFieldStart("structure");
-            this._jsonGenerator.WriteStringField("urn", dataflow.DataStructureRef.TargetUrn.ToString());
-            this._jsonGenerator.WriteEndObject();
+            _jsonGenerator.WriteObjectFieldStart("structure");
+            _jsonGenerator.WriteStringField("urn", dataflow.DataStructureRef.TargetUrn.ToString());
+            _jsonGenerator.WriteEndObject();
 
-            this._jsonGenerator.WriteEndObject();
+            _jsonGenerator.WriteEndObject();
         }
 
         /// <summary>
@@ -642,18 +642,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             }
 
             _log.Debug("{Header}");
-            this._jsonGenerator.WriteObjectFieldStart("header");
-            this._jsonGenerator.WriteStringField("id", id);
-            this._jsonGenerator.WriteStringField("prepared", DateUtil.FormatDate(prepared, TimeFormatEnumType.DateTime));
-            this._jsonGenerator.WriteBooleanField("test", isTest);
+            _jsonGenerator.WriteObjectFieldStart("header");
+            _jsonGenerator.WriteStringField("id", id);
+            _jsonGenerator.WriteStringField("prepared", DateUtil.FormatDate(prepared, TimeFormatEnumType.DateTime));
+            _jsonGenerator.WriteBooleanField("test", isTest);
 
             if (header != null)
             {
-                this.WriteSender(header.Sender);
-                this.WriteReceivers(header.Receiver);
+                WriteSender(header.Sender);
+                WriteReceivers(header.Receiver);
             }
 
-            this._jsonGenerator.WriteEndObject();
+            _jsonGenerator.WriteEndObject();
             _log.Debug("{/Header}");
         }
 
@@ -670,72 +670,72 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 // todo: What about? -> ServiceUrl
                 if (maintainableObject.Id != null)
                 {
-                    this._jsonGenerator.WriteStringField("id", maintainableObject.Id);
+                    _jsonGenerator.WriteStringField("id", maintainableObject.Id);
                 }
 
                 if (maintainableObject.Name != null)
                 {
-                    this._jsonGenerator.WriteStringField(
-                        "name", this._sdmxStructureJsonFormat.Translator.GetTranslation(maintainableObject.Names));
+                    _jsonGenerator.WriteStringField(
+                        "name", _sdmxStructureJsonFormat.Translator.GetTranslation(maintainableObject.Names));
                 }
 
                 if (maintainableObject.Description != null)
                 {
-                    this._jsonGenerator.WriteStringField(
-                        "description", this._sdmxStructureJsonFormat.Translator.GetTranslation(maintainableObject.Descriptions));
+                    _jsonGenerator.WriteStringField(
+                        "description", _sdmxStructureJsonFormat.Translator.GetTranslation(maintainableObject.Descriptions));
                 }
 
                 if (maintainableObject.AgencyId != null)
                 {
-                    this._jsonGenerator.WriteStringField("agencyID", maintainableObject.AgencyId);
+                    _jsonGenerator.WriteStringField("agencyID", maintainableObject.AgencyId);
                 }
 
                 if (maintainableObject.Version != null)
                 {
-                    this._jsonGenerator.WriteStringField("version", maintainableObject.Version);
+                    _jsonGenerator.WriteStringField("version", maintainableObject.Version);
                 }
 
                 if (maintainableObject.IsFinal != null && maintainableObject.IsFinal.IsSet())
                 {
-                    this._jsonGenerator.WriteBooleanField("isFinal", maintainableObject.IsFinal.IsTrue);
+                    _jsonGenerator.WriteBooleanField("isFinal", maintainableObject.IsFinal.IsTrue);
                 }
 
                 if (maintainableObject.Urn != null)
                 {
-                    this._jsonGenerator.WriteStringField("urn", maintainableObject.Urn.ToString());
+                    _jsonGenerator.WriteStringField("urn", maintainableObject.Urn.ToString());
                 }
 
                 if (maintainableObject.Uri != null)
                 {
-                    this._jsonGenerator.WriteStringField("uri", maintainableObject.Uri.ToString());
+                    _jsonGenerator.WriteStringField("uri", maintainableObject.Uri.ToString());
                 }
 
-                this.WriteAnnotations(maintainableObject.Annotations);
+                WriteAnnotations(maintainableObject.Annotations);
 
                 if (maintainableObject.StartDate != null)
                 {
-                    this._jsonGenerator.WriteStringField(
+                    _jsonGenerator.WriteStringField(
                         "validFrom",
                         DateUtil.FormatDate(maintainableObject.StartDate.Date, TimeFormatEnumType.DateTime));
                 }
 
                 if (maintainableObject.EndDate != null)
                 {
-                    this._jsonGenerator.WriteStringField(
+                    _jsonGenerator.WriteStringField(
                         "validTo",
                         DateUtil.FormatDate(maintainableObject.EndDate.Date, TimeFormatEnumType.DateTime));
                 }
 
                 if (maintainableObject.IsExternalReference != null && maintainableObject.IsExternalReference.IsSet())
                 {
-                    this._jsonGenerator.WriteBooleanField(
+                    _jsonGenerator.WriteBooleanField(
                         "IsExternalReference",
                         maintainableObject.IsExternalReference.IsTrue);
                 }
 
                 if (maintainableObject.StructureUrl != null)
                 {
-                    this._jsonGenerator.WriteStringField("structureUrl", maintainableObject.StructureUrl.ToString());
+                    _jsonGenerator.WriteStringField("structureUrl", maintainableObject.StructureUrl.ToString());
                 }
             }
         }
@@ -753,40 +753,40 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         {
             if (items.Count > 0)
             {
-                this._jsonGenerator.WriteArrayFieldStart("items");
+                _jsonGenerator.WriteArrayFieldStart("items");
 
                 foreach (var it in items)
                 {
-                    this._jsonGenerator.WriteStartObject();
+                    _jsonGenerator.WriteStartObject();
 
                     if (it.Id != null)
                     {
-                        this._jsonGenerator.WriteStringField("id", it.Id);
+                        _jsonGenerator.WriteStringField("id", it.Id);
                     }
 
                     if (it.Urn != null)
                     {
-                        this._jsonGenerator.WriteStringField("urn", it.Urn.ToString());
+                        _jsonGenerator.WriteStringField("urn", it.Urn.ToString());
                     }
 
                     if (it.Name != null)
                     {
-                        this._jsonGenerator.WriteStringField(
-                            "name", this._sdmxStructureJsonFormat.Translator.GetTranslation(it.Names));
+                        _jsonGenerator.WriteStringField(
+                            "name", _sdmxStructureJsonFormat.Translator.GetTranslation(it.Names));
                     }
 
                     if (it.Description != null)
                     {
-                        this._jsonGenerator.WriteStringField(
-                            "description", this._sdmxStructureJsonFormat.Translator.GetTranslation(it.Descriptions));
+                        _jsonGenerator.WriteStringField(
+                            "description", _sdmxStructureJsonFormat.Translator.GetTranslation(it.Descriptions));
                     }
 
-                    this.WriteAnnotations(it.Annotations);
+                    WriteAnnotations(it.Annotations);
 
-                    this._jsonGenerator.WriteEndObject();
+                    _jsonGenerator.WriteEndObject();
                 }
 
-                this._jsonGenerator.WriteEndArray();
+                _jsonGenerator.WriteEndArray();
             }
         }
 
@@ -811,19 +811,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
                 if (ObjectUtil.ValidCollection(partyObject.Contacts))
                 {
-                    this._jsonGenerator.WriteArrayFieldStart("contacts");
+                    _jsonGenerator.WriteArrayFieldStart("contacts");
 
                     foreach (var contact in partyObject.Contacts)
                     {
-                        this.WriteContact(contact);
+                        WriteContact(contact);
                     }
 
-                    this._jsonGenerator.WriteEndArray();
+                    _jsonGenerator.WriteEndArray();
                 }
             }
 
-            this._jsonGenerator.WriteStringField("id", senderId);
-            this._jsonGenerator.WriteStringField("name", senderName);
+            _jsonGenerator.WriteStringField("id", senderId);
+            _jsonGenerator.WriteStringField("name", senderName);
         }
 
         /// <summary>
@@ -842,17 +842,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
             _log.Debug("{receiver}");
 
-            this._jsonGenerator.WriteArrayFieldStart("receiver");
+            _jsonGenerator.WriteArrayFieldStart("receiver");
 
             foreach (var receiver in receivers)
             {
-                this._jsonGenerator.WriteStartObject();
-                this.WriteParty(receiver);
-                this._jsonGenerator.WriteEndObject();
+                _jsonGenerator.WriteStartObject();
+                WriteParty(receiver);
+                _jsonGenerator.WriteEndObject();
             }
 
             _log.Debug("{/receiver}");
-            this._jsonGenerator.WriteEndArray();
+            _jsonGenerator.WriteEndArray();
         }
 
         /// <summary>
@@ -864,12 +864,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         private void WriteSender(IParty sender)
         {
             _log.Debug("{sender}");
-            this._jsonGenerator.WriteObjectFieldStart("sender");
+            _jsonGenerator.WriteObjectFieldStart("sender");
 
-            this.WriteParty(sender);
+            WriteParty(sender);
 
             _log.Debug("{/sender}");
-            this._jsonGenerator.WriteEndObject();
+            _jsonGenerator.WriteEndObject();
         }
     }
 }

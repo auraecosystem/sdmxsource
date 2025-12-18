@@ -21,20 +21,20 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
-
     /// <summary>
     ///     The hierarchical codelist mutable core.
     /// </summary>
@@ -45,12 +45,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         /// <summary>
         ///     The codelist ref.
         /// </summary>
-        private readonly IList<ICodelistRefMutableObject> _codelistRef;
+        private readonly List<ICodelistRefMutableObject> _codelistRef;
 
         /// <summary>
         ///     The hierarchies.
         /// </summary>
-        private readonly IList<IHierarchyMutableObject> _hierarchies;
+        private readonly List<IHierarchyMutableObject> _hierarchies;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="HierarchicalCodelistMutableCore" /> class.
@@ -58,8 +58,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         public HierarchicalCodelistMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCodelist))
         {
-            this._hierarchies = new List<IHierarchyMutableObject>();
-            this._codelistRef = new List<ICodelistRefMutableObject>();
+            _hierarchies = new List<IHierarchyMutableObject>();
+            _codelistRef = new List<ICodelistRefMutableObject>();
         }
 
         /// <summary>
@@ -71,15 +71,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         public HierarchicalCodelistMutableCore(IHierarchicalCodelistObject objTarget)
             : base(objTarget)
         {
-            this._hierarchies = new List<IHierarchyMutableObject>();
-            this._codelistRef = new List<ICodelistRefMutableObject>();
+            _hierarchies = new List<IHierarchyMutableObject>();
+            _codelistRef = new List<ICodelistRefMutableObject>();
 
             // Convert the lists into mutable objTarget lists
             if (objTarget.Hierarchies != null)
             {
                 foreach (IHierarchy hierarchy in objTarget.Hierarchies)
                 {
-                    this.AddHierarchies(new HierarchyMutableCore(hierarchy));
+                    AddHierarchies(new HierarchyMutableCore(hierarchy));
                 }
             }
 
@@ -87,7 +87,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
             {
                 foreach (ICodelistRef c in objTarget.CodelistRef)
                 {
-                    this.AddCodelistRef(new CodelistRefMutableCore(c));
+                    AddCodelistRef(new CodelistRefMutableCore(c));
                 }
             }
         }
@@ -99,7 +99,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         {
             get
             {
-                return this._codelistRef;
+                return _codelistRef;
             }
         }
 
@@ -110,7 +110,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         {
             get
             {
-                return this._hierarchies;
+                return _hierarchies;
             }
         }
 
@@ -133,7 +133,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         /// </param>
         public void AddCodelistRef(ICodelistRefMutableObject codeListReference)
         {
-            this._codelistRef.Add(codeListReference);
+            _codelistRef.Add(codeListReference);
         }
 
         /// <summary>
@@ -144,7 +144,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         /// </param>
         public void AddHierarchies(IHierarchyMutableObject hierarchy)
         {
-            this._hierarchies.Add(hierarchy);
+            _hierarchies.Add(hierarchy);
         }
     }
 }

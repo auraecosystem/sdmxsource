@@ -22,14 +22,14 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using Io.Sdmx.Format.Ml.Constant;
+using Io.Sdmx.Utils.Core.Xml;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util
 {
-    using System.Collections.Generic;
-    using Io.Sdmx.Format.Ml.Constant;
-    using Io.Sdmx.Utils.Core.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Util.Extensions;
-
     public class StaxTextWriterUtilV3
     {
         public static void WriteTextTypes(ICollection<ITextTypeWrapper> text, StaxWriter writer, string elementName)

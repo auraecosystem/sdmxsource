@@ -22,17 +22,17 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using Io.Sdmx.Api.Singleton;
+using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
+using Io.Sdmx.Format.Ml.Constant;
+using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
+using Io.Sdmx.Utils.Core.Application;
+using Io.Sdmx.Utils.Core.Xml;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Codelist
 {
-    using System.Collections.Generic;
-    using Io.Sdmx.Api.Singleton;
-    using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
-    using Io.Sdmx.Format.Ml.Constant;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
-    using Io.Sdmx.Utils.Core.Application;
-    using Io.Sdmx.Utils.Core.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-
     public class StaxGeoCodelistWriterEngineV3 : AbstractV3Writer<IGeoGridCodelistObject>, IFusionSingleton
     {
         private static StaxGeoCodelistWriterEngineV3 _instance;
@@ -74,7 +74,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Codelist
             writer.WriteElement(StaxStructureWriterUtil.StrcutureNs3_0, "GridDefinition", maint.GridDefinition);
         }
 
-        private void WriteCodes(IList<IGeoGridCode> codes, IExternalMaintainableLinks externalMaintainableLinks, StaxWriter writer)
+        private static void WriteCodes(IList<IGeoGridCode> codes, IExternalMaintainableLinks externalMaintainableLinks, StaxWriter writer)
         {
             foreach (IGeoGridCode code in codes)
             {               

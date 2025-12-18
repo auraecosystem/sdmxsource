@@ -21,12 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
 {
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure;
-
     /// <summary>
     ///     The data structure from cross builder.
     /// </summary>

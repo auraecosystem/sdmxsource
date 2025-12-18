@@ -22,34 +22,34 @@
 // </copyright>
 // -----------------------------------------------------------------------ions under the Licence. 
 
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Text.RegularExpressions;
+using Org.Sdmxsource.Sdmx.Api.Builder.Common;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Query;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Text;
-    using System.Text.RegularExpressions;
-    using Org.Sdmxsource.Sdmx.Api.Builder.Common;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Extensions;
-
     /// <summary> 
     /// Data query builder for Rest V2 api. For V1 use {@link RestCommonDataQueryBuilder} instead 
     /// </summary> 
@@ -115,20 +115,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
             return commonDataQueryBuilder.Build();
         }
 
-        private Context GetContext(RestDataQueryParamsV2 queryParams)
+        private static Context GetContext(RestDataQueryParamsV2 queryParams)
         {
 
             IDataflowObject dataflow;
             IDataStructureObject dataStructure;
 
             IList<IDataflowObject> dataflows = null;
-            IList<IDataStructureObject> dataStructures = null;
+            List<IDataStructureObject> dataStructures = null;
             string context = queryParams.QueryParameters.Context;
             switch (context)
             {
 
                 case "provisionagreement":
-                    IStructureReference provisionAgreementReference = new StructureReferenceImpl(
+                    var provisionAgreementReference = new StructureReferenceImpl(
                             queryParams.QueryParameters.AgencyID,
                             queryParams.QueryParameters.ResourceID,
                             queryParams.QueryParameters.Version,
@@ -151,7 +151,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
                     }
                     break;
                 case "dataflow":
-                    IStructureReference dataflowReference = new StructureReferenceImpl(
+                    var dataflowReference = new StructureReferenceImpl(
                             queryParams.QueryParameters.AgencyID,
                             queryParams.QueryParameters.ResourceID,
                             queryParams.QueryParameters.Version,
@@ -178,14 +178,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
                         dataStructures.Add(ds);
 
                     }
-                    if (dataStructures == null || !dataStructures.Any())
+                    if (dataStructures == null || dataStructures.Count == 0)
                     {
                         throw new SdmxSemmanticException("DSD could not be found from dataflow : " + dataflowReference);
                     }
                     break;
                 case "datastructure":
                     dataflow = null;//we cannot get a dataflow having only a datastructure
-                    IStructureReference dsdReference = new StructureReferenceImpl(
+                    var dsdReference = new StructureReferenceImpl(
                             queryParams.QueryParameters.AgencyID,
                             queryParams.QueryParameters.ResourceID,
                             queryParams.QueryParameters.Version,
@@ -205,7 +205,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
             return new Context(dataflows, dataStructures);
         }
 
-        private string GetDimensionAtObservation(string dimensionAtObservationParam, IDataStructureObject dataStructure)
+        private static string GetDimensionAtObservation(string dimensionAtObservationParam, IDataStructureObject dataStructure)
         {
             string dimensionAtObservation = null;
             if (ObjectUtil.ValidString(dimensionAtObservationParam))
@@ -244,15 +244,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
             return dimensionAtObservation;
         }
 
-        private IList<ISet<string>> GetSelectionsList(string key)
+        private static List<ISet<string>> GetSelectionsList(string key)
         {
-            IList<ISet<string>> queryList = new List<ISet<string>>();
+            var queryList = new List<ISet<string>>();
             if (!key.Equals(All, StringComparison.OrdinalIgnoreCase) && !key.Equals(Wildcard))
             {
                 string[] split = key.Split(new char[] { '.' }, StringSplitOptions.None);
                 foreach (string currentKey in split)
                 {
-                    ISet<string> selectionsList = new HashSet<string>();
+                    var selectionsList = new HashSet<string>();
                     queryList.Add(selectionsList);
 
                     if (!ObjectUtil.ValidString(currentKey))
@@ -284,7 +284,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
         {
             private ISdmxDate startPeriod;
             private ISdmxDate endPeriod;
-            private IList<ITimeRange> lastUpdated;
+            private List<ITimeRange> lastUpdated;
             private int firstNObs;
             private int lastNObs;
             private string dimensionAtObservation;
@@ -293,7 +293,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
 
             private bool annotationsRequested = false;
 
-            private IList<ComponentFilter> componentFilters = new List<ComponentFilter>();
+            private List<ComponentFilter> componentFilters = new List<ComponentFilter>();
 
             private static readonly Regex cParamRegex = new Regex("(?<=c\\[)\\w+(?=\\])", RegexOptions.Compiled);
 
@@ -301,7 +301,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
             private string attributes;
             private string measures;
 
-            private readonly IRestComponentFilterParser componentFilterParser = new RESTComponentFilterParserV2();
+            private readonly RESTComponentFilterParserV2 componentFilterParser = new RESTComponentFilterParserV2();
             private IList<ICommonTimePeriodFilter> commonTimePeriodFilters = new List<ICommonTimePeriodFilter>();
 
             internal QueryParametersParser(IDictionary<string, string> parameters)
@@ -432,9 +432,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
 
                 if (updatedAfter != null)
                 {
-                    this.lastUpdated = new List<ITimeRange>();
+                    lastUpdated = new List<ITimeRange>();
                     ITimeRange timeRange = new SdmxObjects.Model.Objects.Reference.Complex.TimeRangeCore(false, updatedAfterDate, null, true, false);
-                    this.lastUpdated.Add(timeRange);
+                    lastUpdated.Add(timeRange);
                 }
             }
 
@@ -442,7 +442,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
             {
                 try
                 {
-                    this.lastNObs = int.Parse(maxObs);
+                    lastNObs = int.Parse(maxObs);
                 }
                 catch (FormatException)
                 {
@@ -454,7 +454,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
             {
                 try
                 {
-                    this.firstNObs = int.Parse(maxObs);
+                    firstNObs = int.Parse(maxObs);
                 }
                 catch (FormatException)
                 {
@@ -464,7 +464,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
 
             private void SetDimensionAtObservation(string dimatObs)
             {
-                this.dimensionAtObservation = dimatObs;
+                dimensionAtObservation = dimatObs;
             }
 
             private void SetIncludeHistory(string includeHistory)
@@ -570,8 +570,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
 
             internal Context(IList<IDataflowObject> dataflows, IList<IDataStructureObject> dataStructures)
             {
-                this._dataflows = dataflows;
-                this._dataStructures = dataStructures;
+                _dataflows = dataflows;
+                _dataStructures = dataStructures;
             }
 
             public IList<IDataflowObject> Dataflows => _dataflows;
@@ -581,11 +581,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
         private static class ComplexDataQuerySelectionGroupParser
         {
 
-            internal static IList<IComplexDataQuerySelectionGroup> GetComplexDataQuerySelectionGroups(IDataStructureObject dataStructure, IList<ISet<string>> selectionsList, ISdmxDate startPeriod, ISdmxDate endPeriod)
+            internal static List<IComplexDataQuerySelectionGroup> GetComplexDataQuerySelectionGroups(IDataStructureObject dataStructure, IList<ISet<string>> selectionsList, ISdmxDate startPeriod, ISdmxDate endPeriod)
             {
 
-                IList<IComplexDataQuerySelectionGroup> complexDataQuerySelectionGroups = new List<IComplexDataQuerySelectionGroup>();
-                ISet<IComplexDataQuerySelection> selections = new HashSet<IComplexDataQuerySelection>();
+                var complexDataQuerySelectionGroups = new List<IComplexDataQuerySelectionGroup>();
+                var selections = new HashSet<IComplexDataQuerySelection>();
                 if (selectionsList.Count > 0)
                 {
                     int i = 0;
@@ -617,9 +617,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
                 return complexDataQuerySelectionGroups;
             }
 
-            internal static IComplexDataQuerySelection GetComplexDataQuerySelection(IList<string> constraintAttributeValues, string constraintAttributeId)
+            internal static ComplexDataQuerySelectionImpl GetComplexDataQuerySelection(IList<string> constraintAttributeValues, string constraintAttributeId)
             {
-                ISet<IComplexComponentValue> complexComponentValues = new HashSet<IComplexComponentValue>();
+                var complexComponentValues = new HashSet<IComplexComponentValue>();
 
                 if (constraintAttributeValues != null)
                 {
@@ -637,7 +637,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
             internal static void ApplyContentConstraints(IList<IComplexDataQuerySelectionGroup> complexDataQuerySelectionGroups, RestDataQueryParamsV2 queryParams, IStructureReference dataflowReference)
             {
 
-                IList<IContentConstraintObject> IallowedContentConstraintObjects = GetAllowedContentConstraints(queryParams, dataflowReference);
+                List<IContentConstraintObject> IallowedContentConstraintObjects = GetAllowedContentConstraints(queryParams, dataflowReference);
 
                 if (IallowedContentConstraintObjects != null)
                 {
@@ -650,7 +650,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
 
                     IComplexDataQuerySelectionGroup complexDataQuerySelectionGroup = complexDataQuerySelectionGroups[0];
 
-                    ISet<IComplexDataQuerySelection> complexSelections = new HashSet<IComplexDataQuerySelection>();
+                    var complexSelections = new HashSet<IComplexDataQuerySelection>();
 
                     // finalize dateFrom, dateTo before setting
                     ISdmxDate dateFrom = null;
@@ -798,7 +798,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
                 }
             }
 
-            internal static IList<IContentConstraintObject> GetAllowedContentConstraints(RestDataQueryParamsV2 queryParams, IStructureReference flowRef)
+            internal static List<IContentConstraintObject> GetAllowedContentConstraints(RestDataQueryParamsV2 queryParams, IStructureReference flowRef)
             {
 
                 try
@@ -819,7 +819,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
                     if (IsdmxObjects.ContentConstraintObjects != null && !IsdmxObjects.ContentConstraintObjects.Any())
                     {
 
-                        IList<IContentConstraintObject> IallowedContentConstraintObjects = new List<IContentConstraintObject>();
+                        var IallowedContentConstraintObjects = new List<IContentConstraintObject>();
 
                         foreach (IContentConstraintObject IcontentConstraintObject in IsdmxObjects.ContentConstraintObjects)
                         {

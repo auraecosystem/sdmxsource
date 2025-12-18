@@ -22,14 +22,14 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using Io.Sdmx.Api.Xml;
+using Io.Sdmx.Format.Ml.Util;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util
 {
-    using System;
-    using Io.Sdmx.Api.Xml;
-    using Io.Sdmx.Format.Ml.Util;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-
     public class StaxAnnotableUtilV3
     {
         public static void ProcessObject(IAnnotableMutableObject sdmxObject, IStaxReader reader)

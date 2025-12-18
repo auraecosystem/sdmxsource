@@ -22,23 +22,23 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using Io.Sdmx.Api.Singleton;
+using Io.Sdmx.Api.Xml;
+using Io.Sdmx.Format.Ml.Api.Engine;
+using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
+using Io.Sdmx.Format.Ml.Util;
+using Io.Sdmx.Utils.Core.Application;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Metadata
 {
-    using System.Collections.Generic;
-    using Io.Sdmx.Api.Singleton;
-    using Io.Sdmx.Api.Xml;
-    using Io.Sdmx.Format.Ml.Api.Engine;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
-    using Io.Sdmx.Format.Ml.Util;
-    using Io.Sdmx.Utils.Core.Application;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-
     public class StaxMetadataflowReaderEngineV3 : IStaxMaintainableReaderEngine<IMetadataFlow>, IFusionSingleton
     {
         private static StaxMetadataflowReaderEngineV3 _instance;
@@ -66,14 +66,14 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Metadata
     
         public ISdmxObjects ObtainObjectsFromSDMX(IStaxReader reader)
         {
-            ISdmxObjects objects = new SdmxObjectsImpl();
+            var objects = new SdmxObjectsImpl();
             objects.AddIdentifiables(ProcessSDMX(reader));
             return objects;
         }
 
         public ISet<IMetadataFlow> ProcessSDMX(IStaxReader reader)
         {
-            ISet<IMetadataFlow> returnSet = new HashSet<IMetadataFlow>();
+            var returnSet = new HashSet<IMetadataFlow>();
 
             string containerElement = reader.ElementName;
             while (reader.MoveNextNode())
@@ -102,9 +102,9 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Metadata
             return returnSet;
         }
 
-        private IMetadataFlow ProcessMetadataflow(IStaxReader reader)
+        private static IMetadataFlow ProcessMetadataflow(IStaxReader reader)
         {
-            IMetadataFlowMutableObject metadataflow = new MetadataflowMutableCore();
+            MetadataflowMutableCore metadataflow = new MetadataflowMutableCore();
 
             StaxMaintainableUtilV3.ProcessObject(metadataflow, reader);
 

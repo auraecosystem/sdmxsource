@@ -21,17 +21,17 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Util;
-
     /// <summary>
     ///     The hierarchy xml hierarchicalCodelist builder.
     /// </summary>
@@ -76,18 +76,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             ICollection<ITextTypeWrapper> collection = buildFrom.Names;
             if (ObjectUtil.ValidCollection(collection))
             {
-                builtObj.Name = this.GetTextType(buildFrom.Names);
+                builtObj.Name = GetTextType(buildFrom.Names);
             }
 
             ICollection<ITextTypeWrapper> collection1 = buildFrom.Descriptions;
             if (ObjectUtil.ValidCollection(collection1))
             {
-                builtObj.Description = this.GetTextType(buildFrom.Descriptions);
+                builtObj.Description = GetTextType(buildFrom.Descriptions);
             }
 
-            if (this.HasAnnotations(buildFrom))
+            if (HasAnnotations(buildFrom))
             {
-                builtObj.Annotations = this.GetAnnotationsType(buildFrom);
+                builtObj.Annotations = GetAnnotationsType(buildFrom);
             }
 
             IList<IHierarchicalCode> hierarchicalCodeBeans = buildFrom.HierarchicalCodeObjects;
@@ -96,13 +96,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 /* foreach */
                 foreach (IHierarchicalCode currentCodeRef in hierarchicalCodeBeans)
                 {
-                    builtObj.CodeRef.Add(this._codeRefXmlBuilder.Build(currentCodeRef));
+                    builtObj.CodeRef.Add(_codeRefXmlBuilder.Build(currentCodeRef));
                 }
             }
 
             if (buildFrom.Level != null)
             {
-                this._levelXmlBuilder.BuildList(builtObj, buildFrom.Level);
+                _levelXmlBuilder.BuildList(builtObj, buildFrom.Level);
             }
 
             return builtObj;

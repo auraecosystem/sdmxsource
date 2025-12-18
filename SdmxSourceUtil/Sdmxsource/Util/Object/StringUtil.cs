@@ -22,14 +22,14 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Concurrent;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
 namespace Org.Sdmxsource.Util.Object
 {
-    using System;
-    using System.Collections.Concurrent;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Text;
-
     public class StringUtil
     {
         public static readonly string Empty = "";
@@ -420,7 +420,7 @@ namespace Org.Sdmxsource.Util.Object
             {
                 return new string[] { source };
             }
-            IList<string> targetsList = new List<string>(5);
+            var targetsList = new List<string>(5);
             StringBuilder sbx = new StringBuilder();
             char colon = splitOn[0];
             char openbracket = '[';

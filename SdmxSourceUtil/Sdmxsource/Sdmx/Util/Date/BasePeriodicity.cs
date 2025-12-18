@@ -21,15 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Globalization;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+
 namespace Org.Sdmxsource.Sdmx.Util.Date
 {
-    using System;
-    using System.Globalization;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-
     /// <summary>
     ///     The base periodicity class.
     /// </summary>
@@ -53,7 +53,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// </param>
         protected BasePeriodicity(TimeFormatEnumType timeFormat)
         {
-            this._timeFormat = TimeFormat.GetFromEnum(timeFormat);
+            _timeFormat = TimeFormat.GetFromEnum(timeFormat);
         }
 
         /// <summary>
@@ -63,7 +63,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             get
             {
-                return this._timeFormat;
+                return _timeFormat;
             }
         }
 
@@ -112,10 +112,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             if (time.Kind == DateTimeKind.Local)
             {
-                return this.ToString(new DateTimeOffset(time));
+                return ToString(new DateTimeOffset(time));
             }
 
-            return this.ToString(new DateTimeOffset(time, TimeSpan.Zero));
+            return ToString(new DateTimeOffset(time, TimeSpan.Zero));
         }
 
         /// <summary>
@@ -137,13 +137,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <returns>The <see cref="DateTimeOffsetDuration" />.</returns>
         public DateTimeOffsetDuration ToDateTimeOffsetDuration(string sdmxPeriod, bool isStart)
         {
-            if (string.IsNullOrEmpty(this._timeFormat.IsoDuration))
+            if (string.IsNullOrEmpty(_timeFormat.IsoDuration))
             {
                 return null;
             }
 
-            var duration = TimeDuration.Parse(this._timeFormat.IsoDuration);
-            var date = this.ToDateTimeOffSet(sdmxPeriod, isStart);
+            var duration = TimeDuration.Parse(_timeFormat.IsoDuration);
+            var date = ToDateTimeOffSet(sdmxPeriod, isStart);
             return new DateTimeOffsetDuration(date, duration);
         }
         
@@ -162,7 +162,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// </returns>
         public DateTime ToDateTime(string sdmxPeriod, bool start)
         {
-            return this.ToDateTimeOffSet(sdmxPeriod, start).UtcDateTime;
+            return ToDateTimeOffSet(sdmxPeriod, start).UtcDateTime;
         }
 
         /// <summary>
@@ -177,11 +177,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                 throw new ArgumentNullException("dateDuration");
             }
 
-            if (!string.IsNullOrEmpty(this._timeFormat.IsoDuration))
+            if (!string.IsNullOrEmpty(_timeFormat.IsoDuration))
             {
-                if (dateDuration.Duration.ToString().Equals(this._timeFormat.IsoDuration))
+                if (dateDuration.Duration.ToString().Equals(_timeFormat.IsoDuration))
                 {
-                    return this.ToString(dateDuration.Date);
+                    return ToString(dateDuration.Date);
                 }
             }
 

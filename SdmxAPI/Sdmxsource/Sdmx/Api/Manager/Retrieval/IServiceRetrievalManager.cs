@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
 {
-    #region Using directives
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
-    #endregion
-
     /// <summary>
     ///     Gives the ability to retrieve the structure, or the service Uri for the application, allowing Objects to be built
     ///     as a stub

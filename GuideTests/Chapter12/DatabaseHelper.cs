@@ -21,11 +21,11 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Data;
+
 namespace SkeletonApplication
 {
-    using System;
-    using System.Data;
-
     /// <summary>
     /// The database helper.
     /// </summary>

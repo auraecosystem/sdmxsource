@@ -21,15 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
+using Org.Sdmxsource.Util.Attributes;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers
 {
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
-    using Org.Sdmxsource.Util.Attributes;
-
     /// <summary>
     ///     The abstract item scheme map codelistRef assembler.
     /// </summary>
@@ -47,14 +46,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         public void AssembleSchemeMap([ValidatedNotNull]ItemSchemeMapType assembleInto, [ValidatedNotNull]IItemSchemeMapObject assembleFrom)
         {
             // Populate it from inherited super
-            this.AssembleMap(assembleInto, assembleFrom);
+            AssembleMap(assembleInto, assembleFrom);
 
             //// Populate it using this class's specifics
             //// Child maps
             foreach (IItemMap eachMapBean in assembleFrom.Items)
             {
                 // Defer child creation to subclass
-                ItemAssociationType newMap = this.CreateNewMap(assembleInto);
+                ItemAssociationType newMap = CreateNewMap(assembleInto);
 
                 //// Annotations
                 //// TODO RSG AWAITING MODEL CHANGES
@@ -62,13 +61,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                 ////                 newMap.setAnnotations(getAnnotationsType(eachMapBean));
                 ////             }
                 //// Common source and target id allocation
-                LocalItemReferenceType sourceItemReference = this.CreateSourceItemReference(newMap);
-                LocalItemReferenceType targetItemReference = this.CreateTargetItemReference(newMap);
+                LocalItemReferenceType sourceItemReference = CreateSourceItemReference(newMap);
+                LocalItemReferenceType targetItemReference = CreateTargetItemReference(newMap);
 
-                RefBaseType newSourceRef = this.CreateItemRef(sourceItemReference);
+                RefBaseType newSourceRef = CreateItemRef(sourceItemReference);
                 newSourceRef.id = eachMapBean.SourceId;
 
-                RefBaseType newTargetRef = this.CreateItemRef(targetItemReference);
+                RefBaseType newTargetRef = CreateItemRef(targetItemReference);
                 newTargetRef.id = eachMapBean.TargetId;
 
                 // Comment out because it generates wrong class and is optional

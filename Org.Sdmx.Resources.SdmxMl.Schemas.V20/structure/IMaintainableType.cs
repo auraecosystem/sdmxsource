@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IMaintainableType.cs" company="EUROSTAT">
 //   Date Created : 2016-03-22
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,14 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common;
+
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Diagnostics.CodeAnalysis;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common;
-
     /// <summary>
     /// A common interface for handling of the different Maintainable types in XSD generated classes.
     /// </summary>

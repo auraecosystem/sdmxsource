@@ -22,15 +22,15 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
 {
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-
     /// <summary>
     ///    The geo code mutable core.
     /// </summary>
@@ -77,10 +77,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         public GeoGridCodeMutableCore(ISdmxReader reader)
         : base(_codeType)
         {
-            this.BuildIdentifiableAttributes(reader);
+            BuildIdentifiableAttributes(reader);
 
             reader.MoveNextElement();
-            while (this.ProcessReader(reader))
+            while (ProcessReader(reader))
             {
                 reader.MoveNextElement();
             }
@@ -112,7 +112,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         /// <exception cref="SdmxSemmanticException"></exception>
         private bool ProcessReader(ISdmxReader reader)
         {
-            if (this.ProcessReaderNameable(reader))
+            if (ProcessReaderNameable(reader))
             {
                 return true;
             }

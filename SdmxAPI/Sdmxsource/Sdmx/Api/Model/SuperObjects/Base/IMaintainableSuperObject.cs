@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base
 {
-    #region Using directives
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
-    #endregion
-
     /// <summary>
     ///     A Maintainable Object is one that is maintainable by a maintenance agency
     /// </summary>

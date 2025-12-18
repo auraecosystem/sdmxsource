@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Util.Attributes;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 {
-    using System;
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Util.Attributes;
-
     /// <summary>
     ///     The identifiable mutable core.
     /// </summary>
@@ -78,13 +78,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                 throw new ArgumentNullException("objTarget");
             }
 
-            this._id = objTarget.Id;
+            _id = objTarget.Id;
             if (objTarget.Uri != null)
             {
-                this._uri = objTarget.Uri;
+                _uri = objTarget.Uri;
             }
 
-            this._urn = objTarget.Urn;
+            _urn = objTarget.Urn;
             Links = objTarget.Links;
         }
 
@@ -95,12 +95,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._id;
+                return _id;
             }
 
             set
             {
-                this._id = value;
+                _id = value;
             }
         }
 
@@ -111,12 +111,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._uri;
+                return _uri;
             }
 
             set
             {
-                this._uri = value;
+                _uri = value;
             }
         }
 
@@ -127,12 +127,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._urn;
+                return _urn;
             }
 
             set
             {
-                this._urn = value;
+                _urn = value;
             }
         }
 
@@ -163,11 +163,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                 throw new ArgumentNullException("reader");
             }
 
-            this._id = reader.GetAttributeValue("id", true);
+            _id = reader.GetAttributeValue("id", true);
             string attributeValue = reader.GetAttributeValue("uri", false);
             if (attributeValue != null)
             {
-                this.Uri = new Uri(attributeValue);
+                Uri = new Uri(attributeValue);
             }
         }
     }

@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+
 namespace Io.Sdmx.Im.Mutable.Metadatastructure
 {
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-
     public abstract class MetadataTargetIdentifierMutable<T> : MaintainableMutableCore<T>, IMetadataTargetIdentifiableMutable where T : IMaintainableObject
     {
 
@@ -46,7 +46,7 @@ namespace Io.Sdmx.Im.Mutable.Metadatastructure
         {
             foreach (IStructureReference sRef in sdmxObject.Targets)
             {
-                this.AddTarget(sRef.CreateCopy());
+                AddTarget(sRef.CreateCopy());
             }
         }
 
@@ -58,11 +58,11 @@ namespace Io.Sdmx.Im.Mutable.Metadatastructure
 
         public void AddTarget(IStructureReference sRef)
         {
-            if (this._targets == null)
+            if (_targets == null)
             {
-                this._targets = new List<IStructureReference>();
+                _targets = new List<IStructureReference>();
             }
-            this._targets.Add(sRef);
+            _targets.Add(sRef);
         }
     }
 

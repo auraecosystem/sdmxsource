@@ -21,14 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+using Org.Sdmxsource.Sdmx.Util.Date;
+using static log4net.Appender.RollingFileAppender;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
-    using System;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-    using Org.Sdmxsource.Sdmx.Util.Date;
-
     /// <summary>
     ///     The sdmx sdmxDate core.
     /// </summary>
@@ -108,31 +109,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <exception cref="SdmxNotImplementedException"></exception>
         protected SdmxDateCore(DateTimeOffset dateWithOffset, TimeFormat timeFormat, bool isStartPeriod, RangeType rangeType)
         {
-            if(dateWithOffset == null)
-            {
-                throw new ArgumentNullException(nameof(dateWithOffset));
-            }
             if (timeFormat == null)
             {
                 throw new ArgumentNullException(nameof(timeFormat));
             }
            
-            this._isStartPeriod = isStartPeriod;
-            this._rangeType = rangeType;
-            this._dateWithOffset = dateWithOffset;
-            this._timeFormat = timeFormat;
+            _isStartPeriod = isStartPeriod;
+            _rangeType = rangeType;
+            _dateWithOffset = dateWithOffset;
+            _timeFormat = timeFormat;
 
-            if (this._timeFormat.Equals(TimeFormat.TimeRange))
+            if (_timeFormat.Equals(TimeFormat.TimeRange))
             {
                 throw new SdmxNotImplementedException("Use a different constructor for Time Range");
             }
 
-            this._dateInSdmx = DateUtil.FormatDate(dateWithOffset, timeFormat, isStartPeriod);
-            this._date = dateWithOffset.Date;
+            _dateInSdmx = DateUtil.FormatDate(dateWithOffset, timeFormat, isStartPeriod);
+            _date = dateWithOffset.Date;
 
             if (timeFormat.IsoDuration != null)
             {
-                this._duration = TimeDuration.Parse(this._timeFormat.IsoDuration);
+                _duration = TimeDuration.Parse(_timeFormat.IsoDuration);
             }
         }
       
@@ -171,22 +168,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ArgumentNullException("date");
             }
 
-            this._isStartPeriod = isStartPeriod;
-            this._rangeType = rangeType;
-            this._date = date.Value;
-            this._timeFormat = TimeFormat.GetFromEnum(timeFormat);
-            if (this._timeFormat == TimeFormat.TimeRange)
+            _isStartPeriod = isStartPeriod;
+            _rangeType = rangeType;
+            _date = date.Value;
+            _timeFormat = TimeFormat.GetFromEnum(timeFormat);
+            if (_timeFormat == TimeFormat.TimeRange)
             {
                 throw new SdmxNotImplementedException("Use a different constructor for Time Range");
             }
 
-            this._dateInSdmx = DateUtil.FormatDate(date.Value, timeFormat);
+            _dateInSdmx = DateUtil.FormatDate(date.Value, timeFormat);
             //this._dateWithOffset = new DateTimeOffset(this._date);
-            this._dateWithOffset = new DateTimeOffset(DateTime.SpecifyKind(this._date.ToUniversalTime(), DateTimeKind.Utc));
+            _dateWithOffset = new DateTimeOffset(DateTime.SpecifyKind(_date.ToUniversalTime(), DateTimeKind.Utc));
 
             if (_timeFormat.IsoDuration != null)
             {
-                this._duration = TimeDuration.Parse(_timeFormat.IsoDuration);
+                _duration = TimeDuration.Parse(_timeFormat.IsoDuration);
             }
         }
 
@@ -215,15 +212,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ArgumentNullException("dateInSdmx");
             }
 
-            this._timeFormat = DateUtil.GetTimeFormatOfDate(dateInSdmx);
-            this._dateInSdmx = dateInSdmx;
-            this._isStartPeriod = isStartPeriod;
-            this._rangeType = rangeType;
-            bool isStartOfPeriod = NeedsFirstMomentOfPeriod(this._rangeType, this._isStartPeriod);
+            _timeFormat = DateUtil.GetTimeFormatOfDate(dateInSdmx);
+            _dateInSdmx = dateInSdmx;
+            _isStartPeriod = isStartPeriod;
+            _rangeType = rangeType;
+            bool isStartOfPeriod = NeedsFirstMomentOfPeriod(_rangeType, _isStartPeriod);
             DateTimeOffsetDuration dateTimeOffsetDuration = DateUtil.FormatDateOffSetDuration(dateInSdmx, isStartOfPeriod);
-            this._dateWithOffset = dateTimeOffsetDuration.Date;
-            this._date = _dateWithOffset.DateTime;
-            this._duration = dateTimeOffsetDuration.Duration;
+            _dateWithOffset = dateTimeOffsetDuration.Date;
+            _date = _dateWithOffset.DateTime;
+            _duration = dateTimeOffsetDuration.Duration;
         
         }
 
@@ -256,32 +253,32 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             _isStartPeriod = isStartPeriod;
             _rangeType = rangeType;
-            bool startPeriod = NeedsFirstMomentOfPeriod(this._rangeType, this._isStartPeriod);
+            bool startPeriod = NeedsFirstMomentOfPeriod(_rangeType, _isStartPeriod);
 
-            this._dateWithOffset = DateUtil.FormatDateWithOffSet(dateInSdmx, startPeriod);
-            this._date = this._dateWithOffset.UtcDateTime;
+            _dateWithOffset = DateUtil.FormatDateWithOffSet(dateInSdmx, startPeriod);
+            _date = _dateWithOffset.UtcDateTime;
 
             var dateStr = dateInSdmx as string;
             if (dateStr != null)
             {
-                this._timeFormat = DateUtil.GetTimeFormatOfDate(dateStr);
-                this._dateInSdmx = dateStr;
+                _timeFormat = DateUtil.GetTimeFormatOfDate(dateStr);
+                _dateInSdmx = dateStr;
             }
-            else if (dateInSdmx is DateTimeOffset)
+            else if (dateInSdmx is DateTimeOffset dateTimeOffset)
             {
-                this._timeFormat = TimeFormat.GetFromEnum(TimeFormatEnumType.DateTime);
+                _timeFormat = TimeFormat.GetFromEnum(TimeFormatEnumType.DateTime);
 
-                this._dateInSdmx = DateUtil.FormatDate((DateTimeOffset)dateInSdmx, TimeFormatEnumType.DateTime);
+                _dateInSdmx = DateUtil.FormatDate(dateTimeOffset, TimeFormatEnumType.DateTime);
             }
-            else if (dateInSdmx is DateTime)
+            else if (dateInSdmx is DateTime dateTime)
             {
-                this._timeFormat = TimeFormat.GetFromEnum(TimeFormatEnumType.DateTime);
-                this._dateInSdmx = DateUtil.FormatDate((DateTime)dateInSdmx, TimeFormatEnumType.DateTime);
+                _timeFormat = TimeFormat.GetFromEnum(TimeFormatEnumType.DateTime);
+                _dateInSdmx = DateUtil.FormatDate(dateTime, TimeFormatEnumType.DateTime);
             }
 
             if(_timeFormat.IsoDuration != null)
             {
-                this._duration = TimeDuration.Parse(this._timeFormat.IsoDuration);
+                _duration = TimeDuration.Parse(_timeFormat.IsoDuration);
             }
         }
 
@@ -292,7 +289,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._date;
+                return _date;
             }
         }
 
@@ -303,7 +300,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._dateInSdmx;
+                return _dateInSdmx;
             }
         }
 
@@ -314,7 +311,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._timeFormat;
+                return _timeFormat;
             }
         }
 
@@ -336,12 +333,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                if (this._duration.AsTimeSpan() == TimeSpan.Zero && this._timeFormat.IsoDuration != null)
+                if (_duration.AsTimeSpan() == TimeSpan.Zero && _timeFormat.IsoDuration != null)
                 {
-                    this._duration = TimeDuration.Parse(this._timeFormat.IsoDuration);
+                    _duration = TimeDuration.Parse(_timeFormat.IsoDuration);
                 }
 
-                return this._duration;
+                return _duration;
             }
         }
 
@@ -352,7 +349,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._dateWithOffset;
+                return _dateWithOffset;
             }
         }
 
@@ -370,7 +367,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             var that = obj as ISdmxDate;
             if (that != null)
             {
-                return that.DateInSdmxFormat.Equals(this.DateInSdmxFormat);
+                return that.DateInSdmxFormat.Equals(DateInSdmxFormat);
             }
 
             return false;
@@ -382,7 +379,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <returns> The <see cref="int" /> . </returns>
         public override int GetHashCode()
         {
-            return this._dateInSdmx.GetHashCode();
+            return _dateInSdmx.GetHashCode();
         }
 
         /// <summary>
@@ -396,7 +393,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </returns>
         public virtual bool IsLater(ISdmxDate sdmxDate)
         {
-            var dateTime = this.Date;
+            var dateTime = Date;
             return sdmxDate != null && ((dateTime.Ticks / 10000) > (sdmxDate.Date.Ticks / 10000));
         }
 
@@ -407,7 +404,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <returns></returns>
         public virtual bool IsEarlier(ISdmxDate date)
         {
-            return this.Date.TimeOfDay < date.Date.TimeOfDay;
+            return Date.TimeOfDay < date.Date.TimeOfDay;
         }
 
         /// <summary>
@@ -417,12 +414,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <returns></returns>
         public ISdmxDate Convert(TimeFormat format)
         {
-            if (this._timeFormat == format)
+            if (_timeFormat == format)
             {
                 return this;
             }
 
-            DateTimeOffset currentDate = this._dateWithOffset;
+            DateTimeOffset currentDate = _dateWithOffset;
             return new SdmxDateCore(currentDate, format, IsStartPeriod, _rangeType);
         }
 
@@ -441,7 +438,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                
                 if (_normalizedDateInSdmx == null)
                 {
-                    if (this._rangeType == RangeType.Exclusive)
+                    if (_rangeType == RangeType.Exclusive)
                     {
                         var numberOfPeriods = _isStartPeriod ? 1 : -1;
                         _normalizedDateInSdmx = PeriodicityFactory.Create(_timeFormat).AddPeriod(FirstMomentOfPeriod, numberOfPeriods);
@@ -459,7 +456,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///  Gets the Range Type
         /// </summary>
-        public RangeType RangeType => this._rangeType;
+        public RangeType RangeType => _rangeType;
 
         /// <summary>
         ///  Gets the Last moment of period
@@ -470,7 +467,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// Returns date + duration - 1 second
         /// </summary>
         public DateTime PeriodEndDate =>
-            this.Date
+            Date
                 .AddYears(Duration.Years)
                 .AddMonths(Duration.Months)
                 .AddDays(Duration.Days)
@@ -579,7 +576,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="rangeType">The range type.</param>
         /// <param name="isStartPeriod">A value indicating if this is a start period.</param>
         /// <returns>true if we need the first moment, else false.</returns>
-        private bool NeedsFirstMomentOfPeriod(RangeType rangeType, bool isStartPeriod)
+        private static bool NeedsFirstMomentOfPeriod(RangeType rangeType, bool isStartPeriod)
         {
             switch (rangeType)
             {

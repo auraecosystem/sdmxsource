@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Text.RegularExpressions;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Text.RegularExpressions;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common;
-    using Org.Sdmxsource.Util;
-
     public  class ComponentFilterParserUtils
     {
 
@@ -44,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
         public IList<ICommonTimePeriodFilter> ParseTime(string input)
         {
-            IList<ICommonTimePeriodFilter> results = new List<ICommonTimePeriodFilter>();
+            var results = new List<ICommonTimePeriodFilter>();
             MatchCollection filterMatchers = _regex.Matches(input);
             CommonTimePeriodBuilder builder = null;
             foreach (Match filterMatch in filterMatchers)

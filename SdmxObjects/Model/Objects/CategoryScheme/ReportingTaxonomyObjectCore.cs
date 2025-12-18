@@ -21,25 +21,25 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using log4net;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Diff;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Util.Extensions;
+
+using CategoryType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.CategoryType;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
 {
-    using System;
-
-    using log4net;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Util.Extensions;
-
-    using CategoryType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.CategoryType;
-
     /// <summary>
     ///     The reporting taxonomy object core.
     /// </summary>
@@ -76,7 +76,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                 {
                     foreach (IReportingCategoryMutableObject currentcategory in reportingTaxonomy.Items)
                     {
-                        this.AddInternalItem(new ReportingCategoryCore(this, currentcategory));
+                        AddInternalItem(new ReportingCategoryCore(this, currentcategory));
                     }
                 }
             }
@@ -87,7 +87,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -126,7 +126,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                 {
                     foreach (ReportingCategory currentcategory in reportingTaxonomy.Item)
                     {
-                        this.AddInternalItem(new ReportingCategoryCore(this, currentcategory.Content));
+                        AddInternalItem(new ReportingCategoryCore(this, currentcategory.Content));
                     }
                 }
             }
@@ -137,7 +137,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -190,7 +190,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                 {
                     foreach (CategoryType currentcategory in reportingTaxonomy.Category)
                     {
-                        this.AddInternalItem(new ReportingCategoryCore(this, currentcategory));
+                        AddInternalItem(new ReportingCategoryCore(this, currentcategory));
                     }
                 }
             }
@@ -201,7 +201,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -275,9 +275,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
-                return this.DeepEqualsInternal((IReportingTaxonomyObject)sdmxObject, includeFinalProperties, diff);
+                return DeepEqualsInternal((IReportingTaxonomyObject)sdmxObject, includeFinalProperties, diff);
             }
 
             return false;
@@ -311,7 +311,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// <summary>
         ///     The validate.
         /// </summary>
-        private void Validate()
+        private static void Validate()
         {
         }
 

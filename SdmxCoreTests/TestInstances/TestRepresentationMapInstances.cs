@@ -22,14 +22,14 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping.V3;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping.V3;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using SdmxCoreTests.TestUtils;
+
 namespace SdmxCoreTests.TestInstances
 {
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping.V3;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping.V3;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using SdmxCoreTests.TestUtils;
-
     public class TestRepresentationMapInstances
     {
 

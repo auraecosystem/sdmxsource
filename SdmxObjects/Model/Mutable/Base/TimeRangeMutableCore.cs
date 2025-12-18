@@ -21,19 +21,19 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Util.Date;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 {
-    using System;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Util.Date;
-
     /// <summary>
     ///     The time range mutable core.
     /// </summary>
@@ -90,17 +90,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 
             if (immutable.StartDate != null)
             {
-                this._startDate = immutable.StartDate;
+                _startDate = immutable.StartDate;
             }
 
             if (immutable.EndDate != null)
             {
-                this._endDate = immutable.EndDate;
+                _endDate = immutable.EndDate;
             }
 
-            this._isIsRange = immutable.Range;
-            this._isStartInclusive = immutable.StartInclusive;
-            this._isEndInclusive = immutable.EndInclusive;
+            _isIsRange = immutable.Range;
+            _isStartInclusive = immutable.StartInclusive;
+            _isEndInclusive = immutable.EndInclusive;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -124,35 +124,35 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 
             if (type.AfterPeriod != null)
             {
-                this._isIsRange = false;
+                _isIsRange = false;
 
                 // FUNC 2.1 ObservationalTimePeriodType - does this work?
-                this._startDate = new SdmxDateCore(DateUtil.FormatDate(type.AfterPeriod.TypedValue, true));
-                this._isEndInclusive = type.AfterPeriod.isInclusive;
+                _startDate = new SdmxDateCore(DateUtil.FormatDate(type.AfterPeriod.TypedValue, true));
+                _isEndInclusive = type.AfterPeriod.isInclusive;
             }
 
             if (type.BeforePeriod != null)
             {
-                this._isIsRange = false;
-                this._endDate = new SdmxDateCore(DateUtil.FormatDate(type.BeforePeriod.TypedValue, true));
-                this._isStartInclusive = type.BeforePeriod.isInclusive;
+                _isIsRange = false;
+                _endDate = new SdmxDateCore(DateUtil.FormatDate(type.BeforePeriod.TypedValue, true));
+                _isStartInclusive = type.BeforePeriod.isInclusive;
             }
 
             if (type.StartPeriod != null)
             {
-                this._isIsRange = true;
-                this._startDate = new SdmxDateCore(DateUtil.FormatDate(type.StartPeriod.TypedValue, true));
-                this._isStartInclusive = type.StartPeriod.isInclusive;
+                _isIsRange = true;
+                _startDate = new SdmxDateCore(DateUtil.FormatDate(type.StartPeriod.TypedValue, true));
+                _isStartInclusive = type.StartPeriod.isInclusive;
             }
 
             if (type.EndPeriod != null)
             {
-                this._isIsRange = true;
-                this._startDate = new SdmxDateCore(DateUtil.FormatDate(type.EndPeriod.TypedValue, true));
-                this._isEndInclusive = type.EndPeriod.isInclusive;
+                _isIsRange = true;
+                _startDate = new SdmxDateCore(DateUtil.FormatDate(type.EndPeriod.TypedValue, true));
+                _isEndInclusive = type.EndPeriod.isInclusive;
             }
 
-            this.Validate();
+            Validate();
         }
 
         /// <summary>
@@ -162,12 +162,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._endDate;
+                return _endDate;
             }
 
             set
             {
-                this._endDate = value;
+                _endDate = value;
             }
         }
 
@@ -178,12 +178,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._isEndInclusive;
+                return _isEndInclusive;
             }
 
             set
             {
-                this._isEndInclusive = value;
+                _isEndInclusive = value;
             }
         }
 
@@ -194,12 +194,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._isIsRange;
+                return _isIsRange;
             }
 
             set
             {
-                this._isIsRange = value;
+                _isIsRange = value;
             }
         }
 
@@ -210,12 +210,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._isStartInclusive;
+                return _isStartInclusive;
             }
 
             set
             {
-                this._isStartInclusive = value;
+                _isStartInclusive = value;
             }
         }
 
@@ -226,12 +226,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._startDate;
+                return _startDate;
             }
 
             set
             {
-                this._startDate = value;
+                _startDate = value;
             }
         }
 
@@ -255,26 +255,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (this._startDate == null && this._endDate == null)
+            if (_startDate == null && _endDate == null)
             {
                 throw new SdmxSemmanticException("Time period must define at least one date");
             }
 
-            if (this._isIsRange)
+            if (_isIsRange)
             {
-                if (this._startDate == null || this._endDate == null)
+                if (_startDate == null || _endDate == null)
                 {
                     throw new SdmxSemmanticException("Time period with a range requires both a start and end period");
                 }
 
-                if (this._startDate.IsLater(this._endDate))
+                if (_startDate.IsLater(_endDate))
                 {
                     throw new SdmxSemmanticException("Time range can not specify start period after end period");
                 }
             }
             else
             {
-                if (this._startDate != null && this._endDate != null)
+                if (_startDate != null && _endDate != null)
                 {
                     throw new SdmxSemmanticException("Time period can not define both a before period and after period");
                 }

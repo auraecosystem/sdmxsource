@@ -21,26 +21,26 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V10.message;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure;
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+
+using StructureType = Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.StructureType;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V10.message;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-
-    using StructureType = Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.StructureType;
-
     /// <summary>
     ///     The sdmx beans v 1 builder.
     /// </summary>
@@ -68,11 +68,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             StructureType structures = structuresDoc.Content;
             var beans = new SdmxObjectsImpl(new HeaderImpl(structures.Header));
 
-            this.BuildCodelists(structures, beans, urns);
+            BuildCodelists(structures, beans, urns);
 
-            this.BuildConcepts(structures, beans, urns);
+            BuildConcepts(structures, beans, urns);
 
-            this.BuildKeyfamilies(structures, beans, urns);
+            BuildKeyfamilies(structures, beans, urns);
 
             return beans;
         }
@@ -92,7 +92,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 {
                     try
                     {
-                        this.AddIfNotDuplicateURN(beans, urns, new DataStructureObjectCore(currentType2));
+                        AddIfNotDuplicateURN(beans, urns, new DataStructureObjectCore(currentType2));
                     }
                     catch (Exception th3)
                     {
@@ -111,7 +111,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <exception cref="MaintainableObjectException">Maintainable parsing error</exception>
         private void BuildConcepts(StructureType structures, ISdmxObjects beans, ISet<Uri> urns)
         {
-            IDictionary<string, IList<ConceptType>> conceptAgencyMap = new Dictionary<string, IList<ConceptType>>();
+            var conceptAgencyMap = new Dictionary<string, IList<ConceptType>>();
             if (structures.Concepts != null && structures.Concepts.Concept != null)
             {
                 foreach (ConceptType currentType0 in structures.Concepts.Concept)
@@ -131,7 +131,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             {
                 try
                 {
-                    this.AddIfNotDuplicateURN(beans, urns, new ConceptSchemeObjectCore(currentConceptAgency.Key, currentConceptAgency.Value));
+                    AddIfNotDuplicateURN(beans, urns, new ConceptSchemeObjectCore(currentConceptAgency.Key, currentConceptAgency.Value));
                 }
                 catch (Exception th1)
                 {
@@ -160,7 +160,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 {
                     try
                     {
-                        this.AddIfNotDuplicateURN(beans, urns, new CodelistObjectCore(currentType));
+                        AddIfNotDuplicateURN(beans, urns, new CodelistObjectCore(currentType));
                     }
                     catch (Exception th)
                     {

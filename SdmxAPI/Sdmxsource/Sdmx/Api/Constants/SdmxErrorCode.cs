@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    #region Using directives
-
-    using System.Collections.Generic;
-
-    #endregion
-
     /// <summary>
     ///     Contains an enumerated list of the SDMX standard error codes, along with an english representation of the error
     /// </summary>
@@ -262,9 +260,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             int httpRestErrorCode)
             : base(enumType)
         {
-            this._clientErrorCode = clientErrorCode;
-            this._errorString = errorString;
-            this._httpRestErrorCode = httpRestErrorCode;
+            _clientErrorCode = clientErrorCode;
+            _errorString = errorString;
+            _httpRestErrorCode = httpRestErrorCode;
         }
 
         /// <summary>
@@ -285,7 +283,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._clientErrorCode;
+                return _clientErrorCode;
             }
         }
 
@@ -296,7 +294,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._errorString;
+                return _errorString;
             }
         }
 
@@ -307,7 +305,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._httpRestErrorCode;
+                return _httpRestErrorCode;
             }
         }
 

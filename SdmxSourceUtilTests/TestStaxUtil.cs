@@ -21,14 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Xml;
+
+using NUnit.Framework;
+
+using Org.Sdmxsource.Sdmx.Util.Xml;
+
 namespace SdmxSourceUtilTests
 {
-    using System.Xml;
-
-    using NUnit.Framework;
-
-    using Org.Sdmxsource.Sdmx.Util.Xml;
-
     /// <summary>
     ///     Test unit for <see cref="StaxUtil" />
     /// </summary>

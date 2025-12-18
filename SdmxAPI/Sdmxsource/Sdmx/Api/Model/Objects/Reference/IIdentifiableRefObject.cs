@@ -21,15 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference
 {
-    #region Using directives
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
-    #endregion
-
     /// <summary>
     ///     Used to reference an SDMX identifiable artifact
     /// </summary>

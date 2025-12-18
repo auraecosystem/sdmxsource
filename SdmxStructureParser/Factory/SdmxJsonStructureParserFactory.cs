@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="SdmxJsonStructureParserFactory.cs" company="EUROSTAT">
 //   Date Created : 2014-03-25
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,26 +21,26 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.IO;
+using System.Security;
+using System.Xml;
+
+using log4net;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Factory;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects;
+using Org.Sdmxsource.Sdmx.Util.Sdmx;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
+using Org.Sdmxsource.Sdmx.Api.Builder;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
 {
-    using System;
-    using System.IO;
-    using System.Security;
-    using System.Xml;
-
-    using log4net;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Linq;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Factory;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects;
-    using Org.Sdmxsource.Sdmx.Util.Sdmx;
-    using SdmxObjects.Model;
-    using Api.Builder;
-
     /// <summary>
     /// SdmxJsonStructureParserFactory class
     /// </summary>
@@ -89,15 +89,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
             T sdmxBeansJsonBuilder,
             SdmxStructureJsonFormat sdmxStructureJsonFormat)
         {
-            this._sdmxSchema = SdmxSchemaEnumType.Json;
+            _sdmxSchema = SdmxSchemaEnumType.Json;
             if (sdmxBeansJsonBuilder == null)
             {
                 if(sdmxStructureJsonFormat.SdmxOutputFormat.EnumType == StructureOutputFormatEnumType.Json)
                 {
-                    this._sdmxBeansJsonBuilder = (new SdmxObjectsJsonBuilder(sdmxStructureJsonFormat)) as T;
+                    _sdmxBeansJsonBuilder = (new SdmxObjectsJsonBuilder(sdmxStructureJsonFormat)) as T;
                 } else
                 {
-                    this._sdmxBeansJsonBuilder = (new SdmxObjectsJsonV1Builder(sdmxStructureJsonFormat)) as T;
+                    _sdmxBeansJsonBuilder = (new SdmxObjectsJsonV1Builder(sdmxStructureJsonFormat)) as T;
                 }
                 
             }
@@ -129,9 +129,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
 
             SdmxSchema schemaVersion =
                 SdmxSchema.GetFromEnum(
-                    this._sdmxSchema == SdmxSchemaEnumType.Null
+                    _sdmxSchema == SdmxSchemaEnumType.Null
                         ? SdmxMessageUtil.GetSchemaVersion(dataLocation)
-                        : this._sdmxSchema);
+                        : _sdmxSchema);
 
             _log.Debug("Schema Version : " + schemaVersion.EnumType);
 
@@ -147,7 +147,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                     using (StreamReader sr = new StreamReader(dataLocation.InputStream))
                     using (JsonTextReader reader = new JsonTextReader(sr))
                     {
-                        return this.ParseSdmxJsonStructureMessage((JObject)JToken.ReadFrom(reader));
+                        return ParseSdmxJsonStructureMessage((JObject)JToken.ReadFrom(reader));
                     }
                 }
                 catch (JsonException e)
@@ -170,7 +170,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         /// <returns>The <see cref="ISdmxObjects"/></returns>
         private ISdmxObjects ParseSdmxJsonStructureMessage(JObject message)
         {
-            return this._sdmxBeansJsonBuilder.Build(message);
+            return _sdmxBeansJsonBuilder.Build(message);
         }
     }
 }

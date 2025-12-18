@@ -21,23 +21,23 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.IO;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Manager.Output;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Format;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common;
+using Org.Sdmxsource.Sdmx.Structureparser.Manager;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+
 namespace SkeletonApplication
 {
-    using System.IO;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Output;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Format;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common;
-    using Org.Sdmxsource.Sdmx.Structureparser.Manager;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-
     /// <summary>
     ///     The use case 1.
     /// </summary>

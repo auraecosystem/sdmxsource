@@ -21,12 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
-
     /// <summary>
     ///     ItemMutableSuperObject class
     /// </summary>
@@ -50,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
                 throw new ArgumentNullException("item");
             }
 
-            this.ItemScheme = itemScheme;
+            ItemScheme = itemScheme;
         }
 
         /// <summary>

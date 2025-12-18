@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="RepresentationType.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Xml.Linq;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
+
+using Xml.Schema.Linq;
+
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
 {
-    using System.Xml.Linq;
-
-    using Common;
-
-    using Message;
-
-    using Xml.Schema.Linq;
-
     /// <summary>
     ///     <para>
     ///         RepresentationType is an abstract type that defines a representation. Because the type of item schemes that are
@@ -55,7 +55,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// </summary>
         public CodelistReferenceType CodelistEnumeration
         {
-            get { return this.GetTypedEnumeration<CodelistReferenceType>(); }
+            get { return GetTypedEnumeration<CodelistReferenceType>(); }
         }
 
         /// <summary>
@@ -63,7 +63,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// </summary>
         public ConceptSchemeReferenceType ConceptSchemeEnumeration
         {
-            get { return this.GetTypedEnumeration<ConceptSchemeReferenceType>(); }
+            get { return GetTypedEnumeration<ConceptSchemeReferenceType>(); }
         }
 
         /// <summary>
@@ -75,7 +75,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         public virtual TextFormatType AddNewTextFormatType()
         {
             var basicComponentTextFormatType = new BasicComponentTextFormatType();
-            this.TextFormat = basicComponentTextFormatType;
+            TextFormat = basicComponentTextFormatType;
             return basicComponentTextFormatType;
         }
 
@@ -101,7 +101,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// </returns>
         public T GetTypedEnumeration<T>() where T : ItemSchemeReferenceBaseType
         {
-            XElement x = this.GetElement(_referenceName);
+            XElement x = GetElement(_referenceName);
             return XTypedServices.ToXTypedElement<T>(x, LinqToXsdTypeManager.Instance);
         }
 
@@ -127,7 +127,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// </param>
         public void SetTypedEnumeration<T>(T value) where T : ItemSchemeReferenceBaseType
         {
-            this.SetElement(_referenceName, value);
+            SetElement(_referenceName, value);
         }
     }
 }

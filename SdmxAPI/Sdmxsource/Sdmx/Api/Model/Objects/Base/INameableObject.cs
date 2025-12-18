@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
 {
-    #region Using directives
-
-    using System.Collections.Generic;
-
-    #endregion
-
     /// <summary>
     ///     Nameable Objects carry a mandatory name and an optional description, Nameable Objects are also Identifiable
     /// </summary>

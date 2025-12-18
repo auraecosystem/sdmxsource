@@ -22,11 +22,11 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using Org.Sdmxsource.Sdmx.Api.Model.Query;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 {
-    using System;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
-
     /// <summary>
     /// The basic implementation of <see cref="IDataQueryIterator"/>.
     /// </summary>
@@ -46,7 +46,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <param name="restQuery">The rest query to get the info from.</param>
         public DataQueryIteratorCore(Action buildDataQuery, IRestDataQueryV2 restQuery)
         {
-            this._buildDataQuery = buildDataQuery;
+            _buildDataQuery = buildDataQuery;
             _structureReferenceIterator = restQuery.StartFlowRefIterator();
         }
 
@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             if (_structureReferenceIterator.MoveNext())
             {
-                this._buildDataQuery();
+                _buildDataQuery();
                 return true;
             }
             return false;

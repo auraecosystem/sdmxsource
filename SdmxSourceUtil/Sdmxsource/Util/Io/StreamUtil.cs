@@ -21,12 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.IO;
+
 namespace Org.Sdmxsource.Util.Io
 {
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-
     /// <summary>
     ///     The stream util.
     /// </summary>
@@ -70,7 +70,7 @@ namespace Org.Sdmxsource.Util.Io
                 throw new ArgumentNullException("stream");
             }
 
-            TextReader reader = new StreamReader(stream);
+            var reader = new StreamReader(stream);
             string line;
             var firstXRows = new List<string>();
             while (firstXRows.Count < numLines && (line = reader.ReadLine()) != null)

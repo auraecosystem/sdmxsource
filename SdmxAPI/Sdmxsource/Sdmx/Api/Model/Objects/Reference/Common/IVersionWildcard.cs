@@ -22,10 +22,10 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Constants;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common
 {
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-
     /// <summary>
     /// Represents a wildcard used in a version request.
     /// </summary>

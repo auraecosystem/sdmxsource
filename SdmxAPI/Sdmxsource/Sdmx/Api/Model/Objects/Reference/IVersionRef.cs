@@ -22,10 +22,10 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference
 {
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
     /// <summary> 
     /// References one or more versions 
     /// </summary> 

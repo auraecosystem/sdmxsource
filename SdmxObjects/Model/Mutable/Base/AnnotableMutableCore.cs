@@ -21,17 +21,17 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Util.Attributes;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Util.Attributes;
-
     /// <summary>
     ///     The annotable mutable core.
     /// </summary>
@@ -41,7 +41,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <summary>
         ///     The annotations.
         /// </summary>
-        private IList<IAnnotationMutableObject> _annotations;
+        private List<IAnnotationMutableObject> _annotations;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="AnnotableMutableCore" /> class.
@@ -52,7 +52,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         protected AnnotableMutableCore(SdmxStructureType structureType)
             : base(structureType)
         {
-            this._annotations = new List<IAnnotationMutableObject>();
+            _annotations = new List<IAnnotationMutableObject>();
         }
 
         /// <summary>
@@ -70,12 +70,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                 throw new ArgumentNullException("objTarget");
             }
 
-            this._annotations = new List<IAnnotationMutableObject>();
+            _annotations = new List<IAnnotationMutableObject>();
             if (objTarget.Annotations != null)
             {
                 foreach (IAnnotation annotation in objTarget.Annotations)
                 {
-                    this._annotations.Add(new AnnotationMutableCore(annotation));
+                    _annotations.Add(new AnnotationMutableCore(annotation));
                 }
             }
         }
@@ -87,7 +87,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._annotations;
+                return _annotations;
             }
         }
 
@@ -101,10 +101,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             if (annotation == null)
             {
-                this._annotations = new List<IAnnotationMutableObject>();
+                _annotations = new List<IAnnotationMutableObject>();
             }
 
-            this._annotations.Add(annotation);
+            _annotations.Add(annotation);
         }
 
         /// <summary>
@@ -118,12 +118,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// </returns>
         public virtual IAnnotationMutableObject AddAnnotation(string title, string type, string url)
         {
-            IAnnotationMutableObject mutable = new AnnotationMutableCore();
+            var mutable = new AnnotationMutableCore();
             mutable.Title = title;
             mutable.Type = type;
 
             mutable.Uri = !string.IsNullOrEmpty(url) ? new Uri(url) : null;
-            this.AddAnnotation(mutable);
+            AddAnnotation(mutable);
             return mutable;
         }
 
@@ -148,7 +148,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                 reader.MoveNextElement();
                 while (reader.CurrentElement.Equals("Annotation"))
                 {
-                    this.AddAnnotation(new AnnotationMutableCore(reader));
+                    AddAnnotation(new AnnotationMutableCore(reader));
                 }
             }
 
@@ -162,8 +162,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <returns></returns>
         public ISet<IAnnotationMutableObject> GetAnnotationsByType(string type)
         {
-            ISet<IAnnotationMutableObject> returnSet = new HashSet<IAnnotationMutableObject>();
-            foreach (IAnnotationMutableObject currentAnnotation in this._annotations)
+            var returnSet = new HashSet<IAnnotationMutableObject>();
+            foreach (IAnnotationMutableObject currentAnnotation in _annotations)
             {
                 if (currentAnnotation.Type != null && currentAnnotation.Type.Equals(type))
                 {

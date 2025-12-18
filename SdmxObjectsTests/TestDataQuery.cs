@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="TestDataQuery.cs" company="EUROSTAT">
 //   Date Created : 2014-07-21
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,21 +21,21 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+
+using NUnit.Framework;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+
 namespace SdmxObjectsTests
 {
-    using System.Collections.Generic;
-
-    using NUnit.Framework;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-
     [TestFixture]
     public class TestDataQuery
     {

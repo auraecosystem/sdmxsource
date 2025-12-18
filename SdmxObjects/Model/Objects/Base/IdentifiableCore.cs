@@ -21,27 +21,26 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Util.Objects;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util.Attributes;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Globalization;
-    using System.Linq;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Util.Objects;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Attributes;
-    using Org.Sdmxsource.Util.Extensions;
-
     /// <summary>
     ///     The identifiable core.
     /// </summary>
@@ -79,11 +78,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         protected internal IdentifiableCore([ValidatedNotNull]IIdentifiableObject agencyScheme)
             : base(agencyScheme)
         {
-            this._id = agencyScheme.Id;
-            this._uri = agencyScheme.Uri;
-            this.StructureType = agencyScheme.StructureType;
-            this._links = agencyScheme.Links.ToList();
-            this.ValidateIdentifiableAttributes();
+            _id = agencyScheme.Id;
+            _uri = agencyScheme.Uri;
+            StructureType = agencyScheme.StructureType;
+            _links = agencyScheme.Links.ToList();
+            ValidateIdentifiableAttributes();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -107,14 +106,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ArgumentNullException("itemMutableObject");
             }
 
-            this._id = itemMutableObject.Id;
-            this.SetUri(itemMutableObject.Uri);
+            _id = itemMutableObject.Id;
+            SetUri(itemMutableObject.Uri);
             if (ObjectUtil.ValidCollection(itemMutableObject.Links))
             {
                 _links.AddRange(itemMutableObject.Links.Where(x => x != null && !ignoreRel.Contains(x.Rel)));
             }
 
-            this.ValidateIdentifiableAttributes();
+            ValidateIdentifiableAttributes();
         }
 
         /// <summary>
@@ -132,8 +131,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         protected IdentifiableCore(string id0, SdmxStructureType structureType, ISdmxStructure parent)
             : base(structureType, parent)
         {
-            this._id = id0;
-            this.ValidateIdentifiableAttributes();
+            _id = id0;
+            ValidateIdentifiableAttributes();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -172,9 +171,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ArgumentNullException("createdFrom");
             }
 
-            this._id = createdFrom.id;
-            this.Uri = createdFrom.uri;
-            this.ValidateIdentifiableAttributes();
+            _id = createdFrom.id;
+            Uri = createdFrom.uri;
+            ValidateIdentifiableAttributes();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -207,9 +206,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             ISdmxStructure parent)
             : base(annotationsType, structureType, parent)
         {
-            this._id = id0;
-            this.Uri = uri1;
-            this.ValidateIdentifiableAttributes();
+            _id = id0;
+            Uri = uri1;
+            ValidateIdentifiableAttributes();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -242,9 +241,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             ISdmxStructure parent)
             : base(annotationsType, structureType, parent)
         {
-            this._id = id0;
-            this.Uri = uri1;
-            this.ValidateIdentifiableAttributes();
+            _id = id0;
+            Uri = uri1;
+            ValidateIdentifiableAttributes();
         }
 
         /// <summary>
@@ -255,7 +254,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             get
             {
                 IList<ITextTypeWrapper> returnList = new List<ITextTypeWrapper>();
-                foreach (IAnnotation annotation in this.Annotations)
+                foreach (IAnnotation annotation in Annotations)
                 {
                     annotation.Text.AddAll(returnList);
                 }
@@ -289,7 +288,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._id;
+                return _id;
             }
         }
 
@@ -300,12 +299,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._uri;
+                return _uri;
             }
 
             private set
             {
-                this._uri = value;
+                _uri = value;
             }
         }
 
@@ -316,12 +315,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._urn ?? (this._urn = this.GenerateUrn());
+                return _urn ?? (_urn = GenerateUrn());
             }
         }
 
         /// <inheritdoc/>
-        public IList<ILinkObject> Links => this._links;
+        public IList<ILinkObject> Links => _links;
 
         /// <summary>
         ///     Gets or sets the original id.
@@ -330,12 +329,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._id;
+                return _id;
             }
 
             set
             {
-                this._id = value;
+                _id = value;
             }
         }
 
@@ -353,7 +352,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             var that = obj as IIdentifiableObject;
             if (that != null)
             {
-                return that.Urn.Equals(this.Urn);
+                return that.Urn.Equals(Urn);
             }
 
             return false;
@@ -370,9 +369,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </returns>
         public string GetFullIdPath(bool includeDifferentTypes)
         {
-            if (!this.StructureType.IsMaintainable)
+            if (!StructureType.IsMaintainable)
             {
-                IList<string> parentIds = this.GetParentIds(includeDifferentTypes);
+                IList<string> parentIds = GetParentIds(includeDifferentTypes);
                 string returnId = string.Empty;
                 string concat = string.Empty;
                 foreach (string currentId in parentIds)
@@ -395,7 +394,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </returns>
         public override int GetHashCode()
         {
-            return this.Urn.GetHashCode();
+            return Urn.GetHashCode();
         }
 
         /// <summary>
@@ -413,7 +412,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </exception>
         public void SetUri(Uri value)
         {
-            this._uri = value;
+            _uri = value;
         }
 
         /// <summary>
@@ -433,13 +432,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             if (value == null)
             {
-                this._uri = null;
+                _uri = null;
                 return;
             }
 
             try
             {
-                this._uri = new Uri(value);
+                _uri = new Uri(value);
             }
             catch (Exception th)
             {
@@ -460,7 +459,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </returns>
         public override string ToString()
         {
-            return this.GenerateString();
+            return GenerateString();
         }
 
         /// <summary>
@@ -480,7 +479,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return false;
             }
 
-            if (!ObjectUtil.Equivalent(this._id, identifiableObject.Id))
+            if (!ObjectUtil.Equivalent(_id, identifiableObject.Id))
             {
                 return false;
             }
@@ -488,7 +487,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             if (includeFinalProperties)
             {
                 // If we don't want to test the final properties, then the URI can be ignored, as this can change
-                if (!ObjectUtil.Equivalent(this._uri, identifiableObject.Uri))
+                if (!ObjectUtil.Equivalent(_uri, identifiableObject.Uri))
                 {
                     return false;
                 }
@@ -500,12 +499,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             //    return false;
             //}
 
-            if (!ObjectUtil.Equivalent(this.Urn, identifiableObject.Urn))
+            if (!ObjectUtil.Equivalent(Urn, identifiableObject.Urn))
             {
                 return false;
             }
 
-            return this.DeepEqualsInternalAnnotable(identifiableObject, includeFinalProperties);
+            return DeepEqualsInternalAnnotable(identifiableObject, includeFinalProperties);
         }
 
         /// <summary>
@@ -520,14 +519,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </returns>
         protected internal virtual IList<string> GetParentIds(bool includeDifferentTypes)
         {
-            IList<string> parentIds = new List<string>();
-            if (!this.StructureType.IsMaintainable)
+            var parentIds = new List<string>();
+            if (!StructureType.IsMaintainable)
             {
-                parentIds.Add(this.Id);
-                IIdentifiableObject currentParent = this.IdentifiableParent;
+                parentIds.Add(Id);
+                IIdentifiableObject currentParent = IdentifiableParent;
                 while (currentParent != null)
                 {
-                    if (!includeDifferentTypes && this.StructureType != currentParent.StructureType)
+                    if (!includeDifferentTypes && StructureType != currentParent.StructureType)
                     {
                         break;
                     }
@@ -544,7 +543,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 }
             }
 
-            return parentIds.Reverse().ToList();
+            parentIds.Reverse();
+
+            return parentIds;
         }
 
         /// <summary>
@@ -558,13 +559,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </exception>
         protected internal virtual void ValidateId(bool startWithIntAllowed)
         {
-            if (string.IsNullOrWhiteSpace(this.Id))
+            if (string.IsNullOrWhiteSpace(Id))
             {
-                throw new SdmxSemmanticException(ExceptionCode.StructureIdentifiableMissingId, this.StructureType);
+                throw new SdmxSemmanticException(ExceptionCode.StructureIdentifiableMissingId, StructureType);
             }
 
             // $$$ No catch above
-            this._id = ValidationUtil.CleanAndValidateId(this.Id, startWithIntAllowed);
+            _id = ValidationUtil.CleanAndValidateId(Id, startWithIntAllowed);
         }
 
         /// <summary>
@@ -574,12 +575,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         protected internal virtual void ValidateIdentifiableAttributes()
         {
             // FIXME Virtual method from ctor
-            if (this.Parent == null && !this.StructureType.IsMaintainable)
+            if (Parent == null && !StructureType.IsMaintainable)
             {
                 throw new SdmxSemmanticException(ExceptionCode.ObjectNull, "parent");
             }
 
-            this.ValidateId(true);
+            ValidateId(true);
         }
 
         /// <summary>
@@ -590,13 +591,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </returns>
         protected string GenerateString()
         {
-            Uri urn = this._urn ?? (this._urn = this.GenerateUrn());
+            Uri urn = _urn ?? (_urn = GenerateUrn());
             if (urn != null)
             {
                 return urn.OriginalString;
             }
 
-            return string.Format(CultureInfo.InvariantCulture, "\nId:{0}", this.Id);
+            return string.Format(CultureInfo.InvariantCulture, "\nId:{0}", Id);
         }
 
         /// <summary>
@@ -605,16 +606,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <returns>The <see cref="Uri"/>.</returns>
         protected Uri SafeGenerateUrn()
         {
-            IList<string> parentIds = this.GetParentIds(true);
-            IMaintainableObject maintainableParent = this.MaintainableParent;
+            IList<string> parentIds = GetParentIds(true);
+            IMaintainableObject maintainableParent = MaintainableParent;
             string[] ids = parentIds.ToArray();
 
-            if (!this.StructureType.IsMaintainable && !ObjectUtil.ValidArray(ids))
+            if (!StructureType.IsMaintainable && !ObjectUtil.ValidArray(ids))
             {
                 ids = new[] { "ERROR" };
             }
 
-            return this.StructureType.GenerateUrn(
+            return StructureType.GenerateUrn(
                 maintainableParent.AgencyId ?? "ERROR", 
                 maintainableParent.Id ?? "ERROR", 
                 maintainableParent.Version, 
@@ -629,11 +630,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </returns>
         private Uri GenerateUrn()
         {
-            IList<string> parentIds = this.GetParentIds(true);
-            IMaintainableObject maintainableParent = this.MaintainableParent;
+            IList<string> parentIds = GetParentIds(true);
+            IMaintainableObject maintainableParent = MaintainableParent;
             string[] ids = parentIds.ToArray();
 
-            return this.StructureType.GenerateUrn(
+            return StructureType.GenerateUrn(
                 maintainableParent.AgencyId, 
                 maintainableParent.Id, 
                 maintainableParent.Version, 

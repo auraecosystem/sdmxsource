@@ -21,23 +21,23 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
 {
-    using System;
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-
     /// <summary>
     ///     The measure list mutable core.
     /// </summary>
     [Serializable]
     public class MeasureMutableCore : ComponentMutableCore, IMeasureMutableObject
     {
-        private readonly IList<IStructureReference> _conceptRoles = new List<IStructureReference>();
+        private readonly List<IStructureReference> _conceptRoles = new List<IStructureReference>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MeasureListMutableCore" /> class.
@@ -60,12 +60,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
             {
                 foreach(var conceptRole in objTarget.ConceptRoles)
                 {
-                    this._conceptRoles.Add(conceptRole.CreateMutableInstance());
+                    _conceptRoles.Add(conceptRole.CreateMutableInstance());
                 }
             }
         }
 
         /// <inheritdoc/>
-        public IList<IStructureReference> ConceptRoles => this._conceptRoles;
+        public IList<IStructureReference> ConceptRoles => _conceptRoles;
     }
 }

@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="RestStructureQueryFactory.cs" company="EUROSTAT">
 //   Date Created : 2013-05-17
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,18 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Factory;
+using Org.Sdmxsource.Sdmx.Api.Model.Format;
+using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder;
+using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model;
+
 namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
 {
-    #region Using Directives
-
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Factory;
-    using Org.Sdmxsource.Sdmx.Api.Model.Format;
-    using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder;
-    using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model;
-
-    #endregion
-
     /// <summary>
     ///     If the required format is RestQueryFormat, then will returns a builder that can build REST
     /// </summary>
@@ -56,7 +54,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
         {
             if (format is RestQueryFormat)
             {
-                return (IStructureQueryBuilder<T>)this._structureQueryBuilderRest;
+                return (IStructureQueryBuilder<T>)_structureQueryBuilderRest;
             }
 
             return null;

@@ -1,18 +1,10 @@
 //Copyright (c) Microsoft Corporation.  All rights reserved.
 
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Xml;
 using System.Xml.Schema;
 using System.Xml.Linq;
-using System.IO;
-using System.Linq;
-using System.Threading;
 using System.Diagnostics;
-using System.Reflection;
-using Xml.Schema.Linq;
-using System.Text;
 using System.CodeDom;
 
 namespace Xml.Schema.Linq.CodeGen {
@@ -25,7 +17,7 @@ namespace Xml.Schema.Linq.CodeGen {
             //Based on the occurence, add *,+, or ? semantics
             Debug.Assert(origFsm != null);
             FSM fsm = null;
-            switch (this.OccursInSchema) {
+            switch (OccursInSchema) {
                 case Occurs.OneOrMore:
                     fsm = MakePlusFSM(origFsm, stateNames); break;
                 case Occurs.ZeroOrMore:
@@ -40,7 +32,7 @@ namespace Xml.Schema.Linq.CodeGen {
             return fsm;
         }
         
-        private FSM MakePlusFSM(FSM origFsm, StateNameSource stateNames) {
+        private static FSM MakePlusFSM(FSM origFsm, StateNameSource stateNames) {
             //Clone transitions in the initial state into each final state
             int origStart = origFsm.Start;
             foreach(int s in origFsm.Accept) {
@@ -74,7 +66,7 @@ namespace Xml.Schema.Linq.CodeGen {
                     int nextState = transition.Value;
                     bool hasNextStates =
                         currentState != nextState &&
-                        this.HasNextStates(nextState, fsm);
+                        HasNextStates(nextState, fsm);
                     if (fsm.isAccept(nextState))
                     {
                         if (hasNextStates)
@@ -82,7 +74,7 @@ namespace Xml.Schema.Linq.CodeGen {
                             // see http://linqtoxsd.codeplex.com/WorkItem/View.aspx?WorkItemId=4083
                             if (!visited.Contains(nextState))
                             {
-                                this.SimulatePlusQMark(fsm, startState, nextState);
+                                SimulatePlusQMark(fsm, startState, nextState);
                             }
                         }
                         else
@@ -92,7 +84,7 @@ namespace Xml.Schema.Linq.CodeGen {
                     }
                     if (hasNextStates)
                     {
-                        this.TransformToStar(startState, nextState, fsm, visited);
+                        TransformToStar(startState, nextState, fsm, visited);
                     }
                 }
                 foreach (var id in toReroute)
@@ -111,20 +103,20 @@ namespace Xml.Schema.Linq.CodeGen {
             fsm.Trans.TryGetValue(currState, out currTrans);
             if (currTrans == null || currTrans.Count == 0) return;
 
-            this.TransformToStar(
+            TransformToStar(
                 currTrans.nameTransitions, start, currState, fsm, visited);
-            this.TransformToStar(
+            TransformToStar(
                 currTrans.wildCardTransitions, start, currState, fsm, visited);
         }
 
-        private void SimulatePlusQMark(FSM fsm, int start, int currState) {
+        private static void SimulatePlusQMark(FSM fsm, int start, int currState) {
             //Simulate * using Plus and QMark
             if (currState != start) {
                 FSM.CloneTransitions(fsm, start, fsm, currState);                
             }
         }
         
-        private bool HasNextStates(int state, FSM fsm) {
+        private static bool HasNextStates(int state, FSM fsm) {
             Transitions currTrans = null;
             fsm.Trans.TryGetValue(state, out currTrans);
             if (currTrans == null || currTrans.Count == 0) return false;
@@ -132,7 +124,7 @@ namespace Xml.Schema.Linq.CodeGen {
 
         }
 
-        private FSM MakeQMarkFSM(FSM origFsm, StateNameSource stateNames) {
+        private static FSM MakeQMarkFSM(FSM origFsm, StateNameSource stateNames) {
              //Change the start state to the final states
             origFsm.Accept.Add(origFsm.Start);
             return origFsm;
@@ -142,7 +134,7 @@ namespace Xml.Schema.Linq.CodeGen {
     internal partial class GroupingInfo {
         internal override FSM MakeFSM(StateNameSource stateNames) {
             FSM fsm = null;
-            switch(this.contentModelType) {
+            switch(contentModelType) {
                 case ContentModelType.Sequence: 
                     fsm = MakeSequenceFSM(stateNames); break;
                 case ContentModelType.Choice: 
@@ -219,7 +211,7 @@ namespace Xml.Schema.Linq.CodeGen {
             int end = stateNames.Next();
             Transitions trans = new Transitions();
 
-            if (this.IsSubstitutionHead) {
+            if (IsSubstitutionHead) {
                 foreach(XmlSchemaElement element in SubstitutionMembers) {
                     trans.Add(XName.Get(element.QualifiedName.Name, element.QualifiedName.Namespace), end);
                 }
@@ -238,7 +230,7 @@ namespace Xml.Schema.Linq.CodeGen {
             Dictionary<int, Transitions> transitions = new Dictionary<int,Transitions>();
             int start = stateNames.Next();
             int end = stateNames.Next();
-            transitions.Add(start, new Transitions(new SingleTransition(new WildCard(this.Namespaces, this.TargetNamespace), end)));
+            transitions.Add(start, new Transitions(new SingleTransition(new WildCard(Namespaces, TargetNamespace), end)));
             FSM fsm = new FSM(start, new Set<int>(end), transitions);
             
             return ImplementFSMCardinality(fsm, stateNames);

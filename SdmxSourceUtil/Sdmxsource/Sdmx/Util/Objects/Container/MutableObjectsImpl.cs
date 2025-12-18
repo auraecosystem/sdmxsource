@@ -21,30 +21,28 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ConceptScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping.V3;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Process;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Valuelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+
 namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
 {
-    #region Using directives
-
-    using System;
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping.V3;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Process;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Valuelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-
-    #endregion
-
     /// <summary>
     ///     The mutable objects impl.
     /// </summary>
@@ -191,7 +189,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <summary>
         /// Collection of value lists
         /// </summary>
-        private readonly ISet<IValueListMutableObject> _valueLists;
+        private readonly HashSet<IValueListMutableObject> _valueLists;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MutableObjectsImpl" /> class.
@@ -608,7 +606,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._valueLists;
+                return _valueLists;
             }
         }
 
@@ -1003,7 +1001,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             var valueList = identifiableMutableObject as IValueListMutableObject;
             if (valueList != null)
             {
-                this.AddValueList(valueList);
+                AddValueList(valueList);
             }
         }
 
@@ -1224,7 +1222,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (valueList != null)
             {
-                this._valueLists.Add(valueList);
+                _valueLists.Add(valueList);
             }
         }
         /// <summary>
@@ -1575,7 +1573,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <param name="valueList"></param>
         public void RemoveValueList(IValueListMutableObject valueList)
         {
-            this._valueLists.Remove(valueList);
+            _valueLists.Remove(valueList);
         }
         /// <summary>
         ///  The remove metadata provision agreement

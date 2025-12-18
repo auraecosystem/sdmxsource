@@ -22,7 +22,6 @@
 // </copyright>
 
 using System;
-using System.Linq;
 
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {

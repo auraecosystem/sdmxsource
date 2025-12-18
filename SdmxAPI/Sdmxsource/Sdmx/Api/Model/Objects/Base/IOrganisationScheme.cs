@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IOrganisationScheme.cs" company="EUROSTAT">
 //   Date Created : 2016-03-10
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,10 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
 {
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-
     /// <summary>
     ///     The organisation scheme interface.
     /// </summary>

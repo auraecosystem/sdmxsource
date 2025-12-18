@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="SdmxXmlStructureFormat.cs" company="EUROSTAT">
 //   Date Created : 2016-07-11
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -27,15 +27,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Globalization;
+using System.Xml;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Format;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
 {
-    using System;
-    using System.Globalization;
-    using System.Xml;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Format;
-
     /// <summary>
     /// The SDMX XML structure format.
     /// </summary>
@@ -78,8 +78,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
                 throw new ArgumentException("This format should be used only for XML output");
             }
 
-            this._sdmxOutputFormat = sdmxOutputFormat;
-            this._xmlWriter = xmlWriter;
+            _sdmxOutputFormat = sdmxOutputFormat;
+            _xmlWriter = xmlWriter;
         }
 
         /// <summary>
@@ -91,7 +91,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         {
             get
             {
-                return this.ToString();
+                return ToString();
             }
         }
 
@@ -105,7 +105,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         {
             get
             {
-                return this._sdmxOutputFormat;
+                return _sdmxOutputFormat;
             }
         }
 
@@ -119,7 +119,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         {
             get
             {
-                return this._xmlWriter;
+                return _xmlWriter;
             }
         }
 
@@ -131,7 +131,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         /// </returns>
         public override string ToString()
         {
-            return string.Format(CultureInfo.InvariantCulture, "SdmxXmlStructureFormat-{0}", this._sdmxOutputFormat.EnumType);
+            return string.Format(CultureInfo.InvariantCulture, "SdmxXmlStructureFormat-{0}", _sdmxOutputFormat.EnumType);
         }
     }
 }

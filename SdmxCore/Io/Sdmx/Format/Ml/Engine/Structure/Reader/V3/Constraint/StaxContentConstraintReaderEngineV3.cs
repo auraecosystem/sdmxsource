@@ -22,28 +22,28 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using Io.Sdmx.Api.Singleton;
+using Io.Sdmx.Api.Xml;
+using Io.Sdmx.Format.Ml.Api.Engine;
+using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
+using Io.Sdmx.Format.Ml.Util;
+using Io.Sdmx.Utils.Core.Application;
+using Io.Sdmx.Utils.Core.Object;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
 {
-    using System;
-    using System.Collections.Generic;
-    using Io.Sdmx.Api.Singleton;
-    using Io.Sdmx.Api.Xml;
-    using Io.Sdmx.Format.Ml.Api.Engine;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
-    using Io.Sdmx.Format.Ml.Util;
-    using Io.Sdmx.Utils.Core.Application;
-    using Io.Sdmx.Utils.Core.Object;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Util.Extensions;
-
     public class StaxContentConstraintReaderEngineV3 : StaxAbstractConstraintReaderEngineV3, IStaxMaintainableReaderEngine<IContentConstraintObject>, IFusionSingleton
     {
         private static StaxContentConstraintReaderEngineV3 _instance;
@@ -75,7 +75,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
 
         public ISet<IContentConstraintObject> ProcessSDMX(IStaxReader reader)
         {
-            ISet<IContentConstraintObject> returnSet = new HashSet<IContentConstraintObject>();
+            var returnSet = new HashSet<IContentConstraintObject>();
             string containerElement = reader.ElementName;
             while (reader.MoveNextNode())
             {
@@ -106,7 +106,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
 
         private IContentConstraintObject ProcessConstraint(IStaxReader reader)
         {
-            IContentConstraintMutableObject constraint = new ContentConstraintMutableCore();
+            ContentConstraintMutableCore constraint = new ContentConstraintMutableCore();
 
             string constraintType = reader.GetAttributeValue(null, "role");
             if (constraintType != null)
@@ -148,9 +148,9 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
             return constraint.ImmutableInstance; 
         }
 
-        private IReleaseCalendarMutableObject ProcessReleaseCalendar(IStaxReader reader)
+        private static ReleaseCalendarMutableCore ProcessReleaseCalendar(IStaxReader reader)
         {
-            IReleaseCalendarMutableObject returnBean = new ReleaseCalendarMutableCore();
+            var returnBean = new ReleaseCalendarMutableCore();
 
             while (reader.MoveNextNode())
             {
@@ -182,7 +182,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
             return returnBean;
         }
 
-        private void ProcessCubeRegion(IStaxReader reader,
+        private static void ProcessCubeRegion(IStaxReader reader,
                                   ICubeRegionMutableObject includedCubeRegion,
                                   ICubeRegionMutableObject excludedCubeRegion)
         {
@@ -260,9 +260,9 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
             }
         }
 
-        private IKeyValuesMutable ProcessCubeRegionKeyValues(IStaxReader reader)
+        private static KeyValuesMutableImpl ProcessCubeRegionKeyValues(IStaxReader reader)
         {
-            IKeyValuesMutable returnBean = new KeyValuesMutableImpl();
+            var returnBean = new KeyValuesMutableImpl();
             returnBean.Id = StaxStructureUtil.GetAttribute(reader.GetAttributes(), "id", true);
             returnBean.IsRemovePrefix = StaxStructureUtil.GetAttributeAsBoolean(reader.GetAttributes(), "removePrefix", false, false);
             string exitElement = reader.ElementName;
@@ -315,9 +315,9 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
             return returnBean;
         }
        
-        private ITimeRangeMutableObject ProcessTimeRange(IStaxReader reader)
+        private static TimeRangeMutableCore ProcessTimeRange(IStaxReader reader)
         {
-            ITimeRangeMutableObject returnBean = new TimeRangeMutableCore();
+            var returnBean = new TimeRangeMutableCore();
 
             string exitElement = reader.ElementName;
             while (reader.MoveNextNode())

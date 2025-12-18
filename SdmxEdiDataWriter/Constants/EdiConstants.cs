@@ -21,10 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Text;
+
 namespace Org.Sdmxsource.Sdmx.EdiParser.Constants
 {
-    using System.Text;
-
     /// <summary>
     ///     Various GESMES/SDMX-EDI Constants. Please consult the SDMX-EDI guide for more details
     /// </summary>

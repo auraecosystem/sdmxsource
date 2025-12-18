@@ -21,19 +21,19 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Diff;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Util.Extensions;
+
+using OrganisationType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.OrganisationType;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
-    using System;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Util.Extensions;
-
-    using OrganisationType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.OrganisationType;
-
     /// <summary>
     ///     The data consumer core.
     /// </summary>
@@ -123,9 +123,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject != null && sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject != null && sdmxObject.StructureType == StructureType)
             {
-                return this.DeepEqualsNameable((IDataConsumer)sdmxObject, includeFinalProperties);
+                return DeepEqualsNameable((IDataConsumer)sdmxObject, includeFinalProperties);
             }
 
             return false;
@@ -143,9 +143,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties,IDiffReport diffReport)
         {
-            if (sdmxObject != null && sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject != null && sdmxObject.StructureType == StructureType)
             {
-                return this.DeepEqualsNameable((IDataConsumer)sdmxObject, includeFinalProperties);
+                return DeepEqualsNameable((IDataConsumer)sdmxObject, includeFinalProperties);
             }
 
             return false;

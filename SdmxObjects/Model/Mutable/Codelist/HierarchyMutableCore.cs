@@ -21,19 +21,19 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference;
-
     /// <summary>
     ///     The hierarchy mutable core.
     /// </summary>
@@ -43,7 +43,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         /// <summary>
         ///     The _code refs.
         /// </summary>
-        private readonly IList<ICodeRefMutableObject> _codeRefs;
+        private readonly List<ICodeRefMutableObject> _codeRefs;
 
         /// <summary>
         ///     The _has formal levels.
@@ -61,7 +61,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         public HierarchyMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Hierarchy))
         {
-            this._codeRefs = new List<ICodeRefMutableObject>();
+            _codeRefs = new List<ICodeRefMutableObject>();
         }
 
         /// <summary>
@@ -73,21 +73,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         public HierarchyMutableCore(IHierarchy objTarget)
             : base(objTarget)
         {
-            this._codeRefs = new List<ICodeRefMutableObject>();
+            _codeRefs = new List<ICodeRefMutableObject>();
             if (objTarget.HierarchicalCodeObjects != null)
             {
                 foreach (IHierarchicalCode hierarchicalCode in objTarget.HierarchicalCodeObjects)
                 {
-                    this.AddHierarchicalCode(new CodeRefMutableCore(hierarchicalCode));
+                    AddHierarchicalCode(new CodeRefMutableCore(hierarchicalCode));
                 }
             }
 
             if (objTarget.Level != null)
             {
-                this._level = new LevelMutableCore(objTarget.Level);
+                _level = new LevelMutableCore(objTarget.Level);
             }
 
-            this._hasFormalLevels = objTarget.HasFormalLevels();
+            _hasFormalLevels = objTarget.HasFormalLevels();
         }
 
         /// <summary>
@@ -97,12 +97,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         {
             get
             {
-                return this._level;
+                return _level;
             }
 
             set
             {
-                this._level = value;
+                _level = value;
             }
         }
 
@@ -113,12 +113,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         {
             get
             {
-                return this._hasFormalLevels;
+                return _hasFormalLevels;
             }
 
             set
             {
-                this._hasFormalLevels = value;
+                _hasFormalLevels = value;
             }
         }
 
@@ -129,7 +129,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         {
             get
             {
-                return this._codeRefs;
+                return _codeRefs;
             }
         }
 
@@ -141,7 +141,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         /// </param>
         public void AddHierarchicalCode(ICodeRefMutableObject codeRef)
         {
-            this._codeRefs.Add(codeRef);
+            _codeRefs.Add(codeRef);
         }
     }
 }

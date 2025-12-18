@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="QueryStructureRequestInfo.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,10 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+
 namespace Estat.Sri.SdmxStructureMutableParser.Model
 {
-    using System.Collections.Generic;
-
     /// <summary>
     ///     A class that hold the SDMX v2.0 <c>QueryStructureRequest</c> information
     /// </summary>
@@ -40,7 +40,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Model
         /// </summary>
         public QueryStructureRequestInfo()
         {
-            this.ReturnDetails = true;
+            ReturnDetails = true;
         }
 
         /// <summary>
@@ -50,7 +50,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Model
         {
             get
             {
-                return this._references;
+                return _references;
             }
         }
 

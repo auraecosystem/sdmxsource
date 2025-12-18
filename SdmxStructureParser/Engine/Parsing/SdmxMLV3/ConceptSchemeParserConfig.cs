@@ -22,17 +22,17 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using System.Xml;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ConceptScheme;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme;
+using Org.Sdmxsource.Util.Extensions;
+using static Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3.CommonParsingEngine;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme;
-    using Org.Sdmxsource.Util.Extensions;
-    using static Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3.CommonParsingEngine;
-
     internal class ConceptSchemeParserConfig : IItemSchemeParserConfig<IConceptSchemeMutableObject, IConceptMutableObject>
     {
         private readonly XmlParsingConsumer<IConceptMutableObject> _consumer;
@@ -75,8 +75,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
         {
             Dictionary<string, XmlParsingConsumer<IConceptMutableObject>> consumerMap = new Dictionary<string, XmlParsingConsumer<IConceptMutableObject>>();
             consumerMap.Put("Parent", (b, r) => b.ParentConcept = ParseValue(r));
-            consumerMap.Put("CoreRepresentation", (b, r) => b.CoreRepresentation = this._representationParser(r, r.LocalName));
-            consumerMap.Put("ISOConceptReference", this._consumer);
+            consumerMap.Put("CoreRepresentation", (b, r) => b.CoreRepresentation = _representationParser(r, r.LocalName));
+            consumerMap.Put("ISOConceptReference", _consumer);
             return consumerMap;
         }
     }

@@ -21,26 +21,26 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Diff;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util.Extensions;
+
+using Agency = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.Agency;
+using OrganisationSchemeType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.OrganisationSchemeType;
+using OrganisationType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.OrganisationType;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
-    using System;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Extensions;
-
-    using Agency = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.Agency;
-    using OrganisationSchemeType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.OrganisationSchemeType;
-    using OrganisationType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.OrganisationType;
-
     /// <summary>
     ///     The agency scheme object core.
     /// </summary>
@@ -62,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 foreach (IAgencyMutableObject item in itemMutableObject.Items)
                 {
-                    this.AddInternalItem(new AgencyCore(item, this));
+                    AddInternalItem(new AgencyCore(item, this));
                 }
             }
         }
@@ -90,7 +90,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 foreach (Agency currentAgency in type.Organisation)
                 {
-                    this.AddInternalItem(new AgencyCore(currentAgency.Content, this));
+                    AddInternalItem(new AgencyCore(currentAgency.Content, this));
                 }
             }
         }
@@ -132,18 +132,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     {
                         foreach (OrganisationType agencyType in agenciesType.Agency)
                         {
-                            this.AddInternalItem(new AgencyCore(agencyType, this));
+                            AddInternalItem(new AgencyCore(agencyType, this));
                         }
                     }
                 }
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception ex)
             {
-                throw new SdmxException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
         }
 
@@ -171,7 +171,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this.AgencyId.Equals(AgencyScheme.DefaultScheme);
+                return AgencyId.Equals(AgencyScheme.DefaultScheme);
             }
         }
 
@@ -219,7 +219,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             mutable.Id = AgencyScheme.FixedId;
             mutable.Version = AgencyScheme.FixedVersion;
             mutable.AddName("en", "SDMX Agency Scheme");
-            IAgencyMutableObject agencyMutableCore = new AgencyMutableCore();
+            var agencyMutableCore = new AgencyMutableCore();
             agencyMutableCore.AddName("en", Api.Constants.InterfaceConstant.Agency.DefaultAgency);
             agencyMutableCore.Id = Api.Constants.InterfaceConstant.Agency.DefaultAgency;
             mutable.AddItem(agencyMutableCore);
@@ -237,9 +237,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties,IDiffReport diff)
         {
-            if (sdmxObject != null && sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject != null && sdmxObject.StructureType == StructureType)
             {
-                return this.DeepEqualsInternal((IAgencyScheme)sdmxObject, includeFinalProperties,"Agency",diff);
+                return DeepEqualsInternal((IAgencyScheme)sdmxObject, includeFinalProperties,"Agency",diff);
             }
 
             return false;

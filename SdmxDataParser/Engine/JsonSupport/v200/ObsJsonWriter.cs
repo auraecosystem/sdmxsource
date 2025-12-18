@@ -32,7 +32,6 @@ using System;
 using System.Collections.Generic;
 using log4net;
 using Org.Sdmxsource.Json;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Util.Extensions;
 
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport.v200;
@@ -63,14 +62,14 @@ internal class ObsJsonWriter : IJsonWriter
     
     public void Start()
     {
-        if (this._status != ObsWriterStatus.NotStarted)
+        if (_status != ObsWriterStatus.NotStarted)
         {
             return;
         }
 
         _log.Debug("{observations}");
         _status = ObsWriterStatus.Started;
-        this._jsonGenerator.WriteObjectFieldStart("observations");
+        _jsonGenerator.WriteObjectFieldStart("observations");
     }
 
     public void Close()
@@ -82,12 +81,12 @@ internal class ObsJsonWriter : IJsonWriter
                 return;
             case ObsWriterStatus.Started:
                 _status = ObsWriterStatus.Finished;
-                this._jsonGenerator.WriteEndObject();
+                _jsonGenerator.WriteEndObject();
                 _log.Debug("{/observations}");
                 break;
             case ObsWriterStatus.OpenObservation:
                 CloseSubSection();
-                this._jsonGenerator.WriteEndObject();
+                _jsonGenerator.WriteEndObject();
                 _status = ObsWriterStatus.Finished;
                 _log.Debug("{/observations}");
                 break;
@@ -108,7 +107,7 @@ internal class ObsJsonWriter : IJsonWriter
         _annotations.Clear();
         _attributes.Clear();
         _currentKey = null;
-        this._jsonGenerator.WriteEndArray();
+        _jsonGenerator.WriteEndArray();
         _status = ObsWriterStatus.Started;
         
     }

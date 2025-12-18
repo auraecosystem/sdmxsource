@@ -10,16 +10,16 @@
  * Copyright © 2022, Bank for International Settlements
  ******************************************************************************/
 
+using System.Collections.Generic;
+using global::Io.Sdmx.Api.Singleton;
+using global::Io.Sdmx.Utils.Core.Application;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+
 namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
 {
-    using System.Collections.Generic;
-    using global::Io.Sdmx.Api.Singleton;
-    using global::Io.Sdmx.Utils.Core.Application;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-
     public class SdmxJsonDataProviderSchemeReaderEngineV2 :
         SdmxJsonOrganisationSchemeReaderEngineV2<IDataProviderScheme, IDataProviderMutableObject, IDataProviderSchemeMutableObject, IDataProvider>,
         IFusionSingleton

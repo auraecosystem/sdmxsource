@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="TargetSuperObject.cs" company="EUROSTAT">
 //   Date Created : 2016-02-15
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Metadata;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
 {
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Metadata;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
-
     /// <summary>
     ///     TargetSuperObject class
     /// </summary>
@@ -44,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// <summary>
         ///     The reference values
         /// </summary>
-        private readonly IList<IReferenceValueSuperObject> _referenceValues = new List<IReferenceValueSuperObject>();
+        private readonly List<IReferenceValueSuperObject> _referenceValues = new List<IReferenceValueSuperObject>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="TargetSuperObject" /> class.
@@ -54,10 +54,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         public TargetSuperObject(ITarget builtFrom, IIdentifiableRetrievalManager retrievalManager)
             : base(builtFrom)
         {
-            this._builtFrom = builtFrom;
+            _builtFrom = builtFrom;
             foreach (IReferenceValue rvbean in builtFrom.ReferenceValues)
             {
-                this._referenceValues.Add(new ReferenceValueSuperObject(rvbean, retrievalManager));
+                _referenceValues.Add(new ReferenceValueSuperObject(rvbean, retrievalManager));
             }
         }
 
@@ -71,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return this._builtFrom;
+                return _builtFrom;
             }
         }
 
@@ -87,9 +87,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
             {
                 ISet<IMaintainableObject> returnSet = base.CompositeObjects;
 
-                if (this._referenceValues != null)
+                if (_referenceValues != null)
                 {
-                    foreach (IReferenceValueSuperObject referenceValue in this._referenceValues)
+                    foreach (IReferenceValueSuperObject referenceValue in _referenceValues)
                     {
                         foreach (IMaintainableObject co in referenceValue.CompositeObjects)
                         {
@@ -109,7 +109,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return this._builtFrom.Id;
+                return _builtFrom.Id;
             }
         }
 
@@ -120,7 +120,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return new List<IReferenceValueSuperObject>(this._referenceValues);
+                return new List<IReferenceValueSuperObject>(_referenceValues);
             }
         }
     }

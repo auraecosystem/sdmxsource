@@ -21,24 +21,23 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using log4net;
+
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme;
+using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
+using UtilSuperObjects = Org.Sdmxsource.Sdmx.Util.Objects.Container.SuperObjects;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 {
-    using System;
-    using System.Linq;
-    using log4net;
-
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-
     /// <summary>
     ///     ComponentSuperObjectBuilder class
     /// </summary>
@@ -76,8 +75,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
             ConceptSuperObjectBuilder conceptSuperObjectBuilder, 
             CodelistSuperBeanBuilder codelistSuperBeanBuilder)
         {
-            this._conceptSuperObjectBuilder = conceptSuperObjectBuilder;
-            this._codelistSuperBeanBuilder = codelistSuperBeanBuilder;
+            _conceptSuperObjectBuilder = conceptSuperObjectBuilder;
+            _codelistSuperBeanBuilder = codelistSuperBeanBuilder;
         }
 
         /// <summary>
@@ -103,7 +102,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         {
             if (existingBeans == null)
             {
-                existingBeans = new SuperObjects();
+                existingBeans = new UtilSuperObjects();
             }
 
             var superBeanRetrievalManager = new InMemorySdmxSuperObjectRetrievalManager(existingBeans);
@@ -125,7 +124,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
                     }
 
                     _log.DebugFormat("no existing super bean found build new : {0}", codelistBean.Urn);
-                    codelistSuperBean = this._codelistSuperBeanBuilder.Build(codelistBean);
+                    codelistSuperBean = _codelistSuperBeanBuilder.Build(codelistBean);
 
                     existingBeans.AddCodelist(codelistSuperBean);
                 }
@@ -163,7 +162,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 
             if (existingBeans == null)
             {
-                existingBeans = new SuperObjects();
+                existingBeans = new UtilSuperObjects();
             }
 
             var superBeanRetrievalManager = new InMemorySdmxSuperObjectRetrievalManager(existingBeans);
@@ -189,7 +188,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
                 if (conceptSchemeBean != null)
                 {
                     // if it is not null build the concept scheme super object
-                    superBean = this._conceptSchemeSuperObjectBuilder.Build(conceptSchemeBean, retrievalManager, existingBeans);
+                    superBean = _conceptSchemeSuperObjectBuilder.Build(conceptSchemeBean, retrievalManager, existingBeans);
 
                     // and add it to the cache
                     existingBeans.AddConceptScheme(superBean);

@@ -21,15 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-
     /// <summary>
     ///     The cross sectional measure mutable core.
     /// </summary>
@@ -55,8 +55,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         public CrossSectionalMeasureMutableCore(ICrossSectionalMeasure objTarget)
             : base(objTarget)
         {
-            this._measureDimension = objTarget.MeasureDimension;
-            this._code = objTarget.Code;
+            _measureDimension = objTarget.MeasureDimension;
+            _code = objTarget.Code;
         }
 
         /// <summary>
@@ -74,12 +74,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                return this._code;
+                return _code;
             }
 
             set
             {
-                this._code = value;
+                _code = value;
             }
         }
 
@@ -90,12 +90,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                return this._measureDimension;
+                return _measureDimension;
             }
 
             set
             {
-                this._measureDimension = value;
+                _measureDimension = value;
             }
         }
     }

@@ -21,16 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Xml;
+
+using NUnit.Framework;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Util.Io;
+
 namespace SdmxSourceUtilTests
 {
-    using System.IO;
-    using System.Xml;
-
-    using NUnit.Framework;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Util.Io;
-
     /// <summary> Test unit class for <see cref="XmlDocReadableDataLocation"/> </summary>
     [TestFixture]
     public class TestSdmxXmlStream

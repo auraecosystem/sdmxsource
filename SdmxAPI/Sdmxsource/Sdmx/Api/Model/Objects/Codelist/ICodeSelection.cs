@@ -22,10 +22,10 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist
 {
-    using System.Collections.Generic;
-
     /// <summary>
     /// Selection of codes from the referenced (extended) codelist to be included or excluded in the extending codelist.
     /// </summary>

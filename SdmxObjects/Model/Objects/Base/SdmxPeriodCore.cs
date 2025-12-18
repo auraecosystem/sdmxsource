@@ -1,14 +1,14 @@
+using System;
+using System.Collections.Generic;
+using System.Text;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+using Org.Sdmxsource.Sdmx.Util.Date;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Text;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-    using Org.Sdmxsource.Sdmx.Util.Date;
-    using Org.Sdmxsource.Util;
-
     public class SdmxPeriodCore : ISdmxPeriod
     {
         private static readonly long serialVersionUID = 1L;
@@ -52,16 +52,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="tf"></param>
         public SdmxPeriodCore(DateTime startPeriod, DateTime endPeriod, TimeFormat tf)
         {
-            if (startPeriod != null)
-            {
-                // NOTE SDMXSOURCE-SDMXCORE CHANGE: passed startOfPeriod = true
-                _startPeriod = new SdmxDateCore(startPeriod, tf);
-            }
-            if (endPeriod != null)
-            {
-                // NOTE SDMXSOURCE-SDMXCORE CHANGE: passed startOfPeriod = false
-                _endPeriod = new SdmxDateCore(endPeriod, tf);
-            }
+            // NOTE SDMXSOURCE-SDMXCORE CHANGE: passed startOfPeriod = true
+            _startPeriod = new SdmxDateCore(startPeriod, tf);
+            // NOTE SDMXSOURCE-SDMXCORE CHANGE: passed startOfPeriod = false
+            _endPeriod = new SdmxDateCore(endPeriod, tf);
             Validate();
         }
 
@@ -104,7 +98,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
         public PeriodOverlap GetOverlap(ISdmxPeriod that)
         {
-            if (this.Equals(that))
+            if (Equals(that))
             {
                 return PeriodOverlap.ExactMatch;
             }
@@ -117,7 +111,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return PeriodOverlap.Subset;
             }
             //This condition can be hit when the two periods have the same start and end but are in different frequencies
-            if (this.IsStartEqual(that) && this.IsEndEqual(that))
+            if (IsStartEqual(that) && IsEndEqual(that))
             {
                 return PeriodOverlap.ExactMatch;
             }
@@ -139,7 +133,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
         public ISet<ISdmxPeriod> Split(ISdmxPeriod that)
         {
-            ISet<ISdmxPeriod> periods = new HashSet<ISdmxPeriod>();
+            var periods = new HashSet<ISdmxPeriod>();
             if (that == null)
             {
                 periods.Add(this);
@@ -147,13 +141,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
             //Work out the least granular time format
             TimeFormat tf = null;
-            if (this.HasStartPeriod())
+            if (HasStartPeriod())
             {
-                tf = this.GetStartPeriod().TimeFormatOfDate;
+                tf = GetStartPeriod().TimeFormatOfDate;
             }
-            if (this.HasEndPeriod())
+            if (HasEndPeriod())
             {
-                TimeFormat thatTf = this.GetEndPeriod().TimeFormatOfDate;
+                TimeFormat thatTf = GetEndPeriod().TimeFormatOfDate;
                 if (tf == null)
                 {
                     tf = thatTf;
@@ -205,7 +199,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     //Example 2010 - 2015 overlaps with 2011-2016
                     //Split 2010-2010, 2011-2015, 2016-2016
                     //Determine which period comes first and which second
-                    ISdmxPeriod earlierPeriod = this.IsBeforePeriod(that) ? this : that;
+                    ISdmxPeriod earlierPeriod = IsBeforePeriod(that) ? this : that;
                     ISdmxPeriod laterPeriod = this == earlierPeriod ? that : this;
                    
                     start1 = earlierPeriod.HasStartPeriod() ? earlierPeriod.GetStartPeriod().Date : nullDate;
@@ -238,7 +232,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     if (IsStartEqual(that) || IsEndEqual(that))
                     {
                         start1 = outerPeriod.HasStartPeriod() ? outerPeriod.GetStartPeriod().Date : nullDate;
-                        if (this.IsStartEqual(that))
+                        if (IsStartEqual(that))
                         {
                             end1 = innerPeriod.GetEndPeriod().Date;
                         }
@@ -275,22 +269,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
         public bool IsStartEqual(ISdmxPeriod period)
         {
-            if (this.GetStartPeriod() == null && period.GetStartPeriod() == null)
+            if (GetStartPeriod() == null && period.GetStartPeriod() == null)
             {
                 return true;
             }
-            if (this.GetStartPeriod() == null || period.GetStartPeriod() == null)
+            if (GetStartPeriod() == null || period.GetStartPeriod() == null)
             {
                 return false;
             }
-            return this.GetStartPeriod().IsEarlier(period.GetStartPeriod());           
+            return GetStartPeriod().IsEarlier(period.GetStartPeriod());           
         }
 
 
         public  bool IsBeforePeriod(ISdmxPeriod period)
         {
             //This has no start period so it is before the other period if that does have one
-            if (!this.HasStartPeriod())
+            if (!HasStartPeriod())
             {
                 return period.HasStartPeriod() == true;
             }
@@ -300,28 +294,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return false;
             }
             //Both have a start period
-            return this.GetStartPeriod().IsEarlier(period.GetStartPeriod());
+            return GetStartPeriod().IsEarlier(period.GetStartPeriod());
         }
 
 
         public bool IsEndEqual(ISdmxPeriod period)
         {
-            if (this.GetEndPeriod() == null && period.GetEndPeriod() == null)
+            if (GetEndPeriod() == null && period.GetEndPeriod() == null)
             {
                 return true;
             }
-            if (this.GetEndPeriod() == null || period.GetEndPeriod() == null)
+            if (GetEndPeriod() == null || period.GetEndPeriod() == null)
             {
                 return false;
             }
-            return this.GetEndPeriod().Date.TimeOfDay == period.GetEndPeriod().Date.TimeOfDay;
+            return GetEndPeriod().Date.TimeOfDay == period.GetEndPeriod().Date.TimeOfDay;
         }
 
 
         public bool IsAfterPeriod(ISdmxPeriod period)
         {
             //This has no start period so it is before the other period if that does have one
-            if (!this.HasEndPeriod())
+            if (!HasEndPeriod())
             {
                 return period.HasEndPeriod() == true;
             }
@@ -331,7 +325,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return false;
             }
             //Both have a start period
-            return this.GetEndPeriod().IsLater(period.GetEndPeriod());
+            return GetEndPeriod().IsLater(period.GetEndPeriod());
         }
 
 
@@ -357,12 +351,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 return false;
             }
-            bool isOutsidePeriod = period.HasStartPeriod() ? IsBeforeStartPeriod(period.GetStartPeriod().Date) : this.HasStartPeriod();
+            bool isOutsidePeriod = period.HasStartPeriod() ? IsBeforeStartPeriod(period.GetStartPeriod().Date) : HasStartPeriod();
             if (isOutsidePeriod)
             {
                 return false;
             }
-            isOutsidePeriod = period.HasEndPeriod() ? IsAfterEndPeriod(period.GetEndPeriod().Date) : this.HasEndPeriod();
+            isOutsidePeriod = period.HasEndPeriod() ? IsAfterEndPeriod(period.GetEndPeriod().Date) : HasEndPeriod();
             return !isOutsidePeriod;
         }
 
@@ -385,7 +379,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 return true;
             }
-            if ((dateTo != null && IsBeforeStartPeriod(dateTo)) || (dateFrom != null && IsAfterEndPeriod(dateFrom)))
+            if (IsBeforeStartPeriod(dateTo) || (IsAfterEndPeriod(dateFrom)))
             {
                 return false;
             }
@@ -399,15 +393,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 return false;
             }
-            if (date != null)
+            if (!HasStartPeriod())
             {
-                if (!HasStartPeriod())
-                {
-                    return false;
-                }
-                return date < GetStartPeriod().Date;
+                return false;
             }
-            return _startPeriod != null;
+            return date < GetStartPeriod().Date;
         }
 
 
@@ -417,15 +407,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 return false;
             }
-            if (date != null)
+            if (!HasEndPeriod())
             {
-                if (!HasEndPeriod())
-                {
-                    return false;
-                }
-                return date > GetEndPeriod().Date;
+                return false;
             }
-            return false;
+            return date > GetEndPeriod().Date;
         }
 
 
@@ -503,14 +489,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
         public bool Equals(object obj)
         {
-            if (obj is ISdmxPeriod)
+            if (obj is ISdmxPeriod that)
             {
-                ISdmxPeriod that = (ISdmxPeriod)obj;
-                if (!ObjectUtil.Equivalent(that.GetStartPeriod(), this.GetStartPeriod()))
+                if (!ObjectUtil.Equivalent(that.GetStartPeriod(), GetStartPeriod()))
                 {
                     return false;
                 }
-                if (!ObjectUtil.Equivalent(that.GetEndPeriod(), this.GetEndPeriod()))
+                if (!ObjectUtil.Equivalent(that.GetEndPeriod(), GetEndPeriod()))
                 {
                     return false;
                 }

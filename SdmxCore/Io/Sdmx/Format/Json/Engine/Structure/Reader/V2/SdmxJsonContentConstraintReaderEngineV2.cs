@@ -21,24 +21,24 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using global::Io.Sdmx.Api.Singleton;
+using global::Io.Sdmx.Utils.Core.Application;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Util.Objects;
+using Org.Sdmxsource.Util;
+
 namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Globalization;
-    using global::Io.Sdmx.Api.Singleton;
-    using global::Io.Sdmx.Utils.Core.Application;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Util.Objects;
-    using Org.Sdmxsource.Util;
-
     public class SdmxJsonContentConstraintReaderEngineV2 :
         SdmxJsonAbstractConstraintReaderEngineV2, IFusionSingleton
     {
@@ -71,7 +71,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
 
         protected override IMaintainableObject Build(JsonReader jReader, ISdmxObjectRetrievalManager objectRetrievalManager)
         {
-            IContentConstraintMutableObject ret = new ContentConstraintMutableCore();
+            var ret = new ContentConstraintMutableCore();
             while (jReader.MoveNext())
             {
                 if (jReader.IsEndObject())
@@ -105,8 +105,8 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
                         }
                         break;
                     case "releaseCalendar":
-                        IDictionary<string, string> relCalObj = jReader.ReadStringMap();
-                        IReleaseCalendarMutableObject relCalMut = new ReleaseCalendarMutableCore();
+                        Dictionary<string, string> relCalObj = jReader.ReadStringMap();
+                        var relCalMut = new ReleaseCalendarMutableCore();
                         string offset = relCalObj["offset"];
                         string periodicity = relCalObj["periodicity"];
                         string tolerance = relCalObj["tolerance"];
@@ -132,16 +132,16 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             return ret.ImmutableInstance;
         }
 
-        private IList<IKeyValuesMutable> ReadKeyValues(JsonReader jReader)
+        private static List<IKeyValuesMutable> ReadKeyValues(JsonReader jReader)
         {
-            IList<IKeyValuesMutable> ret = new List<IKeyValuesMutable>();
+            var ret = new List<IKeyValuesMutable>();
             while (jReader.MoveNext())
             {
                 if (jReader.IsEndArray())
                 {
                     break;
                 }
-                IKeyValuesMutable kv = new KeyValuesMutableImpl();
+                var kv = new KeyValuesMutableImpl();
                 while (jReader.MoveNext())
                 {
                     if (jReader.IsEndObject())
@@ -172,7 +172,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             return ret;
         }
 
-        private void ReadValues(IKeyValuesMutable kv, JsonReader jReader)
+        private static void ReadValues(IKeyValuesMutable kv, JsonReader jReader)
         {
             while (jReader.MoveNext())
             {
@@ -187,7 +187,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             }
         }
 
-        private void ReadValue(IKeyValuesMutable kv, JsonReader jReader)
+        private static void ReadValue(IKeyValuesMutable kv, JsonReader jReader)
         {
             string constrainedValue = null;
             bool excludeRoot = false;
@@ -242,7 +242,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             }
         }
 
-        private IList<DescribedCube> ReadCubeReg(JsonReader jReader)
+        private static IList<DescribedCube> ReadCubeReg(JsonReader jReader)
         {
             IList<DescribedCube> ret = new List<DescribedCube>();
             while (jReader.MoveNext())
@@ -284,9 +284,9 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
         }
 
         //NOTE SDMXSOURCE_SDMXCORE CHANGE added this method to properly handle time period values
-        private void ReadTimeRange(IKeyValuesMutable kv, JsonReader jReader)
+        private static void ReadTimeRange(KeyValuesMutableImpl kv, JsonReader jReader)
         {
-            ITimeRangeMutableObject timeRangeBean = new TimeRangeMutableCore();
+            var timeRangeBean = new TimeRangeMutableCore();
             while (jReader.MoveNext())
             {
                 if (jReader.IsEndObject())
@@ -314,7 +314,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             kv.TimeRange = timeRangeBean;
         }
 
-        private void ReadDateValue(ITimeRangeMutableObject timeRangeBean, JsonReader jReader, bool isStart)
+        private static void ReadDateValue(TimeRangeMutableCore timeRangeBean, JsonReader jReader, bool isStart)
         {
             string date = null;
             bool? isInclusive = null;
@@ -371,7 +371,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
 
             public DescribedCube(ICubeRegionMutableObject cube)
             {
-                this._cube = cube;
+                _cube = cube;
             }
 
             public bool IsIncluded { get; set; }

@@ -21,15 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
 {
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-
     /// <summary>
     ///     The CrossReferenceRetrievalMutableManager is used to retrieve mutable structures that cross reference or are cross
     ///     referenced by the

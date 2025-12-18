@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.IO;
+using System.Text;
+
+using Estat.Sri.SdmxEdiDataWriter.Model;
+
 namespace Estat.Sri.SdmxEdiDataWriter.Engine
 {
-    using System.IO;
-    using System.Text;
-
-    using Estat.Sri.SdmxEdiDataWriter.Model;
-
     /// <summary>
     ///     A binary writer for <see cref="GesmesAttributeGroup" />
     /// </summary>
@@ -53,17 +53,17 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         public void Write(GesmesAttributeGroup gesmesAttributeGroup)
         {
             int length = gesmesAttributeGroup.DimensionValues.Length;
-            this.Write(length);
+            Write(length);
             for (int i = 0; i < length; i++)
             {
-                this.Write(gesmesAttributeGroup.DimensionValues[i]);
+                Write(gesmesAttributeGroup.DimensionValues[i]);
             }
 
-            this.Write(gesmesAttributeGroup.AttributeValues.Count);
+            Write(gesmesAttributeGroup.AttributeValues.Count);
             for (int i = 0; i < gesmesAttributeGroup.AttributeValues.Count; i++)
             {
-                this.Write(gesmesAttributeGroup.AttributeValues[i].Key);
-                this.Write(gesmesAttributeGroup.AttributeValues[i].Value ?? string.Empty);
+                Write(gesmesAttributeGroup.AttributeValues[i].Key);
+                Write(gesmesAttributeGroup.AttributeValues[i].Value ?? string.Empty);
             }
         }
     }

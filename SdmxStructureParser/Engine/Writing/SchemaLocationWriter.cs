@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="SchemaLocationWriter.cs" company="EUROSTAT">
 //   Date Created : 2013-06-06
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,17 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Text;
+using System.Xml.Linq;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Text;
-    using System.Xml.Linq;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-
-    using Xml.Schema.Linq;
-
     /// <summary>
     /// The Schema location writer
     /// </summary>
@@ -50,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         public string GetSchemaLocation(SdmxSchema schemaVersion)
         {
             string location;
-            if (this._schemaLocationMap.TryGetValue(schemaVersion, out location))
+            if (_schemaLocationMap.TryGetValue(schemaVersion, out location))
             {
                 return location;
             }
@@ -84,7 +82,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 var schemaVersion = SdmxConstants.GetSchemaVersion(currentNamespaceUri);
 
                 // Base location of schema for version e.g. http://www.sss.sss/schema/
-                string schemaBaseLocation = this.GetSchemaLocation(schemaVersion);
+                string schemaBaseLocation = GetSchemaLocation(schemaVersion);
                 string schemaName = SdmxConstants.GetSchemaName(currentNamespaceUri);
                 schemaLocation.Append(concat + currentNamespaceUri + " " + concat + schemaBaseLocation + schemaName);
                 concat = "\r\n";
@@ -113,7 +111,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 throw new ArgumentNullException("location");
             }
 
-            this._schemaLocationMap[sdmxSchema] = location;
+            _schemaLocationMap[sdmxSchema] = location;
         }
     }
 }

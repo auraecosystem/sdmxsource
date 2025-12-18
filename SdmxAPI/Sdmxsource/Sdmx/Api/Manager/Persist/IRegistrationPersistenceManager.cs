@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Persist
 {
-    #region Using directives
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-
-    #endregion
-
     /// <summary>
     ///     Manages the persistence of registrations
     /// </summary>

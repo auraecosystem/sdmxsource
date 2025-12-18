@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
 {
-    #region Using directives
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
-    #endregion
-
     /// <summary>
     ///     IPrimaryMeasure defines the structure of the primary measure, which is the concept that
     ///     is the phenomenon to be measured in a data set. In a data set the instance of the measure is often called the

@@ -21,15 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Reflection;
+
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Util.Reflect
 {
-    using System;
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Reflection;
-
-    using Org.Sdmxsource.Util.Extensions;
-
     /// <summary>
     ///     The reflect util.
     /// </summary>
@@ -61,7 +61,7 @@ namespace Org.Sdmxsource.Util.Reflect
                 throw new ArgumentNullException("inputObject");
             }
 
-            ISet<T> returnSet = new HashSet<T>();
+            HashSet<T> returnSet = new HashSet<T>();
             Type referencedClass = typeof(T);
 
             var currentProperties = inputObject.GetType().GetPublicProperties();

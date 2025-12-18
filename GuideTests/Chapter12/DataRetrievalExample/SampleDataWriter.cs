@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="SampleDataWriter.cs" company="EUROSTAT">
 //   Date Created : 2015-04-08
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,11 +21,11 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+
 namespace GuideTests.Chapter12.DataRetrievalExample
 {
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-
     public class SampleDataWriter
     {
         public void writeSampleData(IDataStructureObject dsd, IDataflowObject dataflow, IDataWriterEngine dwe){

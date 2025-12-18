@@ -22,11 +22,10 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
 {
-    using System;
-    using Org.Sdmxsource.Util;
-
     /// <summary>
     /// A class that relates the Sdmx ML v3.0 boolean value to <see cref="bool"/>.
     /// </summary>

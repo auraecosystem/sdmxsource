@@ -23,33 +23,32 @@
 // -----------------------------------------------------------------------
 
 using Org.Sdmxsource.Sdmx.Util.Objects.Annotation;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Query;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Util.Extension;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util.Extensions;
 
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Text;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Util.Extension;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Extensions;
-
     /// <summary>
     ///     The data query impl.
     /// </summary>
@@ -63,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// <summary>
         ///     The _data query selection groups.
         /// </summary>
-        private readonly IList<IDataQuerySelectionGroup> _dataQuerySelectionGroups =
+        private readonly List<IDataQuerySelectionGroup> _dataQuerySelectionGroups =
             new List<IDataQuerySelectionGroup>();
 
         /// <summary>
@@ -122,28 +121,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                 throw new ArgumentNullException("retrievalManager");
             }
 
-            this._dataQuery = dataQuery;
-            this._retrievalManager = retrievalManager;
-            this._applyContentConstraints = applyContentConstraints;
+            _dataQuery = dataQuery;
+            _retrievalManager = retrievalManager;
+            _applyContentConstraints = applyContentConstraints;
            
-            this._lastUpdated = dataQuery.UpdatedAfter;
-            this._timeFilters = dataQuery.TimeFilters;
+            _lastUpdated = dataQuery.UpdatedAfter;
+            _timeFilters = dataQuery.TimeFilters;
             SetDataQueryDetail(dataQuery.QueryDetail);
 
             if (dataQuery is IRestDataQueryV2 dataQueryV2)
             {
-                this.Attributes = dataQueryV2.Attributes ?? Attributes.GetFromEnum(AttributesEnumType.Dsd);
-                this.Measures = dataQueryV2.Measures ?? Measures.GetFromEnum(MeasuresEnumType.All);
+                Attributes = dataQueryV2.Attributes ?? Attributes.GetFromEnum(AttributesEnumType.Dsd);
+                Measures = dataQueryV2.Measures ?? Measures.GetFromEnum(MeasuresEnumType.All);
             }
 
-            this.FirstNObservations = dataQuery.FirstNObservations;
-            this.LastNObservations = dataQuery.LastNObsertations;
-            this.IncludeHistory = dataQuery.IncludeHistory;
-            this.AsOfDate = dataQuery.AsOfDate;
+            FirstNObservations = dataQuery.FirstNObservations;
+            LastNObservations = dataQuery.LastNObsertations;
+            IncludeHistory = dataQuery.IncludeHistory;
+            AsOfDate = dataQuery.AsOfDate;
 
             if (ObjectUtil.ValidString(dataQuery.DimensionAtObservation))
             {
-                this.DimensionAtObservation = dataQuery.DimensionAtObservation;
+                DimensionAtObservation = dataQuery.DimensionAtObservation;
             }
 
             SetStructureReferences();
@@ -218,10 +217,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             DateTime? dateFrom, 
             DateTime? dateTo)
         {
-            this.DataStructure = dataStructure;
+            DataStructure = dataStructure;
             if (dataProviders != null)
             {
-                this._dataProviders = new HashSet<IDataProvider>(dataProviders);
+                _dataProviders = new HashSet<IDataProvider>(dataProviders);
             }
 
             if (ObjectUtil.ValidCollection(selections) || dateFrom != null || dateTo != null)
@@ -238,17 +237,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                     sdmxDateTo = new SdmxDateCore(dateTo, TimeFormatEnumType.Date);
                 }
 
-                this._dataQuerySelectionGroups.Add(
+                _dataQuerySelectionGroups.Add(
                     new DataQuerySelectionGroupImpl(selections, sdmxDateFrom, sdmxDateTo));
             }
 
-            this.Dataflow = dataflow;
-            this._lastUpdated = lastUpdated;
-            this.SetDataQueryDetail(dataQueryDetail);
-            this.DimensionAtObservation = dimensionAtObservation;
-            this.FirstNObservations = firstNObs;
-            this.LastNObservations = lastNObs;
-            this.ValidateQuery();
+            Dataflow = dataflow;
+            _lastUpdated = lastUpdated;
+            SetDataQueryDetail(dataQueryDetail);
+            DimensionAtObservation = dimensionAtObservation;
+            FirstNObservations = firstNObs;
+            LastNObservations = lastNObs;
+            ValidateQuery();
         }
 
         /// <summary>
@@ -278,26 +277,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             DateTime? dateFrom, 
             DateTime? dateTo)
         {
-            this.DataStructure = dataStructure;
-            this._lastUpdated = lastUpdated;
-            this.SetDataQueryDetail(dataQueryDetail);
+            DataStructure = dataStructure;
+            _lastUpdated = lastUpdated;
+            SetDataQueryDetail(dataQueryDetail);
 
             if (orderAsc)
             {
-                this.FirstNObservations = maxObs;
+                FirstNObservations = maxObs;
             }
             else
             {
-                this.LastNObservations = maxObs;
+                LastNObservations = maxObs;
             }
 
             if (dataProviders != null)
             {
-                this._dataProviders = new HashSet<IDataProvider>(dataProviders);
+                _dataProviders = new HashSet<IDataProvider>(dataProviders);
             }
 
-            this.Dataflow = dataflow;
-            this.DimensionAtObservation = dimensionAtObservation;
+            Dataflow = dataflow;
+            DimensionAtObservation = dimensionAtObservation;
 
             if (ObjectUtil.ValidCollection(selections) || dateFrom != null || dateTo != null)
             {
@@ -314,11 +313,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                 }
 
                 // TODO: move to fluent interface
-                this._dataQuerySelectionGroups.Add(
+                _dataQuerySelectionGroups.Add(
                     new DataQuerySelectionGroupImpl(selections, sdmxDateFrom, sdmxDateTo));
             }
 
-            this.ValidateQuery();
+            ValidateQuery();
         }
 
         /// <summary>
@@ -344,18 +343,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             string dimensionAtObservation, 
             IEnumerable<IDataQuerySelectionGroup> selectionGroup)
         {
-            this.DataStructure = dataStructure;
-            this._lastUpdated = lastUpdated;
-            this.SetDataQueryDetail(dataQueryDetail);
-            this.FirstNObservations = firstNObs;
-            this.LastNObservations = lastNObs;
+            DataStructure = dataStructure;
+            _lastUpdated = lastUpdated;
+            SetDataQueryDetail(dataQueryDetail);
+            FirstNObservations = firstNObs;
+            LastNObservations = lastNObs;
             if (dataProviders != null)
             {
-                this._dataProviders = new HashSet<IDataProvider>(dataProviders);
+                _dataProviders = new HashSet<IDataProvider>(dataProviders);
             }
 
-            this.Dataflow = dataflow;
-            this.DimensionAtObservation = dimensionAtObservation;
+            Dataflow = dataflow;
+            DimensionAtObservation = dimensionAtObservation;
 
             if (selectionGroup != null)
             {
@@ -363,12 +362,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                 {
                     if (dqsg != null)
                     {
-                        this._dataQuerySelectionGroups.Add(dqsg);
+                        _dataQuerySelectionGroups.Add(dqsg);
                     }
                 }
             }
 
-            this.ValidateQuery();
+            ValidateQuery();
         }
 
         /// <summary>
@@ -412,26 +411,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             string dimensionAtObservation, 
             ICollection<IDataQuerySelectionGroup> selectionGroup)
         {
-            this.DataStructure = dataStructure;
-            this._lastUpdated = lastUpdated;
-            this.SetDataQueryDetail(dataQueryDetail);
+            DataStructure = dataStructure;
+            _lastUpdated = lastUpdated;
+            SetDataQueryDetail(dataQueryDetail);
 
             if (orderAsc)
             {
-                this.FirstNObservations = maxObs;
+                FirstNObservations = maxObs;
             }
             else
             {
-                this.LastNObservations = maxObs;
+                LastNObservations = maxObs;
             }
 
             if (dataProviders != null)
             {
-                this._dataProviders = new HashSet<IDataProvider>(dataProviders);
+                _dataProviders = new HashSet<IDataProvider>(dataProviders);
             }
 
-            this.Dataflow = dataflow;
-            this.DimensionAtObservation = dimensionAtObservation;
+            Dataflow = dataflow;
+            DimensionAtObservation = dimensionAtObservation;
 
             if (selectionGroup != null)
             {
@@ -439,12 +438,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                 {
                     if (dqsg != null)
                     {
-                        this._dataQuerySelectionGroups.Add(dqsg);
+                        _dataQuerySelectionGroups.Add(dqsg);
                     }
                 }
             }
 
-            this.ValidateQuery();
+            ValidateQuery();
         }
 
         /// <summary>
@@ -458,11 +457,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             IDataflowObject dataflow, 
             DataQueryDetail dataQueryDetail)
         {
-            this.DataStructure = dataStructure;
-            this.SetDataQueryDetail(dataQueryDetail);
+            DataStructure = dataStructure;
+            SetDataQueryDetail(dataQueryDetail);
 
-            this.Dataflow = dataflow;
-            this.ValidateQuery();
+            Dataflow = dataflow;
+            ValidateQuery();
         }
 
         /// <summary>
@@ -472,7 +471,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         {
             get
             {
-                return new HashSet<IDataProvider>(this._dataProviders);
+                return new HashSet<IDataProvider>(_dataProviders);
             }
         }
         /// <summary>
@@ -482,7 +481,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         {
             get
             {
-                return this._lastUpdated;
+                return _lastUpdated;
             }
         }
 
@@ -493,52 +492,52 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         {
             get
             {
-                return new List<IDataQuerySelectionGroup>(this._dataQuerySelectionGroups);
+                return new List<IDataQuerySelectionGroup>(_dataQuerySelectionGroups);
             }
         }
 
         /// <summary>
         ///    Gets the time filters
         /// </summary>
-        public virtual IList<ICommonTimePeriodFilter> TimeFilters => this._timeFilters;
+        public virtual IList<ICommonTimePeriodFilter> TimeFilters => _timeFilters;
 
         /// <summary>
         /// <inheritdoc/>
         /// </summary>
-        public virtual List<IStructureReference> StructureReferences => new List<IStructureReference> { this.Dataflow.AsReference};
+        public virtual List<IStructureReference> StructureReferences => new List<IStructureReference> { Dataflow.AsReference};
 
         /// <summary>
         /// Builds the query info based on a different <see cref="IRestDataQuery.FlowRef"/>.
         /// </summary>
         public virtual void SetStructureReferences()
         {
-            if(this.Dataflow != null && this.Dataflow.AsReference.Equals(this._dataQuery.FlowRef))
+            if(Dataflow != null && Dataflow.AsReference.Equals(_dataQuery.FlowRef))
             {
                 //the objects have already been resolved
                 return;
             }
 
-            this.RetrieveDataflow(this._dataQuery, this._retrievalManager);
+            RetrieveDataflow(_dataQuery, _retrievalManager);
 
-            this.RetrieveDsd(this._retrievalManager);
+            RetrieveDsd(_retrievalManager);
 
-            this.RetrieveMsd(this._retrievalManager);
+            RetrieveMsd(_retrievalManager);
 
-            RetrieveDataProviders(this._dataQuery, this._retrievalManager);
+            RetrieveDataProviders(_dataQuery, _retrievalManager);
 
             // REST v2 selections should apply to dataflows
             // and we should not add again the same selections
-            if (this._dataQuerySelectionGroups.Count == 0)
+            if (_dataQuerySelectionGroups.Count == 0)
             {
-                this.BuildSelections(this._dataQuery);
+                BuildSelections(_dataQuery);
 
-                if (this._applyContentConstraints)
+                if (_applyContentConstraints)
                 {
-                    this.ApplyContentConstraints(this._dataQuery, this._retrievalManager);
+                    ApplyContentConstraints(_dataQuery, _retrievalManager);
 
                 }
             }
-            this.ValidateQuery();
+            ValidateQuery();
         }
 
         /// <summary>
@@ -569,7 +568,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// <returns> The <see cref="bool" /> . </returns>
         public virtual bool HasSelections()
         {
-            return this._dataQuerySelectionGroups.Count > 0;
+            return _dataQuerySelectionGroups.Count > 0;
         }
 
         /// <summary>
@@ -581,30 +580,30 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             var sb = new StringBuilder();
 
             string newLine = Environment.NewLine;
-            if (this.DataStructure != null)
+            if (DataStructure != null)
             {
-                sb.Append(newLine).Append("Data Structure : ").Append(this.DataStructure.Urn);
+                sb.Append(newLine).Append("Data Structure : ").Append(DataStructure.Urn);
             }
 
-            if (this.Dataflow != null)
+            if (Dataflow != null)
             {
-                sb.Append(newLine).Append("Dataflow : ").Append(this.Dataflow.Urn);
+                sb.Append(newLine).Append("Dataflow : ").Append(Dataflow.Urn);
             }
 
-            if (this._dataProviders != null)
+            if (_dataProviders != null)
             {
-                foreach (IDataProvider dataProvider in this._dataProviders)
+                foreach (IDataProvider dataProvider in _dataProviders)
                 {
                     sb.Append(newLine).Append("Data Provider  : ").Append(dataProvider.Urn);
                 }
             }
 
             // ADD SELECTION INFORMATION
-            if (this.HasSelections())
+            if (HasSelections())
             {
                 string concat = string.Empty;
 
-                foreach (IDataQuerySelectionGroup selectionGroup in this._dataQuerySelectionGroups)
+                foreach (IDataQuerySelectionGroup selectionGroup in _dataQuerySelectionGroups)
                 {
                     sb.Append(concat).Append("(").Append(selectionGroup).Append(")");
                     concat = "OR";
@@ -622,8 +621,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// </returns>
         protected override ISet<string> GetQueryComponentIds()
         {
-            ISet<string> returnSet = new HashSet<string>();
-            foreach (IDataQuerySelectionGroup dqsg in this.SelectionGroups)
+            var returnSet = new HashSet<string>();
+            foreach (IDataQuerySelectionGroup dqsg in SelectionGroups)
             {
                 foreach (IDataQuerySelection dqs in dqsg.Selections)
                 {
@@ -641,7 +640,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// <param name="retrievalManager">The retrieval manager.</param>
         private static void RetrieveDataProviders(IRestDataQuery dataQuery, ISdmxObjectRetrievalManager retrievalManager)
         {
-            ISet<IDataProvider> dataProviders = new HashSet<IDataProvider>();
+            var dataProviders = new HashSet<IDataProvider>();
             if (dataQuery.ProviderRef != null)
             {
                 ISet<IDataProviderScheme> dataProviderSchemes = retrievalManager.GetMaintainableObjects<IDataProviderScheme>(dataQuery.ProviderRef.MaintainableReference);
@@ -665,14 +664,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// <exception cref="SdmxSemmanticException">Not enough key values in query, expecting the number of Dimensions got dataQuery.QueryList.Count</exception>
         private void BuildSelections(IRestDataQuery dataQuery)
         {
-            this._dataQuerySelectionGroups.Clear();
+            _dataQuerySelectionGroups.Clear();
 
-            ISet<IDataQuerySelection> selections = new HashSet<IDataQuerySelection>();
+            var selections = new HashSet<IDataQuerySelection>();
             if (dataQuery.QueryList.Count > 0)
             {
                 int i = 0;
                 foreach (IDimension dimension in
-                    this.DataStructure.GetDimensions(SdmxStructureEnumType.Dimension, SdmxStructureEnumType.MeasureDimension).OrderBy(dimension => dimension.Position))
+                    DataStructure.GetDimensions(SdmxStructureEnumType.Dimension, SdmxStructureEnumType.MeasureDimension).OrderBy(dimension => dimension.Position))
                 {
                     if (dataQuery.QueryList.Count <= i)
                     {
@@ -693,7 +692,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 
             if (ObjectUtil.ValidCollection(selections) || dataQuery.StartPeriod != null || dataQuery.EndPeriod != null)
             {
-                this._dataQuerySelectionGroups.Add(new DataQuerySelectionGroupImpl(selections, dataQuery.StartPeriod, dataQuery.EndPeriod));
+                _dataQuerySelectionGroups.Add(new DataQuerySelectionGroupImpl(selections, dataQuery.StartPeriod, dataQuery.EndPeriod));
             }
         }
 
@@ -705,7 +704,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         protected virtual void HandleQueryDimensionNotFound(int dimsFound)
         {
             throw new SdmxSemmanticException(
-                "Not enough key values in query, expecting " + this.DataStructure.GetDimensions(SdmxStructureEnumType.Dimension, SdmxStructureEnumType.MeasureDimension).Count + " got "
+                "Not enough key values in query, expecting " + DataStructure.GetDimensions(SdmxStructureEnumType.Dimension, SdmxStructureEnumType.MeasureDimension).Count + " got "
                 + dimsFound);
         }
 
@@ -716,10 +715,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// <exception cref="SdmxNoResultsException">DSD could not be found for query :  + this.Dataflow.DataStructureRef</exception>
         private void RetrieveDsd(ISdmxObjectRetrievalManager retrievalManager)
         {
-            this.DataStructure = retrievalManager.GetMaintainableObject<IDataStructureObject>(this.Dataflow.DataStructureRef.MaintainableReference);
-            if (this.DataStructure == null)
+            DataStructure = retrievalManager.GetMaintainableObject<IDataStructureObject>(Dataflow.DataStructureRef.MaintainableReference);
+            if (DataStructure == null)
             {
-                throw new SdmxNoResultsException("DSD could not be found for query : " + this.Dataflow.DataStructureRef);
+                throw new SdmxNoResultsException("DSD could not be found for query : " + Dataflow.DataStructureRef);
             }
         }
 
@@ -729,12 +728,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// <param name="retrievalManager">The retrieval manager.</param>
         private void RetrieveMsd(ISdmxObjectRetrievalManager retrievalManager)
         {
-            if (this.DataStructure == null || !this.DataStructure.Annotations.Any())
+            if (DataStructure == null || !DataStructure.Annotations.Any())
             {
                 return;
             }
 
-            var msdAnnotation = this.DataStructure.Annotations.FirstOrDefault(x => AnnotationConstant.Metadata.Equals(x.Type, StringComparison.OrdinalIgnoreCase));
+            var msdAnnotation = DataStructure.Annotations.FirstOrDefault(x => AnnotationConstant.Metadata.Equals(x.Type, StringComparison.OrdinalIgnoreCase));
 
             if (msdAnnotation == null || string.IsNullOrEmpty(msdAnnotation.Title))
             {
@@ -762,7 +761,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                 IStructureReference queryReferenceBean = dataQueryV2.FlowRef.ChangeStarsToNull();
                 try
                 {
-                    this.Dataflow = retrievalManager.GetMaintainableObject<IDataflowObject>(queryReferenceBean, dataQueryV2.QueryMetadata);
+                    Dataflow = retrievalManager.GetMaintainableObject<IDataflowObject>(queryReferenceBean, dataQueryV2.QueryMetadata);
                 }
                 catch (SdmxException e)
                 {
@@ -780,10 +779,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             }
             else
             {
-                this.Dataflow = retrievalManager.GetMaintainableObject<IDataflowObject>(dataQuery.FlowRef.MaintainableReference);
+                Dataflow = retrievalManager.GetMaintainableObject<IDataflowObject>(dataQuery.FlowRef.MaintainableReference);
             }
             
-            if (this.Dataflow == null)
+            if (Dataflow == null)
             {
                 throw new SdmxNoResultsException("Data Flow could not be found for query : " + dataQuery.FlowRef);
             }
@@ -803,12 +802,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                 return;
             }
 
-            if (!_dataQuerySelectionGroups.Any())
+            if (_dataQuerySelectionGroups.Count == 0)
             {
                 _dataQuerySelectionGroups.Add(new DataQuerySelectionGroupImpl(new HashSet<IDataQuerySelection>(), null, null));
             }
 
-            var dataQuerySelectionGroup = _dataQuerySelectionGroups.First();
+            var dataQuerySelectionGroup = _dataQuerySelectionGroups[0];
 
             foreach (var allowedContentConstraint in allowedContentConstraintObjects)
             {
@@ -860,7 +859,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                             // Get the intersection of the constraint and the user filter.
                             var filtersIntersect = constraintCubeRegion.Values.Intersect(dataQuerySelection.Values).ToList();
 
-                            if (!filtersIntersect.Any())
+                            if (filtersIntersect.Count == 0)
                             {
                                 throw new SdmxException(SdmxErrorCodeEnumType.NoResultsFound.ToString(), SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.NoResultsFound));
                             }
@@ -881,7 +880,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 
                     var constraintValues = new HashSet<string>(constraintAttribute.Values);
 
-                    if (!this.DataStructure.Attributes.FirstOrDefault(a => a.Id.Equals(constraintAttribute.Id, StringComparison.InvariantCultureIgnoreCase))?.Mandatory ?? false)
+                    if (!DataStructure.Attributes.FirstOrDefault(a => a.Id.Equals(constraintAttribute.Id, StringComparison.InvariantCultureIgnoreCase))?.Mandatory ?? false)
                     {
                         //Add empty string value to let the allowed constraint include observations with optional attribute value not provided
                         constraintValues.Add("");

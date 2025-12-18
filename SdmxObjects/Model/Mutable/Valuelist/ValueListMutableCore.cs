@@ -22,18 +22,19 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Valuelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Valuelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Valuelist;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Valuelist
 {
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Valuelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Valuelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Valuelist;
     public class ValueListMutableCore : ItemSchemeMutableCore<IValueItemMutableObject, IValueItemObject, IValueListObject>,IValueListMutableObject
     {
         private static readonly long serialVersionUID = 1L;
-        private IList<IValueItemMutableObject> _valueItems;
+        private List<IValueItemMutableObject> _valueItems;
         private bool _partial;
 
         /// <summary> 
@@ -43,8 +44,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Valuelist
         /// </param> 
         public ValueListMutableCore(IValueListObject sdmxObject) : base(sdmxObject)
         {
-            this._partial = sdmxObject.IsPartial;
-            this._valueItems = new List<IValueItemMutableObject>();
+            _partial = sdmxObject.IsPartial;
+            _valueItems = new List<IValueItemMutableObject>();
             foreach (IValueItemObject valueItem in sdmxObject.Items)
             {
                 _valueItems.Add(new ValueItemMutableCore(valueItem));
@@ -69,10 +70,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Valuelist
 
         public override IValueItemMutableObject CreateItem(string id, string name)
         {
-            IValueItemMutableObject code = new ValueItemMutableCore();
+            var code = new ValueItemMutableCore();
             code.Id = id;
             code.AddName("en", name);
-            this.AddItem(code);
+            AddItem(code);
             return code;
         }
     }

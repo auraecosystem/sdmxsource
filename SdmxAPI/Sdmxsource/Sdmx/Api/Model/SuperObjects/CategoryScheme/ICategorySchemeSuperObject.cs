@@ -21,17 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.CategoryScheme
 {
-    #region Using directives
-
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
-
-    #endregion
-
     /// <summary>
     ///     A CategoryScheme is a container for categories.  Typically a category would be a statistical subject matter domain.
     /// </summary>

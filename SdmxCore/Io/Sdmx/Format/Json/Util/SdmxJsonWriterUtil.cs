@@ -22,19 +22,19 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Json;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+using Org.Sdmxsource.Sdmx.Util.Date;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using System;
+using Io.Sdmx.Utils.Json;
+using System.Collections.Generic;
+using System.Linq;
+
 namespace Io.Sdmx.Format.Json.Util
 {
-    using Org.Sdmxsource.Json;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
-    using Org.Sdmxsource.Sdmx.Util.Date;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using System;
-    using Io.Sdmx.Utils.Json;
-    using System.Collections.Generic;
-    using System.Linq;
-
     public class SdmxJsonWriterUtil
     {
         public static void WriteMeta(JsonGenerator jWriter, IMetadataContainer container, string schema)

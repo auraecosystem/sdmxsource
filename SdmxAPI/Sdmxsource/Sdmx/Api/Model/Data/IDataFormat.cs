@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IDataFormat.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,10 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Constants;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Data
 {
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-
     /// <summary>
     ///     Data format is an Interface which wrappers a strongly typed and non-extensible <see cref="DataType" /> enumeration.
     ///     The purpose of the wrapper is to

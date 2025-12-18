@@ -22,21 +22,17 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using NUnit.Framework;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.TestUtils;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+
 namespace SdmxObjectsTests
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Text;
-    using NUnit.Framework;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.TestUtils;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-
     [TestFixture]
     public class MetadataAttributeTests
     {
@@ -92,7 +88,7 @@ namespace SdmxObjectsTests
             Assert.AreEqual(attr.DimensionReferences[0], immutableAttribute.DimensionReferences[0]);
         }
 
-        private IDataStructureMutableObject CreateDataStructure(IMetadataAttributeUsageMutableObject metadataAttribute)
+        private static IDataStructureMutableObject CreateDataStructure(IMetadataAttributeUsageMutableObject metadataAttribute)
         {
             IDataStructureMutableObject dsd = SampleObjectsBuilder.BuildDataStructureMutableObject();
             dsd.MetadataStructure = new StructureReferenceImpl("EXAMPLE", "TEST_MSD", "1.0.0", SdmxStructureEnumType.Msd);

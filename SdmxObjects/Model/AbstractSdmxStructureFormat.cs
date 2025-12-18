@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="SdmxStructureFormat.cs" company="EUROSTAT">
 //   Date Created : 2013-03-20
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Format;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Format;
-
     /// <summary>
     ///     AbstractSdmxStructureFormat class
     /// </summary>
@@ -50,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
                 throw new ArgumentException("STRUCTURE_OUTPUT_FORMAT can not be null");
             }
 
-            this._structureFormat = structureFormat;
+            _structureFormat = structureFormat;
         }
 
         /// <summary>
@@ -62,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         {
             get
             {
-                return this.ToString();
+                return ToString();
             }
         }
 
@@ -76,7 +76,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         {
             get
             {
-                return this._structureFormat;
+                return _structureFormat;
             }
         }
 
@@ -88,7 +88,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         /// </returns>
         public override string ToString()
         {
-            return this._structureFormat.EnumType.ToString();
+            return _structureFormat.EnumType.ToString();
         }
     }
 }

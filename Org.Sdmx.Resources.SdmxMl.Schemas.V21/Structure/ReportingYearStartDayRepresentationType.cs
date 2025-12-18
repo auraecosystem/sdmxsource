@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ReportingYearStartDayRepresentationType.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -37,7 +37,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// </returns>
         public override TextFormatType AddNewTextFormatType()
         {
-            return this.TextFormat = new ReportingYearStartDayTextFormatType();
+            return TextFormat = new ReportingYearStartDayTextFormatType();
         }
     }
 }

@@ -27,16 +27,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Globalization;
+using System.Xml;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+
 namespace Org.Sdmxsource.Sdmx.Util.Date
 {
-    using System;
-    using System.Globalization;
-    using System.Xml;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-
     /// <summary>
     /// This class allows to convert between Gregorian Time periods and Reporting Time Periods
     /// </summary>
@@ -111,7 +111,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             }
             
             var periodIndicator = DateUtil.GetTimeFormatOfDate(reportingPeriod);
-            var periodStart = this.GetDateTimeOffset(reportingPeriod, reportingYearStartDateString, periodIndicator);
+            var periodStart = GetDateTimeOffset(reportingPeriod, reportingYearStartDateString, periodIndicator);
             if (string.IsNullOrEmpty(periodIndicator.IsoDuration))
             {
                 throw new SdmxNotImplementedException(ExceptionCode.UnsupportedTransform, periodIndicator.EnumType);
@@ -140,12 +140,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
 
             var periodIndicator = DateUtil.GetTimeFormatOfDate(reportingPeriod);
             TimeFormat sdmxv20CompatibleFormat = GetSDMXv20CompatibleFormat(periodIndicator);
-            if (!this.CheckReportingPeriod(reportingPeriod, reportingYearStartDateString))
+            if (!CheckReportingPeriod(reportingPeriod, reportingYearStartDateString))
             {
                 return new SDMXGregorianPeriod(DateUtil.FormatDate(reportingPeriod, true), sdmxv20CompatibleFormat);
             }
 
-            var periodStart = this.GetDateTimeOffset(reportingPeriod, reportingYearStartDateString, periodIndicator);
+            var periodStart = GetDateTimeOffset(reportingPeriod, reportingYearStartDateString, periodIndicator);
 
             return new SDMXGregorianPeriod(periodStart, sdmxv20CompatibleFormat);
         }
@@ -200,18 +200,18 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                     periodStart = startDate;
                     break;
                 case TimeFormatEnumType.HalfOfYear:
-                    periodValue = dateValue.MonthDifference(startDate) / this.P6M + 1;
-                    periodStart = dateValue.AddMonths((-periodValue + 1) * this.P6M);
+                    periodValue = dateValue.MonthDifference(startDate) / P6M + 1;
+                    periodStart = dateValue.AddMonths((-periodValue + 1) * P6M);
                     periodString = periodValue.ToString(CultureInfo.InvariantCulture);
                     break;
                 case TimeFormatEnumType.ThirdOfYear:
-                    periodValue = dateValue.MonthDifference(startDate) / this.P4M + 1;
-                    periodStart = dateValue.AddMonths((-periodValue + 1) * this.P4M);
+                    periodValue = dateValue.MonthDifference(startDate) / P4M + 1;
+                    periodStart = dateValue.AddMonths((-periodValue + 1) * P4M);
                     periodString = periodValue.ToString(CultureInfo.InvariantCulture);
                     break;
                 case TimeFormatEnumType.QuarterOfYear:
-                    periodValue = dateValue.MonthDifference(startDate) / this.P3M + 1;
-                    periodStart = dateValue.AddMonths((-periodValue + 1) * this.P3M);
+                    periodValue = dateValue.MonthDifference(startDate) / P3M + 1;
+                    periodStart = dateValue.AddMonths((-periodValue + 1) * P3M);
                     periodString = periodValue.ToString(CultureInfo.InvariantCulture);
                     break;
                 case TimeFormatEnumType.Month:
@@ -224,8 +224,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
 
                     startDate = SetDateToStartOfTheWeek(startDate, utcDateTime.DayOfWeek);
 
-                    periodValue = dateValue.Subtract(startDate).Days / this.P7D + 1;
-                    periodStart = dateValue.AddDays((-periodValue + 1) * this.P7D);
+                    periodValue = dateValue.Subtract(startDate).Days / P7D + 1;
+                    periodStart = dateValue.AddDays((-periodValue + 1) * P7D);
                     periodString = periodValue.ToString().PadLeft(2, '0');
                     break;
                 case TimeFormatEnumType.Date:
@@ -346,10 +346,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             var yearPeriod = PeriodicityHelper.GetYearPeriod(reportingPeriod);
 
             // TODO timezone offset support
-            var reportingYearBase = new DateTime(yearPeriod.Item1, reportingYearStartDate.Duration.Months, reportingYearStartDate.Duration.Days, this._calendar);
+            var reportingYearBase = new DateTime(yearPeriod.Item1, reportingYearStartDate.Duration.Months, reportingYearStartDate.Duration.Days, _calendar);
 
             var periodValue = yearPeriod.Item2;
-            if (periodIndicator == this._weekly.TimeFormat)
+            if (periodIndicator == _weekly.TimeFormat)
             {
                 reportingYearBase = SetDateToStartOfTheWeek(reportingYearBase, reportingYearBase.DayOfWeek);
             }
@@ -370,15 +370,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                 case TimeFormatEnumType.HalfOfYear:
                     timeZoneOffset = GetTimeZoneOffset(reportingPeriod, reportingYearStartDate, 7);
 
-                    periodStart = new DateTimeOffset(reportingYearBase.AddMonths(periodValueForStart * this.P6M), timeZoneOffset);
+                    periodStart = new DateTimeOffset(reportingYearBase.AddMonths(periodValueForStart * P6M), timeZoneOffset);
                     break;
                 case TimeFormatEnumType.ThirdOfYear:
                     timeZoneOffset = GetTimeZoneOffset(reportingPeriod, reportingYearStartDate, 7);
-                    periodStart = new DateTimeOffset(reportingYearBase.AddMonths(periodValueForStart * this.P4M), timeZoneOffset);
+                    periodStart = new DateTimeOffset(reportingYearBase.AddMonths(periodValueForStart * P4M), timeZoneOffset);
                     break;
                 case TimeFormatEnumType.QuarterOfYear:
                     timeZoneOffset = GetTimeZoneOffset(reportingPeriod, reportingYearStartDate, 7);
-                    periodStart = new DateTimeOffset(reportingYearBase.AddMonths(periodValueForStart * this.P3M), timeZoneOffset);
+                    periodStart = new DateTimeOffset(reportingYearBase.AddMonths(periodValueForStart * P3M), timeZoneOffset);
                     break;
                 case TimeFormatEnumType.ReportingMonth:
                     timeZoneOffset = GetTimeZoneOffset(reportingPeriod, reportingYearStartDate, 8);
@@ -386,7 +386,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                     break;
                 case TimeFormatEnumType.Week:
                     timeZoneOffset = GetTimeZoneOffset(reportingPeriod, reportingYearStartDate, 8);
-                    periodStart = new DateTimeOffset(reportingYearBase.AddDays(periodValueForStart * this.P7D), timeZoneOffset);
+                    periodStart = new DateTimeOffset(reportingYearBase.AddDays(periodValueForStart * P7D), timeZoneOffset);
                     break;
                 case TimeFormatEnumType.ReportingDay:
                     timeZoneOffset = GetTimeZoneOffset(reportingPeriod, reportingYearStartDate, 9);

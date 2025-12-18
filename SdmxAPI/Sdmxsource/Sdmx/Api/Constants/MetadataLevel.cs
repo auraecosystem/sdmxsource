@@ -21,14 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+using Org.Sdmxsource.Sdmx.Api.Exception;
+
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Text;
-
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-
     /// <summary>
     /// The metadata level enum type.
     /// </summary>
@@ -80,7 +80,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private MetadataLevel(MetadataLevelEnumType enumType, string headerParam)
             : base(enumType)
         {
-            this._headerParam = headerParam;
+            _headerParam = headerParam;
         }
 
         /// <summary>
@@ -94,7 +94,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <value>
         ///     The value.
         /// </value>
-        public string HeaderParam => this._headerParam;
+        public string HeaderParam => _headerParam;
 
         /// <summary>
         ///     Gets the instance of <see cref="MetadataLevel" /> mapped to <paramref name="enumType" />

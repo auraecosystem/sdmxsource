@@ -21,15 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Chapter3WritingData;
+
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Data;
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
+
 namespace GuideTests.SdmxWebService
 {
-    using System.Threading.Tasks;
-    using Chapter3WritingData;
-
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Data;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
-
     /// <summary>
 	/// Description of SampleDataRetrieval.
 	/// </summary>

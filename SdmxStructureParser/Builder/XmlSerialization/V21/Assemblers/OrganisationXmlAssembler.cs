@@ -21,17 +21,17 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Extensions;
-
     /// <summary>
     ///     TODO: Update summary.
     /// </summary>
@@ -84,12 +84,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
 
                 if (ObjectUtil.ValidCollection(currentContact.Departments))
                 {
-                    contact.Department = this.GetTextType(currentContact.Departments);
+                    contact.Department = GetTextType(currentContact.Departments);
                 }
 
                 if (ObjectUtil.ValidCollection(currentContact.Role))
                 {
-                    contact.Role = this.GetTextType(currentContact.Role);
+                    contact.Role = GetTextType(currentContact.Role);
                 }
 
                 if (ObjectUtil.ValidCollection(currentContact.Telephone))

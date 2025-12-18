@@ -21,17 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure
 {
-    #region Using directives
-
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
-
-    #endregion
-
     /// <summary>
     ///     The MetadataStructureDefinitionMutableObject interface.
     /// </summary>

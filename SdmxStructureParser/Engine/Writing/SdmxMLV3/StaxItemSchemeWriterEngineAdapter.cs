@@ -22,14 +22,13 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
+using Io.Sdmx.Format.Ml.Api.Engine;
+using Io.Sdmx.Utils.Core.Xml;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
 {
-    using System;
-    using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
-    using Io.Sdmx.Format.Ml.Api.Engine;
-    using Io.Sdmx.Utils.Core.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
     public abstract class StaxItemSchemeWriterEngineAdapter<T, S> : ItemSchemeWriter<T, S>, IStaxMaintainableWriterEngine<S>
         where T : IItemObject
         where S : IItemSchemeObject<T>

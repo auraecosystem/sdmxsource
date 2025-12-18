@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IStructureWriterManager.cs" company="EUROSTAT">
 //   Date Created : 2013-05-21
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,19 +21,17 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.IO;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Format;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Output
 {
-    #region Using directives
-
-    using System.IO;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Format;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
-    #endregion
-
     /// <summary>
     ///     The structure writing manager is responsible for writing SdmxBean objects to an output stream as SDMX / EDI
     ///     documents.

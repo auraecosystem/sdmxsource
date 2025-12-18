@@ -29,30 +29,29 @@
 // -----------------------------------------------------------------------
 
 using NSubstitute;
+using System;
+using System.IO;
+using System.Linq;
+using System.Xml.Linq;
+
+using NUnit.Framework;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.DataParser.Engine.Reader;
+using Org.Sdmxsource.Sdmx.DataParser.Manager;
+using Org.Sdmxsource.Sdmx.DataParser.Transform;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util.Extensions;
+using Org.Sdmxsource.Util.Io;
+using Org.Sdmxsource.XmlHelper;
 
 namespace SdmxDataParserTests
 {
-    using System;
-    using System.IO;
-    using System.Linq;
-    using System.Xml.Linq;
-
-    using NUnit.Framework;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.DataParser.Engine.Reader;
-    using Org.Sdmxsource.Sdmx.DataParser.Manager;
-    using Org.Sdmxsource.Sdmx.DataParser.Transform;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util.Extensions;
-    using Org.Sdmxsource.Util.Io;
-    using Org.Sdmxsource.XmlHelper;
-
     [TestFixture]
     internal class DataReaderWriterTransformTests
     {

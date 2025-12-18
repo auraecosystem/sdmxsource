@@ -10,14 +10,14 @@
  * Copyright © 2022, Bank for International Settlements
  ******************************************************************************/
 
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util;
+
 namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
 {
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util;
-
     public abstract class SdmxJsonOrganisationSchemeReaderEngineV2<T, Y, F, P> : SdmxJsonItemSchemeReaderEngineV2<T, Y, F>
         where T : IOrganisationScheme<P>
         where Y : IOrganisationMutableObject

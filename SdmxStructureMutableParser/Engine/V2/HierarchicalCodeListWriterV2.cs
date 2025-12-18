@@ -21,21 +21,21 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Xml;
+
+using Estat.Sri.SdmxParseBase.Model;
+using Estat.Sri.SdmxXmlConstants;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Reference;
+
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Xml;
-
-    using Estat.Sri.SdmxParseBase.Model;
-    using Estat.Sri.SdmxXmlConstants;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Reference;
-
     /// <summary>
     ///     The hierarchical code list writer v 2.
     /// </summary>
@@ -69,7 +69,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 throw new ArgumentNullException("structure");
             }
 
-            this.WriteHierarchicalCodeLists(structure.HierarchicalCodelists);
+            WriteHierarchicalCodeLists(structure.HierarchicalCodelists);
         }
 
         /// <summary>
@@ -83,7 +83,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         {
             var parents = new Stack<ICodeRefMutableObject>();
             var open = new Dictionary<ICodeRefMutableObject, Queue<ICodeRefMutableObject>>();
-            this.WriteCodeRef(item);
+            WriteCodeRef(item);
 
             parents.Push(item);
             open.Add(item, new Queue<ICodeRefMutableObject>(item.CodeRefs));
@@ -94,7 +94,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 while (remainingCodeRef.Count > 0)
                 {
                     ICodeRefMutableObject current = remainingCodeRef.Dequeue();
-                    this.WriteCodeRef(current);
+                    WriteCodeRef(current);
                     parents.Push(current);
                     remainingCodeRef = new Queue<ICodeRefMutableObject>(current.CodeRefs);
                     open.Add(current, remainingCodeRef);
@@ -103,8 +103,8 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 }
 
                 parent = parents.Pop();
-                this.WriteCodeRefTrailingElements(parent);
-                this.WriteEndElement();
+                WriteCodeRefTrailingElements(parent);
+                WriteEndElement();
             }
         }
 
@@ -116,22 +116,22 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </param>
         private void WriteCodelistRef(ICodelistRefMutableObject codelistRef)
         {
-            this.WriteStartElement(this.DefaultNS, ElementNameTable.CodelistRef);
-            this.TryToWriteElement(this.DefaultNS, ElementNameTable.URN, codelistRef.CodelistReference.MaintainableUrn);
-            this.TryToWriteElement(
-                this.DefaultNS, 
+            WriteStartElement(DefaultNS, ElementNameTable.CodelistRef);
+            TryToWriteElement(DefaultNS, ElementNameTable.URN, codelistRef.CodelistReference.MaintainableUrn);
+            TryToWriteElement(
+                DefaultNS, 
                 ElementNameTable.AgencyID, 
                 codelistRef.CodelistReference.MaintainableReference.AgencyId);
-            this.TryToWriteElement(
-                this.DefaultNS, 
+            TryToWriteElement(
+                DefaultNS, 
                 ElementNameTable.CodelistID, 
                 codelistRef.CodelistReference.MaintainableReference.MaintainableId);
-            this.TryToWriteElement(
-                this.DefaultNS, 
+            TryToWriteElement(
+                DefaultNS, 
                 ElementNameTable.Version, 
                 codelistRef.CodelistReference.MaintainableReference.Version);
-            this.TryToWriteElement(this.DefaultNS, ElementNameTable.Alias, codelistRef.Alias);
-            this.WriteEndElement();
+            TryToWriteElement(DefaultNS, ElementNameTable.Alias, codelistRef.Alias);
+            WriteEndElement();
         }
 
         /// <summary>
@@ -142,11 +142,11 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </param>
         private void WriteCodeRef(ICodeRefMutableObject codeRef)
         {
-            this.WriteStartElement(this.DefaultNS, ElementNameTable.CodeRef);
+            WriteStartElement(DefaultNS, ElementNameTable.CodeRef);
 
             // this.TryToWriteElement(this.DefaultNS, ElementNameTable.URN, codeRef.Urn);
-            this.TryToWriteElement(this.DefaultNS, ElementNameTable.CodelistAliasRef, codeRef.CodelistAliasRef);
-            this.TryToWriteElement(this.DefaultNS, ElementNameTable.CodeID, codeRef.Id);
+            TryToWriteElement(DefaultNS, ElementNameTable.CodelistAliasRef, codeRef.CodelistAliasRef);
+            TryToWriteElement(DefaultNS, ElementNameTable.CodeID, codeRef.Id);
         }
 
         /// <summary>
@@ -158,12 +158,12 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         private void WriteCodeRefTrailingElements(ICodeRefMutableObject codeRef)
         {
             var level = string.IsNullOrEmpty(codeRef.LevelReference) ? null : codeRef.LevelReference.Split('.').Last();
-            this.TryToWriteElement(this.DefaultNS, ElementNameTable.LevelRef, level);
-            this.TryToWriteElement(this.DefaultNS, ElementNameTable.NodeAliasID, codeRef.CodeId);
+            TryToWriteElement(DefaultNS, ElementNameTable.LevelRef, level);
+            TryToWriteElement(DefaultNS, ElementNameTable.NodeAliasID, codeRef.CodeId);
 
             ////TryToWriteElement(this.DefaultNS, ElementNameTable.Version, codeRef.Version);
-            this.TryToWriteElement(this.DefaultNS, ElementNameTable.ValidFrom, codeRef.ValidFrom);
-            this.TryToWriteElement(this.DefaultNS, ElementNameTable.ValidTo, codeRef.ValidTo);
+            TryToWriteElement(DefaultNS, ElementNameTable.ValidFrom, codeRef.ValidFrom);
+            TryToWriteElement(DefaultNS, ElementNameTable.ValidTo, codeRef.ValidTo);
         }
 
         /// <summary>
@@ -174,25 +174,25 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </param>
         private void WriteHierarchicalCodeLists(IEnumerable<IHierarchicalCodelistMutableObject> hierarchicalCodelists)
         {
-            this.WriteStartElement(this.RootNamespace, ElementNameTable.HierarchicalCodelists);
+            WriteStartElement(RootNamespace, ElementNameTable.HierarchicalCodelists);
             foreach (IHierarchicalCodelistMutableObject hcl in hierarchicalCodelists)
             {
-                this.WriteMaintainableArtefact(ElementNameTable.HierarchicalCodelist, hcl);
+                WriteMaintainableArtefact(ElementNameTable.HierarchicalCodelist, hcl);
                 foreach (ICodelistRefMutableObject codelistRef in hcl.CodelistRef)
                 {
-                    this.WriteCodelistRef(codelistRef);
+                    WriteCodelistRef(codelistRef);
                 }
 
                 foreach (IHierarchyMutableObject hierachy in hcl.Hierarchies)
                 {
-                    this.WriteHierarchy(hierachy);
+                    WriteHierarchy(hierachy);
                 }
 
-                this.WriteAnnotations(ElementNameTable.Annotations, hcl.Annotations);
-                this.WriteEndElement();
+                WriteAnnotations(ElementNameTable.Annotations, hcl.Annotations);
+                WriteEndElement();
             }
 
-            this.WriteEndElement();
+            WriteEndElement();
         }
 
         /// <summary>
@@ -203,29 +203,29 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </param>
         private void WriteHierarchy(IHierarchyMutableObject hierarchy)
         {
-            this.WriteStartElement(this.DefaultNS, ElementNameTable.Hierarchy);
-            this.WriteIdentifiableArtefactAttributes(hierarchy);
+            WriteStartElement(DefaultNS, ElementNameTable.Hierarchy);
+            WriteIdentifiableArtefactAttributes(hierarchy);
 
             ////TryWriteAttribute(AttributeNameTable.version, hierarchy.Version);
             ////TryWriteAttribute(AttributeNameTable.validFrom, hierarchy.ValidFrom);
             ////TryWriteAttribute(AttributeNameTable.validTo, hierarchy.ValidTo);
             ////TryWriteAttribute(AttributeNameTable.isFinal, hierarchy.FinalStructure);
-            this.WriteIdentifiableArtefactContent(hierarchy);
+            WriteIdentifiableArtefactContent(hierarchy);
             foreach (ICodeRefMutableObject codeRef in hierarchy.HierarchicalCodeObjects)
             {
-                this.TraverseCodeRefTree(codeRef);
+                TraverseCodeRefTree(codeRef);
             }
 
             ILevelMutableObject current = hierarchy.ChildLevel;
             int order = 1;
             while (current != null)
             {
-                this.WriteLevel(current, order++);
+                WriteLevel(current, order++);
                 current = current.ChildLevel;
             }
 
-            this.WriteAnnotations(ElementNameTable.Annotations, hierarchy.Annotations);
-            this.WriteEndElement();
+            WriteAnnotations(ElementNameTable.Annotations, hierarchy.Annotations);
+            WriteEndElement();
         }
 
         /// <summary>
@@ -239,17 +239,17 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </param>
         private void WriteLevel(ILevelMutableObject level, int order)
         {
-            this.WriteStartElement(this.DefaultNS, ElementNameTable.Level);
-            this.WriteIdentifiableArtefactAttributes(level);
-            this.WriteIdentifiableArtefactContent(level);
-            this.WriteElement(this.DefaultNS, ElementNameTable.Order, order);
+            WriteStartElement(DefaultNS, ElementNameTable.Level);
+            WriteIdentifiableArtefactAttributes(level);
+            WriteIdentifiableArtefactContent(level);
+            WriteElement(DefaultNS, ElementNameTable.Order, order);
             if (level.CodingFormat != null)
             {
-                this.WriteTextFormat(ElementNameTable.CodingType, level.CodingFormat);
+                WriteTextFormat(ElementNameTable.CodingType, level.CodingFormat);
             }
 
-            this.WriteAnnotations(ElementNameTable.Annotations, level.Annotations);
-            this.WriteEndElement();
+            WriteAnnotations(ElementNameTable.Annotations, level.Annotations);
+            WriteEndElement();
         }
     }
 }

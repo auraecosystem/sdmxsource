@@ -22,16 +22,16 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using NUnit.Framework;
+using Org.Sdmxsource.Util.Extensions;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common;
+using Org.Sdmxsource.Sdmx.Api.Builder.Common;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common;
+
 namespace SdmxQueryBuilderTests
 {
-    using System.Collections.Generic;
-    using NUnit.Framework;
-    using Org.Sdmxsource.Util.Extensions;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common;
-    using Org.Sdmxsource.Sdmx.Api.Builder.Common;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common;
-
     [TestFixture]
     public class RestV1CommonStructureQueryBuilderTest
     {
@@ -403,7 +403,7 @@ namespace SdmxQueryBuilderTests
             Assert.AreEqual("CHR2", commonStructureQuery.SpecificItems[1].Id.SearchParameter);               
         }
 
-        private Dictionary<string, string> CreateQueryParameters(string detail, string references)
+        private static Dictionary<string, string> CreateQueryParameters(string detail, string references)
         {
             Dictionary<string, string> queryParameters = new Dictionary<string, string>();
 

@@ -20,12 +20,12 @@
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping
 {
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-
     /// <summary>
     /// Maps one or more source components to one or more target components between two DSDs referenced by the <see cref="IStructureMapBean"/>.
     /// </summary>

@@ -4,7 +4,6 @@ using Newtonsoft.Json;
 using System.Linq;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Exception;
-using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
@@ -13,7 +12,6 @@ using Org.Sdmxsource.Util;
 using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
 using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
 using Org.Sdmxsource.Util.Extensions;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Diff;
 using Org.Sdmxsource.Sdmx.Api.Model.Diff;
 
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
@@ -47,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         public GeoFeatureSetCodeCore(IGeographicCodelistObject parent, IGeoFeatureSetCodeMutableObject itemMutableObject)
             : base(itemMutableObject, parent)
         {
-            this._parentCode = string.IsNullOrWhiteSpace(itemMutableObject.ParentCode)
+            _parentCode = string.IsNullOrWhiteSpace(itemMutableObject.ParentCode)
                                  ? null
                                  : itemMutableObject.ParentCode;
 
@@ -80,7 +78,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             : base(code, _codeType, parent)
         {
             var parentItem = code.GetTypedParent<LocalCodeReferenceType>();
-            this._parentCode = (parentItem != null) ? parentItem.GetTypedRef<LocalCodeRefType>().id : null;
+            _parentCode = (parentItem != null) ? parentItem.GetTypedRef<LocalCodeRefType>().id : null;
         }
 
         /// <summary>
@@ -99,7 +97,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             // <str:Code value="aCode" parentCode="">
             // This can cause issues when manipulating the beans, so police the input by not setting the 
             // parentCode if it is an empty string.
-            this._parentCode = string.IsNullOrWhiteSpace(code.parentCode) ? null : code.parentCode;
+            _parentCode = string.IsNullOrWhiteSpace(code.parentCode) ? null : code.parentCode;
         }
 
         public string GeoFeatureSet => _geoFeatureSet;
@@ -114,7 +112,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         {
             get
             {
-                return this._parentCode;
+                return _parentCode;
             }           
         }
 
@@ -127,7 +125,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 //this needs to be fixed for Hierarchical codelist
                 if (_childCodes == null)
                 {
-                    _childCodes = ((IGeographicCodelistObject)MaintainableParent).Items.Where(c => this.Id.Equals(c.ParentCode)).ToArray();
+                    _childCodes = ((IGeographicCodelistObject)MaintainableParent).Items.Where(c => Id.Equals(c.ParentCode)).ToArray();
                 }
 
                 //TODO use ReadOnly to avoid copying
@@ -142,16 +140,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 return false;
             }
 
-            if (obj is IGeoFeatureSetCode)
+            if (obj is IGeoFeatureSetCode that)
             {
-                IGeoFeatureSetCode that = (IGeoFeatureSetCode)obj;
                 bool returnVal = true;
                 if (!Equivalent(_geoFeatureSet, that.GeoFeatureSet, "Geo Feature Set", diff))
                 {
                     returnVal = false;
                 }
 
-                return this.DeepEqualsNameable(that, includeFinalProperties) && returnVal;
+                return DeepEqualsNameable(that, includeFinalProperties) && returnVal;
             }
 
             return false;

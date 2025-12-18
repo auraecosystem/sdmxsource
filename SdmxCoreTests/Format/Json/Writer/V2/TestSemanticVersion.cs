@@ -22,15 +22,15 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
+using SdmxCoreTests.TestUtils;
+using SdmxCoreTests.Format.Json.Engine.Structure.Writer.Sdmx.V2;
+using Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2;
+using NUnit.Framework;
+
 namespace SdmxCoreTests.Format.Json.Engine.Structure.Writer.V2
 {
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-    using SdmxCoreTests.TestUtils;
-    using SdmxCoreTests.Format.Json.Engine.Structure.Writer.Sdmx.V2;
-    using Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2;
-    using NUnit.Framework;
-
     public class TestSemanticVersion : AbstractWriterTestsExtension
     {
         public TestSemanticVersion()

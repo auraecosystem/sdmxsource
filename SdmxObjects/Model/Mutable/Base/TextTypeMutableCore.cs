@@ -21,18 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+
 namespace Org.Sdmxsource.Sdmx.Sdmxobjects.Model.Mutable.Base
 {
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-
     public class TextTypeMutableCore : MutableCore, ITextTypeMutableObject
     {
         private IList<ITextTypeWrapperMutableObject> text;
-        private ISet<string> locales = new HashSet<string>();
+        private HashSet<string> locales = new HashSet<string>();
 
         public TextTypeMutableCore() : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TextTypeContainer))
         {
@@ -41,14 +41,14 @@ namespace Org.Sdmxsource.Sdmx.Sdmxobjects.Model.Mutable.Base
         //NOTE SDMXSOURCE_SDMXCORE CHANGE: parent not used
         public TextTypeMutableCore(ITextTypeObject createdFrom, IMutableObject parent) : base(createdFrom)
         {
-            this.text = new List<ITextTypeWrapperMutableObject>();
+            text = new List<ITextTypeWrapperMutableObject>();
             foreach (ITextTypeWrapper ttWrapper in createdFrom.Text)
             {
-                this.text.Add(new TextTypeWrapperMutableCore(ttWrapper.Locale, ttWrapper.Value));
+                text.Add(new TextTypeWrapperMutableCore(ttWrapper.Locale, ttWrapper.Value));
             }
         }
       
-        public IList<ITextTypeWrapperMutableObject> Text => this.text;
+        public IList<ITextTypeWrapperMutableObject> Text => text;
        
         public void SetText(IList<ITextTypeWrapperMutableObject> text)
         {

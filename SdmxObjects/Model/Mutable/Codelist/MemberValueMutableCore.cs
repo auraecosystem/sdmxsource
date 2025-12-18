@@ -22,13 +22,13 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
 {
-    using System;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-
     /// <summary>
     /// The base implementation of the <see cref="IMemberValue"/> interface
     /// </summary>
@@ -57,22 +57,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
                 throw new ArgumentNullException(nameof(immutableObj));
             }
 
-            this._cascade = immutableObj.Cascade;
-            this._value = immutableObj.Value;
+            _cascade = immutableObj.Cascade;
+            _value = immutableObj.Value;
         }
 
         /// <inheritdoc/>
         public CascadeSelection Cascade
         {
-            get => this._cascade;
-            set => this._cascade = value;
+            get => _cascade;
+            set => _cascade = value;
         }
 
         /// <inheritdoc/>
         public string Value
         {
-            get => this._value;
-            set => this._value = value;
+            get => _value;
+            set => _value = value;
         }
     }
 }

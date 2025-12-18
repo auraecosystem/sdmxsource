@@ -21,41 +21,41 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Globalization;
+using System.IO;
+using System.Security;
+using System.Xml;
+using System.Xml.Schema;
+
+using Estat.Sri.SdmxStructureMutableParser.Engine.V2;
+using Estat.Sri.SdmxStructureMutableParser.Model;
+using Estat.Sri.SdmxXmlConstants;
+
+using log4net;
+
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.Structureparser.Manager;
+using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
+using Org.Sdmxsource.Sdmx.Structureparser.Workspace;
+using Org.Sdmxsource.Sdmx.Util.Exception;
+using Org.Sdmxsource.Sdmx.Util.Objects;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+using Org.Sdmxsource.Sdmx.Util.Sdmx;
+using Org.Sdmxsource.Util.Io;
+using Org.Sdmxsource.XmlHelper;
+
 namespace Estat.Sri.SdmxStructureMutableParser.Manager
 {
-    using System;
-    using System.Globalization;
-    using System.IO;
-    using System.Security;
-    using System.Xml;
-    using System.Xml.Schema;
-
-    using Estat.Sri.SdmxStructureMutableParser.Engine.V2;
-    using Estat.Sri.SdmxStructureMutableParser.Model;
-    using Estat.Sri.SdmxXmlConstants;
-
-    using log4net;
-
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.Structureparser.Manager;
-    using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
-    using Org.Sdmxsource.Sdmx.Structureparser.Workspace;
-    using Org.Sdmxsource.Sdmx.Util.Exception;
-    using Org.Sdmxsource.Sdmx.Util.Objects;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-    using Org.Sdmxsource.Sdmx.Util.Sdmx;
-    using Org.Sdmxsource.Util.Io;
-    using Org.Sdmxsource.XmlHelper;
-
     /// <summary>
     ///     The structure mutable parsing manager.
     ///     It supports only a small subset of SDMX v2.0.
@@ -119,11 +119,11 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
         /// <param name="componentRoleBuilder">The component Role Builder.</param>
         public StructureMutableParsingManager(IExternalReferenceManager externalReferenceManager, IBuilder<IStructureReference, ComponentRole> componentRoleBuilder)
         {
-            this._externalReferenceManager = externalReferenceManager;
+            _externalReferenceManager = externalReferenceManager;
             if (componentRoleBuilder != null)
             {
-                this._structureReader.ComponentRoleBuilder = componentRoleBuilder;
-                this._registryReader.ComponentRoleBuilder = componentRoleBuilder;
+                _structureReader.ComponentRoleBuilder = componentRoleBuilder;
+                _registryReader.ComponentRoleBuilder = componentRoleBuilder;
             }
         }
 
@@ -155,7 +155,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
 
             if (settings.ResolveExternalReferences)
             {
-                this._externalReferenceManager.ResolveExternalReferences(
+                _externalReferenceManager.ResolveExternalReferences(
                     sdmxObjects, 
                     settings.SubstituteExternal, 
                     settings.Lenient);
@@ -210,7 +210,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
             var xmlStream = dataLocation as ISdmxXmlStream;
             if (xmlStream != null)
             {
-                return this.ParseStructures(xmlStream, settings, retrievalManager);
+                return ParseStructures(xmlStream, settings, retrievalManager);
             }
 
             _log.DebugFormat("Parse Structure request, for xml at location: {0} ", dataLocation);
@@ -224,7 +224,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
             {
                 using (ISdmxXmlStream sdmxStream = new SdmxXmlStream(reader, structureType, SdmxSchemaEnumType.VersionTwo, RegistryMessageEnumType.QueryStructureResponse))
                 {
-                    return this.ParseStructures(sdmxStream, settings, retrievalManager);
+                    return ParseStructures(sdmxStream, settings, retrievalManager);
                 }
             }
         }
@@ -256,7 +256,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
             var settings = new ResolutionSettings(
                 ResolveExternalSetting.DoNotResolve, 
                 ResolveCrossReferences.DoNotResolve);
-            return this.ParseStructures(dataLocation, settings, null);
+            return ParseStructures(dataLocation, settings, null);
         }
 
         /// <summary>
@@ -298,7 +298,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
             switch (reader.MessageType)
             {
                 case MessageEnumType.RegistryInterface:
-                    IRegistryInfo registryInfo = this._registryReader.Read(reader.Reader);
+                    IRegistryInfo registryInfo = _registryReader.Read(reader.Reader);
                     if (registryInfo.HasQueryStructureResponse
                         && registryInfo.QueryStructureResponse.StatusMessage.Status != Status.Error)
                     {
@@ -307,7 +307,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
 
                     break;
                 case MessageEnumType.Structure:
-                    objects = this._structureReader.Read(reader.Reader);
+                    objects = _structureReader.Read(reader.Reader);
                     break;
             }
 
@@ -317,7 +317,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
             }
 
             ISdmxObjects immutableBeans = objects.ImmutableObjects;
-            return this.BuildWorkspace(immutableBeans, settings, retrievalManager);
+            return BuildWorkspace(immutableBeans, settings, retrievalManager);
         }
 
         /// <summary>

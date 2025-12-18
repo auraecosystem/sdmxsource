@@ -22,14 +22,14 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.ComponentModel;
+using System.Xml;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
 {
-    using System.ComponentModel;
-    using System.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-
     public class RepresentationWriter
     {
         public static void Write(string localName, IRepresentation representation, XmlWriter writer)

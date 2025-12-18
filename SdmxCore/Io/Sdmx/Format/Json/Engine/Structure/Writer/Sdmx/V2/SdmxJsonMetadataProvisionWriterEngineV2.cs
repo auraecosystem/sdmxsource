@@ -21,17 +21,17 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Linq;
+using Io.Sdmx.Api.Singleton;
+using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
+using Io.Sdmx.Utils.Core.Application;
+using Io.Sdmx.Utils.Json;
+using Org.Sdmxsource.Json;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+
 namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
 {
-    using System.Linq;
-    using Io.Sdmx.Api.Singleton;
-    using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
-    using Io.Sdmx.Utils.Core.Application;
-    using Io.Sdmx.Utils.Json;
-    using Org.Sdmxsource.Json;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
-
     public class SdmxJsonMetadataProvisionWriterEngineV2 : SdmxJsonMaintainableStructureWriterEngineV2<IMetadataProvisionAgreement>, IFusionSingleton
     {
         private static SdmxJsonMetadataProvisionWriterEngineV2 _instance;

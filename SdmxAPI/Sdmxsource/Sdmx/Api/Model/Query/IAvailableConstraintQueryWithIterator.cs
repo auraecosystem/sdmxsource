@@ -22,10 +22,10 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Query
 {
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-
     /// <summary>
     /// Extends the <see cref="IAvailableConstraintQuery"/> adding an iterator 
     /// over multiple structure references.

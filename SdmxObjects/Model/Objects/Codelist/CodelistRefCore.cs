@@ -21,20 +21,20 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util;
-
     /// <summary>
     ///     The codelist ref core.
     /// </summary>
@@ -49,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <summary>
         ///     The codelist reference.
         /// </summary>
-        private readonly ICrossReference _codelistReference;
+        private readonly CrossReferenceImpl _codelistReference;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CodelistRefCore" /> class.
@@ -63,13 +63,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         public CodelistRefCore(ICodelistRefMutableObject codelistRefMutableObject, ISdmxStructure parent)
             : base(codelistRefMutableObject, parent)
         {
-            this._alias = codelistRefMutableObject.Alias;
+            _alias = codelistRefMutableObject.Alias;
             if (codelistRefMutableObject.CodelistReference != null)
             {
-                this._codelistReference = new CrossReferenceImpl(this, codelistRefMutableObject.CodelistReference);
+                _codelistReference = new CrossReferenceImpl(this, codelistRefMutableObject.CodelistReference);
             }
 
-            this.Validate();
+            Validate();
         }
 
         /// <summary>
@@ -98,14 +98,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeListRef), parent)
         {
-            this._alias = alias0;
-            this._codelistReference = new CrossReferenceImpl(
+            _alias = alias0;
+            _codelistReference = new CrossReferenceImpl(
                 this, 
                 agencyId, 
                 maintainableId, 
                 version, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList));
-            this.Validate();
+            Validate();
         }
 
         /// <summary>
@@ -123,9 +123,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         public CodelistRefCore(string urn, string alias0, ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeListRef), parent)
         {
-            this._alias = alias0;
-            this._codelistReference = new CrossReferenceImpl(this, urn);
-            this.Validate();
+            _alias = alias0;
+            _codelistReference = new CrossReferenceImpl(this, urn);
+            Validate();
         }
 
         /// <summary>
@@ -143,9 +143,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         public CodelistRefCore(Uri urn, string alias0, ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeListRef), parent)
         {
-            this._alias = alias0;
-            this._codelistReference = new CrossReferenceImpl(this, urn);
-            this.Validate();
+            _alias = alias0;
+            _codelistReference = new CrossReferenceImpl(this, urn);
+            Validate();
         }
 
         /// <summary>
@@ -155,7 +155,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         {
             get
             {
-                return this._alias;
+                return _alias;
             }
         }
 
@@ -166,7 +166,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         {
             get
             {
-                return this._codelistReference;
+                return _codelistReference;
             }
         }
 
@@ -187,15 +187,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var that = (ICodelistRef)sdmxObject;
-                if (!ObjectUtil.Equivalent(this._alias, that.Alias))
+                if (!ObjectUtil.Equivalent(_alias, that.Alias))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this._codelistReference, that.CodelistReference))
+                if (!Equivalent(_codelistReference, that.CodelistReference))
                 {
                     return false;
                 }
@@ -212,17 +212,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (this._codelistReference == null)
+            if (_codelistReference == null)
             {
                 throw new SdmxSemmanticException("HierarchicalCodelist, Codelist Reference Missing a Reference");
             }
 
-            if (this._codelistReference.TargetReference.EnumType != SdmxStructureEnumType.CodeList)
+            if (_codelistReference.TargetReference.EnumType != SdmxStructureEnumType.CodeList)
             {
                 throw new SdmxSemmanticException(
                     "Referenced structure should be "
                     + SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList).StructureType
-                    + " but is declared as " + this._codelistReference.TargetReference.GetType());
+                    + " but is declared as " + _codelistReference.TargetReference.GetType());
             }
         }
 

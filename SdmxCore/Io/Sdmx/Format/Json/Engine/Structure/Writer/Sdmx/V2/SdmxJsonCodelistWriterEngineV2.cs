@@ -22,16 +22,16 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Json;
+using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2.Util;
+using Io.Sdmx.Utils.Core.Application;
+using Io.Sdmx.Api.Singleton;
+
 namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
 {
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Json;
-    using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2.Util;
-    using Io.Sdmx.Utils.Core.Application;
-    using Io.Sdmx.Api.Singleton;
-
     public class SdmxJsonCodelistWriterEngineV2 : SdmxJsonItemSchemeWriterEngineV2<ICode, ICodelistObject>, IFusionSingleton
     {
         private static SdmxJsonCodelistWriterEngineV2 _instance;

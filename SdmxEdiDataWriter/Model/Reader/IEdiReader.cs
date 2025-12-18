@@ -21,10 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.EdiParser.Constants;
+
 namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
 {
-    using Org.Sdmxsource.Sdmx.EdiParser.Constants;
-
     /// <summary>
     ///     The EDI Reader interface.
     /// </summary>

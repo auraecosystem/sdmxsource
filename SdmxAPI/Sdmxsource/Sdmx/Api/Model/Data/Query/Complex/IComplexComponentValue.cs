@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IComplexComponentValue.cs" company="EUROSTAT">
 //   Date Created : 2013-05-21
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex
 {
-    #region Using directives
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-
-    #endregion
-
     /// <summary>
     ///     It models the dimension or attribute or primary measure or time value for which data is requested.
     ///     The value of the component is accompanied by the operator to apply to the string value.

@@ -22,13 +22,13 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
+using Org.Sdmxsource.Sdmx.Api.Model.Query;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common
 {
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-
     /// <summary>
     /// Contains all properties needed for a structure query.
     /// Use this instead of <see cref="IRestStructureQuery"/> and <see cref="IComplexStructureQuery"/>interface.

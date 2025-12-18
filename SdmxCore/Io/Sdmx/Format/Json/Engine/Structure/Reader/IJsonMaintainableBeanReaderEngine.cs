@@ -15,7 +15,6 @@ using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2;
 using System.Collections.Generic;
-using Xml.Schema.Linq;
 
 namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader
 {

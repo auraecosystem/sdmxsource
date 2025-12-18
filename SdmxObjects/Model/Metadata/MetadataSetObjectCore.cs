@@ -21,24 +21,24 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.MetaData.Generic;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
 {
-    using System;
-    using System.Collections.Generic;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.MetaData.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util;
-
     /// <summary>
     ///     The metadata set object core.
     /// </summary>
@@ -80,12 +80,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// <summary>
         ///     The reports.
         /// </summary>
-        private readonly IList<IMetadataReport> _reports = new List<IMetadataReport>();
+        private readonly List<IMetadataReport> _reports = new List<IMetadataReport>();
 
         /// <summary>
         ///     The annotations.
         /// </summary>
-        private readonly IList<IAnnotation> _annotations = new List<IAnnotation>();
+        private readonly List<IAnnotation> _annotations = new List<IAnnotation>();
 
         /// <summary>
         ///     The set identifier
@@ -133,13 +133,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                 throw new ArgumentNullException("createdFrom");
             }
 
-            this._setId = createdFrom.setID;
+            _setId = createdFrom.setID;
 
             foreach (IDatasetStructureReference structurereference in parent.Header.Structures)
             {
                 if (structurereference.Id.Equals(createdFrom.structureRef))
                 {
-                    this._structureRef = new CrossReferenceImpl(this, structurereference.StructureReference);
+                    _structureRef = new CrossReferenceImpl(this, structurereference.StructureReference);
                     break;
                 }
             }
@@ -148,51 +148,51 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
 
             if (createdFrom.Name != null)
             {
-                this._names = TextTypeUtil.WrapTextTypeV21(createdFrom.Name, this);
+                _names = TextTypeUtil.WrapTextTypeV21(createdFrom.Name, this);
             }
 
             var reportingDate = createdFrom.reportingBeginDate as string;
 
             if (reportingDate != null)
             {
-                this._reportingBeginDate = new SdmxDateCore(reportingDate);
+                _reportingBeginDate = new SdmxDateCore(reportingDate);
             }
 
             reportingDate = createdFrom.reportingEndDate as string;
 
             if (reportingDate != null)
             {
-                this._reportingEndDate = new SdmxDateCore(reportingDate);
+                _reportingEndDate = new SdmxDateCore(reportingDate);
             }
 
             if (createdFrom.publicationYear != null)
             {
-                this._publicationYear = new SdmxDateCore(createdFrom.publicationYear, TimeFormatEnumType.Year);
+                _publicationYear = new SdmxDateCore(createdFrom.publicationYear, TimeFormatEnumType.Year);
             }
 
             if (createdFrom.validFromDate != null)
             {
-                this._validFromDate = new SdmxDateCore(createdFrom.validFromDate, TimeFormatEnumType.DateTime);
+                _validFromDate = new SdmxDateCore(createdFrom.validFromDate, TimeFormatEnumType.DateTime);
             }
 
             if (createdFrom.validToDate != null)
             {
-                this._validToDate = new SdmxDateCore(createdFrom.validToDate, TimeFormatEnumType.DateTime);
+                _validToDate = new SdmxDateCore(createdFrom.validToDate, TimeFormatEnumType.DateTime);
             }
 
             // FUNC Publication Period
-            this._publicationPeriod = createdFrom.publicationPeriod;
+            _publicationPeriod = createdFrom.publicationPeriod;
 
             if (createdFrom.DataProvider != null)
             {
-                this._dataProviderReference = RefUtil.CreateReference(this, createdFrom.DataProvider);
+                _dataProviderReference = RefUtil.CreateReference(this, createdFrom.DataProvider);
             }
 
             if (ObjectUtil.ValidCollection(createdFrom.Report))
             {
                 foreach (ReportType currentReport in createdFrom.Report)
                 {
-                    this._reports.Add(new MetadataReportObjectCore(this, currentReport));
+                    _reports.Add(new MetadataReportObjectCore(this, currentReport));
                 }
             }
 
@@ -206,11 +206,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                     annType.AnnotationType1 = itemAnnotation.AnnotationType1;
                     annType.AnnotationURL = itemAnnotation.AnnotationURL;
                     annType.id = itemAnnotation.id;
-                    this._annotations.Add(new AnnotationObjectCore(annType, null));
+                    _annotations.Add(new AnnotationObjectCore(annType, null));
                 }
             }
 
-            this.Validate();
+            Validate();
         }
 
         /// <summary>
@@ -221,17 +221,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         private MetadataSetObjectCore(MetadataSetObjectCore metadataSet, IMetadataReport report)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataSet), null)
         {
-            this._setId = metadataSet._setId;
-            this._structureRef = metadataSet._structureRef;
-            this._reportingBeginDate = metadataSet._reportingBeginDate;
-            this._reportingEndDate = metadataSet._reportingEndDate;
-            this._publicationYear = metadataSet._publicationYear;
-            this._validFromDate = metadataSet._validFromDate;
-            this._validToDate = metadataSet._validToDate;
-            this._publicationPeriod = metadataSet._publicationPeriod;
-            this._dataProviderReference = metadataSet._dataProviderReference;
-            this._names = metadataSet._names;
-            this._reports.Add(report);
+            _setId = metadataSet._setId;
+            _structureRef = metadataSet._structureRef;
+            _reportingBeginDate = metadataSet._reportingBeginDate;
+            _reportingEndDate = metadataSet._reportingEndDate;
+            _publicationYear = metadataSet._publicationYear;
+            _validFromDate = metadataSet._validFromDate;
+            _validToDate = metadataSet._validToDate;
+            _publicationPeriod = metadataSet._publicationPeriod;
+            _dataProviderReference = metadataSet._dataProviderReference;
+            _names = metadataSet._names;
+            _reports.Add(report);
         }
 
         /// <summary>
@@ -241,7 +241,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return this._dataProviderReference;
+                return _dataProviderReference;
             }
         }
 
@@ -256,7 +256,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return this._structureRef;
+                return _structureRef;
             }
         }
 
@@ -270,7 +270,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return this._names;
+                return _names;
             }
         }
 
@@ -281,7 +281,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return this._publicationPeriod;
+                return _publicationPeriod;
             }
         }
 
@@ -292,7 +292,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return this._publicationYear;
+                return _publicationYear;
             }
         }
 
@@ -303,7 +303,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return this._reportingBeginDate;
+                return _reportingBeginDate;
             }
         }
 
@@ -314,7 +314,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return this._reportingEndDate;
+                return _reportingEndDate;
             }
         }
 
@@ -325,7 +325,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return new List<IMetadataReport>(this._reports);
+                return new List<IMetadataReport>(_reports);
             }
         }
 
@@ -336,7 +336,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return this._setId;
+                return _setId;
             }
         }
 
@@ -349,7 +349,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             get
             {
                 var returnList = new List<IMetadataSet>();
-                foreach (IMetadataReport report in this._reports)
+                foreach (IMetadataReport report in _reports)
                 {
                     returnList.Add(new MetadataSetObjectCore(this, report));
                 }
@@ -365,7 +365,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return this._validFromDate;
+                return _validFromDate;
             }
         }
 
@@ -376,7 +376,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return this._validToDate;
+                return _validToDate;
             }
         }
 
@@ -395,65 +395,65 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 IMetadataSet that = (IMetadataSet)sdmxObject;
-                if (!string.Equals(this._setId, that.SetId))
+                if (!string.Equals(_setId, that.SetId))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this._structureRef, that.MsdReference))
+                if (!Equivalent(_structureRef, that.MsdReference))
                 {
                     return false;
                 }
 
-                if (!Equals(this._reportingBeginDate, that.ReportingBeginDate))
+                if (!Equals(_reportingBeginDate, that.ReportingBeginDate))
                 {
                     return false;
                 }
 
-                if (!Equals(this._reportingEndDate, that.ReportingEndDate))
+                if (!Equals(_reportingEndDate, that.ReportingEndDate))
                 {
                     return false;
                 }
 
-                if (!Equals(this._publicationYear, that.PublicationYear))
+                if (!Equals(_publicationYear, that.PublicationYear))
                 {
                     return false;
                 }
 
-                if (!Equals(this._validFromDate, that.ValidFromDate))
+                if (!Equals(_validFromDate, that.ValidFromDate))
                 {
                     return false;
                 }
 
-                if (!Equals(this._validToDate, that.ValidToDate))
+                if (!Equals(_validToDate, that.ValidToDate))
                 {
                     return false;
                 }
 
-                if (!Equals(this._publicationPeriod, (string)that.PublicationPeriod))
+                if (!Equals(_publicationPeriod, (string)that.PublicationPeriod))
                 {
                     return false;
                 }
 
-                if (!Equals(this._dataProviderReference, that.DataProviderReference))
+                if (!Equals(_dataProviderReference, that.DataProviderReference))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this._names, that.Names, includeFinalProperties))
+                if (!Equivalent(_names, that.Names, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this._reports, that.Reports, includeFinalProperties))
+                if (!Equivalent(_reports, that.Reports, includeFinalProperties))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that);
+                return DeepEqualsInternal(that);
             }
 
             return false;
@@ -488,20 +488,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             unchecked
             {
-                var hashCode = this._setId != null ? this._setId.GetHashCode() : 0;
+                var hashCode = _setId != null ? _setId.GetHashCode() : 0;
                 hashCode = (hashCode * 397)
-                           ^ (this._dataProviderReference != null ? this._dataProviderReference.GetHashCode() : 0);
+                           ^ (_dataProviderReference != null ? _dataProviderReference.GetHashCode() : 0);
                 hashCode = (hashCode * 397)
-                           ^ (this._publicationPeriod != null ? this._publicationPeriod.GetHashCode() : 0);
-                hashCode = (hashCode * 397) ^ (this._publicationYear != null ? this._publicationYear.GetHashCode() : 0);
-                hashCode = (hashCode * 397) ^ (this._reports != null ? this._reports.GetHashCode() : 0);
-                hashCode = (hashCode * 397) ^ (this._structureRef != null ? this._structureRef.GetHashCode() : 0);
+                           ^ (_publicationPeriod != null ? _publicationPeriod.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (_publicationYear != null ? _publicationYear.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (_reports != null ? _reports.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (_structureRef != null ? _structureRef.GetHashCode() : 0);
                 hashCode = (hashCode * 397)
-                           ^ (this._reportingBeginDate != null ? this._reportingBeginDate.GetHashCode() : 0);
-                hashCode = (hashCode * 397) ^ (this._reportingEndDate != null ? this._reportingEndDate.GetHashCode() : 0);
-                hashCode = (hashCode * 397) ^ (this._validFromDate != null ? this._validFromDate.GetHashCode() : 0);
-                hashCode = (hashCode * 397) ^ (this._validToDate != null ? this._validToDate.GetHashCode() : 0);
-                hashCode = (hashCode * 397) ^ (this._names != null ? this._names.GetHashCode() : 0);
+                           ^ (_reportingBeginDate != null ? _reportingBeginDate.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (_reportingEndDate != null ? _reportingEndDate.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (_validFromDate != null ? _validFromDate.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (_validToDate != null ? _validToDate.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (_names != null ? _names.GetHashCode() : 0);
                 return hashCode;
             }
         }
@@ -514,7 +514,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// </returns>
         public override string ToString()
         {
-            return this._setId;
+            return _setId;
         }
 
         /// <summary>
@@ -529,15 +529,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                 return false;
             }
 
-            return string.Equals(this._setId, other._setId)
-                   && Equals(this._dataProviderReference, other._dataProviderReference)
-                   && Equals(this._publicationPeriod, other._publicationPeriod)
-                   && Equals(this._publicationYear, other._publicationYear) && Equals(this._reports, other._reports)
-                   && Equals(this._structureRef, other._structureRef)
-                   && Equals(this._reportingBeginDate, other._reportingBeginDate)
-                   && Equals(this._reportingEndDate, other._reportingEndDate)
-                   && Equals(this._validFromDate, other._validFromDate) && Equals(this._validToDate, other._validToDate)
-                   && Equals(this._names, other._names);
+            return string.Equals(_setId, other._setId)
+                   && Equals(_dataProviderReference, other._dataProviderReference)
+                   && Equals(_publicationPeriod, other._publicationPeriod)
+                   && Equals(_publicationYear, other._publicationYear) && Equals(_reports, other._reports)
+                   && Equals(_structureRef, other._structureRef)
+                   && Equals(_reportingBeginDate, other._reportingBeginDate)
+                   && Equals(_reportingEndDate, other._reportingEndDate)
+                   && Equals(_validFromDate, other._validFromDate) && Equals(_validToDate, other._validToDate)
+                   && Equals(_names, other._names);
         }
 
         /// <summary>
@@ -547,8 +547,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = new HashSet<ISdmxObject>();
-            this.AddToCompositeSet(this._names, composites);
-            this.AddToCompositeSet(this._reports, composites);
+            AddToCompositeSet(_names, composites);
+            AddToCompositeSet(_reports, composites);
             return composites;
         }
 
@@ -559,7 +559,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return new List<IAnnotation>(this._annotations);
+                return new List<IAnnotation>(_annotations);
             }
         }
 
@@ -570,7 +570,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return this._action;
+                return _action;
             }
         }
 
@@ -580,19 +580,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            string setId = this._setId ?? string.Empty;
+            string setId = _setId ?? string.Empty;
 
-            if (!ObjectUtil.ValidCollection(this._reports))
+            if (!ObjectUtil.ValidCollection<IMetadataReport>(_reports))
             {
                 throw new SdmxSemmanticException("Metadata Set " + setId + "requires at least one Report");
             }
 
-            if (this._structureRef == null)
+            if (_structureRef == null)
             {
                 throw new SdmxSemmanticException("Metadata Set " + setId + "requires a reference to an MSD");
             }
 
-            if (this._structureRef.TargetReference != SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Msd))
+            if (_structureRef.TargetReference != SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Msd))
             {
                 throw new SdmxSemmanticException("Metadata Set " + setId + "reference must be a reference to an MSD");
             }

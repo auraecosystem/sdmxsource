@@ -21,20 +21,19 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Globalization;
+using System.Runtime.Serialization;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using SysException = System.Exception;
+
 namespace Org.Sdmxsource.Sdmx.Api.Exception
 {
-    #region Using directives
-
-    using System;
-    using System.Globalization;
-    using System.Runtime.Serialization;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
-    #endregion
-
     /// <summary>
     ///     The maintainable Object exception.
     /// </summary>
@@ -66,7 +65,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// </summary>
         public MaintainableObjectException()
         {
-            this._structureEnumType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Null);
+            _structureEnumType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Null);
         }
 
         /// <summary>
@@ -88,7 +87,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         ///     The version .
         /// </param>
         public MaintainableObjectException(
-            Exception exception, 
+            SysException exception, 
             SdmxStructureType structureEnumType, 
             string agencyId, 
             string id, 
@@ -108,10 +107,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
                 throw new ArgumentNullException("structureEnumType");
             }
 
-            this._agencyId = agencyId;
-            this._id = id;
-            this._version = version;
-            this._structureEnumType = structureEnumType;
+            _agencyId = agencyId;
+            _id = id;
+            _version = version;
+            _structureEnumType = structureEnumType;
         }
 
         /// <summary>
@@ -123,7 +122,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <param name="maintainableObject">
         ///     The maintainable object.
         /// </param>
-        public MaintainableObjectException(Exception exception, IMaintainableObject maintainableObject)
+        public MaintainableObjectException(SysException exception, IMaintainableObject maintainableObject)
             : this(
                 exception, 
                 maintainableObject != null ? maintainableObject.StructureType : null, 
@@ -146,7 +145,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         public MaintainableObjectException(string message)
             : base(message)
         {
-            this._structureEnumType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Null);
+            _structureEnumType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Null);
         }
 
         /// <summary>
@@ -161,10 +160,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         ///     The exception that is the cause of the current exception, or a null reference (Nothing in Visual Basic) if no inner
         ///     exception is specified.
         /// </param>
-        public MaintainableObjectException(string errorMessage, Exception innerException)
+        public MaintainableObjectException(string errorMessage, SysException innerException)
             : base(errorMessage, innerException)
         {
-            this._structureEnumType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Null);
+            _structureEnumType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Null);
         }
 
         /// <summary>
@@ -196,7 +195,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         {
             get
             {
-                return this._agencyId;
+                return _agencyId;
             }
         }
 
@@ -218,7 +217,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         {
             get
             {
-                return this._id;
+                return _id;
             }
         }
 
@@ -240,7 +239,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         {
             get
             {
-                return this._structureEnumType;
+                return _structureEnumType;
             }
         }
 
@@ -251,7 +250,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         {
             get
             {
-                return this._version;
+                return _version;
             }
         }
 
@@ -282,10 +281,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         public override void GetObjectData(SerializationInfo info, StreamingContext context)
         {
             base.GetObjectData(info, context);
-            info.AddValue("_agencyId", this._agencyId);
-            info.AddValue("_id", this._id);
-            info.AddValue("_version", this._version);
-            info.AddValue("_structureEnumType", this._structureEnumType);
+            info.AddValue("_agencyId", _agencyId);
+            info.AddValue("_id", _id);
+            info.AddValue("_version", _version);
+            info.AddValue("_structureEnumType", _structureEnumType);
         }
 
         /// <summary>

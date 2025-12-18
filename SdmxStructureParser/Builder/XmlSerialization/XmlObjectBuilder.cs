@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="XmlObjectBuilder.cs" company="EUROSTAT">
 //   Date Created : 2013-06-06
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,17 +21,17 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing;
+
+using Xml.Schema.Linq;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing;
-
-    using Xml.Schema.Linq;
-
     /// <summary>
     ///     XML object builder class
     /// </summary>
@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization
                 throw new ArgumentNullException("doc");
             }
 
-            if (this.schemaLocationWriter != null)
+            if (schemaLocationWriter != null)
             {
                 List<string> schemaUri = new List<string>();
                 switch (schemaVersion)
@@ -75,7 +75,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization
                             "Schema Version " + schemaVersion);
                 }
 
-                this.schemaLocationWriter.WriteSchemaLocation(doc.Untyped, schemaUri.ToArray());
+                schemaLocationWriter.WriteSchemaLocation(doc.Untyped, schemaUri.ToArray());
             }
         }
     }

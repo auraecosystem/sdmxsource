@@ -22,15 +22,15 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
+using Io.Sdmx.Format.Ml.Constant;
+using Io.Sdmx.Utils.Core.Xml;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util
 {
-    using System.Collections.Generic;
-    using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
-    using Io.Sdmx.Format.Ml.Constant;
-    using Io.Sdmx.Utils.Core.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Util.Extensions;
-
     public class StaxNameableWriterUtilV3
     {
         public static void WriteObject(INameableObject nameable, string elementName, IExternalMaintainableLinks externalLinks, StaxWriter writer)

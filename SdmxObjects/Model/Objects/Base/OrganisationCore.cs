@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="OrganisationCore.cs" company="EUROSTAT">
 //   Date Created : 2013-03-11
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,22 +21,22 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Xml.Serialization;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Util.Attributes;
+
+using ContactType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ContactType;
+using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Xml.Serialization;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Util.Attributes;
-
-    using ContactType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ContactType;
-    using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType;
-
     /// <summary>
     ///     OrganisationCore class
     /// </summary>
@@ -66,7 +66,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             foreach (IContactMutableObject currentContact in organisationMutableObject.Contacts)
             {
-                this._contacts.Add(new ContactCore(currentContact, this));
+                _contacts.Add(new ContactCore(currentContact, this));
             }
         }
 
@@ -87,7 +87,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.ContactType contact in type.Contact)
             {
-                this._contacts.Add(new ContactCore(contact, this));
+                _contacts.Add(new ContactCore(contact, this));
             }
         }
 
@@ -152,7 +152,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return new List<IContact>(this._contacts);
+                return new List<IContact>(_contacts);
             }
         }
 
@@ -164,12 +164,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <returns>The internal equal</returns>
         public bool DeepEqualsInternal(IOrganisation organisation, bool includeFinalProperties)
         {
-            if (organisation == null || !this.Equivalent(this._contacts, organisation.Contacts, includeFinalProperties))
+            if (organisation == null || !Equivalent(_contacts, organisation.Contacts, includeFinalProperties))
             {
                 return false;
             }
 
-            return this.DeepEqualsNameable(organisation, includeFinalProperties);
+            return DeepEqualsNameable(organisation, includeFinalProperties);
         }
 
         /// <summary>
@@ -181,7 +181,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this._contacts, composites);
+            AddToCompositeSet(_contacts, composites);
             return composites;
         }
     }

@@ -21,12 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.IO;
+
+using Org.Sdmxsource.Sdmx.Api.Util;
+
 namespace Org.Sdmxsource.Util.Io
 {
-    using System.IO;
-
-    using Org.Sdmxsource.Sdmx.Api.Util;
-
     /// <summary>
     ///     The writeable data location tmp.
     /// </summary>
@@ -39,7 +39,7 @@ namespace Org.Sdmxsource.Util.Io
         public WriteableDataLocationTmp()
             : base(URIUtil.TempUriUtil.GetTempFile())
         {
-            this.DeleteOnClose = true;
+            DeleteOnClose = true;
         }
 
         /// <summary>
@@ -49,8 +49,8 @@ namespace Org.Sdmxsource.Util.Io
         {
             get
             {
-                var output = this.InstanceFile.OpenWrite();
-                this.AddDisposable(output);
+                var output = InstanceFile.OpenWrite();
+                AddDisposable(output);
 
                 return output;
             }

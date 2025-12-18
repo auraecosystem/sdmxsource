@@ -21,27 +21,25 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Collections.ObjectModel;
-    using System.Linq;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Util.Extensions;
-
     /// <summary>
     ///     The constrained data key mutable core.
     /// </summary>
     [Serializable]
     public class ConstrainedDataKeyMutableCore : MutableCore, IConstrainedDataKeyMutableObject
     {       
-        private IList<IConstrainedKeyValue> _keyValues;
+        private List<IConstrainedKeyValue> _keyValues;
         private IList<IConstrainedKeyValue> _componentValues = new List<IConstrainedKeyValue>();
         private string _validFrom;
         private string _validTo;
@@ -105,7 +103,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
             set { _validTo = value; }
         }
 
-        public List<IConstrainedKeyValue> ConstrainedKeyValues => this._keyValues.ToList();
+        public List<IConstrainedKeyValue> ConstrainedKeyValues => _keyValues.ToList();
 
         public void AddComponentValues(IConstrainedKeyValue componentValue)
         {

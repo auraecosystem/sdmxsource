@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers;
-
     /// <summary>
     ///     The codelist xml bean builder.
     /// </summary>
@@ -67,7 +67,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             }
 
             // Populate it from inherited super
-            this.AssembleItemScheme(builtObj, buildFrom);
+            AssembleItemScheme(builtObj, buildFrom);
 
             // Populate it using this class's specifics
             IList<ICode> codes = buildFrom.Items;
@@ -77,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 {
                     var newCode = new Code();
                     builtObj.Item.Add(newCode);
-                    this._codeAssemblerBean.Assemble(newCode.Content, codeBean);
+                    _codeAssemblerBean.Assemble(newCode.Content, codeBean);
                 }
             }
 

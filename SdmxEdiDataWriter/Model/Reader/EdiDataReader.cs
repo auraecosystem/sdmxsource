@@ -21,20 +21,20 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.EdiParser.Model.Document;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+
 namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
 {
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.EdiParser.Model.Document;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-
     /// <summary>
     ///     The EDI data reader.
     /// </summary>
@@ -63,7 +63,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
             IEdiMetadata ediMetadata)
             : base(dataFile, documentPosition, ediMetadata)
         {
-            this._documentPosition = documentPosition;
+            _documentPosition = documentPosition;
         }
 
         /// <summary>
@@ -76,7 +76,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         {
             get
             {
-                return this._documentPosition.DatasetAttributes;
+                return _documentPosition.DatasetAttributes;
             }
         }
 
@@ -90,12 +90,12 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         {
             get
             {
-                string datasetId = this._documentPosition.DatasetId;
-                DatasetAction datasetAction = this._documentPosition.DatasetAction;
-                string dsdId = this._documentPosition.DataStructureIdentifier;
+                string datasetId = _documentPosition.DatasetId;
+                DatasetAction datasetAction = _documentPosition.DatasetAction;
+                string dsdId = _documentPosition.DataStructureIdentifier;
 
                 IStructureReference dsdRef = new StructureReferenceImpl(
-                    this.MessageAgency, 
+                    MessageAgency, 
                     dsdId, 
                     MaintainableObject.DefaultVersion, 
                     SdmxStructureEnumType.Dsd);
@@ -116,7 +116,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         {
             get
             {
-                return this._documentPosition.MissingValue;
+                return _documentPosition.MissingValue;
             }
         }
 
@@ -131,7 +131,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         {
             if (managed)
             {
-                this.DataFile.Close();
+                DataFile.Close();
             }
 
             base.Dispose(managed);

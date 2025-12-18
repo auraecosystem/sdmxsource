@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ErrorWriterManager.cs" company="EUROSTAT">
 //   Date Created : 2013-06-06
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,19 +21,19 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.IO;
+
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Factory;
+using Org.Sdmxsource.Sdmx.Api.Manager.Output;
+using Org.Sdmxsource.Sdmx.Api.Model;
+using Org.Sdmxsource.Sdmx.Structureparser.Factory;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
 {
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Factory;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Output;
-    using Org.Sdmxsource.Sdmx.Api.Model;
-    using Org.Sdmxsource.Sdmx.Structureparser.Factory;
-
     /// <summary>
     /// Class Error Writer Manager.
     /// </summary>
@@ -62,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// </param>
         public ErrorWriterManager(params IErrorWriterFactory[] errorWriterFactory)
         {
-            this._errorWriterFactory = new List<IErrorWriterFactory>(errorWriterFactory ?? new[] { new SdmxErrorWriterFactory() });
+            _errorWriterFactory = new List<IErrorWriterFactory>(errorWriterFactory ?? new[] { new SdmxErrorWriterFactory() });
         }
 
         /// <summary>
@@ -75,7 +75,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// <exception cref="SdmxNotImplementedException">Could not write error out in format outputFormat</exception>
         public int WriteError(Exception ex, Stream outPutStream, IErrorFormat outputFormat)
         {
-            return this.GetErrorWriterEngine(outputFormat).WriteError(ex, outPutStream);
+            return GetErrorWriterEngine(outputFormat).WriteError(ex, outPutStream);
         }
 
         /// <summary>
@@ -86,7 +86,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// <exception cref="SdmxNotImplementedException">Could not write error out in format <paramref name="outputFormat"/></exception>
         private IErrorWriterEngine GetErrorWriterEngine(IErrorFormat outputFormat)
         {
-            foreach (var factory in this._errorWriterFactory)
+            foreach (var factory in _errorWriterFactory)
             {
                 IErrorWriterEngine engine = factory.GetErrorWriterEngine(outputFormat);
                 if (engine != null)

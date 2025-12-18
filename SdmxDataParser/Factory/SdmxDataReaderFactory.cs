@@ -21,30 +21,30 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Security;
+using System.Xml;
+
+using log4net;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Factory;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.DataParser.Engine;
+using Org.Sdmxsource.Sdmx.DataParser.Engine.Csv;
+using Org.Sdmxsource.Sdmx.DataParser.Engine.Reader;
+using Org.Sdmxsource.Sdmx.DataParser.Manager;
+using Org.Sdmxsource.Sdmx.EdiParser.Manager;
+using Org.Sdmxsource.Sdmx.Util.Sdmx;
+
 namespace Org.Sdmxsource.Sdmx.DataParser.Factory
 {
-    using System;
-    using System.Security;
-    using System.Xml;
-
-    using log4net;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Factory;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.DataParser.Engine;
-    using Org.Sdmxsource.Sdmx.DataParser.Engine.Csv;
-    using Org.Sdmxsource.Sdmx.DataParser.Engine.Reader;
-    using Org.Sdmxsource.Sdmx.DataParser.Manager;
-    using Org.Sdmxsource.Sdmx.EdiParser.Manager;
-    using Org.Sdmxsource.Sdmx.Util.Sdmx;
-
     /// <summary>
     ///     The SDMX data reader factory.
     /// </summary>
@@ -78,8 +78,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
                 throw new ArgumentNullException("dataInformationManager");
             }
 
-            this._dataInformationManager = dataInformationManager;
-            this._ediParseManager = ediParseManager;
+            _dataInformationManager = dataInformationManager;
+            _ediParseManager = ediParseManager;
         }
 
         /// <summary>
@@ -127,7 +127,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
                 return null;
             }
 
-            var dataFormat = this.GetDataFormat(sourceData, messageType);
+            var dataFormat = GetDataFormat(sourceData, messageType);
 
             if (dataFormat != null && dataFormat.SdmxDataFormat != null)
             {
@@ -151,9 +151,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
 
                         return new CrossSectionalDataReaderEngine(sourceData, crossDsd, dataflow);
                     case BaseDataFormatEnumType.Edi:
-                        if (this._ediParseManager != null)
+                        if (_ediParseManager != null)
                         {
-                            return this._ediParseManager.ParseEdiMessage(sourceData).GetDataReader(dsd, dataflow);
+                            return _ediParseManager.ParseEdiMessage(sourceData).GetDataReader(dsd, dataflow);
                         }
 
                         break;
@@ -199,7 +199,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
             IDataFormat dataFormat;
             try
             {
-                dataFormat = this._dataInformationManager.GetDataType(sourceData);
+                dataFormat = _dataInformationManager.GetDataType(sourceData);
             }
             catch (SdmxException e)
             {
@@ -227,7 +227,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
                     case BaseDataFormatEnumType.CrossSectional:
                         return new CrossSectionalDataReaderEngine(sourceData, retrievalManager, null, null);
                     case BaseDataFormatEnumType.Edi:
-                        var ediParseManager = this._ediParseManager;
+                        var ediParseManager = _ediParseManager;
                         if (ediParseManager != null)
                         {
                             return ediParseManager.ParseEdiMessage(sourceData).GetDataReader(retrievalManager);
@@ -265,7 +265,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
                 case MessageEnumType.SdmxCsvV20:
                     try
                     {
-                        return this._dataInformationManager.GetDataType(sourceData);
+                        return _dataInformationManager.GetDataType(sourceData);
                     }
                     catch (SdmxException e)
                     {

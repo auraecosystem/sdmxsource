@@ -21,18 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
+using Org.Sdmxsource.Sdmx.Util.Objects;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
-    using Org.Sdmxsource.Sdmx.Util.Objects;
-    using Org.Sdmxsource.Util.Extensions;
-
     /// <summary>
     ///     CodeRefSuperObject class
     /// </summary>
@@ -57,13 +57,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         public CodeRefSuperObject(IHierarchy hierarchyBean, IHierarchicalCode codeRef, IList<ICodelistObject> codelists)
             : base(codeRef)
         {
-            this._codeBean = this.GetCodeObject(hierarchyBean, codeRef, codelists);
+            _codeBean = GetCodeObject(hierarchyBean, codeRef, codelists);
             if (codeRef.CodeRefs != null)
             {
-                this._codeRefs = new List<IHierarchicalCodeSuperObject>();
+                _codeRefs = new List<IHierarchicalCodeSuperObject>();
                 foreach (var hierarchicalCode in codeRef.CodeRefs)
                 {
-                    this._codeRefs.Add(new CodeRefSuperObject(hierarchyBean, hierarchicalCode, codelists));
+                    _codeRefs.Add(new CodeRefSuperObject(hierarchyBean, hierarchicalCode, codelists));
                 }
             }
         }
@@ -89,7 +89,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         {
             get
             {
-                return this._codeBean;
+                return _codeBean;
             }
         }
 
@@ -100,12 +100,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         {
             get
             {
-                if (this._codeRefs == null)
+                if (_codeRefs == null)
                 {
                     return null;
                 }
 
-                return new List<IHierarchicalCodeSuperObject>(this._codeRefs);
+                return new List<IHierarchicalCodeSuperObject>(_codeRefs);
             }
         }
 
@@ -120,10 +120,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             get
             {
                 var returnSet = base.CompositeObjects;
-                returnSet.Add(this._codeBean.MaintainableParent);
-                if (this._codeRefs != null)
+                returnSet.Add(_codeBean.MaintainableParent);
+                if (_codeRefs != null)
                 {
-                    foreach (var hierarchicalCodeSuperObject in this._codeRefs)
+                    foreach (var hierarchicalCodeSuperObject in _codeRefs)
                     {
                         returnSet.AddAll(hierarchicalCodeSuperObject.CompositeObjects);
                     }
@@ -140,7 +140,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// <param name="codeId">The code identifier.</param>
         /// <returns>The code.</returns>
         /// <exception cref="ArgumentException">Code  + codeId +  Not found in codelist :  + codelist.Urn</exception>
-        private ICode GetCode(ICodelistObject codelist, string codeId)
+        private static ICode GetCode(ICodelistObject codelist, string codeId)
         {
             foreach (var item in codelist.Items)
             {
@@ -160,7 +160,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// <param name="codelistaliasRef">The codelistalias reference.</param>
         /// <returns>The code list reference</returns>
         /// <exception cref="ArgumentException">Codelist Ref Not found with Alias :  + codelistaliasRef</exception>
-        private ICodelistRef GetCodelistRef(IList<ICodelistRef> codelistRefs, string codelistaliasRef)
+        private static ICodelistRef GetCodelistRef(IList<ICodelistRef> codelistRefs, string codelistaliasRef)
         {
             foreach (var codelistRef in codelistRefs)
             {
@@ -181,7 +181,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// <param name="codelists">The codelists.</param>
         /// <returns>The code object</returns>
         /// <exception cref="ArgumentException">Codelist  + sRef.MaintainableUrn +  Not found</exception>
-        private ICode GetCodeObject(
+        private static ICode GetCodeObject(
             IHierarchy hierarchyBean, 
             IHierarchicalCode codeRef, 
             ICollection<ICodelistObject> codelists)
@@ -194,7 +194,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             else
             {
                 var hcl = hierarchyBean.MaintainableParent;
-                var codelistRef = this.GetCodelistRef(hcl.CodelistRef, codeRef.CodelistAliasRef);
+                var codelistRef = GetCodelistRef(hcl.CodelistRef, codeRef.CodelistAliasRef);
                 sref = codelistRef.CodelistReference;
             }
 
@@ -204,7 +204,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
                 throw new ArgumentException("Codelist " + sref.MaintainableUrn + " Not found");
             }
 
-            return this.GetCode(codelist, sref.ChildReference.Id);
+            return GetCode(codelist, sref.ChildReference.Id);
         }
     }
 }

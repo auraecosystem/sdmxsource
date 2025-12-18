@@ -21,12 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Model;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.SubmissionResponse;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SubmissionResponse
 {
-    using Org.Sdmxsource.Sdmx.Api.Model;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.SubmissionResponse;
-
     /// <summary>
     ///     The submit subscription response impl.
     /// </summary>
@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SubmissionResponse
             string subscriberId)
             : base(structureReference, errorList)
         {
-            this._subscriberId = subscriberId;
+            _subscriberId = subscriberId;
         }
 
         /// <summary>
@@ -65,7 +65,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SubmissionResponse
         {
             get
             {
-                return this._subscriberId;
+                return _subscriberId;
             }
         }
     }

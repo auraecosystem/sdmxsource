@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="MetadataSuperObject.cs" company="EUROSTAT">
 //   Date Created : 2016-02-15
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Metadata;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
 {
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Metadata;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
-
     /// <summary>
     ///     MetadataSuperObject class
     /// </summary>
@@ -44,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// <summary>
         ///     The metadata set
         /// </summary>
-        private readonly IList<IMetadataSetSuperObject> _metadataSet = new List<IMetadataSetSuperObject>();
+        private readonly List<IMetadataSetSuperObject> _metadataSet = new List<IMetadataSetSuperObject>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MetadataSuperObject" /> class.
@@ -54,10 +54,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         public MetadataSuperObject(IMetadata builtFrom, IIdentifiableRetrievalManager retrievalManager)
             : base(builtFrom)
         {
-            this._builtFrom = builtFrom;
+            _builtFrom = builtFrom;
             foreach (IMetadataSet currentMs in builtFrom.MetadataSet)
             {
-                this._metadataSet.Add(new MetadataSetSuperObject(currentMs, retrievalManager));
+                _metadataSet.Add(new MetadataSetSuperObject(currentMs, retrievalManager));
             }
         }
 
@@ -71,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return this._builtFrom;
+                return _builtFrom;
             }
         }
 
@@ -86,9 +86,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
             get
             {
                 ISet<IMaintainableObject> returnSet = base.CompositeObjects;
-                if (this._metadataSet != null)
+                if (_metadataSet != null)
                 {
-                    foreach (IMetadataSetSuperObject mds in this._metadataSet)
+                    foreach (IMetadataSetSuperObject mds in _metadataSet)
                     {
                         foreach (IMaintainableObject co in mds.CompositeObjects)
                         {
@@ -108,7 +108,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return new List<IMetadataSetSuperObject>(this._metadataSet);
+                return new List<IMetadataSetSuperObject>(_metadataSet);
             }
         }
     }

@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="DataStructureCrossReferenceUpdaterEngine.cs" company="EUROSTAT">
 //   Date Created : 2013-03-20
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,15 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-
     /// <summary>
     ///     TODO: Update summary.
     /// </summary>
@@ -67,17 +67,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
 
             if (dsd.DimensionList != null && dsd.DimensionList.Dimensions != null)
             {
-                this.UpdateComponentReferences(dsd.DimensionList.Dimensions, updateReferences);
+                UpdateComponentReferences(dsd.DimensionList.Dimensions, updateReferences);
             }
 
             if (dsd.AttributeList != null && dsd.AttributeList.Attributes != null)
             {
-                this.UpdateComponentReferences(dsd.AttributeList.Attributes, updateReferences);
+                UpdateComponentReferences(dsd.AttributeList.Attributes, updateReferences);
             }
 
             if (dsd.MeasureList != null && dsd.MeasureList.PrimaryMeasure != null)
             {
-                this.UpdateComponentReferences(dsd.MeasureList.PrimaryMeasure, updateReferences);
+                UpdateComponentReferences(dsd.MeasureList.PrimaryMeasure, updateReferences);
             }
 
             return dsd.ImmutableInstance;

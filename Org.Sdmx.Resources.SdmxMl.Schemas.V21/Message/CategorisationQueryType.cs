@@ -21,15 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Xml.Linq;
+
+using Xml.Schema.Linq;
+
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Diagnostics;
-    using System.Xml.Linq;
-
-    using Xml.Schema.Linq;
-
     /// <summary>
     ///     The categorisation query type.
     /// </summary>
@@ -97,13 +97,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = this.GetElement(_headerXName);
+                XElement x = GetElement(_headerXName);
                 return (BasicHeaderType)x;
             }
 
             set
             {
-                this.SetElement(_headerXName, value);
+                SetElement(_headerXName, value);
             }
         }
 
@@ -117,13 +117,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = this.GetElement(_contentsXName);
+                XElement x = GetElement(_contentsXName);
                 return (Query.CategorisationQueryType)x;
             }
 
             set
             {
-                this.SetElement(_contentsXName, value);
+                SetElement(_contentsXName, value);
             }
         }
 

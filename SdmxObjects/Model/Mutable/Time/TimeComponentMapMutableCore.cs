@@ -20,14 +20,14 @@
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Time;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Time;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Time
 {
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Time;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Time;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-
     // Defines the rules for mapping a Component whose value defines a point in time, 
     // but where the syntax of time does not match the SDMX specification.
     // The exact rules for how the source value is formatted are defined in sub interfaces,
@@ -47,11 +47,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Time
         public TimeComponentMapMutableCore(ITimeComponentMapObject bean, IStructureMapV3Mutable parent):base(bean)
         {
             // Initialize properties from the provided bean
-            this.sourceComponent = bean.SourceComponent;
-            this.targetComponent = bean.SourceComponent;
-            this.outputFrequencyId = bean.OutputFrequencyId;
-            this.outputFrequencyDimId = bean.OutputFrequencyDimId;
-            this.periodResolution = bean.PeriodResolution;
+            sourceComponent = bean.SourceComponent;
+            targetComponent = bean.SourceComponent;
+            outputFrequencyId = bean.OutputFrequencyId;
+            outputFrequencyDimId = bean.OutputFrequencyDimId;
+            periodResolution = bean.PeriodResolution;
         }
 
         // Gets/sets the source component defining the time

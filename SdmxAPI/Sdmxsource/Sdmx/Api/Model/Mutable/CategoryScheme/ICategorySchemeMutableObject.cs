@@ -21,15 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme
 {
-    #region Using directives
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-
-    #endregion
-
     /// <summary>
     ///     The CategorySchemeMutableObject interface.
     /// </summary>

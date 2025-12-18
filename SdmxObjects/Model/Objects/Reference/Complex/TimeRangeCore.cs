@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="TimeRangeCore.cs" company="EUROSTAT">
 //   Date Created : 2013-05-31
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,18 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
 {
-    #region Using directives
-
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
-
-    #endregion
-
     /// <summary>
     ///     The time range core.
     /// </summary>
@@ -84,18 +82,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         /// </param>
         public TimeRangeCore(bool range, ISdmxDate startDate, ISdmxDate endDate, bool startInclusive, bool endInclusive)
         {
-            this._range = range;
-            this._startDate = startDate;
-            this._endDate = endDate;
-            this._startInclusive = startInclusive;
-            this._endInclusive = endInclusive;
+            _range = range;
+            _startDate = startDate;
+            _endDate = endDate;
+            _startInclusive = startInclusive;
+            _endInclusive = endInclusive;
 
             if (startDate == null && endDate == null)
             {
                 throw new SdmxSemmanticException("When setting range, cannot have both start/end periods null.");
             }
 
-            if (this._range)
+            if (_range)
             {
                 if (startDate == null || endDate == null)
                 {
@@ -119,7 +117,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return this._endDate;
+                return _endDate;
             }
         }
 
@@ -133,7 +131,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return this._endInclusive;
+                return _endInclusive;
             }
         }
 
@@ -148,7 +146,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return this._range;
+                return _range;
             }
         }
 
@@ -162,7 +160,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return this._startInclusive;
+                return _startInclusive;
             }
         }
 
@@ -176,7 +174,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return this._startDate;
+                return _startDate;
             }
         }
     }

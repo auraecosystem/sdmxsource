@@ -22,18 +22,12 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Io.Sdmx.Api.Singleton;
+using Io.Sdmx.Utils.Core.Application;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.OrgScheme
 {
-    using System;
-    using Io.Sdmx.Api.Singleton;
-    using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
-    using Io.Sdmx.Utils.Core.Application;
-    using Io.Sdmx.Utils.Core.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-
     public class StaxDataProviderSchemeWriterEngineV3 : StaxAbstractOrganisationSchemeWriterEngine<IDataProviderScheme,IDataProvider>, IFusionSingleton
     {
         private static StaxDataProviderSchemeWriterEngineV3 _instance;

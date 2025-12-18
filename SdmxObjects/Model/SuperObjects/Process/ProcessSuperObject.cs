@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+using System.Linq;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Process;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Process
 {
-    using System.Collections.Generic;
-    using System.Linq;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Process;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
-
     /// <summary>
     ///     ProcessSuperObject class
     /// </summary>
@@ -44,8 +44,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Process
         public ProcessSuperObject(IProcessObject process, IList<IProcessStepSuperObject> processSteps)
             : base(process)
         {
-            this.Process = process;
-            this.ProcessSteps = processSteps;
+            Process = process;
+            ProcessSteps = processSteps;
         }
 
         /// <summary>
@@ -59,8 +59,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Process
             get
             {
                 ISet<IMaintainableObject> returnSet = base.CompositeObjects;
-                returnSet.Add(this.Process);
-                this.AddToSet(returnSet, this.ProcessSteps.ToList());
+                returnSet.Add(Process);
+                AddToSet(returnSet, ProcessSteps.ToList());
                 return returnSet;
             }
         }

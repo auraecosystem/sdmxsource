@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ISchemaWriterManager.cs" company="EUROSTAT">
 //   Date Created : 2013-05-21
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,18 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.Collections.Generic;
+using System.IO;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Format;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
+
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Output
 {
-    #region Using directives
-
-    using System.Collections.Generic;
-    using System.IO;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Format;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
-
-    #endregion
-
     /// <summary>
     ///     The schema writer manager interface
     /// </summary>

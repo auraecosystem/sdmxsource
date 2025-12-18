@@ -1,16 +1,13 @@
 using System.IO;
 using System.Linq;
-using CsvHelper;
 using NUnit.Framework;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Model.Format;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
 using Org.Sdmxsource.Sdmx.Structureparser.Manager;
 using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
 using Org.Sdmxsource.Util;
 using Org.Sdmxsource.Util.Io;
-using Org.Sdmxsource.XmlHelper;
 
 namespace SdmxStructureParserTests
 {

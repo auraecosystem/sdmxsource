@@ -21,18 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Collections.Generic;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Web;
+
 namespace Org.Sdmxsource.Util.Model.Impl
 {
-    #region Using directives
-
-    using System;
-    using System.Collections.Generic;
-    using System.Text;
-    using System.Text.RegularExpressions;
-    using System.Web;
-
-    #endregion
-
     /// <summary>
     ///     The error report.
     /// </summary>
@@ -64,7 +62,7 @@ namespace Org.Sdmxsource.Util.Model.Impl
         /// </summary>
         public ErrorReport()
         {
-            this._errorMessage = new List<string>();
+            _errorMessage = new List<string>();
         }
 
         /// <summary>
@@ -75,10 +73,10 @@ namespace Org.Sdmxsource.Util.Model.Impl
         /// </param>
         private ErrorReport(Exception e)
         {
-            this._errorMessage = new List<string>();
-            this.AddErrorMessage(e);
-            this._ex = e;
-            this._errorMessage.Reverse();
+            _errorMessage = new List<string>();
+            AddErrorMessage(e);
+            _ex = e;
+            _errorMessage.Reverse();
 
             // TODO errorMessagesAsByteArray = su.SerializeAsChunkedByteArray(errorMessage,
             // TODO         CHUNK_SIZE);
@@ -92,9 +90,9 @@ namespace Org.Sdmxsource.Util.Model.Impl
         /// </param>
         private ErrorReport(string msg)
         {
-            this._errorMessage = new List<string>();
-            this.AddErrorMessage(msg);
-            this._errorMessage.Reverse();
+            _errorMessage = new List<string>();
+            AddErrorMessage(msg);
+            _errorMessage.Reverse();
 
             // TODO errorMessagesAsByteArray = su.SerializeAsChunkedByteArray(errorMessage,
             // TODO         CHUNK_SIZE);
@@ -111,10 +109,10 @@ namespace Org.Sdmxsource.Util.Model.Impl
         /// </param>
         private ErrorReport(string msg, Exception e)
         {
-            this._errorMessage = new List<string>();
-            this.AddErrorMessage(msg, e);
-            this._ex = e;
-            this._errorMessage.Reverse();
+            _errorMessage = new List<string>();
+            AddErrorMessage(msg, e);
+            _ex = e;
+            _errorMessage.Reverse();
 
             // TODO errorMessagesAsByteArray = su.SerializeAsChunkedByteArray(errorMessage,
             // TODO         CHUNK_SIZE);
@@ -127,7 +125,7 @@ namespace Org.Sdmxsource.Util.Model.Impl
         {
             get
             {
-                return this._errorMessage;
+                return _errorMessage;
             }
         }
 
@@ -138,12 +136,12 @@ namespace Org.Sdmxsource.Util.Model.Impl
         {
             get
             {
-                return this._errorType;
+                return _errorType;
             }
 
             set
             {
-                this._errorType = value;
+                _errorType = value;
             }
         }
 
@@ -154,7 +152,7 @@ namespace Org.Sdmxsource.Util.Model.Impl
         {
             get
             {
-                return this._ex;
+                return _ex;
             }
         }
 
@@ -165,12 +163,12 @@ namespace Org.Sdmxsource.Util.Model.Impl
         {
             get
             {
-                return this._id;
+                return _id;
             }
 
             set
             {
-                this._id = value;
+                _id = value;
             }
         }
 
@@ -186,7 +184,7 @@ namespace Org.Sdmxsource.Util.Model.Impl
                 // valid characters.
                 var sb = new StringBuilder();
 
-                foreach (string currentMessage in this._errorMessage)
+                foreach (string currentMessage in _errorMessage)
                 {
                     sb.Append("Caused By " + HttpUtility.HtmlEncode(currentMessage));
                 }
@@ -276,7 +274,7 @@ namespace Org.Sdmxsource.Util.Model.Impl
         {
             var sb = new StringBuilder();
 
-            foreach (string currentMessage in this._errorMessage)
+            foreach (string currentMessage in _errorMessage)
             {
                 sb.Append(currentMessage);
             }
@@ -297,18 +295,18 @@ namespace Org.Sdmxsource.Util.Model.Impl
                 string errorMessageStr = e.Message;
                 if (string.IsNullOrEmpty(errorMessageStr))
                 {
-                    this._errorMessage.Add("Error message is empty");
+                    _errorMessage.Add("Error message is empty");
                 }
                 else
                 {
                     string[] currentErrors = Regex.Split(errorMessageStr, Environment.NewLine);
                     foreach (string currentError in currentErrors)
                     {
-                        this._errorMessage.Add(currentError);
+                        _errorMessage.Add(currentError);
                     }
                 }
 
-                this.AddErrorMessage(e.InnerException);
+                AddErrorMessage(e.InnerException);
             }
         }
 
@@ -320,7 +318,7 @@ namespace Org.Sdmxsource.Util.Model.Impl
         /// </param>
         private void AddErrorMessage(string msg)
         {
-            this._errorMessage.Add(msg);
+            _errorMessage.Add(msg);
         }
 
         /// <summary>
@@ -336,8 +334,8 @@ namespace Org.Sdmxsource.Util.Model.Impl
         {
             if (e != null)
             {
-                this._errorMessage.Add(msg + ": " + e.Message);
-                this.AddErrorMessage(e.InnerException);
+                _errorMessage.Add(msg + ": " + e.Message);
+                AddErrorMessage(e.InnerException);
             }
         }
 

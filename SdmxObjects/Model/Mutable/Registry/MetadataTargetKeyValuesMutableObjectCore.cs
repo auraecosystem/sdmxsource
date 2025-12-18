@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="MetadataTargetKeyValuesMutableObjectCore.cs" company="EUROSTAT">
 //   Date Created : 2013-03-14
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,19 +21,17 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
 {
-    #region Using directives
-
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-
-    #endregion
-
     /// <summary>
     ///     The MetadataTargetKeyValuesMutableObjectCore class.
     /// </summary>
@@ -42,13 +40,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <summary>
         ///     The dataset references
         /// </summary>
-        private readonly IList<IDataSetReferenceMutableObject> _datasetReferences =
+        private readonly List<IDataSetReferenceMutableObject> _datasetReferences =
             new List<IDataSetReferenceMutableObject>();
 
         /// <summary>
         ///     The object references
         /// </summary>
-        private readonly IList<IStructureReference> _objectReferences = new List<IStructureReference>();
+        private readonly List<IStructureReference> _objectReferences = new List<IStructureReference>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MetadataTargetKeyValuesMutableObjectCore" /> class.
@@ -66,12 +64,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             foreach (ICrossReference crossRef in createdFrom.ObjectReferences)
             {
-                this._objectReferences.Add(new StructureReferenceImpl(crossRef.TargetUrn));
+                _objectReferences.Add(new StructureReferenceImpl(crossRef.TargetUrn));
             }
 
             foreach (IDataSetReference dsref in createdFrom.DatasetReferences)
             {
-                this._datasetReferences.Add(new DataSetReferenceMutableObjectCore(dsref));
+                _datasetReferences.Add(new DataSetReferenceMutableObjectCore(dsref));
             }
         }
 
@@ -85,7 +83,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._datasetReferences;
+                return _datasetReferences;
             }
         }
 
@@ -99,7 +97,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._objectReferences;
+                return _objectReferences;
             }
         }
 
@@ -109,7 +107,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <param name="reference">The reference.</param>
         public void AddDatasetReference(IDataSetReferenceMutableObject reference)
         {
-            this._datasetReferences.Add(reference);
+            _datasetReferences.Add(reference);
         }
 
         /// <summary>
@@ -118,7 +116,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <param name="sref">The reference.</param>
         public void AddObjectReference(IStructureReference sref)
         {
-            this._objectReferences.Add(sref);
+            _objectReferences.Add(sref);
         }
     }
 }

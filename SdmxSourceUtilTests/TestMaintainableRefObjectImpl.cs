@@ -23,14 +23,13 @@
 // -----------------------------------------------------------------------
 
 using NSubstitute;
+using NUnit.Framework;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
 namespace SdmxSourceUtilTests
 {
-    using NUnit.Framework;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-
     /// <summary>
     /// Test unit for <see cref="MaintainableRefObjectImpl"/>
     /// </summary>

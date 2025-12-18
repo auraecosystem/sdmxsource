@@ -154,30 +154,30 @@ public class JsovV20DataWriterEngineAlt : IDataWriterEngine
             throw new ArgumentNullException(nameof(translator));
         }
 
-        this._jsonGenerator = new JsonGenerator(new StreamWriter(outStream, new UTF8Encoding(false)));
+        _jsonGenerator = new JsonGenerator(new StreamWriter(outStream, new UTF8Encoding(false)));
         _jsonGenerator.Formatting = Newtonsoft.Json.Formatting.Indented;
-        this._seriesWriter = new SeriesJsonWriter(_jsonGenerator);
-        this._obsWriter = new ObsJsonWriter(_jsonGenerator);
-        this._dimensionGroupWriter = new DimensionGroupJsonWriter(_jsonGenerator);
-        this._datasetWriter = new DatasetJsonWriter(_jsonGenerator);
-        this._superObjectRetrievalManager = superObjectRetrievalManager;
-        this._objectRetrievalManager = objectRetrievalManager;
+        _seriesWriter = new SeriesJsonWriter(_jsonGenerator);
+        _obsWriter = new ObsJsonWriter(_jsonGenerator);
+        _dimensionGroupWriter = new DimensionGroupJsonWriter(_jsonGenerator);
+        _datasetWriter = new DatasetJsonWriter(_jsonGenerator);
+        _superObjectRetrievalManager = superObjectRetrievalManager;
+        _objectRetrievalManager = objectRetrievalManager;
         _headerWriter = new DocumentHeaderMetaWriter(_jsonGenerator, translator);
-        this.Translator = translator;
+        Translator = translator;
         _useHierarchicalCodelists = useHierarchicalCodelists;
-        _datasetStructureIndex = new DatasetStructureIndex(this._superObjectRetrievalManager, objectRetrievalManager);
+        _datasetStructureIndex = new DatasetStructureIndex(_superObjectRetrievalManager, objectRetrievalManager);
     }
 
     /// <inheritdoc />
     public void Dispose()
     {
-        this.Dispose(true);
+        Dispose(true);
     }
 
     /// <inheritdoc />
     public void WriteHeader(IHeader header)
     {
-        this._header = header;
+        _header = header;
     }
 
     /// <inheritdoc />
@@ -185,7 +185,7 @@ public class JsovV20DataWriterEngineAlt : IDataWriterEngine
     {
         _footers = footer;
         // TODO write error
-        this.Dispose();
+        Dispose();
     }
 
     /// <inheritdoc />
@@ -204,25 +204,25 @@ public class JsovV20DataWriterEngineAlt : IDataWriterEngine
         _dataPosition = JsonDataPosition.Dataset;
         var dimensionAtObservation = GetDimensionAtObservation(dsd, header);
         
-        this._isFlat = dimensionAtObservation == DatasetStructureReference.AllDimensions;
-        this._dimensionAtObservation = _isFlat
+        _isFlat = dimensionAtObservation == DatasetStructureReference.AllDimensions;
+        _dimensionAtObservation = _isFlat
                         ? Util.Sdmx.DimensionAtObservationHelper.BuildEffectiveDimensionAtObservation(dimensionAtObservation, dsd, dsd.TimeDimension!=null)
                         : dimensionAtObservation;
          
         _datasetWriter.Start();
         _datasetWriter.SetAction(header.Action);
         _datasetWriter.SetContext(dsd.AsReference);
-        this._specificDataSetStateIndex =_datasetStructureIndex.StartNewDataset(dataflow, dsd,  this._dimensionAtObservation, this._isFlat);
+        _specificDataSetStateIndex =_datasetStructureIndex.StartNewDataset(dataflow, dsd,  _dimensionAtObservation, _isFlat);
         
-        this.BindHierarchicalCodelists(dataflow, dsd);
+        BindHierarchicalCodelists(dataflow, dsd);
         var dataflowAndDatasetAnnotations = dsd.Annotations.Union(dataflow?.Annotations ?? []).Union(annotations ?? []).ToArray();
         _datasetKeyBuilder = new DatasetAttributeKeyBuilder(_specificDataSetStateIndex, _datasetStructureIndex)
             .WithDataflow(dataflow)
             .WithDataStructure(dsd)
             .WithAnnotations(dataflowAndDatasetAnnotations);
 
-        this.Dataflow = dataflow;
-        this.DataStructureDefinition = dsd;
+        Dataflow = dataflow;
+        DataStructureDefinition = dsd;
     }
 
     private IDataStructureObject DataStructureDefinition { get; set; }
@@ -274,7 +274,7 @@ public class JsovV20DataWriterEngineAlt : IDataWriterEngine
 
     private void FlushSeries()
     {
-        if (this._seriesKeyBuilder == null)
+        if (_seriesKeyBuilder == null)
         {
             return;
         }
@@ -522,7 +522,7 @@ public class JsovV20DataWriterEngineAlt : IDataWriterEngine
     /// </param>
     protected virtual void Dispose(bool disposable)
     {
-        if (this._disposed)
+        if (_disposed)
         {
             return;
         }
@@ -536,7 +536,7 @@ public class JsovV20DataWriterEngineAlt : IDataWriterEngine
                 structureSectionWriter.WriteStructures();
                 _jsonGenerator.WriteEndObject(); // close data
                 IList<IFooterMessage> errors = structureSectionWriter.Errors;
-                if (ObjectUtil.ValidArray(this._footers)) 
+                if (ObjectUtil.ValidArray(_footers)) 
                 { 
                    errors = errors.Union(_footers).ToArray();
                 }
@@ -544,10 +544,10 @@ public class JsovV20DataWriterEngineAlt : IDataWriterEngine
                 errorWriter.WriteErrors();
             }
 
-            this._jsonGenerator?.Close();
+            _jsonGenerator?.Close();
         }
 
-        this._disposed = true;
+        _disposed = true;
     }
 
 
@@ -609,7 +609,7 @@ public class JsovV20DataWriterEngineAlt : IDataWriterEngine
     /// <exception cref="System.InvalidOperationException">Data Writer has already been closed and cannot have any more information written to it!</exception>
     private void CheckClosed()
     {
-        if (this._disposed)
+        if (_disposed)
         {
             throw new InvalidOperationException("Data Writer has already been closed and cannot have any more information written to it!");
         }
@@ -620,12 +620,12 @@ public class JsovV20DataWriterEngineAlt : IDataWriterEngine
     {
         if (_useHierarchicalCodelists)
         {
-            var lang = this.Translator.SelectedLanguage;
+            var lang = Translator.SelectedLanguage;
 
-            this._hclDictionary = HclSupport.RetrieveHclCodes(
+            _hclDictionary = HclSupport.RetrieveHclCodes(
                 dataflow, 
                 dsd, 
-                this._objectRetrievalManager, 
+                _objectRetrievalManager, 
                 lang?.TwoLetterISOLanguageName
             );
         }

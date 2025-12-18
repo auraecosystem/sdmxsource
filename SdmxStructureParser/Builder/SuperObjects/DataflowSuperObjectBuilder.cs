@@ -21,21 +21,21 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using log4net;
+
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure;
+using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
+using UtilSuperObjects = Org.Sdmxsource.Sdmx.Util.Objects.Container.SuperObjects;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 {
-    using System;
-
-    using log4net;
-
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;  
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure;
-    using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-
     /// <summary>
     ///     DataflowSuperObjectBuilder class
     /// </summary>
@@ -89,7 +89,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 
             if (existingBeans == null)
             {
-                existingBeans = new SuperObjects();
+                existingBeans = new UtilSuperObjects();
             }
 
             var superBeanRetrievalManager = new InMemorySdmxSuperObjectRetrievalManager(existingBeans);

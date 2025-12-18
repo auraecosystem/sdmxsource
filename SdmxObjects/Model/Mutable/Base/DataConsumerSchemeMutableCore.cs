@@ -21,15 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-
     /// <summary>
     ///     The data consumer scheme mutable core.
     /// </summary>
@@ -49,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             foreach (IDataConsumer idataConsumer in dataConsumerScheme.Items)
             {
-                this.AddItem(new DataConsumerMutableCore(idataConsumer));
+                AddItem(new DataConsumerMutableCore(idataConsumer));
             }
         }
 
@@ -80,10 +80,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <returns>The data consumer.</returns>
         public override IDataConsumerMutableObject CreateItem(string id, string name)
         {
-            IDataConsumerMutableObject consumerMutableCore = new DataConsumerMutableCore();
+            var consumerMutableCore = new DataConsumerMutableCore();
             consumerMutableCore.Id = id;
             consumerMutableCore.AddName("en", name);
-            this.AddItem(consumerMutableCore);
+            AddItem(consumerMutableCore);
             return consumerMutableCore;
         }
     }

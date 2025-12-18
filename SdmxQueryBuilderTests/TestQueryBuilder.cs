@@ -23,36 +23,35 @@
 // -----------------------------------------------------------------------
 
 using System.Linq;
+using System.Collections.Generic;
+using System.IO;
+
+using NUnit.Framework;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Factory;
+using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
+using Org.Sdmxsource.Sdmx.Api.Manager.Query;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
+using Org.Sdmxsource.Sdmx.Api.Model.Format;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Query;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory;
+using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager;
+using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model;
+using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
+using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util.Io;
 
 namespace SdmxQueryBuilderTests
 {
-    using System.Collections.Generic;
-    using System.IO;
-
-    using NUnit.Framework;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Factory;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Query;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
-    using Org.Sdmxsource.Sdmx.Api.Model.Format;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory;
-    using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager;
-    using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model;
-    using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
-    using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util.Io;
-
     /// <summary> Test unit class for <see cref="TestQueryBuilder"/> </summary>
     [TestFixture]
     public class TestQueryBuilder
@@ -419,7 +418,7 @@ namespace SdmxQueryBuilderTests
             Assert.True(filterCount == 2);
         }
 
-        private string  GetStructureQueryFormat(IStructureReference dataflowRef, string version, StructureQueryDetailEnumType structureQueryDetail, StructureReferenceDetailEnumType structureReference )
+        private static string  GetStructureQueryFormat(IStructureReference dataflowRef, string version, StructureQueryDetailEnumType structureQueryDetail, StructureReferenceDetailEnumType structureReference )
         {
             IStructureQueryFormat<string> structureQueryFormat = new RestQueryFormat();
             IStructureQueryFactory factory = new RestStructureQueryFactory();

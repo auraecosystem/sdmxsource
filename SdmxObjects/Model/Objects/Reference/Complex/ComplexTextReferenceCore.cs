@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ComplexTextReferenceCore.cs" company="EUROSTAT">
 //   Date Created : 2013-05-31
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,18 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
 {
-    #region Using directives
-
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
-
-    #endregion
-
     /// <summary>
     ///     The complex annotation reference.
     /// </summary>
@@ -67,7 +63,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         /// </param>
         public ComplexTextReferenceCore(string lang, TextSearch _operator, string searchParam)
         {
-            this._lang = lang;
+            _lang = lang;
 
             if (_operator == null)
             {
@@ -83,7 +79,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
                 throw new SdmxSemmanticException("Not provided text to search for. It should not be null or empty.");
             }
 
-            this._searchParam = searchParam;
+            _searchParam = searchParam;
         }
 
         /// <summary>
@@ -93,7 +89,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return this._lang;
+                return _lang;
             }
         }
 
@@ -104,7 +100,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return this._operator;
+                return _operator;
             }
         }
 
@@ -115,7 +111,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return this._searchParam;
+                return _searchParam;
             }
         }
     }

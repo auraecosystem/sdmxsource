@@ -21,18 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Sdmx.Util.Date
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Globalization;
-    using System.Linq;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-    using Org.Sdmxsource.Util.Extensions;
-
     /// <summary>
     ///     The date util.
     /// </summary>
@@ -263,14 +263,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                 throw new ArgumentNullException("dateObject");
             }
 
-            if (dateObject is DateTime)
+            if (dateObject is DateTime dateTime)
             {
-                return (DateTime)dateObject;
+                return dateTime;
             }
 
-            if (dateObject is DateTimeOffset)
+            if (dateObject is DateTimeOffset dateTimeOffset)
             {
-                return ((DateTimeOffset)dateObject).UtcDateTime;
+                return dateTimeOffset.UtcDateTime;
             }
 
             var dateString = dateObject as string;
@@ -317,14 +317,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                 throw new ArgumentNullException("dateObject");
             }
 
-            if (dateObject is DateTime)
+            if (dateObject is DateTime dateTime)
             {
-                return new DateTimeOffset((DateTime)dateObject);
+                return new DateTimeOffset(dateTime);
             }
 
-            if (dateObject is DateTimeOffset)
+            if (dateObject is DateTimeOffset dateTimeOffset)
             {
-                return (DateTimeOffset)dateObject;
+                return dateTimeOffset;
             }
 
             var dateTimeOffsetDuration = dateObject as DateTimeOffsetDuration;

@@ -37,7 +37,6 @@ using Org.Sdmxsource.Sdmx.Api.Model.Data;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
 using Org.Sdmxsource.Util;
 
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport.v200;
@@ -71,7 +70,7 @@ internal class GroupKeyBuilder : IKeyBuilder
         {
             throw new ArgumentNullException(nameof(dimensionKeyValue));
         }
-        this._componentsValues.Add(dimensionKeyValue.Concept, dimensionKeyValue);
+        _componentsValues.Add(dimensionKeyValue.Concept, dimensionKeyValue);
         return this;
     }
 
@@ -82,7 +81,7 @@ internal class GroupKeyBuilder : IKeyBuilder
             throw new ArgumentNullException(nameof(attributeKeyValue));
         }
 
-        this._componentsValues.Add(attributeKeyValue.Concept, attributeKeyValue);
+        _componentsValues.Add(attributeKeyValue.Concept, attributeKeyValue);
         return this;
     }
 
@@ -95,7 +94,7 @@ internal class GroupKeyBuilder : IKeyBuilder
     {
         if (ObjectUtil.ValidArray(annotations))
         {
-            this._annotatotions = annotations;
+            _annotatotions = annotations;
         }
         
         return this;

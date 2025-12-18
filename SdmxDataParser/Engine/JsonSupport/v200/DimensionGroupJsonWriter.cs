@@ -60,7 +60,7 @@ internal class DimensionGroupJsonWriter : IJsonWriter
         {
             _log.Debug("{dimensionGroupAttributes}");
             _status = SeriesWriterStatus.Started;
-            this._jsonGenerator.WriteObjectFieldStart("dimensionGroupAttributes");
+            _jsonGenerator.WriteObjectFieldStart("dimensionGroupAttributes");
         }
     }
 
@@ -74,7 +74,7 @@ internal class DimensionGroupJsonWriter : IJsonWriter
             case SeriesWriterStatus.Started:
                 _status = SeriesWriterStatus.Finished;
                 _log.Debug("{/dimensionGroupAttributes}");
-                this._jsonGenerator.WriteEndObject();
+                _jsonGenerator.WriteEndObject();
                 break;
         }
     }
@@ -91,10 +91,10 @@ internal class DimensionGroupJsonWriter : IJsonWriter
         }
 
         _log.Debug("{dimensionGroupAttribute}");
-        this._jsonGenerator.WriteArrayFieldStart(jsonKeyEntry.Key);
+        _jsonGenerator.WriteArrayFieldStart(jsonKeyEntry.Key);
         CommonWriter.WriteAttributes(_jsonGenerator, jsonKeyEntry.Attributes);
         CommonWriter.WriteAnnotationReferences(jsonKeyEntry.Annotations, _jsonGenerator);
-        this._jsonGenerator.WriteEndArray();
+        _jsonGenerator.WriteEndArray();
         _status = SeriesWriterStatus.Started;
         _log.Debug("{/dimensionGroupAttribute}");
     }

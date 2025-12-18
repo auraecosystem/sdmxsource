@@ -22,14 +22,14 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using SdmxCoreTests.TestInstances;
+using SdmxCoreTests.Format.Json.Engine.Structure.Writer.Sdmx.V2;
+using Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2;
+using NUnit.Framework;
+
 namespace SdmxCoreTests.Format.Json.Engine.Structure.Writer.V2
 {
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using SdmxCoreTests.TestInstances;
-    using SdmxCoreTests.Format.Json.Engine.Structure.Writer.Sdmx.V2;
-    using Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2;
-    using NUnit.Framework;
-
     public class TestSelectedLanguages : AbstractWriterTestsExtension
     {
         public TestSelectedLanguages()

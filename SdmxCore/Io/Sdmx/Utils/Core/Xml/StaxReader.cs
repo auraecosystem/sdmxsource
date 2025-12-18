@@ -22,17 +22,17 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Io.Sdmx.Api.Xml;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using System.Collections.Generic;
+using System.IO;
+using System.Text;
+using System.Xml;
+using Org.Sdmxsource.Util.Io;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Io.Sdmx.Utils.Core.Xml
 {
-    using Io.Sdmx.Api.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Text;
-    using System.Xml;
-    using Org.Sdmxsource.Util.Io;
-    using Org.Sdmxsource.Util.Extensions;
-
     public class StaxReader : IStaxReader
     {
         private Stack<string> _stack = new Stack<string>();
@@ -40,7 +40,7 @@ namespace Io.Sdmx.Utils.Core.Xml
         private Stream _stream;
         private XmlReader _streamReader;
 
-        private IDictionary<string, string> _attributes;
+        private Dictionary<string, string> _attributes;
         private string _elementName;
         private bool _isStartElement;
         private bool _pop;
@@ -48,7 +48,7 @@ namespace Io.Sdmx.Utils.Core.Xml
 
         public StaxReader(IReadableDataLocation rdl)
         {
-            this._rdl = rdl;
+            _rdl = rdl;
             Reset();
         }
 

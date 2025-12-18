@@ -21,11 +21,11 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.EdiParser.Model.Document;
+
 namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
 {
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.EdiParser.Model.Document;
-
     /// <summary>
     ///     The EdiParseEngine interface.
     /// </summary>

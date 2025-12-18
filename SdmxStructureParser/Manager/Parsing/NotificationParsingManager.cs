@@ -21,24 +21,24 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.IO;
+using System.Xml;
+
+using log4net;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry;
+using Org.Sdmxsource.Util.Log;
+using Org.Sdmxsource.XmlHelper;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
 {
-    using System;
-    using System.IO;
-    using System.Xml;
-
-    using log4net;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry;
-    using Org.Sdmxsource.Util.Log;
-    using Org.Sdmxsource.XmlHelper;
-
     /// <summary>
     ///     The notification parsing manager implementation.
     /// </summary>
@@ -88,7 +88,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
             LoggingUtil.Debug(_log, "Parse Structure request, for xml at location: " + dataLocation);
             INotificationEvent notificationEvent;
 
-            SdmxSchemaEnumType schemaVersion = this.GetSchemaVersion(dataLocation);
+            SdmxSchemaEnumType schemaVersion = GetSchemaVersion(dataLocation);
             LoggingUtil.Debug(_log, "Schema Version Determined to be : " + schemaVersion);
 
             ////XMLParser.ValidateXml(dataLocation, schemaVersion);

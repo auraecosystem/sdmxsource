@@ -22,15 +22,15 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Factory;
+using Org.Sdmxsource.Sdmx.Api.Manager.Query;
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
+using Org.Sdmxsource.Sdmx.Api.Model.Format;
+using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
 {
-    using Org.Sdmxsource.Sdmx.Api.Factory;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Query;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
-    using Org.Sdmxsource.Sdmx.Api.Model.Format;
-    using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory;
-    using Org.Sdmxsource.Util;
-
     /// <summary>
     ///  Checks each <see cref="IDataQueryWriterFactory"/> registered to the Spring beans framework asking each one in turn to
     ///  obtain a query writer.  The first  <see cref="IDataQueryWriterFactory"/> to respond with a not null value, will be used.
@@ -40,14 +40,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
         private readonly IDataQueryWriterFactory [] _writerFactories;
         public DataQueryWriterManager(params IDataQueryWriterFactory[] writerFactories)
         {
-            this._writerFactories = ObjectUtil.ValidArray(writerFactories)
+            _writerFactories = ObjectUtil.ValidArray(writerFactories)
                                              ? writerFactories
                                              : new IDataQueryWriterFactory[] { new RestDataQueryWriterFactoryV2() };
         }
 
         public void WriteDataQuery<T>(ICommonDataQuery dataQuery, IDataQueryWithWriterFormat<T> dataQueryWithWriterFormat)
         {
-            foreach (var writerFactory in this._writerFactories)
+            foreach (var writerFactory in _writerFactories)
             {
                 var dataQueryWriter = writerFactory.GetDataQueryWriter(dataQueryWithWriterFormat);
                 if (dataQueryWriter != null)

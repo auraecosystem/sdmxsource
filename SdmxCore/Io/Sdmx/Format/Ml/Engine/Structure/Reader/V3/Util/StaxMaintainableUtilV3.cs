@@ -21,18 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 
+using Io.Sdmx.Api.Xml;
+using Io.Sdmx.Format.Ml.Util;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Util.Objects;
+using System;
+using System.Collections.Generic;
+
 // -----------------------------------------------------------------------
 
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util
 {
-    using Io.Sdmx.Api.Xml;
-    using Io.Sdmx.Format.Ml.Util;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Util.Objects;
-    using System;
-    using System.Collections.Generic;
-
     public class StaxMaintainableUtilV3
     {
 

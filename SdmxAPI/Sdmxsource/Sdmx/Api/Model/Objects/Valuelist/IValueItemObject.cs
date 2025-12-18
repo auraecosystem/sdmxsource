@@ -22,10 +22,10 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Valuelist
 {
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
     /// <summary> 
     /// An item in a value list, which has an Id (potentially non-sdmx conformant) and a value which may or may not be multilingual 
     /// </summary> 

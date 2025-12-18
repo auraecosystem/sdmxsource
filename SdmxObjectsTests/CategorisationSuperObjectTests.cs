@@ -23,14 +23,10 @@
 // -----------------------------------------------------------------------
 
 using NUnit.Framework;
-
-using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
 using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme;
-using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
 using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
-using Org.Sdmxsource.Util.Io;
 
 namespace SdmxObjectsTests
 {

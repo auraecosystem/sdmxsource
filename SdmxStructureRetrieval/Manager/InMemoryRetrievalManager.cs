@@ -21,37 +21,37 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using log4net;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
+using Org.Sdmxsource.Sdmx.Api.Manager.Persist;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.CrossReference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.ProcessExt;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Query;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.StructureRetrieval.Engine;
+using Org.Sdmxsource.Sdmx.Util.Objects;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+
 namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
 {
-    using System;
-    using System.Collections.Generic;
-
-    using log4net;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Persist;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.CrossReference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.ProcessExt;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.StructureRetrieval.Engine;
-    using Org.Sdmxsource.Sdmx.Util.Objects;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-
     /// <summary>
     ///     The local retrieval manager provides interfaces to retrieve structures off an in memory storage of the
     ///     ISdmxObjects.
@@ -203,7 +203,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </summary>
         public InMemoryRetrievalManager()
         {
-            this._sdmxObjects = new SdmxObjectsImpl();
+            _sdmxObjects = new SdmxObjectsImpl();
         }
 
         /// <summary>
@@ -237,14 +237,14 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         {
             if (crossReferenceRetrievalManager != null)
             {
-                this.CrossReferenceRetrievalManager = crossReferenceRetrievalManager;
+                CrossReferenceRetrievalManager = crossReferenceRetrievalManager;
             }
 
             if (seed != null)
             {
                 if (structureParsingManager != null)
                 {
-                    this._sdmxObjects = structureParsingManager.ParseStructures(seed).GetStructureObjects(false);
+                    _sdmxObjects = structureParsingManager.ParseStructures(seed).GetStructureObjects(false);
                 }
             }
         }
@@ -262,12 +262,12 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             ISdmxObjects objects, 
             ICrossReferencedRetrievalManager crossReferenceRetrievalManager)
         {
-            this._agencySchemeExtractor = new ResultExtractor<IAgencyScheme>();
-            this._sdmxObjects = objects ?? new SdmxObjectsImpl();
+            _agencySchemeExtractor = new ResultExtractor<IAgencyScheme>();
+            _sdmxObjects = objects ?? new SdmxObjectsImpl();
 
             if (crossReferenceRetrievalManager != null)
             {
-                this.CrossReferenceRetrievalManager = crossReferenceRetrievalManager;
+                CrossReferenceRetrievalManager = crossReferenceRetrievalManager;
             }
         }
 
@@ -297,7 +297,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             }
 
             _log.DebugFormat("deleteStructure:{0}", maintainable.Urn);
-            this._sdmxObjects.RemoveMaintainable(maintainable);
+            _sdmxObjects.RemoveMaintainable(maintainable);
         }
 
         /// <summary>
@@ -318,7 +318,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
 
             foreach (IMaintainableObject currentMaint in beans0.GetAllMaintainables())
             {
-                this._sdmxObjects.RemoveMaintainable(currentMaint);
+                _sdmxObjects.RemoveMaintainable(currentMaint);
             }
         }
 
@@ -334,7 +334,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         public virtual IAgencyScheme GetAgencySchemeObject(IMaintainableRefObject xref)
         {
             IMaintainableObject maint =
-                MaintainableUtil<IAgencyScheme>.ResolveReference(this._sdmxObjects.AgenciesSchemes, xref);
+                MaintainableUtil<IAgencyScheme>.ResolveReference(_sdmxObjects.AgenciesSchemes, xref);
             return (IAgencyScheme)maint;
         }
 
@@ -360,12 +360,12 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             if (returnStub)
             {
                 IMaintainableObject maint =
-                    this.ServiceRetrievalManager.CreateStub(
-                        MaintainableUtil<IAgencyScheme>.ResolveReference(this._sdmxObjects.AgenciesSchemes, xref));
+                    ServiceRetrievalManager.CreateStub(
+                        MaintainableUtil<IAgencyScheme>.ResolveReference(_sdmxObjects.AgenciesSchemes, xref));
                 return (IAgencyScheme)maint;
             }
 
-            return this.GetAgencySchemeObject(xref);
+            return GetAgencySchemeObject(xref);
         }
 
         /// <summary>
@@ -379,7 +379,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<IAgencyScheme> GetAgencySchemeObjects(IMaintainableRefObject xref)
         {
-            return this._sdmxObjects.GetAgenciesSchemes(xref);
+            return _sdmxObjects.GetAgenciesSchemes(xref);
         }
 
         /// <summary>
@@ -397,8 +397,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public override ISet<IAgencyScheme> GetAgencySchemeObjects(IMaintainableRefObject xref, bool returnStub)
         {
-            return this._agencySchemeExtractor.FilterResults(
-                this._sdmxObjects.GetAgenciesSchemes(xref), 
+            return _agencySchemeExtractor.FilterResults(
+                _sdmxObjects.GetAgenciesSchemes(xref), 
                 false, 
                 returnStub);
         }
@@ -416,7 +416,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         {
             IMaintainableObject maint =
                 MaintainableUtil<IAttachmentConstraintObject>.ResolveReference(
-                    this._sdmxObjects.AttachmentConstraints, 
+                    _sdmxObjects.AttachmentConstraints, 
                     xref);
             return (IAttachmentConstraintObject)maint;
         }
@@ -443,14 +443,14 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             if (returnStub)
             {
                 IMaintainableObject maint =
-                    this.ServiceRetrievalManager.CreateStub(
+                    ServiceRetrievalManager.CreateStub(
                         MaintainableUtil<IAttachmentConstraintObject>.ResolveReference(
-                            this._sdmxObjects.AttachmentConstraints, 
+                            _sdmxObjects.AttachmentConstraints, 
                             xref));
                 return (IAttachmentConstraintObject)maint;
             }
 
-            return this.GetAttachmentConstraint(xref);
+            return GetAttachmentConstraint(xref);
         }
 
         /// <summary>
@@ -464,7 +464,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<IAttachmentConstraintObject> GetAttachmentConstraints(IMaintainableRefObject xref)
         {
-            return this._sdmxObjects.GetAttachmentConstraints(xref);
+            return _sdmxObjects.GetAttachmentConstraints(xref);
         }
 
         /// <summary>
@@ -490,8 +490,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             bool returnLatest, 
             bool returnStub)
         {
-            return this._attachmentConstraintExtractor.FilterResults(
-                this._sdmxObjects.GetAttachmentConstraints(xref), 
+            return _attachmentConstraintExtractor.FilterResults(
+                _sdmxObjects.GetAttachmentConstraints(xref), 
                 returnLatest, 
                 returnStub);
         }
@@ -508,7 +508,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         public virtual ICategorisationObject GetCategorisation(IMaintainableRefObject xref)
         {
             IMaintainableObject maint =
-                MaintainableUtil<ICategorisationObject>.ResolveReference(this._sdmxObjects.Categorisations, xref);
+                MaintainableUtil<ICategorisationObject>.ResolveReference(_sdmxObjects.Categorisations, xref);
             return (ICategorisationObject)maint;
         }
 
@@ -534,14 +534,14 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             if (returnStub)
             {
                 IMaintainableObject maint =
-                    this.ServiceRetrievalManager.CreateStub(
+                    ServiceRetrievalManager.CreateStub(
                         MaintainableUtil<ICategorisationObject>.ResolveReference(
-                            this._sdmxObjects.Categorisations, 
+                            _sdmxObjects.Categorisations, 
                             xref));
                 return (ICategorisationObject)maint;
             }
 
-            return this.GetCategorisation(xref);
+            return GetCategorisation(xref);
         }
 
         /// <summary>
@@ -555,7 +555,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<ICategorisationObject> GetCategorisationObjects(IMaintainableRefObject xref)
         {
-            return this._sdmxObjects.GetCategorisations(xref);
+            return _sdmxObjects.GetCategorisations(xref);
         }
 
         /// <summary>
@@ -575,8 +575,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             IMaintainableRefObject xref, 
             bool returnStub)
         {
-            return this._categorisationExtractor.FilterResults(
-                this._sdmxObjects.GetCategorisations(xref), 
+            return _categorisationExtractor.FilterResults(
+                _sdmxObjects.GetCategorisations(xref), 
                 false, 
                 returnStub);
         }
@@ -593,7 +593,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         public virtual ICategorySchemeObject GetCategoryScheme(IMaintainableRefObject xref)
         {
             IMaintainableObject maint =
-                MaintainableUtil<ICategorySchemeObject>.ResolveReference(this._sdmxObjects.CategorySchemes, xref);
+                MaintainableUtil<ICategorySchemeObject>.ResolveReference(_sdmxObjects.CategorySchemes, xref);
             return (ICategorySchemeObject)maint;
         }
 
@@ -619,14 +619,14 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             if (returnStub)
             {
                 IMaintainableObject maint =
-                    this.ServiceRetrievalManager.CreateStub(
+                    ServiceRetrievalManager.CreateStub(
                         MaintainableUtil<ICategorySchemeObject>.ResolveReference(
-                            this._sdmxObjects.CategorySchemes, 
+                            _sdmxObjects.CategorySchemes, 
                             xref));
                 return (ICategorySchemeObject)maint;
             }
 
-            return this.GetCategoryScheme(xref);
+            return GetCategoryScheme(xref);
         }
 
         /// <summary>
@@ -640,7 +640,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<ICategorySchemeObject> GetCategorySchemeObjects(IMaintainableRefObject xref)
         {
-            return this._sdmxObjects.GetCategorySchemes(xref);
+            return _sdmxObjects.GetCategorySchemes(xref);
         }
 
         /// <summary>
@@ -666,8 +666,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             bool returnLatest, 
             bool returnStub)
         {
-            return this._categorySchemeExtractor.FilterResults(
-                this._sdmxObjects.GetCategorySchemes(xref), 
+            return _categorySchemeExtractor.FilterResults(
+                _sdmxObjects.GetCategorySchemes(xref), 
                 returnLatest, 
                 returnStub);
         }
@@ -684,7 +684,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         public virtual ICodelistObject GetCodelist(IMaintainableRefObject xref)
         {
             IMaintainableObject maint = MaintainableUtil<ICodelistObject>.ResolveReference(
-                this._sdmxObjects.Codelists, 
+                _sdmxObjects.Codelists, 
                 xref);
             return (ICodelistObject)maint;
         }
@@ -711,12 +711,12 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             if (returnStub)
             {
                 IMaintainableObject maint =
-                    this.ServiceRetrievalManager.CreateStub(
-                        MaintainableUtil<ICodelistObject>.ResolveReference(this._sdmxObjects.Codelists, xref));
+                    ServiceRetrievalManager.CreateStub(
+                        MaintainableUtil<ICodelistObject>.ResolveReference(_sdmxObjects.Codelists, xref));
                 return (ICodelistObject)maint;
             }
 
-            return this.GetCodelist(xref);
+            return GetCodelist(xref);
         }
 
         /// <summary>
@@ -730,7 +730,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<ICodelistObject> GetCodelistObjects(IMaintainableRefObject xref)
         {
-            return this._sdmxObjects.GetCodelists(xref);
+            return _sdmxObjects.GetCodelists(xref);
         }
 
         /// <summary>
@@ -756,7 +756,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             bool returnLatest, 
             bool returnStub)
         {
-            return this._codelistExtractor.FilterResults(this._sdmxObjects.GetCodelists(xref), returnLatest, returnStub);
+            return _codelistExtractor.FilterResults(_sdmxObjects.GetCodelists(xref), returnLatest, returnStub);
         }
 
         /// <summary>
@@ -771,7 +771,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         public virtual IConceptSchemeObject GetConceptScheme(IMaintainableRefObject xref)
         {
             IMaintainableObject maint =
-                MaintainableUtil<IConceptSchemeObject>.ResolveReference(this._sdmxObjects.ConceptSchemes, xref);
+                MaintainableUtil<IConceptSchemeObject>.ResolveReference(_sdmxObjects.ConceptSchemes, xref);
             return (IConceptSchemeObject)maint;
         }
 
@@ -797,12 +797,12 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             if (returnStub)
             {
                 IMaintainableObject maint =
-                    this.ServiceRetrievalManager.CreateStub(
-                        MaintainableUtil<IConceptSchemeObject>.ResolveReference(this._sdmxObjects.ConceptSchemes, xref));
+                    ServiceRetrievalManager.CreateStub(
+                        MaintainableUtil<IConceptSchemeObject>.ResolveReference(_sdmxObjects.ConceptSchemes, xref));
                 return (IConceptSchemeObject)maint;
             }
 
-            return this.GetConceptScheme(xref);
+            return GetConceptScheme(xref);
         }
 
         /// <summary>
@@ -816,7 +816,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<IConceptSchemeObject> GetConceptSchemeObjects(IMaintainableRefObject xref)
         {
-            return this._sdmxObjects.GetConceptSchemes(xref);
+            return _sdmxObjects.GetConceptSchemes(xref);
         }
 
         /// <summary>
@@ -842,8 +842,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             bool returnLatest, 
             bool returnStub)
         {
-            return this._conceptSchemeExtractor.FilterResults(
-                this._sdmxObjects.GetConceptSchemes(xref), 
+            return _conceptSchemeExtractor.FilterResults(
+                _sdmxObjects.GetConceptSchemes(xref), 
                 returnLatest, 
                 returnStub);
         }
@@ -861,7 +861,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         {
             IMaintainableObject maint =
                 MaintainableUtil<IContentConstraintObject>.ResolveReference(
-                    this._sdmxObjects.ContentConstraintObjects, 
+                    _sdmxObjects.ContentConstraintObjects, 
                     xref);
             return (IContentConstraintObject)maint;
         }
@@ -888,14 +888,14 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             if (returnStub)
             {
                 IMaintainableObject maint =
-                    this.ServiceRetrievalManager.CreateStub(
+                    ServiceRetrievalManager.CreateStub(
                         MaintainableUtil<IContentConstraintObject>.ResolveReference(
-                            this._sdmxObjects.ContentConstraintObjects, 
+                            _sdmxObjects.ContentConstraintObjects, 
                             xref));
                 return (IContentConstraintObject)maint;
             }
 
-            return this.GetContentConstraint(xref);
+            return GetContentConstraint(xref);
         }
 
         /// <summary>
@@ -909,7 +909,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<IContentConstraintObject> GetContentConstraints(IMaintainableRefObject xref)
         {
-            return this._sdmxObjects.GetContentConstraintObjects(xref);
+            return _sdmxObjects.GetContentConstraintObjects(xref);
         }
 
         /// <summary>
@@ -935,8 +935,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             bool returnLatest, 
             bool returnStub)
         {
-            return this._contentConstraintExtractor.FilterResults(
-                this._sdmxObjects.GetContentConstraintObjects(xref), 
+            return _contentConstraintExtractor.FilterResults(
+                _sdmxObjects.GetContentConstraintObjects(xref), 
                 returnLatest, 
                 returnStub);
         }
@@ -953,7 +953,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         public virtual IDataConsumerScheme GetDataConsumerSchemeObject(IMaintainableRefObject xref)
         {
             IMaintainableObject maint =
-                MaintainableUtil<IDataConsumerScheme>.ResolveReference(this._sdmxObjects.DataConsumerSchemes, xref);
+                MaintainableUtil<IDataConsumerScheme>.ResolveReference(_sdmxObjects.DataConsumerSchemes, xref);
             return (IDataConsumerScheme)maint;
         }
 
@@ -979,14 +979,14 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             if (returnStub)
             {
                 IMaintainableObject maint =
-                    this.ServiceRetrievalManager.CreateStub(
+                    ServiceRetrievalManager.CreateStub(
                         MaintainableUtil<IDataConsumerScheme>.ResolveReference(
-                            this._sdmxObjects.DataConsumerSchemes, 
+                            _sdmxObjects.DataConsumerSchemes, 
                             xref));
                 return (IDataConsumerScheme)maint;
             }
 
-            return this.GetDataConsumerSchemeObject(xref);
+            return GetDataConsumerSchemeObject(xref);
         }
 
         /// <summary>
@@ -1000,7 +1000,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<IDataConsumerScheme> GetDataConsumerSchemeObjects(IMaintainableRefObject xref)
         {
-            return this._sdmxObjects.GetDataConsumerSchemes(xref);
+            return _sdmxObjects.GetDataConsumerSchemes(xref);
         }
 
         /// <summary>
@@ -1020,8 +1020,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             IMaintainableRefObject xref, 
             bool returnStub)
         {
-            return this._dataConsumerSchemeExtractor.FilterResults(
-                this._sdmxObjects.GetDataConsumerSchemes(xref), 
+            return _dataConsumerSchemeExtractor.FilterResults(
+                _sdmxObjects.GetDataConsumerSchemes(xref), 
                 false, 
                 returnStub);
         }
@@ -1038,7 +1038,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         public virtual IDataflowObject GetDataflow(IMaintainableRefObject xref)
         {
             IMaintainableObject maint = MaintainableUtil<IDataflowObject>.ResolveReference(
-                this._sdmxObjects.Dataflows, 
+                _sdmxObjects.Dataflows, 
                 xref);
             return (IDataflowObject)maint;
         }
@@ -1065,12 +1065,12 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             if (returnStub)
             {
                 IMaintainableObject maint =
-                    this.ServiceRetrievalManager.CreateStub(
-                        MaintainableUtil<IDataflowObject>.ResolveReference(this._sdmxObjects.Dataflows, xref));
+                    ServiceRetrievalManager.CreateStub(
+                        MaintainableUtil<IDataflowObject>.ResolveReference(_sdmxObjects.Dataflows, xref));
                 return (IDataflowObject)maint;
             }
 
-            return this.GetDataflow(xref);
+            return GetDataflow(xref);
         }
 
         /// <summary>
@@ -1084,7 +1084,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<IDataflowObject> GetDataflowObjects(IMaintainableRefObject xref)
         {
-            return this._sdmxObjects.GetDataflows(xref);
+            return _sdmxObjects.GetDataflows(xref);
         }
 
         /// <summary>
@@ -1104,7 +1104,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             bool returnLatest, 
             bool returnStub)
         {
-            return this._dataflowExtractor.FilterResults(this._sdmxObjects.GetDataflows(xref), returnLatest, returnStub);
+            return _dataflowExtractor.FilterResults(_sdmxObjects.GetDataflows(xref), returnLatest, returnStub);
         }
 
         /// <summary>
@@ -1117,7 +1117,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         public override ISet<IDataflowObject> GetDataflowObjects(
            IMaintainableRefObject xref, IObjectQueryMetadata metadata)
         {
-            return this._dataflowExtractor.FilterResults(this._sdmxObjects.GetDataflows(xref), metadata.IsReturnLatest, metadata.IsReturnStub);
+            return _dataflowExtractor.FilterResults(_sdmxObjects.GetDataflows(xref), metadata.IsReturnLatest, metadata.IsReturnStub);
         }
 
         /// <summary>
@@ -1132,7 +1132,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         public virtual IDataProviderScheme GetDataProviderSchemeObject(IMaintainableRefObject xref)
         {
             IMaintainableObject maint =
-                MaintainableUtil<IDataProviderScheme>.ResolveReference(this._sdmxObjects.DataProviderSchemes, xref);
+                MaintainableUtil<IDataProviderScheme>.ResolveReference(_sdmxObjects.DataProviderSchemes, xref);
             return (IDataProviderScheme)maint;
         }
 
@@ -1155,14 +1155,14 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             if (returnStub)
             {
                 IMaintainableObject maint =
-                    this.ServiceRetrievalManager.CreateStub(
+                    ServiceRetrievalManager.CreateStub(
                         MaintainableUtil<IDataProviderScheme>.ResolveReference(
-                            this._sdmxObjects.DataProviderSchemes, 
+                            _sdmxObjects.DataProviderSchemes, 
                             xref));
                 return (IDataProviderScheme)maint;
             }
 
-            return this.GetDataProviderSchemeObject(xref);
+            return GetDataProviderSchemeObject(xref);
         }
 
         /// <summary>
@@ -1176,7 +1176,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<IDataProviderScheme> GetDataProviderSchemeObjects(IMaintainableRefObject xref)
         {
-            return this._sdmxObjects.GetDataProviderSchemes(xref);
+            return _sdmxObjects.GetDataProviderSchemes(xref);
         }
 
         /// <summary>
@@ -1196,8 +1196,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             IMaintainableRefObject xref, 
             bool returnStub)
         {
-            return this._dataProviderSchemeExtractor.FilterResults(
-                this._sdmxObjects.GetDataProviderSchemes(xref), 
+            return _dataProviderSchemeExtractor.FilterResults(
+                _sdmxObjects.GetDataProviderSchemes(xref), 
                 false, 
                 returnStub);
         }
@@ -1214,7 +1214,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         public virtual IDataStructureObject GetDataStructure(IMaintainableRefObject xref)
         {
             IMaintainableObject maint =
-                MaintainableUtil<IDataStructureObject>.ResolveReference(this._sdmxObjects.DataStructures, xref);
+                MaintainableUtil<IDataStructureObject>.ResolveReference(_sdmxObjects.DataStructures, xref);
             return (IDataStructureObject)maint;
         }
 
@@ -1237,12 +1237,12 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             if (returnStub)
             {
                 IMaintainableObject maint =
-                    this.ServiceRetrievalManager.CreateStub(
-                        MaintainableUtil<IDataStructureObject>.ResolveReference(this._sdmxObjects.DataStructures, xref));
+                    ServiceRetrievalManager.CreateStub(
+                        MaintainableUtil<IDataStructureObject>.ResolveReference(_sdmxObjects.DataStructures, xref));
                 return (IDataStructureObject)maint;
             }
 
-            return this.GetDataStructure(xref);
+            return GetDataStructure(xref);
         }
 
         /// <summary>
@@ -1256,7 +1256,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<IDataStructureObject> GetDataStructureObjects(IMaintainableRefObject xref)
         {
-            return this._sdmxObjects.GetDataStructures(xref);
+            return _sdmxObjects.GetDataStructures(xref);
         }
 
         /// <summary>
@@ -1282,8 +1282,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             bool returnLatest, 
             bool returnStub)
         {
-            return this._dataStructureExtractor.FilterResults(
-                this._sdmxObjects.GetDataStructures(xref), 
+            return _dataStructureExtractor.FilterResults(
+                _sdmxObjects.GetDataStructures(xref), 
                 returnLatest, 
                 returnStub);
         }
@@ -1301,7 +1301,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         {
             IMaintainableObject maint =
                 MaintainableUtil<IHierarchicalCodelistObject>.ResolveReference(
-                    this._sdmxObjects.HierarchicalCodelists, 
+                    _sdmxObjects.HierarchicalCodelists, 
                     xref);
             return (IHierarchicalCodelistObject)maint;
         }
@@ -1325,14 +1325,14 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             if (returnStub)
             {
                 IMaintainableObject maint =
-                    this.ServiceRetrievalManager.CreateStub(
+                    ServiceRetrievalManager.CreateStub(
                         MaintainableUtil<IHierarchicalCodelistObject>.ResolveReference(
-                            this._sdmxObjects.HierarchicalCodelists, 
+                            _sdmxObjects.HierarchicalCodelists, 
                             xref));
                 return (IHierarchicalCodelistObject)maint;
             }
 
-            return this.GetHierarchicCodeList(xref);
+            return GetHierarchicCodeList(xref);
         }
 
         /// <summary>
@@ -1346,7 +1346,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<IHierarchicalCodelistObject> GetHierarchicCodeListObjects(IMaintainableRefObject xref)
         {
-            return this._sdmxObjects.GetHierarchicalCodelists(xref);
+            return _sdmxObjects.GetHierarchicalCodelists(xref);
         }
 
         /// <summary>
@@ -1372,8 +1372,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             bool returnLatest, 
             bool returnStub)
         {
-            return this._hierarchicalCodelistExtractor.FilterResults(
-                this._sdmxObjects.GetHierarchicalCodelists(xref), 
+            return _hierarchicalCodelistExtractor.FilterResults(
+                _sdmxObjects.GetHierarchicalCodelists(xref), 
                 returnLatest, 
                 returnStub);
         }
@@ -1390,7 +1390,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         public virtual IMetadataFlow GetMetadataflow(IMaintainableRefObject xref)
         {
             IMaintainableObject maint = MaintainableUtil<IMetadataFlow>.ResolveReference(
-                this._sdmxObjects.Metadataflows, 
+                _sdmxObjects.Metadataflows, 
                 xref);
             return (IMetadataFlow)maint;
         }
@@ -1414,12 +1414,12 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             if (returnStub)
             {
                 IMaintainableObject maint =
-                    this.ServiceRetrievalManager.CreateStub(
-                        MaintainableUtil<IMetadataFlow>.ResolveReference(this._sdmxObjects.Metadataflows, xref));
+                    ServiceRetrievalManager.CreateStub(
+                        MaintainableUtil<IMetadataFlow>.ResolveReference(_sdmxObjects.Metadataflows, xref));
                 return (IMetadataFlow)maint;
             }
 
-            return this.GetMetadataflow(xref);
+            return GetMetadataflow(xref);
         }
 
         /// <summary>
@@ -1433,7 +1433,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<IMetadataFlow> GetMetadataflowObjects(IMaintainableRefObject xref)
         {
-            return this._sdmxObjects.GetMetadataflows(xref);
+            return _sdmxObjects.GetMetadataflows(xref);
         }
 
         /// <summary>
@@ -1459,8 +1459,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             bool returnLatest, 
             bool returnStub)
         {
-            return this._metadataFlowExtractor.FilterResults(
-                this._sdmxObjects.GetMetadataflows(xref), 
+            return _metadataFlowExtractor.FilterResults(
+                _sdmxObjects.GetMetadataflows(xref), 
                 returnLatest, 
                 returnStub);
         }
@@ -1478,7 +1478,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         {
             IMaintainableObject maint =
                 MaintainableUtil<IMetadataStructureDefinitionObject>.ResolveReference(
-                    this._sdmxObjects.MetadataStructures, 
+                    _sdmxObjects.MetadataStructures, 
                     xref);
             return (IMetadataStructureDefinitionObject)maint;
         }
@@ -1504,14 +1504,14 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             if (returnStub)
             {
                 IMaintainableObject maint =
-                    this.ServiceRetrievalManager.CreateStub(
+                    ServiceRetrievalManager.CreateStub(
                         MaintainableUtil<IMetadataStructureDefinitionObject>.ResolveReference(
-                            this._sdmxObjects.MetadataStructures, 
+                            _sdmxObjects.MetadataStructures, 
                             xref));
                 return (IMetadataStructureDefinitionObject)maint;
             }
 
-            return this.GetMetadataStructure(xref);
+            return GetMetadataStructure(xref);
         }
 
         /// <summary>
@@ -1525,7 +1525,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<IMetadataStructureDefinitionObject> GetMetadataStructureObjects(IMaintainableRefObject xref)
         {
-            return this._sdmxObjects.GetMetadataStructures(xref);
+            return _sdmxObjects.GetMetadataStructures(xref);
         }
 
         /// <summary>
@@ -1552,8 +1552,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             bool returnStub)
         {
             return
-                this._metadataStructureDefinitionExtractor.FilterResults(
-                    this._sdmxObjects.GetMetadataStructures(xref), 
+                _metadataStructureDefinitionExtractor.FilterResults(
+                    _sdmxObjects.GetMetadataStructures(xref), 
                     returnLatest, 
                     returnStub);
         }
@@ -1566,7 +1566,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public ISdmxObjects GetObjects()
         {
-            return new SdmxObjectsImpl(this._sdmxObjects);
+            return new SdmxObjectsImpl(_sdmxObjects);
         }
 
         /// <summary>
@@ -1582,7 +1582,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         {
             IMaintainableObject maint =
                 MaintainableUtil<IOrganisationUnitSchemeObject>.ResolveReference(
-                    this._sdmxObjects.OrganisationUnitSchemes, 
+                    _sdmxObjects.OrganisationUnitSchemes, 
                     xref);
             return (IOrganisationUnitSchemeObject)maint;
         }
@@ -1608,14 +1608,14 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             if (returnStub)
             {
                 IMaintainableObject maint =
-                    this.ServiceRetrievalManager.CreateStub(
+                    ServiceRetrievalManager.CreateStub(
                         MaintainableUtil<IOrganisationUnitSchemeObject>.ResolveReference(
-                            this._sdmxObjects.OrganisationUnitSchemes, 
+                            _sdmxObjects.OrganisationUnitSchemes, 
                             xref));
                 return (IOrganisationUnitSchemeObject)maint;
             }
 
-            return this.GetOrganisationUnitScheme(xref);
+            return GetOrganisationUnitScheme(xref);
         }
 
         /// <summary>
@@ -1629,7 +1629,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<IOrganisationUnitSchemeObject> GetOrganisationUnitSchemeObjects(IMaintainableRefObject xref)
         {
-            return this._sdmxObjects.GetOrganisationUnitSchemes(xref);
+            return _sdmxObjects.GetOrganisationUnitSchemes(xref);
         }
 
         /// <summary>
@@ -1656,8 +1656,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             bool returnStub)
         {
             return
-                this._organisationUnitSchemeExtractor.FilterResults(
-                    this._sdmxObjects.GetOrganisationUnitSchemes(xref), 
+                _organisationUnitSchemeExtractor.FilterResults(
+                    _sdmxObjects.GetOrganisationUnitSchemes(xref), 
                     returnLatest, 
                     returnStub);
         }
@@ -1674,7 +1674,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         public virtual IProcessObject GetProcessObject(IMaintainableRefObject xref)
         {
             IMaintainableObject maint = MaintainableUtil<IProcessObject>.ResolveReference(
-                this._sdmxObjects.Processes, 
+                _sdmxObjects.Processes, 
                 xref);
             return (IProcessObject)maint;
         }
@@ -1718,12 +1718,12 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             if (returnStub)
             {
                 IMaintainableObject maint =
-                    this.ServiceRetrievalManager.CreateStub(
-                        MaintainableUtil<IProcessObject>.ResolveReference(this._sdmxObjects.Processes, xref));
+                    ServiceRetrievalManager.CreateStub(
+                        MaintainableUtil<IProcessObject>.ResolveReference(_sdmxObjects.Processes, xref));
                 return (IProcessObject)maint;
             }
 
-            return this.GetProcessObject(xref);
+            return GetProcessObject(xref);
         }
 
         /// <summary>
@@ -1767,7 +1767,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<IProcessObject> GetProcessObjects(IMaintainableRefObject xref)
         {
-            return this._sdmxObjects.GetProcesses(xref);
+            return _sdmxObjects.GetProcesses(xref);
         }
 
         /// <summary>
@@ -1807,8 +1807,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             bool returnLatest, 
             bool returnStub)
         {
-            return this._processBeanExtractor.FilterResults(
-                this._sdmxObjects.GetProcesses(xref), 
+            return _processBeanExtractor.FilterResults(
+                _sdmxObjects.GetProcesses(xref), 
                 returnLatest, 
                 returnStub);
         }
@@ -1855,7 +1855,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         {
             IMaintainableObject maint =
                 MaintainableUtil<IProvisionAgreementObject>.ResolveReference(
-                    this._sdmxObjects.ProvisionAgreements, 
+                    _sdmxObjects.ProvisionAgreements, 
                     xref);
             return (IProvisionAgreementObject)maint;
         }
@@ -1884,14 +1884,14 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             if (returnStub)
             {
                 IMaintainableObject maint =
-                    this.ServiceRetrievalManager.CreateStub(
+                    ServiceRetrievalManager.CreateStub(
                         MaintainableUtil<IProvisionAgreementObject>.ResolveReference(
-                            this._sdmxObjects.ProvisionAgreements, 
+                            _sdmxObjects.ProvisionAgreements, 
                             xref));
                 return (IProvisionAgreementObject)maint;
             }
 
-            return this.GetProvisionAgreementObject(xref);
+            return GetProvisionAgreementObject(xref);
         }
 
         /// <summary>
@@ -1905,7 +1905,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<IProvisionAgreementObject> GetProvisionAgreementObjects(IMaintainableRefObject xref)
         {
-            return this._sdmxObjects.GetProvisionAgreements(xref);
+            return _sdmxObjects.GetProvisionAgreements(xref);
         }
 
         /// <summary>
@@ -1931,8 +1931,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             bool returnLatest, 
             bool returnStub)
         {
-            return this._provisionAgreementExtractor.FilterResults(
-                this._sdmxObjects.GetProvisionAgreements(xref), 
+            return _provisionAgreementExtractor.FilterResults(
+                _sdmxObjects.GetProvisionAgreements(xref), 
                 returnLatest, 
                 returnStub);
         }
@@ -1949,7 +1949,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         public virtual IReportingTaxonomyObject GetReportingTaxonomy(IMaintainableRefObject xref)
         {
             IMaintainableObject maint =
-                MaintainableUtil<IReportingTaxonomyObject>.ResolveReference(this._sdmxObjects.ReportingTaxonomys, xref);
+                MaintainableUtil<IReportingTaxonomyObject>.ResolveReference(_sdmxObjects.ReportingTaxonomys, xref);
             return (IReportingTaxonomyObject)maint;
         }
 
@@ -1975,14 +1975,14 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             if (returnStub)
             {
                 IMaintainableObject maint =
-                    this.ServiceRetrievalManager.CreateStub(
+                    ServiceRetrievalManager.CreateStub(
                         MaintainableUtil<IReportingTaxonomyObject>.ResolveReference(
-                            this._sdmxObjects.ReportingTaxonomys, 
+                            _sdmxObjects.ReportingTaxonomys, 
                             xref));
                 return (IReportingTaxonomyObject)maint;
             }
 
-            return this.GetReportingTaxonomy(xref);
+            return GetReportingTaxonomy(xref);
         }
 
         /// <summary>
@@ -1996,7 +1996,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<IReportingTaxonomyObject> GetReportingTaxonomyObjects(IMaintainableRefObject xref)
         {
-            return this._sdmxObjects.GetReportingTaxonomys(xref);
+            return _sdmxObjects.GetReportingTaxonomys(xref);
         }
 
         /// <summary>
@@ -2022,8 +2022,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             bool returnLatest, 
             bool returnStub)
         {
-            return this._reportingTaxonomyExtractor.FilterResults(
-                this._sdmxObjects.GetReportingTaxonomys(xref), 
+            return _reportingTaxonomyExtractor.FilterResults(
+                _sdmxObjects.GetReportingTaxonomys(xref), 
                 returnLatest, 
                 returnStub);
         }
@@ -2040,7 +2040,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         public virtual IStructureSetObject GetStructureSet(IMaintainableRefObject xref)
         {
             IMaintainableObject maint =
-                MaintainableUtil<IStructureSetObject>.ResolveReference(this._sdmxObjects.StructureSets, xref);
+                MaintainableUtil<IStructureSetObject>.ResolveReference(_sdmxObjects.StructureSets, xref);
             return (IStructureSetObject)maint;
         }
 
@@ -2066,12 +2066,12 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             if (returnStub)
             {
                 IMaintainableObject maint =
-                    this.ServiceRetrievalManager.CreateStub(
-                        MaintainableUtil<IStructureSetObject>.ResolveReference(this._sdmxObjects.StructureSets, xref));
+                    ServiceRetrievalManager.CreateStub(
+                        MaintainableUtil<IStructureSetObject>.ResolveReference(_sdmxObjects.StructureSets, xref));
                 return (IStructureSetObject)maint;
             }
 
-            return this.GetStructureSet(xref);
+            return GetStructureSet(xref);
         }
 
         /// <summary>
@@ -2085,7 +2085,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<IStructureSetObject> GetStructureSetObjects(IMaintainableRefObject xref)
         {
-            return this._sdmxObjects.GetStructureSets(xref);
+            return _sdmxObjects.GetStructureSets(xref);
         }
 
         /// <summary>
@@ -2111,8 +2111,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             bool returnLatest, 
             bool returnStub)
         {
-            return this._structureSetExtractor.FilterResults(
-                this._sdmxObjects.GetStructureSets(xref), 
+            return _structureSetExtractor.FilterResults(
+                _sdmxObjects.GetStructureSets(xref), 
                 returnLatest, 
                 returnStub);
         }
@@ -2129,7 +2129,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             bool returnLatest, 
             bool returnStub)
         {
-            return this._subscriptionExtractor.FilterResults(this._sdmxObjects.GetSubscriptions(maintainableRef), returnLatest, returnStub);
+            return _subscriptionExtractor.FilterResults(_sdmxObjects.GetSubscriptions(maintainableRef), returnLatest, returnStub);
         }
 
         /// <summary>
@@ -2147,7 +2147,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             }
 
             _log.DebugFormat("saveStructure:{0}", maintainable.Urn);
-            this._sdmxObjects.AddIdentifiable(maintainable);
+            _sdmxObjects.AddIdentifiable(maintainable);
         }
 
         /// <summary>
@@ -2159,7 +2159,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         public virtual void SaveStructures(ISdmxObjects beans0)
         {
             _log.DebugFormat("saveStructure:{0}", beans0);
-            this._sdmxObjects.Merge(beans0);
+            _sdmxObjects.Merge(beans0);
         }
 
         /// <summary>
@@ -2170,7 +2170,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </param>
         public void SetServiceRetrievalManager(IServiceRetrievalManager serviceRetrievalManager)
         {
-            this.ServiceRetrievalManager = serviceRetrievalManager;
+            ServiceRetrievalManager = serviceRetrievalManager;
         }
 
         /// <summary>
@@ -2180,12 +2180,12 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         ///     The query.
         /// </param>
         /// <returns>
-        ///     The <see cref="ISet{IMaintainableObject}" />.
+        ///     The <see cref="HashSet{IMaintainableObject}" />.
         /// </returns>
         /// <exception cref="SdmxNotImplementedException">
         ///     <paramref name="query" /> is not for a maintainable.
         /// </exception>
-        private ISet<IMaintainableObject> GetMaintainables(IStructureReference query)
+        private HashSet<IMaintainableObject> GetMaintainables(IStructureReference query)
         {
             if (!query.TargetReference.IsMaintainable)
             {
@@ -2198,45 +2198,45 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             switch (query.TargetReference.EnumType)
             {
                 case SdmxStructureEnumType.AgencyScheme:
-                    return new HashSet<IMaintainableObject>(this.GetAgencySchemeObjects(xref));
+                    return new HashSet<IMaintainableObject>(GetAgencySchemeObjects(xref));
                 case SdmxStructureEnumType.DataConsumerScheme:
-                    return new HashSet<IMaintainableObject>(this.GetDataConsumerSchemeObjects(xref));
+                    return new HashSet<IMaintainableObject>(GetDataConsumerSchemeObjects(xref));
                 case SdmxStructureEnumType.AttachmentConstraint:
-                    return new HashSet<IMaintainableObject>(this.GetAttachmentConstraints(xref));
+                    return new HashSet<IMaintainableObject>(GetAttachmentConstraints(xref));
                 case SdmxStructureEnumType.ContentConstraint:
-                    return new HashSet<IMaintainableObject>(this.GetContentConstraints(xref));
+                    return new HashSet<IMaintainableObject>(GetContentConstraints(xref));
                 case SdmxStructureEnumType.DataProviderScheme:
-                    return new HashSet<IMaintainableObject>(this.GetDataProviderSchemeObjects(xref));
+                    return new HashSet<IMaintainableObject>(GetDataProviderSchemeObjects(xref));
                 case SdmxStructureEnumType.Categorisation:
-                    return new HashSet<IMaintainableObject>(this.GetCategorisationObjects(xref));
+                    return new HashSet<IMaintainableObject>(GetCategorisationObjects(xref));
                 case SdmxStructureEnumType.CategoryScheme:
-                    return new HashSet<IMaintainableObject>(this.GetCategorySchemeObjects(xref));
+                    return new HashSet<IMaintainableObject>(GetCategorySchemeObjects(xref));
                 case SdmxStructureEnumType.CodeList:
-                    return new HashSet<IMaintainableObject>(this.GetCodelistObjects(xref));
+                    return new HashSet<IMaintainableObject>(GetCodelistObjects(xref));
                 case SdmxStructureEnumType.ConceptScheme:
-                    return new HashSet<IMaintainableObject>(this.GetConceptSchemeObjects(xref));
+                    return new HashSet<IMaintainableObject>(GetConceptSchemeObjects(xref));
                 case SdmxStructureEnumType.Dataflow:
-                    return new HashSet<IMaintainableObject>(this.GetDataflowObjects(xref));
+                    return new HashSet<IMaintainableObject>(GetDataflowObjects(xref));
                 case SdmxStructureEnumType.HierarchicalCodelist:
-                    return new HashSet<IMaintainableObject>(this.GetHierarchicCodeListObjects(xref));
+                    return new HashSet<IMaintainableObject>(GetHierarchicCodeListObjects(xref));
                 case SdmxStructureEnumType.Dsd:
-                    return new HashSet<IMaintainableObject>(this.GetDataStructureObjects(xref));
+                    return new HashSet<IMaintainableObject>(GetDataStructureObjects(xref));
                 case SdmxStructureEnumType.MetadataFlow:
-                    return new HashSet<IMaintainableObject>(this.GetMetadataflowObjects(xref));
+                    return new HashSet<IMaintainableObject>(GetMetadataflowObjects(xref));
                 case SdmxStructureEnumType.Msd:
-                    return new HashSet<IMaintainableObject>(this.GetMetadataStructureObjects(xref));
+                    return new HashSet<IMaintainableObject>(GetMetadataStructureObjects(xref));
                 case SdmxStructureEnumType.OrganisationUnitScheme:
-                    return new HashSet<IMaintainableObject>(this.GetOrganisationUnitSchemeObjects(xref));
+                    return new HashSet<IMaintainableObject>(GetOrganisationUnitSchemeObjects(xref));
                 case SdmxStructureEnumType.Process:
-                    return new HashSet<IMaintainableObject>(this.GetProcessObjects(xref));
+                    return new HashSet<IMaintainableObject>(GetProcessObjects(xref));
                 case SdmxStructureEnumType.ProcessExt:
                     return new HashSet<IMaintainableObject>(this.GetProcessExtObjects(xref));
                 case SdmxStructureEnumType.ReportingTaxonomy:
-                    return new HashSet<IMaintainableObject>(this.GetReportingTaxonomyObjects(xref));
+                    return new HashSet<IMaintainableObject>(GetReportingTaxonomyObjects(xref));
                 case SdmxStructureEnumType.StructureSet:
-                    return new HashSet<IMaintainableObject>(this.GetStructureSetObjects(xref));
+                    return new HashSet<IMaintainableObject>(GetStructureSetObjects(xref));
                 case SdmxStructureEnumType.ProvisionAgreement:
-                    return new HashSet<IMaintainableObject>(this.GetProvisionAgreementObjects(xref));
+                    return new HashSet<IMaintainableObject>(GetProvisionAgreementObjects(xref));
                 default:
                     throw new SdmxNotImplementedException(ExceptionCode.Unsupported, query.TargetReference);
             }
@@ -2250,7 +2250,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </param>
         private void ResolveReferences(ISdmxObjects beans0)
         {
-            if (this.CrossReferenceRetrievalManager != null)
+            if (CrossReferenceRetrievalManager != null)
             {
                 _log.Debug("resolve references for beans use crossRefControl");
 
@@ -2258,31 +2258,31 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
 
                 ISdmxObjects allBeans = beans0;
                 ISdmxObjects referencesToResolve = beans0;
-                ISdmxObjects newReferencesToResolve = new SdmxObjectsImpl();
+                var newReferencesToResolve = new SdmxObjectsImpl();
 
                 int numberBeansLast;
                 do
                 {
                     numberBeansLast = numberBeansCurrent;
 
-                    ISet<string> agencyReferences = new HashSet<string>(StringComparer.Ordinal);
+                    var agencyReferences = new HashSet<string>(StringComparer.Ordinal);
 
                     foreach (IMaintainableObject maint in referencesToResolve.GetAllMaintainables())
                     {
                         agencyReferences.Add(maint.AgencyId);
                         newReferencesToResolve.AddIdentifiables(
-                            this.CrossReferenceRetrievalManager.GetCrossReferencedStructures(maint, false));
+                            CrossReferenceRetrievalManager.GetCrossReferencedStructures(maint, false));
 
                         foreach (IIdentifiableObject ident in maint.IdentifiableComposites)
                         {
                             newReferencesToResolve.AddIdentifiables(
-                                this.CrossReferenceRetrievalManager.GetCrossReferencedStructures(ident, false));
+                                CrossReferenceRetrievalManager.GetCrossReferencedStructures(ident, false));
                         }
                     }
 
                     foreach (string currentRef in agencyReferences)
                     {
-                        foreach (IAgency acy in this._sdmxObjects.Agencies)
+                        foreach (IAgency acy in _sdmxObjects.Agencies)
                         {
                             if (acy.FullId.Equals(currentRef))
                             {
@@ -2301,7 +2301,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             else
             {
                 _log.Debug("resolve references for beans create new cross reference resolver engine");
-                ICrossReferenceResolverEngine resolver = new CrossReferenceResolverEngineCore();
+                var resolver = new CrossReferenceResolverEngineCore();
                 IDictionary<IIdentifiableObject, ISet<IIdentifiableObject>> crossReferenceMap =
                     resolver.ResolveReferences(beans0, false, 0, this);
 
@@ -2350,7 +2350,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             /// <param name="maintainableUtil">The maintainable</param>
             public ResultExtractor(MaintainableUtil<T> maintainableUtil)
             {
-                this._maintainableUtil = maintainableUtil;
+                _maintainableUtil = maintainableUtil;
             }
 
             /// <summary>
@@ -2361,12 +2361,12 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             {
                 get
                 {
-                    return this._serviceRetrievalManager;
+                    return _serviceRetrievalManager;
                 }
 
                 set
                 {
-                    this._serviceRetrievalManager = value;
+                    _serviceRetrievalManager = value;
                 }
             }
 
@@ -2383,17 +2383,17 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             /// </returns>
             public ISet<T> FilterResults(ISet<T> results, bool returnLatest, bool returnStub)
             {
-                if (returnLatest && this._maintainableUtil != null)
+                if (returnLatest && _maintainableUtil != null)
                 {
-                    results = this._maintainableUtil.FilterCollectionGetLatestOfType(results);
+                    results = _maintainableUtil.FilterCollectionGetLatestOfType(results);
                 }
 
-                if (returnStub && this.ServiceRetrieval != null)
+                if (returnStub && ServiceRetrieval != null)
                 {
-                    ISet<T> newSet = new HashSet<T>();
+                    var newSet = new HashSet<T>();
                     foreach (T result in results)
                     {
-                        newSet.Add((T)this.ServiceRetrieval.CreateStub(result));
+                        newSet.Add((T)ServiceRetrieval.CreateStub(result));
                     }
 
                     results = newSet;

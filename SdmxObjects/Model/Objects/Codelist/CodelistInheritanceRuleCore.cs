@@ -22,21 +22,20 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Diff;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Xml.Schema.Linq;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 {
-    using System;
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Diff;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Xml.Schema.Linq;
-
     /// <summary>
     /// The base implementation of the <see cref="ICodelistInheritanceRule"/> interface
     /// </summary>
@@ -68,7 +67,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             // those checks with Objects?
             if (mutableObject.CodelistRef != null)
             {
-                this._codelist = new CrossReferenceImpl(this, mutableObject.CodelistRef);
+                _codelist = new CrossReferenceImpl(this, mutableObject.CodelistRef);
             }
             else
             {
@@ -77,40 +76,40 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
             if (mutableObject.CodeSelection != null)
             {
-                this._codeSelection = new CodeSelectionCore(mutableObject.CodeSelection);
+                _codeSelection = new CodeSelectionCore(mutableObject.CodeSelection);
             }
             else
             {
-                this._codeSelection = null;
+                _codeSelection = null;
             }
-            this._prefix = mutableObject.Prefix;
+            _prefix = mutableObject.Prefix;
 
             if (mutableObject.GetInclusiveInheritenceIds() != null)
             {
-                this._inclusiveInheritenceIds = mutableObject.GetInclusiveInheritenceIds();
+                _inclusiveInheritenceIds = mutableObject.GetInclusiveInheritenceIds();
             }
             if (mutableObject.GetInclusiveInheritenceCascades() != null)
             {
-                this._inclusiveInheritenceCascades = mutableObject.GetInclusiveInheritenceCascades();
+                _inclusiveInheritenceCascades = mutableObject.GetInclusiveInheritenceCascades();
             }
             if (mutableObject.GetExclusiveInheritenceIds() != null)
             {
-                this._exclusiveInheritenceIds = mutableObject.GetExclusiveInheritenceIds();
+                _exclusiveInheritenceIds = mutableObject.GetExclusiveInheritenceIds();
             }
             if (mutableObject.GetExclusiveInheritenceCascades() != null)
             {
-                this._exclusiveInheritenceCascades = mutableObject.GetExclusiveInheritenceCascades();
+                _exclusiveInheritenceCascades = mutableObject.GetExclusiveInheritenceCascades();
             }
         }
 
         /// <inheritdoc/>
-        public ICrossReference CodelistRef => this._codelist;
+        public ICrossReference CodelistRef => _codelist;
 
         /// <inheritdoc/>
-        public string Prefix => this._prefix;
+        public string Prefix => _prefix;
 
         /// <inheritdoc/>
-        public ICodeSelection CodeSelection => this._codeSelection;
+        public ICodeSelection CodeSelection => _codeSelection;
 
         public ICollection<string> InclusiveInheritanceIds => _inclusiveInheritenceIds;
 
@@ -136,7 +135,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 return false;
             }
 
-            if (sdmxObject.StructureType != this.StructureType)
+            if (sdmxObject.StructureType != StructureType)
             {
                 return false;
             }
@@ -164,7 +163,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             {
                 returnVal = false;
             }
-            if (!base.Equivalent(this._prefix, that.Prefix, "Codelist Inheritance Prefix", diffReport))
+            if (!base.Equivalent(_prefix, that.Prefix, "Codelist Inheritance Prefix", diffReport))
             {
                 returnVal = false;
             }

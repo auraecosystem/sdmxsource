@@ -1,4 +1,3 @@
-using System;
 using NUnit.Framework;
 using NUnit.Framework.Internal;
 using Org.Sdmxsource.Sdmx.Api.Constants;

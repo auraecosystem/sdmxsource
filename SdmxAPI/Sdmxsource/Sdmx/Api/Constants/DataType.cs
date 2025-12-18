@@ -21,15 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.Collections.Generic;
+using System.Text;
+
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    #region Using directives
-
-    using System.Collections.Generic;
-    using System.Text;
-
-    #endregion
-
     /// <summary>
     ///     Enumerated list of all the different data formats that SDMX supports.
     ///     <p />
@@ -469,8 +467,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private DataType(DataEnumType enumType, SdmxSchemaEnumType schemaVersion, BaseDataFormatEnumType baseDataFormat)
             : base(enumType)
         {
-            this._schemaVersion = schemaVersion;
-            this._baseDataFormat = baseDataFormat;
+            _schemaVersion = schemaVersion;
+            _baseDataFormat = baseDataFormat;
         }
 
         /// <summary>
@@ -497,7 +495,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             // TODO cache result we are dealing with constants.
             get
             {
-                return BaseDataFormat.GetFromEnum(this._baseDataFormat);
+                return BaseDataFormat.GetFromEnum(_baseDataFormat);
             }
         }
 
@@ -508,7 +506,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return SdmxSchema.GetFromEnum(this._schemaVersion);
+                return SdmxSchema.GetFromEnum(_schemaVersion);
             }
         }
 
@@ -539,9 +537,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         public override string ToString()
         {
             var sb = new StringBuilder();
-            sb.Append(this._baseDataFormat);
+            sb.Append(_baseDataFormat);
             sb.Append(" ");
-            sb.Append(this._schemaVersion);
+            sb.Append(_schemaVersion);
             return sb.ToString();
         }
     }

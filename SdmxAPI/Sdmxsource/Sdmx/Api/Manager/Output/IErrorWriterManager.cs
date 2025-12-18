@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IErrorWriterManager.cs" company="EUROSTAT">
 //   Date Created : 2013-05-21
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,17 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.IO;
+
+using Org.Sdmxsource.Sdmx.Api.Model;
+using SysException = System.Exception;
+
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Output
 {
-    #region Using directives
-
-    using System;
-    using System.IO;
-
-    using Org.Sdmxsource.Sdmx.Api.Model;
-
-    #endregion
-
     /// <summary>
     ///     Responsible for writing error messages in the format given
     /// </summary>
@@ -52,6 +50,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Output
         /// <returns>
         ///     The HTTP status code based on the error type
         /// </returns>
-        int WriteError(Exception ex, Stream outPutStream, IErrorFormat outputFormat);
+        int WriteError(SysException ex, Stream outPutStream, IErrorFormat outputFormat);
     }
 }

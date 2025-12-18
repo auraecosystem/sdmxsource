@@ -21,17 +21,17 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Process;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Process;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process;
-
     /// <summary>
     ///     The process mutable core.
     /// </summary>
@@ -41,7 +41,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         /// <summary>
         ///     The process steps.
         /// </summary>
-        private readonly IList<IProcessStepMutableObject> _processSteps;
+        private readonly List<IProcessStepMutableObject> _processSteps;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ProcessMutableCore" /> class.
@@ -49,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         public ProcessMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Process))
         {
-            this._processSteps = new List<IProcessStepMutableObject>();
+            _processSteps = new List<IProcessStepMutableObject>();
         }
 
         /// <summary>
@@ -61,14 +61,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         public ProcessMutableCore(IProcessObject objTarget)
             : base(objTarget)
         {
-            this._processSteps = new List<IProcessStepMutableObject>();
+            _processSteps = new List<IProcessStepMutableObject>();
 
             // make into mutable objTarget list
             if (objTarget.ProcessSteps != null)
             {
                 foreach (IProcessStepObject processStepObject in objTarget.ProcessSteps)
                 {
-                    this.AddProcessStep(new ProcessStepMutableCore(processStepObject));
+                    AddProcessStep(new ProcessStepMutableCore(processStepObject));
                 }
             }
         }
@@ -91,7 +91,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         {
             get
             {
-                return this._processSteps;
+                return _processSteps;
             }
         }
 
@@ -103,7 +103,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         /// </param>
         public void AddProcessStep(IProcessStepMutableObject processStep)
         {
-            this._processSteps.Add(processStep);
+            _processSteps.Add(processStep);
         }
     }
 }

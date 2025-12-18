@@ -22,20 +22,20 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Query;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Util.Extensions;
-
     /// <summary>
     /// Implements/extends the <see cref="ComponentFilter"/> to represent the root class for the filters of a component.
     /// </summary>
@@ -278,8 +278,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 {
                     throw new ArgumentNullException(nameof(queryOperator));
                 }
-                if ((values == null || !values.Any()) &&
-                    (multipleValues == null || !multipleValues.Any()))
+                if ((values == null || values.Count == 0) &&
+                    (multipleValues == null || multipleValues.Count == 0))
                 {
                     throw new InvalidOperationException("Component filter must have at least one value.");
                 }
@@ -302,7 +302,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     throw new ArgumentNullException(nameof(_componentName));
                 }
 
-                if (!_innerFilters.Any())
+                if (_innerFilters.Count == 0)
                 {
                     throw new ArgumentNullException(nameof(RootComponentFilter) + " must have at least one inner filter.");
                 }

@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Util;
-
     /// <summary>
     ///     The group xml beans builder.
     /// </summary>
@@ -60,9 +60,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 builtObj.id = buildFrom.Id;
             }
 
-            if (this.HasAnnotations(buildFrom))
+            if (HasAnnotations(buildFrom))
             {
-                builtObj.Annotations = this.GetAnnotationsType(buildFrom);
+                builtObj.Annotations = GetAnnotationsType(buildFrom);
             }
 
             IList<string> dimensionRefs = buildFrom.DimensionRefs;

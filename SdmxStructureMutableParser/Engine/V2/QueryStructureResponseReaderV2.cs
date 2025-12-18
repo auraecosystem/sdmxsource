@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Xml;
+
+using Estat.Sri.SdmxParseBase.Model;
+using Estat.Sri.SdmxStructureMutableParser.Model;
+using Estat.Sri.SdmxXmlConstants;
+
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 {
-    using System.Xml;
-
-    using Estat.Sri.SdmxParseBase.Model;
-    using Estat.Sri.SdmxStructureMutableParser.Model;
-    using Estat.Sri.SdmxXmlConstants;
-
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-
     /// <summary>
     ///     The query structure response reader v 2.
     /// </summary>
@@ -58,7 +58,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </param>
         protected override void ReadContents(XmlReader reader, IRegistryInfo rootObject)
         {
-            base.ReadContents(reader, o => this.HandleChildElements(this.RegistryInterface.QueryStructureResponse, o));
+            base.ReadContents(reader, o => HandleChildElements(RegistryInterface.QueryStructureResponse, o));
         }
 
         /// <summary>
@@ -78,9 +78,9 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             ElementActions actions = null;
             if (NameTableCache.IsElement(localName, ElementNameTable.StatusMessage))
             {
-                IStatusMessageInfo status = this.CreateStatusMessage();
+                IStatusMessageInfo status = CreateStatusMessage();
                 parent.StatusMessage = status;
-                actions = this.AddSimpleAction(status, this.HandleTextChildElement);
+                actions = AddSimpleAction(status, HandleTextChildElement);
             }
             else
             {
@@ -90,7 +90,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                     parent.Structure = structure;
                 }
 
-                this.HandleTopLevelBase(parent.Structure, localName);
+                HandleTopLevelBase(parent.Structure, localName);
             }
 
             return actions;

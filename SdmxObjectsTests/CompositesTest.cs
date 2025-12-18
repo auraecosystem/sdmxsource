@@ -22,21 +22,18 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+
+using NUnit.Framework;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
+using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
+using Org.Sdmxsource.Sdmx.Util.Extension;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+
 namespace SdmxObjectsTests
 {
-
-    using NUnit.Framework;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
-    using Org.Sdmxsource.Sdmx.Util.Extension;
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Linq;
-    using System.Text;
-
     class CompositesTest
     {
         [TestCase("tests/v20/ESTAT+DEMOGRAPHY+2.1.xml")]

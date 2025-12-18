@@ -21,21 +21,19 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.CategoryScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Registry;
+
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
 {
-    #region Using directives
-
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Registry;
-
-    #endregion
-
     /// <summary>
     ///     Manages the retrieval of structures and returns the responses as SDMX SuperObjects
     /// </summary>

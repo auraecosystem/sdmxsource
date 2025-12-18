@@ -21,15 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Xml;
+
+using Estat.Sri.SdmxParseBase.Model;
+using Estat.Sri.SdmxStructureMutableParser.Model;
+using Estat.Sri.SdmxXmlConstants;
+
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 {
-    using System;
-    using System.Xml;
-
-    using Estat.Sri.SdmxParseBase.Model;
-    using Estat.Sri.SdmxStructureMutableParser.Model;
-    using Estat.Sri.SdmxXmlConstants;
-
     /// <summary>
     ///     The query structure request reader v 2.
     /// </summary>
@@ -64,7 +64,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 
             if (registry.QueryStructureRequest != null)
             {
-                this.WriteQueryStructureRequest(registry.QueryStructureRequest);
+                WriteQueryStructureRequest(registry.QueryStructureRequest);
             }
         }
 
@@ -76,20 +76,20 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </param>
         private void WriteQueryStructureRequest(IQueryStructureRequestInfo request)
         {
-            this.WriteStartElement(ElementNameTable.QueryStructureRequest);
-            this.WriteAttribute(AttributeNameTable.resolveReferences, request.ResolveReferences);
+            WriteStartElement(ElementNameTable.QueryStructureRequest);
+            WriteAttribute(AttributeNameTable.resolveReferences, request.ResolveReferences);
             if (!request.ReturnDetails)
             {
                 // defaults to true. It is an extension to SDMX.
-                this.TryWriteAttribute(AttributeNameTable.returnDetails, request.ReturnDetails);
+                TryWriteAttribute(AttributeNameTable.returnDetails, request.ReturnDetails);
             }
 
             foreach (IReferenceInfo refBean in request.References)
             {
-                this.WriteRef(refBean);
+                WriteRef(refBean);
             }
 
-            this.WriteEndElement(); // </QueryStructureRequest>
+            WriteEndElement(); // </QueryStructureRequest>
         }
     }
 }

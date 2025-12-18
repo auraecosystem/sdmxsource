@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="StructureMapType.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,15 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+using System.Xml.Linq;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
+
+using Xml.Schema.Linq;
+
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
 {
-    using System.Collections.Generic;
-    using System.Xml.Linq;
-
-    using Message;
-
-    using Xml.Schema.Linq;
-
     /// <summary>
     ///     <para>
     ///         StructureMapType defines the structure for mapping components of one structure to components of another
@@ -60,28 +60,28 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         {
             get
             {
-                if (this._componentMaps == null)
+                if (_componentMaps == null)
                 {
-                    this._componentMaps = new XTypedList<ComponentMapType>(
+                    _componentMaps = new XTypedList<ComponentMapType>(
                         this, 
                         LinqToXsdTypeManager.Instance, 
                         XName.Get("ComponentMap", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"));
                 }
 
-                return this._componentMaps;
+                return _componentMaps;
             }
 
             set
             {
                 if (value == null)
                 {
-                    this._componentMaps = null;
+                    _componentMaps = null;
                 }
                 else
                 {
-                    if (this._componentMaps == null)
+                    if (_componentMaps == null)
                     {
-                        this._componentMaps = XTypedList<ComponentMapType>.Initialize(
+                        _componentMaps = XTypedList<ComponentMapType>.Initialize(
                             this, 
                             LinqToXsdTypeManager.Instance, 
                             value, 
@@ -89,7 +89,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
                     }
                     else
                     {
-                        XTypedServices.SetList(this._componentMaps, value);
+                        XTypedServices.SetList(_componentMaps, value);
                     }
                 }
             }

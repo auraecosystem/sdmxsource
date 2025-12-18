@@ -21,18 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
+using Org.Sdmxsource.Sdmx.Util.Objects;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Globalization;
-    using System.Linq;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
-    using Org.Sdmxsource.Sdmx.Util.Objects;
-    using Org.Sdmxsource.Util.Extensions;
-
     /// <summary>
     ///     NameableSuperObject class
     /// </summary>
@@ -50,8 +50,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
                 throw new ArgumentNullException("identifiable");
             }
 
-            this.Names = LocaleUtil.BuildLocalMap(identifiable.Names);
-            this.Descriptions = LocaleUtil.BuildLocalMap(identifiable.Descriptions);
+            Names = LocaleUtil.BuildLocalMap(identifiable.Names);
+            Descriptions = LocaleUtil.BuildLocalMap(identifiable.Descriptions);
         }
 
         /// <summary>
@@ -61,15 +61,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         {
             get
             {
-                if (this.Descriptions == null || this.Descriptions.Count == 0)
+                if (Descriptions == null || Descriptions.Count == 0)
                 {
                     return null;
                 }
 
-                var returnStr = LocaleUtil.GetStringByDefaultLocale(this.Descriptions);
-                if (returnStr == null && this.Descriptions.Count > 0)
+                var returnStr = LocaleUtil.GetStringByDefaultLocale(Descriptions);
+                if (returnStr == null && Descriptions.Count > 0)
                 {
-                    return this.Descriptions.Values.ElementAt(0);
+                    return Descriptions.Values.ElementAt(0);
                 }
 
                 return returnStr;
@@ -88,15 +88,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         {
             get
             {
-                if (this.Names == null || this.Names.Count == 0)
+                if (Names == null || Names.Count == 0)
                 {
                     return null;
                 }
 
-                var returnStr = LocaleUtil.GetStringByDefaultLocale(this.Names);
+                var returnStr = LocaleUtil.GetStringByDefaultLocale(Names);
                 if (returnStr == null)
                 {
-                    return this.Names.Values.ElementAt(0);
+                    return Names.Values.ElementAt(0);
                 }
 
                 return returnStr;
@@ -118,9 +118,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         public string GetDescription(CultureInfo loc)
         {
             string returnStr;
-            if (!this.Descriptions.TryGetValue(loc, out returnStr) && this.Descriptions.Count > 0)
+            if (!Descriptions.TryGetValue(loc, out returnStr) && Descriptions.Count > 0)
             {
-                return this.Descriptions.Values.ElementAt(0);
+                return Descriptions.Values.ElementAt(0);
             }
 
             return returnStr;
@@ -135,7 +135,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// </returns>
         public string GetName(CultureInfo loc)
         {
-            return this.Names.GetOrDefault(loc);
+            return Names.GetOrDefault(loc);
         }
     }
 }

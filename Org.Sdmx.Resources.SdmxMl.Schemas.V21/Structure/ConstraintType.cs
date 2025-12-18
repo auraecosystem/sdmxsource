@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ConstraintType.cs" company="EUROSTAT">
 //   Date Created : 2014-10-16
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,14 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Xml.Linq;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
+
+using Xml.Schema.Linq;
+
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
 {
-    using System.Xml.Linq;
-
-    using Message;
-
-    using Xml.Schema.Linq;
-
     /// <summary>
     ///     <para>
     ///         ConstraintType is an abstract base type that specific types of constraints (content and attachment) restrict
@@ -67,7 +67,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// <returns>The <see cref="ConstraintAttachmentType" /> based instance.</returns>
         public T GetConstraintAttachmentType<T>() where T : ConstraintAttachmentType
         {
-            XElement x = this.GetElement(_constraintAttachment);
+            XElement x = GetElement(_constraintAttachment);
             return XTypedServices.ToXTypedElement<T>(x, LinqToXsdTypeManager.Instance);
         }
     }

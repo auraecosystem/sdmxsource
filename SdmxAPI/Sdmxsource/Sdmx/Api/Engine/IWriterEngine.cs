@@ -21,16 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+
 namespace Org.Sdmxsource.Sdmx.Api.Engine
 {
-    #region Using directives
-
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-
-    #endregion
-
     /// <summary>
     ///     A WriterEngine is capable of writing messages
     /// </summary>

@@ -21,24 +21,24 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+
+using System.Linq;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ValidityPeriod;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Util.Date;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util.Attributes;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ValidityPeriod
 {
-    using System;
-
-
-    using System.Linq;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ValidityPeriod;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Util.Date;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Attributes;
-
     /// <summary>
     /// <inheritdoc/>
     /// </summary>
@@ -65,11 +65,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ValidityPeriod
             {
                 if (validityPeriod.GetStartPeriod() != null)
                 {
-                    this.startDate = validityPeriod.GetStartPeriod().Date;
+                    startDate = validityPeriod.GetStartPeriod().Date;
                 }
                 if (validityPeriod.GetEndPeriod() != null)
                 {
-                    this.endDate = validityPeriod.GetEndPeriod().Date;
+                    endDate = validityPeriod.GetEndPeriod().Date;
                 }
             }
         }
@@ -199,7 +199,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ValidityPeriod
 
             if (type.Equals("FR_VALIDITY_PERIOD"))
             {
-                this.ProcessValidityPeriodAnnotations(addAnnotation);
+                ProcessValidityPeriodAnnotations(addAnnotation);
             }
             return addAnnotation;
         }

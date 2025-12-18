@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-
     /// <summary>
     ///     The category map mutable core.
     /// </summary>
@@ -58,8 +58,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         public CategoryMapMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CategoryMap))
         {
-            this._sourceId = new List<string>();
-            this._targetId = new List<string>();
+            _sourceId = new List<string>();
+            _targetId = new List<string>();
         }
 
         /// <summary>
@@ -71,17 +71,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         public CategoryMapMutableCore(ICategoryMap catType)
             : base(catType)
         {
-            this._sourceId = new List<string>();
-            this._targetId = new List<string>();
-            this._alias = catType.Alias;
+            _sourceId = new List<string>();
+            _targetId = new List<string>();
+            _alias = catType.Alias;
             if (catType.SourceId != null)
             {
-                this._sourceId = catType.SourceId;
+                _sourceId = catType.SourceId;
             }
 
             if (catType.TargetId != null)
             {
-                this._targetId = catType.TargetId;
+                _targetId = catType.TargetId;
             }
         }
 
@@ -92,12 +92,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this._alias;
+                return _alias;
             }
 
             set
             {
-                this._alias = value;
+                _alias = value;
             }
         }
 
@@ -108,7 +108,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this._sourceId;
+                return _sourceId;
             }
         }
 
@@ -119,7 +119,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this._targetId;
+                return _targetId;
             }
         }
     }

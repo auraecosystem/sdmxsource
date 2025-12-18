@@ -21,18 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+
+using log4net;
+
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Util.Objects;
+
 namespace Estat.Sri.SdmxEdiDataWriter.Model
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Globalization;
-
-    using log4net;
-
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Util.Objects;
-
     /// <summary>
     ///     Holds the position of a dimension in an ARR based on the order they appear in the DSD.
     /// </summary>
@@ -57,8 +57,8 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         public GesmesKeyMap(IDataStructureObject keyFamily)
             : base(StringComparer.Ordinal)
         {
-            this._keyFamily = keyFamily;
-            var dimensions = new List<IDimension>(this._keyFamily.DimensionList.Dimensions);
+            _keyFamily = keyFamily;
+            var dimensions = new List<IDimension>(_keyFamily.DimensionList.Dimensions);
             dimensions.Sort(
                 (x, y) =>
                     {
@@ -124,7 +124,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
                 string conceptId = ConceptRefUtil.GetConceptId(dimension.ConceptRef);
                 if (!dimension.TimeDimension)
                 {
-                    this.Add(conceptId, i);
+                    Add(conceptId, i);
                 }
             }
         }

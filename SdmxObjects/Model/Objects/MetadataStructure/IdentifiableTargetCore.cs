@@ -21,21 +21,21 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
 {
-    using System;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
-
     /// <summary>
     ///     The identifiable target core.
     /// </summary>
@@ -61,10 +61,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         public IdentifiableTargetCore(IIdentifiableTargetMutableObject itemMutableObject, IMetadataTarget parent)
             : base(itemMutableObject, parent, false)
         {
-            this._referencedStructureType = itemMutableObject.ReferencedStructureType;
+            _referencedStructureType = itemMutableObject.ReferencedStructureType;
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -97,10 +97,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                 parent, 
                 false)
         {
-            this._referencedStructureType = XmlobjectsEnumUtil.GetSdmxStructureTypeV21(identifiableTargetType.objectType);
+            _referencedStructureType = XmlobjectsEnumUtil.GetSdmxStructureTypeV21(identifiableTargetType.objectType);
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -115,7 +115,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             get
             {
-                return this._referencedStructureType;
+                return _referencedStructureType;
             }
         }
 
@@ -142,15 +142,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject != null && sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject != null && sdmxObject.StructureType == StructureType)
             {
                 var that = (IIdentifiableTarget)sdmxObject;
-                if (this._referencedStructureType != that.ReferencedStructureType)
+                if (_referencedStructureType != that.ReferencedStructureType)
                 {
                     return false;
                 }
 
-                return this.DeepEqualsComponent(that, includeFinalProperties);
+                return DeepEqualsComponent(that, includeFinalProperties);
             }
 
             return false;
@@ -163,43 +163,43 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         private void Validate()
         {
             // Sanity Check, make sure we can build both ways
-            string objIdEnum = XmlobjectsEnumUtil.BuildV21(this._referencedStructureType);
-            this._referencedStructureType = XmlobjectsEnumUtil.GetSdmxStructureTypeV21(objIdEnum);
+            string objIdEnum = XmlobjectsEnumUtil.BuildV21(_referencedStructureType);
+            _referencedStructureType = XmlobjectsEnumUtil.GetSdmxStructureTypeV21(objIdEnum);
 
-            if (this.LocalRepresentation == null)
+            if (LocalRepresentation == null)
             {
                 // Create a Local Representation if one doesn't exist. The schema insists on there being an Identifiable Reference
-                ITextFormatMutableObject textFormatMutable = new TextFormatMutableCore();
+                var textFormatMutable = new TextFormatMutableCore();
                 textFormatMutable.TextType = TextType.GetFromEnum(TextEnumType.IdentifiableReference);
-                IRepresentationMutableObject representationMutable = new RepresentationMutableCore();
+                var representationMutable = new RepresentationMutableCore();
                 representationMutable.TextFormat = textFormatMutable;
-                this.LocalRepresentation = new RepresentationCore(representationMutable, this);
+                LocalRepresentation = new RepresentationCore(representationMutable, this);
                 return;
             }
 
-            if (this.LocalRepresentation.Representation == null)
+            if (LocalRepresentation.Representation == null)
             {
                 // Create a local representation if one doesn't exist. The schema insists on there being an Identifiable Reference 
-                if (this.LocalRepresentation == null || this.LocalRepresentation.TextFormat == null
-                    || this.LocalRepresentation.TextFormat.TextType.EnumType != TextEnumType.IdentifiableReference)
+                if (LocalRepresentation == null || LocalRepresentation.TextFormat == null
+                    || LocalRepresentation.TextFormat.TextType.EnumType != TextEnumType.IdentifiableReference)
                 {
-                    ITextFormatMutableObject textFormatMutable = new TextFormatMutableCore();
+                    var textFormatMutable = new TextFormatMutableCore();
                     textFormatMutable.TextType = TextType.GetFromEnum(TextEnumType.IdentifiableReference);
-                    IRepresentationMutableObject representationMutable = new RepresentationMutableCore();
+                    var representationMutable = new RepresentationMutableCore();
                     representationMutable.TextFormat = textFormatMutable;
-                    this.LocalRepresentation = new RepresentationCore(representationMutable, this);
+                    LocalRepresentation = new RepresentationCore(representationMutable, this);
                 }
             }
             else
             {
-                if (this.LocalRepresentation.TextFormat != null)
+                if (LocalRepresentation.TextFormat != null)
                 {
                     throw new SdmxSemmanticException(
                         "Can not have both TextFormat and Representation set on IdentifiableObjectTarget");
                 }
             }
 
-            if (this._referencedStructureType == null)
+            if (_referencedStructureType == null)
             {
                 throw new SdmxSemmanticException(
                     "Identifiable target is missing Target CategorisationStructure Type (objectType)");

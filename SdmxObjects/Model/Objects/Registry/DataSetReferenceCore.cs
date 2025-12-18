@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="DataSetReferenceCore.cs" company="EUROSTAT">
 //   Date Created : 2013-03-14
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,26 +21,24 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 {
-    #region Using directives
-
-    using System;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util;
-
-    #endregion
-
     /// <summary>
     ///     DataSetReferenceCore class
     /// </summary>
@@ -65,13 +63,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         public DataSetReferenceCore(IDataSetReferenceMutableObject mutableObject, IMetadataTargetKeyValues parent)
             : base(mutableObject, parent)
         {
-            this._datasetId = mutableObject.DatasetId;
+            _datasetId = mutableObject.DatasetId;
             if (mutableObject.DataProviderReference != null)
             {
-                this._dataProviderReference = new CrossReferenceImpl(this, mutableObject.DataProviderReference);
+                _dataProviderReference = new CrossReferenceImpl(this, mutableObject.DataProviderReference);
                 try
                 {
-                    this.Validate();
+                    Validate();
                 }
                 catch (SdmxSemmanticException e)
                 {
@@ -95,11 +93,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 throw new ArgumentNullException("refType");
             }
 
-            this._datasetId = refType.ID;
-            this._dataProviderReference = RefUtil.CreateReference(this, refType.DataProvider);
+            _datasetId = refType.ID;
+            _dataProviderReference = RefUtil.CreateReference(this, refType.DataProvider);
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -114,7 +112,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this._dataProviderReference;
+                return _dataProviderReference;
             }
         }
 
@@ -125,7 +123,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this._datasetId;
+                return _datasetId;
             }
         }
 
@@ -147,12 +145,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             var that = sdmxObject as IDataSetReference;
             if (that != null)
             {
-                if (!ObjectUtil.Equivalent(this.DataProviderReference, that.DataProviderReference))
+                if (!ObjectUtil.Equivalent(DataProviderReference, that.DataProviderReference))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this.DatasetId, that.DatasetId))
+                if (!ObjectUtil.Equivalent(DatasetId, that.DatasetId))
                 {
                     return false;
                 }
@@ -171,12 +169,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// </exception>
         private void Validate()
         {
-            if (!ObjectUtil.ValidString(this._datasetId))
+            if (!ObjectUtil.ValidString(_datasetId))
             {
                 throw new SdmxSemmanticException("Dataset Reference missing mandatory 'id' identifier");
             }
 
-            if (this._dataProviderReference == null)
+            if (_dataProviderReference == null)
             {
                 throw new SdmxSemmanticException("Dataset Reference missing mandatory 'data provider reference'");
             }

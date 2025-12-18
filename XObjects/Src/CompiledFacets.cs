@@ -2,11 +2,8 @@
 
 using System;
 using System.Collections;
-using System.IO;
-using System.Text;
 using System.Xml;
 using System.Xml.Schema;
-using System.Reflection;
 using Xml.Schema.Linq.CodeGen;
 
 namespace Xml.Schema.Linq

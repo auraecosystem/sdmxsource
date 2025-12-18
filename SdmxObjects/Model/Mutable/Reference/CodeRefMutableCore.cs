@@ -21,17 +21,17 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-
     /// <summary>
     ///     The code ref mutable core.
     /// </summary>
@@ -41,7 +41,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         /// <summary>
         ///     The code refs.
         /// </summary>
-        private readonly IList<ICodeRefMutableObject> _codeRefs;
+        private readonly List<ICodeRefMutableObject> _codeRefs;
 
         /// <summary>
         ///     The code id.
@@ -79,7 +79,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         public CodeRefMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCode))
         {
-            this._codeRefs = new List<ICodeRefMutableObject>();
+            _codeRefs = new List<ICodeRefMutableObject>();
         }
 
         /// <summary>
@@ -91,23 +91,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         public CodeRefMutableCore(IHierarchicalCode codeRef)
             : base(codeRef)
         {
-            this._codeRefs = new List<ICodeRefMutableObject>();
-            this._codeReference = codeRef.CodeReference.CreateMutableInstance();
-            this._codelistAliasRef = codeRef.CodelistAliasRef;
-            this._codeId = codeRef.CodeId;
+            _codeRefs = new List<ICodeRefMutableObject>();
+            _codeReference = codeRef.CodeReference.CreateMutableInstance();
+            _codelistAliasRef = codeRef.CodelistAliasRef;
+            _codeId = codeRef.CodeId;
 
             // change list to Mutable CodeRefBeans
             if (codeRef.CodeRefs != null)
             {
                 foreach (IHierarchicalCode currentCodeRef in codeRef.CodeRefs)
                 {
-                    this._codeRefs.Add(new CodeRefMutableCore(currentCodeRef));
+                    _codeRefs.Add(new CodeRefMutableCore(currentCodeRef));
                 }
             }
 
             if (codeRef.GetLevel(false) != null)
             {
-                this._levelReference = codeRef.GetLevel(false).GetFullIdPath(false);
+                _levelReference = codeRef.GetLevel(false).GetFullIdPath(false);
             }
         }
 
@@ -118,12 +118,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         {
             get
             {
-                return this._codeId;
+                return _codeId;
             }
 
             set
             {
-                this._codeId = value;
+                _codeId = value;
             }
         }
 
@@ -134,12 +134,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         {
             get
             {
-                return this._codelistAliasRef;
+                return _codelistAliasRef;
             }
 
             set
             {
-                this._codelistAliasRef = value;
+                _codelistAliasRef = value;
             }
         }
 
@@ -150,12 +150,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         {
             get
             {
-                return this._codeReference;
+                return _codeReference;
             }
 
             set
             {
-                this._codeReference = value;
+                _codeReference = value;
             }
         }
 
@@ -166,7 +166,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         {
             get
             {
-                return this._codeRefs;
+                return _codeRefs;
             }
         }
 
@@ -177,12 +177,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         {
             get
             {
-                return this._levelReference;
+                return _levelReference;
             }
 
             set
             {
-                this._levelReference = value;
+                _levelReference = value;
             }
         }
 
@@ -193,12 +193,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         {
             get
             {
-                return this._validFrom;
+                return _validFrom;
             }
 
             set
             {
-                this._validFrom = value;
+                _validFrom = value;
             }
         }
 
@@ -209,12 +209,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         {
             get
             {
-                return this._validTo;
+                return _validTo;
             }
 
             set
             {
-                this._validTo = value;
+                _validTo = value;
             }
         }
 
@@ -226,7 +226,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         /// </param>
         public virtual void AddCodeRef(ICodeRefMutableObject codeRef)
         {
-            this._codeRefs.Add(codeRef);
+            _codeRefs.Add(codeRef);
         }
     }
 }

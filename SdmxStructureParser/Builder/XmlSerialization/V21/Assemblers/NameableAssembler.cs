@@ -21,15 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util.Attributes;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers
 {
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Attributes;
-
     /// <summary>
     ///     The nameable bean assembler.
     /// </summary>
@@ -46,17 +46,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         /// </param>
         public void AssembleNameable([ValidatedNotNull]NameableType assembleInto, [ValidatedNotNull]INameableObject assembleFrom)
         {
-            this.AssembleIdentifiable(assembleInto, assembleFrom);
+            AssembleIdentifiable(assembleInto, assembleFrom);
             IList<ITextTypeWrapper> names = assembleFrom.Names;
             if (ObjectUtil.ValidCollection(names))
             {
-                this.GetTextType(names, assembleInto.Name);
+                GetTextType(names, assembleInto.Name);
             }
 
             IList<ITextTypeWrapper> descriptions = assembleFrom.Descriptions;
             if (ObjectUtil.ValidCollection(descriptions))
             {
-                this.GetTextType(descriptions, assembleInto.Description);
+                GetTextType(descriptions, assembleInto.Description);
             }
         }
     }

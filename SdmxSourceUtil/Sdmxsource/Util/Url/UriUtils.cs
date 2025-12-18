@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="UriUtils.cs" company="EUROSTAT">
 //   Date Created : 2013-10-18
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,11 +21,11 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Reflection;
+
 namespace Org.Sdmxsource.Util.Url
 {
-    using System;
-    using System.Reflection;
-
     /// <summary>
     ///     Various static URI/URL related helper methods.
     /// </summary>

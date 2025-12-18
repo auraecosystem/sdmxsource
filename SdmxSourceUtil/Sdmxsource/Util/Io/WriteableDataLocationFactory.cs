@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="WriteableDataLocationFactory.cs" company="EUROSTAT">
 //   Date Created : 2014-07-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,11 +21,11 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Factory;
+using Org.Sdmxsource.Sdmx.Api.Util;
+
 namespace Org.Sdmxsource.Util.Io
 {
-    using Org.Sdmxsource.Sdmx.Api.Factory;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-
     /// <summary>
     ///     The writable data location factory.
     /// </summary>

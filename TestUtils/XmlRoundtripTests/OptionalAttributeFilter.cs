@@ -22,15 +22,11 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Diagnostics;
+using System.Xml;
+
 namespace Sdmx.TestUtils.XmlRoundtripTests
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Diagnostics;
-    using System.Linq;
-    using System.Text;
-    using System.Xml;
-
     /// <summary>
     /// This class is used to determine the comparison outcom between two xml files, 
     /// for the xml attributes that are declared optional in the xsd schema.
@@ -91,7 +87,7 @@ namespace Sdmx.TestUtils.XmlRoundtripTests
         /// <param name="xmlAttribute">The <see cref="XmlAttribute"/> to test match.</param>
         /// <param name="optionalAttribute">The <see cref="OptionalXmlAttribute"/> to match against.</param>
         /// <returns><c>true</c> if is a match, <c>false</c> otherwise.</returns>
-        private bool IsMatch(XmlAttribute xmlAttribute, OptionalXmlAttribute optionalAttribute)
+        private static bool IsMatch(XmlAttribute xmlAttribute, OptionalXmlAttribute optionalAttribute)
         {
             if (xmlAttribute.LocalName != optionalAttribute.Name)
             {

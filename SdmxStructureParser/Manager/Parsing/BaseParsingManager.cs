@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="BaseParsingManager.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,18 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using log4net;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.Util.Sdmx;
+using Org.Sdmxsource.Util.Attributes;
+using Org.Sdmxsource.Util.Log;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
 {
-    using System;
-
-    using log4net;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.Util.Sdmx;
-    using Org.Sdmxsource.Util.Attributes;
-    using Org.Sdmxsource.Util.Log;
-
     /// <summary>
     ///     Base parsing manager.
     /// </summary>
@@ -83,8 +83,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// </param>
         protected BaseParsingManager(SdmxSchemaEnumType sdmxSchema, MessageEnumType messageType)
         {
-            this._sdmxSchema = sdmxSchema;
-            this._messageType = messageType;
+            _sdmxSchema = sdmxSchema;
+            _messageType = messageType;
         }
 
         /// <summary>
@@ -98,12 +98,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// </returns>
         protected virtual MessageEnumType GetMessageType(IReadableDataLocation dataLocation)
         {
-            SdmxSchemaEnumType sdmxSchemaEnumType = this.GetSchemaVersion(dataLocation);
-            bool readDataLocation = this._messageType == MessageEnumType.Null
+            SdmxSchemaEnumType sdmxSchemaEnumType = GetSchemaVersion(dataLocation);
+            bool readDataLocation = _messageType == MessageEnumType.Null
                                     && sdmxSchemaEnumType != SdmxSchemaEnumType.Edi;
             MessageEnumType messageType = readDataLocation
                                               ? SdmxMessageUtil.GetMessageType(dataLocation)
-                                              : this._messageType;
+                                              : _messageType;
 
             if (readDataLocation)
             {
@@ -134,11 +134,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                 throw new ArgumentNullException("dataLocation");
             }
 
-            SdmxSchemaEnumType schemaVersion = this._sdmxSchema == SdmxSchemaEnumType.Null
+            SdmxSchemaEnumType schemaVersion = _sdmxSchema == SdmxSchemaEnumType.Null
                                                    ? SdmxMessageUtil.GetSchemaVersion(dataLocation)
-                                                   : this._sdmxSchema;
+                                                   : _sdmxSchema;
 
-            if (this._sdmxSchema == SdmxSchemaEnumType.Null)
+            if (_sdmxSchema == SdmxSchemaEnumType.Null)
             {
                 LoggingUtil.Debug(_log, "Schema Version Determined to be : " + schemaVersion);
             }

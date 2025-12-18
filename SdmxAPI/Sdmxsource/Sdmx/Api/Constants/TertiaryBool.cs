@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    #region Using directives
-
-    using System.Collections.Generic;
-
-    #endregion
-
     /// <summary>
     ///     An alternative to Boolean which supplements the true and false values with a third value of "UNSET".
     /// </summary>
@@ -97,7 +95,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private TertiaryBool(TertiaryBoolEnumType enumType, bool isTrue)
             : base(enumType)
         {
-            this._isTrue = isTrue;
+            _isTrue = isTrue;
         }
 
         /// <summary>
@@ -118,7 +116,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._isTrue;
+                return _isTrue;
             }
         }
 
@@ -195,7 +193,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// </returns>
         public bool IsSet()
         {
-            return this.EnumType != TertiaryBoolEnumType.Unset;
+            return EnumType != TertiaryBoolEnumType.Unset;
         }
 
         /// <summary>
@@ -206,7 +204,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// </returns>
         public bool IsUnset()
         {
-            return this.EnumType == TertiaryBoolEnumType.Unset;
+            return EnumType == TertiaryBoolEnumType.Unset;
         }
     }
 }

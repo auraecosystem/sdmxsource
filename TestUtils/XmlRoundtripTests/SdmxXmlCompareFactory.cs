@@ -22,15 +22,14 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.XmlHelper;
+
 namespace Sdmx.TestUtils.XmlRoundtripTests
 {
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.XmlHelper;
-
     public class SdmxXmlCompareFactory
     {
-        private readonly IDictionary<SdmxSchemaEnumType, XmlCompareEngine> _engines
+        private readonly Dictionary<SdmxSchemaEnumType, XmlCompareEngine> _engines
             = new Dictionary<SdmxSchemaEnumType, XmlCompareEngine>();
 
         /// <summary>
@@ -40,10 +39,8 @@ namespace Sdmx.TestUtils.XmlRoundtripTests
         /// <returns>The engine</returns>
         public XmlCompareEngine GetEngine(SdmxSchemaEnumType sdmxSchema)
         {
-            XmlCompareEngine engine;
-            if (_engines.ContainsKey(sdmxSchema))
+            if (_engines.TryGetValue(sdmxSchema, out var engine))
             {
-                engine = _engines[sdmxSchema];
                 if (engine == null)
                 {
                     engine = BuildEngine(sdmxSchema);
@@ -58,7 +55,7 @@ namespace Sdmx.TestUtils.XmlRoundtripTests
             return engine;
         }
 
-        private XmlCompareEngine BuildEngine(SdmxSchemaEnumType sdmxSchema)
+        private static XmlCompareEngine BuildEngine(SdmxSchemaEnumType sdmxSchema)
         {
             var schemas = EmbeddedResourceHelper.GetXSDResourcesDictionary(sdmxSchema);
             var engine = XmlCompareEngine.Builder.NewEngine()

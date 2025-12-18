@@ -21,12 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Util.Attributes;
+
 namespace Org.Sdmxsource.Util.Extensions
 {
-    using System;
-
-    using Org.Sdmxsource.Util.Attributes;
-
     /// <summary>
     /// Extension methods for checking null
     /// </summary>

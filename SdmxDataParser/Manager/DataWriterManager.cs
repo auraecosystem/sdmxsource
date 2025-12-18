@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="DataWriterManager.cs" company="EUROSTAT">
 //   Date Created : 2013-06-05
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,21 +21,19 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.IO;
+
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Factory;
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+using Org.Sdmxsource.Sdmx.DataParser.Factory;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.DataParser.Manager
 {
-    #region Using directives
-
-    using System.IO;
-
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Factory;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data;
-    using Org.Sdmxsource.Sdmx.DataParser.Factory;
-    using Org.Sdmxsource.Util;
-
-    #endregion
-
     /// <summary>
     ///     The data writer manager.
     /// </summary>
@@ -54,7 +52,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// </param>
         public DataWriterManager(params IDataWriterFactory[] factory)
         {
-            this._factory = ObjectUtil.ValidArray(factory)
+            _factory = ObjectUtil.ValidArray(factory)
                                 ? factory
                                 : new IDataWriterFactory[] { new DataWriterFactory() };
         }
@@ -73,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// </returns>
         public virtual IDataWriterEngine GetDataWriterEngine(IDataFormat dataFormat, Stream outPutStream)
         {
-            foreach (IDataWriterFactory dwf in this._factory)
+            foreach (IDataWriterFactory dwf in _factory)
             {
                 IDataWriterEngine dwe = dwf.GetDataWriterEngine(dataFormat, outPutStream);
                 if (dwe != null)

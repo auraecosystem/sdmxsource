@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="GroupSuperObject.cs" company="EUROSTAT">
 //   Date Created : 2016-02-15
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,18 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
-    using Org.Sdmxsource.Util.Extensions;
-
     /// <summary>
     ///     GroupSuperObject class
     /// </summary>
@@ -46,12 +46,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// <summary>
         ///     The dimension
         /// </summary>
-        private readonly IList<IDimensionSuperObject> _dimension = new List<IDimensionSuperObject>();
+        private readonly List<IDimensionSuperObject> _dimension = new List<IDimensionSuperObject>();
 
         /// <summary>
         ///     The dimension map
         /// </summary>
-        private readonly IDictionary<string, IDimensionSuperObject> _dimensionMap =
+        private readonly Dictionary<string, IDimensionSuperObject> _dimensionMap =
             new Dictionary<string, IDimensionSuperObject>();
 
         /// <summary>
@@ -74,15 +74,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
                 throw new ArgumentNullException("keyFamily");
             }
 
-            this._attachmentConstraintRef = group.AttachmentConstraintRef;
+            _attachmentConstraintRef = group.AttachmentConstraintRef;
             foreach (string conceptId in group.DimensionRefs)
             {
                 IDimensionSuperObject dim = keyFamily.GetDimensionById(conceptId);
-                this._dimension.Add(dim);
-                this._dimensionMap.Add(conceptId, dim);
+                _dimension.Add(dim);
+                _dimensionMap.Add(conceptId, dim);
             }
 
-            this._id = group.Id;
+            _id = group.Id;
         }
 
         /// <summary>
@@ -92,7 +92,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             get
             {
-                return this._attachmentConstraintRef;
+                return _attachmentConstraintRef;
             }
         }
 
@@ -103,7 +103,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             get
             {
-                return new List<IDimensionSuperObject>(this._dimension);
+                return new List<IDimensionSuperObject>(_dimension);
             }
         }
 
@@ -117,7 +117,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             get
             {
-                return this._id;
+                return _id;
             }
         }
 
@@ -130,7 +130,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// </returns>
         public IDimensionSuperObject GetDimensionById(string conceptId)
         {
-            return this._dimensionMap.GetOrDefault(conceptId);
+            return _dimensionMap.GetOrDefault(conceptId);
         }
     }
 }

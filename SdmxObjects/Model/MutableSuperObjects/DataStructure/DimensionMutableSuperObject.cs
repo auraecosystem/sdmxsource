@@ -21,12 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.DataStructure
 {
-    using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
-
     /// <summary>
     ///     DimensionMutableSuperObject class
     /// </summary>
@@ -39,8 +39,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.DataStructur
         public DimensionMutableSuperObject(IDimensionSuperObject dimension)
             : base(dimension)
         {
-            this.FrequencyDimension = dimension.FrequencyDimension;
-            this.MeasureDimension = dimension.MeasureDimension;
+            FrequencyDimension = dimension.FrequencyDimension;
+            MeasureDimension = dimension.MeasureDimension;
         }
 
         /// <summary>

@@ -22,24 +22,18 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using System.Linq;
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Query;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util;
 
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 {
-    #region Using directives
-
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util;
-
-    #endregion
-
     /// <summary>
     ///     The rest structure query core.
     /// </summary>
@@ -50,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <summary>
         ///     The structure query metadata.
         /// </summary>
-        private readonly IStructureQueryMetadata _structureQueryMetadata =
+        private readonly StructureQueryMetadataCore _structureQueryMetadata =
             new StructureQueryMetadataCore(
                 StructureQueryDetail.GetFromEnum(StructureQueryDetailEnumType.Null), 
                 null, 
@@ -87,10 +81,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 throw new ArgumentNullException("structureReference");
             }
 
-            this._structureReference = structureReference;
+            _structureReference = structureReference;
             if (structureReference.Version != null)
             {
-                this._structureQueryMetadata =
+                _structureQueryMetadata =
                     new StructureQueryMetadataCore(
                         StructureQueryDetail.GetFromEnum(StructureQueryDetailEnumType.Null), 
                         null, 
@@ -124,12 +118,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             IStructureReference structureReference, 
             bool returnLatest)
         {
-            this._structureQueryMetadata = new StructureQueryMetadataCore(
+            _structureQueryMetadata = new StructureQueryMetadataCore(
                 structureQueryDetail, 
                 structureReferenceDetail, 
                 specificStructureReference, 
                 returnLatest);
-            this._structureReference = structureReference;
+            _structureReference = structureReference;
         }
 
         /// <summary>
@@ -187,8 +181,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
             string[] args = queryString.Split('/');
 
-            this.ParserQueryString(args);
-            this._structureQueryMetadata = new StructureQueryMetadataCore(args, queryParameters);
+            ParserQueryString(args);
+            _structureQueryMetadata = new StructureQueryMetadataCore(args, queryParameters);
         }
 
         /// <summary>
@@ -202,8 +196,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </param>
         public RESTStructureQueryCore(string[] queryString, IDictionary<string, string> queryParameters)
         {
-            this.ParserQueryString(queryString);
-            this._structureQueryMetadata = new StructureQueryMetadataCore(queryString, queryParameters);
+            ParserQueryString(queryString);
+            _structureQueryMetadata = new StructureQueryMetadataCore(queryString, queryParameters);
         }
 
         /// <summary>
@@ -213,7 +207,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._structureQueryMetadata;
+                return _structureQueryMetadata;
             }
         }
 
@@ -224,7 +218,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._structureReference;
+                return _structureReference;
             }
         }
 
@@ -235,12 +229,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return new HashSet<IStructureReference> { this._structureReference };
+                return new HashSet<IStructureReference> { _structureReference };
             }
         }
 
         /// <inheritdoc />
-        public ISet<string> SpecificItems => this.specificItemsHolder;
+        public ISet<string> SpecificItems => specificItemsHolder;
 
         /// <summary>
         /// Get the type of structure the query is about (i.e. dataflow, codelist)
@@ -261,10 +255,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </returns>
         public override string ToString()
         {
-            return "ref: " + this._structureReference + "-detail:" + this._structureQueryMetadata.StructureQueryDetail
-                   + "-references:" + this._structureReference + "-specific"
-                   + this._structureQueryMetadata.SpecificStructureReference + "latest"
-                   + this._structureQueryMetadata.IsReturnLatest;
+            return "ref: " + _structureReference + "-detail:" + _structureQueryMetadata.StructureQueryDetail
+                   + "-references:" + _structureReference + "-specific"
+                   + _structureQueryMetadata.SpecificStructureReference + "latest"
+                   + _structureQueryMetadata.IsReturnLatest;
         }
 
         /// <summary>
@@ -292,7 +286,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </summary>
         /// <param name="query">The query.</param>
         /// <returns>The parsed query string</returns>
-        private string ParseQueryString(string query)
+        private static string ParseQueryString(string query)
         {
             if (!ObjectUtil.ValidString(query))
             {
@@ -331,17 +325,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             string version = null;
             if (queryString.Length >= 2)
             {
-                agencyId = this.ParseQueryString(queryString[1]);
+                agencyId = ParseQueryString(queryString[1]);
             }
 
             if (queryString.Length >= 3)
             {
-                id = this.ParseQueryString(queryString[2]);
+                id = ParseQueryString(queryString[2]);
             }
 
             if (queryString.Length >= 4)
             {
-                version = this.ParseQueryString(queryString[3]);
+                version = ParseQueryString(queryString[3]);
             }
 
             if (queryString.Length >= 5 && !string.IsNullOrWhiteSpace(queryString[4]))
@@ -352,7 +346,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 }
             }
 
-            this._structureReference = new StructureReferenceImpl(agencyId, id, version, structureTypeHolder);
+            _structureReference = new StructureReferenceImpl(agencyId, id, version, structureTypeHolder);
         }
     }
 }

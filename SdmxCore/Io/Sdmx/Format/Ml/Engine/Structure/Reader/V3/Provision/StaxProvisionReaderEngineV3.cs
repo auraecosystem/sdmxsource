@@ -22,22 +22,22 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using Io.Sdmx.Api.Singleton;
+using Io.Sdmx.Api.Xml;
+using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
+using Io.Sdmx.Format.Ml.Util;
+using Io.Sdmx.Utils.Core.Application;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
+using SdmxCore.IO.Sdmx.Format.Ml.Api.Engine;
+
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Provision
 {
-    using System;
-    using System.Collections.Generic;
-    using Io.Sdmx.Api.Singleton;
-    using Io.Sdmx.Api.Xml;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
-    using Io.Sdmx.Format.Ml.Util;
-    using Io.Sdmx.Utils.Core.Application;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
-    using SdmxCore.IO.Sdmx.Format.Ml.Api.Engine;
-
     public class StaxProvisionReaderEngineV3 : AbstractStaxMaintainableReaderEngine<IProvisionAgreementObject>, IFusionSingleton
     {
         private static StaxProvisionReaderEngineV3 _instance;
@@ -64,7 +64,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Provision
 
         public override ISet<IProvisionAgreementObject> ProcessSDMX(IStaxReader reader)
         {
-            ISet<IProvisionAgreementObject> retrunSet = new HashSet<IProvisionAgreementObject>();
+            var retrunSet = new HashSet<IProvisionAgreementObject>();
 
             string containerElement = reader.ElementName;
             while (reader.MoveNextNode())
@@ -93,9 +93,9 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Provision
             return retrunSet;
         }
 
-        private IProvisionAgreementObject ProcessProvisionAgreement(IStaxReader reader)
+        private static IProvisionAgreementObject ProcessProvisionAgreement(IStaxReader reader)
         {
-            IProvisionAgreementMutableObject provisonAgreement = new ProvisionAgreementMutableCore();
+            var provisonAgreement = new ProvisionAgreementMutableCore();
             StaxMaintainableUtilV3.ProcessObject(provisonAgreement, reader);
             while (reader.IsStartElement)
             {

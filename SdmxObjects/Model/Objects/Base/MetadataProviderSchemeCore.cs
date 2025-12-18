@@ -21,24 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 using System;
-using System.Collections.Generic;
-using System.Text;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using log4net;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Diff;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
 
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Collections.ObjectModel;
-    using log4net.Repository.Hierarchy;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Diff;
-    using System.Security.Policy;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using log4net;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-
     /// <summary>
     /// Metadata Provider Scheme Core
     /// </summary>
@@ -69,12 +59,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 foreach (IMetadataProviderMutable currentBean in bean.Items)
                 {
-                    this.AddInternalItem(new MetadataProviderCore(currentBean, this));
+                    AddInternalItem(new MetadataProviderCore(currentBean, this));
                 }
             }
             if (Log.IsDebugEnabled)
             {
-                Log.DebugFormat("MetadataProviderSchemeMutableBean Built {0}", this.Urn);
+                Log.DebugFormat("MetadataProviderSchemeMutableBean Built {0}", Urn);
             }
         }
 
@@ -87,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 return false;
             }
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 return base.DeepEqualsInternal((IMetadataProviderScheme)sdmxObject, includeFinalProperties, "Metadata Provider", diff);
             }

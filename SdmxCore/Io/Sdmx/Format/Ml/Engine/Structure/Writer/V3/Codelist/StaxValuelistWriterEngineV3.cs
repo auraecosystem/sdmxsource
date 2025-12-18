@@ -1,15 +1,14 @@
+using System.Collections.Generic;
+using Io.Sdmx.Api.Singleton;
+using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
+using Io.Sdmx.Format.Ml.Constant;
+using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
+using Io.Sdmx.Utils.Core.Application;
+using Io.Sdmx.Utils.Core.Xml;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Valuelist;
+
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Codelist
 {
-    using System.Collections.Generic;
-    using Io.Sdmx.Api.Singleton;
-    using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
-    using Io.Sdmx.Format.Ml.Constant;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
-    using Io.Sdmx.Utils.Core.Application;
-    using Io.Sdmx.Utils.Core.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Valuelist;
-
     public class StaxValuelistWriterEngineV3 : AbstractV3Writer<IValueListObject>, IFusionSingleton
     {
         private static StaxValuelistWriterEngineV3 _instance;
@@ -43,7 +42,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Codelist
             WriteValues(maint.Items, externalLinks, writer);
         }
 
-        private void WriteValues(IList<IValueItemObject> codes, IExternalMaintainableLinks externalLinks, StaxWriter writer)
+        private static void WriteValues(IList<IValueItemObject> codes, IExternalMaintainableLinks externalLinks, StaxWriter writer)
         {
             foreach (IValueItemObject code in codes)
             {

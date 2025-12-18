@@ -22,21 +22,20 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Io.Sdmx.Im.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using Io.Sdmx.Im.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
-
-
     [Serializable]
     public class GeoGridCodelistMutableCore :
         ItemSchemeMutableCore<IGeoGridCodeMutableObject, IGeoGridCode, IGeoGridCodelistObject>, 
@@ -67,10 +66,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
             }
 
             ValidateRootElement(reader);
-            this.BuildMaintainableAttributes(reader);
+            BuildMaintainableAttributes(reader);
 
             reader.MoveNextElement();
-            while (this.ProcessReader(reader))
+            while (ProcessReader(reader))
             {
                 reader.MoveNextElement();
             }
@@ -88,13 +87,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
             {
                 foreach (IGeoGridCode code in codelist.Items)
                 {
-                    this.AddItem(new GeoGridCodeMutableCore(code));
+                    AddItem(new GeoGridCodeMutableCore(code));
                 }
             }
 
             if (codelist.CodelistExtensions != null)
             {
-                this._codelistExtensions.AddRange(codelist.CodelistExtensions
+                _codelistExtensions.AddRange(codelist.CodelistExtensions
                     .Select(e => new CodelistInheritanceRuleMutableCore(e)));
             }
 
@@ -102,7 +101,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         }
 
         /// <inheritdoc/>
-        public IList<ICodelistInheritanceRuleMutableObject> CodelistExtensions => this._codelistExtensions;
+        public IList<ICodelistInheritanceRuleMutableObject> CodelistExtensions => _codelistExtensions;
 
         public string GridDefinition
         {
@@ -127,7 +126,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         /// </returns>
         public override IGeoGridCodeMutableObject CreateItem(string id, string name)
         {
-            IGeoGridCodeMutableObject code = new GeoGridCodeMutableCore();
+            var code = new GeoGridCodeMutableCore();
             code.Id = id;
             code.AddName("en", name);
             AddItem(code);
@@ -143,7 +142,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         /// </returns>
         public IGeoGridCodeMutableObject GetCodeById(string id)
         {
-            return this.Items.FirstOrDefault(currentCode => currentCode.Id.Equals(id));
+            return Items.FirstOrDefault(currentCode => currentCode.Id.Equals(id));
         }
 
         // <summary>
@@ -157,14 +156,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         /// </returns>
         protected internal bool ProcessReader(ISdmxReader reader)
         {
-            if (this.ProcessReaderNameable(reader))
+            if (ProcessReaderNameable(reader))
             {
                 return true;
             }
 
             if (reader.CurrentElement.Equals("Code"))
             {
-                this.ProcessCodes(reader);
+                ProcessCodes(reader);
             }
 
             return false;
@@ -206,7 +205,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
                 ////    // Remove console output
                 ////    ////Console.Out.WriteLine("HERE");
                 ////}
-                this.AddItem(newCode);
+                AddItem(newCode);
             }
         }
 

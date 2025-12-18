@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="MetadataTargetRegionCore.cs" company="EUROSTAT">
 //   Date Created : 2013-03-14
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,24 +21,22 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 {
-    #region Using directives
-
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Util;
-
-    #endregion
-
     /// <summary>
     ///     MetadataTargetRegionCore class
     /// </summary>
@@ -47,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     The _attributes
         /// </summary>
-        private readonly IList<IKeyValues> _attributes;
+        private readonly List<IKeyValues> _attributes;
 
         /// <summary>
         ///     The _is include
@@ -57,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     The _key
         /// </summary>
-        private readonly IList<IMetadataTargetKeyValues> _key;
+        private readonly List<IMetadataTargetKeyValues> _key;
 
         /// <summary>
         ///     The _metadata target
@@ -78,16 +76,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         public MetadataTargetRegionCore(IMetadataTargetRegionMutableObject mutable, IContentConstraintObject parent)
             : base(mutable, parent)
         {
-            this._key = new List<IMetadataTargetKeyValues>();
-            this._attributes = new List<IKeyValues>();
+            _key = new List<IMetadataTargetKeyValues>();
+            _attributes = new List<IKeyValues>();
 
-            this._report = mutable.Report;
-            this._metadataTarget = mutable.MetadataTarget;
+            _report = mutable.Report;
+            _metadataTarget = mutable.MetadataTarget;
             if (mutable.Key != null)
             {
                 foreach (IMetadataTargetKeyValuesMutable currentMetadataTarget in mutable.Key)
                 {
-                    this._key.Add(new MetadataTargetKeyValuesCore(currentMetadataTarget, this));
+                    _key.Add(new MetadataTargetKeyValuesCore(currentMetadataTarget, this));
                 }
             }
 
@@ -95,13 +93,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 foreach (IKeyValuesMutable currentKeyValue in mutable.Attributes)
                 {
-                    this._attributes.Add(new KeyValuesCore(currentKeyValue, this));
+                    _attributes.Add(new KeyValuesCore(currentKeyValue, this));
                 }
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -123,18 +121,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 throw new ArgumentNullException("type");
             }
 
-            this._key = new List<IMetadataTargetKeyValues>();
-            this._attributes = new List<IKeyValues>();
+            _key = new List<IMetadataTargetKeyValues>();
+            _attributes = new List<IKeyValues>();
 
-            this._isInclude = type.include;
-            this._report = type.Report;
-            this._metadataTarget = type.MetadataTarget;
+            _isInclude = type.include;
+            _report = type.Report;
+            _metadataTarget = type.MetadataTarget;
             var metadataTargetRegionKeyTypes = type.GetTypedKeyValue<MetadataTargetRegionKeyType>();
             if (metadataTargetRegionKeyTypes != null)
             {
                 foreach (MetadataTargetRegionKeyType cv in metadataTargetRegionKeyTypes)
                 {
-                    this._key.Add(new MetadataTargetKeyValuesCore(cv, this));
+                    _key.Add(new MetadataTargetKeyValuesCore(cv, this));
                 }
             }
 
@@ -143,13 +141,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 foreach (var cv in metadataAttributeValueSetTypes)
                 {
-                    this._attributes.Add(new KeyValuesCore(cv, this));
+                    _attributes.Add(new KeyValuesCore(cv, this));
                 }
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -164,7 +162,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return new List<IKeyValues>(this._attributes);
+                return new List<IKeyValues>(_attributes);
             }
         }
 
@@ -175,7 +173,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this._isInclude;
+                return _isInclude;
             }
         }
 
@@ -186,7 +184,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return new List<IMetadataTargetKeyValues>(this._key);
+                return new List<IMetadataTargetKeyValues>(_key);
             }
         }
 
@@ -197,7 +195,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this._metadataTarget;
+                return _metadataTarget;
             }
         }
 
@@ -208,7 +206,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this._report;
+                return _report;
             }
         }
 
@@ -227,31 +225,31 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var that = (IMetadataTargetRegion)sdmxObject;
 
-                if (!this.Equivalent(this._attributes, that.Attributes, includeFinalProperties))
+                if (!Equivalent(_attributes, that.Attributes, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this._key, that.Key, includeFinalProperties))
+                if (!Equivalent(_key, that.Key, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._metadataTarget, that.MetadataTarget))
+                if (!ObjectUtil.Equivalent(_metadataTarget, that.MetadataTarget))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._report, that.Report))
+                if (!ObjectUtil.Equivalent(_report, that.Report))
                 {
                     return false;
                 }
 
-                if (this._isInclude != that.IsInclude)
+                if (_isInclude != that.IsInclude)
                 {
                     return false;
                 }
@@ -269,8 +267,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this._key, composites);
-            this.AddToCompositeSet(this._attributes, composites);
+            AddToCompositeSet(_key, composites);
+            AddToCompositeSet(_attributes, composites);
             return composites;
         }
 
@@ -284,12 +282,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// </exception>
         private void Validate()
         {
-            if (!ObjectUtil.ValidString(this._report))
+            if (!ObjectUtil.ValidString(_report))
             {
                 throw new SdmxSemmanticException("Metadata Target Region missing mandatory 'report' identifier");
             }
 
-            if (!ObjectUtil.ValidString(this._metadataTarget))
+            if (!ObjectUtil.ValidString(_metadataTarget))
             {
                 throw new SdmxSemmanticException(
                     "Metadata Target Region missing mandatory 'metadata target' identifier");

@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ReUsingSqliteTabularWriter.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -22,15 +22,15 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Data.Common;
+using System.Diagnostics;
+using System.Globalization;
+using System.IO;
+using Estat.Sri.TabularWriters.Engine;
+
 namespace ReUsingExamples.DataWriting
 {
-    using System;
-    using System.Data.Common;
-    using System.Diagnostics;
-    using System.Globalization;
-    using System.IO;
-    using Estat.Sri.TabularWriters.Engine;
-
     /// <summary>
     ///     Re-Using example for <see cref="SqliteTabularWriter" />
     /// </summary>

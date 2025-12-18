@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="SdmxReferenceException.cs" company="EUROSTAT">
 //   Date Created : 2013-05-10
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,18 +21,17 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Runtime.Serialization;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using SysException = System.Exception;
+
 namespace Org.Sdmxsource.Sdmx.Api.Exception
 {
-    #region Using directives
-
-    using System;
-    using System.Runtime.Serialization;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-
-    #endregion
-
     /// <summary>
     ///     A reference exception is thrown when a cross referenced structure can not be resolved
     /// </summary>
@@ -66,7 +65,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         public SdmxReferenceException(IStructureReference referenceTo)
             : base(GetErrorString(null, referenceTo))
         {
-            this._referenceTo = referenceTo;
+            _referenceTo = referenceTo;
         }
 
         /// <summary>
@@ -75,10 +74,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// </summary>
         /// <param name="innerException">The inner exception.</param>
         /// <param name="referenceTo">The reference to</param>
-        public SdmxReferenceException(Exception innerException, IStructureReference referenceTo)
+        public SdmxReferenceException(SysException innerException, IStructureReference referenceTo)
             : base(GetErrorString(null, referenceTo), innerException)
         {
-            this._referenceTo = referenceTo;
+            _referenceTo = referenceTo;
         }
 
         /// <summary>
@@ -94,8 +93,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         public SdmxReferenceException(IIdentifiableObject referencedFrom, IStructureReference referenceTo)
             : base(GetErrorString(referencedFrom, referenceTo))
         {
-            this._referencedFrom = referencedFrom;
-            this._referenceTo = referenceTo;
+            _referencedFrom = referencedFrom;
+            _referenceTo = referenceTo;
         }
 
         /// <summary>
@@ -108,7 +107,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <param name="exception">
         ///     The exception
         /// </param>
-        public SdmxReferenceException(string errorMessage, Exception exception)
+        public SdmxReferenceException(string errorMessage, SysException exception)
             : base(errorMessage, exception)
         {
         }
@@ -145,8 +144,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         protected SdmxReferenceException(SerializationInfo info, StreamingContext context)
             : base(info, context)
         {
-            this._referencedFrom = (IIdentifiableObject)info.GetValue("_referencedFrom", typeof(IIdentifiableObject));
-            this._referenceTo = (IStructureReference)info.GetValue("_referenceTo", typeof(IStructureReference));
+            _referencedFrom = (IIdentifiableObject)info.GetValue("_referencedFrom", typeof(IIdentifiableObject));
+            _referenceTo = (IStructureReference)info.GetValue("_referenceTo", typeof(IStructureReference));
         }
 
         /// <summary>
@@ -156,7 +155,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         {
             get
             {
-                return this._referencedFrom;
+                return _referencedFrom;
             }
         }
 
@@ -167,7 +166,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         {
             get
             {
-                return this._referenceTo;
+                return _referenceTo;
             }
         }
 
@@ -198,8 +197,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         public override void GetObjectData(SerializationInfo info, StreamingContext context)
         {
             base.GetObjectData(info, context);
-            info.AddValue("_referenceTo", this._referenceTo);
-            info.AddValue("_referencedFrom", this._referencedFrom);
+            info.AddValue("_referenceTo", _referenceTo);
+            info.AddValue("_referencedFrom", _referencedFrom);
         }
 
         /// <summary>

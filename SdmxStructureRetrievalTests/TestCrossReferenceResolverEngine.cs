@@ -21,34 +21,34 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+using System.Linq;
+
+using Moq;
+
+using NUnit.Framework;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
+using Org.Sdmxsource.Sdmx.StructureRetrieval.Engine;
+using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util.Io;
+
 namespace SdmxStructureRetrievalTests
 {
-    using System.Collections.Generic;
-    using System.Linq;
-
-    using Moq;
-
-    using NUnit.Framework;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
-    using Org.Sdmxsource.Sdmx.StructureRetrieval.Engine;
-    using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util.Io;
-
     /// <summary>
     /// The test cross reference resolver engine v 20.
     /// </summary>
@@ -153,7 +153,7 @@ namespace SdmxStructureRetrievalTests
             ISdmxObjects structureBeans;
             using (IReadableDataLocation fileReadableDataLocation = new FileReadableDataLocation(file))
             {
-                IStructureWorkspace structureWorkspace = this.parsingManager.ParseStructures(fileReadableDataLocation);
+                IStructureWorkspace structureWorkspace = parsingManager.ParseStructures(fileReadableDataLocation);
                 Assert.NotNull(structureWorkspace);
                 structureBeans = structureWorkspace.GetStructureObjects(false);
             }
@@ -174,7 +174,7 @@ namespace SdmxStructureRetrievalTests
             ISdmxObjects structureBeans;
             using (IReadableDataLocation fileReadableDataLocation = new FileReadableDataLocation(file))
             {
-                IStructureWorkspace structureWorkspace = this.parsingManager.ParseStructures(fileReadableDataLocation);
+                IStructureWorkspace structureWorkspace = parsingManager.ParseStructures(fileReadableDataLocation);
                 Assert.NotNull(structureWorkspace);
                 structureBeans = structureWorkspace.GetStructureObjects(false);
             }
@@ -185,7 +185,7 @@ namespace SdmxStructureRetrievalTests
 
             int i = 0;
 
-            foreach (IMaintainableObject maintainableObject in this.maintainableObjectSet)
+            foreach (IMaintainableObject maintainableObject in maintainableObjectSet)
             {
                 beanRetrivalManager.Setup(m => m.GetMaintainableObject(It.IsAny<IStructureReference>(), false, false)).Returns(maintainableObject);
                 beanRetrivalManager.Setup(m => m.GetIdentifiableObject(It.IsAny<ICrossReference>())).Returns(maintainableObject);
@@ -205,8 +205,8 @@ namespace SdmxStructureRetrievalTests
             IDictionary<IIdentifiableObject, ISet<ICrossReference>> missingCrossRef = crossReferenceResolverEngine.GetMissingCrossReferences(objects, 10, retrievalManager);
             Assert.IsNotEmpty(missingCrossRef);
             Assert.AreEqual(dataStructureObject.DimensionList.Dimensions[0].Urn, missingCrossRef.First().Key.Urn);
-            Assert.IsTrue(missingCrossRef.Any(pair => pair.Key.Urn.Equals(this.dataStructureObject.PrimaryMeasure.Urn)));
-            Assert.IsTrue(missingCrossRef.Any(pair => pair.Key.Urn.Equals(this.dataStructureObject.TimeDimension.Urn)));
+            Assert.IsTrue(missingCrossRef.Any(pair => pair.Key.Urn.Equals(dataStructureObject.PrimaryMeasure.Urn)));
+            Assert.IsTrue(missingCrossRef.Any(pair => pair.Key.Urn.Equals(dataStructureObject.TimeDimension.Urn)));
         }
 
         /// <summary>

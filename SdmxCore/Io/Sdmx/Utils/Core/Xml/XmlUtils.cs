@@ -22,14 +22,14 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using System;
+using System.IO;
+using System.Text;
+using System.Xml;
+
 namespace Io.Sdmx.Utils.Core.Xml
 {
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using System;
-    using System.IO;
-    using System.Text;
-    using System.Xml;
-
     public class XmlUtils
     {
         public static XmlDocument Document(Stream inputStream)

@@ -21,16 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
 {
-    #region Using directives
-
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-
-    #endregion
-
     /// <summary>
     ///     A Data Query selection group contains a set of DataQuerySelection's implicit ANDED each DataQuerySelection
     ///     contains a concept along with one or more selection values.  For example DataQuerySelection may contain FREQ=A,B

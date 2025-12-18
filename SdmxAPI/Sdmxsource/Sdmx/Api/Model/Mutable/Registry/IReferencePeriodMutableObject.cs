@@ -21,16 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry
 {
-    #region Using directives
-
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-
-    #endregion
-
     /// <summary>
     ///     The ReferencePeriodMutableObject interface.
     /// </summary>

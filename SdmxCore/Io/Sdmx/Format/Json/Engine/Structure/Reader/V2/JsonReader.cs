@@ -13,7 +13,6 @@ using log4net;
 using Newtonsoft.Json;
 using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Sdmx.Api.Util;
-using Org.Sdmxsource.Sdmx.Util.Date;
 using System.Collections.Generic;
 using System.IO;
 using System;
@@ -34,7 +33,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
         private bool iterating;
         private JsonStackItem currentStackItem;
         private string fieldName;
-        private TextReader streamReader;
+        private StreamReader streamReader;
 
         public interface Iterator
         {

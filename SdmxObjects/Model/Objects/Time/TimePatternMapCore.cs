@@ -70,7 +70,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Time
             {
                 return false;
             }
-            if (bean.StructureType == this.StructureType)
+            if (bean.StructureType == StructureType)
             {
                 ITimePatternMapObject that = (ITimePatternMapObject)bean;
                 bool returnVal = true;

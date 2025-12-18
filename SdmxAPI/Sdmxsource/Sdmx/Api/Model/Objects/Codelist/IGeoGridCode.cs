@@ -25,10 +25,10 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist
 {
-    #region Using directives
+    
 
 
-    #endregion
+    
 
     /// <summary>
     ///     Represents an SDMX Code

@@ -21,22 +21,22 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Error;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V2;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V21;
+
+using Xml.Schema.Linq;
+
+using ErrorResponseBuilder = Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Error.ErrorResponseBuilder;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Error;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V2;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V21;
-
-    using Xml.Schema.Linq;
-
-    using ErrorResponseBuilder = Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Error.ErrorResponseBuilder;
-
     /// <summary>
     ///     Builds error and success responses for registration submissions.
     /// </summary>
@@ -45,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// <summary>
         ///     The error response builder.
         /// </summary>
-        private readonly IErrorResponseBuilder _errorResponseBuilder = new ErrorResponseBuilder();
+        private readonly ErrorResponseBuilder _errorResponseBuilder = new ErrorResponseBuilder();
 
         /// <summary>
         ///     The v 2 builder.
@@ -63,7 +63,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// </summary>
         public SubmitRegistrationResponseBuilder()
         {
-            this._submitRegistrationResponseBuilderV2 = SubmitRegistrationResponseBuilderV2.Instance;
+            _submitRegistrationResponseBuilderV2 = SubmitRegistrationResponseBuilderV2.Instance;
         }
 
         /// <summary>
@@ -83,7 +83,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         {
             // FUNC ERROR CODE?
             // TODO use a constant for 1000
-            return this._errorResponseBuilder.BuildErrorResponse(exception, "1000");
+            return _errorResponseBuilder.BuildErrorResponse(exception, "1000");
         }
 
         /// <summary>
@@ -106,9 +106,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             switch (schemaVersion)
             {
                 case SdmxSchemaEnumType.VersionTwo:
-                    return this._submitRegistrationResponseBuilderV2.BuildResponse(responses);
+                    return _submitRegistrationResponseBuilderV2.BuildResponse(responses);
                 case SdmxSchemaEnumType.VersionTwoPointOne:
-                    return this._submitRegistrationResponseBuilderV21.BuildResponse(responses);
+                    return _submitRegistrationResponseBuilderV21.BuildResponse(responses);
                 default:
                     throw new SdmxNotImplementedException(ExceptionCode.Unsupported, schemaVersion);
             }

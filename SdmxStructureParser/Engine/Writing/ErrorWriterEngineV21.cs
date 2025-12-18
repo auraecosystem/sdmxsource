@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ErrorWriterEngineV21.cs" company="EUROSTAT">
 //   Date Created : 2013-06-06
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,18 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Globalization;
+using System.IO;
+
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Error;
+
+using Xml.Schema.Linq;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
-    using System;
-    using System.Globalization;
-    using System.IO;
-
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Error;
-
-    using Xml.Schema.Linq;
-
     /// <summary>
     /// Class Error Writer Engine for SDMX V21.
     /// </summary>
@@ -58,7 +58,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// <param name="errorResponseBuilder">The error response builder.</param>
         public ErrorWriterEngineV21(ErrorResponseBuilder errorResponseBuilder)
         {
-            this._errorResponseBuilder = errorResponseBuilder ?? new ErrorResponseBuilder();
+            _errorResponseBuilder = errorResponseBuilder ?? new ErrorResponseBuilder();
         }
 
         /// <summary>
@@ -82,13 +82,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             {
                 SdmxException sdmxEx = exception;
                 statusCode = sdmxEx.HttpRestErrorCode;
-                error = this._errorResponseBuilder.BuildErrorResponse(
+                error = _errorResponseBuilder.BuildErrorResponse(
                     exception, 
                     sdmxEx.SdmxErrorCode.ClientErrorCode.ToString(CultureInfo.InvariantCulture));
             }
             else
             {
-                error = this._errorResponseBuilder.BuildErrorResponse(ex, "500");
+                error = _errorResponseBuilder.BuildErrorResponse(ex, "500");
                 statusCode = 500;
             }
 

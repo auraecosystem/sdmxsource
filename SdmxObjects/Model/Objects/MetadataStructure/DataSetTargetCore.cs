@@ -21,20 +21,20 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+
+using DataSetTarget = Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant.DataSetTarget;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
 {
-    using System;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-
-    using DataSetTarget = Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant.DataSetTarget;
-
     /// <summary>
     ///     The data set target core.
     /// </summary>
@@ -63,31 +63,31 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         public DataSetTargetCore(IDataSetTargetMutableObject itemMutableObject, IMetadataTarget parent)
             : base(itemMutableObject, parent)
         {
-            this._textType = TextType.GetFromEnum(TextEnumType.DataSetReference);
+            _textType = TextType.GetFromEnum(TextEnumType.DataSetReference);
             try
             {
-                this._textType = itemMutableObject.TextType;
+                _textType = itemMutableObject.TextType;
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.SafeGenerateUrn());
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, SafeGenerateUrn());
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.SafeGenerateUrn());
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, SafeGenerateUrn());
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException ex1)
             {
-                throw new SdmxSemmanticException(ex1, ExceptionCode.ObjectStructureConstructionError, this.SafeGenerateUrn());
+                throw new SdmxSemmanticException(ex1, ExceptionCode.ObjectStructureConstructionError, SafeGenerateUrn());
             }
             catch (Exception th1)
             {
-                throw new SdmxException(th1, ExceptionCode.ObjectStructureConstructionError, this.SafeGenerateUrn());
+                throw new SdmxException(th1, ExceptionCode.ObjectStructureConstructionError, SafeGenerateUrn());
             }
         }
 
@@ -110,18 +110,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         protected internal DataSetTargetCore(DataSetTargetType datasetTargetTargetType, IMetadataTarget parent)
             : base(datasetTargetTargetType, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DatasetTarget), parent)
         {
-            this._textType = TextType.GetFromEnum(TextEnumType.DataSetReference);
+            _textType = TextType.GetFromEnum(TextEnumType.DataSetReference);
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.SafeGenerateUrn());
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, SafeGenerateUrn());
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.SafeGenerateUrn());
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, SafeGenerateUrn());
             }
         }
 
@@ -137,7 +137,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             get
             {
-                return this._textType;
+                return _textType;
             }
         }
 
@@ -153,9 +153,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject != null && sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject != null && sdmxObject.StructureType == StructureType)
             {
-                return this.DeepEqualsIdentifiable((IDataSetTarget)sdmxObject, includeFinalProperties);
+                return DeepEqualsIdentifiable((IDataSetTarget)sdmxObject, includeFinalProperties);
             }
 
             return false;
@@ -166,7 +166,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// </summary>
         private void Validate()
         {
-            this.OriginalId = DataSetTarget.FixedId;
+            OriginalId = DataSetTarget.FixedId;
         }
 
         ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////

@@ -21,14 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
-
     /// <summary>
     ///     IdentifiableSuperObject class
     /// </summary>
@@ -48,8 +48,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
                 throw new ArgumentNullException("identifiable");
             }
 
-            this.Id = identifiable.Id;
-            this.Urn = identifiable.Urn;
+            Id = identifiable.Id;
+            Urn = identifiable.Urn;
         }
 
         /// <summary>
@@ -75,7 +75,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             if (o != null)
             {
                 var that = o;
-                return this.Urn.Equals(that.Urn);
+                return Urn.Equals(that.Urn);
             }
 
             return false;
@@ -89,7 +89,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// </returns>
         public override int GetHashCode()
         {
-            return this.Urn.GetHashCode();
+            return Urn.GetHashCode();
         }
 
         /// <summary>
@@ -100,7 +100,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// </returns>
         public override string ToString()
         {
-            return this.Urn.ToString();
+            return Urn.ToString();
         }
     }
 }

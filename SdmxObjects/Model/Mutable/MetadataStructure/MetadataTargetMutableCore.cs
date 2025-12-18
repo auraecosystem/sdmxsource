@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-
     /// <summary>
     ///     The metadata target mutable core.
     /// </summary>
@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         /// <summary>
         ///     The _identifiable target.
         /// </summary>
-        private readonly IList<IIdentifiableTargetMutableObject> _identifiableTarget;
+        private readonly List<IIdentifiableTargetMutableObject> _identifiableTarget;
 
         /// <summary>
         ///     The _constraint content target.
@@ -71,26 +71,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         public MetadataTargetMutableCore(IMetadataTarget objTarget)
             : base(objTarget)
         {
-            this._identifiableTarget = new List<IIdentifiableTargetMutableObject>();
+            _identifiableTarget = new List<IIdentifiableTargetMutableObject>();
             if (objTarget.KeyDescriptorValuesTarget != null)
             {
-                this._keyDescriptorValuesTarget =
+                _keyDescriptorValuesTarget =
                     new KeyDescriptorValuesTargetMutableCore(objTarget.KeyDescriptorValuesTarget);
             }
 
             if (objTarget.DataSetTarget != null)
             {
-                this._dataSetTarget = new DataSetTargetMutableCore(objTarget.DataSetTarget);
+                _dataSetTarget = new DataSetTargetMutableCore(objTarget.DataSetTarget);
             }
 
             if (objTarget.ReportPeriodTarget != null)
             {
-                this._reportPeriodTarget = new ReportPeriodTargetMutableCore(objTarget.ReportPeriodTarget);
+                _reportPeriodTarget = new ReportPeriodTargetMutableCore(objTarget.ReportPeriodTarget);
             }
 
             if (objTarget.ConstraintContentTarget != null)
             {
-                this._constraintContentTarget = new ConstraintContentTargetMutableCore(
+                _constraintContentTarget = new ConstraintContentTargetMutableCore(
                     objTarget.ConstraintContentTarget);
             }
 
@@ -98,7 +98,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
             {
                 foreach (IIdentifiableTarget identifiableTarget in objTarget.IdentifiableTarget)
                 {
-                    this._identifiableTarget.Add(new IdentifiableTargetMutableCore(identifiableTarget));
+                    _identifiableTarget.Add(new IdentifiableTargetMutableCore(identifiableTarget));
                 }
             }
         }
@@ -109,7 +109,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         public MetadataTargetMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataTarget))
         {
-            this._identifiableTarget = new List<IIdentifiableTargetMutableObject>();
+            _identifiableTarget = new List<IIdentifiableTargetMutableObject>();
         }
 
         /// <summary>
@@ -119,12 +119,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         {
             get
             {
-                return this._constraintContentTarget;
+                return _constraintContentTarget;
             }
 
             set
             {
-                this._constraintContentTarget = value;
+                _constraintContentTarget = value;
             }
         }
 
@@ -135,12 +135,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         {
             get
             {
-                return this._dataSetTarget;
+                return _dataSetTarget;
             }
 
             set
             {
-                this._dataSetTarget = value;
+                _dataSetTarget = value;
             }
         }
 
@@ -151,7 +151,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         {
             get
             {
-                return this._identifiableTarget;
+                return _identifiableTarget;
             }
         }
 
@@ -162,12 +162,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         {
             get
             {
-                return this._keyDescriptorValuesTarget;
+                return _keyDescriptorValuesTarget;
             }
 
             set
             {
-                this._keyDescriptorValuesTarget = value;
+                _keyDescriptorValuesTarget = value;
             }
         }
 
@@ -178,12 +178,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         {
             get
             {
-                return this._reportPeriodTarget;
+                return _reportPeriodTarget;
             }
 
             set
             {
-                this._reportPeriodTarget = value;
+                _reportPeriodTarget = value;
             }
         }
     }

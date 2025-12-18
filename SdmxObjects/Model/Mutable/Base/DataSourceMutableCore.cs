@@ -21,14 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
     /// <summary>
     ///     The data source mutable core.
     /// </summary>
@@ -88,22 +88,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             if (datasource.DataUrl != null)
             {
-                this._dataUrl = datasource.DataUrl;
+                _dataUrl = datasource.DataUrl;
             }
 
             if (datasource.WsdlUrl != null)
             {
-                this._wsdlUrl = datasource.WsdlUrl;
+                _wsdlUrl = datasource.WsdlUrl;
             }
 
             if (datasource.WadlUrl != null)
             {
-                this._wadlUrl = datasource.WadlUrl;
+                _wadlUrl = datasource.WadlUrl;
             }
 
-            this._isRestDatasource = datasource.RESTDatasource;
-            this._isSimpleDatasource = datasource.SimpleDatasource;
-            this._isWebServiceDatasource = datasource.WebServiceDatasource;
+            _isRestDatasource = datasource.RESTDatasource;
+            _isSimpleDatasource = datasource.SimpleDatasource;
+            _isWebServiceDatasource = datasource.WebServiceDatasource;
         }
 
         /// <summary>
@@ -113,12 +113,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._dataUrl;
+                return _dataUrl;
             }
 
             set
             {
-                this._dataUrl = value;
+                _dataUrl = value;
             }
         }
 
@@ -129,12 +129,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._isRestDatasource;
+                return _isRestDatasource;
             }
 
             set
             {
-                this._isRestDatasource = value;
+                _isRestDatasource = value;
             }
         }
 
@@ -145,12 +145,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._isSimpleDatasource;
+                return _isSimpleDatasource;
             }
 
             set
             {
-                this._isSimpleDatasource = value;
+                _isSimpleDatasource = value;
             }
         }
 
@@ -161,12 +161,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._wadlUrl;
+                return _wadlUrl;
             }
 
             set
             {
-                this._wadlUrl = value;
+                _wadlUrl = value;
             }
         }
 
@@ -177,12 +177,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._isWebServiceDatasource;
+                return _isWebServiceDatasource;
             }
 
             set
             {
-                this._isWebServiceDatasource = value;
+                _isWebServiceDatasource = value;
             }
         }
 
@@ -193,12 +193,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._wsdlUrl;
+                return _wsdlUrl;
             }
 
             set
             {
-                this._wsdlUrl = value;
+                _wsdlUrl = value;
             }
         }
     }

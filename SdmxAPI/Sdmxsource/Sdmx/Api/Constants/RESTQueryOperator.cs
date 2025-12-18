@@ -22,12 +22,12 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-
     /// <summary>
     /// Contains the possible operators that can be used to compare a value against a query parameter.
     /// </summary>
@@ -175,7 +175,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private RESTQueryOperator(RESTQueryOperatorEnumType enumType, string operatorType)
             : base(enumType)
         {
-            this._operatorType = operatorType;
+            _operatorType = operatorType;
         }
 
         /// <summary>
@@ -200,7 +200,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._operatorType;
+                return _operatorType;
             }
         }
 

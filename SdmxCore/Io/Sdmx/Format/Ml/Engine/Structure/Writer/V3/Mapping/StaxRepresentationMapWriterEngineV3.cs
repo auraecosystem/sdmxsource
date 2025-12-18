@@ -21,20 +21,19 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+using Io.Sdmx.Api.Singleton;
+using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
+using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
+using Io.Sdmx.Utils.Core.Application;
+using Io.Sdmx.Utils.Core.Xml;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3;
+using Org.Sdmxsource.Sdmx.Util.Date;
+
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Mapping
 {
-    using System.Collections.Generic;
-    using Io.Sdmx.Api.Singleton;
-    using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
-    using Io.Sdmx.Utils.Core.Application;
-    using Io.Sdmx.Utils.Core.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3;
-    using Org.Sdmxsource.Sdmx.Util.Date;
-
     public class StaxRepresentationMapWriterEngineV3 : AbstractV3Writer<IRepresentationMapObject>, IFusionSingleton
     {
         private static StaxRepresentationMapWriterEngineV3 _instance;
@@ -88,7 +87,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Mapping
             WriteMappedValues(maint.MappedValues, writer);
         }
 
-        private void WriteMappedValues(IList<IMappedRelationshipObject> maps, StaxWriter writer)
+        private static void WriteMappedValues(IList<IMappedRelationshipObject> maps, StaxWriter writer)
         {
             foreach (IMappedRelationshipObject map in maps)
             {
@@ -98,7 +97,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Mapping
             }
         }
 
-        private void WriteMappedValue(IMappedRelationshipObject map, StaxWriter writer)
+        private static void WriteMappedValue(IMappedRelationshipObject map, StaxWriter writer)
         {
             if (map.ValidityPeriod != null)
             {
@@ -122,7 +121,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Mapping
             }
         }
 
-        private void WriteSourceValues(IList<IMappedValueObject> sourceValues, StaxWriter writer)
+        private static void WriteSourceValues(IList<IMappedValueObject> sourceValues, StaxWriter writer)
         {
             foreach (IMappedValueObject map in sourceValues)
             {
@@ -132,7 +131,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Mapping
             }
         }
 
-        private void WriteSourceValue(IMappedValueObject sourceValue, StaxWriter writer)
+        private static void WriteSourceValue(IMappedValueObject sourceValue, StaxWriter writer)
         {
             if (sourceValue.IsRegEx)
             {

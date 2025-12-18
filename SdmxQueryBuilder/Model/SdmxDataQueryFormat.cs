@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="SdmxDataQueryFormat.cs" company="EUROSTAT">
 //   Date Created : 2013-05-17
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,17 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Format;
+
 namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model
 {
-    #region Using Directives
-
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Format;
-
-    #endregion
-
     /// <summary>
     ///     SdmxDataQueryFormat class
     /// </summary>
@@ -52,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model
         /// <exception cref="ArgumentNullException">the version exception</exception>
         public SdmxDataQueryFormat(SdmxSchema version)
         {
-            this._version = version;
+            _version = version;
 
             if (version == null)
             {
@@ -67,7 +65,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model
         {
             get
             {
-                return this._version;
+                return _version;
             }
         }
 
@@ -79,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model
         /// </returns>
         public override string ToString()
         {
-            return this._version.ToString();
+            return _version.ToString();
         }
     }
 }

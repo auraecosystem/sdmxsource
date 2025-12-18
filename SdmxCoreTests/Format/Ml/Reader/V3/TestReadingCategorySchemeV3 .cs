@@ -22,12 +22,12 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using SdmxCoreTests.Format.Ml.Reader.Generic;
+
 namespace SdmxCoreTests.Format.Ml.Reader.V3
 {
-    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using SdmxCoreTests.Format.Ml.Reader.Generic;
-
     public class TestReadingCategorySchemeV3 : AbstractTestReadingCategoryScheme
     {
         public TestReadingCategorySchemeV3()

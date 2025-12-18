@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
+
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
 {
-    using System;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
-
     /// <summary>
     ///     Implementations of this interface are able to process a complex structure query and return the
     ///     <see cref="IMutableObjects" /> containing <see cref="IMaintainableMutableObject" /> which correspond to the query

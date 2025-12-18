@@ -21,10 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Constants;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Query
 {
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-
     /// <summary>
     ///     Contains information about a Structure Query.  The information includes the response detail,
     ///     and which referenced artefacts should be  referenced in the response

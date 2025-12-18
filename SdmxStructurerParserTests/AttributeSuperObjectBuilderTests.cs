@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="AttributeSuperObjectBuilderTests.cs" company="EUROSTAT">
 //   Date Created : 2016-02-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -22,17 +22,13 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 
 using FluentAssertions;
 
 using NUnit.Framework;
 
 using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 using Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects;
 using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;

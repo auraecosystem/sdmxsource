@@ -22,12 +22,12 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure
 {
-    using System;
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-
     /// <summary>
     /// The mutable attribute relationship
     /// </summary>

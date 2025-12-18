@@ -22,14 +22,14 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
+using Org.Sdmxsource.Json;
+
 namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
 {
-    using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
-    using Org.Sdmxsource.Json;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
     public abstract class SdmxJsonMaintainableStructureWriterEngineV2<T> : SdmxJsonNameableStructureWriterEngineV2<T>, ISdmxJsonMaintainableStructureWriterEngine<T>
         where T : IMaintainableObject
     {
@@ -37,7 +37,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
 
         protected SdmxJsonMaintainableStructureWriterEngineV2(SdmxStructureType sypportedType)
         {
-            this._supportedType = sypportedType;
+            _supportedType = sypportedType;
         }
 
         public void WriteStructure(JsonGenerator jsonGenerator, IExternalMaintainableLinks externalLinks, T maintainable)
@@ -62,7 +62,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             jsonGenerator.WriteEndObject();
         }
 
-        private void WriteDate(JsonGenerator jsonGenerator, string fieldName, ISdmxDate aDate)
+        private static void WriteDate(JsonGenerator jsonGenerator, string fieldName, ISdmxDate aDate)
         {
             if (aDate == null)
             {
@@ -72,6 +72,6 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             jsonGenerator.WriteStringField(fieldName, date);
         }
        
-        public SdmxStructureType SupportedType => this._supportedType;
+        public SdmxStructureType SupportedType => _supportedType;
     }
 }

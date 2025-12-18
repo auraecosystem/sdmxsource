@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-
     /// <summary>
     ///     The constraint data key set mutable core.
     /// </summary>
@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <summary>
         ///     The constrained keys.
         /// </summary>
-        private IList<IConstrainedDataKeyMutableObject> _constrainedKeys;
+        private List<IConstrainedDataKeyMutableObject> _constrainedKeys;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ConstraintDataKeySetMutableCore" /> class.
@@ -48,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         public ConstraintDataKeySetMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConstrainedDataKeyset))
         {
-            this._constrainedKeys = new List<IConstrainedDataKeyMutableObject>();
+            _constrainedKeys = new List<IConstrainedDataKeyMutableObject>();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -70,11 +70,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
                 throw new ArgumentNullException("immutable");
             }
 
-            this._constrainedKeys = new List<IConstrainedDataKeyMutableObject>();
+            _constrainedKeys = new List<IConstrainedDataKeyMutableObject>();
 
             foreach (IConstrainedDataKey each in immutable.ConstrainedDataKeys)
             {
-                this._constrainedKeys.Add(new ConstrainedDataKeyMutableCore(each));
+                _constrainedKeys.Add(new ConstrainedDataKeyMutableCore(each));
             }
         }
 
@@ -85,7 +85,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._constrainedKeys;
+                return _constrainedKeys;
             }
         }
 
@@ -99,10 +99,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             if (key == null)
             {
-                this._constrainedKeys = new List<IConstrainedDataKeyMutableObject>();
+                _constrainedKeys = new List<IConstrainedDataKeyMutableObject>();
             }
 
-            this._constrainedKeys.Add(key);
+            _constrainedKeys.Add(key);
         }
     }
 }

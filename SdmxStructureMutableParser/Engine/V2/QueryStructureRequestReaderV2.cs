@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Xml;
+
+using Estat.Sri.SdmxParseBase.Model;
+using Estat.Sri.SdmxStructureMutableParser.Model;
+using Estat.Sri.SdmxXmlConstants;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 {
-    using System.Xml;
-
-    using Estat.Sri.SdmxParseBase.Model;
-    using Estat.Sri.SdmxStructureMutableParser.Model;
-    using Estat.Sri.SdmxXmlConstants;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-
     /// <summary>
     ///     The query structure request reader v 2.
     /// </summary>
@@ -81,10 +81,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             {
                 IDataflowReferenceInfo dataflowReferenceInfo = new DataflowReferenceInfo();
                 parent.References.Add(dataflowReferenceInfo);
-                return this.AddReferenceAction(
+                return AddReferenceAction(
                     dataflowReferenceInfo, 
-                    this.HandleChildElements, 
-                    this.HandleTextChildElement);
+                    HandleChildElements, 
+                    HandleTextChildElement);
             }
 
             if (NameTableCache.IsElement(localName, ElementNameTable.MetadataflowRef))
@@ -118,7 +118,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 
             IReferenceInfo referenceInfo = new ReferenceInfo(sdmxStructure);
             parent.References.Add(referenceInfo);
-            return this.AddReferenceAction(referenceInfo, DoNothingComplex, this.HandleTextChildElement);
+            return AddReferenceAction(referenceInfo, DoNothingComplex, HandleTextChildElement);
         }
 
         /////// <summary>

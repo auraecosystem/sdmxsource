@@ -21,15 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    #region Using directives
-
-    using System;
-    using System.Collections.Generic;
-
-    #endregion
-
     /// <summary>
     ///     Contains a list of Query message types.
     ///     <p />
@@ -417,8 +415,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             BaseQueryMessageEnumType baseQueryMessageType)
             : base(enumType)
         {
-            this._nodeName = nodeName;
-            this._baseQueryMessageType = baseQueryMessageType;
+            _nodeName = nodeName;
+            _baseQueryMessageType = baseQueryMessageType;
         }
 
         /// <summary>
@@ -439,7 +437,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return BaseQueryMessageType.GetFromEnum(this._baseQueryMessageType);
+                return BaseQueryMessageType.GetFromEnum(_baseQueryMessageType);
             }
         }
 
@@ -450,7 +448,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._nodeName;
+                return _nodeName;
             }
         }
 

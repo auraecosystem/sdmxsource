@@ -21,28 +21,28 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Extensions;
-
     /// <summary>
     ///     The metadata target core.
     /// </summary>
@@ -52,27 +52,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <summary>
         ///     The identifiable target.
         /// </summary>
-        private readonly IList<IIdentifiableTarget> _identifiableTarget = new List<IIdentifiableTarget>();
+        private readonly List<IIdentifiableTarget> _identifiableTarget = new List<IIdentifiableTarget>();
 
         /// <summary>
         ///     The iconstraint content target.
         /// </summary>
-        private readonly IConstraintContentTarget _constraintContentTarget;
+        private readonly ConstraintContentTargetCore _constraintContentTarget;
 
         /// <summary>
         ///     The idata set target.
         /// </summary>
-        private readonly IDataSetTarget _dataSetTarget;
+        private readonly DataSetTargetCore _dataSetTarget;
 
         /// <summary>
         ///     The ikey descriptor values target.
         /// </summary>
-        private readonly IKeyDescriptorValuesTarget _keyDescriptorValuesTarget;
+        private readonly KeyDescriptorValuesTargetCore _keyDescriptorValuesTarget;
 
         /// <summary>
         ///     The ireport period target.
         /// </summary>
-        private readonly IReportPeriodTarget _reportPeriodTarget;
+        private readonly ReportPeriodTargetCore _reportPeriodTarget;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MetadataTargetCore" /> class.
@@ -91,26 +91,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             if (itemMutableObject.ConstraintContentTarget != null)
             {
-                this._constraintContentTarget = new ConstraintContentTargetCore(
+                _constraintContentTarget = new ConstraintContentTargetCore(
                     this, 
                     itemMutableObject.ConstraintContentTarget);
             }
 
             if (itemMutableObject.KeyDescriptorValuesTarget != null)
             {
-                this._keyDescriptorValuesTarget = new KeyDescriptorValuesTargetCore(
+                _keyDescriptorValuesTarget = new KeyDescriptorValuesTargetCore(
                     this, 
                     itemMutableObject.KeyDescriptorValuesTarget);
             }
 
             if (itemMutableObject.DataSetTarget != null)
             {
-                this._dataSetTarget = new DataSetTargetCore(itemMutableObject.DataSetTarget, this);
+                _dataSetTarget = new DataSetTargetCore(itemMutableObject.DataSetTarget, this);
             }
 
             if (itemMutableObject.ReportPeriodTarget != null)
             {
-                this._reportPeriodTarget = new ReportPeriodTargetCore(this, itemMutableObject.ReportPeriodTarget);
+                _reportPeriodTarget = new ReportPeriodTargetCore(this, itemMutableObject.ReportPeriodTarget);
             }
 
             if (itemMutableObject.IdentifiableTarget != null)
@@ -118,13 +118,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                 foreach (IIdentifiableTargetMutableObject identifiableTargetMutableObject in
                     itemMutableObject.IdentifiableTarget)
                 {
-                    this._identifiableTarget.Add(new IdentifiableTargetCore(identifiableTargetMutableObject, this));
+                    _identifiableTarget.Add(new IdentifiableTargetCore(identifiableTargetMutableObject, this));
                 }
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -161,7 +161,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                         "Metadata Target can not have more then one KeyDescriptorValuesTarget");
                 }
 
-                this._keyDescriptorValuesTarget =
+                _keyDescriptorValuesTarget =
                     new KeyDescriptorValuesTargetCore(metadataTarget.KeyDescriptorValuesTarget[0].Content, this);
             }
 
@@ -172,7 +172,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                     throw new SdmxSemmanticException("Metadata Target can not have more then one DataSetTarget");
                 }
 
-                this._dataSetTarget = new DataSetTargetCore(metadataTarget.DataSetTarget[0].Content, this);
+                _dataSetTarget = new DataSetTargetCore(metadataTarget.DataSetTarget[0].Content, this);
             }
 
             if (ObjectUtil.ValidCollection(metadataTarget.ReportPeriodTarget))
@@ -182,7 +182,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                     throw new SdmxSemmanticException("Metadata Target can not have more then one ReportPeriodTarget");
                 }
 
-                this._reportPeriodTarget = new ReportPeriodTargetCore(metadataTarget.ReportPeriodTarget[0].Content, this);
+                _reportPeriodTarget = new ReportPeriodTargetCore(metadataTarget.ReportPeriodTarget[0].Content, this);
             }
 
             if (ObjectUtil.ValidCollection(metadataTarget.ConstraintContentTarget))
@@ -193,7 +193,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                         "Metadata Target can not have more then one ConstraintContentTarget");
                 }
 
-                this._constraintContentTarget =
+                _constraintContentTarget =
                     new ConstraintContentTargetCore(metadataTarget.ConstraintContentTarget[0].Content, this);
             }
 
@@ -201,13 +201,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             {
                 foreach (IdentifiableObjectTarget currentTarget in metadataTarget.IdentifiableObjectTarget)
                 {
-                    this._identifiableTarget.Add(new IdentifiableTargetCore(currentTarget.Content, this));
+                    _identifiableTarget.Add(new IdentifiableTargetCore(currentTarget.Content, this));
                 }
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -289,7 +289,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                             XmlobjectsEnumUtil.GetSdmxStructureType(currentIdentifier.TargetObjectClass);
                     }
 
-                    this._identifiableTarget.Add(new IdentifiableTargetCore(identifiableTarget, this));
+                    _identifiableTarget.Add(new IdentifiableTargetCore(identifiableTarget, this));
                 }
             }
         }
@@ -340,7 +340,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                                 "Partial Target references undefined IdentifierComponentRef '" + identifierRef + "'");
                         }
 
-                        this._identifiableTarget.Add(
+                        _identifiableTarget.Add(
                             new IdentifiableTargetCore(new IdentifiableTargetMutableCore(identifiableTarget), this));
                     }
                 }
@@ -354,7 +354,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             get
             {
-                return this._constraintContentTarget;
+                return _constraintContentTarget;
             }
         }
 
@@ -365,7 +365,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             get
             {
-                return this._dataSetTarget;
+                return _dataSetTarget;
             }
         }
 
@@ -376,7 +376,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             get
             {
-                return new List<IIdentifiableTarget>(this._identifiableTarget);
+                return new List<IIdentifiableTarget>(_identifiableTarget);
             }
         }
 
@@ -387,7 +387,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             get
             {
-                return this._keyDescriptorValuesTarget;
+                return _keyDescriptorValuesTarget;
             }
         }
 
@@ -398,7 +398,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             get
             {
-                return this._reportPeriodTarget;
+                return _reportPeriodTarget;
             }
         }
 
@@ -414,39 +414,39 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject != null && sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject != null && sdmxObject.StructureType == StructureType)
             {
                 var that = (IMetadataTarget)sdmxObject;
-                if (!this.Equivalent(this._constraintContentTarget, that.ConstraintContentTarget, includeFinalProperties))
+                if (!Equivalent(_constraintContentTarget, that.ConstraintContentTarget, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this._dataSetTarget, that.DataSetTarget, includeFinalProperties))
+                if (!Equivalent(_dataSetTarget, that.DataSetTarget, includeFinalProperties))
                 {
                     return false;
                 }
 
                 if (
-                    !this.Equivalent(
-                        this._keyDescriptorValuesTarget, 
+                    !Equivalent(
+                        _keyDescriptorValuesTarget, 
                         that.KeyDescriptorValuesTarget, 
                         includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this._reportPeriodTarget, that.ReportPeriodTarget, includeFinalProperties))
+                if (!Equivalent(_reportPeriodTarget, that.ReportPeriodTarget, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this._identifiableTarget, that.IdentifiableTarget, includeFinalProperties))
+                if (!Equivalent(_identifiableTarget, that.IdentifiableTarget, includeFinalProperties))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsIdentifiable(that, includeFinalProperties);
+                return DeepEqualsIdentifiable(that, includeFinalProperties);
             }
 
             return false;
@@ -461,11 +461,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this._constraintContentTarget, composites);
-            this.AddToCompositeSet(this._dataSetTarget, composites);
-            this.AddToCompositeSet(this._keyDescriptorValuesTarget, composites);
-            this.AddToCompositeSet(this._reportPeriodTarget, composites);
-            this.AddToCompositeSet(this._identifiableTarget, composites);
+            AddToCompositeSet(_constraintContentTarget, composites);
+            AddToCompositeSet(_dataSetTarget, composites);
+            AddToCompositeSet(_keyDescriptorValuesTarget, composites);
+            AddToCompositeSet(_reportPeriodTarget, composites);
+            AddToCompositeSet(_identifiableTarget, composites);
             return composites;
         }
 
@@ -475,53 +475,53 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (this._keyDescriptorValuesTarget == null && this._dataSetTarget == null && this._reportPeriodTarget == null
-                && this._constraintContentTarget == null && !ObjectUtil.ValidCollection(this._identifiableTarget))
+            if (_keyDescriptorValuesTarget == null && _dataSetTarget == null && _reportPeriodTarget == null
+                && _constraintContentTarget == null && !ObjectUtil.ValidCollection<IIdentifiableTarget>(_identifiableTarget))
             {
                 throw new SdmxSemmanticException(
                     "Metadata Target must provide at least one target (key descriptor values, dataset, constraint content, report period, or identifiable object)");
             }
 
-            foreach (IIdentifiableTarget currentTarget in this._identifiableTarget)
+            foreach (IIdentifiableTarget currentTarget in _identifiableTarget)
             {
                 string currentTargetId = currentTarget.Id;
-                if (this._constraintContentTarget != null)
+                if (_constraintContentTarget != null)
                 {
-                    if (currentTargetId.Equals(this._constraintContentTarget.Id))
+                    if (currentTargetId.Equals(_constraintContentTarget.Id))
                     {
                         throw new SdmxSemmanticException(
                             "IdentifiableTarget Id can not be the same as the ConstraintContentTarget Id: "
-                            + this._constraintContentTarget.Id);
+                            + _constraintContentTarget.Id);
                     }
                 }
 
-                if (this._dataSetTarget != null)
+                if (_dataSetTarget != null)
                 {
-                    if (currentTargetId.Equals(this._dataSetTarget.Id))
+                    if (currentTargetId.Equals(_dataSetTarget.Id))
                     {
                         throw new SdmxSemmanticException(
                             "IdentifiableTarget Id can not be the same as the DataSetTarget Id: "
-                            + this._dataSetTarget.Id);
+                            + _dataSetTarget.Id);
                     }
                 }
 
-                if (this._keyDescriptorValuesTarget != null)
+                if (_keyDescriptorValuesTarget != null)
                 {
-                    if (currentTargetId.Equals(this._keyDescriptorValuesTarget.Id))
+                    if (currentTargetId.Equals(_keyDescriptorValuesTarget.Id))
                     {
                         throw new SdmxSemmanticException(
                             "IdentifiableTarget Id can not be the same as the KeyDescriptorValuesTarget Id: "
-                            + this._keyDescriptorValuesTarget.Id);
+                            + _keyDescriptorValuesTarget.Id);
                     }
                 }
 
-                if (this._reportPeriodTarget != null)
+                if (_reportPeriodTarget != null)
                 {
-                    if (currentTargetId.Equals(this._reportPeriodTarget.Id))
+                    if (currentTargetId.Equals(_reportPeriodTarget.Id))
                     {
                         throw new SdmxSemmanticException(
                             "IdentifiableTarget Id can not be the same as the ReportPeriodTarget Id: "
-                            + this._reportPeriodTarget.Id);
+                            + _reportPeriodTarget.Id);
                     }
                 }
             }

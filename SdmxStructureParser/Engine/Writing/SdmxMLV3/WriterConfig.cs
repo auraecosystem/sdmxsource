@@ -22,10 +22,10 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.IO;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
 {
-    using System.IO;
-
     public class WriterConfig
     {
         private bool _writeUrn;
@@ -35,42 +35,42 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
 
         public bool IsWriteUrn()
         {
-            return this._writeUrn;
+            return _writeUrn;
         }
 
         public void setWriteUrn(bool writeUrn)
         {
-            this._writeUrn = writeUrn;
+            _writeUrn = writeUrn;
         }
 
         public Stream GetOutputStream()
         {
-            return this._outputStream;
+            return _outputStream;
         }
 
         public void SetOutputStream(Stream outputStream)
         {
-            this._outputStream = outputStream;
+            _outputStream = outputStream;
         }
 
         public string GetApp()
         {
-            return this._app;
+            return _app;
         }
 
         public void SetApp(string app)
         {
-            this._app = app;
+            _app = app;
         }
 
         public string GetAppVersion()
         {
-            return this._appVersion;
+            return _appVersion;
         }
 
         public void SetAppVersion(string appVersion)
         {
-            this._appVersion = appVersion;
+            _appVersion = appVersion;
         }
     }
 }

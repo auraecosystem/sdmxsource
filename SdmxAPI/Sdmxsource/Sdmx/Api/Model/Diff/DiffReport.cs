@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 

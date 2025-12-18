@@ -21,10 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using log4net;
+
 namespace Org.Sdmxsource.Util.Log
 {
-    using log4net;
-
     /// <summary>
     ///     The logging util.
     /// </summary>

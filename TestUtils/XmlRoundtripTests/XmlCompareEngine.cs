@@ -22,18 +22,14 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Xml;
+using Org.XmlUnit.Builder;
+using Org.XmlUnit.Diff;
+using Org.XmlUnit.Input;
+using Org.XmlUnit.Validation;
+
 namespace Sdmx.TestUtils.XmlRoundtripTests
 {
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Linq;
-    using System.Xml;
-    using Org.XmlUnit.Builder;
-    using Org.XmlUnit.Diff;
-    using Org.XmlUnit.Input;
-    using Org.XmlUnit.Validation;
-
     /// <summary>
     /// Can compare two xml files for equility.
     /// - Timestamps are compared using the <see cref="DateUtil.FormatDate(object)"/> method.
@@ -70,7 +66,7 @@ namespace Sdmx.TestUtils.XmlRoundtripTests
         /// <summary>
         /// Each evaluator is a rule on how to evaluate certain differemces.
         /// </summary>
-        private readonly IList<DifferenceEvaluator> _evaluators
+        private readonly List<DifferenceEvaluator> _evaluators
             = new List<DifferenceEvaluator>();
 
         /// <summary>
@@ -210,7 +206,7 @@ namespace Sdmx.TestUtils.XmlRoundtripTests
         /// <param name="xsdSchemas">The xsd schema(s) the xml files are built on.</param>
         private void PrepareSchemaValidator(ICollection<Stream> xsdSchemas)
         {
-            if (xsdSchemas == null || !xsdSchemas.Any())
+            if (xsdSchemas == null || xsdSchemas.Count == 0)
             {
                 throw new ArgumentException($"{nameof(xsdSchemas)} doesn't contain any schemas.");
             }
@@ -236,8 +232,8 @@ namespace Sdmx.TestUtils.XmlRoundtripTests
 
         public RoundtripComparisonResult(bool isEqual, string resultstring)
         {
-            this._isEqual = isEqual;
-            this._resultstring = resultstring;
+            _isEqual = isEqual;
+            _resultstring = resultstring;
         }
 
         public bool IsEqual => _isEqual;

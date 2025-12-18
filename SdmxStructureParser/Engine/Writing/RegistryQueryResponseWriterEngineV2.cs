@@ -22,19 +22,19 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.IO;
+using System.Xml;
+using System.Xml.Linq;
+
+using log4net;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V2;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
-    using System;
-    using System.IO;
-    using System.Xml;
-    using System.Xml.Linq;
-
-    using log4net;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V2;
-
     /// <summary>
     ///     The registry query response writing engine v 2.
     /// </summary>
@@ -59,7 +59,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         public RegistryQueryResponseWriterEngineV2(XmlWriter writer, QueryStructureResponseBuilderV2 queryStructureResponseBuilderV2)
             : base(writer)
         {
-            this._queryStructureResponseBuilderV2 = queryStructureResponseBuilderV2;
+            _queryStructureResponseBuilderV2 = queryStructureResponseBuilderV2;
         }
 
         /// <summary>
@@ -71,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         public RegistryQueryResponseWriterEngineV2(Stream outputStream, bool prettyFy, QueryStructureResponseBuilderV2 queryStructureResponseBuilderV2)
             : base(SdmxSchemaEnumType.VersionTwo, outputStream, prettyFy)
         {
-            this._queryStructureResponseBuilderV2 = queryStructureResponseBuilderV2;
+            _queryStructureResponseBuilderV2 = queryStructureResponseBuilderV2;
         }
 
         /// <summary>
@@ -82,7 +82,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         public RegistryQueryResponseWriterEngineV2(Stream outputStream, QueryStructureResponseBuilderV2 queryStructureResponseBuilderV2)
             : base(SdmxSchemaEnumType.VersionTwo, outputStream, true)
         {
-            this._queryStructureResponseBuilderV2 = queryStructureResponseBuilderV2;
+            _queryStructureResponseBuilderV2 = queryStructureResponseBuilderV2;
         }
 
         /// <summary>
@@ -97,7 +97,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         public override XNode Build(ISdmxObjects beans)
         {
             _log.Debug("Write structures as a SDMX 2.0 Registry response message");
-            return this._queryStructureResponseBuilderV2.BuildSuccessResponse(beans).Untyped;
+            return _queryStructureResponseBuilderV2.BuildSuccessResponse(beans).Untyped;
         }
     }
 }

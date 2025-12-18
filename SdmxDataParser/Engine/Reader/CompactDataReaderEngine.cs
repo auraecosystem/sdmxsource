@@ -21,33 +21,33 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using System.Xml;
+
+using Estat.Sri.SdmxXmlConstants;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Util.Date;
+using Org.Sdmxsource.Sdmx.Util.Objects;
+using Org.Sdmxsource.Sdmx.Util.Xml;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Globalization;
-    using System.Linq;
-    using System.Xml;
-
-    using Estat.Sri.SdmxXmlConstants;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Util.Date;
-    using Org.Sdmxsource.Sdmx.Util.Objects;
-    using Org.Sdmxsource.Sdmx.Util.Xml;
-    using Org.Sdmxsource.Util.Extensions;
-
     /// <summary>
     ///     The compact data reader engine.
     /// </summary>
@@ -56,7 +56,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <summary>
         ///     The group attribute concepts.
         /// </summary>
-        private IDictionary<string, ISet<string>> _groupAttributeConcepts = new Dictionary<string, ISet<string>>(StringComparer.Ordinal);
+        private Dictionary<string, ISet<string>> _groupAttributeConcepts = new Dictionary<string, ISet<string>>(StringComparer.Ordinal);
 
         /// <summary>
         ///     The _attributes.
@@ -66,12 +66,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <summary>
         ///     The _attributes on dataset node.
         /// </summary>
-        private IDictionary<string, string> _attributesOnDatasetNode = new Dictionary<string, string>(StringComparer.Ordinal);
+        private Dictionary<string, string> _attributesOnDatasetNode = new Dictionary<string, string>(StringComparer.Ordinal);
 
         /// <summary>
         ///     The _attribute values.
         /// </summary>
-        private IDictionary<string, string> _attributeValues = new Dictionary<string, string>(StringComparer.Ordinal);
+        private Dictionary<string, string> _attributeValues = new Dictionary<string, string>(StringComparer.Ordinal);
 
         /// <summary>
         ///     The _cross section.
@@ -81,9 +81,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <summary>
         ///     The _dataset attributes.
         /// </summary>
-        private ISet<string> _datasetAttributes = new HashSet<string>(StringComparer.Ordinal);
+        private HashSet<string> _datasetAttributes = new HashSet<string>(StringComparer.Ordinal);
 
-        private IList<IKeyValue> _complexDatasetAttributes = new List<IKeyValue>();
+        private List<IKeyValue> _complexDatasetAttributes = new List<IKeyValue>();
 
         //// CONCEPTS
 
@@ -95,22 +95,22 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <summary>
         ///     The _group concepts.
         /// </summary>
-        private IDictionary<string, List<string>> _groupConcepts = new Dictionary<string, List<string>>(StringComparer.Ordinal);
+        private Dictionary<string, List<string>> _groupConcepts = new Dictionary<string, List<string>>(StringComparer.Ordinal);
 
         /// <summary>
         ///     The _groups
         /// </summary>
-        private IList<string> _groups = new List<string>();
+        private List<string> _groups = new List<string>();
 
         /// <summary>
         ///     The _key values.
         /// </summary>
-        private IDictionary<string, string> _keyValues = new Dictionary<string, string>(StringComparer.Ordinal);
+        private Dictionary<string, string> _keyValues = new Dictionary<string, string>(StringComparer.Ordinal);
 
         /// <summary>
         ///     The _observation attributes.
         /// </summary>
-        private ISet<string> _observationAttributes = new HashSet<string>(StringComparer.Ordinal);
+        private HashSet<string> _observationAttributes = new HashSet<string>(StringComparer.Ordinal);
 
         //// OBS INFO
 
@@ -137,7 +137,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <summary>
         ///     The _series attributes.
         /// </summary>
-        private ISet<string> _seriesAttributes = new HashSet<string>(StringComparer.Ordinal);
+        private HashSet<string> _seriesAttributes = new HashSet<string>(StringComparer.Ordinal);
 
         /// <summary>
         ///     The _time concept.
@@ -201,7 +201,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         public CompactDataReaderEngine(IReadableDataLocation dataLocation, ISdmxObjectRetrievalManager objectRetrieval, IDataflowObject defaultDataflow, IDataStructureObject defaultDsd)
             : base(dataLocation, objectRetrieval, defaultDataflow, defaultDsd)
         {
-            this.Reset();
+            Reset();
         }
 
         /// <summary>
@@ -213,10 +213,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             get
             {
                 var returnList = new List<IKeyValue>();
-                foreach (var datasetAttribute in this.CurrentDsdInternal.DatasetAttributes)
+                foreach (var datasetAttribute in CurrentDsdInternal.DatasetAttributes)
                 {
                     string attributeValue;
-                    if (this._attributesOnDatasetNode.TryGetValue(datasetAttribute.Id, out attributeValue))
+                    if (_attributesOnDatasetNode.TryGetValue(datasetAttribute.Id, out attributeValue))
                     {
                         returnList.Add(new KeyValueImpl(attributeValue, datasetAttribute.Id));
                     }
@@ -234,7 +234,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </returns>
         public override IDataReaderEngine CreateCopy()
         {
-            return new CompactDataReaderEngine(this.DataLocation, this.ObjectRetrieval, this.DefaultDataflow, this.DefaultDsd);
+            return new CompactDataReaderEngine(DataLocation, ObjectRetrieval, DefaultDataflow, DefaultDsd);
         }
 
         /// <summary>
@@ -252,71 +252,71 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
         protected override bool Next(bool includeObs)
         {
-            while (this.Parser.Read())
+            while (Parser.Read())
             {
-                switch (this.Parser.NodeType)
+                switch (Parser.NodeType)
                 {
                     case XmlNodeType.Element:
                         {
-                            string nodeName = this.Parser.LocalName;
+                            string nodeName = Parser.LocalName;
 
                             if (ElementNameTable.DataSet.Is(nodeName))
                             {
-                                this.DatasetPositionInternal = Api.Constants.DatasetPosition.Dataset;
-                                this.ProcessDataSetNode();
+                                DatasetPositionInternal = Api.Constants.DatasetPosition.Dataset;
+                                ProcessDataSetNode();
                                 return true;
                             }
 
                             if (ElementNameTable.Series.Is(nodeName))
                             {
-                                if (!ElementNameTable.Series.Is(this.RunAheadParser.LocalName))
+                                if (!ElementNameTable.Series.Is(RunAheadParser.LocalName))
                                 {
-                                    StaxUtil.JumpToNode(this.RunAheadParser, ElementNameTable.Series.FastToString(), null);
+                                    StaxUtil.JumpToNode(RunAheadParser, ElementNameTable.Series.FastToString(), null);
                                 }
-                                this.DatasetPositionInternal = Api.Constants.DatasetPosition.Series;
+                                DatasetPositionInternal = Api.Constants.DatasetPosition.Series;
                                 return true;
                             }
 
-                            if (!this.IsTwoPointOne && this._groups.Contains(nodeName))
+                            if (!IsTwoPointOne && _groups.Contains(nodeName))
                             {
-                                this.DatasetPositionInternal = Api.Constants.DatasetPosition.Group;
-                                this.GroupId = nodeName;
+                                DatasetPositionInternal = Api.Constants.DatasetPosition.Group;
+                                GroupId = nodeName;
                                 return true;
                             }
 
-                            if ((this.IsTwoPointOne || this.IsThreePointZero) && ElementNameTable.Group.Is(nodeName))
+                            if ((IsTwoPointOne || IsThreePointZero) && ElementNameTable.Group.Is(nodeName))
                             {
-                                this.DatasetPositionInternal = Api.Constants.DatasetPosition.Group;
-                                this.GroupId = this.Parser.GetAttribute("type", XmlConstants.XmlSchemaNS);
+                                DatasetPositionInternal = Api.Constants.DatasetPosition.Group;
+                                GroupId = Parser.GetAttribute("type", XmlConstants.XmlSchemaNS);
                                 return true;
                             }
 
                             if (ElementNameTable.Obs.Is(nodeName) || ElementNameTable.Comp.Is(nodeName) || ElementNameTable.Value.Is(nodeName))
                             {
-                                if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.Series || this.DatasetPositionInternal == Api.Constants.DatasetPosition.Observation)
+                                if (DatasetPositionInternal == Api.Constants.DatasetPosition.Series || DatasetPositionInternal == Api.Constants.DatasetPosition.Observation)
                                 {
                                     if (includeObs)
                                     {
-                                        this.DatasetPositionInternal = Api.Constants.DatasetPosition.Observation;
+                                        DatasetPositionInternal = Api.Constants.DatasetPosition.Observation;
                                         return true;
                                     }
 
                                     continue;
                                 }
                                 else if ((ElementNameTable.Comp.Is(nodeName) || ElementNameTable.Value.Is(nodeName)) &&
-                                    (this.DatasetPositionInternal == Api.Constants.DatasetPosition.Dataset 
-                                    || this.DatasetPositionInternal == Api.Constants.DatasetPosition.Group))
+                                    (DatasetPositionInternal == Api.Constants.DatasetPosition.Dataset 
+                                    || DatasetPositionInternal == Api.Constants.DatasetPosition.Group))
                                 {
                                     continue;
                                 }
 
-                                this.DatasetPositionInternal = Api.Constants.DatasetPosition.ObservationAsSeries;
+                                DatasetPositionInternal = Api.Constants.DatasetPosition.ObservationAsSeries;
                                 return true;
                             }
                             
                             if (ElementNameTable.Annotations.Is(nodeName) || ElementNameTable.Footer.Is(nodeName))
                             {
-                                StaxUtil.SkipToEndNode(this.Parser, nodeName);
+                                StaxUtil.SkipToEndNode(Parser, nodeName);
                             }
                             else
                             {
@@ -327,10 +327,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                         break;
                     case XmlNodeType.EndElement:
                         {
-                            string nodeName = this.Parser.LocalName;
-                            if (ElementNameTable.Series.Is(nodeName) || ElementNameTable.Group.Is(nodeName) || this._groups.Contains(nodeName))
+                            string nodeName = Parser.LocalName;
+                            if (ElementNameTable.Series.Is(nodeName) || ElementNameTable.Group.Is(nodeName) || _groups.Contains(nodeName))
                             {
-                                this.DatasetPositionInternal = Api.Constants.DatasetPosition.Null;
+                                DatasetPositionInternal = Api.Constants.DatasetPosition.Null;
                             }
                         }
 
@@ -338,12 +338,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 }
             }
 
-            this.DatasetPositionInternal = Api.Constants.DatasetPosition.Null;
-            this.HasNext = false;
+            DatasetPositionInternal = Api.Constants.DatasetPosition.Null;
+            HasNext = false;
             return false;
         }
 
-        private void ProcessComplexNode()
+        private static void ProcessComplexNode()
         {
             //while(reader.)
         }
@@ -358,29 +358,29 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         protected override IKeyable ProcessGroupNode()
         {
             // clear values
-            this._keyValues.Clear();
-            this._attributes.Clear();
+            _keyValues.Clear();
+            _attributes.Clear();
 
-            for (int i = 0; i < this.Parser.AttributeCount; i++)
+            for (int i = 0; i < Parser.AttributeCount; i++)
             {
-                this.Parser.MoveToAttribute(i);
-                string attributeName = this.GetComponentId(this.Parser.LocalName);
-                string attributeValue = this.Parser.Value;
-                string ns = this.Parser.NamespaceURI;
+                Parser.MoveToAttribute(i);
+                string attributeName = GetComponentId(Parser.LocalName);
+                string attributeValue = Parser.Value;
+                string ns = Parser.NamespaceURI;
 
                 if (XmlConstants.XmlSchemaNS.Equals(ns) && "type".Equals(attributeName))
                 {
-                    this.GroupId = attributeValue.Contains(":") ? attributeValue.Split(':')[1] : attributeValue;
+                    GroupId = attributeValue.Contains(":") ? attributeValue.Split(':')[1] : attributeValue;
                 }
                 else
                 {
-                    if (this._dimensionConcepts.Contains(attributeName))
+                    if (_dimensionConcepts.Contains(attributeName))
                     {
-                        this._keyValues.Add(attributeName, attributeValue);
+                        _keyValues.Add(attributeName, attributeValue);
                     }
                     else
                     {
-                        this._attributeValues.Add(attributeName, attributeValue);
+                        _attributeValues.Add(attributeName, attributeValue);
                     }
                 }
             }
@@ -389,17 +389,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             var attributes = new List<IKeyValue>();
 
             List<string> conceptList;
-            if (!this._groupConcepts.TryGetValue(this.GroupId, out conceptList))
+            if (!_groupConcepts.TryGetValue(GroupId, out conceptList))
             {
-                throw new SdmxSemmanticException(string.Format(CultureInfo.InvariantCulture, "Data Structure '{0}' does not contain group '{1}'", this.CurrentDsdInternal, this.GroupId));
+                throw new SdmxSemmanticException(string.Format(CultureInfo.InvariantCulture, "Data Structure '{0}' does not contain group '{1}'", CurrentDsdInternal, GroupId));
             }
 
             foreach (var groupConcept in conceptList)
             {
                 string conceptValue;
-                if (!this._keyValues.TryGetValue(groupConcept, out conceptValue) && !this._rolledUpAttributes.TryGetValue(groupConcept, out conceptValue))
+                if (!_keyValues.TryGetValue(groupConcept, out conceptValue) && !_rolledUpAttributes.TryGetValue(groupConcept, out conceptValue))
                 {
-                    throw new SdmxSemmanticException(string.Format(CultureInfo.InvariantCulture, "No value found in data for group '{0}' and concept '{1}'.  ", this.GroupId, groupConcept));
+                    throw new SdmxSemmanticException(string.Format(CultureInfo.InvariantCulture, "No value found in data for group '{0}' and concept '{1}'.  ", GroupId, groupConcept));
                 }
 
                 var kv = new KeyValueImpl(conceptValue, groupConcept);
@@ -408,18 +408,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
 
             try
             {
-                this.ProcessAttributes(this._groupAttributeConcepts.GetOrDefault(this.GroupId), attributes);
+                ProcessAttributes(_groupAttributeConcepts.GetOrDefault(GroupId), attributes);
                 TryReadingComplexGroupInformation(attributes);
             }
             catch (SdmxSemmanticException e)
             {
-                throw new SdmxSemmanticException(string.Format(CultureInfo.InvariantCulture, "Error while processing group attributes for group '{0}' ", this.GroupId), e);
+                throw new SdmxSemmanticException(string.Format(CultureInfo.InvariantCulture, "Error while processing group attributes for group '{0}' ", GroupId), e);
             }
 
-            this._keyValues.Clear();
-            this._attributeValues.Clear();
+            _keyValues.Clear();
+            _attributeValues.Clear();
 
-            return this.CurrentKeyValue = this.CreateKeyable(key, attributes, this.GroupId);
+            return CurrentKeyValue = CreateKeyable(key, attributes, GroupId);
         }
 
         /// <summary>
@@ -434,24 +434,24 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <exception cref="SdmxSemmanticException">Error while processing observation</exception>
         protected override IObservation ProcessObsNode(XmlReader parser)
         {
-            this.ClearObsInformation();
-            this.ProcessObservation(parser);
+            ClearObsInformation();
+            ProcessObservation(parser);
 
             try
             {
                 TryReadingComplexObservationInformation();
-                if (this._complexObsAttributeValues.Any())
+                if (_complexObsAttributeValues.Count > 0)
                 {
                     _attributes.AddAll(_complexObsAttributeValues);
                 }
                 ObservationImpl obs = null;
-                if (this.IsTimeSeries)
+                if (IsTimeSeries)
                 {
-                    obs = new ObservationImpl(this.CurrentKeyValue, this._obsTime, this._obsValue, this._attributes);
+                    obs = new ObservationImpl(CurrentKeyValue, _obsTime, _obsValue, _attributes);
                 }
                 else
                 {
-                    obs = new ObservationImpl(this.CurrentKeyValue, this.CurrentKeyValue.ObsTime, this._obsValue, this._attributes, this._crossSection);
+                    obs = new ObservationImpl(CurrentKeyValue, CurrentKeyValue.ObsTime, _obsValue, _attributes, _crossSection);
                 }
                 
                 obs.SetMeasures(_measuresValues);
@@ -459,16 +459,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             }
             catch (ArgumentException e)
             {
-                if (this.CurrentKeyValue != null)
+                if (CurrentKeyValue != null)
                 {
-                    throw new SdmxSemmanticException(string.Format(CultureInfo.InvariantCulture, "Error while processing observation for key {0}", this.CurrentKeyValue), e);
+                    throw new SdmxSemmanticException(string.Format(CultureInfo.InvariantCulture, "Error while processing observation for key {0}", CurrentKeyValue), e);
                 }
 
                 throw new SdmxSemmanticException("Error while processing observation", e);
             }
             finally
             {
-                this._attributes.Clear();
+                _attributes.Clear();
             }
         }
 
@@ -483,41 +483,41 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         protected override IKeyable ProcessSeriesNode()
         {
             // clear values
-            this._keyValues.Clear();
-            this._attributeValues.Clear();
+            _keyValues.Clear();
+            _attributeValues.Clear();
             TimeFormat timeFormat = null;
             string timeValue = null;
-            ISet<string> unknownConcepts = new HashSet<string>(StringComparer.Ordinal);
-            for (int i = 0; i < this.Parser.AttributeCount; i++)
+            var unknownConcepts = new HashSet<string>(StringComparer.Ordinal);
+            for (int i = 0; i < Parser.AttributeCount; i++)
             {
-                this.Parser.MoveToAttribute(i);
-                string attributeId = this.GetComponentId(this.Parser.LocalName);
-                string attributeValue = this.Parser.Value;
-                if (string.Equals(attributeId, this._timeConcept))
+                Parser.MoveToAttribute(i);
+                string attributeId = GetComponentId(Parser.LocalName);
+                string attributeValue = Parser.Value;
+                if (string.Equals(attributeId, _timeConcept))
                 {
-                    timeValue = this.GetNormalizedTimeDimensionValue(attributeValue);
+                    timeValue = GetNormalizedTimeDimensionValue(attributeValue);
 
                     timeFormat = DateUtil.GetTimeFormatOfDate(timeValue, SDMXSchemaVersion);
                 }
-                else if (this._dimensionConcepts.Contains(attributeId))
+                else if (_dimensionConcepts.Contains(attributeId))
                 {
-                    this._keyValues.Add(attributeId, attributeValue);
+                    _keyValues.Add(attributeId, attributeValue);
                 }
-                else if (this._seriesAttributes.Contains(attributeId))
+                else if (_seriesAttributes.Contains(attributeId))
                 {
                     if (attributeId.Equals(AttributeObject.Repyearstart))
                     {
-                        this.ReportingYearStartDayValue = attributeValue;
+                        ReportingYearStartDayValue = attributeValue;
                     }
 
-                    this._attributeValues.Add(attributeId, attributeValue);
+                    _attributeValues.Add(attributeId, attributeValue);
                 }
-                else if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.ObservationAsSeries)
+                else if (DatasetPositionInternal == Api.Constants.DatasetPosition.ObservationAsSeries)
                 {
                     // This attribute was not found as a series level attribute, it could still be an observation level attribute
                     // But this is only allowed if we are processing this series node as a FLAT obs node which is both an obs and key
                     // In which case this attributeName could be an observation attribute, the primary measure, or the time concept
-                    if (!this._observationAttributes.Contains(attributeId) && !this._measures.Contains(attributeId) && !attributeId.Equals(this._timeConcept))
+                    if (!_observationAttributes.Contains(attributeId) && !_measures.Contains(attributeId) && !attributeId.Equals(_timeConcept))
                     {
                         unknownConcepts.Add(attributeId);
                     }
@@ -528,39 +528,39 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 }
             }
 
-            var key = this.BuildKey();
+            var key = BuildKey();
 
             ValidateConcepts(unknownConcepts, key);
 
             var attributes = new List<IKeyValue>();
             try
             {
-                this.ProcessAttributes(this._seriesAttributes, attributes);
+                ProcessAttributes(_seriesAttributes, attributes);
             }
             catch (SdmxException e)
             {
                 throw new SdmxException("Error while processing series attributes", e);
             }
 
-            this.BuildCurrentKeyObsFromSeries(timeFormat, key, attributes, timeValue, unknownConcepts);
+            BuildCurrentKeyObsFromSeries(timeFormat, key, attributes, timeValue, unknownConcepts);
             
 
-            return this.CurrentKeyValue;
+            return CurrentKeyValue;
         }
 
         private Tuple<string,List<IComplexNodeValue>> ProcessComplexComponent()
         {
-            this.Parser.Read();
-            this.Parser.MoveToFirstAttribute();
-            var complexAttribute = this.Parser.Value;
+            Parser.Read();
+            Parser.MoveToFirstAttribute();
+            var complexAttribute = Parser.Value;
             List<IComplexNodeValue> complexValues = new List<IComplexNodeValue>();
-            while (this.Parser.Read())
+            while (Parser.Read())
             {
-                switch (this.Parser.NodeType)
+                switch (Parser.NodeType)
                 {
                     case XmlNodeType.Element:
                         {
-                            var nodeName = this.Parser.LocalName;
+                            var nodeName = Parser.LocalName;
                             if (ElementNameTable.Value.Is(nodeName))
                             {
                                 complexValues.Add(ProcessComplexNodeValue());
@@ -568,7 +568,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                         }
                         break;
                     case XmlNodeType.EndElement:
-                        if (ElementNameTable.Comp.Is(this.Parser.LocalName))
+                        if (ElementNameTable.Comp.Is(Parser.LocalName))
                         {
                             return new Tuple<string, List<IComplexNodeValue>>(complexAttribute, complexValues);
                         }
@@ -583,22 +583,22 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         private ComplexNodeValue ProcessComplexNodeValue()
         {
              var complexNodeValue = new ComplexNodeValue (typeof(TextTypeWrapperImpl));
-             while (this.Parser.Read())
+             while (Parser.Read())
              {
-                 switch (this.Parser.NodeType)
+                 switch (Parser.NodeType)
                  {
                      case XmlNodeType.Element:
-                         if (ElementNameTable.Text.Is(this.Parser.LocalName))
+                         if (ElementNameTable.Text.Is(Parser.LocalName))
                          {
-                             var lang = this.Parser.XmlLang;
-                             this.Parser.Read();
-                             complexNodeValue.TextValues.Add(new TextTypeWrapperImpl(string.IsNullOrWhiteSpace(lang) ? "en" : lang, this.Parser.Value, null));
+                             var lang = Parser.XmlLang;
+                             Parser.Read();
+                             complexNodeValue.TextValues.Add(new TextTypeWrapperImpl(string.IsNullOrWhiteSpace(lang) ? "en" : lang, Parser.Value, null));
                          }
                          break;
                      case XmlNodeType.Text:
                          return new ComplexNodeValue(typeof(string),Parser.Value);
                      case XmlNodeType.EndElement:
-                         if (ElementNameTable.Value.Is(this.Parser.LocalName))
+                         if (ElementNameTable.Value.Is(Parser.LocalName))
                          {
                              return complexNodeValue;
                          }
@@ -624,30 +624,30 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             base.SetCurrentDsd(currentDsd);
 
             // reset all maps
-            this._dimensionConcepts = new List<string>();
-            this._datasetAttributes = new HashSet<string>(StringComparer.Ordinal);
-            this._seriesAttributes = new HashSet<string>(StringComparer.Ordinal);
-            this._observationAttributes = new HashSet<string>(StringComparer.Ordinal);
-            this._groups = new List<string>();
-            this._groupConcepts = new Dictionary<string, List<string>>(StringComparer.Ordinal);
-            this._groupAttributeConcepts = new Dictionary<string, ISet<string>>();
+            _dimensionConcepts = new List<string>();
+            _datasetAttributes = new HashSet<string>(StringComparer.Ordinal);
+            _seriesAttributes = new HashSet<string>(StringComparer.Ordinal);
+            _observationAttributes = new HashSet<string>(StringComparer.Ordinal);
+            _groups = new List<string>();
+            _groupConcepts = new Dictionary<string, List<string>>(StringComparer.Ordinal);
+            _groupAttributeConcepts = new Dictionary<string, ISet<string>>();
 
-            if (this.DatasetHeader.DataStructureReference != null)
+            if (DatasetHeader.DataStructureReference != null)
             {
-                this.SetDimensionAtObservation(this.DatasetHeader.DataStructureReference.DimensionAtObservation);
+                SetDimensionAtObservation(DatasetHeader.DataStructureReference.DimensionAtObservation);
             }
             else
             {
-                this.SetDimensionAtObservation(DimensionObject.TimeDimensionFixedId);
+                SetDimensionAtObservation(DimensionObject.TimeDimensionFixedId);
             }
 
             // Roll up any attribute values
-            foreach (var valuePair in this._attributesOnDatasetNode)
+            foreach (var valuePair in _attributesOnDatasetNode)
             {
                 var component = currentDsd.GetComponent(valuePair.Key);
                 if (component != null)
                 {
-                    this._rolledUpAttributes.Add(valuePair);
+                    _rolledUpAttributes.Add(valuePair);
                 }
             }
 
@@ -655,28 +655,28 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             foreach (var dimension in
                 currentDsd.GetDimensions(SdmxStructureEnumType.Dimension, SdmxStructureEnumType.MeasureDimension))
             {
-                this._dimensionConcepts.Add(dimension.Id);
+                _dimensionConcepts.Add(dimension.Id);
             }
 
             // Create a list of dataset attribute concepts
             foreach (var datasetAttribute in currentDsd.DatasetAttributes)
             {
-                this._datasetAttributes.Add(datasetAttribute.Id);
+                _datasetAttributes.Add(datasetAttribute.Id);
             }
 
             // Create a list of dimension group attribute concepts
             foreach (var dimensionGroupAttribute in currentDsd.DimensionGroupAttributes)
             {
-                this._seriesAttributes.Add(dimensionGroupAttribute.Id);
+                _seriesAttributes.Add(dimensionGroupAttribute.Id);
             }
 
             // Create a list of observation attribute concepts
             foreach (var observationAttribute in currentDsd.ObservationAttributes)
             {
-                this._observationAttributes.Add(observationAttribute.Id);
+                _observationAttributes.Add(observationAttribute.Id);
             }
 
-            this._measures = currentDsd.Measures.Select(x=>x.Id).ToList();
+            _measures = currentDsd.Measures.Select(x=>x.Id).ToList();
             if(currentDsd.PrimaryMeasure != null)
             {
                 _primaryMeasureConcept = currentDsd.PrimaryMeasure.Id;
@@ -693,21 +693,21 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             }
             else
             {
-                this._timeConcept = currentDsd.TimeDimension.Id;
+                _timeConcept = currentDsd.TimeDimension.Id;
             }
 
 
             foreach (var dsdGroup in currentDsd.Groups)
             {
                 string groupId = dsdGroup.Id;
-                this._groups.Add(groupId);
+                _groups.Add(groupId);
 
                 ISet<string> groupAttributes = new HashSet<string>(currentDsd.GetGroupAttributes(groupId, true).Select(o => o.Id), StringComparer.Ordinal);
-                this._groupAttributeConcepts.Add(groupId, groupAttributes);
+                _groupAttributeConcepts.Add(groupId, groupAttributes);
 
                 var groups = new List<string>();
                 PopulateGroupContents(dsdGroup, groups);
-                this._groupConcepts.Add(groupId, groups);
+                _groupConcepts.Add(groupId, groups);
             }
         }
 
@@ -720,7 +720,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <param name="groups">
         ///     The groups.
         /// </param>
-        private static void PopulateGroupContents(IGroup groupObject, ICollection<string> groups)
+        private static void PopulateGroupContents(IGroup groupObject, List<string> groups)
         {
             foreach (var dimensionId in groupObject.DimensionRefs)
             {
@@ -734,7 +734,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <param name="unknownConcepts">The unknown concepts.</param>
         /// <param name="key">The key.</param>
         /// <exception cref="SdmxSemmanticException">Unknown Concepts found</exception>
-        private static void ValidateConcepts(ICollection<string> unknownConcepts, List<IKeyValue> key)
+        private static void ValidateConcepts(HashSet<string> unknownConcepts, List<IKeyValue> key)
         {
             if (unknownConcepts.Count > 0)
             {
@@ -753,28 +753,28 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <param name="attributes">The attributes.</param>
         /// <param name="timeValue">The time value.</param>
         /// <param name="unknownConcepts"></param>
-        private void BuildCurrentKeyObsFromSeries(TimeFormat timeFormat, IList<IKeyValue> key, IList<IKeyValue> attributes, string timeValue, ISet<string> unknownConcepts)
+        private void BuildCurrentKeyObsFromSeries(TimeFormat timeFormat, IList<IKeyValue> key, IList<IKeyValue> attributes, string timeValue, HashSet<string> unknownConcepts)
         {
             // Clear values
-            this._keyValues.Clear();
-            this._attributeValues.Clear();
+            _keyValues.Clear();
+            _attributeValues.Clear();
             var complexAttributes = new List<IKeyValue>();
-            if (this.IsTimeSeries)
+            if (IsTimeSeries)
             {
-                if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.Series)
+                if (DatasetPositionInternal == Api.Constants.DatasetPosition.Series)
                 {
                     // NOTE Java has a try catch because it needs change the exception to a runtime exception. In .NET we should not do this because 
                     // all exceptions in C# are run time exceptions. Doing it makes it harder to diagnose problems. 
-                    while (this.RunAheadParser.Read())
+                    while (RunAheadParser.Read())
                     {
-                        var nodeType = this.RunAheadParser.NodeType;
-                        string localName = this.RunAheadParser.LocalName;
+                        var nodeType = RunAheadParser.NodeType;
+                        string localName = RunAheadParser.LocalName;
                         if (nodeType == XmlNodeType.Element)
                         {
                             if (ElementNameTable.Obs.Is(localName))
                             {
-                                this.ProcessObservation(this.RunAheadParser);
-                                timeFormat = DateUtil.GetTimeFormatOfDate(this._obsTime, SDMXSchemaVersion);
+                                ProcessObservation(RunAheadParser);
+                                timeFormat = DateUtil.GetTimeFormatOfDate(_obsTime, SDMXSchemaVersion);
 
                                 break;
                             }
@@ -783,7 +783,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                             {
                                 var complexNodeValues = ProcessComplexComponent();
                                 complexAttributes.Add(new KeyValueImpl(complexNodeValues.Item1,complexNodeValues.Item2));
-                                StaxUtil.SkipToEndNode(this.RunAheadParser, ElementNameTable.Comp.FastToString());
+                                StaxUtil.SkipToEndNode(RunAheadParser, ElementNameTable.Comp.FastToString());
                             }
                         }
                         else if (nodeType == XmlNodeType.EndElement)
@@ -796,23 +796,23 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                     }
                 }
                 attributes.AddAll(complexAttributes);
-                this.CurrentKeyValue = this.CreateKeyable(key, attributes, timeFormat);
+                CurrentKeyValue = CreateKeyable(key, attributes, timeFormat);
             }
             else
             {
-                this.CurrentKeyValue = this.CreateKeyable(key, attributes, timeFormat, timeValue);
+                CurrentKeyValue = CreateKeyable(key, attributes, timeFormat, timeValue);
             }
 
-            if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.ObservationAsSeries)
+            if (DatasetPositionInternal == Api.Constants.DatasetPosition.ObservationAsSeries)
             {
-                this.CurrentObs = this.ProcessObsNode(this.Parser);
+                CurrentObs = ProcessObsNode(Parser);
                 // unused variable in java 1.1.4. Possibly a bug in Java SdmxSource 1.1.4?
-                timeFormat = this.CurrentObs.ObsTimeFormat;
+                timeFormat = CurrentObs.ObsTimeFormat;
                 if (timeFormat == null)
                 {
                 }
 
-                foreach (var measure in this._measuresValues)
+                foreach (var measure in _measuresValues)
                 {
                     unknownConcepts.Remove(measure.Concept);
                 }
@@ -820,7 +820,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
 
             ValidateConcepts(unknownConcepts, key.ToList());
          
-            this._attributeValues.Clear();
+            _attributeValues.Clear();
         }
 
         /// <summary>
@@ -831,14 +831,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         private List<IKeyValue> BuildKey()
         {
             var key = new List<IKeyValue>();
-            foreach (var dimensionConcept in this._dimensionConcepts)
+            foreach (var dimensionConcept in _dimensionConcepts)
             {
                 string conceptValue;
-                if (!this._keyValues.TryGetValue(dimensionConcept, out conceptValue) && !this._rolledUpAttributes.TryGetValue(dimensionConcept, out conceptValue))
+                if (!_keyValues.TryGetValue(dimensionConcept, out conceptValue) && !_rolledUpAttributes.TryGetValue(dimensionConcept, out conceptValue))
                 {
-                    if (this.DatasetHeader.Action != DatasetActionEnumType.Delete)
+                    if (DatasetHeader.Action != DatasetActionEnumType.Delete)
                     {
-                        if (this.IsTimeSeries || !this.CrossSectionConcept.Equals(dimensionConcept))
+                        if (IsTimeSeries || !CrossSectionConcept.Equals(dimensionConcept))
                         {
                             throw new SdmxSemmanticException(string.Format(CultureInfo.InvariantCulture, "Missing series key value for concept: {0}", dimensionConcept));
                         }
@@ -860,14 +860,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         private void ClearObsInformation()
         {
             // Clear values
-            this._attributeValues.Clear();
-            this._measuresValues.Clear();
-            this._complexObsAttributeValues.Clear();
+            _attributeValues.Clear();
+            _measuresValues.Clear();
+            _complexObsAttributeValues.Clear();
             // Clear the current Obs information
-            this._obsTime = null;
-            this._obsValue = null;
-            this._attributes = new List<IKeyValue>();
-            this._crossSection = null;
+            _obsTime = null;
+            _obsValue = null;
+            _attributes = new List<IKeyValue>();
+            _crossSection = null;
             
         }
 
@@ -887,7 +887,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 return null;
             }
 
-            if (this.IsTwoPointOne || this.IsThreePointZero)
+            if (IsTwoPointOne || IsThreePointZero)
             {
                 return component.Id;
             }
@@ -908,21 +908,21 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         ///     Unknown attribute ' + attribute + ' reported in the data.  This attribute is
         ///     not defined by the data structure definition
         /// </exception>
-        private void ProcessAttributes(ICollection<string> attributeConcepts, ICollection<IKeyValue> attributes)
+        private void ProcessAttributes(ICollection<string> attributeConcepts, List<IKeyValue> attributes)
         {
             foreach (var attributeConcept in attributeConcepts)
             {
                 string conceptValue;
-                if ((this._attributeValues.TryGetValue(attributeConcept, out conceptValue) || this._rolledUpAttributes.TryGetValue(attributeConcept, out conceptValue)) && conceptValue != null)
+                if ((_attributeValues.TryGetValue(attributeConcept, out conceptValue) || _rolledUpAttributes.TryGetValue(attributeConcept, out conceptValue)) && conceptValue != null)
                 {
                     IKeyValue kv = new KeyValueImpl(conceptValue, attributeConcept);
                     attributes.Add(kv);
                 }
             }
 
-            if (this._attributeValues.Count != attributes.Count)
+            if (_attributeValues.Count != attributes.Count)
             {
-                string attribute = this._attributeValues.Keys.FirstOrDefault(s => !attributeConcepts.Contains(s));
+                string attribute = _attributeValues.Keys.FirstOrDefault(s => !attributeConcepts.Contains(s));
                 if (attribute != null)
                 {
                     throw new SdmxSemmanticException("Unknown attribute '" + attribute + "' reported in the data.  This attribute is not defined by the data structure definition");
@@ -935,23 +935,23 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </summary>
         private void ProcessDataSetNode()
         {
-            this._rolledUpAttributes = new Dictionary<string, string>(StringComparer.Ordinal);
-            this._keyValues = new Dictionary<string, string>(StringComparer.Ordinal);
-            this._attributeValues = new Dictionary<string, string>(StringComparer.Ordinal);
-            this._attributesOnDatasetNode = new Dictionary<string, string>(StringComparer.Ordinal);
+            _rolledUpAttributes = new Dictionary<string, string>(StringComparer.Ordinal);
+            _keyValues = new Dictionary<string, string>(StringComparer.Ordinal);
+            _attributeValues = new Dictionary<string, string>(StringComparer.Ordinal);
+            _attributesOnDatasetNode = new Dictionary<string, string>(StringComparer.Ordinal);
 
-            this.DatasetHeader = new DatasetHeaderCore(this.Parser, this.Header);
+            DatasetHeader = new DatasetHeaderCore(Parser, Header);
 
-            for (int i = 0; i < this.Parser.AttributeCount; i++)
+            for (int i = 0; i < Parser.AttributeCount; i++)
             {
                 // WARN different behavior than in Java
-                this.Parser.MoveToAttribute(i);
-                if (this.Parser.LocalName.Equals(AttributeObject.Repyearstart))
+                Parser.MoveToAttribute(i);
+                if (Parser.LocalName.Equals(AttributeObject.Repyearstart))
                 {
-                    this.ReportingYearStartDayValue = this.Parser.Value;
+                    ReportingYearStartDayValue = Parser.Value;
                 }
 
-                this._attributesOnDatasetNode.Add(this.GetComponentId(this.Parser.LocalName), this.Parser.Value);
+                _attributesOnDatasetNode.Add(GetComponentId(Parser.LocalName), Parser.Value);
             }
 
             TryReadingComplexDatasetInformation();
@@ -965,42 +965,42 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </param>
         private void ProcessObservation(XmlReader parser)
         {
-            this.ClearObsInformation();
+            ClearObsInformation();
             for (int i = 0; i < parser.AttributeCount; i++)
             {
                 parser.MoveToAttribute(i);
-                string attributeId = this.GetComponentId(parser.LocalName);
+                string attributeId = GetComponentId(parser.LocalName);
                 string attributeValue = parser.Value;
-                if (!this.IsTimeSeries && attributeId.Equals(this.CrossSectionConcept))
+                if (!IsTimeSeries && attributeId.Equals(CrossSectionConcept))
                 {
-                    this._crossSection = new KeyValueImpl(attributeValue, attributeId);
+                    _crossSection = new KeyValueImpl(attributeValue, attributeId);
                 }
-                else if (this._observationAttributes.Contains(attributeId))
+                else if (_observationAttributes.Contains(attributeId))
                 {
                     if (attributeId.Equals(AttributeObject.Repyearstart))
                     {
-                        this.ReportingYearStartDayValue = attributeValue;
+                        ReportingYearStartDayValue = attributeValue;
                     }
 
-                    this._attributeValues.Add(attributeId, attributeValue);
+                    _attributeValues.Add(attributeId, attributeValue);
                 }
-                else if (attributeId.Equals(this._primaryMeasureConcept))
+                else if (attributeId.Equals(_primaryMeasureConcept))
                 {
-                    this._obsValue = attributeValue;
+                    _obsValue = attributeValue;
                 }
-                else if (attributeId.Equals(this._timeConcept))
+                else if (attributeId.Equals(_timeConcept))
                 {
-                    this._obsTime = this.GetNormalizedTimeDimensionValue(attributeValue);
+                    _obsTime = GetNormalizedTimeDimensionValue(attributeValue);
                 }
                 else if (_measures.Contains(attributeId))
                 {
-                    this._measuresValues.Add(new KeyValueImpl(attributeValue, attributeId));
+                    _measuresValues.Add(new KeyValueImpl(attributeValue, attributeId));
                 }
             }
 
             try
             {
-                this.ProcessAttributes(this._observationAttributes, this._attributes);
+                ProcessAttributes(_observationAttributes, _attributes);
             }
             catch (SdmxSemmanticException e)
             {
@@ -1010,42 +1010,42 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             // NOTE the current code in Java SdmxSource v1.1.4 possibly needs to be revisit
             try
             {
-                if (!this.IsTimeSeries && this._crossSection == null)
+                if (!IsTimeSeries && _crossSection == null)
                 {
                     throw new SdmxSemmanticException(
                         string.Format(
                             CultureInfo.InvariantCulture,
                             "Error while processing observation for series '{0}' , missing required concept '{1}'",
-                            this.CurrentKeyValue,
-                            this.CrossSectionConcept));
+                            CurrentKeyValue,
+                            CrossSectionConcept));
                 }
             }
             catch (Exception e)
             {
-                if (this.CurrentKeyValue != null)
+                if (CurrentKeyValue != null)
                 {
-                    throw new SdmxSemmanticException(string.Format(CultureInfo.InvariantCulture, "Error while processing observation for key {0}", this.CurrentKeyValue), e);
+                    throw new SdmxSemmanticException(string.Format(CultureInfo.InvariantCulture, "Error while processing observation for key {0}", CurrentKeyValue), e);
                 }
 
                 throw new SdmxSemmanticException("Error while processing observation", e);
             }
 
             // clear values
-            this._attributeValues.Clear();
+            _attributeValues.Clear();
         }
 
         private void TryReadingComplexObservationInformation()
         {
-            while (this.RunAheadParser.Read())
+            while (RunAheadParser.Read())
             {
-                var nodeType = this.RunAheadParser.NodeType;
-                string localName = this.RunAheadParser.LocalName;
+                var nodeType = RunAheadParser.NodeType;
+                string localName = RunAheadParser.LocalName;
                 if (nodeType == XmlNodeType.Element)
                 {
                     if (ElementNameTable.Comp.Is(localName))
                     {
                         var complexValue = ProcessComplexComponent();
-                        if (this._measures.Contains(complexValue.Item1))
+                        if (_measures.Contains(complexValue.Item1))
                         {
                             _measuresValues.Add(new KeyValueImpl(complexValue.Item1, complexValue.Item2));
                         }
@@ -1053,7 +1053,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                         {
                             _complexObsAttributeValues.Add(new KeyValueImpl(complexValue.Item1, complexValue.Item2));
                         }
-                        StaxUtil.SkipToEndNode(this.RunAheadParser, ElementNameTable.Comp.FastToString());
+                        StaxUtil.SkipToEndNode(RunAheadParser, ElementNameTable.Comp.FastToString());
                     }
                 }
                 else if (nodeType == XmlNodeType.EndElement)
@@ -1068,10 +1068,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
 
         private void TryReadingComplexDatasetInformation()
         {
-            while (this.RunAheadParser.Read())
+            while (RunAheadParser.Read())
             {
-                var nodeType = this.RunAheadParser.NodeType;
-                string localName = this.RunAheadParser.LocalName;
+                var nodeType = RunAheadParser.NodeType;
+                string localName = RunAheadParser.LocalName;
                 if (nodeType == XmlNodeType.Element)
                 {
                     if (ElementNameTable.Comp.Is(localName))
@@ -1090,12 +1090,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             }
         }
 
-        private void TryReadingComplexGroupInformation(IList<IKeyValue> attributes)
+        private void TryReadingComplexGroupInformation(List<IKeyValue> attributes)
         {
-            while (this.RunAheadParser.Read())
+            while (RunAheadParser.Read())
             {
-                var nodeType = this.RunAheadParser.NodeType;
-                string localName = this.RunAheadParser.LocalName;
+                var nodeType = RunAheadParser.NodeType;
+                string localName = RunAheadParser.LocalName;
                 if (nodeType == XmlNodeType.Element)
                 {
                     //the next node might be a complex node
@@ -1123,11 +1123,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         private Tuple<string, List<IComplexNodeValue>> TryProcessComplexObsValue()
         {
             Tuple<string, List<IComplexNodeValue>> complexObsValue = null;
-            this.RunAheadParser.Read();
-            if (ElementNameTable.Comp.Is(this.RunAheadParser.LocalName))
+            RunAheadParser.Read();
+            if (ElementNameTable.Comp.Is(RunAheadParser.LocalName))
             {
                 complexObsValue = ProcessComplexComponent();
-                StaxUtil.SkipToEndNode(this.RunAheadParser, ElementNameTable.Comp.FastToString());
+                StaxUtil.SkipToEndNode(RunAheadParser, ElementNameTable.Comp.FastToString());
             }
 
             return complexObsValue;
@@ -1141,16 +1141,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </param>
         private void SetDimensionAtObservation(string dimensionAtObservation)
         {
-            this._observationAttributes = new HashSet<string>(StringComparer.Ordinal);
-            this._seriesAttributes = new HashSet<string>(StringComparer.Ordinal);
-            foreach (var attributeObject in this.CurrentDsdInternal.GetSeriesAttributes(dimensionAtObservation))
+            _observationAttributes = new HashSet<string>(StringComparer.Ordinal);
+            _seriesAttributes = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var attributeObject in CurrentDsdInternal.GetSeriesAttributes(dimensionAtObservation))
             {
-                this._seriesAttributes.Add(this.GetComponentId(attributeObject));
+                _seriesAttributes.Add(GetComponentId(attributeObject));
             }
 
-            foreach (var attributeObject in this.CurrentDsdInternal.GetObservationAttributes(dimensionAtObservation))
+            foreach (var attributeObject in CurrentDsdInternal.GetObservationAttributes(dimensionAtObservation))
             {
-                this._observationAttributes.Add(this.GetComponentId(attributeObject));
+                _observationAttributes.Add(GetComponentId(attributeObject));
             }
         }
     }

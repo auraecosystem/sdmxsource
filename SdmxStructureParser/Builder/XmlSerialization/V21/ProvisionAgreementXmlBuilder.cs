@@ -21,14 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 {
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers;
-
     /// <summary>
     ///     The provision agreement xml bean builder.
     /// </summary>
@@ -50,14 +50,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             var builtObj = new ProvisionAgreementType();
 
             // Populate it from inherited super
-            this.AssembleMaintainable(builtObj, buildFrom);
+            AssembleMaintainable(builtObj, buildFrom);
             if (buildFrom.StructureUseage != null)
             {
                 var structureUSeageType = new StructureUsageReferenceType();
                 builtObj.StructureUsage = structureUSeageType;
                 var structureUsageRefType = new StructureUsageRefType();
                 structureUSeageType.SetTypedRef(structureUsageRefType);
-                this.SetReference(structureUsageRefType, buildFrom.StructureUseage);
+                SetReference(structureUsageRefType, buildFrom.StructureUseage);
             }
 
             if (buildFrom.DataproviderRef != null)
@@ -66,7 +66,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 builtObj.DataProvider = dataProviderRef;
                 var dataProviderRefType = new DataProviderRefType();
                 dataProviderRef.SetTypedRef(dataProviderRefType);
-                this.SetReference(dataProviderRefType, buildFrom.DataproviderRef);
+                SetReference(dataProviderRefType, buildFrom.DataproviderRef);
             }
 
             return builtObj;

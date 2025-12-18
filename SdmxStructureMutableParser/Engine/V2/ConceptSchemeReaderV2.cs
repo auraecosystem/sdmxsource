@@ -21,21 +21,21 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Estat.Sri.SdmxParseBase.Helper;
+using Estat.Sri.SdmxParseBase.Model;
+using Estat.Sri.SdmxXmlConstants;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ConceptScheme;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 {
-    using System;
-
-    using Estat.Sri.SdmxParseBase.Helper;
-    using Estat.Sri.SdmxParseBase.Model;
-    using Estat.Sri.SdmxXmlConstants;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-
     /// <summary>
     ///     The concept scheme reader v 2.
     /// </summary>
@@ -73,9 +73,9 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             if (NameTableCache.IsElement(localName, ElementNameTable.ConceptScheme))
             {
                 var cs = new ConceptSchemeMutableCore();
-                ParseAttributes(cs, this.Attributes);
+                ParseAttributes(cs, Attributes);
                 parent.AddConceptScheme(cs);
-                actions = this.AddNameableAction(cs, this.HandleChildElements);
+                actions = AddNameableAction(cs, HandleChildElements);
             }
 
             return actions;
@@ -93,17 +93,17 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             if (NameTableCache.IsElement(localName, ElementNameTable.Concept))
             {
                 var concept = new ConceptMutableCore();
-                ParseAttributes(concept, this.Attributes);
+                ParseAttributes(concept, Attributes);
 
                 string representation = Helper.TrySetFromAttribute(
-                    this.Attributes, 
+                    Attributes, 
                     AttributeNameTable.coreRepresentation, 
                     string.Empty);
                 if (!string.IsNullOrWhiteSpace(representation))
                 {
                     concept.CoreRepresentation = new RepresentationMutableCore();
                     string coreRepresentationAgency = Helper.TrySetFromAttribute(
-                        this.Attributes, 
+                        Attributes, 
                         AttributeNameTable.coreRepresentationAgency, 
                         string.Empty);
                     concept.CoreRepresentation.Representation = new StructureReferenceImpl(
@@ -118,16 +118,16 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 }
 
                 concept.ParentConcept = Helper.TrySetFromAttribute(
-                    this.Attributes, 
+                    Attributes, 
                     AttributeNameTable.parent, 
                     concept.ParentConcept);
                 concept.ParentAgency = Helper.TrySetFromAttribute(
-                    this.Attributes, 
+                    Attributes, 
                     AttributeNameTable.parentAgency, 
                     concept.ParentAgency);
                 parent.AddItem(concept);
 
-                actions = this.AddNameableAction(concept, this.HandleChildElements);
+                actions = AddNameableAction(concept, HandleChildElements);
             }
 
             return actions;
@@ -146,7 +146,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 parent.CoreRepresentation = new RepresentationMutableCore
                                                 {
                                                     TextFormat =
-                                                        HandleTextFormat(this.Attributes)
+                                                        HandleTextFormat(Attributes)
                                                 };
                 return ElementActions.Empty;
             }

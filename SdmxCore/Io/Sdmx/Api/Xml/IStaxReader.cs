@@ -22,10 +22,10 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+
 namespace Io.Sdmx.Api.Xml
 {
-    using System.Collections.Generic;
-
     public interface IStaxReader
     {
         void Reset();

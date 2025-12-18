@@ -27,7 +27,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
-using Org.Sdmxsource.Sdmx.Api.Model.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
 using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -144,7 +143,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
             return estimate;
         }
 
-        private static IList<ITimeRange> ExtractTimeRange(IList<IContentConstraintObject> constrainableObjects)
+        private static ITimeRange[] ExtractTimeRange(IList<IContentConstraintObject> constrainableObjects)
         {
             return constrainableObjects
                 .SelectMany(cc => cc.IncludedCubeRegion.KeyValues)
@@ -157,7 +156,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         {
             if (!dataQuery.HasSelections())
             {
-                return new ITimeRange[0];
+                return Array.Empty<ITimeRange>();
             }
 
             if (dataQuery is IDataQueryV2 queryV2)
@@ -174,10 +173,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
                 return ExtractTimeRangeSoapV21(querySoap21);
             }
 
-            return new ITimeRange[0];
+            return Array.Empty<ITimeRange>();
         }
 
-        private static IList<ITimeRange> ExtractTimeRangeSoapV21(IComplexDataQuery querySoap21)
+        private static ITimeRange[] ExtractTimeRangeSoapV21(IComplexDataQuery querySoap21)
         {
             return querySoap21
                 .SelectionGroups
@@ -204,7 +203,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
             return mutable;
         }
 
-        private static IList<ITimeRange> ExtractTimeRangev1(IDataQuery queryV1)
+        private static ITimeRange[] ExtractTimeRangev1(IDataQuery queryV1)
         {
             return queryV1
                 .SelectionGroups
@@ -219,7 +218,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
             ComponentFilter componentFilter = queryV2.ComponentFilters.FirstOrDefault(c => c.IsTimeRange);
             if (componentFilter == null)
             {
-                return new ITimeRange[0];
+                return Array.Empty<ITimeRange>();
             }
 
             return componentFilter.GetTimeRange();
@@ -240,7 +239,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
             }
         }
 
-        private static IList<IKeyValues> GetKeyValues(IContentConstraintObject s)
+        private static IKeyValues[] GetKeyValues(IContentConstraintObject s)
         {
             return s.IncludedCubeRegion.KeyValues.Where(k => !IsTimeDimension(k.Id)).ToArray();
         }

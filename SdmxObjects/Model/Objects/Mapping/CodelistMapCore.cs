@@ -21,25 +21,25 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util.Extensions;
+
+using CodeMap = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.CodeMap;
+using CodeMapType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.CodeMapType;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
 {
-    using System;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Extensions;
-
-    using CodeMap = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.CodeMap;
-    using CodeMapType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.CodeMapType;
-
     /// <summary>
     ///     The codelist map core.
     /// </summary>
@@ -71,22 +71,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         public CodelistMapCore(ICodelistMapMutableObject itemMutableObject, IStructureSetObject parent)
             : base(itemMutableObject, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeListMap), parent)
         {
-            this._srcAlias = itemMutableObject.SrcAlias;
-            this._targetAlias = itemMutableObject.TargetAlias;
+            _srcAlias = itemMutableObject.SrcAlias;
+            _targetAlias = itemMutableObject.TargetAlias;
 
             if (itemMutableObject.TargetRef != null)
             {
-                this.TargetRef = new CrossReferenceImpl(this, itemMutableObject.TargetRef);
+                TargetRef = new CrossReferenceImpl(this, itemMutableObject.TargetRef);
             }
 
             if (itemMutableObject.SourceRef != null)
             {
-                this.SourceRef = new CrossReferenceImpl(this, itemMutableObject.SourceRef);
+                SourceRef = new CrossReferenceImpl(this, itemMutableObject.SourceRef);
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -119,9 +119,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             try
             {
                 var source = codelistMapType.GetTypedSource<CodelistReferenceType>();
-                this.SourceRef = RefUtil.CreateReference(this, source);
+                SourceRef = RefUtil.CreateReference(this, source);
                 var target = codelistMapType.GetTypedTarget<CodelistReferenceType>();
-                this.TargetRef = RefUtil.CreateReference(this, target);
+                TargetRef = RefUtil.CreateReference(this, target);
 
                 foreach (CodeMap codeMap in codelistMapType.ItemAssociation)
                 {
@@ -130,21 +130,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                             codeMap.GetTypedSource<LocalCodeReferenceType>().GetTypedRef<LocalCodeRefType>().id, 
                             codeMap.GetTypedTarget<LocalCodeReferenceType>().GetTypedRef<LocalCodeRefType>().id, 
                             this);
-                    this.AddInternalItem(item);
+                    AddInternalItem(item);
                 }
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.SafeGenerateUrn());
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, SafeGenerateUrn());
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.SafeGenerateUrn());
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, SafeGenerateUrn());
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -190,17 +190,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 {
                     if (codeMapType.CodelistRef.URN != null)
                     {
-                        this.SourceRef = new CrossReferenceImpl(this, codeMapType.CodelistRef.URN);
+                        SourceRef = new CrossReferenceImpl(this, codeMapType.CodelistRef.URN);
                     }
                     else
                     {
                         string agencyId = codeMapType.CodelistRef.AgencyID;
                         if (string.IsNullOrWhiteSpace(agencyId))
                         {
-                            agencyId = this.MaintainableParent.AgencyId;
+                            agencyId = MaintainableParent.AgencyId;
                         }
 
-                        this.SourceRef = new CrossReferenceImpl(
+                        SourceRef = new CrossReferenceImpl(
                             this, 
                             agencyId, 
                             codeMapType.CodelistRef.CodelistID, 
@@ -212,17 +212,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 {
                     if (codeMapType.HierarchicalCodelistRef.URN != null)
                     {
-                        this.SourceRef = new CrossReferenceImpl(this, codeMapType.HierarchicalCodelistRef.URN);
+                        SourceRef = new CrossReferenceImpl(this, codeMapType.HierarchicalCodelistRef.URN);
                     }
                     else
                     {
                         string agencyId0 = codeMapType.HierarchicalCodelistRef.AgencyID;
                         if (string.IsNullOrWhiteSpace(agencyId0))
                         {
-                            agencyId0 = this.MaintainableParent.AgencyId;
+                            agencyId0 = MaintainableParent.AgencyId;
                         }
 
-                        this.SourceRef = new CrossReferenceImpl(
+                        SourceRef = new CrossReferenceImpl(
                             this, 
                             agencyId0, 
                             codeMapType.HierarchicalCodelistRef.HierarchicalCodelistID, 
@@ -235,17 +235,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 {
                     if (codeMapType.TargetCodelistRef.URN != null)
                     {
-                        this.TargetRef = new CrossReferenceImpl(this, codeMapType.TargetCodelistRef.URN);
+                        TargetRef = new CrossReferenceImpl(this, codeMapType.TargetCodelistRef.URN);
                     }
                     else
                     {
                         string agencyId1 = codeMapType.TargetCodelistRef.AgencyID;
                         if (string.IsNullOrWhiteSpace(agencyId1))
                         {
-                            agencyId1 = this.MaintainableParent.AgencyId;
+                            agencyId1 = MaintainableParent.AgencyId;
                         }
 
-                        this.TargetRef = new CrossReferenceImpl(
+                        TargetRef = new CrossReferenceImpl(
                             this, 
                             agencyId1, 
                             codeMapType.TargetCodelistRef.CodelistID, 
@@ -257,17 +257,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 {
                     if (codeMapType.TargetHierarchicalCodelistRef.URN != null)
                     {
-                        this.TargetRef = new CrossReferenceImpl(this, codeMapType.TargetHierarchicalCodelistRef.URN);
+                        TargetRef = new CrossReferenceImpl(this, codeMapType.TargetHierarchicalCodelistRef.URN);
                     }
                     else
                     {
                         string agencyId2 = codeMapType.TargetHierarchicalCodelistRef.AgencyID;
                         if (string.IsNullOrWhiteSpace(agencyId2))
                         {
-                            agencyId2 = this.MaintainableParent.AgencyId;
+                            agencyId2 = MaintainableParent.AgencyId;
                         }
 
-                        this.TargetRef = new CrossReferenceImpl(
+                        TargetRef = new CrossReferenceImpl(
                             this, 
                             agencyId2, 
                             codeMapType.TargetHierarchicalCodelistRef.HierarchicalCodelistID, 
@@ -286,22 +286,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                             codeMap.MapCodeRef, 
                             codeMap.MapTargetCodeRef, 
                             this);
-                        this.AddInternalItem(item);
+                        AddInternalItem(item);
                     }
                 }
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.SafeGenerateUrn());
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, SafeGenerateUrn());
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.SafeGenerateUrn());
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, SafeGenerateUrn());
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -316,7 +316,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             get
             {
-                return this._srcAlias;
+                return _srcAlias;
             }
         }
 
@@ -327,7 +327,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             get
             {
-                return this._targetAlias;
+                return _targetAlias;
             }
         }
 
@@ -348,20 +348,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var that = (ICodelistMapObject)sdmxObject;
-                if (!ObjectUtil.Equivalent(this._srcAlias, that.SrcAlias))
+                if (!ObjectUtil.Equivalent(_srcAlias, that.SrcAlias))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._srcAlias, that.TargetAlias))
+                if (!ObjectUtil.Equivalent(_srcAlias, that.TargetAlias))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsNameable(that, includeFinalProperties);
+                return DeepEqualsNameable(that, includeFinalProperties);
             }
 
             return false;
@@ -373,27 +373,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         protected internal void Validate()
         {
-            if (this.SourceRef == null)
+            if (SourceRef == null)
             {
                 throw new SdmxSemmanticException(
                     ExceptionCode.ObjectMissingRequiredElement, 
-                    this.StructureType, 
+                    StructureType, 
                     "Source");
             }
 
-            if (this.TargetRef == null)
+            if (TargetRef == null)
             {
                 throw new SdmxSemmanticException(
                     ExceptionCode.ObjectMissingRequiredElement, 
-                    this.StructureType, 
+                    StructureType, 
                     "Target");
             }
 
-            if (this.Items == null)
+            if (Items == null)
             {
                 throw new SdmxSemmanticException(
                     ExceptionCode.ObjectMissingRequiredElement, 
-                    this.StructureType, 
+                    StructureType, 
                     "CodeMap");
             }
         }

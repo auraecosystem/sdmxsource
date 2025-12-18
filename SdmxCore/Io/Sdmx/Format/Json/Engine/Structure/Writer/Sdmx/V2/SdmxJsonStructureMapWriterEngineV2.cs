@@ -22,20 +22,20 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using Io.Sdmx.Api.Singleton;
+using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
+using Io.Sdmx.Format.Json.Util;
+using Io.Sdmx.Utils.Core.Application;
+using Io.Sdmx.Utils.Json;
+using Org.Sdmxsource.Json;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Time;
+using Org.Sdmxsource.Util;
+
 namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
 {
-    using System.Collections.Generic;
-    using Io.Sdmx.Api.Singleton;
-    using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
-    using Io.Sdmx.Format.Json.Util;
-    using Io.Sdmx.Utils.Core.Application;
-    using Io.Sdmx.Utils.Json;
-    using Org.Sdmxsource.Json;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Time;
-    using Org.Sdmxsource.Util;
-
     public class SdmxJsonStructureMapWriterEngineV2 : SdmxJsonMaintainableStructureWriterEngineV2<IStructureMapV3Object>, IFusionSingleton
     {
         private static SdmxJsonStructureMapWriterEngineV2 _instance;
@@ -85,7 +85,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
 
         }
 
-        private void WriteEpochMaps(IList<IEpochMapObject> maps, JsonGenerator writer)
+        private static void WriteEpochMaps(IList<IEpochMapObject> maps, JsonGenerator writer)
         {
             if (ObjectUtil.ValidCollection(maps))
             {
@@ -102,7 +102,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             }
         }
 
-        private void WriteTimePatternMaps(IList<ITimePatternMapObject> maps, JsonGenerator writer)
+        private static void WriteTimePatternMaps(IList<ITimePatternMapObject> maps, JsonGenerator writer)
         {
             if (ObjectUtil.ValidCollection(maps))
             {
@@ -119,7 +119,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             }
         }
 
-        private void WriteAbstractTimePatternMap(ITimeComponentMapObject map, JsonGenerator writer)
+        private static void WriteAbstractTimePatternMap(ITimeComponentMapObject map, JsonGenerator writer)
         {
             if (map.PeriodResolution != null)
             {
@@ -156,7 +156,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             }
         }
 
-        private void WriteComponentMaps(IList<IComponentMapV3Object> maps, JsonGenerator writer)
+        private static void WriteComponentMaps(IList<IComponentMapV3Object> maps, JsonGenerator writer)
         {
             if (ObjectUtil.ValidCollection(maps))
             {
@@ -177,7 +177,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             }
         }
 
-        private void WriteFixedValues(IDictionary<string, string> values, string refLabel, JsonGenerator writer)
+        private static void WriteFixedValues(IDictionary<string, string> values, string refLabel, JsonGenerator writer)
         {
             foreach (string compId in values.Keys)
             {

@@ -21,17 +21,17 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Refmetadata;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Refmetadata;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Refmetadata;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Refmetadata
 {
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Refmetadata;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Refmetadata;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Refmetadata;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-
     public class ReportedMetadataSetMutableCore : MaintainableMutableCore<IReportedMetadataSetObject>, IReportedMetadataSetMutableObject
     {
         private IStructureReference structure;
@@ -45,14 +45,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Refmetadata
 
         public ReportedMetadataSetMutableCore(IReportedMetadataSetObject sdmxObject) : base(sdmxObject)
         {
-            this.structure = new StructureReferenceImpl(sdmxObject.Structure.TargetUrn);
+            structure = new StructureReferenceImpl(sdmxObject.Structure.TargetUrn);
             foreach (IStructureReference target in sdmxObject.Targets)
             {
-                this.targets.Add(target.CreateCopy());
+                targets.Add(target.CreateCopy());
             }
             foreach (IReportedMetadataAttributeObject attr in sdmxObject.Attributes)
             {
-                this.attributes.Add(new ReportedMetadataAttributeMutableCore(attr, this));
+                attributes.Add(new ReportedMetadataAttributeMutableCore(attr, this));
             }
         }
 
@@ -60,11 +60,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Refmetadata
 
         public IReportedMetadataSetMutableObject SetStructure(IStructureReference reference)
         {
-            this.structure = reference;
+            structure = reference;
             return this;
         }
 
-        public IList<IStructureReference> Targets => this.targets;
+        public IList<IStructureReference> Targets => targets;
 
         public IReportedMetadataSetMutableObject SetTargets(IList<IStructureReference> targets)
         {
@@ -74,29 +74,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Refmetadata
 
         public IReportedMetadataSetMutableObject AddTarget(IStructureReference target)
         {
-            if (this.targets == null)
+            if (targets == null)
             {
-                this.targets = new List<IStructureReference>();
+                targets = new List<IStructureReference>();
             }
-            this.targets.Add(target);
+            targets.Add(target);
             return this;
         }
 
-        public IList<IReportedMetadataAttributeMutableObject> Attributes => this.attributes;
+        public IList<IReportedMetadataAttributeMutableObject> Attributes => attributes;
 
         public IReportedMetadataSetMutableObject SetAttributes(IList<IReportedMetadataAttributeMutableObject> attrs)
         {
-            this.attributes = attrs;
+            attributes = attrs;
             return this;
         }
 
         public IReportedMetadataSetMutableObject AddAttribute(IReportedMetadataAttributeMutableObject attr)
         {
-            if (this.attributes == null)
+            if (attributes == null)
             {
-                this.attributes = new List<IReportedMetadataAttributeMutableObject>();
+                attributes = new List<IReportedMetadataAttributeMutableObject>();
             }
-            this.attributes.Add(attr);
+            attributes.Add(attr);
             return this;
         }
 

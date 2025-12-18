@@ -21,14 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.IO;
+using System.Net;
+using System.Reflection;
+using System.Xml;
+
 namespace Org.Sdmxsource.XmlHelper
 {
-    using System;
-    using System.IO;
-    using System.Net;
-    using System.Reflection;
-    using System.Xml;
-
     /// <summary>
     ///     The xml embeded resource resolver.
     /// </summary>
@@ -47,7 +47,7 @@ namespace Org.Sdmxsource.XmlHelper
         /// </param>
         public XmlEmbededResourceResolver(string rootDir)
         {
-            this._rootDir = rootDir;
+            _rootDir = rootDir;
         }
 
         /// <summary>
@@ -119,7 +119,7 @@ namespace Org.Sdmxsource.XmlHelper
                             resourceName = resourceName.Substring(1);
                         }
 
-                        resourceName = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}.{1}", this._rootDir, resourceName);
+                        resourceName = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}.{1}", _rootDir, resourceName);
                         stream = assembly.GetManifestResourceStream(resourceName);
                     }
                     catch (Exception e)

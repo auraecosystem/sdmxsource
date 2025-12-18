@@ -21,11 +21,11 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.IO;
+using System.Xml;
+
 namespace Estat.Sri.SdmxXmlConstants.Builder
 {
-    using System.IO;
-    using System.Xml;
-
     /// <summary>
     ///     The XML reader builder class
     /// </summary>

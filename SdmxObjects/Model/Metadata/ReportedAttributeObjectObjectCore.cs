@@ -21,20 +21,20 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.MetaData.Generic;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.MetaData.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Util;
-
     /// <summary>
     ///     The reported attributeObject object core.
     /// </summary>
@@ -49,12 +49,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// <summary>
         ///     The metadata text.
         /// </summary>
-        private readonly IList<ITextTypeWrapper> _metadataText;
+        private readonly List<ITextTypeWrapper> _metadataText;
 
         /// <summary>
         ///     The reported attributeObject.
         /// </summary>
-        private readonly IList<IReportedAttributeObject> _reportedAttribute;
+        private readonly List<IReportedAttributeObject> _reportedAttribute;
 
         /// <summary>
         ///     The simple value.
@@ -64,7 +64,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// <summary>
         ///     The annotations.
         /// </summary>
-        private readonly IList<IAnnotation> _annotations = new List<IAnnotation>();
+        private readonly List<IAnnotation> _annotations = new List<IAnnotation>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ReportedAttributeObjectObjectCore" /> class.
@@ -84,14 +84,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                 throw new ArgumentNullException("type");
             }
 
-            this._metadataText = new List<ITextTypeWrapper>();
-            this._reportedAttribute = new List<IReportedAttributeObject>();
-            this._id = type.id;
+            _metadataText = new List<ITextTypeWrapper>();
+            _reportedAttribute = new List<IReportedAttributeObject>();
+            _id = type.id;
             if (ObjectUtil.ValidCollection(type.StructuredText))
             {
                 foreach (StructuredText text in type.StructuredText)
                 {
-                    this._metadataText.Add(new TextTypeWrapperImpl(text.Content, this));
+                    _metadataText.Add(new TextTypeWrapperImpl(text.Content, this));
                 }
             }
 
@@ -99,7 +99,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             {
                 foreach (Text text0 in type.Text)
                 {
-                    this._metadataText.Add(new TextTypeWrapperImpl(text0.Content, this));
+                    _metadataText.Add(new TextTypeWrapperImpl(text0.Content, this));
                 }
             }
 
@@ -107,7 +107,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             {
                 foreach (ReportedAttributeType currentType in type.AttributeSet.ReportedAttribute)
                 {
-                    this._reportedAttribute.Add(new ReportedAttributeObjectObjectCore(this, currentType));
+                    _reportedAttribute.Add(new ReportedAttributeObjectObjectCore(this, currentType));
                 }
             }
 
@@ -121,12 +121,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                     annType.AnnotationType1 = itemAnnotation.AnnotationType1;
                     annType.AnnotationURL = itemAnnotation.AnnotationURL;
                     annType.id = itemAnnotation.id;
-                    this._annotations.Add(new AnnotationObjectCore(annType, null));
+                    _annotations.Add(new AnnotationObjectCore(annType, null));
                 }
             }
 
-            this._simpleValue = type.value;
-            this.Validate();
+            _simpleValue = type.value;
+            Validate();
         }
 
         /// <summary>
@@ -136,7 +136,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return this._id;
+                return _id;
             }
         }
 
@@ -147,7 +147,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return new List<ITextTypeWrapper>(this._metadataText);
+                return new List<ITextTypeWrapper>(_metadataText);
             }
         }
 
@@ -158,7 +158,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return this._metadataText.Count == 0;
+                return _metadataText.Count == 0;
             }
         }
 
@@ -169,7 +169,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return new List<IReportedAttributeObject>(this._reportedAttribute);
+                return new List<IReportedAttributeObject>(_reportedAttribute);
             }
         }
 
@@ -180,7 +180,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return this._simpleValue;
+                return _simpleValue;
             }
         }
 
@@ -199,30 +199,30 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 IReportedAttributeObject that = (IReportedAttributeObject)sdmxObject;
-                if (!string.Equals(this._id, that.Id))
+                if (!string.Equals(_id, that.Id))
                 {
                     return false;
                 }
 
-                if (!string.Equals(this._simpleValue, that.SimpleValue))
+                if (!string.Equals(_simpleValue, that.SimpleValue))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this._metadataText, that.MetadataText, includeFinalProperties))
+                if (!Equivalent(_metadataText, that.MetadataText, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this._reportedAttribute, that.ReportedAttributes, includeFinalProperties))
+                if (!Equivalent(_reportedAttribute, that.ReportedAttributes, includeFinalProperties))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that);
+                return DeepEqualsInternal(that);
             }
 
             return false;
@@ -234,7 +234,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// <returns> The <see cref="bool" /> . </returns>
         public virtual bool HasSimpleValue()
         {
-            return this._simpleValue != null;
+            return _simpleValue != null;
         }
 
         /// <summary>
@@ -244,8 +244,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = new HashSet<ISdmxObject>();
-            this.AddToCompositeSet(this._metadataText, composites);
-            this.AddToCompositeSet(this._reportedAttribute, composites);
+            AddToCompositeSet(_metadataText, composites);
+            AddToCompositeSet(_reportedAttribute, composites);
             return composites;
         }
 
@@ -256,7 +256,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return new List<IAnnotation>(this._annotations);
+                return new List<IAnnotation>(_annotations);
             }
         }
 
@@ -266,7 +266,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (string.IsNullOrWhiteSpace(this._id))
+            if (string.IsNullOrWhiteSpace(_id))
             {
                 throw new SdmxSemmanticException("Metadata Reported Attribute must have an Id");
             }

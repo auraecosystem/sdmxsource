@@ -22,15 +22,15 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using System.Xml;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
 {
-    using System.Collections.Generic;
-    using System.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Extensions;
-
     public abstract class IdentifiableParsingEngine : AnnotableParsingEngine
     {
         protected void ParseIdentifiableNext<T>(XmlReader reader, T obj, Dictionary<string, XmlParsingConsumer<T>> consumerMap)
@@ -43,7 +43,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
             ParseAnnotableNext(reader, obj, consumerMap);
         }
 
-        private void ParseXmlAttribute(XmlReader reader, IIdentifiableMutableObject identifiableMutableObject)
+        private static void ParseXmlAttribute(XmlReader reader, IIdentifiableMutableObject identifiableMutableObject)
         {
             if (ObjectUtil.ValidString(identifiableMutableObject.Id))
             {

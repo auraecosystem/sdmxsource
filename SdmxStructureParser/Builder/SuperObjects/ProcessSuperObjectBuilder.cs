@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Linq;
+
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Process;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Process;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 {
-    using System;
-    using System.Linq;
-
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Process;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Process;
-
     /// <summary>
     ///     Process Super Object Builder
     /// </summary>
@@ -47,7 +47,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         /// <param name="processStepSuperBeanBuilder">The process step super bean builder.</param>
         public ProcessSuperObjectBuilder(ProcessStepSuperBeanBuilder processStepSuperBeanBuilder)
         {
-            this._processStepSuperBeanBuilder = processStepSuperBeanBuilder;
+            _processStepSuperBeanBuilder = processStepSuperBeanBuilder;
         }
 
         /// <summary>
@@ -74,7 +74,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 
             var steps =
                 buildFrom.ProcessSteps.Select(
-                    processStepSuperObject => this._processStepSuperBeanBuilder.Build(processStepSuperObject, retrievalManager)).ToList();
+                    processStepSuperObject => _processStepSuperBeanBuilder.Build(processStepSuperObject, retrievalManager)).ToList();
 
             return new ProcessSuperObject(buildFrom, steps);
         }

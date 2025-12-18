@@ -22,27 +22,20 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
+using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
+using Io.Sdmx.Utils.Core.Xml;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.OrgScheme
 {
-    using System;
-    using Io.Sdmx.Api.Singleton;
-    using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
-    using Io.Sdmx.Utils.Core.Application;
-    using Io.Sdmx.Utils.Core.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-
     public abstract class StaxAbstractOrganisationSchemeWriterEngine<T,V> : AbstractV3Writer<T> where T : IOrganisationScheme<V> where V : IOrganisation
     {
         protected override void WriteMaintainableInternal(T maint, IExternalMaintainableLinks externalLinks, StaxWriter writer)
         {
             foreach (var org in maint.Items)
             {
-                StaxNameableWriterUtilV3.WriteObject(org, this.OrgNodeName, externalLinks, writer);
+                StaxNameableWriterUtilV3.WriteObject(org, OrgNodeName, externalLinks, writer);
                 StaxContactWriterUtilV3.WriteContact(org.Contacts, writer);
                 writer.WriteEndElement(); //End Org
             }

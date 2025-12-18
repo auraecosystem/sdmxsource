@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Linq;
+
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Process;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Process;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 {
-    using System;
-    using System.Linq;
-
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Process;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Process;
-
     /// <summary>
     ///     ProcessStepSuperBeanBuilder class
     /// </summary>
@@ -47,7 +47,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         /// <param name="inputOutputSuperObjectBuilder">The input output super object builder.</param>
         public ProcessStepSuperBeanBuilder(InputOutputSuperObjectBuilder inputOutputSuperObjectBuilder)
         {
-            this._inputOutputSuperObjectBuilder = inputOutputSuperObjectBuilder;
+            _inputOutputSuperObjectBuilder = inputOutputSuperObjectBuilder;
         }
 
         /// <summary>
@@ -76,18 +76,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 
             var input =
                 buildFrom.Input.Select(
-                    inputOutputObject => this._inputOutputSuperObjectBuilder.Build(inputOutputObject, retrievalManager))
+                    inputOutputObject => _inputOutputSuperObjectBuilder.Build(inputOutputObject, retrievalManager))
                     .ToList();
 
             var output =
                 buildFrom.Output.Select(
-                    inputOutputObject => this._inputOutputSuperObjectBuilder.Build(inputOutputObject, retrievalManager))
+                    inputOutputObject => _inputOutputSuperObjectBuilder.Build(inputOutputObject, retrievalManager))
                     .ToList();
 
             var transitions = buildFrom.Transitions.ToList();
 
             var processSteps =
-                buildFrom.ProcessSteps.Select(processStepObject => this.Build(processStepObject, retrievalManager)).ToList();
+                buildFrom.ProcessSteps.Select(processStepObject => Build(processStepObject, retrievalManager)).ToList();
 
             return new ProcessStepSuperObject(
                 buildFrom, 

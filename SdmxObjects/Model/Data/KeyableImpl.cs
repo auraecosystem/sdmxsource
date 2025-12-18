@@ -22,19 +22,19 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Util.Date;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Text;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Util.Date;
-
     /// <summary>
     ///     The keyable impl.
     /// </summary>
@@ -43,12 +43,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <summary>
         ///     The _annotations.
         /// </summary>
-        private readonly IList<IAnnotation> _annotations;
+        private readonly List<IAnnotation> _annotations;
 
         /// <summary>
         ///     The _attribute map.
         /// </summary>
-        private readonly IDictionary<string, IKeyValue> _attributeMap;
+        private readonly Dictionary<string, IKeyValue> _attributeMap;
 
         /// <summary>
         ///     The _attributes.
@@ -88,7 +88,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <summary>
         ///     The _key map.
         /// </summary>
-        private readonly IDictionary<string, string> _keyMap;
+        private readonly Dictionary<string, string> _keyMap;
 
         /// <summary>
         ///     The _obs time.
@@ -143,9 +143,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             params IAnnotation[] annotations)
             : this(dataflowObject, dataStructureObject, key, attributes, null, timeFormat, annotations)
         {
-            this._isTimeSeries = false;
-            this._crossSectionConcept = crossSectionConcept;
-            this._obsTime = obsTime;
+            _isTimeSeries = false;
+            _crossSectionConcept = crossSectionConcept;
+            _obsTime = obsTime;
             //if (obsTime == null)
             //{
             //    throw new SdmxSemmanticException("Cross sectional dataset missing time value for key : " + this);
@@ -229,38 +229,38 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             TimeFormat timeFormat, 
             params IAnnotation[] annotations)
         {
-            this._dataStructure = dataStructureObject;
-            this._dataflow = dataflowObject;
-            this._attributes = new List<IKeyValue>();
-            this._key = new List<IKeyValue>();
-            this._attributeMap = new Dictionary<string, IKeyValue>();
-            this._keyMap = new Dictionary<string, string>();
-            this._annotations = new List<IAnnotation>();
-            this._isTimeSeries = true;
+            _dataStructure = dataStructureObject;
+            _dataflow = dataflowObject;
+            _attributes = new List<IKeyValue>();
+            _key = new List<IKeyValue>();
+            _attributeMap = new Dictionary<string, IKeyValue>();
+            _keyMap = new Dictionary<string, string>();
+            _annotations = new List<IAnnotation>();
+            _isTimeSeries = true;
 
-            if (this._dataStructure == null)
+            if (_dataStructure == null)
             {
                 throw new ArgumentException("Data Structure can not be null");
             }
 
-            this._series = string.IsNullOrWhiteSpace(groupName);
+            _series = string.IsNullOrWhiteSpace(groupName);
 
             if (attributes != null)
             {
-                this._attributes = new List<IKeyValue>(attributes);
+                _attributes = new List<IKeyValue>(attributes);
 
                 foreach (IKeyValue currentKv in attributes)
                 {
-                    this._attributeMap.Add(currentKv.Concept, currentKv);
+                    _attributeMap.Add(currentKv.Concept, currentKv);
                 }
             }
 
             if (key != null)
             {
-                this._key = new List<IKeyValue>(key);
+                _key = new List<IKeyValue>(key);
                 foreach (IKeyValue currentKv4 in key)
                 {
-                    this._keyMap.Add(currentKv4.Concept, currentKv4.Code);
+                    _keyMap.Add(currentKv4.Concept, currentKv4.Code);
                 }
             }
 
@@ -268,12 +268,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             {
                 foreach (IAnnotation currentAnnotation in annotations)
                 {
-                    this._annotations.Add(currentAnnotation);
+                    _annotations.Add(currentAnnotation);
                 }
             }
 
-            this._groupName = groupName;
-            this._timeFormat = timeFormat;
+            _groupName = groupName;
+            _timeFormat = timeFormat;
         }
 
         /// <summary>
@@ -283,7 +283,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         {
             get
             {
-                return new List<IAnnotation>(this._annotations);
+                return new List<IAnnotation>(_annotations);
             }
         }
 
@@ -294,7 +294,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         {
             get
             {
-                return new List<IKeyValue>(this._attributes);
+                return new List<IKeyValue>(_attributes);
             }
         }
 
@@ -305,7 +305,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         {
             get
             {
-                return this._crossSectionConcept;
+                return _crossSectionConcept;
             }
         }
 
@@ -317,7 +317,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         {
             get
             {
-                return this._dataflow;
+                return _dataflow;
             }
         }
 
@@ -328,7 +328,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         {
             get
             {
-                return this._dataStructure;
+                return _dataStructure;
             }
         }
 
@@ -339,7 +339,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         {
             get
             {
-                return this._groupName;
+                return _groupName;
             }
         }
 
@@ -350,7 +350,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         {
             get
             {
-                return new List<IKeyValue>(this._key);
+                return new List<IKeyValue>(_key);
             }
         }
 
@@ -361,17 +361,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         {
             get
             {
-                if (this._isTimeSeries)
+                if (_isTimeSeries)
                 {
                     return null;
                 }
 
-                if (this._obsTime == null)
+                if (_obsTime == null)
                 {
                     return null;
                 }
 
-                return this._date ?? (this._date = DateUtil.FormatDate(this._obsTime, true /* TODO verify*/));
+                return _date ?? (_date = DateUtil.FormatDate(_obsTime, true /* TODO verify*/));
             }
         }
 
@@ -382,7 +382,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         {
             get
             {
-                return this._obsTime;
+                return _obsTime;
             }
         }
 
@@ -393,7 +393,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         {
             get
             {
-                return this._series;
+                return _series;
             }
         }
 
@@ -404,12 +404,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         {
             get
             {
-                if (this._shotCode == null)
+                if (_shotCode == null)
                 {
-                    this.GenerateUniqueId();
+                    GenerateUniqueId();
                 }
 
-                return this._shotCode;
+                return _shotCode;
             }
         }
 
@@ -420,7 +420,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         {
             get
             {
-                return this._timeFormat;
+                return _timeFormat;
             }
         }
 
@@ -431,7 +431,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         {
             get
             {
-                return this._isTimeSeries;
+                return _isTimeSeries;
             }
         }
 
@@ -454,9 +454,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             var that = obj as KeyableImpl;
             if (that != null)
             {
-                if (this._uniqueId == null)
+                if (_uniqueId == null)
                 {
-                    this.GenerateUniqueId();
+                    GenerateUniqueId();
                 }
 
                 if (that._uniqueId == null)
@@ -464,7 +464,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
                     that.GenerateUniqueId();
                 }
 
-                return this._uniqueId.Equals(that._uniqueId);
+                return _uniqueId.Equals(that._uniqueId);
             }
 
             return false;
@@ -483,7 +483,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         {
             IKeyValue ret;
 
-            if (this._attributeMap.TryGetValue(concept, out ret))
+            if (_attributeMap.TryGetValue(concept, out ret))
             {
                 return ret;
             }
@@ -498,12 +498,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         public override int GetHashCode()
         {
             // TODO fix this non-readonly field in GetHash.
-            if (this._uniqueId == null)
+            if (_uniqueId == null)
             {
-                this.GenerateUniqueId();
+                GenerateUniqueId();
             }
 
-            return this._uniqueId.GetHashCode();
+            return _uniqueId.GetHashCode();
         }
 
         /// <summary>
@@ -518,7 +518,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         public virtual string GetKeyValue(string dimensionId)
         {
             string value;
-            if (this._keyMap.TryGetValue(dimensionId, out value))
+            if (_keyMap.TryGetValue(dimensionId, out value))
             {
                 return value;
             }
@@ -533,18 +533,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         public override string ToString()
         {
             var sb = new StringBuilder();
-            if (this._series)
+            if (_series)
             {
                 sb.Append("series  ");
             }
             else
             {
-                sb.Append("Group  " + this._groupName + "  ");
+                sb.Append("Group  " + _groupName + "  ");
             }
 
             string concat = string.Empty;
 
-            foreach (IKeyValue kv in this._key)
+            foreach (IKeyValue kv in _key)
             {
                 sb.Append(concat);
                 sb.Append(kv.Concept);
@@ -553,10 +553,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
                 concat = ",";
             }
 
-            if (!this._isTimeSeries)
+            if (!_isTimeSeries)
             {
                 sb.Append(concat);
-                sb.Append(this.ObsTime);
+                sb.Append(ObsTime);
             }
 
             return sb.ToString();
@@ -567,29 +567,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// </summary>
         private void GenerateUniqueId()
         {
-            this._shotCode = string.Empty;
+            _shotCode = string.Empty;
             string concat = string.Empty;
             var sb = new StringBuilder();
 
-            foreach (IKeyValue kv in this.Key)
+            foreach (IKeyValue kv in Key)
             {
-                this._shotCode += concat + kv.Code;
+                _shotCode += concat + kv.Code;
                 concat = ":";
                 sb.Append(kv.Concept + concat + kv.Code);
             }
 
-            foreach (IKeyValue kv0 in this.Attributes)
+            foreach (IKeyValue kv0 in Attributes)
             {
                 sb.Append(kv0.Concept + concat + kv0.Code);
             }
 
-            sb.Append(this._series);
-            if (this._groupName != null)
+            sb.Append(_series);
+            if (_groupName != null)
             {
-                sb.Append(this._groupName);
+                sb.Append(_groupName);
             }
 
-            this._uniqueId = sb.ToString();
+            _uniqueId = sb.ToString();
         }
     }
 }

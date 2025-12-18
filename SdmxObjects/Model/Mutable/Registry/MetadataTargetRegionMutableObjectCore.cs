@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="MetadataTargetRegionMutableObjectCore.cs" company="EUROSTAT">
 //   Date Created : 2013-03-14
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,15 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
 {
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-
     /// <summary>
     ///     The MetadataTargetRegionMutableObjectCore class
     /// </summary>
@@ -38,7 +38,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <summary>
         ///     The attributes
         /// </summary>
-        private readonly IList<IKeyValuesMutable> _attributes = new List<IKeyValuesMutable>();
+        private readonly List<IKeyValuesMutable> _attributes = new List<IKeyValuesMutable>();
 
         /// <summary>
         ///     The include
@@ -48,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <summary>
         ///     The key
         /// </summary>
-        private readonly IList<IMetadataTargetKeyValuesMutable> _key = new List<IMetadataTargetKeyValuesMutable>();
+        private readonly List<IMetadataTargetKeyValuesMutable> _key = new List<IMetadataTargetKeyValuesMutable>();
 
         /// <summary>
         ///     The metadata target
@@ -75,17 +75,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         public MetadataTargetRegionMutableObjectCore(IMetadataTargetRegion createdFrom)
             : base(createdFrom)
         {
-            this._include = createdFrom.IsInclude;
-            this._report = createdFrom.Report;
-            this._metadataTarget = createdFrom.MetadataTarget;
+            _include = createdFrom.IsInclude;
+            _report = createdFrom.Report;
+            _metadataTarget = createdFrom.MetadataTarget;
             foreach (IMetadataTargetKeyValues currentKv in createdFrom.Key)
             {
-                this._key.Add(new MetadataTargetKeyValuesMutableObjectCore(currentKv));
+                _key.Add(new MetadataTargetKeyValuesMutableObjectCore(currentKv));
             }
 
             foreach (IKeyValues currentKv in createdFrom.Attributes)
             {
-                this._attributes.Add(new KeyValuesMutableImpl(currentKv));
+                _attributes.Add(new KeyValuesMutableImpl(currentKv));
             }
         }
 
@@ -96,7 +96,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._attributes;
+                return _attributes;
             }
         }
 
@@ -107,7 +107,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._include;
+                return _include;
             }
         }
 
@@ -118,7 +118,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._key;
+                return _key;
             }
         }
 
@@ -132,7 +132,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._metadataTarget;
+                return _metadataTarget;
             }
         }
 
@@ -146,7 +146,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._report;
+                return _report;
             }
         }
 
@@ -156,7 +156,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <param name="attribute">The attribute.</param>
         public void AddAttribute(IKeyValuesMutable attribute)
         {
-            this._attributes.Add(attribute);
+            _attributes.Add(attribute);
         }
 
         /// <summary>
@@ -165,7 +165,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <param name="key">The key.</param>
         public void AddKey(IMetadataTargetKeyValuesMutable key)
         {
-            this._key.Add(key);
+            _key.Add(key);
         }
     }
 }

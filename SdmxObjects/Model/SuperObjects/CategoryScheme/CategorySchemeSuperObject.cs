@@ -21,15 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.CategoryScheme;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme
 {
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
-
     /// <summary>
     ///     CategorySchemeSuperObject class
     /// </summary>
@@ -47,14 +47,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme
         public CategorySchemeSuperObject(ICategorySchemeObject categoryScheme)
             : base(categoryScheme)
         {
-            this._builtFrom = categoryScheme;
-            this.Categories = new List<ICategorySuperObject>();
+            _builtFrom = categoryScheme;
+            Categories = new List<ICategorySuperObject>();
             if (categoryScheme.Items != null)
             {
                 foreach (var categoryObject in categoryScheme.Items)
                 {
                     var category = new CategorySuperObject(this, categoryObject, null);
-                    this.Categories.Add(category);
+                    Categories.Add(category);
                 }
             }
         }
@@ -69,7 +69,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme
         {
             get
             {
-                return this._builtFrom;
+                return _builtFrom;
             }
         }
 
@@ -92,7 +92,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme
             get
             {
                 ISet<IMaintainableObject> returnSet = base.CompositeObjects;
-                returnSet.Add(this._builtFrom);
+                returnSet.Add(_builtFrom);
                 return returnSet;
             }
         }

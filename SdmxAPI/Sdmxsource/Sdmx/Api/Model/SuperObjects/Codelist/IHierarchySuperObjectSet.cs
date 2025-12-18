@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IHierarchySuperObjectSet.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,12 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist
 {
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
-
     /// <summary>
     ///     The interface for a <see cref="ISet{T}" /> of <see cref="IHierarchySuperObject{T}" /> of type
     ///     <typeparamref name="T" />

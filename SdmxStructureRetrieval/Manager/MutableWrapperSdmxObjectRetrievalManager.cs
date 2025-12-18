@@ -27,26 +27,26 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Query;
+
 namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
-
     /// <summary>
     /// Wraps a <see cref="ISdmxMutableObjectRetrievalManager"/>
     /// </summary>
@@ -76,8 +76,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                 throw new ArgumentNullException("mutableObjectRetrievalManager");
             }
 
-            this._mutableObjectRetrievalManager = mutableObjectRetrievalManager;
-            this._mutableStructureSearchManager = mutableStructureSearchManager;
+            _mutableObjectRetrievalManager = mutableObjectRetrievalManager;
+            _mutableStructureSearchManager = mutableStructureSearchManager;
         }
 
         /// <summary>
@@ -95,7 +95,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public override ISet<IAgencyScheme> GetAgencySchemeObjects(IMaintainableRefObject xref, bool returnStub)
         {
-            return new HashSet<IAgencyScheme>(this._mutableObjectRetrievalManager.GetMutableAgencySchemeObjects(xref, false, returnStub).Select(o => o.ImmutableInstance));
+            return new HashSet<IAgencyScheme>(_mutableObjectRetrievalManager.GetMutableAgencySchemeObjects(xref, false, returnStub).Select(o => o.ImmutableInstance));
         }
 
         /// <summary>
@@ -141,7 +141,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             IMaintainableRefObject xref,
             bool returnStub)
         {
-            var mutableObjects = this._mutableObjectRetrievalManager.GetMutableCategorisationObjects(
+            var mutableObjects = _mutableObjectRetrievalManager.GetMutableCategorisationObjects(
                 xref,
                 false,
                 returnStub);
@@ -171,7 +171,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             bool returnLatest,
             bool returnStub)
         {
-            var mutableObjects = this._mutableObjectRetrievalManager.GetMutableCategorySchemeObjects(
+            var mutableObjects = _mutableObjectRetrievalManager.GetMutableCategorySchemeObjects(
                 xref,
                 returnLatest,
                 returnStub);
@@ -201,7 +201,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             bool returnLatest,
             bool returnStub)
         {
-            var mutableObjects = this._mutableObjectRetrievalManager.GetMutableCodelistObjects(
+            var mutableObjects = _mutableObjectRetrievalManager.GetMutableCodelistObjects(
                 xref,
                 returnLatest,
                 returnStub);
@@ -231,7 +231,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             bool returnLatest,
             bool returnStub)
         {
-            var mutableObjects = this._mutableObjectRetrievalManager.GetMutableConceptSchemeObjects(
+            var mutableObjects = _mutableObjectRetrievalManager.GetMutableConceptSchemeObjects(
                 xref,
                 returnLatest,
                 returnStub);
@@ -261,7 +261,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             bool returnLatest,
             bool returnStub)
         {
-            var mutableObjects = this._mutableObjectRetrievalManager.GetMutableContentConstraintObjects(
+            var mutableObjects = _mutableObjectRetrievalManager.GetMutableContentConstraintObjects(
                 xref,
                 returnLatest,
                 returnStub);
@@ -285,7 +285,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             IMaintainableRefObject xref,
             bool returnStub)
         {
-            return new HashSet<IDataConsumerScheme>(this._mutableObjectRetrievalManager.GetMutableDataConsumerSchemeObjects(xref, false, returnStub).Select(o => o.ImmutableInstance));
+            return new HashSet<IDataConsumerScheme>(_mutableObjectRetrievalManager.GetMutableDataConsumerSchemeObjects(xref, false, returnStub).Select(o => o.ImmutableInstance));
         }
 
         /// <summary>
@@ -311,7 +311,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             bool returnLatest,
             bool returnStub)
         {
-            var mutableObjects = this._mutableObjectRetrievalManager.GetMutableDataflowObjects(
+            var mutableObjects = _mutableObjectRetrievalManager.GetMutableDataflowObjects(
                 xref,
                 returnLatest,
                 returnStub);
@@ -333,7 +333,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             IMaintainableRefObject xref,
             IObjectQueryMetadata metadata)
         {
-            var mutableObjects = this._mutableObjectRetrievalManager.GetMutableDataflowObjects(
+            var mutableObjects = _mutableObjectRetrievalManager.GetMutableDataflowObjects(
                 xref,
                 metadata);
             return new HashSet<IDataflowObject>(mutableObjects.Select(o => o.ImmutableInstance));
@@ -356,7 +356,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             IMaintainableRefObject xref,
             bool returnStub)
         {
-            return new HashSet<IDataProviderScheme>(this._mutableObjectRetrievalManager.GetMutableDataProviderSchemeObjects(xref, false, returnStub).Select(o => o.ImmutableInstance));
+            return new HashSet<IDataProviderScheme>(_mutableObjectRetrievalManager.GetMutableDataProviderSchemeObjects(xref, false, returnStub).Select(o => o.ImmutableInstance));
         }
 
         /// <summary>
@@ -382,7 +382,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             bool returnLatest,
             bool returnStub)
         {
-            var mutableObjects = this._mutableObjectRetrievalManager.GetMutableDataStructureObjects(
+            var mutableObjects = _mutableObjectRetrievalManager.GetMutableDataStructureObjects(
                 xref,
                 returnLatest,
                 returnStub);
@@ -412,7 +412,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             bool returnLatest,
             bool returnStub)
         {
-            var mutableObjects = this._mutableObjectRetrievalManager.GetMutableHierarchicCodeListObjects(
+            var mutableObjects = _mutableObjectRetrievalManager.GetMutableHierarchicCodeListObjects(
                 xref,
                 returnLatest,
                 returnStub);
@@ -442,7 +442,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             bool returnLatest,
             bool returnStub)
         {
-            var mutableObjects = this._mutableObjectRetrievalManager.GetMutableMetadataflowObjects(
+            var mutableObjects = _mutableObjectRetrievalManager.GetMutableMetadataflowObjects(
                 xref,
                 returnLatest,
                 returnStub);
@@ -472,7 +472,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             bool returnLatest,
             bool returnStub)
         {
-            var mutableObjects = this._mutableObjectRetrievalManager.GetMutableMetadataStructureObjects(
+            var mutableObjects = _mutableObjectRetrievalManager.GetMutableMetadataStructureObjects(
                 xref,
                 returnLatest,
                 returnStub);
@@ -502,7 +502,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             bool returnLatest,
             bool returnStub)
         {
-            var mutableObjects = this._mutableObjectRetrievalManager.GetMutableOrganisationUnitSchemeObjects(
+            var mutableObjects = _mutableObjectRetrievalManager.GetMutableOrganisationUnitSchemeObjects(
                 xref,
                 returnLatest,
                 returnStub);
@@ -532,7 +532,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             bool returnLatest,
             bool returnStub)
         {
-            var mutableObjects = this._mutableObjectRetrievalManager.GetMutableProcessObjects(
+            var mutableObjects = _mutableObjectRetrievalManager.GetMutableProcessObjects(
                 xref,
                 returnLatest,
                 returnStub);
@@ -562,7 +562,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             bool returnLatest,
             bool returnStub)
         {
-            var mutableObjects = this._mutableObjectRetrievalManager.GetMutableProvisionAgreementObjects(
+            var mutableObjects = _mutableObjectRetrievalManager.GetMutableProvisionAgreementObjects(
                 xref,
                 returnLatest,
                 returnStub);
@@ -592,7 +592,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             bool returnLatest,
             bool returnStub)
         {
-            var mutableObjects = this._mutableObjectRetrievalManager.GetMutableReportingTaxonomyObjects(
+            var mutableObjects = _mutableObjectRetrievalManager.GetMutableReportingTaxonomyObjects(
                 xref,
                 returnLatest,
                 returnStub);
@@ -622,7 +622,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             bool returnLatest,
             bool returnStub)
         {
-            var mutableObjects = this._mutableObjectRetrievalManager.GetMutableStructureSetObjects(
+            var mutableObjects = _mutableObjectRetrievalManager.GetMutableStructureSetObjects(
                 xref,
                 returnLatest,
                 returnStub);
@@ -638,7 +638,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public override ISdmxObjects GetMaintainables(IRestStructureQuery restquery)
         {
-            var mutableStructureSearchManager = this._mutableStructureSearchManager;
+            var mutableStructureSearchManager = _mutableStructureSearchManager;
             if (mutableStructureSearchManager != null)
             {
                 var mutables = mutableStructureSearchManager.GetMaintainables(restquery);

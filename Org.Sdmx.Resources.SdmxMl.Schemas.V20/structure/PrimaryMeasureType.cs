@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="PrimaryMeasureType.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -22,12 +22,12 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Xml.Linq;
+using System.Xml.Schema;
+using Xml.Schema.Linq;
+
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure
 {
-    using System.Xml.Linq;
-    using System.Xml.Schema;
-    using Xml.Schema.Linq;
-
     /// <summary>
     ///     The primary measure type.
     /// </summary>

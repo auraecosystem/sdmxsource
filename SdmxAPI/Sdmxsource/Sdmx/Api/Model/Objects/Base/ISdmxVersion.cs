@@ -22,10 +22,10 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
 {
-    using System;
-
     /// <summary> 
     /// Represents a version number, with a minimum of 1 part, and a maximum of 3, where each part is period separated, e.g. 1, 1.0, 1.0.0 
     /// 

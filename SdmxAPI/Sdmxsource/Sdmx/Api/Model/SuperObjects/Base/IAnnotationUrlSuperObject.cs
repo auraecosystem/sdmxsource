@@ -22,12 +22,10 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Text;
-
     /// <summary>
     /// Introduced in SDMX v3.0 to support localized annotation urls.
     /// </summary>

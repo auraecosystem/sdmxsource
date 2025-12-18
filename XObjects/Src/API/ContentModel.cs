@@ -1,9 +1,7 @@
 //Copyright (c) Microsoft Corporation.  All rights reserved.
 
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Reflection;
 using System.Xml.Linq;
 using System.Diagnostics;
 using System.Xml.Schema;
@@ -33,7 +31,7 @@ namespace Xml.Schema.Linq {
             }
         }
         
-        private XElement GetNewElement(XName name, object value, XmlSchemaDatatype datatype, XElement parentElement) {
+        private static XElement GetNewElement(XName name, object value, XmlSchemaDatatype datatype, XElement parentElement) {
             XElement newElement = null;
             if (datatype != null) {
                 string stringValue = XTypedServices.GetXmlString(value, datatype, parentElement);
@@ -79,10 +77,10 @@ namespace Xml.Schema.Linq {
 
         internal SchemaAwareContentModelEntity ParentContentModel {
             get {
-                return this.parentContentModel;
+                return parentContentModel;
             }
             set {
-                this.parentContentModel = value;
+                parentContentModel = value;
             }
         }
     }
@@ -92,7 +90,7 @@ namespace Xml.Schema.Linq {
         
         public SubstitutedContentModelEntity(params XName[] names) : base(names[names.Length -1]) {
             //this.name = names[names.Length -1]; //The last one is the name of the head element
-            this.members = names;
+            members = names;
         }
         
         internal XName[] Members {
@@ -188,7 +186,7 @@ namespace Xml.Schema.Linq {
             return instanceElem;
         }
         
-        private XElement GetLastElement(XElement parentElement) {
+        private static XElement GetLastElement(XElement parentElement) {
             XNode lastNode = parentElement.LastNode;
             XElement lastElement = lastNode as XElement;
             return lastElement;

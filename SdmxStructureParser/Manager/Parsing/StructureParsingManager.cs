@@ -21,30 +21,26 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using log4net;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Factory;
+using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.Structureparser.Factory;
+using Org.Sdmxsource.Sdmx.Structureparser.Workspace;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util.Log;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Builder.SdmxObjects;
-
-    using log4net;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Factory;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.Structureparser.Factory;
-    using Org.Sdmxsource.Sdmx.Structureparser.Workspace;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Log;
-
-    using SdmxObjects.Model;
-
     /// <summary>
     ///     The structure parsing manager implementation.
     /// </summary>
@@ -79,7 +75,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         {
             if (sdmxSchema != SdmxSchemaEnumType.Json)
             {
-                this._structureParserFactories = new List<IStructureParserFactory>
+                _structureParserFactories = new List<IStructureParserFactory>
                                                      {
                                                          new SdmxStructureParserFactory(
                                                              MessageEnumType.Null,
@@ -96,7 +92,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                 throw new NotSupportedException("Json format is not supported for this Parsing Manager. Instead use the StructureParsingJson Manager");
             }
 
-            this._externalReferenceManager = new ExternalReferenceManager(null, this);
+            _externalReferenceManager = new ExternalReferenceManager(null, this);
         }
 
         /// <summary>
@@ -117,14 +113,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         {
             if (!ObjectUtil.ValidCollection<IStructureParserFactory>(structureParserFactory))
             {
-                this._structureParserFactories = new List<IStructureParserFactory> { new SdmxStructureParserFactory(),new SdmxJsonStructureParserFactoryV1V2() };
+                _structureParserFactories = new List<IStructureParserFactory> { new SdmxStructureParserFactory(),new SdmxJsonStructureParserFactoryV1V2() };
             }
             else
             {
-                this._structureParserFactories = new List<IStructureParserFactory>(structureParserFactory);
+                _structureParserFactories = new List<IStructureParserFactory>(structureParserFactory);
             }
 
-            this._externalReferenceManager = new ExternalReferenceManager(null, this);
+            _externalReferenceManager = new ExternalReferenceManager(null, this);
         }
 
         /// <summary>
@@ -137,7 +133,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// </param>
         public StructureParsingManager(IExternalReferenceManager externalReferenceManager, params IStructureParserFactory[] structureParserFactory) : this(structureParserFactory)
         {
-            this._externalReferenceManager = externalReferenceManager;
+            _externalReferenceManager = externalReferenceManager;
         }
 
         /// <summary>
@@ -168,7 +164,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
             
             if (settings.ResolveExternalReferences)
             {
-                this._externalReferenceManager.ResolveExternalReferences(
+                _externalReferenceManager.ResolveExternalReferences(
                     sdmxObjects, 
                     settings.SubstituteExternal, 
                     settings.Lenient);
@@ -203,7 +199,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
             var settings = new ResolutionSettings(
                 ResolveExternalSetting.DoNotResolve, 
                 ResolveCrossReferences.DoNotResolve);
-            return this.ParseStructures(dataLocation, settings, null);
+            return ParseStructures(dataLocation, settings, null);
         }
 
         /// <summary>
@@ -234,7 +230,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         {
             LoggingUtil.Debug(_log, "Parse Structure request, for xml at location: " + dataLocation);
 
-            return this.BuildWorkspace(this.GetSdmxObjects(dataLocation), settings, retrievalManager);
+            return BuildWorkspace(GetSdmxObjects(dataLocation), settings, retrievalManager);
         }
 
         /// <summary>
@@ -248,7 +244,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// </returns>
         private ISdmxObjects GetSdmxObjects(IReadableDataLocation sourceData)
         {
-            foreach (var structureParserFactory in this._structureParserFactories)
+            foreach (var structureParserFactory in _structureParserFactories)
             {
                 ISdmxObjects beans = structureParserFactory.GetSdmxObjects(sourceData);
                 if (beans != null)

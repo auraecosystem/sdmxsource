@@ -21,19 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Collections.Generic;
+using System.Runtime.Serialization;
+using System.Text;
+
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using SysException = System.Exception;
+
 namespace Org.Sdmxsource.Sdmx.Util.Exception
 {
-    #region Using directives
-
-    using System;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-    using System.Text;
-
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-
-    #endregion
-
     /// <summary>
     ///     The schema validation exception.
     /// </summary>
@@ -43,7 +42,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
         /// <summary>
         ///     The _validation errors
         /// </summary>
-        private readonly IList<string> _validationErrors = new List<string>();
+        private readonly List<string> _validationErrors = new List<string>();
 
         /// <summary>
         /// Initializes a new instance of the <see cref="SchemaValidationException"/> class.
@@ -76,7 +75,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
         ///     The exception that is the cause of the current exception, or a null reference (Nothing in Visual Basic) if no inner
         ///     exception is specified.
         /// </param>
-        public SchemaValidationException(string errorMessage, Exception innerException)
+        public SchemaValidationException(string errorMessage, SysException innerException)
             : base(errorMessage, innerException)
         {
         }
@@ -87,7 +86,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
         /// <param name="args">
         ///     The args.
         /// </param>
-        public SchemaValidationException(Exception args)
+        public SchemaValidationException(SysException args)
             : base(args)
         {
         }
@@ -103,7 +102,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
         {
             foreach (string currentError in errors)
             {
-                this._validationErrors.Add(currentError);
+                _validationErrors.Add(currentError);
             }
         }
 
@@ -136,7 +135,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
         /// </returns>
         public IList<string> GetValidationErrors()
         {
-            return new List<string>(this._validationErrors);
+            return new List<string>(_validationErrors);
         }
 
         /// <summary>
@@ -161,7 +160,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
             }
 
             base.GetObjectData(info, context);
-            info.AddValue("_validationErrors", this._validationErrors);
+            info.AddValue("_validationErrors", _validationErrors);
         }
 
         /// <summary>

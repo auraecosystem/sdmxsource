@@ -21,14 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+
 namespace SdmxCoreTests.TestUtils
 {
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-
     // Assume similar StructureReferenceBean and SDMX_STRUCTURE_TYPE definitions are present
 
     // Assume some interfaces like IComponentMapMutableBean, IStructureMapMutableBean are defined elsewhere

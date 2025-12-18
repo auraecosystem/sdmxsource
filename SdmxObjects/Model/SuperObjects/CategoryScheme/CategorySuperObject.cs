@@ -21,15 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.CategoryScheme;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme
 {
-    using System.Collections.Generic;
-
-    using Base;
-    using Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-    using Sdmxsource.Sdmx.Api.Model.SuperObjects.CategoryScheme;
-    using Sdmxsource.Util;
-
     /// <summary>
     ///     CategorySuperObject class
     /// </summary>
@@ -47,15 +47,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme
             ICategorySuperObject parent)
             : base(category, catScheme)
         {
-            this.Children = new List<ICategorySuperObject>();
-            this.Parent = parent;
+            Children = new List<ICategorySuperObject>();
+            Parent = parent;
 
             if (ObjectUtil.ValidCollection(category.Items))
             {
                 foreach (var categoryObject in category.Items)
                 {
                     var child = new CategorySuperObject(catScheme, categoryObject, this);
-                    this.Children.Add(child);
+                    Children.Add(child);
                 }
             }
         }
@@ -82,7 +82,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme
         /// <returns>True if it has children</returns>
         public bool HasChildren()
         {
-            return this.Children != null && this.Children.Count > 0;
+            return Children != null && Children.Count > 0;
         }
 
         /// <summary>
@@ -91,7 +91,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme
         /// <returns>true if it has parents</returns>
         public bool HasParent()
         {
-            return this.Parent != null;
+            return Parent != null;
         }
     }
 }

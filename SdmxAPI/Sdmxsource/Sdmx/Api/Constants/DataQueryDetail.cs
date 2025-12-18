@@ -21,18 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+using Org.Sdmxsource.Sdmx.Api.Exception;
+
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    #region Using directives
-
-    using System;
-    using System.Collections.Generic;
-    using System.Text;
-
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-
-    #endregion
-
     /// <summary>
     ///     For a 2.1 REST data query, this enumeration contains a list of the parameters.
     ///     <p />
@@ -126,7 +124,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private DataQueryDetail(DataQueryDetailEnumType enumType, string restParam)
             : base(enumType)
         {
-            this._restParam = restParam;
+            _restParam = restParam;
         }
 
         /// <summary>
@@ -147,7 +145,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._restParam;
+                return _restParam;
             }
         }
 

@@ -21,18 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Process;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Process;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-
     /// <summary>
     ///     The computation mutable core.
     /// </summary>
@@ -42,7 +42,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         /// <summary>
         ///     The description.
         /// </summary>
-        private readonly IList<ITextTypeWrapperMutableObject> _descriptions;
+        private readonly List<ITextTypeWrapperMutableObject> _descriptions;
 
         /// <summary>
         ///     The local id.
@@ -70,7 +70,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         public ComputationMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Computation))
         {
-            this._descriptions = new List<ITextTypeWrapperMutableObject>();
+            _descriptions = new List<ITextTypeWrapperMutableObject>();
         }
 
         /// <summary>
@@ -82,18 +82,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         public ComputationMutableCore(IComputationObject objTarget)
             : base(objTarget)
         {
-            this._descriptions = new List<ITextTypeWrapperMutableObject>();
-            this._localId = objTarget.LocalId;
-            this._softwareLanguage = objTarget.SoftwareLanguage;
-            this._softwarePackage = objTarget.SoftwarePackage;
-            this._softwareVersion = objTarget.SoftwareVersion;
+            _descriptions = new List<ITextTypeWrapperMutableObject>();
+            _localId = objTarget.LocalId;
+            _softwareLanguage = objTarget.SoftwareLanguage;
+            _softwarePackage = objTarget.SoftwarePackage;
+            _softwareVersion = objTarget.SoftwareVersion;
             if (objTarget.Description != null)
             {
-                this._descriptions = new List<ITextTypeWrapperMutableObject>();
+                _descriptions = new List<ITextTypeWrapperMutableObject>();
 
                 foreach (ITextTypeWrapper currentTextType in objTarget.Description)
                 {
-                    this._descriptions.Add(new TextTypeWrapperMutableCore(currentTextType));
+                    _descriptions.Add(new TextTypeWrapperMutableCore(currentTextType));
                 }
             }
         }
@@ -105,7 +105,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         {
             get
             {
-                return this._descriptions;
+                return _descriptions;
             }
         }
 
@@ -116,12 +116,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         {
             get
             {
-                return this._localId;
+                return _localId;
             }
 
             set
             {
-                this._localId = value;
+                _localId = value;
             }
         }
 
@@ -132,12 +132,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         {
             get
             {
-                return this._softwareLanguage;
+                return _softwareLanguage;
             }
 
             set
             {
-                this._softwareLanguage = value;
+                _softwareLanguage = value;
             }
         }
 
@@ -148,12 +148,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         {
             get
             {
-                return this._softwarePackage;
+                return _softwarePackage;
             }
 
             set
             {
-                this._softwarePackage = value;
+                _softwarePackage = value;
             }
         }
 
@@ -164,12 +164,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         {
             get
             {
-                return this._softwareVersion;
+                return _softwareVersion;
             }
 
             set
             {
-                this._softwareVersion = value;
+                _softwareVersion = value;
             }
         }
     }

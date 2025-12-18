@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
 {
-    #region Using directives
-
-    using System;
-
-    #endregion
-
     /// <summary>
     ///     The artefact Uri contains the url to resolve the artefact, and a boolean defining if it is a service Uri or a
     ///     structure Uri
@@ -56,8 +54,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// </param>
         public ArtefactUrl(Uri url, bool serviceUrl)
         {
-            this._url = url;
-            this._serviceUrl = serviceUrl;
+            _url = url;
+            _serviceUrl = serviceUrl;
         }
 
         /// <summary>
@@ -67,7 +65,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         {
             get
             {
-                return this._serviceUrl;
+                return _serviceUrl;
             }
         }
 
@@ -78,7 +76,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         {
             get
             {
-                return this._url;
+                return _url;
             }
         }
     }

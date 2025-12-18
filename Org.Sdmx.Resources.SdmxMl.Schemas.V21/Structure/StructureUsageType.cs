@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="StructureUsageType.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Xml.Linq;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
+
+using Xml.Schema.Linq;
+
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
 {
-    using System.Xml.Linq;
-
-    using Common;
-
-    using Message;
-
-    using Xml.Schema.Linq;
-
     /// <summary>
     ///     The structure usage type.
     /// </summary>
@@ -52,7 +52,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// </returns>
         public T GetStructure<T>() where T : StructureReferenceBaseType
         {
-            XElement x = this.GetElement(XName.Get("Structure", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"));
+            XElement x = GetElement(XName.Get("Structure", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"));
             return XTypedServices.ToXTypedElement<T>(x, LinqToXsdTypeManager.Instance);
         }
 
@@ -72,7 +72,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// </param>
         public void SetStructure<T>(T value) where T : StructureReferenceBaseType
         {
-            this.SetElement(
+            SetElement(
                 XName.Get("Structure", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"), 
                 value);
         }

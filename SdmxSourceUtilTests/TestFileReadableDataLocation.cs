@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using NUnit.Framework;
+
+using Org.Sdmxsource.Util.Io;
+
 namespace SdmxSourceUtilTests
 {
-    using System.Diagnostics;
-
-    using NUnit.Framework;
-
-    using Org.Sdmxsource.Util.Io;
-
     /// <summary> Test unit class for <see cref="FileReadableDataLocation"/> </summary>
     [TestFixture]
     public class TestFileReadableDataLocation

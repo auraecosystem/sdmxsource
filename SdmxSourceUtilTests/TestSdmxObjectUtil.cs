@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using NUnit.Framework;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Util.Objects;
+
 namespace SdmxSourceUtilTests
 {
-    using NUnit.Framework;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Util.Objects;
-
     /// <summary>
     /// Test unit for <see cref="SdmxObjectUtil"/>
     /// </summary>

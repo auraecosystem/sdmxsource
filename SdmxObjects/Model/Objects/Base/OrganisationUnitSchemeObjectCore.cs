@@ -21,22 +21,22 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using log4net;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Diff;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
-    using System;
-    using System.Collections.Generic;
-
-    using log4net;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Util;
-
     /// <summary>
     ///     The organisation unit scheme object core.
     /// </summary>
@@ -64,7 +64,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 foreach (IOrganisationUnitMutableObject oumb in itemMutableObject.Items)
                 {
-                    this.AddInternalItem(new OrganisationUnitCore(oumb, this));
+                    AddInternalItem(new OrganisationUnitCore(oumb, this));
                 }
             }
 
@@ -75,7 +75,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -101,18 +101,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 foreach (OrganisationUnit currentType in type.Organisation)
                 {
-                    this.AddInternalItem(new OrganisationUnitCore(currentType.Content, this));
+                    AddInternalItem(new OrganisationUnitCore(currentType.Content, this));
                 }
             }
 
             if (Log.IsDebugEnabled)
             {
-                Log.DebugFormat("IOrganisationUnitSchemeObject Built {0}", this.Urn);
+                Log.DebugFormat("IOrganisationUnitSchemeObject Built {0}", Urn);
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -136,7 +136,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             Log.Debug("Stub IOrganisationUnitSchemeObject Built");
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -189,9 +189,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
-                return this.DeepEqualsInternal((IOrganisationUnitSchemeObject)sdmxObject, includeFinalProperties, "OrganisationMap",diff);
+                return DeepEqualsInternal((IOrganisationUnitSchemeObject)sdmxObject, includeFinalProperties, "OrganisationMap",diff);
             }
 
             return false;
@@ -226,7 +226,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <exception cref="SdmxSemmanticException">The Cannot resolve parent exception</exception>
         private IOrganisationUnit GetUnit(string id)
         {
-            foreach (IOrganisationUnit organisationUnitBean in this.Items)
+            foreach (IOrganisationUnit organisationUnitBean in Items)
             {
                 if (organisationUnitBean.Id.Equals(id))
                 {
@@ -244,7 +244,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parentBean">The parent bean.</param>
         /// <param name="parentChildMap">The parent child map.</param>
         /// <exception cref="SdmxSemmanticException">The parent recursive loop exception</exception>
-        private void RecurseParentMap(
+        private static void RecurseParentMap(
             ISet<IOrganisationUnit> children, 
             IOrganisationUnit parentBean, 
             IDictionary<IOrganisationUnit, ISet<IOrganisationUnit>> parentChildMap)
@@ -262,7 +262,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     ISet<IOrganisationUnit> currentChildren;
                     if (parentChildMap.TryGetValue(currentChild, out currentChildren))
                     {
-                        this.RecurseParentMap(currentChildren, parentBean, parentChildMap);
+                        RecurseParentMap(currentChildren, parentBean, parentChildMap);
                     }
                 }
             }
@@ -274,15 +274,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         private void Validate()
         {
             // CHECK FOR DUPLICATION OF URN & ILLEGAL PARENTING
-            IDictionary<IOrganisationUnit, ISet<IOrganisationUnit>> parentChildMap =
+            var parentChildMap =
                 new Dictionary<IOrganisationUnit, ISet<IOrganisationUnit>>();
 
             /* foreach */
-            foreach (IOrganisationUnit currentUnit in this.Items)
+            foreach (IOrganisationUnit currentUnit in Items)
             {
                 if (ObjectUtil.ValidString(currentUnit.ParentUnit))
                 {
-                    IOrganisationUnit parentUnit = this.GetUnit(currentUnit.ParentUnit);
+                    IOrganisationUnit parentUnit = GetUnit(currentUnit.ParentUnit);
 
                     ISet<IOrganisationUnit> children;
                     if (!parentChildMap.TryGetValue(parentUnit, out children))
@@ -297,7 +297,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     ISet<IOrganisationUnit> currentChildren;
                     if (parentChildMap.TryGetValue(currentUnit, out currentChildren))
                     {
-                        this.RecurseParentMap(currentChildren, parentUnit, parentChildMap);
+                        RecurseParentMap(currentChildren, parentUnit, parentChildMap);
                     }
                 }
             }

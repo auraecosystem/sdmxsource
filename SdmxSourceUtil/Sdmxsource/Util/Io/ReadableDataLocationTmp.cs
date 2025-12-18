@@ -21,11 +21,11 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.IO;
+
 namespace Org.Sdmxsource.Util.Io
 {
-    using System;
-    using System.IO;
-
     /// <summary>
     ///     Built from an InputStream - copies the data to a local temporary file, and allocates the information out as new
     ///     input streams on demand
@@ -58,7 +58,7 @@ namespace Org.Sdmxsource.Util.Io
         /// </exception>
         public ReadableDataLocationTmp(string uriStr)
         {
-            this._deleteOnClose = false;
+            _deleteOnClose = false;
             if (uriStr == null)
             {
                 throw new ArgumentNullException("uriStr");
@@ -69,22 +69,22 @@ namespace Org.Sdmxsource.Util.Io
             {
                 if (!uri.Scheme.Equals("file"))
                 {
-                    this._file = URIUtil.TempUriUtil.GetFileFromUri(uri);
-                    this._deleteOnClose = true;
+                    _file = URIUtil.TempUriUtil.GetFileFromUri(uri);
+                    _deleteOnClose = true;
                 }
             }
 
-            if (this._file == null)
+            if (_file == null)
             {
-                this._file = new FileInfo(uri.LocalPath);
+                _file = new FileInfo(uri.LocalPath);
             }
 
-            if (!this._file.Exists)
+            if (!_file.Exists)
             {
-                throw new ArgumentException(this.InstanceFile.FullName, "uriStr");
+                throw new ArgumentException(InstanceFile.FullName, "uriStr");
             }
 
-            this.Name = this._file.Name;
+            Name = _file.Name;
         }
 
         /// <summary>
@@ -98,14 +98,14 @@ namespace Org.Sdmxsource.Util.Io
         /// </exception>
         public ReadableDataLocationTmp(FileInfo inputFile)
         {
-            this._deleteOnClose = false;
+            _deleteOnClose = false;
             if (inputFile == null)
             {
                 throw new ArgumentNullException("inputFile");
             }
 
-            this._file = inputFile;
-            this.Name = this._file.Name;
+            _file = inputFile;
+            Name = _file.Name;
         }
 
         /// <summary>
@@ -119,15 +119,15 @@ namespace Org.Sdmxsource.Util.Io
         /// </exception>
         public ReadableDataLocationTmp(Uri url)
         {
-            this._deleteOnClose = false;
+            _deleteOnClose = false;
             if (url == null)
             {
                 throw new ArgumentNullException("url");
             }
 
-            this._file = URIUtil.TempUriUtil.GetFileFromUri(url);
-            this.Name = this._file.Name;
-            this._deleteOnClose = true;
+            _file = URIUtil.TempUriUtil.GetFileFromUri(url);
+            Name = _file.Name;
+            _deleteOnClose = true;
         }
 
         /// <summary>
@@ -138,10 +138,10 @@ namespace Org.Sdmxsource.Util.Io
         /// </param>
         public ReadableDataLocationTmp(Stream inputStream)
         {
-            this._deleteOnClose = false;
-            this._file = URIUtil.TempUriUtil.GetFileFromStream(inputStream);
-            this.Name = this._file.Name;
-            this._deleteOnClose = true;
+            _deleteOnClose = false;
+            _file = URIUtil.TempUriUtil.GetFileFromStream(inputStream);
+            Name = _file.Name;
+            _deleteOnClose = true;
         }
 
         /// <summary>
@@ -151,13 +151,13 @@ namespace Org.Sdmxsource.Util.Io
         {
             get
             {
-                if (this._disposed)
+                if (_disposed)
                 {
-                    throw new ObjectDisposedException(this.ToString());
+                    throw new ObjectDisposedException(ToString());
                 }
 
-                FileStream fileStream = this._file.OpenRead();
-                this.AddDisposable(fileStream);
+                FileStream fileStream = _file.OpenRead();
+                AddDisposable(fileStream);
                 return fileStream;
             }
         }
@@ -169,12 +169,12 @@ namespace Org.Sdmxsource.Util.Io
         {
             get
             {
-                return this._deleteOnClose;
+                return _deleteOnClose;
             }
 
             set
             {
-                this._deleteOnClose = value;
+                _deleteOnClose = value;
             }
         }
 
@@ -185,7 +185,7 @@ namespace Org.Sdmxsource.Util.Io
         {
             get
             {
-                return this._file;
+                return _file;
             }
         }
 
@@ -196,7 +196,7 @@ namespace Org.Sdmxsource.Util.Io
         {
             get
             {
-                return URIUtil.GetUriFromFile(this._file);
+                return URIUtil.GetUriFromFile(_file);
             }
         }
 
@@ -209,7 +209,7 @@ namespace Org.Sdmxsource.Util.Io
         /// <filterpriority>2</filterpriority>
         public override string ToString()
         {
-            return this.Uri.ToString();
+            return Uri.ToString();
         }
 
         /// <summary>
@@ -222,15 +222,15 @@ namespace Org.Sdmxsource.Util.Io
         protected override void Dispose(bool dispose)
         {
             base.Dispose(dispose);
-            if (!this._disposed)
+            if (!_disposed)
             {
-                if (this.DeleteOnClose)
+                if (DeleteOnClose)
                 {
-                    this.InstanceFile.Refresh();
-                    this.InstanceFile.Delete();
+                    InstanceFile.Refresh();
+                    InstanceFile.Delete();
                 }
 
-                this._disposed = true;
+                _disposed = true;
             }
         }
     }

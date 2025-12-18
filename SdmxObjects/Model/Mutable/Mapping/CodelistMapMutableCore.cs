@@ -21,14 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
-
     /// <summary>
     ///     The codelist map mutable core.
     /// </summary>
@@ -62,8 +62,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         public CodelistMapMutableCore(ICodelistMapObject objTarget)
             : base(objTarget)
         {
-            this.SrcAlias = objTarget.SrcAlias;
-            this.TargetAlias = objTarget.TargetAlias;
+            SrcAlias = objTarget.SrcAlias;
+            TargetAlias = objTarget.TargetAlias;
         }
 
         /// <summary>
@@ -73,12 +73,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this._srcAlias;
+                return _srcAlias;
             }
 
             set
             {
-                this._srcAlias = value;
+                _srcAlias = value;
             }
         }
 
@@ -89,12 +89,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this._targetAlias;
+                return _targetAlias;
             }
 
             set
             {
-                this._targetAlias = value;
+                _targetAlias = value;
             }
         }
     }

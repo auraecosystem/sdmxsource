@@ -22,12 +22,10 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Query
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Text;
-
     /// <summary>
     /// Extends the <see cref="IAvailableConstraintQuery"/> adding a collection of
     /// <see cref="ComponentFilter"/>.

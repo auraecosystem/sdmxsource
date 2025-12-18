@@ -22,16 +22,11 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.ObjectModel;
+using System.Xml;
+
 namespace Sdmx.TestUtils.XmlRoundtripTests
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Collections.ObjectModel;
-    using System.IO;
-    using System.Linq;
-    using System.Text;
-    using System.Xml;
-
     /// <summary>
     /// Parses the xml schemas provided and creates a collection of optional attributes that are then publicly available. 
     /// </summary>
@@ -40,7 +35,7 @@ namespace Sdmx.TestUtils.XmlRoundtripTests
         /// <summary>
         /// The optional attributes retrieved from the provided xsd schema(s) (if any).
         /// </summary>
-        private readonly IList<OptionalXmlAttribute> _optionalAttributes
+        private readonly List<OptionalXmlAttribute> _optionalAttributes
             = new List<OptionalXmlAttribute>();
 
         public XmlOptionalAttributesParser(IDictionary<string, Stream> schemas)

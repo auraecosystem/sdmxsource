@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="SdmxErrorFormat.cs" company="EUROSTAT">
 //   Date Created : 2013-06-06
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,10 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Model;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Model
 {
-    using Org.Sdmxsource.Sdmx.Api.Model;
-
     /// <summary>
     /// Defines an SDMX Error format, no methods required
     /// </summary>

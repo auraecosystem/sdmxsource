@@ -21,17 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Util.Attributes;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Util.Attributes;
-
     /// <summary>
     ///     The nameable mutable core.
     /// </summary>
@@ -41,12 +40,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <summary>
         ///     The _description.
         /// </summary>
-        private readonly IList<ITextTypeWrapperMutableObject> _descriptions = new List<ITextTypeWrapperMutableObject>();
+        private readonly List<ITextTypeWrapperMutableObject> _descriptions = new List<ITextTypeWrapperMutableObject>();
 
         /// <summary>
         ///     The _name.
         /// </summary>
-        private readonly IList<ITextTypeWrapperMutableObject> _names = new List<ITextTypeWrapperMutableObject>();
+        private readonly List<ITextTypeWrapperMutableObject> _names = new List<ITextTypeWrapperMutableObject>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="NameableMutableCore" /> class.
@@ -72,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             {
                 foreach (ITextTypeWrapper currentTextType in objTarget.Names)
                 {
-                    this._names.Add(new TextTypeWrapperMutableCore(currentTextType));
+                    _names.Add(new TextTypeWrapperMutableCore(currentTextType));
                 }
             }
 
@@ -80,7 +79,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             {
                 foreach (ITextTypeWrapper currentTextType0 in objTarget.Descriptions)
                 {
-                    this._descriptions.Add(new TextTypeWrapperMutableCore(currentTextType0));
+                    _descriptions.Add(new TextTypeWrapperMutableCore(currentTextType0));
                 }
             }
         }
@@ -92,7 +91,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._descriptions;
+                return _descriptions;
             }
         }
 
@@ -103,7 +102,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._names;
+                return _names;
             }
         }
 
@@ -118,7 +117,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// </param>
         public virtual void AddDescription(string locale, string name)
         {
-            foreach (ITextTypeWrapperMutableObject textType in this._descriptions)
+            foreach (ITextTypeWrapperMutableObject textType in _descriptions)
             {
                 if (textType.Locale.Equals(locale))
                 {
@@ -127,10 +126,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                 }
             }
 
-            ITextTypeWrapperMutableObject tt = new TextTypeWrapperMutableCore();
+            var tt = new TextTypeWrapperMutableCore();
             tt.Locale = locale;
             tt.Value = name;
-            this._descriptions.Add(tt);
+            _descriptions.Add(tt);
         }
 
         /// <summary>
@@ -144,7 +143,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// </param>
         public virtual void AddName(string locale, string name)
         {
-            foreach (ITextTypeWrapperMutableObject textType in this._names)
+            foreach (ITextTypeWrapperMutableObject textType in _names)
             {
                 if (textType.Locale.Equals(locale))
                 {
@@ -153,10 +152,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                 }
             }
 
-            ITextTypeWrapperMutableObject tt = new TextTypeWrapperMutableCore();
+            var tt = new TextTypeWrapperMutableCore();
             tt.Locale = locale;
             tt.Value = name;
-            this._names.Add(tt);
+            _names.Add(tt);
         }
 
         /// <summary>
@@ -171,14 +170,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         public virtual string GetName(bool defaultIfNull)
         {
             // HACK This does not work properly
-            foreach (ITextTypeWrapperMutableObject mutable in this._names)
+            foreach (ITextTypeWrapperMutableObject mutable in _names)
             {
                 return mutable.Value;
             }
 
             return null;
         }
-        private Func<ITextTypeWrapperMutableObject, bool> GetLocaleFromStream(string locale)
+        private static Func<ITextTypeWrapperMutableObject, bool> GetLocaleFromStream(string locale)
         {
             string localeStr = locale != null ? locale.Trim() : null;
             return streamValue => !streamValue.Locale.Equals(localeStr);
@@ -200,7 +199,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                 throw new ArgumentNullException("reader");
             }
 
-            if (this.ProcessReaderAnnotable(reader))
+            if (ProcessReaderAnnotable(reader))
             {
                 return true;
             }
@@ -208,14 +207,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             if (reader.CurrentElement.Equals("Name"))
             {
                 string lang = reader.GetAttributeValue("lang", false);
-                this.AddName(lang, reader.CurrentElementValue);
+                AddName(lang, reader.CurrentElementValue);
                 return true;
             }
 
             if (reader.CurrentElement.Equals("Description"))
             {
                 string lang0 = reader.GetAttributeValue("lang", false);
-                this.AddDescription(lang0, reader.CurrentElementValue);
+                AddDescription(lang0, reader.CurrentElementValue);
                 return true;
             }
 

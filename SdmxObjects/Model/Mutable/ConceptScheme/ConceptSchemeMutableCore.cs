@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ConceptScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme;
-
     /// <summary>
     ///     The concept scheme mutable core.
     /// </summary>
@@ -60,7 +60,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme
             {
                 foreach (IConceptObject icurrent in conceptSchemeObject.Items)
                 {
-                    this.AddItem(new ConceptMutableCore(icurrent));
+                    AddItem(new ConceptMutableCore(icurrent));
                 }
             }
         }
@@ -86,10 +86,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme
         /// </returns>
         public override IConceptMutableObject CreateItem(string id, string name)
         {
-            IConceptMutableObject concept = new ConceptMutableCore();
+            var concept = new ConceptMutableCore();
             concept.Id = id;
             concept.AddName("en", name);
-            this.AddItem(concept);
+            AddItem(concept);
             return concept;
         }
     }

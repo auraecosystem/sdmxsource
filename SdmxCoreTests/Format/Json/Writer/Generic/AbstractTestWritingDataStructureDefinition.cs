@@ -22,19 +22,19 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Util.Extensions;
+using Io.Sdmx.Core.Sdmx.Api.Engine.Structure;
+using SdmxCoreTests.TestInstances;
+using SdmxCoreTests.TestUtils;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using NUnit.Framework;
+
 namespace SdmxCoreTests.Format.Json.Engine.Structure.Writer.Generic
 {
-    using Org.Sdmxsource.Util.Extensions;
-    using Io.Sdmx.Core.Sdmx.Api.Engine.Structure;
-    using SdmxCoreTests.TestInstances;
-    using SdmxCoreTests.TestUtils;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using NUnit.Framework;
-
     /// <summary> 
     ///  //NOTE SDMXSOURCE_SDMXCORE CHANGE : The tests add all measures as default measure relationships in dsd's attributes. 
     ///  We do this because SdmxSource AttributeObjectImpl.validateAttributeAttributes does not add them like sdmx-core does. 

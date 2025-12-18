@@ -2,8 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using NUnit.Framework;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Engine;
@@ -26,7 +24,6 @@ using Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects;
 using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
 using Org.Sdmxsource.Translator;
 using System.Globalization;
-using Estat.Sri.SdmxParseBase.Engine;
 
 namespace GuideTests.Workshop2024
 {
@@ -80,7 +77,7 @@ namespace GuideTests.Workshop2024
 
 
 
-        private IDataWriterEngine GetCsvWriter(ISdmxObjects structureObjects, Stream writer)
+        private static IDataWriterEngine GetCsvWriter(ISdmxObjects structureObjects, Stream writer)
         {
             var reportedComponents = new List<string>()
             {

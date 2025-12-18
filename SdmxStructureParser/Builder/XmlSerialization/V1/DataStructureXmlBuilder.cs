@@ -21,21 +21,20 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using log4net;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure;
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
 {
-    using System;
-    using System.Collections.Generic;
-
-    using log4net;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Extensions;
-
     /// <summary>
     ///     The data structure xml bean builder.
     /// </summary>
@@ -107,12 +106,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
 
             if (ObjectUtil.ValidCollection(buildFrom.Names))
             {
-                builtObj.Name = this.GetTextType(buildFrom.Names);
+                builtObj.Name = GetTextType(buildFrom.Names);
             }
 
-            if (this.HasAnnotations(buildFrom))
+            if (HasAnnotations(buildFrom))
             {
-                builtObj.Annotations = this.GetAnnotationsType(buildFrom);
+                builtObj.Annotations = GetAnnotationsType(buildFrom);
             }
 
             var componentsType = new ComponentsType();
@@ -121,18 +120,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
             IList<IDimension> currentDims = buildFrom.GetDimensions(
                 SdmxStructureEnumType.Dimension, 
                 SdmxStructureEnumType.MeasureDimension);
-            this.HandleDimensions(buildFrom, currentDims, componentsType);
+            HandleDimensions(buildFrom, currentDims, componentsType);
 
             IList<IGroup> currentGroups = buildFrom.Groups;
-            this.HandleGroups(currentGroups, componentsType);
+            HandleGroups(currentGroups, componentsType);
 
             if (buildFrom.PrimaryMeasure != null)
             {
-                componentsType.PrimaryMeasure = this._primaryMeasureXmlBuilder.Build(buildFrom.PrimaryMeasure);
+                componentsType.PrimaryMeasure = _primaryMeasureXmlBuilder.Build(buildFrom.PrimaryMeasure);
             }
 
             IList<IAttributeObject> currentAttrs = buildFrom.Attributes;
-            this.HandleAttributes(buildFrom, currentAttrs, componentsType);
+            HandleAttributes(buildFrom, currentAttrs, componentsType);
 
             return builtObj;
         }
@@ -169,7 +168,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
             {
                 foreach (IGroup currentGroup in currentGroups)
                 {
-                    componentsType.Group.Add(this._groupXmlsBuilder.Build(currentGroup));
+                    componentsType.Group.Add(_groupXmlsBuilder.Build(currentGroup));
                 }
             }
         }
@@ -188,13 +187,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
                 foreach (IDimension currentDim in
                     currentDims)
                 {
-                    componentsType.Dimension.Add(this._dimensionXmlBuilder.Build(currentDim));
+                    componentsType.Dimension.Add(_dimensionXmlBuilder.Build(currentDim));
                 }
             }
 
             if (buildFrom.TimeDimension != null)
             {
-                componentsType.TimeDimension = this._timeDimensionXmlBuilder.Build(buildFrom.TimeDimension);
+                componentsType.TimeDimension = _timeDimensionXmlBuilder.Build(buildFrom.TimeDimension);
             }
         }
 
@@ -211,7 +210,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
                 /* foreach */
                 foreach (IAttributeObject currentAttr in currentAttrs)
                 {
-                    AttributeType attribute = this._attributeXmlBuilder.Build(currentAttr);
+                    AttributeType attribute = _attributeXmlBuilder.Build(currentAttr);
                     if (currentAttr.AttachmentLevel == AttributeAttachmentLevel.DimensionGroup)
                     {
                         // If the group of dimensions is also a group, do not create the attribute;

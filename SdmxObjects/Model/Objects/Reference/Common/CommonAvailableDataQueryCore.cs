@@ -21,19 +21,19 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Query;
+
 namespace Org.Sdmxsource.Sdmx.Sdmxobjects.Model.Objects.Reference.Common
 {
-    using System;
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
-
     public class CommonAvailableDataQueryCore :  IRestAvailabilityQuery
     {
 
@@ -110,19 +110,19 @@ namespace Org.Sdmxsource.Sdmx.Sdmxobjects.Model.Objects.Reference.Common
         private CommonAvailableDataQueryCore(CommonAvailableDataQueryBuilder builder)
         {
 
-            this.context = builder.context;
-            this.dataStructure = builder.dataStructure;
-            this.dataflow = builder.dataflow;
-            this.startPeriod = builder.startPeriod;
-            this.endPeriod = builder.endPeriod;
-            this.updatedAfter = builder.updatedAfter;
-            this.specificStructure = builder.specificStructure;
-            this.mode = builder.mode;
-            this.provisionAgreement = builder.provisionAgreement;
-            this.componentIds = builder.componentIds;
-            this.selectionsFromKey = builder.selectionsFromKey;
-            this.componentFilters = builder.componentFilters;
-            this.timeFilters = builder.timeFilters;
+            context = builder.context;
+            dataStructure = builder.dataStructure;
+            dataflow = builder.dataflow;
+            startPeriod = builder.startPeriod;
+            endPeriod = builder.endPeriod;
+            updatedAfter = builder.updatedAfter;
+            specificStructure = builder.specificStructure;
+            mode = builder.mode;
+            provisionAgreement = builder.provisionAgreement;
+            componentIds = builder.componentIds;
+            selectionsFromKey = builder.selectionsFromKey;
+            componentFilters = builder.componentFilters;
+            timeFilters = builder.timeFilters;
         }
 
         /// <summary> 
@@ -193,7 +193,7 @@ namespace Org.Sdmxsource.Sdmx.Sdmxobjects.Model.Objects.Reference.Common
 
             public CommonAvailableDataQueryBuilder References(SdmxStructureType referencesStructure)
             {
-                this.specificStructure = referencesStructure;
+                specificStructure = referencesStructure;
                 return this;
             }
 

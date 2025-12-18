@@ -21,18 +21,17 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Runtime.Serialization;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using SysException = System.Exception;
+
 namespace Org.Sdmxsource.Sdmx.Util.Exception
 {
-    #region Using directives
-
-    using System;
-    using System.Runtime.Serialization;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-
-    #endregion
-
     /// <summary>
     ///     The parse innerException.
     /// </summary>
@@ -70,16 +69,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
         /// <param name="artifact">The artifact.</param>
         /// <param name="args">The arguments.</param>
         public ParseException(
-            Exception innerException, 
+            SysException innerException, 
             DatasetActionEnumType action, 
             bool isQuery, 
             ArtifactType artifact, 
             params object[] args)
             : base(innerException, null, null, args)
         {
-            this._action = action;
-            this._isQuery = isQuery;
-            this._artifact = artifact;
+            _action = action;
+            _isQuery = isQuery;
+            _artifact = artifact;
         }
 
         /// <summary>
@@ -94,7 +93,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
         ///     The exception that is the cause of the current exception, or a null reference (Nothing in Visual Basic) if no inner
         ///     exception is specified.
         /// </param>
-        public ParseException(string errorMessage, Exception innerException)
+        public ParseException(string errorMessage, SysException innerException)
             : base(errorMessage, innerException)
         {
         }
@@ -140,7 +139,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
         {
             get
             {
-                return this._action;
+                return _action;
             }
         }
 
@@ -151,7 +150,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
         {
             get
             {
-                return this._artifact;
+                return _artifact;
             }
         }
 
@@ -173,7 +172,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
         {
             get
             {
-                return this._isQuery;
+                return _isQuery;
             }
         }
 
@@ -199,9 +198,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
             }
 
             base.GetObjectData(info, context);
-            info.AddValue("_isQuery", this._isQuery);
-            info.AddValue("_action", this._action);
-            info.AddValue("_artifact", this._artifact);
+            info.AddValue("_isQuery", _isQuery);
+            info.AddValue("_action", _action);
+            info.AddValue("_artifact", _artifact);
         }
     }
 }

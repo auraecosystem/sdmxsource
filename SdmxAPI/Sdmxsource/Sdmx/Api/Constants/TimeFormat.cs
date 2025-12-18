@@ -21,17 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    #region Using directives
-
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Text;
-
-    #endregion
-
     /// <summary>
     ///     Defines different time formats supported by SDMX-ML
     /// </summary>
@@ -249,9 +247,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private TimeFormat(TimeFormatEnumType enumType, string frequencyCode, string readableCode, string isoDuration)
             : base(enumType)
         {
-            this._frequencyCode = frequencyCode;
-            this._readableCode = readableCode;
-            this._isoDuration = isoDuration;
+            _frequencyCode = frequencyCode;
+            _readableCode = readableCode;
+            _isoDuration = isoDuration;
         }
 
         /// <summary>
@@ -432,7 +430,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._frequencyCode;
+                return _frequencyCode;
             }
         }
 
@@ -443,7 +441,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._readableCode;
+                return _readableCode;
             }
         }
 
@@ -454,7 +452,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._isoDuration;
+                return _isoDuration;
             }
         }
 
@@ -514,7 +512,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// </returns>
         public static TimeFormat GetTimeFormatFromCodeId(string codeId)
         {
-            return GetTimeFormatsFromCodeId(codeId).First();
+            return GetTimeFormatsFromCodeId(codeId)[0];
         }
     }
 }

@@ -22,10 +22,10 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common;
+
 namespace Org.Sdmxsource.Sdmx.Api.Builder.Common
 {
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common;
-
     /// <summary>
     /// Builder for the <see cref="ICommonStructureQuery"/>
     /// </summary>

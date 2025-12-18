@@ -22,13 +22,13 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Io.Sdmx.Core.Sdmx.Api.Engine.Structure;
+using NUnit.Framework;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using SdmxCoreTests.TestInstances;
+
 namespace SdmxCoreTests.Format.Ml.Writer.Generic
 {
-    using Io.Sdmx.Core.Sdmx.Api.Engine.Structure;
-    using NUnit.Framework;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using SdmxCoreTests.TestInstances;
-
     public abstract class AbstractTestWritingCodelist : AbstractStaxWriterTest
     {
         public AbstractTestWritingCodelist(SdmxSchema version, IStructureWriterEngine writer) 

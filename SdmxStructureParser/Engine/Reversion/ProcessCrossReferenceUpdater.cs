@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ProcessCrossReferenceUpdater.cs" company="EUROSTAT">
 //   Date Created : 2013-03-20
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,15 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Process;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Process;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-
     /// <summary>
     ///     TODO: Update summary.
     /// </summary>
@@ -63,7 +63,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
 
             IProcessMutableObject processMutableBean = maintainable.MutableInstance;
             processMutableBean.Version = newVersionNumber;
-            this.UpdateProcessSteps(processMutableBean.ProcessSteps, updateReferences);
+            UpdateProcessSteps(processMutableBean.ProcessSteps, updateReferences);
             return processMutableBean.ImmutableInstance;
         }
 
@@ -76,7 +76,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
         /// <param name="updateReferences">
         ///     The update references.
         /// </param>
-        private void UpdateInputOutput(
+        private static void UpdateInputOutput(
             IList<IInputOutputMutableObject> inputOutput, 
             IDictionary<IStructureReference, IStructureReference> updateReferences)
         {
@@ -102,7 +102,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
         /// <param name="updateReferences">
         ///     The update references.
         /// </param>
-        private void UpdateProcessSteps(
+        private static void UpdateProcessSteps(
             IList<IProcessStepMutableObject> processSteps, 
             IDictionary<IStructureReference, IStructureReference> updateReferences)
         {
@@ -110,9 +110,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
             {
                 foreach (IProcessStepMutableObject currentProcessStep in processSteps)
                 {
-                    this.UpdateProcessSteps(currentProcessStep.ProcessSteps, updateReferences);
-                    this.UpdateInputOutput(currentProcessStep.Input, updateReferences);
-                    this.UpdateInputOutput(currentProcessStep.Output, updateReferences);
+                    UpdateProcessSteps(currentProcessStep.ProcessSteps, updateReferences);
+                    UpdateInputOutput(currentProcessStep.Input, updateReferences);
+                    UpdateInputOutput(currentProcessStep.Output, updateReferences);
                 }
             }
         }

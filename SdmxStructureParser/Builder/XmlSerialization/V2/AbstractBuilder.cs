@@ -21,24 +21,24 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Util;
+
+using DataflowRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry.DataflowRefType;
+using DataProviderRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry.DataProviderRefType;
+using MetadataflowRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry.MetadataflowRefType;
+using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Globalization;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Util;
-
-    using DataflowRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry.DataflowRefType;
-    using DataProviderRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry.DataProviderRefType;
-    using MetadataflowRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry.MetadataflowRefType;
-    using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType;
-
     /// <summary>
     ///     The abstract builder.
     /// </summary>
@@ -87,7 +87,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 IList<ITextTypeWrapper> text = currentAnnotationBean.Text;
                 if (ObjectUtil.ValidCollection(text))
                 {
-                    annotation.AnnotationText = this.GetTextType(text);
+                    annotation.AnnotationText = GetTextType(text);
                 }
 
                 string value = currentAnnotationBean.Title;
@@ -130,7 +130,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             var textTypes = new TextType[textTypeWrappers.Count];
             for (int i = 0; i < textTypeWrappers.Count; i++)
             {
-                TextType tt = this.GetTextType(textTypeWrappers[i]);
+                TextType tt = GetTextType(textTypeWrappers[i]);
                 textTypes[i] = tt;
             }
 
@@ -461,17 +461,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 
             if (ObjectUtil.ValidCollection(buildFrom.Names))
             {
-                builtObj.Name = this.GetTextType(buildFrom.Names);
+                builtObj.Name = GetTextType(buildFrom.Names);
             }
 
             if (ObjectUtil.ValidCollection(buildFrom.Descriptions))
             {
-                builtObj.Description = this.GetTextType(buildFrom.Descriptions);
+                builtObj.Description = GetTextType(buildFrom.Descriptions);
             }
 
-            if (this.HasAnnotations(buildFrom))
+            if (HasAnnotations(buildFrom))
             {
-                builtObj.Annotations = this.GetAnnotationsType(buildFrom);
+                builtObj.Annotations = GetAnnotationsType(buildFrom);
             }
 
             if (buildFrom.IsExternalReference.IsSet())

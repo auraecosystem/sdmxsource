@@ -21,24 +21,24 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Extensions;
-
     /// <summary>
     ///     The group core.
     /// </summary>
@@ -53,7 +53,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     The dimension ref.
         /// </summary>
-        private readonly IList<string> _dimensionRef;
+        private readonly List<string> _dimensionRef;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="GroupCore" /> class.
@@ -68,18 +68,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         public GroupCore(IGroupMutableObject itemMutableObject, ISdmxStructure parent)
             : base(itemMutableObject, parent)
         {
-            this._dimensionRef = new List<string>();
+            _dimensionRef = new List<string>();
             if (itemMutableObject.AttachmentConstraintRef != null)
             {
-                this._attachmentConstraintRef = new CrossReferenceImpl(this, itemMutableObject.AttachmentConstraintRef);
+                _attachmentConstraintRef = new CrossReferenceImpl(this, itemMutableObject.AttachmentConstraintRef);
             }
 
             if (itemMutableObject.DimensionRef != null)
             {
-                this._dimensionRef = new List<string>(itemMutableObject.DimensionRef);
+                _dimensionRef = new List<string>(itemMutableObject.DimensionRef);
             }
 
-            this.ValidateGroupAttributes();
+            ValidateGroupAttributes();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -99,22 +99,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         public GroupCore(GroupType group, ISdmxStructure parent)
             : base(group, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Group), parent)
         {
-            this._dimensionRef = new List<string>();
+            _dimensionRef = new List<string>();
             if (group.AttachmentConstraint != null)
             {
-                this._attachmentConstraintRef = RefUtil.CreateReference(this, group.AttachmentConstraint);
+                _attachmentConstraintRef = RefUtil.CreateReference(this, group.AttachmentConstraint);
             }
 
             if (group.GroupDimension != null)
             {
-                this._dimensionRef = new List<string>();
+                _dimensionRef = new List<string>();
                 foreach (GroupDimension each in group.GroupDimension)
                 {
-                    this._dimensionRef.Add(RefUtil.CreateLocalIdReference(each.DimensionReference));
+                    _dimensionRef.Add(RefUtil.CreateLocalIdReference(each.DimensionReference));
                 }
             }
 
-            this.ValidateGroupAttributes();
+            ValidateGroupAttributes();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -145,17 +145,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 throw new ArgumentNullException("group");
             }
 
-            this._dimensionRef = new List<string>();
+            _dimensionRef = new List<string>();
 
             /*
              * We do NOT support Attachment Constraint References in Version 2 since they are essentially useless.
              */
             if (group.DimensionRef != null)
             {
-                this._dimensionRef = new List<string>(group.DimensionRef);
+                _dimensionRef = new List<string>(group.DimensionRef);
             }
 
-            this.ValidateGroupAttributes();
+            ValidateGroupAttributes();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -186,13 +186,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 throw new ArgumentNullException("group");
             }
 
-            this._dimensionRef = new List<string>();
+            _dimensionRef = new List<string>();
             if (group.DimensionRef != null)
             {
-                this._dimensionRef = new List<string>(group.DimensionRef);
+                _dimensionRef = new List<string>(group.DimensionRef);
             }
 
-            this.ValidateGroupAttributes();
+            ValidateGroupAttributes();
         }
 
         /// <summary>
@@ -202,7 +202,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                return this._attachmentConstraintRef;
+                return _attachmentConstraintRef;
             }
         }
 
@@ -213,7 +213,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                return new List<string>(this._dimensionRef);
+                return new List<string>(_dimensionRef);
             }
         }
 
@@ -234,20 +234,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var that = (IGroup)sdmxObject;
-                if (!ObjectUtil.EquivalentCollection(this._dimensionRef, that.DimensionRefs, true))
+                if (!ObjectUtil.EquivalentCollection(_dimensionRef, that.DimensionRefs, true))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._attachmentConstraintRef, that.AttachmentConstraintRef))
+                if (!ObjectUtil.Equivalent(_attachmentConstraintRef, that.AttachmentConstraintRef))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsIdentifiable(that, includeFinalProperties);
+                return DeepEqualsIdentifiable(that, includeFinalProperties);
             }
 
             return false;
@@ -259,7 +259,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         protected internal void ValidateGroupAttributes()
         {
-            if (this._attachmentConstraintRef == null && (this._dimensionRef == null || this._dimensionRef.Count == 0))
+            if (_attachmentConstraintRef == null && (_dimensionRef == null || _dimensionRef.Count == 0))
             {
                 throw new SdmxSemmanticException(
                     ExceptionCode.ObjectMissingRequiredElement, 
@@ -267,7 +267,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     "DimensionRefs/AttachmentConstraintRef");
             }
 
-            if (this._attachmentConstraintRef != null && this._dimensionRef.Count > 0)
+            if (_attachmentConstraintRef != null && _dimensionRef.Count > 0)
             {
                 throw new SdmxSemmanticException(
                     ExceptionCode.ObjectMutuallyExclusive, 

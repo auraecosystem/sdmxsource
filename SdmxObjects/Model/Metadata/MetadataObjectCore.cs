@@ -21,21 +21,21 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.MetaData.Generic;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.MetaData.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Util.Extensions;
-
     /// <summary>
     ///     The metadata object core.
     /// </summary>
@@ -50,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// <summary>
         ///     The metadata sets.
         /// </summary>
-        private readonly IList<IMetadataSet> _metadataSets;
+        private readonly List<IMetadataSet> _metadataSets;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MetadataObjectCore" /> class.
@@ -67,13 +67,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                 throw new ArgumentNullException("metadata");
             }
 
-            this._metadataSets = new List<IMetadataSet>();
+            _metadataSets = new List<IMetadataSet>();
 
-            this._header = new HeaderImpl(metadata.Content.Header);
+            _header = new HeaderImpl(metadata.Content.Header);
 
             foreach (MetadataSetType metadataset in metadata.Content.DataSet)
             {
-                this._metadataSets.Add(new MetadataSetObjectCore(this, metadataset));
+                _metadataSets.Add(new MetadataSetObjectCore(this, metadataset));
             }
         }
 
@@ -88,7 +88,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             if (metadataSets != null)
             {
-                this._metadataSets.AddAll(metadataSets);
+                _metadataSets.AddAll(metadataSets);
             }
         }
 
@@ -99,7 +99,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return this._header;
+                return _header;
             }
         }
 
@@ -110,7 +110,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return this._metadataSets;
+                return _metadataSets;
             }
         }
 
@@ -129,15 +129,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 IMetadata that = (IMetadata)sdmxObject;
-                if (!this.Equivalent(this._metadataSets, that.MetadataSet, includeFinalProperties))
+                if (!Equivalent(_metadataSets, that.MetadataSet, includeFinalProperties))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that);
+                return DeepEqualsInternal(that);
             }
 
             return false;
@@ -150,7 +150,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = new HashSet<ISdmxObject>();
-            this.AddToCompositeSet(this._metadataSets, composites);
+            AddToCompositeSet(_metadataSets, composites);
             return composites;
         }
 

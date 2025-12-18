@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="SoapUtils.cs" company="EUROSTAT">
 //   Date Created : 2013-09-13
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -22,16 +22,16 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.IO;
+using System.Security;
+using System.Xml;
+
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.Util.Sdmx;
+
 namespace Org.Sdmxsource.Sdmx.Util.Xml
 {
-    using System;
-    using System.IO;
-    using System.Security;
-    using System.Xml;
-
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.Util.Sdmx;
-
     /// <summary>
     ///     The soap utils.
     /// </summary>

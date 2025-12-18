@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 {
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers;
-
     /// <summary>
     ///     The data consumer scheme xml bean builder.
     /// </summary>
@@ -51,7 +51,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         public virtual DataConsumerSchemeType Build(IDataConsumerScheme buildFrom)
         {
             var returnType = new DataConsumerSchemeType();
-            this.AssembleItemScheme(returnType, buildFrom);
+            AssembleItemScheme(returnType, buildFrom);
             if (buildFrom.Items != null)
             {
                 /* foreach */
@@ -59,8 +59,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 {
                     var dataProviderType = new DataConsumer();
                     returnType.Item.Add(dataProviderType);
-                    this.AssembleNameable(dataProviderType.Content, dataConsumer);
-                    this._organisationXmlAssembler.Assemble(dataProviderType, dataConsumer);
+                    AssembleNameable(dataProviderType.Content, dataConsumer);
+                    _organisationXmlAssembler.Assemble(dataProviderType, dataConsumer);
                 }
             }
 

@@ -21,22 +21,22 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
+using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+using Org.Sdmxsource.Sdmx.Util.Objects;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Text;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
-    using Org.Sdmxsource.Sdmx.Util.Objects;
-
     /// <summary>
     ///     The annotation object core.
     /// </summary>
@@ -99,25 +99,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         public AnnotationObjectCore(IAnnotationMutableObject annotationMutable, ISdmxObject parent)
             : base(annotationMutable, parent)
         {
-            this._id = annotationMutable.Id;
-            this._title = annotationMutable.Title;
-            this._type = annotationMutable.Type;
-            this._value = annotationMutable.Value;
+            _id = annotationMutable.Id;
+            _title = annotationMutable.Title;
+            _type = annotationMutable.Type;
+            _value = annotationMutable.Value;
 
             if (annotationMutable.Text != null && annotationMutable.Text.Count > 0)
             {
-                this._text = new List<ITextTypeWrapper>(annotationMutable.Text.Count);
+                _text = new List<ITextTypeWrapper>(annotationMutable.Text.Count);
                 foreach (ITextTypeWrapperMutableObject mutable in annotationMutable.Text)
                 {
                     if (!string.IsNullOrWhiteSpace(mutable.Value))
                     {
-                        this._text.Add(mutable.CreateImmutable(this));
+                        _text.Add(mutable.CreateImmutable(this));
                     }
                 }
             }
             else
             {
-                this._text = Array.Empty<ITextTypeWrapper>();;
+                _text = Array.Empty<ITextTypeWrapper>();;
             }
 
             if (annotationMutable.Urls != null && annotationMutable.Urls.Count > 0)
@@ -127,15 +127,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 {
                     if (!string.IsNullOrWhiteSpace(annotationUrl.Uri))
                     {
-                        this._urls.Add(new AnnotationUrlCore(annotationUrl, this));
+                        _urls.Add(new AnnotationUrlCore(annotationUrl, this));
                     }
                 }
             }
 
-            this.Uri = annotationMutable.Uri;
+            Uri = annotationMutable.Uri;
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxException ex)
             {
@@ -208,15 +208,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ArgumentNullException("annotation");
             }
 
-            this._text = new List<ITextTypeWrapper>();
-            this._title = annotation.AnnotationTitle;
-            this._type = annotation.AnnotationType1;
-            this._id = annotation.id;
-            this._text = TextTypeUtil.WrapTextTypeV21(annotation.AnnotationText, this);
-            this.Uri = annotation.AnnotationURL;
+            _text = new List<ITextTypeWrapper>();
+            _title = annotation.AnnotationTitle;
+            _type = annotation.AnnotationType1;
+            _id = annotation.id;
+            _text = TextTypeUtil.WrapTextTypeV21(annotation.AnnotationText, this);
+            Uri = annotation.AnnotationURL;
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxException ex)
             {
@@ -255,14 +255,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ArgumentNullException("annotation");
             }
 
-            this._text = new List<ITextTypeWrapper>();
-            this._title = annotation.AnnotationTitle;
-            this._type = annotation.AnnotationType1; // $$$ 1 ?
-            this._text = TextTypeUtil.WrapTextTypeV2(annotation.AnnotationText, this);
-            this.Uri = annotation.AnnotationURL;
+            _text = new List<ITextTypeWrapper>();
+            _title = annotation.AnnotationTitle;
+            _type = annotation.AnnotationType1; // $$$ 1 ?
+            _text = TextTypeUtil.WrapTextTypeV2(annotation.AnnotationText, this);
+            Uri = annotation.AnnotationURL;
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxException ex)
             {
@@ -301,14 +301,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ArgumentNullException("annotation");
             }
 
-            this._text = new List<ITextTypeWrapper>();
-            this._title = annotation.AnnotationTitle;
-            this._type = annotation.AnnotationType1;
-            this._text = TextTypeUtil.WrapTextTypeV1(annotation.AnnotationText, this);
-            this.Uri = annotation.AnnotationURL;
+            _text = new List<ITextTypeWrapper>();
+            _title = annotation.AnnotationTitle;
+            _type = annotation.AnnotationType1;
+            _text = TextTypeUtil.WrapTextTypeV1(annotation.AnnotationText, this);
+            Uri = annotation.AnnotationURL;
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxException ex)
             {
@@ -327,7 +327,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._id;
+                return _id;
             }
         }
 
@@ -338,7 +338,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return new List<ITextTypeWrapper>(this._text);
+                return new List<ITextTypeWrapper>(_text);
             }
         }
 
@@ -349,7 +349,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._title;
+                return _title;
             }
         }
 
@@ -360,7 +360,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._type;
+                return _type;
             }
         }
 
@@ -373,20 +373,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._uri ?? GetDefaultUri();
+                return _uri ?? GetDefaultUri();
             }
 
             private set
             {
                 if (value == null)
                 {
-                    this._uri = null;
+                    _uri = null;
                     return;
                 }
 
                 try
                 {
-                    this._uri = value;
+                    _uri = value;
                 }
                 catch (SdmxException ex)
                 {
@@ -441,7 +441,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return true;
             }
 
-            return this.Equals(sdmxObject);
+            return Equals(sdmxObject);
         }
 
         /// <summary>
@@ -463,12 +463,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return true;
             }
 
-            if (obj.GetType() != this.GetType())
+            if (obj.GetType() != GetType())
             {
                 return false;
             }
 
-            return this.Equals((AnnotationObjectCore)obj);
+            return Equals((AnnotationObjectCore)obj);
         }
 
         /// <summary>
@@ -481,22 +481,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             unchecked
             {
-                int hashCode = this._id != null ? this._id.GetHashCode() : 0;
-                foreach (var tt in this._text)
+                int hashCode = _id != null ? _id.GetHashCode() : 0;
+                foreach (var tt in _text)
                 {
                     hashCode = (hashCode * 397) ^ (tt.Locale != null ? tt.Locale.GetHashCode() : 0);
                     hashCode = (hashCode * 397) ^ (tt.Value != null ? tt.Value.GetHashCode() : 0);
                 }
-                foreach (var url in this._urls)
+                foreach (var url in _urls)
                 {
                     hashCode = (hashCode * 397) ^ (url.Locale != null ? url.Locale.GetHashCode() : 0);
                     hashCode = (hashCode * 397) ^ (url.Uri != null ? url.Uri.GetHashCode() : 0);
                 }
 
-                hashCode = (hashCode * 397) ^ (this._title != null ? this._title.GetHashCode() : 0);
-                hashCode = (hashCode * 397) ^ (this._type != null ? this._type.GetHashCode() : 0);
-                hashCode = (hashCode * 397) ^ (this._uri != null ? this._uri.GetHashCode() : 0);
-                hashCode = (hashCode * 397) ^ (this._value != null ? this._value.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (_title != null ? _title.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (_type != null ? _type.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (_uri != null ? _uri.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (_value != null ? _value.GetHashCode() : 0);
                 return hashCode;
             }
         }
@@ -510,9 +510,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         public override string ToString()
         {
             var sb = new StringBuilder();
-            sb.Append("Title:" + this.Title);
-            sb.Append("Type:" + this.Type);
-            sb.Append("URI:" + this.Uri);
+            sb.Append("Title:" + Title);
+            sb.Append("Type:" + Type);
+            sb.Append("URI:" + Uri);
 
             return sb.ToString();
         }
@@ -527,27 +527,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             if (other is AnnotationObjectCore)
             {
                 AnnotationObjectCore annotation = other;
-                if (!string.Equals(this._id, annotation.Id))
+                if (!string.Equals(_id, annotation.Id))
                 {
                     return false;
                 }
 
-                if (!string.Equals(this._title, annotation.Title))
+                if (!string.Equals(_title, annotation.Title))
                 {
                     return false;
                 }
 
-                if (!string.Equals(this._type, annotation.Type))
+                if (!string.Equals(_type, annotation.Type))
                 {
                     return false;
                 }
 
-                if (!Equals(this.Uri, annotation.Uri))
+                if (!Equals(Uri, annotation.Uri))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this._text, annotation.Text, true))
+                if (!Equivalent(_text, annotation.Text, true))
                 {
                     return false;
                 }
@@ -557,7 +557,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     return false;
                 }
 
-                if (!this.Equivalent(Urls, annotation.Urls, true))
+                if (!Equivalent(Urls, annotation.Urls, true))
                 {
                     return false;
                 }
@@ -575,7 +575,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = new HashSet<ISdmxObject>();
-            this.AddToCompositeSet(this._text, composites);
+            AddToCompositeSet(_text, composites);
             return composites;
         }
 
@@ -584,7 +584,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </summary>
         private void Validate()
         {
-            ValidationUtil.ValidateTextType(this._text, null);
+            ValidationUtil.ValidateTextType(_text, null);
         }
 
         /// <summary>
@@ -594,8 +594,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         private Uri GetDefaultUri()
         {
             IEnumerable<string> defaultLocales = LocaleUtil.DefaultLocales.Select(l => l.ThreeLetterISOLanguageName);
-            return this._urls.FirstOrDefault(x => defaultLocales.Contains(x.Locale))?.Uri
-                ?? this.Urls.FirstOrDefault()?.Uri;
+            return _urls.FirstOrDefault(x => defaultLocales.Contains(x.Locale))?.Uri
+                ?? Urls.FirstOrDefault()?.Uri;
         }
     }
 }

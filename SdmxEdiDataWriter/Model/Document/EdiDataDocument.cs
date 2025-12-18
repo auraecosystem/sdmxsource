@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="EdiDataDocument.cs" company="EUROSTAT">
 //   Date Created : 2014-07-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.EdiParser.Model.Reader;
+
 namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.EdiParser.Model.Reader;
-
     /// <summary>
     ///     The edi data document.
     /// </summary>
@@ -51,7 +51,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
         /// <summary>
         ///     The data reader.
         /// </summary>
-        private IEdiDataReader _dataReader;
+        private EdiDataReader _dataReader;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="EdiDataDocument" /> class.
@@ -70,9 +70,9 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
             IEdiDocumentPosition documentPosition, 
             IEdiMetadata ediMetadata)
         {
-            this._dataLocation = documentUri;
-            this._documentPosition = documentPosition;
-            this._ediMetadata = ediMetadata;
+            _dataLocation = documentUri;
+            _documentPosition = documentPosition;
+            _ediMetadata = ediMetadata;
         }
 
         /// <summary>
@@ -86,12 +86,12 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
             get
             {
                 // There should only ever be a single DataReader which is used by all calling instances.  
-                if (this._dataReader == null)
+                if (_dataReader == null)
                 {
-                    this._dataReader = new EdiDataReader(this._dataLocation, this._documentPosition, this._ediMetadata);
+                    _dataReader = new EdiDataReader(_dataLocation, _documentPosition, _ediMetadata);
                 }
 
-                return this._dataReader;
+                return _dataReader;
             }
         }
 
@@ -100,7 +100,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
         /// </summary>
         public void Dispose()
         {
-            this.Dispose(true);
+            Dispose(true);
             GC.SuppressFinalize(this);
         }
 
@@ -112,9 +112,9 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
         {
             if (disposed)
             {
-                if (this._dataReader != null)
+                if (_dataReader != null)
                 {
-                    this._dataReader.Dispose();
+                    _dataReader.Dispose();
                 }
             }
         }

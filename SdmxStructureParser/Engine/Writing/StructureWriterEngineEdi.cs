@@ -21,17 +21,17 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.IO;
+
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.EdiParser.Manager;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
-    using System;
-    using System.IO;
-
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.EdiParser.Manager;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-
     /// <summary>
     ///     Not implemented.
     /// </summary>
@@ -65,8 +65,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 throw new ArgumentNullException("ediParseManager");
             }
 
-            this._outputStream = outputStream;
-            this._ediParseManager = ediParseManager;
+            _outputStream = outputStream;
+            _ediParseManager = ediParseManager;
         }
 
         /// <summary>
@@ -77,9 +77,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// </param>
         public void WriteStructure(IMaintainableObject bean)
         {
-            ISdmxObjects beans = new SdmxObjectsImpl();
+            var beans = new SdmxObjectsImpl();
             beans.AddIdentifiable(bean);
-            this.WriteStructures(beans);
+            WriteStructures(beans);
         }
 
         /// <summary>
@@ -90,7 +90,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// </param>
         public void WriteStructures(ISdmxObjects beans)
         {
-            this._ediParseManager.WriteToEdi(beans, this._outputStream);
+            _ediParseManager.WriteToEdi(beans, _outputStream);
         }
 
         /// <summary>
@@ -98,7 +98,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// </summary>
         public void Dispose()
         {
-            this.Dispose(true);
+            Dispose(true);
             GC.SuppressFinalize(this);
         }
 

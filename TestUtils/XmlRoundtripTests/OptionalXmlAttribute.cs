@@ -24,8 +24,6 @@
 
 namespace Sdmx.TestUtils.XmlRoundtripTests
 {
-    using System;
-
     /// <summary>
     /// The class to represent an xml optional attribute
     /// </summary>

@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="MessageFunctionExtension.cs" company="EUROSTAT">
 //   Date Created : 2014-07-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Text;
+
+using Org.Sdmxsource.Sdmx.EdiParser.Constants;
+
 namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
 {
-    using System;
-    using System.Text;
-
-    using Org.Sdmxsource.Sdmx.EdiParser.Constants;
-
     /// <summary>
     ///     The message function extension.
     /// </summary>

@@ -21,15 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Data
 {
-    #region Using directives
-
-    using System;
-    using System.Collections.Generic;
-
-    #endregion
-
     /// <summary>
     ///     A Dimensions point ties a code and concept together to represent an identifier
     ///     for an item of data

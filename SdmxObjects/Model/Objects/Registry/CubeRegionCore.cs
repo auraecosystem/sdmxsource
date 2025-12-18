@@ -21,20 +21,19 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Util;
-
     /// <summary>
     ///     The cube region core.
     /// </summary>
@@ -44,14 +43,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     The attribute values.
         /// </summary>
-        private readonly IList<IKeyValues> _attributeValues;
+        private readonly List<IKeyValues> _attributeValues;
 
-        private readonly IList<string> _warnings = new List<string>();
+        private readonly List<string> _warnings = new List<string>();
 
         /// <summary>
         ///     The key values.
         /// </summary>
-        private readonly IList<IKeyValues> _keyValues;
+        private readonly List<IKeyValues> _keyValues;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CubeRegionCore" /> class.
@@ -71,28 +70,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 throw new ArgumentNullException("mutable");
             }
 
-            this._keyValues = new List<IKeyValues>();
-            this._attributeValues = new List<IKeyValues>();
-            this._keyValues = new List<IKeyValues>();
+            _keyValues = new List<IKeyValues>();
+            _attributeValues = new List<IKeyValues>();
+            _keyValues = new List<IKeyValues>();
             if (ObjectUtil.ValidCollection(mutable.KeyValues))
             {
                 foreach (IKeyValuesMutable keyValuesMutable in mutable.KeyValues)
                 {
                     if (ObjectUtil.ValidCollection(keyValuesMutable.KeyValues) || keyValuesMutable.TimeRange !=null)
                     {
-                        this._keyValues.Add(new KeyValuesCore(keyValuesMutable, this));
+                        _keyValues.Add(new KeyValuesCore(keyValuesMutable, this));
                     }
                 }
             }
 
-            this._attributeValues = new List<IKeyValues>();
+            _attributeValues = new List<IKeyValues>();
             if (ObjectUtil.ValidCollection(mutable.AttributeValues))
             {
                 foreach (IKeyValuesMutable keyValuesMutable in mutable.AttributeValues)
                 {
                     if (ObjectUtil.ValidCollection(keyValuesMutable.KeyValues))
                     {
-                        this._attributeValues.Add(new KeyValuesCore(keyValuesMutable, this));
+                        _attributeValues.Add(new KeyValuesCore(keyValuesMutable, this));
                     }
                 }
             }
@@ -123,8 +122,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 throw new ArgumentNullException("cubeRegionType");
             }
             
-            this._keyValues = new List<IKeyValues>();
-            this._attributeValues = new List<IKeyValues>();
+            _keyValues = new List<IKeyValues>();
+            _attributeValues = new List<IKeyValues>();
             var attributeValueSetTypes = cubeRegionType.GetTypedAttribute<AttributeValueSetType>();
 
             ISet<string> ensureNoDuplicate = new HashSet<string>(StringComparer.Ordinal);
@@ -141,7 +140,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     {
                         foreach (var warning in keyValues.Warnings)
                         {
-                            this._warnings.Add(warning + $" for component id {valueSetType.id}");
+                            _warnings.Add(warning + $" for component id {valueSetType.id}");
                         }
 
                     }
@@ -149,17 +148,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     {
                         if (negate)
                         {
-                            if (!CheckDuplicates(this._attributeValues, valueSetType))
+                            if (!CheckDuplicates(_attributeValues, valueSetType))
                             {
-                                this._attributeValues.Add(keyValues);
+                                _attributeValues.Add(keyValues);
                             }
                         }
                     }
                     else if (!negate)
                     {
-                        if (!CheckDuplicates(this._attributeValues, valueSetType))
+                        if (!CheckDuplicates(_attributeValues, valueSetType))
                         {
-                            this._attributeValues.Add(keyValues);
+                            _attributeValues.Add(keyValues);
                         }
                     }
                 }
@@ -179,7 +178,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     {
                         foreach(var warning in keyValues.Warnings)
                         {
-                            this._warnings.Add(warning + $" for component id {valueSetType0.id}");
+                            _warnings.Add(warning + $" for component id {valueSetType0.id}");
                         }
                         
                     }
@@ -187,17 +186,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     {
                         if (negate)
                         {
-                            if (!CheckDuplicates(this._keyValues, valueSetType0))
+                            if (!CheckDuplicates(_keyValues, valueSetType0))
                             {
-                                this._keyValues.Add(keyValues);
+                                _keyValues.Add(keyValues);
                             }
                         }
                     }
                     else if (!negate)
                     {
-                        if (!CheckDuplicates(this._keyValues, valueSetType0))
+                        if (!CheckDuplicates(_keyValues, valueSetType0))
                         {
-                            this._keyValues.Add(keyValues);
+                            _keyValues.Add(keyValues);
                         }
                     }
                 }
@@ -208,7 +207,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             if (keyValues.FirstOrDefault(x => x.Id == valueSetType.id) != null)
             {
-                this._warnings.Add($"Duplicate entry for component {valueSetType.id}");
+                _warnings.Add($"Duplicate entry for component {valueSetType.id}");
                 return true;
             }
             return false;
@@ -221,7 +220,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return new List<IKeyValues>(this._attributeValues);
+                return new List<IKeyValues>(_attributeValues);
             }
         }
 
@@ -232,7 +231,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return new List<IKeyValues>(this._keyValues);
+                return new List<IKeyValues>(_keyValues);
             }
         }
 
@@ -253,15 +252,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var that = (ICubeRegion)sdmxObject;
-                if (!this.Equivalent(this._keyValues, that.KeyValues, includeFinalProperties))
+                if (!Equivalent(_keyValues, that.KeyValues, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this._attributeValues, that.AttributeValues, includeFinalProperties))
+                if (!Equivalent(_attributeValues, that.AttributeValues, includeFinalProperties))
                 {
                     return false;
                 }
@@ -282,7 +281,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// </returns>
         public ISet<string> GetValues(string componentId)
         {
-            foreach (IKeyValues kvs in this._keyValues)
+            foreach (IKeyValues kvs in _keyValues)
             {
                 if (kvs.Id.Equals(componentId))
                 {
@@ -290,7 +289,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 }
             }
 
-            foreach (IKeyValues kvs in this._attributeValues)
+            foreach (IKeyValues kvs in _attributeValues)
             {
                 if (kvs.Id.Equals(componentId))
                 {
@@ -310,8 +309,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this._keyValues, composites);
-            this.AddToCompositeSet(this._attributeValues, composites);
+            AddToCompositeSet(_keyValues, composites);
+            AddToCompositeSet(_attributeValues, composites);
             return composites;
         }
 
@@ -320,7 +319,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// </summary>
         public IList<string> Warnings
         {
-            get { return this._warnings; }
+            get { return _warnings; }
         }
     }
 }

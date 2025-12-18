@@ -21,21 +21,21 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+
+using log4net;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util.Log;
+
+using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
 {
-    using System.Collections.Generic;
-
-    using log4net;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Log;
-
-    using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType;
-
     /// <summary>
     ///     Builds Version 1.o SDMX from ISdmx
     /// </summary>
@@ -85,7 +85,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
             {
                 var annotation = new AnnotationType();
                 returnType.Annotation.Add(annotation);
-                annotation.AnnotationText = this.GetTextType(currentAnnotationBean.Text);
+                annotation.AnnotationText = GetTextType(currentAnnotationBean.Text);
                 annotation.AnnotationTitle = currentAnnotationBean.Title;
                 annotation.AnnotationType1 = currentAnnotationBean.Type;
                 if (currentAnnotationBean.Uri != null)
@@ -116,7 +116,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
             var textTypes = new TextType[textTypeWrappers.Count];
             for (int i = 0; i < textTypeWrappers.Count; i++)
             {
-                TextType tt = this.GetTextType(textTypeWrappers[i]);
+                TextType tt = GetTextType(textTypeWrappers[i]);
                 textTypes[i] = tt;
             }
 

@@ -21,21 +21,21 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.MetaData.Generic;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Util;
+
+using TargetType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.MetaData.Generic.TargetType;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.MetaData.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Util;
-
-    using TargetType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.MetaData.Generic.TargetType;
-
     /// <summary>
     ///     The target object core.
     /// </summary>
@@ -50,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// <summary>
         ///     The reference values.
         /// </summary>
-        private readonly IList<IReferenceValue> _referenceValues;
+        private readonly List<IReferenceValue> _referenceValues;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="TargetObjectCore" /> class.
@@ -70,17 +70,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                 throw new ArgumentNullException("type");
             }
 
-            this._referenceValues = new List<IReferenceValue>();
-            this._id = type.id;
+            _referenceValues = new List<IReferenceValue>();
+            _id = type.id;
             if (ObjectUtil.ValidCollection(type.ReferenceValue))
             {
                 foreach (ReferenceValueType refValue in type.ReferenceValue)
                 {
-                    this._referenceValues.Add(new ReferenceValueObjectCore(this, refValue));
+                    _referenceValues.Add(new ReferenceValueObjectCore(this, refValue));
                 }
             }
 
-            this.Validate();
+            Validate();
         }
 
         /// <summary>
@@ -90,7 +90,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return this._id;
+                return _id;
             }
         }
 
@@ -101,7 +101,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return new List<IReferenceValue>(this._referenceValues);
+                return new List<IReferenceValue>(_referenceValues);
             }
         }
 
@@ -120,20 +120,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 ITarget that = (ITarget)sdmxObject;
-                if (!string.Equals(this._id, that.Id))
+                if (!string.Equals(_id, that.Id))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this._referenceValues, that.ReferenceValues, includeFinalProperties))
+                if (!Equivalent(_referenceValues, that.ReferenceValues, includeFinalProperties))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that);
+                return DeepEqualsInternal(that);
             }
 
             return false;
@@ -146,7 +146,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = new HashSet<ISdmxObject>();
-            this.AddToCompositeSet(this._referenceValues, composites);
+            AddToCompositeSet(_referenceValues, composites);
             return composites;
         }
 
@@ -156,7 +156,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (string.IsNullOrWhiteSpace(this._id))
+            if (string.IsNullOrWhiteSpace(_id))
             {
                 throw new SdmxSemmanticException("Metadata Report must have an Id");
             }

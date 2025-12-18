@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure;
+using UtilSuperObjects = Org.Sdmxsource.Sdmx.Util.Objects.Container.SuperObjects;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 {
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-
     /// <summary>
     ///     Primary Measure Super Object Builder
     /// </summary>
@@ -52,11 +52,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         {
             if (existingBeans == null)
             {
-                existingBeans = new SuperObjects();
+                existingBeans = new UtilSuperObjects();
             }
 
-            var concept = this.GetConcept(buildFrom, retrievalManager, existingBeans);
-            var codelist = this.GetCodelist(buildFrom, retrievalManager, existingBeans);
+            var concept = GetConcept(buildFrom, retrievalManager, existingBeans);
+            var codelist = GetCodelist(buildFrom, retrievalManager, existingBeans);
 
             // TODO Hierarchical Codelist
             return new PrimaryMeasureSuperObject(buildFrom, codelist, concept);

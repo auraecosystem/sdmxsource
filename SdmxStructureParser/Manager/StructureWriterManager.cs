@@ -21,24 +21,24 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+using System.IO;
+
+using log4net;
+
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Factory;
+using Org.Sdmxsource.Sdmx.Api.Manager.Output;
+using Org.Sdmxsource.Sdmx.Api.Model.Format;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Structureparser.Factory;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
 {
-    using System.Collections.Generic;
-    using System.IO;
-
-    using log4net;
-
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Factory;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Output;
-    using Org.Sdmxsource.Sdmx.Api.Model.Format;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Structureparser.Factory;
-    using Org.Sdmxsource.Util;
-
     /// <summary>
     /// Class Structure Writer Manager.
     /// </summary>
@@ -66,11 +66,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         {
             if (!ObjectUtil.ValidCollection<IStructureWriterFactory>(structureWriterFactory))
             {
-                this._structureWriterFactory = new List<IStructureWriterFactory> { new SdmxStructureWriterFactory() };
+                _structureWriterFactory = new List<IStructureWriterFactory> { new SdmxStructureWriterFactory() };
             }
             else
             {
-                this._structureWriterFactory = new List<IStructureWriterFactory>(structureWriterFactory);
+                _structureWriterFactory = new List<IStructureWriterFactory>(structureWriterFactory);
             }
         }
 
@@ -97,7 +97,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             Stream outputStream)
         {
             _log.DebugFormat("Write Structure '{0}' as {1}", sdmxObject, outputFormat);
-            using (var structureWritingEngine = this.GetStructureWritingEngine(outputFormat, outputStream))
+            using (var structureWritingEngine = GetStructureWritingEngine(outputFormat, outputStream))
             {
                 structureWritingEngine.WriteStructure(sdmxObject);
             }
@@ -123,7 +123,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         {
             _log.DebugFormat("Write Structures as {0}", outputFormat);
             var compatibleObjects = StructureSdmxStandardUtil.EnsureCompatibilityWithOutputFormat(outputFormat, sdmxObjects);
-            this.GetStructureWritingEngine(outputFormat, outputStream).WriteStructures(compatibleObjects);
+            GetStructureWritingEngine(outputFormat, outputStream).WriteStructures(compatibleObjects);
         }
 
         /// <summary>
@@ -140,7 +140,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// </returns>
         private IStructureWriterEngine GetStructureWritingEngine(IStructureFormat outputFormat, Stream outputStream)
         {
-            foreach (var structureWriterFactory in this._structureWriterFactory)
+            foreach (var structureWriterFactory in _structureWriterFactory)
             {
                 IStructureWriterEngine engine = structureWriterFactory.GetStructureWriterEngine(
                     outputFormat, 

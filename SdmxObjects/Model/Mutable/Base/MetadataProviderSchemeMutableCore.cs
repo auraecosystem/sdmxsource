@@ -20,9 +20,6 @@
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -57,7 +54,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <returns></returns>
         public override IMetadataProviderMutable CreateItem(string id, string name)
         {
-            IMetadataProviderMutable dpBean = new MetadataProviderMutableCore();
+            var dpBean = new MetadataProviderMutableCore();
             dpBean.Id = id;
             dpBean.AddName("en", name);
             AddItem(dpBean);

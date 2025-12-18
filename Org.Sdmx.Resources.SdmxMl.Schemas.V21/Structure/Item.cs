@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="Item.cs" company="EUROSTAT">
 //   Date Created : 2014-04-22
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,10 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
 {
-    using Common;
-
     /// <summary>
     ///     The Item class
     /// </summary>
@@ -38,7 +38,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// <returns>The parent item of this item; otherwise null.</returns>
         public T GetTypedParent<T>() where T : LocalItemReferenceType
         {
-            return this.ContentField.GetTypedParent<T>();
+            return ContentField.GetTypedParent<T>();
         }
 
         /// <summary>
@@ -48,7 +48,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// <param name="value">The value.</param>
         public void SetTypedParent<T>(T value) where T : LocalItemReferenceType
         {
-            this.ContentField.SetTypedParent(value);
+            ContentField.SetTypedParent(value);
         }
     }
 }

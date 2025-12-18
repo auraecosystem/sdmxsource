@@ -21,15 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-
     /// <summary>
     ///     The reference period mutable core.
     /// </summary>
@@ -69,12 +69,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             if (immutable.StartTime != null)
             {
-                this._startTime = immutable.StartTime.Date;
+                _startTime = immutable.StartTime.Date;
             }
 
             if (immutable.EndTime != null)
             {
-                this._endTime = immutable.EndTime.Date;
+                _endTime = immutable.EndTime.Date;
             }
         }
 
@@ -85,12 +85,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._endTime;
+                return _endTime;
             }
 
             set
             {
-                this._endTime = value;
+                _endTime = value;
             }
         }
 
@@ -101,12 +101,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._startTime;
+                return _startTime;
             }
 
             set
             {
-                this._startTime = value;
+                _startTime = value;
             }
         }
     }

@@ -1,21 +1,20 @@
+using System.Collections.Generic;
+using global::Io.Sdmx.Api.Singleton;
+using global::Io.Sdmx.Api.Xml;
+using global::Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
+using global::Io.Sdmx.Format.Ml.Util;
+using global::Io.Sdmx.Utils.Core.Application;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
+using SdmxCore.IO.Sdmx.Format.Ml.Api.Engine;
+
 namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist
 {
-    using System;
-    using System.Collections.Generic;
-    using global::Io.Sdmx.Api.Singleton;
-    using global::Io.Sdmx.Api.Xml;
-    using global::Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
-    using global::Io.Sdmx.Format.Ml.Util;
-    using global::Io.Sdmx.Utils.Core.Application;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
-    using SdmxCore.IO.Sdmx.Format.Ml.Api.Engine;
-
     public class StaxCodelistReaderEngineV3 : AbstractStaxMaintainableReaderEngine<IMaintainableObject>, IFusionSingleton
     {
         private static StaxCodelistReaderEngineV3 _instance;
@@ -100,7 +99,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist
             return returnSet;
         }
 
-        private ICodelistObject ProcessCodelistBean(IStaxReader reader)
+        private static ICodelistObject ProcessCodelistBean(IStaxReader reader)
         {
             var maint = new CodelistMutableCore();
             StaxItemSchemeUtilV3.ProcessObject(maint, reader);
@@ -127,7 +126,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist
             return maint.ImmutableInstance;
         }
 
-        private ICodelistInheritanceRuleMutableObject ProcessExtension(IStaxReader reader)
+        private static CodelistInheritanceRuleMutableCore ProcessExtension(IStaxReader reader)
         {
             var exitNode = reader.ElementName;
             var rule = new CodelistInheritanceRuleMutableCore();
@@ -162,7 +161,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist
             return rule;
         }
 
-        private void ProcessExtension(IStaxReader reader, ICodelistInheritanceRuleMutableObject rule, bool isIncluded)
+        private static void ProcessExtension(IStaxReader reader, CodelistInheritanceRuleMutableCore rule, bool isIncluded)
         {
             var exitNode = reader.ElementName;
             while (reader.MoveNextNode())
@@ -219,7 +218,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist
             }
         }
 
-        private CascadeSelection GetCascadeValue(string attrValue)
+        private static CascadeSelection GetCascadeValue(string attrValue)
         {           
             switch (attrValue)
             {
@@ -235,7 +234,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist
          
         }
 
-        private ICodeMutableObject ProcessCode(IStaxReader reader)
+        private static CodeMutableCore ProcessCode(IStaxReader reader)
         {
             var code = new CodeMutableCore();
             StaxNameableUtilV3.ProcessObject(code, reader);
@@ -253,7 +252,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist
             return code;
         }
 
-        private IGeoGridCodelistObject ProcessGeoGridCodelist(IStaxReader reader)
+        private static IGeoGridCodelistObject ProcessGeoGridCodelist(IStaxReader reader)
         {
             var maint = new GeoGridCodelistMutableCore();
             StaxItemSchemeUtilV3.ProcessObject(maint, reader);
@@ -278,7 +277,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist
             return maint.ImmutableInstance;
         }
 
-        private IGeoGridCodeMutableObject ProcessGeoGridCode(IStaxReader reader)
+        private static GeoGridCodeMutableCore ProcessGeoGridCode(IStaxReader reader)
         {
             var code = new GeoGridCodeMutableCore();
             StaxNameableUtilV3.ProcessObject(code, reader);
@@ -303,7 +302,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist
             return code;
         }
 
-        private IGeographicCodelistObject ProcessGeographicCodelist(IStaxReader reader)
+        private static IGeographicCodelistObject ProcessGeographicCodelist(IStaxReader reader)
         {
             var maint = new GeographicCodelistMutableObjectCore();
             StaxItemSchemeUtilV3.ProcessObject(maint, reader);
@@ -324,7 +323,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist
             return maint.ImmutableInstance;
         }
 
-        private IGeoFeatureSetCodeMutableObject ProcessGeographicCode(IStaxReader reader)
+        private static GeoFeatureSetCodeMutableCore ProcessGeographicCode(IStaxReader reader)
         {
             var code = new GeoFeatureSetCodeMutableCore();
             var geoValue = reader.GetAttributeValue("value");

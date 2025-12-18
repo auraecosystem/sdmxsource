@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="Chapter4ReadingData.cs" company="EUROSTAT">
 //   Date Created : 2014-07-31
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -22,30 +22,30 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.IO;
+using System.Linq;
+using System.Xml.Linq;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Factory;
+using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model;
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.DataParser.Manager;
+using Org.Sdmxsource.Sdmx.DataParser.Transform;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
+using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
+using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
+using Org.Sdmxsource.Util.Io;
+
 namespace GuideTests.Chapter4
 {
-    using System;
-    using System.IO;
-    using System.Linq;
-    using System.Xml.Linq;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Factory;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.DataParser.Manager;
-    using Org.Sdmxsource.Sdmx.DataParser.Transform;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
-    using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
-    using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
-    using Org.Sdmxsource.Util.Io;
-
     /// <summary>
     ///     The chapter 4 reading data.
     /// </summary>
@@ -88,9 +88,9 @@ namespace GuideTests.Chapter4
         /// </param>
         public Chapter4ReadingData(IDataReaderManager dataReaderManager, IReadableDataLocationFactory rdlFactory, IStructureParsingManager structureParsingManager)
         {
-            this._dataReaderManager = dataReaderManager;
-            this._rdlFactory = rdlFactory;
-            this._structureParsingManager = structureParsingManager;
+            _dataReaderManager = dataReaderManager;
+            _rdlFactory = rdlFactory;
+            _structureParsingManager = structureParsingManager;
             _dataReaderWriterTransform = new DataReaderWriterTransform();
         }
 
@@ -118,9 +118,9 @@ namespace GuideTests.Chapter4
         private void Transform(FileInfo structureFile,FileInfo dataFile)
         { 
             IStructureWorkspace workspace;
-             using (IReadableDataLocation rdl = this._rdlFactory.GetReadableDataLocation(structureFile))
+             using (IReadableDataLocation rdl = _rdlFactory.GetReadableDataLocation(structureFile))
             {
-                workspace = this._structureParsingManager.ParseStructures(rdl);
+                workspace = _structureParsingManager.ParseStructures(rdl);
             }
 
             ISdmxObjects beans = workspace.GetStructureObjects(false);
@@ -153,17 +153,17 @@ namespace GuideTests.Chapter4
         {
             // Parse Structures into ISdmxObjects and build a SdmxBeanRetrievalManager
             IStructureWorkspace workspace;
-            using (IReadableDataLocation rdl = this._rdlFactory.GetReadableDataLocation(structureFile))
+            using (IReadableDataLocation rdl = _rdlFactory.GetReadableDataLocation(structureFile))
             {
-                workspace = this._structureParsingManager.ParseStructures(rdl);
+                workspace = _structureParsingManager.ParseStructures(rdl);
             }
 
             ISdmxObjects beans = workspace.GetStructureObjects(false);
             ISdmxObjectRetrievalManager retreivalManager = new InMemoryRetrievalManager(beans);
 
             // Get the DataLocation, and from this the DataReaderEngine
-            using (IReadableDataLocation dataLocation = this._rdlFactory.GetReadableDataLocation(dataFile))
-            using (IDataReaderEngine dre = this._dataReaderManager.GetDataReaderEngine(dataLocation, retreivalManager))
+            using (IReadableDataLocation dataLocation = _rdlFactory.GetReadableDataLocation(dataFile))
+            using (IDataReaderEngine dre = _dataReaderManager.GetDataReaderEngine(dataLocation, retreivalManager))
             {
                 while (dre.MoveNextDataset())
                 {

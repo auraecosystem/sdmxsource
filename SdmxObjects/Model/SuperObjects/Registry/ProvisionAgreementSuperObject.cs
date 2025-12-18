@@ -21,18 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Registry
 {
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
-    using Org.Sdmxsource.Util.Extensions;
-
     /// <summary>
     ///     ProvisionAgreementSuperObject class
     /// </summary>
@@ -51,12 +51,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Registry
             IDataProvider dataProviderBean)
             : base(provisionAgreement)
         {
-            this.BuiltFrom = provisionAgreement;
-            this.DataflowSuperObject = dataflowSuperBean;
-            this.DataProvider = dataProviderBean;
+            BuiltFrom = provisionAgreement;
+            DataflowSuperObject = dataflowSuperBean;
+            DataProvider = dataProviderBean;
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -85,9 +85,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Registry
             get
             {
                 var returnSet = base.CompositeObjects;
-                returnSet.Add(this.BuiltFrom);
-                returnSet.AddAll(this.DataflowSuperObject.CompositeObjects);
-                returnSet.Add(this.DataProvider.MaintainableParent);
+                returnSet.Add(BuiltFrom);
+                returnSet.AddAll(DataflowSuperObject.CompositeObjects);
+                returnSet.Add(DataProvider.MaintainableParent);
                 return returnSet;
             }
         }
@@ -112,12 +112,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Registry
         /// </exception>
         private void Validate()
         {
-            if (this.DataflowSuperObject == null)
+            if (DataflowSuperObject == null)
             {
                 throw new SdmxSemmanticException("Madatory Dataflow not provided");
             }
 
-            if (this.DataProvider == null)
+            if (DataProvider == null)
             {
                 throw new SdmxSemmanticException("Madatory Dataflow not provided");
             }

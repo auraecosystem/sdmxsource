@@ -22,25 +22,25 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.IO;
+using System.Text;
+using System.Xml;
+
+using Estat.Sri.SdmxParseBase.Model;
+using Estat.Sri.SdmxStructureMutableParser.Model;
+using Estat.Sri.SdmxStructureMutableParser.Properties;
+using Estat.Sri.SdmxXmlConstants;
+
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 {
-    using System;
-    using System.IO;
-    using System.Text;
-    using System.Xml;
-
-    using Estat.Sri.SdmxParseBase.Model;
-    using Estat.Sri.SdmxStructureMutableParser.Model;
-    using Estat.Sri.SdmxStructureMutableParser.Properties;
-    using Estat.Sri.SdmxXmlConstants;
-
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-
     /// <summary>
     ///     This class writes a SDMX Model IMutableObjects object to a stream
     /// </summary>
@@ -78,7 +78,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 throw new ArgumentException(Resources.ExcepteptionCannotWriteToStream, "writer");
             }
 
-            this._closeXmlWriter = true;
+            _closeXmlWriter = true;
         }
 
         /// <summary>
@@ -104,7 +104,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         public RegistryInterfaceWriterV2(XmlWriter writer, SdmxNamespaces namespaces)
             : base(writer, namespaces)
         {
-            this.HeaderRetrievalManager = new HeaderRetrievalManager();
+            HeaderRetrievalManager = new HeaderRetrievalManager();
         }
 
         /// <summary>
@@ -121,40 +121,40 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 throw new ArgumentNullException("registryInterface");
             }
 
-            this._registryInterface = registryInterface;
+            _registryInterface = registryInterface;
 
-            this.WriteMessageTag(ElementNameTable.RegistryInterface);
+            WriteMessageTag(ElementNameTable.RegistryInterface);
 
             // print message header
-            this.WriteMessageHeader(this._registryInterface.Header);
+            WriteMessageHeader(_registryInterface.Header);
             if (ToolIndicator != null)
             {
-                this.SdmxMLWriter.WriteComment(ToolIndicator.GetComment());
+                SdmxMLWriter.WriteComment(ToolIndicator.GetComment());
             }
 
             // write QueryStructureRequest
-            if (this._registryInterface.QueryStructureRequest != null)
+            if (_registryInterface.QueryStructureRequest != null)
             {
-                var writer = new QueryStructureRequestWriterV2(this.SdmxMLWriter, this.Namespaces);
+                var writer = new QueryStructureRequestWriterV2(SdmxMLWriter, Namespaces);
                 writer.ToolIndicator = ToolIndicator;
                 writer.Write(registryInterface);
             }
 
             // write QueryStructureResponse
-            if (this._registryInterface.QueryStructureResponse != null)
+            if (_registryInterface.QueryStructureResponse != null)
             {
-                var writer = new QueryStructureResponseWriterV2(this.SdmxMLWriter, this.Namespaces);
-                writer.ComponentRoleBuilder = this.ComponentRoleBuilder;
+                var writer = new QueryStructureResponseWriterV2(SdmxMLWriter, Namespaces);
+                writer.ComponentRoleBuilder = ComponentRoleBuilder;
                 writer.ToolIndicator = ToolIndicator;
                 writer.Write(registryInterface);
             }
 
             // close document
-            this.WriteEndElement();
-            this.WriteEndDocument();
-            if (this._closeXmlWriter)
+            WriteEndElement();
+            WriteEndDocument();
+            if (_closeXmlWriter)
             {
-                this.SdmxMLWriter.Close();
+                SdmxMLWriter.Close();
             }
         }
 
@@ -173,11 +173,11 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 throw new ArgumentNullException("maintainableObject");
             }
 
-            IMutableObjects mutableObjects = new MutableObjectsImpl();
+            var mutableObjects = new MutableObjectsImpl();
             mutableObjects.AddIdentifiable(maintainableObject.MutableInstance);
-            IRegistryInfo registry = new RegistryInfo();
+            var registry = new RegistryInfo();
             registry.QueryStructureResponse = new QueryStructureResponseInfo { Structure = mutableObjects, StatusMessage = new StatusMessageInfo { Status = Status.Success } };
-            this.WriteRegistryInterface(registry);
+            WriteRegistryInterface(registry);
         }
 
         /// <summary>
@@ -194,7 +194,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 throw new ArgumentNullException("sdmxObjects");
             }
 
-            IRegistryInfo registry = new RegistryInfo();
+            var registry = new RegistryInfo();
             registry.QueryStructureResponse = new QueryStructureResponseInfo
                                                   {
                                                       Structure = sdmxObjects.MutableObjects, 
@@ -206,7 +206,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                                                                       .Success
                                                               }
                                                   };
-            this.WriteRegistryInterface(registry);
+            WriteRegistryInterface(registry);
         }
 
         /// <summary>
@@ -215,9 +215,9 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <param name="managed"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
         protected override void Dispose(bool managed)
         {
-            if (this._closeXmlWriter)
+            if (_closeXmlWriter)
             {
-                this.SdmxMLWriter.Close();
+                SdmxMLWriter.Close();
             }
         }
     }

@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmxsource.Sdmx.Util.Exception;
+
+using Xml.Schema.Linq;
+using MessageError = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.Error;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Error
 {
-    using System;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
-    using Org.Sdmxsource.Sdmx.Util.Exception;
-
-    using Xml.Schema.Linq;
-
     /// <summary>
     ///     The error response builder implementation
     /// </summary>
@@ -50,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Error
         /// </returns>
         public virtual XTypedElement BuildErrorResponse(Exception exception, string exceptionCode)
         {
-            var errorDocument = new Error();
+            var errorDocument = new MessageError();
 
             var errorMessage = new CodedStatusMessageType();
             errorDocument.ErrorMessage.Add(errorMessage);
@@ -75,11 +75,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Error
                 var validationException = exception as SchemaValidationException;
                 if (validationException != null)
                 {
-                    this.ProcessSchemaValidationError(errorMessage, validationException);
+                    ProcessSchemaValidationError(errorMessage, validationException);
                 }
                 else
                 {
-                    this.ProcessThrowable(errorMessage, exception);
+                    ProcessThrowable(errorMessage, exception);
                 }
 
                 exception = exception.InnerException;
@@ -93,7 +93,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Error
         /// </summary>
         /// <param name="errorMessage">The error message.</param>
         /// <param name="e">The schema validation exception</param>
-        private void ProcessSchemaValidationError(CodedStatusMessageType errorMessage, SchemaValidationException e)
+        private static void ProcessSchemaValidationError(CodedStatusMessageType errorMessage, SchemaValidationException e)
         {
             foreach (string error in e.GetValidationErrors())
             {
@@ -108,7 +108,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Error
         /// </summary>
         /// <param name="errorMessage">The error message.</param>
         /// <param name="th">The exception.</param>
-        private void ProcessThrowable(CodedStatusMessageType errorMessage, Exception th)
+        private static void ProcessThrowable(CodedStatusMessageType errorMessage, Exception th)
         {
             TextType text = new TextType();
             errorMessage.Text.Add(text);

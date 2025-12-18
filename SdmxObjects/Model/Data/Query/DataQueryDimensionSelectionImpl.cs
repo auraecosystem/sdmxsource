@@ -21,18 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Text;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
-    using Org.Sdmxsource.Util;
-
     /// <summary>
     ///     The data query dimension selection impl.
     /// </summary>
@@ -47,7 +47,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// <summary>
         ///     The _values.
         /// </summary>
-        private readonly ISet<string> _values;
+        private readonly HashSet<string> _values;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="DataQueryDimensionSelectionImpl" /> class.
@@ -63,13 +63,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// </exception>
         public DataQueryDimensionSelectionImpl(string concept0, params string[] valueren)
         {
-            this._values = new HashSet<string>();
+            _values = new HashSet<string>();
             if (string.IsNullOrWhiteSpace(concept0))
             {
                 throw new SdmxSemmanticException(ExceptionCode.QuerySelectionMissingConcept);
             }
 
-            this._concept = concept0;
+            _concept = concept0;
             if (valueren == null || valueren.Length == 0)
             {
                 throw new SdmxSemmanticException(ExceptionCode.QuerySelectionMissingConceptValue);
@@ -77,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 
             foreach (string currentValue in valueren)
             {
-                this._values.Add(currentValue);
+                _values.Add(currentValue);
             }
         }
 
@@ -95,19 +95,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// </exception>
         public DataQueryDimensionSelectionImpl(string concept0, ISet<string> values1)
         {
-            this._values = new HashSet<string>();
+            _values = new HashSet<string>();
             if (string.IsNullOrWhiteSpace(concept0))
             {
                 throw new SdmxSemmanticException(ExceptionCode.QuerySelectionMissingConcept);
             }
 
-            this._concept = concept0;
+            _concept = concept0;
             if (!ObjectUtil.ValidCollection(values1))
             {
                 throw new SdmxSemmanticException(ExceptionCode.QuerySelectionMissingConceptValue);
             }
 
-            this._values = new HashSet<string>(values1);
+            _values = new HashSet<string>(values1);
         }
 
         /// <summary>
@@ -117,7 +117,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         {
             get
             {
-                return this._concept;
+                return _concept;
             }
         }
 
@@ -128,7 +128,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         {
             get
             {
-                return this._values.Count > 1;
+                return _values.Count > 1;
             }
         }
 
@@ -140,7 +140,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         {
             get
             {
-                return this._values.SingleOrDefault();
+                return _values.SingleOrDefault();
             }
         }
 
@@ -151,7 +151,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         {
             get
             {
-                return this._values;
+                return _values;
             }
         }
 
@@ -163,7 +163,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// </param>
         public void AddValue(string valueren)
         {
-            this._values.Add(valueren);
+            _values.Add(valueren);
         }
 
         /// <summary>
@@ -180,9 +180,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             var that = obj as IDataQuerySelection;
             if (that != null)
             {
-                if (this.ComponentId.Equals(that.ComponentId))
+                if (ComponentId.Equals(that.ComponentId))
                 {
-                    return this.Values.SequenceEqual(that.Values);
+                    return Values.SequenceEqual(that.Values);
                 }
             }
 
@@ -195,7 +195,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// <returns> The <see cref="int" /> . </returns>
         public override int GetHashCode()
         {
-            return this.ToString().GetHashCode();
+            return ToString().GetHashCode();
         }
 
         /// <summary>
@@ -206,11 +206,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         {
             var sb = new StringBuilder();
             sb.Append(string.Empty);
-            sb.Append(this._concept);
+            sb.Append(_concept);
             sb.Append(string.Empty);
             sb.Append(" : ");
             string concat = string.Empty;
-            foreach (string currentValue in this._values)
+            foreach (string currentValue in _values)
             {
                 sb.Append(concat);
                 sb.Append(currentValue);

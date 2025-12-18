@@ -32,7 +32,6 @@ using System.Collections.Generic;
 using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
 
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport.v200;
 

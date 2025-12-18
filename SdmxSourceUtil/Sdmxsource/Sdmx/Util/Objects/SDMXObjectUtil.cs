@@ -21,10 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Constants;
+
 namespace Org.Sdmxsource.Sdmx.Util.Objects
 {
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-
     /// <summary>
     ///     The sdmx object util.
     /// </summary>

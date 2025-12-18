@@ -21,11 +21,11 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.IO;
+
 namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
 {
-    using System;
-    using System.IO;
-
     /// <summary>
     ///     The FileReader interface.
     /// </summary>

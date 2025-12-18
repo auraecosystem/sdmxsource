@@ -21,26 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-using System;
 using System.Collections.Generic;
-using System.Text;
+using global::Io.Sdmx.Api.Singleton;
+using global::Io.Sdmx.Core.Sdmx.Api.Model.Structure;
+using global::Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3;
+using global::Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
+using global::Io.Sdmx.Utils.Core.Application;
+using global::Io.Sdmx.Utils.Core.Xml;
+using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 
 namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Hcl
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Xml;
-    using global::Io.Sdmx.Api.Singleton;
-    using global::Io.Sdmx.Core.Sdmx.Api.Model.Structure;
-    using global::Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3;
-    using global::Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.OrgScheme;
-    using global::Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
-    using global::Io.Sdmx.Utils.Core.Application;
-    using global::Io.Sdmx.Utils.Core.Xml;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
-
     public class StaxHclWriterEngineV3 : AbstractV3Writer<IHierarchyV30>, IFusionSingleton
     {
         private static StaxHclWriterEngineV3 _instance;
@@ -80,7 +72,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Hcl
             WriteHierarchicalCode(maint.HierarchicalCodeObjects, externalLinks, writer);
         }
 
-        private void WriteHierarchicalCode(IList<IHierarchicalCode> hCode, IExternalMaintainableLinks externalLinks, StaxWriter writer)
+        private static void WriteHierarchicalCode(IList<IHierarchicalCode> hCode, IExternalMaintainableLinks externalLinks, StaxWriter writer)
         {
             foreach (var currentHCode in hCode)
             {
@@ -106,7 +98,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Hcl
             }
         }
 
-        private void WriteLevel(ILevelObject level, IExternalMaintainableLinks externalLinks, StaxWriter writer)
+        private static void WriteLevel(ILevelObject level, IExternalMaintainableLinks externalLinks, StaxWriter writer)
         {
             if (level != null)
             {

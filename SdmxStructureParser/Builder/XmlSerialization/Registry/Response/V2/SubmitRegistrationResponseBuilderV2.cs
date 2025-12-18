@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V2
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-
     /// <summary>
     ///     The submit registration response builder v 2.
     /// </summary>
@@ -80,7 +80,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             returnType.RegistrationStatus.Add(registrationStatusType);
             registrationStatusType.StatusMessage = new StatusMessageType();
 
-            this.AddStatus(registrationStatusType.StatusMessage, exception);
+            AddStatus(registrationStatusType.StatusMessage, exception);
             return responseType;
         }
 
@@ -110,7 +110,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             /* foreach */
             foreach (KeyValuePair<IRegistrationObject, Exception> registration in response)
             {
-                this.ProcessResponse(returnType, registration.Key, registration.Value);
+                ProcessResponse(returnType, registration.Key, registration.Value);
             }
 
             return responseType;
@@ -136,12 +136,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             var registrationStatusType = new RegistrationStatusType();
             returnType.RegistrationStatus.Add(registrationStatusType);
             registrationStatusType.StatusMessage = new StatusMessageType();
-            this.AddStatus(registrationStatusType.StatusMessage, exception);
+            AddStatus(registrationStatusType.StatusMessage, exception);
             if (registration.DataSource != null)
             {
                 var datasourceType = new DatasourceType();
                 registrationStatusType.Datasource = datasourceType;
-                this.AddDatasource(registration.DataSource, datasourceType);
+                AddDatasource(registration.DataSource, datasourceType);
             }
 
             if (registration.ProvisionAgreementRef != null)

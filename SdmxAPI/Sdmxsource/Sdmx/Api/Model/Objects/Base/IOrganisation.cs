@@ -21,10 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
 {
-    using System.Collections.Generic;
-
     /// <summary>
     ///     Represents an SDMX organisation such as an Agency, DataProvider or DataConsumer
     /// </summary>

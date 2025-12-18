@@ -22,19 +22,19 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util
-{
-    using System.Collections.Generic;
+using System.Collections.Generic;
     using System.Linq;
-    using Io.Sdmx.Format.Ml.Constant;
-    using Io.Sdmx.Utils.Core.Xml;
+using Io.Sdmx.Format.Ml.Constant;
+using Io.Sdmx.Utils.Core.Xml;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util;
 
+namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util
+{
     public class StaxAnnotableWriterUtilV3
     {
         public static void WriteObject(IAnnotableObject IannotableObject, StaxWriter writer)

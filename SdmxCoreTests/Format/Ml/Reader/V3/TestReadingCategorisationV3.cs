@@ -22,12 +22,12 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using SdmxCoreTests.Format.Ml.Reader.Generic;
+
 namespace SdmxCoreTests.Format.Ml.Reader.V3
 {
-    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using SdmxCoreTests.Format.Ml.Reader.Generic;
-
     /// <summary> 
     /// Reads in version 3.0 format - the response files are in src/test/resources/engine/structure/3.0/Hierarchy 
     /// and the names follow the test names, which are in the abstract supertype 

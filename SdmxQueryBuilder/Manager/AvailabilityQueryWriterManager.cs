@@ -21,17 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Linq;
+using Org.Sdmxsource.Sdmx.Api.Builder.Common;
+using Org.Sdmxsource.Sdmx.Api.Factory.Common;
+using Org.Sdmxsource.Sdmx.Api.Manager.Query.Common;
+using Org.Sdmxsource.Sdmx.Api.Model.Format;
+using Org.Sdmxsource.Sdmx.Api.Model.Query;
+
 namespace Org.Sdmxsource.Sdmx.Querybuilder.Manager.Common
 {
-    using System;
-    using System.Linq;
-    using Org.Sdmxsource.Sdmx.Api.Builder.Common;
-    using Org.Sdmxsource.Sdmx.Api.Factory.Common;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Query.Common;
-    using Org.Sdmxsource.Sdmx.Api.Model.Format;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
-
-
     /// <summary> 
     /// Checks each <see cref="IAvailabilityQueryWriterFactory"/> registered to the Spring objects framework asking each one in turn to obtain a query writer.  
     /// The first <see cref="IAvailabilityQueryWriterFactory"/> to respond with a not null value, will be used. 
@@ -43,7 +42,7 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Manager.Common
         public AvailabilityQueryWriterManager(params IAvailabilityQueryWriterFactory[] availabilityQueryWriterFactories)
         {
             _availabilityQueryWriterFactories = availabilityQueryWriterFactories ?? throw new ArgumentNullException(nameof(availabilityQueryWriterFactories));
-            if (!availabilityQueryWriterFactories.Any())
+            if (availabilityQueryWriterFactories.Length == 0)
             {
                 throw new ArgumentException("Empty availability query common factories");
             }
@@ -53,8 +52,7 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Manager.Common
         {
             IAvailabilityQueryWriter availabilityQueryWriter = _availabilityQueryWriterFactories
                  .Select(factory => factory.GetAvailabilityQueryWriter(availabilityQueryFormat))
-                 .Where(writer => writer != null)
-                 .FirstOrDefault() ?? throw new NotImplementedException($"Unsupported data query format: {availabilityQueryFormat}");
+                 .FirstOrDefault(writer => writer != null) ?? throw new NotImplementedException($"Unsupported data query format: {availabilityQueryFormat}");
 
             availabilityQueryWriter.WriteAvailabilityQuery(dataQuery);
         }

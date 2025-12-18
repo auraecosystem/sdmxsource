@@ -24,10 +24,6 @@
 
 namespace Org.Sdmxsource.Sdmx.Api.Builder.Common
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Text;
-
     public interface ICommonStructureQueryParams
     {
     }

@@ -21,19 +21,19 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Xml;
+
+using Estat.Sri.SdmxParseBase.Model;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Util.Attributes;
+
 namespace Estat.Sri.SdmxParseBase.Engine
 {
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Xml;
-
-    using Estat.Sri.SdmxParseBase.Model;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Util.Attributes;
-
     /// <summary>
     ///     The reader.
     /// </summary>
@@ -109,7 +109,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         protected Reader(SdmxNamespaces namespaces, [ValidatedNotNull] SdmxSchema schema, XmlReaderSettings settings)
             : base(namespaces, schema)
         {
-            this._settings = settings;
+            _settings = settings;
         }
 
         /// <summary>
@@ -150,7 +150,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             get
             {
-                return this._attributes;
+                return _attributes;
             }
         }
 
@@ -161,7 +161,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             get
             {
-                return this._elements;
+                return _elements;
             }
         }
 
@@ -172,7 +172,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             get
             {
-                return this._settings;
+                return _settings;
             }
         }
 
@@ -188,7 +188,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </returns>
         protected XmlReader CreateXmlReader(TextReader textReader)
         {
-            return XmlReader.Create(textReader, this._settings);
+            return XmlReader.Create(textReader, _settings);
         }
 
         /// <summary>
@@ -202,7 +202,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </returns>
         protected IHeader ReadHeader(XmlReader reader)
         {
-            var headerReader = new HeaderReader(this.Namespaces, this.TargetSchema);
+            var headerReader = new HeaderReader(Namespaces, TargetSchema);
             return headerReader.Read(reader);
         }
     }

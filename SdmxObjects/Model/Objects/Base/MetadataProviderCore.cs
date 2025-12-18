@@ -20,14 +20,11 @@
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
-using System;
 using System.Collections.Generic;
-using System.Text;
 using Org.Sdmxsource.Sdmx.Api.Model.Diff;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Diff;
 
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
@@ -46,7 +43,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 return false;
             }
-            if (bean.StructureType == this.StructureType)
+            if (bean.StructureType == StructureType)
             {
                 return base.DeepEqualsInternal((IMetadataProvider)bean, includeFinalProperties, diff);
             }

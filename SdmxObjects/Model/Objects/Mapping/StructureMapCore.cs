@@ -21,26 +21,26 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util.Extensions;
+
+using ComponentMapType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.ComponentMapType;
+using StructureMapType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.StructureMapType;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Extensions;
-
-    using ComponentMapType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.ComponentMapType;
-    using StructureMapType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.StructureMapType;
-
     /// <summary>
     ///     The structure map core.
     /// </summary>
@@ -50,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <summary>
         ///     The components.
         /// </summary>
-        private readonly IList<IComponentMapObject> _components;
+        private readonly List<IComponentMapObject> _components;
 
         /// <summary>
         ///     The extension.
@@ -72,19 +72,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         public StructureMapCore(IStructureMapMutableObject structMapType, IStructureSetObject parent)
             : base(structMapType, parent)
         {
-            this._components = new List<IComponentMapObject>();
-            this._extension = structMapType.Extension;
+            _components = new List<IComponentMapObject>();
+            _extension = structMapType.Extension;
             if (structMapType.Components != null)
             {
                 foreach (IComponentMapMutableObject mutable in structMapType.Components)
                 {
-                    this._components.Add(new ComponentMapCore(mutable, this));
+                    _components.Add(new ComponentMapCore(mutable, this));
                 }
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -111,21 +111,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         public StructureMapCore(StructureMapType structMapType, IStructureSetObject parent)
             : base(structMapType, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.StructureMap), parent)
         {
-            this._components = new List<IComponentMapObject>();
-            this.SourceRef = RefUtil.CreateReference(this, structMapType.Source);
-            this.TargetRef = RefUtil.CreateReference(this, structMapType.Target);
+            _components = new List<IComponentMapObject>();
+            SourceRef = RefUtil.CreateReference(this, structMapType.Source);
+            TargetRef = RefUtil.CreateReference(this, structMapType.Target);
             IList<ComponentMapType> componentMapType = structMapType.ComponentMapTypes;
             if (ObjectUtil.ValidCollection(componentMapType))
             {
                 foreach (ComponentMapType compMap in componentMapType)
                 {
-                    this._components.Add(new ComponentMapCore(compMap, this));
+                    _components.Add(new ComponentMapCore(compMap, this));
                 }
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -162,26 +162,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 structMapType.PassNoNull("structMapType").Annotations, 
                 parent)
         {
-            this._components = new List<IComponentMapObject>();
+            _components = new List<IComponentMapObject>();
 
-            this._extension = structMapType.isExtension.Value;
+            _extension = structMapType.isExtension.Value;
             KeyFamilyRefType keyFamilyRef = structMapType.KeyFamilyRef;
 
             if (keyFamilyRef != null)
             {
                 if (keyFamilyRef.URN != null)
                 {
-                    this.SourceRef = new CrossReferenceImpl(this, keyFamilyRef.URN);
+                    SourceRef = new CrossReferenceImpl(this, keyFamilyRef.URN);
                 }
                 else
                 {
                     string agencyId = keyFamilyRef.KeyFamilyAgencyID;
                     if (string.IsNullOrWhiteSpace(agencyId))
                     {
-                        agencyId = this.MaintainableParent.AgencyId;
+                        agencyId = MaintainableParent.AgencyId;
                     }
 
-                    this.SourceRef = new CrossReferenceImpl(
+                    SourceRef = new CrossReferenceImpl(
                         this, 
                         agencyId, 
                         keyFamilyRef.KeyFamilyID, 
@@ -193,17 +193,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 if (structMapType.MetadataStructureRef.URN != null)
                 {
-                    this.SourceRef = new CrossReferenceImpl(this, structMapType.MetadataStructureRef.URN);
+                    SourceRef = new CrossReferenceImpl(this, structMapType.MetadataStructureRef.URN);
                 }
                 else
                 {
                     string agencyId0 = structMapType.KeyFamilyRef.KeyFamilyAgencyID;
                     if (string.IsNullOrWhiteSpace(agencyId0))
                     {
-                        agencyId0 = this.MaintainableParent.AgencyId;
+                        agencyId0 = MaintainableParent.AgencyId;
                     }
 
-                    this.SourceRef = new CrossReferenceImpl(
+                    SourceRef = new CrossReferenceImpl(
                         this, 
                         agencyId0, 
                         structMapType.MetadataStructureRef.MetadataStructureID, 
@@ -217,17 +217,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 if (structMapType.TargetKeyFamilyRef.URN != null)
                 {
-                    this.TargetRef = new CrossReferenceImpl(this, structMapType.TargetKeyFamilyRef.URN);
+                    TargetRef = new CrossReferenceImpl(this, structMapType.TargetKeyFamilyRef.URN);
                 }
                 else
                 {
                     string agencyId1 = structMapType.TargetKeyFamilyRef.KeyFamilyAgencyID;
                     if (string.IsNullOrWhiteSpace(agencyId1))
                     {
-                        agencyId1 = this.MaintainableParent.AgencyId;
+                        agencyId1 = MaintainableParent.AgencyId;
                     }
 
-                    this.TargetRef = new CrossReferenceImpl(
+                    TargetRef = new CrossReferenceImpl(
                         this, 
                         agencyId1, 
                         structMapType.TargetKeyFamilyRef.KeyFamilyID, 
@@ -239,17 +239,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 if (structMapType.TargetMetadataStructureRef.URN != null)
                 {
-                    this.TargetRef = new CrossReferenceImpl(this, structMapType.TargetMetadataStructureRef.URN);
+                    TargetRef = new CrossReferenceImpl(this, structMapType.TargetMetadataStructureRef.URN);
                 }
                 else
                 {
                     string agencyId2 = structMapType.TargetMetadataStructureRef.MetadataStructureAgencyID;
                     if (string.IsNullOrWhiteSpace(agencyId2))
                     {
-                        agencyId2 = this.MaintainableParent.AgencyId;
+                        agencyId2 = MaintainableParent.AgencyId;
                     }
 
-                    this.TargetRef = new CrossReferenceImpl(
+                    TargetRef = new CrossReferenceImpl(
                         this, 
                         agencyId2, 
                         structMapType.TargetMetadataStructureRef.MetadataStructureID, 
@@ -265,13 +265,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                     structMapType.ComponentMap)
                 {
                     var componentMapCore = new ComponentMapCore(compMap, this);
-                    this._components.Add(componentMapCore);
+                    _components.Add(componentMapCore);
                 }
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -286,7 +286,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             get
             {
-                return new List<IComponentMapObject>(this._components);
+                return new List<IComponentMapObject>(_components);
             }
         }
 
@@ -297,7 +297,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             get
             {
-                return this._extension;
+                return _extension;
             }
         }
 
@@ -318,20 +318,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var that = (IStructureMapObject)sdmxObject;
-                if (!this.Equivalent(this._components, that.Components, includeFinalProperties))
+                if (!Equivalent(_components, that.Components, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (this.Extension != that.Extension)
+                if (Extension != that.Extension)
                 {
                     return false;
                 }
 
-                return this.DeepEqualsNameable(that, includeFinalProperties);
+                return DeepEqualsNameable(that, includeFinalProperties);
             }
 
             return false;
@@ -346,7 +346,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this._components, composites);
+            AddToCompositeSet(_components, composites);
             return composites;
         }
 
@@ -356,24 +356,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (this.SourceRef == null)
+            if (SourceRef == null)
             {
                 throw new SdmxSemmanticException("CategorisationStructure Map missing source component");
             }
 
-            if (this.TargetRef == null)
+            if (TargetRef == null)
             {
                 throw new SdmxSemmanticException("CategorisationStructure Map missing target component");
             }
 
-            ISet<SdmxStructureType> allowedTypes = new HashSet<SdmxStructureType>();
+            var allowedTypes = new HashSet<SdmxStructureType>();
             allowedTypes.Add(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
             allowedTypes.Add(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd));
             allowedTypes.Add(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow));
             allowedTypes.Add(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Msd));
 
-            this.VerifyTypes(allowedTypes, this.SourceRef.TargetReference);
-            this.VerifyTypes(allowedTypes, this.TargetRef.TargetReference);
+            VerifyTypes(allowedTypes, SourceRef.TargetReference);
+            VerifyTypes(allowedTypes, TargetRef.TargetReference);
         }
 
         /// <summary>
@@ -388,7 +388,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
-        private void VerifyTypes(ISet<SdmxStructureType> allowedTypes, SdmxStructureType actualType)
+        private static void VerifyTypes(HashSet<SdmxStructureType> allowedTypes, SdmxStructureType actualType)
         {
             if (!allowedTypes.Contains(actualType))
             {

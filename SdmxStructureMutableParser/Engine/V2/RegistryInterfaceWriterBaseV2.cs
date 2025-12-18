@@ -21,21 +21,21 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Xml;
+
+using Estat.Sri.SdmxParseBase.Model;
+using Estat.Sri.SdmxStructureMutableParser.Model;
+using Estat.Sri.SdmxXmlConstants;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
+
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Xml;
-
-    using Estat.Sri.SdmxParseBase.Model;
-    using Estat.Sri.SdmxStructureMutableParser.Model;
-    using Estat.Sri.SdmxXmlConstants;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
-
     /// <summary>
     ///     The registry interface writer base v 2.
     /// </summary>
@@ -66,8 +66,8 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         protected RegistryInterfaceWriterBaseV2(XmlWriter writer, SdmxNamespaces namespaces)
             : base(writer, namespaces)
         {
-            this._commonPrefix = this.Namespaces.Common.Prefix;
-            this._defaultNs = this.Namespaces.Registry;
+            _commonPrefix = Namespaces.Common.Prefix;
+            _defaultNs = Namespaces.Registry;
         }
 
         /// <summary>
@@ -77,7 +77,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         {
             get
             {
-                return this._defaultNs;
+                return _defaultNs;
             }
         }
 
@@ -89,8 +89,8 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </param>
         protected void WriteCodeListRef(IReferenceInfo codelistRef)
         {
-            this.WriteStartElement(this.DefaultNS, ElementNameTable.CodelistRef);
-            this.WriteCommonRef(codelistRef, ElementNameTable.CodelistID);
+            WriteStartElement(DefaultNS, ElementNameTable.CodelistRef);
+            WriteCommonRef(codelistRef, ElementNameTable.CodelistID);
         }
 
         /// <summary>
@@ -103,19 +103,19 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         {
             if (constrain != null)
             {
-                this.WriteStartElement(this.DefaultNS, ElementNameTable.Constraint);
-                this.TryWriteAttribute(AttributeNameTable.ConstraintType, "Content");
-                this.TryToWriteElement(this._commonPrefix, ElementNameTable.ConstraintID, constrain.Id);
-                this.WriteCubeRegion(constrain.IncludedCubeRegion, true);
-                this.WriteCubeRegion(constrain.ExcludedCubeRegion, false);
+                WriteStartElement(DefaultNS, ElementNameTable.Constraint);
+                TryWriteAttribute(AttributeNameTable.ConstraintType, "Content");
+                TryToWriteElement(_commonPrefix, ElementNameTable.ConstraintID, constrain.Id);
+                WriteCubeRegion(constrain.IncludedCubeRegion, true);
+                WriteCubeRegion(constrain.ExcludedCubeRegion, false);
 
                 //////this.WriteMetadataConceptSet(constrain.);
-                this.WriteKeySet(constrain.IncludedSeriesKeys, true);
-                this.WriteKeySet(constrain.ExcludedSeriesKeys, false);
+                WriteKeySet(constrain.IncludedSeriesKeys, true);
+                WriteKeySet(constrain.ExcludedSeriesKeys, false);
 
-                this.WriteReleaseCalendar(constrain.ReleaseCalendar);
-                this.WriteReferencePeriod(constrain.ReferencePeriod);
-                this.WriteEndElement();
+                WriteReleaseCalendar(constrain.ReleaseCalendar);
+                WriteReferencePeriod(constrain.ReferencePeriod);
+                WriteEndElement();
             }
         }
 
@@ -129,18 +129,18 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         {
             if (dataSource != null)
             {
-                this.WriteStartElement(this.DefaultNS, ElementNameTable.Datasource);
-                this.TryToWriteElement(this.DefaultNS, ElementNameTable.SimpleDatasource, dataSource.SimpleDatasource);
+                WriteStartElement(DefaultNS, ElementNameTable.Datasource);
+                TryToWriteElement(DefaultNS, ElementNameTable.SimpleDatasource, dataSource.SimpleDatasource);
                 {
-                    this.WriteStartElement(this.DefaultNS, ElementNameTable.QueryableDatasource);
-                    this.WriteAttribute(AttributeNameTable.isRESTDatasource, dataSource.RESTDatasource);
-                    this.WriteAttribute(AttributeNameTable.isWebServiceDatasource, dataSource.WebServiceDatasource);
-                    this.TryToWriteElement(this.DefaultNS, ElementNameTable.DataUrl, dataSource.DataUrl);
-                    this.TryToWriteElement(this.DefaultNS, ElementNameTable.WSDLUrl, dataSource.WSDLUrl);
-                    this.WriteEndElement();
+                    WriteStartElement(DefaultNS, ElementNameTable.QueryableDatasource);
+                    WriteAttribute(AttributeNameTable.isRESTDatasource, dataSource.RESTDatasource);
+                    WriteAttribute(AttributeNameTable.isWebServiceDatasource, dataSource.WebServiceDatasource);
+                    TryToWriteElement(DefaultNS, ElementNameTable.DataUrl, dataSource.DataUrl);
+                    TryToWriteElement(DefaultNS, ElementNameTable.WSDLUrl, dataSource.WSDLUrl);
+                    WriteEndElement();
                 }
 
-                this.WriteEndElement();
+                WriteEndElement();
             }
         }
 
@@ -164,44 +164,44 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                     var dataflowReferenceInfo = refBean as IDataflowReferenceInfo;
                     if (dataflowReferenceInfo != null)
                     {
-                        this.WriteDataflowRef(dataflowReferenceInfo);
+                        WriteDataflowRef(dataflowReferenceInfo);
                     }
                     else
                     {
-                        this.WriteDataflowRefBasic(refBean);
+                        WriteDataflowRefBasic(refBean);
                     }
 
                     break;
                 case SdmxStructureEnumType.CategoryScheme:
-                    this.WriteCategorySchemeRef(refBean);
+                    WriteCategorySchemeRef(refBean);
                     break;
                 case SdmxStructureEnumType.CodeList:
-                    this.WriteCodeListRef(refBean);
+                    WriteCodeListRef(refBean);
                     break;
                 case SdmxStructureEnumType.ConceptScheme:
-                    this.WriteConceptSchemeRef(refBean);
+                    WriteConceptSchemeRef(refBean);
                     break;
                 case SdmxStructureEnumType.OrganisationScheme:
-                    this.WriteOrganisationSchemeRef(refBean);
+                    WriteOrganisationSchemeRef(refBean);
                     break;
                 case SdmxStructureEnumType.Dsd:
-                    this.WriteDsdRef(refBean);
+                    WriteDsdRef(refBean);
                     break;
                 case SdmxStructureEnumType.Msd:
-                    this.WriteMetadataStructureRef(refBean);
+                    WriteMetadataStructureRef(refBean);
                     break;
                 case SdmxStructureEnumType.MetadataFlow:
-                    this.WriteMetadataflowRef(refBean);
+                    WriteMetadataflowRef(refBean);
                     break;
                 case SdmxStructureEnumType.HierarchicalCodelist:
-                    this.WriteHierarchicalCodeListRef(refBean);
+                    WriteHierarchicalCodeListRef(refBean);
                     break;
 
                 default:
                     return;
             }
 
-            this.WriteEndElement();
+            WriteEndElement();
         }
 
         /// <summary>
@@ -218,14 +218,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 throw new ArgumentNullException("statusMessage");
             }
 
-            this.WriteStartElement(this.DefaultNS, ElementNameTable.StatusMessage);
-            this.TryWriteAttribute(AttributeNameTable.status, statusMessage.Status.ToString());
+            WriteStartElement(DefaultNS, ElementNameTable.StatusMessage);
+            TryWriteAttribute(AttributeNameTable.status, statusMessage.Status.ToString());
             foreach (ITextTypeWrapperMutableObject text in statusMessage.MessageTexts)
             {
-                this.WriteTextType(this.DefaultNS, text, ElementNameTable.MessageText);
+                WriteTextType(DefaultNS, text, ElementNameTable.MessageText);
             }
 
-            this.WriteEndElement(); // </StatusMessage>
+            WriteEndElement(); // </StatusMessage>
         }
 
         /// <summary>
@@ -236,8 +236,8 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </param>
         private void WriteCategorySchemeRef(IReferenceInfo categorySchemeRefBean)
         {
-            this.WriteStartElement(this.DefaultNS, ElementNameTable.CategorySchemeRef);
-            this.WriteCommonRef(categorySchemeRefBean, ElementNameTable.CategorySchemeID);
+            WriteStartElement(DefaultNS, ElementNameTable.CategorySchemeRef);
+            WriteCommonRef(categorySchemeRefBean, ElementNameTable.CategorySchemeID);
         }
 
         /// <summary>
@@ -251,10 +251,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </param>
         private void WriteCommonRef(IReferenceInfo refBean, ElementNameTable id)
         {
-            this.TryToWriteElement(this.DefaultNS, ElementNameTable.URN, refBean.URN);
-            this.TryToWriteElement(this.DefaultNS, ElementNameTable.AgencyID, refBean.AgencyId);
-            this.TryToWriteElement(this.DefaultNS, id, refBean.ID);
-            this.TryToWriteElement(this.DefaultNS, ElementNameTable.Version, refBean.Version);
+            TryToWriteElement(DefaultNS, ElementNameTable.URN, refBean.URN);
+            TryToWriteElement(DefaultNS, ElementNameTable.AgencyID, refBean.AgencyId);
+            TryToWriteElement(DefaultNS, id, refBean.ID);
+            TryToWriteElement(DefaultNS, ElementNameTable.Version, refBean.Version);
         }
 
         /// <summary>
@@ -265,8 +265,8 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </param>
         private void WriteConceptSchemeRef(IReferenceInfo conceptScheme)
         {
-            this.WriteStartElement(this.DefaultNS, ElementNameTable.ConceptSchemeRef);
-            this.WriteCommonRef(conceptScheme, ElementNameTable.ConceptSchemeID);
+            WriteStartElement(DefaultNS, ElementNameTable.ConceptSchemeRef);
+            WriteCommonRef(conceptScheme, ElementNameTable.ConceptSchemeID);
         }
 
         /// <summary>
@@ -282,14 +282,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         {
             if (cubeRegion != null)
             {
-                this.WriteStartElement(this._commonPrefix, ElementNameTable.CubeRegion);
-                this.WriteAttribute(AttributeNameTable.isIncluded, isIncluded);
+                WriteStartElement(_commonPrefix, ElementNameTable.CubeRegion);
+                WriteAttribute(AttributeNameTable.isIncluded, isIncluded);
                 foreach (IKeyValuesMutable member in cubeRegion.KeyValues)
                 {
-                    this.WriteMember(member, isIncluded);
+                    WriteMember(member, isIncluded);
                 }
 
-                this.WriteEndElement();
+                WriteEndElement();
             }
         }
 
@@ -301,10 +301,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </param>
         private void WriteDataflowRef(IDataflowReferenceInfo dataflow)
         {
-            this.WriteDataflowRefBasic(dataflow);
+            WriteDataflowRefBasic(dataflow);
 
             ////this.WriteDataSource(dataflow.Datasource);
-            this.WriteConstrain(dataflow.Constraint);
+            WriteConstrain(dataflow.Constraint);
         }
 
         /// <summary>
@@ -315,8 +315,8 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </param>
         private void WriteDataflowRefBasic(IReferenceInfo dataflow)
         {
-            this.WriteStartElement(this.DefaultNS, ElementNameTable.DataflowRef);
-            this.WriteCommonRef(dataflow, ElementNameTable.DataflowID);
+            WriteStartElement(DefaultNS, ElementNameTable.DataflowRef);
+            WriteCommonRef(dataflow, ElementNameTable.DataflowID);
         }
 
         /// <summary>
@@ -327,8 +327,8 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </param>
         private void WriteDsdRef(IReferenceInfo bean)
         {
-            this.WriteStartElement(this.DefaultNS, ElementNameTable.KeyFamilyRef);
-            this.WriteCommonRef(bean, ElementNameTable.KeyFamilyID);
+            WriteStartElement(DefaultNS, ElementNameTable.KeyFamilyRef);
+            WriteCommonRef(bean, ElementNameTable.KeyFamilyID);
         }
 
         /// <summary>
@@ -339,8 +339,8 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </param>
         private void WriteHierarchicalCodeListRef(IReferenceInfo bean)
         {
-            this.WriteStartElement(this.DefaultNS, ElementNameTable.HierarchicalCodelistRef);
-            this.WriteCommonRef(bean, ElementNameTable.HierarchicalCodelistID);
+            WriteStartElement(DefaultNS, ElementNameTable.HierarchicalCodelistRef);
+            WriteCommonRef(bean, ElementNameTable.HierarchicalCodelistID);
         }
 
         /// <summary>
@@ -353,14 +353,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         {
             if (key != null)
             {
-                this.WriteStartElement(this.DefaultNS, ElementNameTable.Key);
+                WriteStartElement(DefaultNS, ElementNameTable.Key);
                 foreach (IKeyValue keyValue in key)
                 {
-                    this.TryToWriteElement(this.DefaultNS, ElementNameTable.ComponentRef, keyValue.Concept);
-                    this.TryToWriteElement(this.DefaultNS, ElementNameTable.Value, keyValue.Code);
+                    TryToWriteElement(DefaultNS, ElementNameTable.ComponentRef, keyValue.Concept);
+                    TryToWriteElement(DefaultNS, ElementNameTable.Value, keyValue.Code);
                 }
 
-                this.WriteEndElement();
+                WriteEndElement();
             }
         }
 
@@ -379,10 +379,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             {
                 foreach (IConstrainedDataKeyMutableObject keyValue in set.ConstrainedDataKeys)
                 {
-                    this.WriteStartElement(this.DefaultNS, ElementNameTable.KeySet);
-                    this.WriteAttribute(AttributeNameTable.isIncluded, isIncluded);
-                    this.WriteKey(keyValue.KeyValues);
-                    this.WriteEndElement();
+                    WriteStartElement(DefaultNS, ElementNameTable.KeySet);
+                    WriteAttribute(AttributeNameTable.isIncluded, isIncluded);
+                    WriteKey(keyValue.KeyValues);
+                    WriteEndElement();
                 }
             }
         }
@@ -400,15 +400,15 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         {
             if (member != null)
             {
-                this.WriteStartElement(this._commonPrefix, ElementNameTable.Member);
-                this.WriteAttribute(AttributeNameTable.isIncluded, isIncluded);
-                this.TryToWriteElement(this._commonPrefix, ElementNameTable.ComponentRef, member.Id);
+                WriteStartElement(_commonPrefix, ElementNameTable.Member);
+                WriteAttribute(AttributeNameTable.isIncluded, isIncluded);
+                TryToWriteElement(_commonPrefix, ElementNameTable.ComponentRef, member.Id);
                 foreach (string memberValue in member.KeyValues)
                 {
-                    this.WriteMemberValue(memberValue);
+                    WriteMemberValue(memberValue);
                 }
 
-                this.WriteEndElement();
+                WriteEndElement();
             }
         }
 
@@ -422,9 +422,9 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         {
             if (memberValue != null)
             {
-                this.WriteStartElement(this._commonPrefix, ElementNameTable.MemberValue);
-                this.TryToWriteElement(this._commonPrefix, ElementNameTable.Value, memberValue);
-                this.WriteEndElement();
+                WriteStartElement(_commonPrefix, ElementNameTable.MemberValue);
+                TryToWriteElement(_commonPrefix, ElementNameTable.Value, memberValue);
+                WriteEndElement();
             }
         }
 
@@ -436,8 +436,8 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </param>
         private void WriteMetadataflowRef(IReferenceInfo dataflow)
         {
-            this.WriteStartElement(this.DefaultNS, ElementNameTable.MetadataflowRef);
-            this.WriteCommonRef(dataflow, ElementNameTable.MetadataflowID);
+            WriteStartElement(DefaultNS, ElementNameTable.MetadataflowRef);
+            WriteCommonRef(dataflow, ElementNameTable.MetadataflowID);
 
             ////this.WriteDataSource(dataflow.Datasource);
             ////this.WriteConstrain(dataflow.Constraint);
@@ -451,8 +451,8 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </param>
         private void WriteMetadataStructureRef(IReferenceInfo bean)
         {
-            this.WriteStartElement(this.DefaultNS, ElementNameTable.MetadataStructureRef);
-            this.WriteCommonRef(bean, ElementNameTable.MetadataStructureID);
+            WriteStartElement(DefaultNS, ElementNameTable.MetadataStructureRef);
+            WriteCommonRef(bean, ElementNameTable.MetadataStructureID);
         }
 
         /// <summary>
@@ -463,8 +463,8 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </param>
         private void WriteOrganisationSchemeRef(IReferenceInfo bean)
         {
-            this.WriteStartElement(this.DefaultNS, ElementNameTable.OrganisationSchemeRef);
-            this.WriteCommonRef(bean, ElementNameTable.OrganisationSchemeID);
+            WriteStartElement(DefaultNS, ElementNameTable.OrganisationSchemeRef);
+            WriteCommonRef(bean, ElementNameTable.OrganisationSchemeID);
         }
 
         /// <summary>
@@ -477,10 +477,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         {
             if (period != null)
             {
-                this.WriteStartElement(this._commonPrefix, ElementNameTable.ReferencePeriod);
-                this.TryWriteAttribute(AttributeNameTable.startTime, period.StartTime);
-                this.TryWriteAttribute(AttributeNameTable.endTime, period.EndTime);
-                this.WriteEndElement();
+                WriteStartElement(_commonPrefix, ElementNameTable.ReferencePeriod);
+                TryWriteAttribute(AttributeNameTable.startTime, period.StartTime);
+                TryWriteAttribute(AttributeNameTable.endTime, period.EndTime);
+                WriteEndElement();
             }
         }
 
@@ -494,11 +494,11 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         {
             if (releaseCalendar != null)
             {
-                this.WriteStartElement(this._commonPrefix, ElementNameTable.ReleaseCalendar);
-                this.TryToWriteElement(this._commonPrefix, ElementNameTable.Periodicity, releaseCalendar.Periodicity);
-                this.TryToWriteElement(this._commonPrefix, ElementNameTable.Offset, releaseCalendar.Offset);
-                this.TryToWriteElement(this._commonPrefix, ElementNameTable.Tolerance, releaseCalendar.Tolerance);
-                this.WriteEndElement();
+                WriteStartElement(_commonPrefix, ElementNameTable.ReleaseCalendar);
+                TryToWriteElement(_commonPrefix, ElementNameTable.Periodicity, releaseCalendar.Periodicity);
+                TryToWriteElement(_commonPrefix, ElementNameTable.Offset, releaseCalendar.Offset);
+                TryToWriteElement(_commonPrefix, ElementNameTable.Tolerance, releaseCalendar.Tolerance);
+                WriteEndElement();
             }
         }
     }

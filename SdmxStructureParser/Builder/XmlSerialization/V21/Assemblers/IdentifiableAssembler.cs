@@ -22,20 +22,18 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using Org.Sdmxsource.Sdmx.Util;
 using Org.Sdmxsource.Util;
+using System;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Util.Objects;
+
+using Org.Sdmxsource.Util.Attributes;
 
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers
 {
-    using System;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Util.Objects;
-
-    using Org.Sdmxsource.Util.Attributes;
-
     /// <summary>
     ///     The identifiable bean assembler.
     /// </summary>
@@ -64,9 +62,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                 throw new ArgumentNullException("assembleFrom");
             }
 
-            if (this.HasAnnotations(assembleFrom))
+            if (HasAnnotations(assembleFrom))
             {
-                assembleInto.Annotations = new Annotations(this.GetAnnotationsType(assembleFrom));
+                assembleInto.Annotations = new Annotations(GetAnnotationsType(assembleFrom));
             }
 
             string str0 = assembleFrom.Id;

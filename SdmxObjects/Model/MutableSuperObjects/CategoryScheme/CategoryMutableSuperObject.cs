@@ -21,14 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.CategoryScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.CategoryScheme;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.CategoryScheme
 {
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
-
     /// <summary>
     ///     CategoryMutableSuperObject class
     /// </summary>
@@ -48,13 +48,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.CategorySche
             ICategoryMutableSuperObject parent)
             : base(categopryScheme, cat)
         {
-            this.Parent = parent;
-            this.Children = new List<ICategoryMutableSuperObject>();
+            Parent = parent;
+            Children = new List<ICategoryMutableSuperObject>();
             if (cat.HasChildren())
             {
                 foreach (var child in cat.Children)
                 {
-                    this.Children.Add(new CategoryMutableSuperObject(categopryScheme, child, this));
+                    Children.Add(new CategoryMutableSuperObject(categopryScheme, child, this));
                 }
             }
         }
@@ -64,7 +64,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.CategorySche
         /// </summary>
         public CategoryMutableSuperObject()
         {
-            this.Children = new List<ICategoryMutableSuperObject>();
+            Children = new List<ICategoryMutableSuperObject>();
         }
 
         /// <summary>

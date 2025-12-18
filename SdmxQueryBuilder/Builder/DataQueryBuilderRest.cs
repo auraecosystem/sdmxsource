@@ -21,24 +21,22 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Util.Date;
+
 namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
 {
-    #region Using Directives
-
-    using System;
-    using System.Collections.Generic;
-    using System.Text;
-
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Util.Date;
-
-    #endregion
-
     /// <summary>
     /// SDMX REST v1.x data query builder
     /// Only SDMX REST v1.x data features go in here as defined by:
@@ -71,7 +69,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
 
             AppendDataflow(dataQuery, sb);
 
-            IDictionary<string, ISet<string>> selections = new Dictionary<string, ISet<string>>();
+            var selections = new Dictionary<string, ISet<string>>();
 
             DateTime? dateFrom = null;
             DateTime? dateTo = null;
@@ -106,7 +104,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
 
             AppendProvider(dataQuery, sb);
 
-            this.AppendParameter(dataQuery, sb, dateFrom, dateTo);
+            AppendParameter(dataQuery, sb, dateFrom, dateTo);
 
             return sb.ToString();
         }
@@ -117,7 +115,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
         /// <param name="keyFamily">The key family.</param>
         /// <param name="sb">The buffer to append to.</param>
         /// <param name="selections">The selections.</param>
-        private static void AppendDimensions(IDataStructureObject keyFamily, StringBuilder sb, IDictionary<string, ISet<string>> selections)
+        private static void AppendDimensions(IDataStructureObject keyFamily, StringBuilder sb, Dictionary<string, ISet<string>> selections)
         {
             string concatPeriod = string.Empty;
 
@@ -224,42 +222,42 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
         /// <param name="sb">The buffer to append to.</param>
         /// <param name="dateFrom">The date from.</param>
         /// <param name="dateTo">The date to.</param>
-        private void AppendParameter(IDataQuery dataQuery, StringBuilder sb, DateTime? dateFrom, DateTime? dateTo)
+        private static void AppendParameter(IDataQuery dataQuery, StringBuilder sb, DateTime? dateFrom, DateTime? dateTo)
         {
             bool firstAppend = true;
             if (dataQuery.FirstNObservations != null && dataQuery.FirstNObservations != 0)
             {
-                this.AppendParam(true, "firstNObservations", dataQuery.FirstNObservations, sb);
+                AppendParam(true, "firstNObservations", dataQuery.FirstNObservations, sb);
                 firstAppend = false;
             }
 
             if (dataQuery.LastNObservations != null && dataQuery.LastNObservations != 0)
             {
-                this.AppendParam(firstAppend, "lastNObservations", dataQuery.LastNObservations, sb);
+                AppendParam(firstAppend, "lastNObservations", dataQuery.LastNObservations, sb);
                 firstAppend = false;
             }
 
             if (dataQuery.DataQueryDetail != null)
             {
-                this.AppendParam(firstAppend, "detail", dataQuery.DataQueryDetail.RestParam, sb);
+                AppendParam(firstAppend, "detail", dataQuery.DataQueryDetail.RestParam, sb);
                 firstAppend = false;
             }
 
             if (dateFrom != null)
             {
-                this.AppendParam(firstAppend, "startPeriod", DateUtil.FormatDate(dateFrom.Value, TimeFormatEnumType.Date), sb);
+                AppendParam(firstAppend, "startPeriod", DateUtil.FormatDate(dateFrom.Value, TimeFormatEnumType.Date), sb);
                 firstAppend = false;
             }
 
             if (dateTo != null)
             {
-                this.AppendParam(firstAppend, "endPeriod", DateUtil.FormatDate(dateTo.Value, TimeFormatEnumType.Date), sb);
+                AppendParam(firstAppend, "endPeriod", DateUtil.FormatDate(dateTo.Value, TimeFormatEnumType.Date), sb);
                 firstAppend = false;
             }
 
             if (dataQuery.DimensionAtObservation != null)
             {
-                this.AppendParam(firstAppend, "dimensionAtObservation", dataQuery.DimensionAtObservation, sb);
+                AppendParam(firstAppend, "dimensionAtObservation", dataQuery.DimensionAtObservation, sb);
             }
 
             if(dateFrom == null && dateTo == null && dataQuery.TimeFilters?.Count == 1)
@@ -269,11 +267,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
                 ICommonTimePeriodFilter commonTimePeriodFilter = dataQuery.TimeFilters[0];
                 if (commonTimePeriodFilter.StartOrEqualPeriod != null)
                 {
-                    this.AppendParam(firstAppend, "startPeriod", commonTimePeriodFilter.StartOrEqualPeriod, sb);
+                    AppendParam(firstAppend, "startPeriod", commonTimePeriodFilter.StartOrEqualPeriod, sb);
                 }
                 if (commonTimePeriodFilter.EndPeriod != null)
                 {
-                    this.AppendParam(firstAppend, "endPeriod", commonTimePeriodFilter.StartOrEqualPeriod, sb);
+                    AppendParam(firstAppend, "endPeriod", commonTimePeriodFilter.StartOrEqualPeriod, sb);
                 }
             }
         }
@@ -285,7 +283,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
         /// <param name="param">The parameter</param>
         /// <param name="value">The value</param>
         /// <param name="sb">The string builder</param>
-        private void AppendParam(bool firstAppend, string param, object value, StringBuilder sb)
+        private static void AppendParam(bool firstAppend, string param, object value, StringBuilder sb)
         {
             if (firstAppend)
             {

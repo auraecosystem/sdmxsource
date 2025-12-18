@@ -21,18 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Xml;
+
+using Estat.Sri.SdmxParseBase.Model;
+using Estat.Sri.SdmxXmlConstants;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
+using Org.Sdmxsource.Sdmx.Util.Exception;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 {
-    using System;
-    using System.Xml;
-
-    using Estat.Sri.SdmxParseBase.Model;
-    using Estat.Sri.SdmxXmlConstants;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
-    using Org.Sdmxsource.Sdmx.Util.Exception;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-
     /// <summary>
     ///     This class provides the method to read a SDMX Structure Message and output a <see cref="IMutableObjects" />
     /// </summary>
@@ -98,9 +98,9 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 return null;
             }
 
-            this.ReadHeader(reader);
+            ReadHeader(reader);
 
-            return this.Read(reader, new MutableObjectsImpl());
+            return Read(reader, new MutableObjectsImpl());
         }
 
         /// <summary>
@@ -117,7 +117,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </returns>
         protected override ElementActions HandleTopLevel(IMutableObjects parent, object localName)
         {
-            this.HandleTopLevelBase(parent, localName);
+            HandleTopLevelBase(parent, localName);
             return null;
         }
 

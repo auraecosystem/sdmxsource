@@ -1,8 +1,8 @@
+using System;
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Base
 {
-    using System;
-    using System.Collections.Generic;
-
     /// <summary>
     /// Defines a StartPeriod and EndPeriod, both start period and end period are optional, however an SdmxPeriod must contain at least one or the other (or both).
     /// Can be compared by first comparing the start period, and then the end period, where a null start period is seen as earlier then a specified start period, and

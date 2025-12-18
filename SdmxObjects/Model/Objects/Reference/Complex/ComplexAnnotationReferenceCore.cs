@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ComplexAnnotationReferenceCore.cs" company="EUROSTAT">
 //   Date Created : 2013-05-31
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,16 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
 {
-    #region Using directives
-
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
-
-    #endregion
-
     /// <summary>
     ///     The complex annotation reference.
     /// </summary>
@@ -69,9 +67,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
             IComplexTextReference titleRef, 
             IComplexTextReference textRef)
         {
-            this._typeRef = typeRef;
-            this._titleRef = titleRef;
-            this._textRef = textRef;
+            _typeRef = typeRef;
+            _titleRef = titleRef;
+            _textRef = textRef;
         }
 
         /// <summary>
@@ -81,7 +79,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return this._textRef;
+                return _textRef;
             }
         }
 
@@ -92,7 +90,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return this._titleRef;
+                return _titleRef;
             }
         }
 
@@ -103,7 +101,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return this._typeRef;
+                return _typeRef;
             }
         }
     }

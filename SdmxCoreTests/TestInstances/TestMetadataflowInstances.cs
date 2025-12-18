@@ -1,12 +1,12 @@
+using Io.Sdmx.Im.Util.Model;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
 
 namespace SdmxCoreTests.TestInstances
 {
-    using Io.Sdmx.Im.Util.Model;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     public class TestMetadataflowInstances
     {
         /// <summary>

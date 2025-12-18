@@ -21,12 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+
 namespace Org.Sdmxsource.Sdmx.Util.Date
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-
     /// <summary>
     ///     Tri-annual frequency
     /// T1 : 01/01 to 30/04
@@ -72,7 +72,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         public TriAnnual()
             : base(TimeFormatEnumType.ThirdOfYear)
         {
-            this._noGesmes = new GesmesPeriod(this);
+            _noGesmes = new GesmesPeriod(this);
         }
 
         /// <summary>
@@ -161,7 +161,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <inheritdoc />
         public override DateTimeOffset ToDateTimeOffSet(string sdmxPeriod, bool start)
         {
-            return PeriodicityHelper.ConvertToDateTimeOffSet(sdmxPeriod, this.MonthsPerPeriod, start, this.DigitStart, _formatSize);
+            return PeriodicityHelper.ConvertToDateTimeOffSet(sdmxPeriod, MonthsPerPeriod, start, DigitStart, _formatSize);
         }
 
         /// <inheritdoc />
@@ -183,13 +183,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <inheritdoc/>
         public string ToString(DateTimeOffset time, bool isStartPeriod)
         {
-            return this.ToString(time);
+            return ToString(time);
         }
 
         /// <inheritdoc />
         public override string ToString(DateTimeOffset time)
         {
-            return PeriodicityHelper.ConvertToString(time, this.MonthsPerPeriod, this.PeriodPrefix);
+            return PeriodicityHelper.ConvertToString(time, MonthsPerPeriod, PeriodPrefix);
         }     
     }
 }

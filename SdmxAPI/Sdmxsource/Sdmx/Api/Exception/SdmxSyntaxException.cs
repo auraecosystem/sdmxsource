@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="SdmxSyntaxException.cs" company="EUROSTAT">
 //   Date Created : 2013-05-10
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,17 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Runtime.Serialization;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using SysException = System.Exception;
+
 namespace Org.Sdmxsource.Sdmx.Api.Exception
 {
-    #region Using Directives
-
-    using System;
-    using System.Runtime.Serialization;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-
-    #endregion
-
     /// <summary>
     ///     Access exception is a specialized form of SdmxException which
     ///     has a fixed Sdmx Exception type of SyntaxError
@@ -84,7 +83,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         ///     Initializes a new instance of the <see cref="SdmxSyntaxException" /> class.
         /// </summary>
         /// <param name="exception">The exception.</param>
-        public SdmxSyntaxException(Exception exception)
+        public SdmxSyntaxException(SysException exception)
             : base(exception, _sdmxErrorCode, null, null)
         {
         }
@@ -99,7 +98,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <param name="exceptionCode">
         ///     The exception code
         /// </param>
-        public SdmxSyntaxException(Exception exception, ExceptionCode exceptionCode)
+        public SdmxSyntaxException(SysException exception, ExceptionCode exceptionCode)
             : base(exception, _sdmxErrorCode, exceptionCode, null)
         {
         }
@@ -117,7 +116,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <param name="args">
         ///     The args
         /// </param>
-        public SdmxSyntaxException(Exception exception, ExceptionCode exceptionCode, params object[] args)
+        public SdmxSyntaxException(SysException exception, ExceptionCode exceptionCode, params object[] args)
             : base(exception, _sdmxErrorCode, exceptionCode, args)
         {
         }
@@ -134,7 +133,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         ///     The exception that is the cause of the current exception, or a null reference (Nothing in Visual Basic) if no inner
         ///     exception is specified.
         /// </param>
-        public SdmxSyntaxException(string errorMessage, Exception innerException)
+        public SdmxSyntaxException(string errorMessage, SysException innerException)
             : base(innerException, _sdmxErrorCode, errorMessage)
         {
         }

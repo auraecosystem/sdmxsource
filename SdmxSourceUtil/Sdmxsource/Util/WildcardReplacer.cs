@@ -21,9 +21,6 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-using System;
-using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query;
-
 namespace Org.Sdmxsource.Util
 {
     public static class WildcardHelper

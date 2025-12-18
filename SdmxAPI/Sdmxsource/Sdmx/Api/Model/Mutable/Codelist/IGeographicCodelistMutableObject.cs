@@ -21,17 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist
 {
-    #region Using directives
-
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ValidityPeriod;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-
-    #endregion
-
     /// <summary>
     ///     The CodelistMutableObject interface.
     /// </summary>

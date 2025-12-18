@@ -21,33 +21,33 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+using log4net;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util.Email;
+
+using AgencyScheme = Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant.AgencyScheme;
+using SubscriptionType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry.SubscriptionType;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-
-    using log4net;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Email;
-
-    using AgencyScheme = Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant.AgencyScheme;
-    using SubscriptionType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry.SubscriptionType;
-
     /// <summary>
     ///     The subscription object core.
     /// </summary>
@@ -63,12 +63,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     The _http post to.
         /// </summary>
-        private readonly IList<string> _httpPostTo;
+        private readonly List<string> _httpPostTo;
 
         /// <summary>
         ///     The _mail to.
         /// </summary>
-        private readonly IList<string> _mailTo;
+        private readonly List<string> _mailTo;
 
         /// <summary>
         ///     The _owner.
@@ -78,7 +78,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     The _references.
         /// </summary>
-        private readonly IList<IStructureReference> _references;
+        private readonly List<IStructureReference> _references;
 
         /// <summary>
         ///     The urn.
@@ -99,41 +99,41 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         public SubscriptionObjectCore(ISubscriptionMutableObject mutable)
             : base(mutable)
         {
-            this._mailTo = new List<string>();
-            this._httpPostTo = new List<string>();
-            this._references = new List<IStructureReference>();
+            _mailTo = new List<string>();
+            _httpPostTo = new List<string>();
+            _references = new List<IStructureReference>();
             _log.Debug("Building Subscription from Mutable Object");
             if (mutable.Owner != null)
             {
-                this._owner = new CrossReferenceImpl(this, mutable.Owner);
+                _owner = new CrossReferenceImpl(this, mutable.Owner);
             }
 
             if (mutable.MailTo != null)
             {
-                this._mailTo = new List<string>(mutable.MailTo);
+                _mailTo = new List<string>(mutable.MailTo);
             }
 
             if (mutable.HttpPostTo != null)
             {
-                this._httpPostTo = new List<string>(mutable.HttpPostTo);
+                _httpPostTo = new List<string>(mutable.HttpPostTo);
             }
 
             if (mutable.References != null)
             {
                 foreach (IStructureReference structureReference in mutable.References)
                 {
-                    this._references.Add(structureReference.CreateCopy());
+                    _references.Add(structureReference.CreateCopy());
                 }
             }
 
-            this._subscriptionType = mutable.SubscriptionType;
-            this.Validate();
-            this._urn = new Uri(
+            _subscriptionType = mutable.SubscriptionType;
+            Validate();
+            _urn = new Uri(
                 base.Urn, 
-                "." + this._owner.ChildReference.Id + "." + this._owner.TargetReference.UrnClass);
+                "." + _owner.ChildReference.Id + "." + _owner.TargetReference.UrnClass);
             if (_log.IsDebugEnabled)
             {
-                _log.DebugFormat("subscription Built {0}", this._urn);
+                _log.DebugFormat("subscription Built {0}", _urn);
             }
         }
 
@@ -167,27 +167,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 throw new ArgumentNullException("subscription");
             }
 
-            this._mailTo = new List<string>();
-            this._httpPostTo = new List<string>();
-            this._references = new List<IStructureReference>();
+            _mailTo = new List<string>();
+            _httpPostTo = new List<string>();
+            _references = new List<IStructureReference>();
             _log.Debug("Building Subscription from 2.1 SDMX");
             if (subscription.Organisation != null)
             {
-                this._owner = RefUtil.CreateReference(this, subscription.Organisation);
+                _owner = RefUtil.CreateReference(this, subscription.Organisation);
             }
 
             if (subscription.ValidityPeriod != null)
             {
                 if (subscription.ValidityPeriod.StartDate != default(DateTime))
                 {
-                    this.StartDate = new SdmxDateCore(
+                    StartDate = new SdmxDateCore(
                         subscription.ValidityPeriod.StartDate, 
                         TimeFormatEnumType.DateTime);
                 }
 
                 if (subscription.ValidityPeriod.EndDate != default(DateTime))
                 {
-                    this.EndDate = new SdmxDateCore(subscription.ValidityPeriod.EndDate, TimeFormatEnumType.DateTime);
+                    EndDate = new SdmxDateCore(subscription.ValidityPeriod.EndDate, TimeFormatEnumType.DateTime);
                 }
             }
 
@@ -195,7 +195,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 foreach (NotificationURLType not in subscription.NotificationHTTP)
                 {
-                    this._httpPostTo.Add(not.TypedValue.ToString());
+                    _httpPostTo.Add(not.TypedValue.ToString());
                 }
             }
 
@@ -203,7 +203,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 foreach (NotificationURLType not0 in subscription.NotificationMailTo)
                 {
-                    this._mailTo.Add(not0.TypedValue.ToString());
+                    _mailTo.Add(not0.TypedValue.ToString());
                 }
             }
 
@@ -211,20 +211,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 EventSelectorType eventSelector = subscription.EventSelector;
 
-                this.BuildStructureRepositoryEvents(eventSelector);
+                BuildStructureRepositoryEvents(eventSelector);
 
-                this.BuildDataRegistrationEvents(eventSelector);
+                BuildDataRegistrationEvents(eventSelector);
 
-                this.BuildMetadataRegistrationEvents(eventSelector);
+                BuildMetadataRegistrationEvents(eventSelector);
             }
 
-            this.Validate();
-            this._urn = new Uri(
+            Validate();
+            _urn = new Uri(
                 base.Urn, 
-                "." + this._owner.ChildReference.Id + "." + this._owner.TargetReference.UrnClass);
+                "." + _owner.ChildReference.Id + "." + _owner.TargetReference.UrnClass);
             if (_log.IsDebugEnabled)
             {
-                _log.DebugFormat("subscription Built {0}", this._urn);
+                _log.DebugFormat("subscription Built {0}", _urn);
             }
         }
 
@@ -243,10 +243,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         private SubscriptionObjectCore(IMaintainableObject agencyScheme, Uri actualLocation, bool isServiceUrl)
             : base(agencyScheme, actualLocation, isServiceUrl)
         {
-            this._mailTo = new List<string>();
-            this._httpPostTo = new List<string>();
-            this._references = new List<IStructureReference>();
-            this._urn = new Uri(base.Urn, "." + this._owner.ChildReference.Id + "." + this._owner.TargetReference.UrnClass);
+            _mailTo = new List<string>();
+            _httpPostTo = new List<string>();
+            _references = new List<IStructureReference>();
+            _urn = new Uri(base.Urn, "." + _owner.ChildReference.Id + "." + _owner.TargetReference.UrnClass);
         }
 
         /// <summary>
@@ -261,7 +261,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return new List<string>(this._httpPostTo);
+                return new List<string>(_httpPostTo);
             }
         }
 
@@ -272,7 +272,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return new List<string>(this._mailTo);
+                return new List<string>(_mailTo);
             }
         }
 
@@ -294,7 +294,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this._owner;
+                return _owner;
             }
         }
 
@@ -305,7 +305,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return new List<IStructureReference>(this._references);
+                return new List<IStructureReference>(_references);
             }
         }
 
@@ -316,7 +316,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this._subscriptionType;
+                return _subscriptionType;
             }
         }
 
@@ -330,7 +330,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 // if(owner.getTargetReference() == SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AGENCY)) {
                 // return super.getUrn();
                 // }
-                return this._urn;
+                return _urn;
             }
         }
 
@@ -384,19 +384,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
         private string GetAgencyId()
         {
-            if (this._owner.TargetReference == SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Agency))
+            if (_owner.TargetReference == SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Agency))
             {
-                if (this._owner.MaintainableReference.AgencyId.Equals(AgencyScheme.DefaultScheme))
+                if (_owner.MaintainableReference.AgencyId.Equals(AgencyScheme.DefaultScheme))
                 {
-                    return this._owner.ChildReference.Id;
+                    return _owner.ChildReference.Id;
                 }
 
-                return this._owner.IdentifiableIds.Aggregate(
-                    this._owner.MaintainableReference.AgencyId,
+                return _owner.IdentifiableIds.Aggregate(
+                    _owner.MaintainableReference.AgencyId,
                     (current, currentIdentId) => current + ("." + currentIdentId));
             }
 
-            return this._owner.MaintainableReference.AgencyId;
+            return _owner.MaintainableReference.AgencyId;
         }
 
         /// <summary>
@@ -454,7 +454,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 if (vot.URN != null)
                 {
                     // FUNC Test the urn is of the correct type?
-                    this._references.Add(new StructureReferenceImpl(vot.URN));
+                    _references.Add(new StructureReferenceImpl(vot.URN));
                 }
                 else
                 {
@@ -474,12 +474,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     {
                         foreach (string agencyId in agencyIds)
                         {
-                            this._references.Add(new StructureReferenceImpl(agencyId, id, version, structureType));
+                            _references.Add(new StructureReferenceImpl(agencyId, id, version, structureType));
                         }
                     }
                     else
                     {
-                        this._references.Add(new StructureReferenceImpl(null, id, version, structureType));
+                        _references.Add(new StructureReferenceImpl(null, id, version, structureType));
                     }
                 }
             }
@@ -500,12 +500,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 if (evt0.URN != null)
                 {
-                    this._references.Add(new StructureReferenceImpl(evt0.URN));
+                    _references.Add(new StructureReferenceImpl(evt0.URN));
                 }
                 else
                 {
                     MaintainableQueryType queryType = evt0.Ref;
-                    this._references.Add(
+                    _references.Add(
                         new StructureReferenceImpl(
                             queryType.agencyID.ToString(), 
                             queryType.id.ToString(), 
@@ -528,7 +528,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             foreach (T ev in events)
             {
-                this._references.Add(RefUtil.CreateReference(this, ev));
+                _references.Add(RefUtil.CreateReference(this, ev));
             }
         }
 
@@ -542,40 +542,40 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (this.IsFinal.IsTrue)
+            if (IsFinal.IsTrue)
             {
                 throw new SdmxSemmanticException("Subscription can not be made final");
             }
 
-            if (!this.Version.Equals(MaintainableObject.DefaultVersion))
+            if (!Version.Equals(MaintainableObject.DefaultVersion))
             {
                 throw new SdmxSemmanticException(
                     "Subscription can not have a version, other then the default version : "
                     + MaintainableObject.DefaultVersion);
             }
 
-            if (this._owner == null)
+            if (_owner == null)
             {
                 throw new SdmxSemmanticException(
                     "Subscription must have an owner which must be a data consumer - no owner provided");
             }
 
-            if (this._owner.TargetReference != SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataConsumer)
-                && this._owner.TargetReference != SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataProvider)
-                && this._owner.TargetReference != SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Agency))
+            if (_owner.TargetReference != SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataConsumer)
+                && _owner.TargetReference != SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataProvider)
+                && _owner.TargetReference != SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Agency))
             {
                 throw new SdmxSemmanticException(
                     "Subscription must have an owner which must be an agency, data provider, or data consumer - "
-                    + this._owner.TargetReference.StructureType + " was provided");
+                    + _owner.TargetReference.StructureType + " was provided");
             }
 
-            if (this._mailTo.Count == 0 && this.HTTPPostTo.Count == 0)
+            if (_mailTo.Count == 0 && HTTPPostTo.Count == 0)
             {
                 throw new SdmxSemmanticException(
                     "Subscription must declare at least one HTTP POST to, or mail to address to send notifications to");
             }
 
-            foreach (string currentEmail in this._mailTo)
+            foreach (string currentEmail in _mailTo)
             {
                 if (!EmailValidation.ValidateEmail(currentEmail))
                 {
@@ -583,7 +583,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 }
             }
 
-            foreach (string currentHttp in this.HTTPPostTo)
+            foreach (string currentHttp in HTTPPostTo)
             {
                 if (!Uri.IsWellFormedUriString(currentHttp, UriKind.RelativeOrAbsolute))
                 {
@@ -593,19 +593,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             // FUNC Validate email addresses?
             // FUNC Validate POST addresses?
-            if (this._references.Count == 0)
+            if (_references.Count == 0)
             {
                 // Subscribe to ALL
-                this._references.Add(
+                _references.Add(
                     new StructureReferenceImpl(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Any)));
             }
 
-            if (this._subscriptionType == SubscriptionEnumType.Null)
+            if (_subscriptionType == SubscriptionEnumType.Null)
             {
                 throw new SdmxSemmanticException("Subscription type not declared");
             }
 
-            this.BaseAgencyId = this._owner.MaintainableReference.AgencyId;
+            BaseAgencyId = _owner.MaintainableReference.AgencyId;
             base.ValidateAgencyId();
         }
 
@@ -626,9 +626,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             foreach (StructuralRepositoryEventsType repositoryEvent in eventSelector.StructuralRepositoryEvents)
             {
-                this._subscriptionType = SubscriptionEnumType.Structure;
+                _subscriptionType = SubscriptionEnumType.Structure;
 
-                IList<string> agencies = repositoryEvent.AgencyID.Cast<string>().ToList();
+                List<string> agencies = repositoryEvent.AgencyID.Cast<string>().ToList();
 
                 foreach (string currentAgency in agencies)
                 {
@@ -644,13 +644,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 {
                     if (!(agencies != null && agencies.Count > 0))
                     {
-                        this._references.Add(new StructureReferenceImpl(null, null, null, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Any)));
+                        _references.Add(new StructureReferenceImpl(null, null, null, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Any)));
                     }
                     else
                     {
                         foreach (string currentAgency1 in agencies)
                         {
-                            this._references.Add(new StructureReferenceImpl(currentAgency1, null, null, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Any)));
+                            _references.Add(new StructureReferenceImpl(currentAgency1, null, null, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Any)));
                         }
                     }
 
@@ -658,26 +658,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     break;
                 }
 
-                this.AddEventSubscriptions(repositoryEvent.AgencyScheme, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AgencyScheme));
-                this.AddEventSubscriptions(repositoryEvent.AttachmentConstraint, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AttachmentConstraint));
+                AddEventSubscriptions(repositoryEvent.AgencyScheme, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AgencyScheme));
+                AddEventSubscriptions(repositoryEvent.AttachmentConstraint, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AttachmentConstraint));
 
                 // addEventSubscriptions(repositoryEvent.getCategorisationList(), agencies, SdmxStructureType.C);
-                this.AddEventSubscriptions(repositoryEvent.CategoryScheme, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CategoryScheme));
-                this.AddEventSubscriptions(repositoryEvent.Codelist, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList));
-                this.AddEventSubscriptions(repositoryEvent.ConceptScheme, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme));
-                this.AddEventSubscriptions(repositoryEvent.ContentConstraint, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ContentConstraint));
-                this.AddEventSubscriptions(repositoryEvent.DataProviderScheme, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataProviderScheme));
-                this.AddEventSubscriptions(repositoryEvent.DataConsmerScheme, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataConsumerScheme));
-                this.AddEventSubscriptions(repositoryEvent.Dataflow, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
-                this.AddEventSubscriptions(repositoryEvent.HierarchicalCodelist, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCodelist));
-                this.AddEventSubscriptions(repositoryEvent.KeyFamily, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd));
-                this.AddEventSubscriptions(repositoryEvent.Metadataflow, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow));
-                this.AddEventSubscriptions(repositoryEvent.MetadataStructureDefinition, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Msd));
-                this.AddEventSubscriptions(repositoryEvent.OrganisationUnitScheme, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationUnitScheme));
-                this.AddEventSubscriptions(repositoryEvent.Process, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Process));
-                this.AddEventSubscriptions(repositoryEvent.ProvisionAgreement, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ProvisionAgreement));
-                this.AddEventSubscriptions(repositoryEvent.ReportingTaxonomy, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ReportingTaxonomy));
-                this.AddEventSubscriptions(repositoryEvent.StructureSet, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.StructureSet));
+                AddEventSubscriptions(repositoryEvent.CategoryScheme, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CategoryScheme));
+                AddEventSubscriptions(repositoryEvent.Codelist, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList));
+                AddEventSubscriptions(repositoryEvent.ConceptScheme, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme));
+                AddEventSubscriptions(repositoryEvent.ContentConstraint, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ContentConstraint));
+                AddEventSubscriptions(repositoryEvent.DataProviderScheme, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataProviderScheme));
+                AddEventSubscriptions(repositoryEvent.DataConsmerScheme, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataConsumerScheme));
+                AddEventSubscriptions(repositoryEvent.Dataflow, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
+                AddEventSubscriptions(repositoryEvent.HierarchicalCodelist, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCodelist));
+                AddEventSubscriptions(repositoryEvent.KeyFamily, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd));
+                AddEventSubscriptions(repositoryEvent.Metadataflow, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow));
+                AddEventSubscriptions(repositoryEvent.MetadataStructureDefinition, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Msd));
+                AddEventSubscriptions(repositoryEvent.OrganisationUnitScheme, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationUnitScheme));
+                AddEventSubscriptions(repositoryEvent.Process, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Process));
+                AddEventSubscriptions(repositoryEvent.ProvisionAgreement, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ProvisionAgreement));
+                AddEventSubscriptions(repositoryEvent.ReportingTaxonomy, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ReportingTaxonomy));
+                AddEventSubscriptions(repositoryEvent.StructureSet, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.StructureSet));
             }
         }
 
@@ -689,20 +689,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             foreach (DataRegistrationEventsType repositoryEvent2 in eventSelector.DataRegistrationEvents)
             {
-                this._subscriptionType = SubscriptionEnumType.DataRegistration;
+                _subscriptionType = SubscriptionEnumType.DataRegistration;
                 if (repositoryEvent2.AllEvents != null)
                 {
-                    this._references.Add(new StructureReferenceImpl(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Any)));
+                    _references.Add(new StructureReferenceImpl(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Any)));
 
                     // No need to process any more information, this is a subscription for everything
                     break;
                 }
 
-                this.AddEventSubscriptions(repositoryEvent2.DataflowReference, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
-                this.AddEventSubscriptions(repositoryEvent2.KeyFamilyReference, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd));
-                this.AddEventSubscriptions(repositoryEvent2.ProvisionAgreement);
-                this.AddEventSubscriptions(repositoryEvent2.Category);
-                this.AddEventSubscriptions(repositoryEvent2.DataProvider);
+                AddEventSubscriptions(repositoryEvent2.DataflowReference, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
+                AddEventSubscriptions(repositoryEvent2.KeyFamilyReference, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd));
+                AddEventSubscriptions(repositoryEvent2.ProvisionAgreement);
+                AddEventSubscriptions(repositoryEvent2.Category);
+                AddEventSubscriptions(repositoryEvent2.DataProvider);
             }
         }
 
@@ -714,20 +714,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             foreach (MetadataRegistrationEventsType repositoryEvent3 in eventSelector.MetadataRegistrationEvents)
             {
-                this._subscriptionType = SubscriptionEnumType.MetadataRegistration;
+                _subscriptionType = SubscriptionEnumType.MetadataRegistration;
                 if (repositoryEvent3.AllEvents != null)
                 {
-                    this._references.Add(new StructureReferenceImpl(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Any)));
+                    _references.Add(new StructureReferenceImpl(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Any)));
 
                     // No need to process any more information, this is a subscription for everything
                     break;
                 }
 
-                this.AddEventSubscriptions(repositoryEvent3.MetadataflowReference, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow));
-                this.AddEventSubscriptions(repositoryEvent3.MetadataStructureDefinitionReference, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Msd));
-                this.AddEventSubscriptions(repositoryEvent3.ProvisionAgreement);
-                this.AddEventSubscriptions(repositoryEvent3.Category);
-                this.AddEventSubscriptions(repositoryEvent3.DataProvider);
+                AddEventSubscriptions(repositoryEvent3.MetadataflowReference, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow));
+                AddEventSubscriptions(repositoryEvent3.MetadataStructureDefinitionReference, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Msd));
+                AddEventSubscriptions(repositoryEvent3.ProvisionAgreement);
+                AddEventSubscriptions(repositoryEvent3.Category);
+                AddEventSubscriptions(repositoryEvent3.DataProvider);
             }
         }
     }

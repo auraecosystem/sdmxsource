@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
+using Org.Sdmxsource.Util.Attributes;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers
 {
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
-    using Org.Sdmxsource.Util.Attributes;
-
     /// <summary>
     ///     The abstract scheme map bean assembler.
     /// </summary>
@@ -45,13 +45,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         public void AssembleMap([ValidatedNotNull]ItemSchemeMapType assembleInto, [ValidatedNotNull]ISchemeMapObject assembleFrom)
         {
             // Populate it from inherited super
-            this.AssembleNameable(assembleInto, assembleFrom);
-            ItemSchemeReferenceBaseType sourceReference = this.CreateSourceReference(assembleInto);
-            ItemSchemeReferenceBaseType targetReference = this.CreateTargetReference(assembleInto);
-            ItemSchemeRefBaseType sourceRef = this.CreateRef(sourceReference);
-            ItemSchemeRefBaseType targetRef = this.CreateRef(targetReference);
-            this.SetReference(sourceRef, assembleFrom.SourceRef);
-            this.SetReference(targetRef, assembleFrom.TargetRef);
+            AssembleNameable(assembleInto, assembleFrom);
+            ItemSchemeReferenceBaseType sourceReference = CreateSourceReference(assembleInto);
+            ItemSchemeReferenceBaseType targetReference = CreateTargetReference(assembleInto);
+            ItemSchemeRefBaseType sourceRef = CreateRef(sourceReference);
+            ItemSchemeRefBaseType targetRef = CreateRef(targetReference);
+            SetReference(sourceRef, assembleFrom.SourceRef);
+            SetReference(targetRef, assembleFrom.TargetRef);
         }
 
         /// <summary>

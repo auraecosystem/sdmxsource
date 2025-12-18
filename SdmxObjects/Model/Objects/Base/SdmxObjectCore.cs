@@ -21,24 +21,24 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Newtonsoft.Json;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Diff;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Util.Objects;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util.Attributes;
+using Org.Sdmxsource.Util.Extensions;
+using Org.Sdmxsource.Util.Reflect;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using Newtonsoft.Json;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Util.Objects;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Attributes;
-    using Org.Sdmxsource.Util.Extensions;
-    using Org.Sdmxsource.Util.Reflect;
-
     /// <summary>
     ///     The sdmx object core.
     /// </summary>
@@ -86,8 +86,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </param>
         protected internal SdmxObjectCore(SdmxStructureType structureType0, ISdmxObject parent1)
         {
-            this._structureType = structureType0;
-            this._parent = parent1;
+            _structureType = structureType0;
+            _parent = parent1;
         }
 
         /// <summary>
@@ -106,8 +106,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new SdmxSemmanticException(ExceptionCode.ObjectNull, "object in constructor");
             }
 
-            this._structureType = agencyScheme.StructureType;
-            this._parent = agencyScheme.Parent;
+            _structureType = agencyScheme.StructureType;
+            _parent = agencyScheme.Parent;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -133,8 +133,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new SdmxSemmanticException(ExceptionCode.ObjectNull, "object in constructor");
             }
 
-            this._structureType = mutableObject.StructureType;
-            this._parent = parent;
+            _structureType = mutableObject.StructureType;
+            _parent = parent;
         }
 
         /// <summary>
@@ -145,12 +145,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                if (this._composites == null)
+                if (_composites == null)
                 {
-                    this._composites = this.GetCompositesInternal();
+                    _composites = GetCompositesInternal();
                 }
 
-                return new HashSet<ISdmxObject>(this._composites);
+                return new HashSet<ISdmxObject>(_composites);
             }
         }
 
@@ -162,19 +162,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                if (this._crossReferences != null)
+                if (_crossReferences != null)
                 {
-                    return new HashSet<ICrossReference>(this._crossReferences);
+                    return new HashSet<ICrossReference>(_crossReferences);
                 }
 
                 var reflectCrossReference = new ReflectUtil<ICrossReference>();
                 ISet<ICrossReference> returnSet = reflectCrossReference.GetCompositeObjects(this,
-                    this.GetType().GetProperty("CrossReferences"),
-                    this.GetType().GetProperty("AllCrossReferences"));
+                    GetType().GetProperty("CrossReferences"),
+                    GetType().GetProperty("AllCrossReferences"));
                 returnSet.Remove(null);
-                if (this.StructureType.IsMaintainable)
+                if (StructureType.IsMaintainable)
                 {
-                    ISet<ISdmxObject> compositSet = this.Composites;
+                    ISet<ISdmxObject> compositSet = Composites;
 
                     foreach (ISdmxObject currentComposite in compositSet)
                     {
@@ -187,7 +187,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     }
                 }
 
-                this._crossReferences = returnSet;
+                _crossReferences = returnSet;
                 return returnSet;
             }
         }
@@ -200,19 +200,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                if (this._allCrossReferences != null)
+                if (_allCrossReferences != null)
                 {
-                    return new List<ICrossReference>(this._allCrossReferences);
+                    return new List<ICrossReference>(_allCrossReferences);
                 }
 
                 var reflectCrossReference = new ReflectUtil<ICrossReference>();
-                IList<ICrossReference> returnList = reflectCrossReference.GetCompositeObjects(this, 
-                    this.GetType().GetProperty("CrossReferences"),
-                    this.GetType().GetProperty("AllCrossReferences")).ToList();
+                List<ICrossReference> returnList = reflectCrossReference.GetCompositeObjects(this, 
+                    GetType().GetProperty("CrossReferences"),
+                    GetType().GetProperty("AllCrossReferences")).ToList();
                 returnList.Remove(null);
-                if (this.StructureType.IsMaintainable)
+                if (StructureType.IsMaintainable)
                 {
-                    ISet<ISdmxObject> compositSet = this.Composites;
+                    ISet<ISdmxObject> compositSet = Composites;
 
                     foreach (ISdmxObject currentComposite in compositSet)
                     {
@@ -226,7 +226,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     }
                 }
 
-                this._allCrossReferences = returnList;
+                _allCrossReferences = returnList;
                 return returnList;
             }
         }
@@ -239,7 +239,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._parent;
+                return _parent;
             }
         }
 
@@ -250,12 +250,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._structureType;
+                return _structureType;
             }
 
             set
             {
-                this._structureType = value;
+                _structureType = value;
             }
         }
 
@@ -307,7 +307,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 //Early Out
                 return true;
             }
-            return this.DeepEquals(sdmxObject, includeFinalProperties, null);
+            return DeepEquals(sdmxObject, includeFinalProperties, null);
         }
 
         /// <summary>
@@ -482,7 +482,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             var sourceExcept = sourceUrnMap.Keys.Except(targetUrnMap.Keys);
             var targetExcept = targetUrnMap.Keys.Except(sourceKeys);
 
-            bool equivalent = sourceExcept.Count() == 0 && targetExcept.Count() == 0;
+            bool equivalent = sourceExcept.Any() && targetExcept.Any();
 
             if (diffReport != null)
             {
@@ -507,7 +507,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </summary>
         /// <param name="refList">The ref list.</param>
         /// <returns>A Dictionary.</returns>
-        private Dictionary<string, ICrossReference> ToMap(List<ICrossReference> refList)
+        private static Dictionary<string, ICrossReference> ToMap(List<ICrossReference> refList)
         {
             return refList.ToDictionary(xsRef => xsRef.TargetUrn.ToString(), xsRef => xsRef);
         }
@@ -517,7 +517,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </summary>
         /// <param name="refBean">The ref bean.</param>
         /// <returns>A string.</returns>
-        private string FormatRef(ICrossReference refBean)
+        private static string FormatRef(ICrossReference refBean)
         {
             if (refBean == null)
             {
@@ -658,7 +658,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <returns>A bool.</returns>
         protected bool DeepEqualsInternal(ISdmxObject bean, bool includeFinalProperties, IDiffReport diffReport)
         {
-            if (bean.StructureType == this.StructureType)
+            if (bean.StructureType == StructureType)
             {
                 return true;
             }
@@ -699,8 +699,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ArgumentNullException("type");
             }
 
-            ISet<T> returnSet = new HashSet<T>();
-            foreach (ISdmxObject currentComposite in this.Composites)
+            var returnSet = new HashSet<T>();
+            foreach (ISdmxObject currentComposite in Composites)
             {
                 if (type.IsInstanceOfType(currentComposite))
                 {
@@ -723,15 +723,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         public T GetParent<T>(bool includeThisInSearch) where T : class
         {
             Type type = typeof(T);
-            if (this._parent != null)
+            if (_parent != null)
             {
-                if (type.IsInstanceOfType(this._parent))
+                if (type.IsInstanceOfType(_parent))
                 {
-                    var returnObj = (T)this._parent;
+                    var returnObj = (T)_parent;
                     return returnObj;
                 }
 
-                return this._parent.GetParent<T>(false);
+                return _parent.GetParent<T>(false);
             }
 
             if (type.IsInstanceOfType(this))
@@ -938,7 +938,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             foreach (T composite in comp)
             {
-                this.AddToCompositeSet(composite, compositesSet);
+                AddToCompositeSet(composite, compositesSet);
             }
         }
 
@@ -973,7 +973,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <returns>True if equals</returns>
         protected bool DeepEqualsInternal(ISdmxObject bean)
         {
-            if (bean != null && bean.StructureType == this.StructureType)
+            if (bean != null && bean.StructureType == StructureType)
             {
                 return true;
             }
@@ -990,7 +990,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <inheritdoc/>
         public IReadOnlyList<string> GetSupportedLanguages()
         {
-            if (this._supportedLanguages != null)
+            if (_supportedLanguages != null)
             {
                 return _supportedLanguages;
             }
@@ -1010,7 +1010,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <inheritdoc/>
         public override string ToString()
         {
-            return this.BeanKey;
+            return BeanKey;
         }
     }
 }

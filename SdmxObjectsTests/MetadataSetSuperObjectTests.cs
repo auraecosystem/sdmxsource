@@ -26,8 +26,6 @@ using System.IO;
 using System.Linq;
 
 using NUnit.Framework;
-
-using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata;
 using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
 using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;

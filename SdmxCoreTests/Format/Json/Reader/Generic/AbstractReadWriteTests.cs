@@ -22,12 +22,12 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Io.Sdmx.Utils.Core.Application;
+using NUnit.Framework;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+
 namespace SdmxCoreTests.Format.Json.Engine.Structure.Reader.Generic
 {
-    using Io.Sdmx.Utils.Core.Application;
-    using NUnit.Framework;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-
     public class AbstractReadWriteTests
     {
         private readonly string _baseLocation;

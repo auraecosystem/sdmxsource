@@ -21,15 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry;
-
     /// <summary>
     ///     The content constraint mutable core.
     /// </summary>
@@ -73,9 +73,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         public ContentConstraintMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ContentConstraint))
         {
-            this._referencePeriod = null;
-            this._releaseCalendar = null;
-            this._isDefiningActualDataPresent = true;
+            _referencePeriod = null;
+            _releaseCalendar = null;
+            _isDefiningActualDataPresent = true;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -91,36 +91,36 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         public ContentConstraintMutableCore(IContentConstraintObject objTarget)
             : base(objTarget)
         {
-            this._referencePeriod = null;
-            this._releaseCalendar = null;
-            this._isDefiningActualDataPresent = true;
+            _referencePeriod = null;
+            _releaseCalendar = null;
+            _isDefiningActualDataPresent = true;
             if (objTarget.IncludedCubeRegion != null)
             {
-                this._includedCubeRegion = new CubeRegionMutableCore(objTarget.IncludedCubeRegion);
+                _includedCubeRegion = new CubeRegionMutableCore(objTarget.IncludedCubeRegion);
             }
 
             if (objTarget.ExcludedCubeRegion != null)
             {
-                this._excludedCubeRegion = new CubeRegionMutableCore(objTarget.ExcludedCubeRegion);
+                _excludedCubeRegion = new CubeRegionMutableCore(objTarget.ExcludedCubeRegion);
             }
 
             if (objTarget.ReferencePeriod != null)
             {
-                this._referencePeriod = objTarget.ReferencePeriod.CreateMutableObject();
+                _referencePeriod = objTarget.ReferencePeriod.CreateMutableObject();
             }
 
             if (objTarget.ReleaseCalendar != null)
             {
-                this._releaseCalendar = objTarget.ReleaseCalendar.CreateMutableObject();
+                _releaseCalendar = objTarget.ReleaseCalendar.CreateMutableObject();
             }
 
             if (objTarget.MetadataTargetRegion != null)
             {
-                this._metadataTargetRegionBean =
+                _metadataTargetRegionBean =
                     new MetadataTargetRegionMutableObjectCore(objTarget.MetadataTargetRegion);
             }
 
-            this._isDefiningActualDataPresent = objTarget.IsDefiningActualDataPresent;
+            _isDefiningActualDataPresent = objTarget.IsDefiningActualDataPresent;
         }
 
         /// <summary>
@@ -130,12 +130,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._excludedCubeRegion;
+                return _excludedCubeRegion;
             }
 
             set
             {
-                this._excludedCubeRegion = value;
+                _excludedCubeRegion = value;
             }
         }
 
@@ -157,12 +157,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._includedCubeRegion;
+                return _includedCubeRegion;
             }
 
             set
             {
-                this._includedCubeRegion = value;
+                _includedCubeRegion = value;
             }
         }
 
@@ -173,12 +173,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._isDefiningActualDataPresent;
+                return _isDefiningActualDataPresent;
             }
 
             set
             {
-                this._isDefiningActualDataPresent = value;
+                _isDefiningActualDataPresent = value;
             }
         }
 
@@ -189,12 +189,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._metadataTargetRegionBean;
+                return _metadataTargetRegionBean;
             }
 
             set
             {
-                this._metadataTargetRegionBean = value;
+                _metadataTargetRegionBean = value;
             }
         }
 
@@ -205,12 +205,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._referencePeriod;
+                return _referencePeriod;
             }
 
             set
             {
-                this._referencePeriod = value;
+                _referencePeriod = value;
             }
         }
 
@@ -221,12 +221,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._releaseCalendar;
+                return _releaseCalendar;
             }
 
             set
             {
-                this._releaseCalendar = value;
+                _releaseCalendar = value;
             }
         }
     }

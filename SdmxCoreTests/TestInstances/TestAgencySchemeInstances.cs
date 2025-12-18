@@ -22,13 +22,13 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using SdmxCoreTests.TestUtils;
+
 namespace SdmxCoreTests.TestInstances
 {
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using SdmxCoreTests.TestUtils;
-
     public class TestAgencySchemeInstances
     {
 
@@ -61,7 +61,7 @@ namespace SdmxCoreTests.TestInstances
             IAgencyScheme acySch = TestAgencySchemeUtil.GenerateAgencyScheme(parentAgency, "HR", "IT", "STATISTICS", "MANAGEMENT");
             IAgencySchemeMutableObject mutable = acySch.MutableInstance;
 
-            IContactMutableObject contact = new ContactMutableObjectCore();
+            var contact = new ContactMutableObjectCore();
             contact.AddEmail("hr@gmail.com");
             contact.AddName(TextTypeWrapperMutableCore.GetInstance("en", "Alexie Plexie"));
             contact.AddDepartment(TextTypeWrapperMutableCore.GetInstance("en", "HR"));

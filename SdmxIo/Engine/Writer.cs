@@ -21,26 +21,26 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Xml;
+
+using Estat.Sri.SdmxParseBase.Model;
+using Estat.Sri.SdmxXmlConstants;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Util.Date;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util.Attributes;
+
 namespace Estat.Sri.SdmxParseBase.Engine
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Globalization;
-    using System.Xml;
-
-    using Estat.Sri.SdmxParseBase.Model;
-    using Estat.Sri.SdmxXmlConstants;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Util.Date;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Attributes;
-
     /// <summary>
     ///     The base class for all SDMX-ML writers.
     /// </summary>
@@ -92,8 +92,8 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 throw new ArgumentNullException("schema");
             }
 
-            this._writer = writer;
-            this._wrapped = writer.WriteState != WriteState.Start;
+            _writer = writer;
+            _wrapped = writer.WriteState != WriteState.Start;
         }
 
         /// <summary>
@@ -123,12 +123,12 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             get
             {
-                return this._headerRetrievalManager;
+                return _headerRetrievalManager;
             }
 
             set
             {
-                this._headerRetrievalManager = value;
+                _headerRetrievalManager = value;
             }
         }
 
@@ -144,7 +144,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             get
             {
-                return this.DefaultNS.Prefix;
+                return DefaultNS.Prefix;
             }
         }
 
@@ -155,9 +155,9 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             get
             {
-                return this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne
-                           ? this.Namespaces.Common
-                           : this.Namespaces.Message;
+                return TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne
+                           ? Namespaces.Common
+                           : Namespaces.Message;
             }
         }
 
@@ -169,7 +169,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             get
             {
-                return this._writer;
+                return _writer;
             }
         }
 
@@ -181,7 +181,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             get
             {
-                return this._wrapped;
+                return _wrapped;
             }
         }
 
@@ -259,7 +259,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             if (value.HasValue)
             {
-                this.WriteElement(namespacePrefix, elementName, DateUtil.FormatDate(value.Value));
+                WriteElement(namespacePrefix, elementName, DateUtil.FormatDate(value.Value));
             }
         }
 
@@ -277,7 +277,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </param>
         protected void TryToWriteElement(NamespacePrefixPair namespacePrefix, ElementNameTable element, string value)
         {
-            this.TryToWriteElement(namespacePrefix, NameTableCache.GetElementName(element), value);
+            TryToWriteElement(namespacePrefix, NameTableCache.GetElementName(element), value);
         }
 
         /// <summary>
@@ -296,7 +296,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             if (!string.IsNullOrEmpty(value))
             {
-                this.WriteElement(namespacePrefix, element, value);
+                WriteElement(namespacePrefix, element, value);
             }
         }
 
@@ -316,7 +316,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             if (!string.IsNullOrEmpty(value))
             {
-                this.WriteElement(prefix, element, value);
+                WriteElement(prefix, element, value);
             }
         }
 
@@ -336,7 +336,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             if (value != null)
             {
-                this.WriteElement(namespacePrefix, element, value.ToString());
+                WriteElement(namespacePrefix, element, value.ToString());
             }
         }
 
@@ -356,7 +356,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             if (value != null)
             {
-                this.WriteElement(prefix, element, value.ToString());
+                WriteElement(prefix, element, value.ToString());
             }
         }
 
@@ -376,7 +376,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             if (value)
             {
-                this.WriteElement(prefix, element, true);
+                WriteElement(prefix, element, true);
             }
         }
 
@@ -393,7 +393,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             if (!string.IsNullOrEmpty(value))
             {
-                this._writer.WriteAttributeString(attribute, value);
+                _writer.WriteAttributeString(attribute, value);
             }
         }
 
@@ -410,7 +410,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             if (value != null && value.ToString().Length > 0)
             {
-                this._writer.WriteAttributeString(attribute, value.ToString());
+                _writer.WriteAttributeString(attribute, value.ToString());
             }
         }
 
@@ -427,7 +427,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             if (value > DateTime.MinValue)
             {
-                this._writer.WriteAttributeString(attribute, value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
+                _writer.WriteAttributeString(attribute, value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
             }
         }
 
@@ -444,7 +444,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             if (value)
             {
-                this.WriteAttribute(attribute, true);
+                WriteAttribute(attribute, true);
             }
         }
 
@@ -463,7 +463,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             {
                 case TertiaryBoolEnumType.False:
                 case TertiaryBoolEnumType.True:
-                    this.WriteAttribute(attribute, TertiaryBool.GetFromEnum(value).IsTrue);
+                    WriteAttribute(attribute, TertiaryBool.GetFromEnum(value).IsTrue);
                     break;
             }
         }
@@ -479,7 +479,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </param>
         protected void TryWriteAttribute(string attribute, int value)
         {
-            this._writer.WriteAttributeString(attribute, XmlConvert.ToString(value));
+            _writer.WriteAttributeString(attribute, XmlConvert.ToString(value));
         }
 
         /// <summary>
@@ -493,7 +493,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </param>
         protected void TryWriteAttribute(string attribute, long value)
         {
-            this._writer.WriteAttributeString(attribute, XmlConvert.ToString(value));
+            _writer.WriteAttributeString(attribute, XmlConvert.ToString(value));
         }
 
         /// <summary>
@@ -507,7 +507,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </param>
         protected void TryWriteAttribute(string attribute, double value)
         {
-            this._writer.WriteAttributeString(attribute, XmlConvert.ToString(value));
+            _writer.WriteAttributeString(attribute, XmlConvert.ToString(value));
         }
 
         /// <summary>
@@ -521,7 +521,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </param>
         protected void TryWriteAttribute(string attribute, decimal value)
         {
-            this._writer.WriteAttributeString(attribute, XmlConvert.ToString(value));
+            _writer.WriteAttributeString(attribute, XmlConvert.ToString(value));
         }
 
         /// <summary>
@@ -535,7 +535,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </param>
         protected void TryWriteAttribute(AttributeNameTable attribute, string value)
         {
-            this.TryWriteAttribute(NameTableCache.GetAttributeName(attribute), value);
+            TryWriteAttribute(NameTableCache.GetAttributeName(attribute), value);
         }
 
         /// <summary>
@@ -549,7 +549,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </param>
         protected void TryWriteAttribute(AttributeNameTable attribute, Uri value)
         {
-            this.TryWriteAttribute(NameTableCache.GetAttributeName(attribute), value);
+            TryWriteAttribute(NameTableCache.GetAttributeName(attribute), value);
         }
 
         /// <summary>
@@ -563,7 +563,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </param>
         protected void TryWriteAttribute(AttributeNameTable attribute, TertiaryBoolEnumType value)
         {
-            this.TryWriteAttribute(NameTableCache.GetAttributeName(attribute), value);
+            TryWriteAttribute(NameTableCache.GetAttributeName(attribute), value);
         }
 
         /// <summary>
@@ -579,7 +579,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             if (value != null)
             {
-                this.TryWriteAttribute(NameTableCache.GetAttributeName(attribute), value.EnumType);
+                TryWriteAttribute(NameTableCache.GetAttributeName(attribute), value.EnumType);
             }
         }
 
@@ -594,7 +594,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </param>
         protected void TryWriteAttribute(AttributeNameTable attribute, DateTime value)
         {
-            this.TryWriteAttribute(NameTableCache.GetAttributeName(attribute), value);
+            TryWriteAttribute(NameTableCache.GetAttributeName(attribute), value);
         }
 
         /// <summary>
@@ -608,7 +608,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </param>
         protected void TryWriteAttribute(AttributeNameTable attribute, bool value)
         {
-            this.TryWriteAttribute(NameTableCache.GetAttributeName(attribute), value);
+            TryWriteAttribute(NameTableCache.GetAttributeName(attribute), value);
         }
 
         /// <summary>
@@ -622,7 +622,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </param>
         protected void TryWriteAttribute(AttributeNameTable attribute, int value)
         {
-            this.TryWriteAttribute(NameTableCache.GetAttributeName(attribute), value);
+            TryWriteAttribute(NameTableCache.GetAttributeName(attribute), value);
         }
 
         /// <summary>
@@ -636,7 +636,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </param>
         protected void TryWriteAttribute(AttributeNameTable attribute, long value)
         {
-            this.TryWriteAttribute(NameTableCache.GetAttributeName(attribute), value);
+            TryWriteAttribute(NameTableCache.GetAttributeName(attribute), value);
         }
 
         /// <summary>
@@ -650,7 +650,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </param>
         protected void TryWriteAttribute(AttributeNameTable attribute, double value)
         {
-            this.TryWriteAttribute(NameTableCache.GetAttributeName(attribute), value);
+            TryWriteAttribute(NameTableCache.GetAttributeName(attribute), value);
         }
 
         /// <summary>
@@ -664,7 +664,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </param>
         protected void TryWriteAttribute(AttributeNameTable attribute, decimal value)
         {
-            this.TryWriteAttribute(NameTableCache.GetAttributeName(attribute), value);
+            TryWriteAttribute(NameTableCache.GetAttributeName(attribute), value);
         }
 
         /// <summary>
@@ -680,7 +680,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             if (value.HasValue)
             {
-                this.TryWriteAttribute(attribute, value.Value);
+                TryWriteAttribute(attribute, value.Value);
             }
         }
 
@@ -697,7 +697,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             if (value.HasValue)
             {
-                this.TryWriteAttribute(attribute, value.Value);
+                TryWriteAttribute(attribute, value.Value);
             }
         }
 
@@ -714,7 +714,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             if (value.HasValue)
             {
-                this.TryWriteAttribute(attribute, value.Value);
+                TryWriteAttribute(attribute, value.Value);
             }
         }
 
@@ -731,7 +731,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             if (value.HasValue)
             {
-                this.TryWriteAttribute(attribute, value.Value);
+                TryWriteAttribute(attribute, value.Value);
             }
         }
 
@@ -748,7 +748,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             if (value.HasValue)
             {
-                this.TryWriteAttribute(attribute, value.Value);
+                TryWriteAttribute(attribute, value.Value);
             }
         }
 
@@ -765,7 +765,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             if (value.HasValue)
             {
-                this.TryWriteAttribute(attribute, value.Value);
+                TryWriteAttribute(attribute, value.Value);
             }
         }
 
@@ -784,36 +784,36 @@ namespace Estat.Sri.SdmxParseBase.Engine
             {
                 if (IsHigherThanTwoPoinZero)
                 {
-                    this.WriteStartElement(this.Namespaces.Common, ElementNameTable.Annotations);
+                    WriteStartElement(Namespaces.Common, ElementNameTable.Annotations);
                 }
                 else
                 {
-                    this.WriteStartElement(this.DefaultNS, element);
+                    WriteStartElement(DefaultNS, element);
                 }
 
                 foreach (IAnnotation annotation in annotations)
                 {
-                    this.WriteStartElement(this.Namespaces.Common, ElementNameTable.Annotation);
-                    if (this.IsHigherThanTwoPoinZero && !string.IsNullOrEmpty(annotation.Id))
+                    WriteStartElement(Namespaces.Common, ElementNameTable.Annotation);
+                    if (IsHigherThanTwoPoinZero && !string.IsNullOrEmpty(annotation.Id))
                     {
-                        this.WriteAttributeString("id", annotation.Id);
+                        WriteAttributeString("id", annotation.Id);
                     }
 
-                    this.TryToWriteElement(this.Namespaces.Common, ElementNameTable.AnnotationTitle, annotation.Title);
-                    this.TryToWriteElement(this.Namespaces.Common, ElementNameTable.AnnotationType, annotation.Type);
-                    this.TryToWriteElement(this.Namespaces.Common, ElementNameTable.AnnotationURL, annotation.Uri);
+                    TryToWriteElement(Namespaces.Common, ElementNameTable.AnnotationTitle, annotation.Title);
+                    TryToWriteElement(Namespaces.Common, ElementNameTable.AnnotationType, annotation.Type);
+                    TryToWriteElement(Namespaces.Common, ElementNameTable.AnnotationURL, annotation.Uri);
                     if (ObjectUtil.ValidCollection(annotation.Text))
                     {
                         foreach (ITextTypeWrapper text in annotation.Text)
                         {
-                            this.WriteTextType(this.Namespaces.Common, text, ElementNameTable.AnnotationText);
+                            WriteTextType(Namespaces.Common, text, ElementNameTable.AnnotationText);
                         }
                     }
 
-                    this._writer.WriteEndElement();
+                    _writer.WriteEndElement();
                 }
 
-                this._writer.WriteEndElement();
+                _writer.WriteEndElement();
             }
         }
 
@@ -830,38 +830,38 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             if (annotations != null && annotations.Count > 0)
             {
-                if (this.IsHigherThanTwoPoinZero)
+                if (IsHigherThanTwoPoinZero)
                 {
-                    this.WriteStartElement(this.Namespaces.Common, ElementNameTable.Annotations);
+                    WriteStartElement(Namespaces.Common, ElementNameTable.Annotations);
                 }
                 else
                 {
-                    this.WriteStartElement(this.DefaultNS, element);
+                    WriteStartElement(DefaultNS, element);
                 }
 
                 foreach (var annotation in annotations)
                 {
-                    this.WriteStartElement(this.Namespaces.Common, ElementNameTable.Annotation);
-                    if (this.IsHigherThanTwoPoinZero && !string.IsNullOrEmpty(annotation.Id))
+                    WriteStartElement(Namespaces.Common, ElementNameTable.Annotation);
+                    if (IsHigherThanTwoPoinZero && !string.IsNullOrEmpty(annotation.Id))
                     {
-                        this.WriteAttributeString("id", annotation.Id);
+                        WriteAttributeString("id", annotation.Id);
                     }
 
-                    this.TryToWriteElement(this.Namespaces.Common, ElementNameTable.AnnotationTitle, annotation.Title);
-                    this.TryToWriteElement(this.Namespaces.Common, ElementNameTable.AnnotationType, annotation.Type);
-                    this.TryToWriteElement(this.Namespaces.Common, ElementNameTable.AnnotationURL, annotation.Uri);
+                    TryToWriteElement(Namespaces.Common, ElementNameTable.AnnotationTitle, annotation.Title);
+                    TryToWriteElement(Namespaces.Common, ElementNameTable.AnnotationType, annotation.Type);
+                    TryToWriteElement(Namespaces.Common, ElementNameTable.AnnotationURL, annotation.Uri);
                     if (ObjectUtil.ValidCollection(annotation.Text))
                     {
                         foreach (var text in annotation.Text)
                         {
-                            this.WriteTextType(this.Namespaces.Common, text, ElementNameTable.AnnotationText);
+                            WriteTextType(Namespaces.Common, text, ElementNameTable.AnnotationText);
                         }
                     }
 
-                    this._writer.WriteEndElement();
+                    _writer.WriteEndElement();
                 }
 
-                this._writer.WriteEndElement();
+                _writer.WriteEndElement();
             }
         }
 
@@ -876,7 +876,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </param>
         protected void WriteAttribute(string attribute, bool value)
         {
-            this._writer.WriteAttributeString(attribute, XmlConvert.ToString(value));
+            _writer.WriteAttributeString(attribute, XmlConvert.ToString(value));
         }
 
         /// <summary>
@@ -890,7 +890,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </param>
         protected void WriteAttribute(AttributeNameTable attribute, bool value)
         {
-            this.WriteAttribute(NameTableCache.GetAttributeName(attribute), value);
+            WriteAttribute(NameTableCache.GetAttributeName(attribute), value);
         }
 
         /// <summary>
@@ -904,7 +904,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </param>
         protected void WriteAttributeString(string name, string value)
         {
-            this._writer.WriteAttributeString(name, value);
+            _writer.WriteAttributeString(name, value);
         }
 
         /// <summary>
@@ -918,7 +918,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </param>
         protected void WriteAttributeString(AttributeNameTable name, string value)
         {
-            this.WriteAttributeString(NameTableCache.GetAttributeName(name), value);
+            WriteAttributeString(NameTableCache.GetAttributeName(name), value);
         }
 
         /// <summary>
@@ -946,7 +946,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 throw new ArgumentNullException("name");
             }
 
-            this._writer.WriteAttributeString(namespacePrefixPair.Prefix, name, namespacePrefixPair.NS, value);
+            _writer.WriteAttributeString(namespacePrefixPair.Prefix, name, namespacePrefixPair.NS, value);
         }
 
         /// <summary>
@@ -966,7 +966,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             AttributeNameTable name, 
             string value)
         {
-            this.WriteAttributeString(namespacePrefixPair, NameTableCache.GetAttributeName(name), value);
+            WriteAttributeString(namespacePrefixPair, NameTableCache.GetAttributeName(name), value);
         }
 
         /// <summary>
@@ -983,7 +983,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </param>
         protected void WriteAttributeString(string prefix, string name, string value)
         {
-            this._writer.WriteAttributeString(prefix, name, null, value);
+            _writer.WriteAttributeString(prefix, name, null, value);
         }
 
         /// <summary>
@@ -1000,7 +1000,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </param>
         protected void WriteElement(string prefix, ElementNameTable element, string value)
         {
-            this._writer.WriteElementString(prefix, NameTableCache.GetElementName(element), null, value);
+            _writer.WriteElementString(prefix, NameTableCache.GetElementName(element), null, value);
         }
 
         /// <summary>
@@ -1017,7 +1017,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </param>
         protected void WriteElement(NamespacePrefixPair namespacePrefix, ElementNameTable element, bool value)
         {
-            this.WriteElement(namespacePrefix, NameTableCache.GetElementName(element), value);
+            WriteElement(namespacePrefix, NameTableCache.GetElementName(element), value);
         }
 
         /// <summary>
@@ -1034,7 +1034,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </param>
         protected void WriteElement(NamespacePrefixPair namespacePrefix, ElementNameTable element, int value)
         {
-            this.WriteElement(namespacePrefix, NameTableCache.GetElementName(element), value);
+            WriteElement(namespacePrefix, NameTableCache.GetElementName(element), value);
         }
 
         /// <summary>
@@ -1057,7 +1057,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 throw new ArgumentNullException("namespacePrefix");
             }
 
-            this._writer.WriteElementString(
+            _writer.WriteElementString(
                 namespacePrefix.Prefix, 
                 element, 
                 namespacePrefix.NS, 
@@ -1084,7 +1084,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 throw new ArgumentNullException("namespacePrefix");
             }
 
-            this._writer.WriteElementString(
+            _writer.WriteElementString(
                 namespacePrefix.Prefix, 
                 element, 
                 namespacePrefix.NS, 
@@ -1111,7 +1111,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 throw new ArgumentNullException("namespacePrefix");
             }
 
-            this._writer.WriteElementString(namespacePrefix.Prefix, element, namespacePrefix.NS, value);
+            _writer.WriteElementString(namespacePrefix.Prefix, element, namespacePrefix.NS, value);
         }
 
         /// <summary>
@@ -1134,7 +1134,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 throw new ArgumentNullException("namespacePrefix");
             }
 
-            this._writer.WriteElementString(
+            _writer.WriteElementString(
                 namespacePrefix.Prefix, 
                 NameTableCache.GetElementName(element), 
                 namespacePrefix.NS, 
@@ -1146,7 +1146,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </summary>
         protected void TryWriteStartDocument()
         {
-            if (this._wrapped || _writer.WriteState != WriteState.Start)
+            if (_wrapped || _writer.WriteState != WriteState.Start)
             {
                 _wrapped = true;
                 return;
@@ -1162,13 +1162,13 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </summary>
         protected void WriteEndDocument()
         {
-            if (this._wrapped)
+            if (_wrapped)
             {
                 return;
             }
 
-            this._writer.WriteEndDocument();
-            this._writer.Flush();
+            _writer.WriteEndDocument();
+            _writer.Flush();
         }
 
         /// <summary>
@@ -1176,7 +1176,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </summary>
         protected void WriteEndElement()
         {
-            this._writer.WriteEndElement();
+            _writer.WriteEndElement();
         }
 
         /// <summary>
@@ -1187,7 +1187,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </param>
         protected void WriteMessageHeader(IHeader header)
         {
-            new HeaderWriter(this._writer, this.Namespaces, this.TargetSchema, this.HeaderRetrievalManager).WriteHeader(
+            new HeaderWriter(_writer, Namespaces, TargetSchema, HeaderRetrievalManager).WriteHeader(
                 header);
         }
 
@@ -1202,13 +1202,13 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             TryWriteStartDocument();
 
-            this.WriteStartElement(this.Namespaces.Message, message);
+            WriteStartElement(Namespaces.Message, message);
             var namespaces = new[]
                                  {
-                                     this.DefaultNS, this.Namespaces.Message, this.Namespaces.Common, 
-                                     this.Namespaces.Compact, this.Namespaces.Cross, this.Namespaces.Generic, 
-                                     this.Namespaces.Query, this.Namespaces.Structure, this.Namespaces.Utility, 
-                                     this.Namespaces.Registry
+                                     DefaultNS, Namespaces.Message, Namespaces.Common, 
+                                     Namespaces.Compact, Namespaces.Cross, Namespaces.Generic, 
+                                     Namespaces.Query, Namespaces.Structure, Namespaces.Utility, 
+                                     Namespaces.Registry
                                  };
 
             var namespacesWrote = new HashSet<NamespacePrefixPair>();
@@ -1218,16 +1218,16 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 if (nameSpace != null && !string.IsNullOrWhiteSpace(nameSpace.NS)
                     && !namespacesWrote.Contains(nameSpace))
                 {
-                    this.WriteNamespaceDecl(nameSpace);
+                    WriteNamespaceDecl(nameSpace);
                     namespacesWrote.Add(nameSpace);
                 }
             }
 
-            this._writer.WriteAttributeString(
+            _writer.WriteAttributeString(
                 XmlConstants.XmlSchemaPrefix, 
                 XmlConstants.SchemaLocation, 
                 XmlConstants.XmlSchemaNS, 
-                this.Namespaces.SchemaLocation);
+                Namespaces.SchemaLocation);
         }
 
         /// <summary>
@@ -1244,7 +1244,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 throw new ArgumentNullException("ns");
             }
 
-            this.WriteAttributeString(XmlConstants.Xmlns, ns.Prefix, ns.NS);
+            WriteAttributeString(XmlConstants.Xmlns, ns.Prefix, ns.NS);
         }
 
         /// <summary>
@@ -1259,7 +1259,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </param>
         protected void WriteStartElement(NamespacePrefixPair ns, ElementNameTable element)
         {
-            this.WriteStartElement(ns, NameTableCache.GetElementName(element));
+            WriteStartElement(ns, NameTableCache.GetElementName(element));
         }
 
         /// <summary>
@@ -1280,7 +1280,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 throw new ArgumentNullException("ns");
             }
 
-            this._writer.WriteStartElement(ns.Prefix, element, ns.NS);
+            _writer.WriteStartElement(ns.Prefix, element, ns.NS);
         }
 
         /// <summary>
@@ -1295,7 +1295,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </param>
         protected void WriteStartElement(string prefix, ElementNameTable element)
         {
-            this._writer.WriteStartElement(prefix, NameTableCache.GetElementName(element), null);
+            _writer.WriteStartElement(prefix, NameTableCache.GetElementName(element), null);
         }
 
         /// <summary>
@@ -1307,7 +1307,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </param>
         protected void WriteStartElement(ElementNameTable element)
         {
-            this._writer.WriteStartElement(NameTableCache.GetElementName(element));
+            _writer.WriteStartElement(NameTableCache.GetElementName(element));
         }
 
         /// <summary>
@@ -1325,7 +1325,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             if (textObject != null && textObject.Count > 0)
             {
-                this.WriteTextType(namespacePrefix, textObject[0], name);
+                WriteTextType(namespacePrefix, textObject[0], name);
             }
         }
 
@@ -1356,7 +1356,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
 
             string value = textObject.Value;
             string locale = textObject.Locale;
-            this.WriteTextType(namespacePrefix, name, value, locale);
+            WriteTextType(namespacePrefix, name, value, locale);
         }
 
         /// <summary>
@@ -1386,7 +1386,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
 
             string value = textObject.Value;
             string locale = textObject.Locale;
-            this.WriteTextType(namespacePrefix, name, value, locale);
+            WriteTextType(namespacePrefix, name, value, locale);
         }
 
         /// <summary>
@@ -1421,17 +1421,17 @@ namespace Estat.Sri.SdmxParseBase.Engine
 
             if (!string.IsNullOrEmpty(value))
             {
-                this._writer.WriteStartElement(
+                _writer.WriteStartElement(
                     namespacePrefix.Prefix, 
                     NameTableCache.GetElementName(name), 
                     namespacePrefix.NS);
                 if (!string.IsNullOrEmpty(locale))
                 {
-                    this._writer.WriteAttributeString(XmlConstants.XmlPrefix, XmlConstants.LangAttribute, null, locale);
+                    _writer.WriteAttributeString(XmlConstants.XmlPrefix, XmlConstants.LangAttribute, null, locale);
                 }
 
-                this._writer.WriteString(value);
-                this._writer.WriteEndElement();
+                _writer.WriteString(value);
+                _writer.WriteEndElement();
             }
         }
     }

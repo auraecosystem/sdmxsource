@@ -21,17 +21,17 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ConceptScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-
     /// <summary>
     ///     The concept mutable core.
     /// </summary>
@@ -77,16 +77,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme
         {
             if (objTarget.CoreRepresentation != null)
             {
-                this._coreRepresentation = new RepresentationMutableCore(objTarget.CoreRepresentation);
+                _coreRepresentation = new RepresentationMutableCore(objTarget.CoreRepresentation);
             }
 
             if (objTarget.IsoConceptReference != null)
             {
-                this._isoConceptReference = objTarget.IsoConceptReference.CreateMutableInstance();
+                _isoConceptReference = objTarget.IsoConceptReference.CreateMutableInstance();
             }
 
-            this._parent = objTarget.ParentConcept;
-            this._parentAgency = objTarget.ParentAgency;
+            _parent = objTarget.ParentConcept;
+            _parentAgency = objTarget.ParentAgency;
         }
 
         /// <summary>
@@ -96,12 +96,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme
         {
             get
             {
-                return this._coreRepresentation;
+                return _coreRepresentation;
             }
 
             set
             {
-                this._coreRepresentation = value;
+                _coreRepresentation = value;
             }
         }
 
@@ -112,12 +112,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme
         {
             get
             {
-                return this._isoConceptReference;
+                return _isoConceptReference;
             }
 
             set
             {
-                this._isoConceptReference = value;
+                _isoConceptReference = value;
             }
         }
 
@@ -128,12 +128,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme
         {
             get
             {
-                return this._parentAgency;
+                return _parentAgency;
             }
 
             set
             {
-                this._parentAgency = value;
+                _parentAgency = value;
             }
         }
 
@@ -144,12 +144,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme
         {
             get
             {
-                return this._parent;
+                return _parent;
             }
 
             set
             {
-                this._parent = value;
+                _parent = value;
             }
         }
 
@@ -172,7 +172,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme
         /// <returns>The concept mutable object</returns>
         public static IConceptMutableObject GetInstance(string id, string name)
         {
-            IConceptMutableObject newInstance = new ConceptMutableCore();
+            var newInstance = new ConceptMutableCore();
             newInstance.Id = id;
             newInstance.AddName("en", name);
             return newInstance;

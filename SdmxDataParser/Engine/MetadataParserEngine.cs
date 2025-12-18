@@ -24,7 +24,6 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Text;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
@@ -32,7 +31,6 @@ using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
 using Org.Sdmx.Resources.SdmxMl.Schemas.V21.MetaData.Generic;
 using Org.Sdmxsource.Sdmx.Api.Engine;
 using Org.Sdmxsource.Sdmx.Api.Exception;
-using Org.Sdmxsource.Sdmx.Api.Model.Format;
 using Org.Sdmxsource.Sdmx.Api.Model.Header;
 using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -66,7 +64,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             }
         }
 
-        private IMetadata commonBuild(JObject jObject)
+        private static MetadataObjectCore commonBuild(JObject jObject)
         {
             GenericMetadata metadata = new GenericMetadata();
 
@@ -77,11 +75,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             return new MetadataObjectCore(metadata);
         }
 
-        private GenericMetadataHeaderType buildHead(JObject jObject)
+        private static GenericMetadataHeaderType buildHead(JObject jObject)
         {
             string id = null;
             DateTime? prepared = null;
-            IList<IParty> receiver = null;
+            List<IParty> receiver = null;
             IParty sender = null;
 
 
@@ -156,7 +154,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             return header;
         }
 
-        private List<MetadataSetType> buildData(JObject jObject)
+        private static List<MetadataSetType> buildData(JObject jObject)
         {
             var metadataSetTypes = new List<MetadataSetType>();
 
@@ -311,7 +309,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             return metadataSetTypes;
         }
 
-        private Annotations createAnnotation(JToken itemMetadata)
+        private static Annotations createAnnotation(JToken itemMetadata)
         {
             if (itemMetadata != null && itemMetadata["annotations"] != null)
             {

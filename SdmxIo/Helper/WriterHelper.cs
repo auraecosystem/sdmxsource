@@ -24,11 +24,10 @@
 
 using System;
 using System.Globalization;
+using Org.Sdmxsource.Sdmx.Api.Exception;
 
 namespace Estat.Sri.SdmxParseBase.Helper
 {
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-
     /// <summary>
     ///     This class contains static helper methods
     /// </summary>

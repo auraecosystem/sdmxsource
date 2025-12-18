@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="TestOrganisation.cs" company="EUROSTAT">
 //   Date Created : 2014-12-12
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,14 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Linq;
+
+using NUnit.Framework;
+
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+
 namespace SdmxObjectsTests
 {
-    using System.Linq;
-
-    using NUnit.Framework;
-
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-
     /// <summary>
     /// Test unit for organisation related SDMX Objects
     /// </summary>

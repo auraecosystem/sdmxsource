@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IContentConstraintModel.cs" company="EUROSTAT">
 //   Date Created : 2013-03-11
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,10 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model
 {
-    using Org.Sdmxsource.Sdmx.Api.Model.Data;
-
     /// <summary>
     ///     TODO: Update summary.
     /// </summary>

@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="TestComponentRoles.cs" company="EUROSTAT">
 //   Date Created : 2016-06-10
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -28,39 +28,38 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Xml;
+
+using Estat.Sri.SdmxStructureMutableParser.Factory;
+using Estat.Sri.SdmxStructureMutableParser.Manager;
+using Estat.Sri.SdmxStructureMutableParser.Model;
+
+using NUnit.Framework;
+
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Manager.Output;
+using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.Structureparser.Manager;
+using Org.Sdmxsource.Sdmx.Util.Extension;
+using Org.Sdmxsource.Sdmx.Util.Objects;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util.Extensions;
+using Org.Sdmxsource.Util.ResourceBundle;
+
 namespace SdmxStructureMutableParserTests
 {
-    using System;
-    using System.IO;
-    using System.Linq;
-    using System.Text;
-    using System.Xml;
-
-    using Estat.Sri.SdmxStructureMutableParser.Factory;
-    using Estat.Sri.SdmxStructureMutableParser.Manager;
-    using Estat.Sri.SdmxStructureMutableParser.Model;
-
-    using NUnit.Framework;
-
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Output;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.Structureparser.Manager;
-    using Org.Sdmxsource.Sdmx.Util.Extension;
-    using Org.Sdmxsource.Sdmx.Util.Objects;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util.Extensions;
-    using Org.Sdmxsource.Util.ResourceBundle;
-
     /// <summary>
     /// The test component roles.
     /// </summary>
@@ -101,7 +100,7 @@ namespace SdmxStructureMutableParserTests
         public TestComponentRolesWithMutableParserWriter(StructureOutputFormatEnumType structureOutputFormat)
         {
             SdmxException.SetMessageResolver(new MessageDecoder());
-            this._structureOutputFormat = StructureOutputFormat.GetFromEnum(structureOutputFormat);
+            _structureOutputFormat = StructureOutputFormat.GetFromEnum(structureOutputFormat);
         }
 
         /// <summary>
@@ -117,12 +116,12 @@ namespace SdmxStructureMutableParserTests
         public void TestWritingDimensionComponentRoles(ComponentRole role)
         {
             IDimensionMutableObject dimension = BuildDimension();
-            dimension.ConceptRole.Add(this._conceptRoleBuilder.Build(role));
+            dimension.ConceptRole.Add(_conceptRoleBuilder.Build(role));
             var dsd = BuildDataStructureObject(dimension);
-            var outFile = new FileInfo("TestWritingDimensionComponentRoles" + role + "-" + this._structureOutputFormat.ToEnumType() + ".xml");
+            var outFile = new FileInfo("TestWritingDimensionComponentRoles" + role + "-" + _structureOutputFormat.ToEnumType() + ".xml");
             using (var stream = outFile.Create())
             {
-                this._structureWriter.WriteStructure(dsd, new HeaderImpl("IDREF001", "ZZ9"), new SdmxStructureV2Format(this._structureOutputFormat), stream);
+                _structureWriter.WriteStructure(dsd, new HeaderImpl("IDREF001", "ZZ9"), new SdmxStructureV2Format(_structureOutputFormat), stream);
                 stream.Flush();
             }
 
@@ -144,12 +143,12 @@ namespace SdmxStructureMutableParserTests
         {
             IDimensionMutableObject dimension = BuildDimension();
             IAttributeMutableObject attributeMutable = BuildAttributeMutable(dimension);
-            attributeMutable.ConceptRoles.Add(this._conceptRoleBuilder.Build(role));
+            attributeMutable.ConceptRoles.Add(_conceptRoleBuilder.Build(role));
             var dsd = BuildDataStructureObject(dimension, attributeMutable);
-            var outFile = new FileInfo("TestWritingAttributeComponentRoles" + role + "-" + this._structureOutputFormat.ToEnumType() + ".xml");
+            var outFile = new FileInfo("TestWritingAttributeComponentRoles" + role + "-" + _structureOutputFormat.ToEnumType() + ".xml");
             using (var stream = outFile.Create())
             {
-                this._structureWriter.WriteStructure(dsd, new HeaderImpl("IDREF001", "ZZ9"), new SdmxStructureV2Format(this._structureOutputFormat), stream);
+                _structureWriter.WriteStructure(dsd, new HeaderImpl("IDREF001", "ZZ9"), new SdmxStructureV2Format(_structureOutputFormat), stream);
                 stream.Flush();
             }
 
@@ -168,19 +167,19 @@ namespace SdmxStructureMutableParserTests
         public void TestReadingDimensionComponentRoles(ComponentRole role)
         {
             IDimensionMutableObject dimension = BuildDimension();
-            dimension.ConceptRole.Add(this._conceptRoleBuilder.Build(role));
+            dimension.ConceptRole.Add(_conceptRoleBuilder.Build(role));
             var dsd = BuildDataStructureObject(dimension);
-            var outFile = new FileInfo("TestReadingDimensionComponentRoles" + role + "-" + this._structureOutputFormat.ToEnumType() + ".xml");
+            var outFile = new FileInfo("TestReadingDimensionComponentRoles" + role + "-" + _structureOutputFormat.ToEnumType() + ".xml");
             using (var stream = outFile.Create())
             {
-                this._structureWriter.WriteStructure(dsd, new HeaderImpl("IDREF001", "ZZ9"), new SdmxStructureV2Format(this._structureOutputFormat), stream);
+                _structureWriter.WriteStructure(dsd, new HeaderImpl("IDREF001", "ZZ9"), new SdmxStructureV2Format(_structureOutputFormat), stream);
                 stream.Flush();
             }
 
-            var sdmxObjects = outFile.GetSdmxObjects(this._structureParsingManager);
+            var sdmxObjects = outFile.GetSdmxObjects(_structureParsingManager);
             var readDsd = sdmxObjects.GetDataStructures(dsd.AsReference).First();
             var crossReference = readDsd.GetDimension(dimension.Id).ConceptRole.First();
-            var extractedRole = this._componentXmlAttributeBuilder.Build(crossReference);
+            var extractedRole = _componentXmlAttributeBuilder.Build(crossReference);
             Assert.AreEqual(role, extractedRole);
         }
 
@@ -196,19 +195,19 @@ namespace SdmxStructureMutableParserTests
         {
             IDimensionMutableObject dimension = BuildDimension();
             IAttributeMutableObject attributeMutable = BuildAttributeMutable(dimension);
-            attributeMutable.ConceptRoles.Add(this._conceptRoleBuilder.Build(role));
+            attributeMutable.ConceptRoles.Add(_conceptRoleBuilder.Build(role));
             var dsd = BuildDataStructureObject(dimension, attributeMutable);
-            var outFile = new FileInfo("TestReadingAttributeComponentRoles" + role + "-" + this._structureOutputFormat.ToEnumType() + ".xml");
+            var outFile = new FileInfo("TestReadingAttributeComponentRoles" + role + "-" + _structureOutputFormat.ToEnumType() + ".xml");
             using (var stream = outFile.Create())
             {
-                this._structureWriter.WriteStructure(dsd, new HeaderImpl("IDREF001", "ZZ9"), new SdmxStructureV2Format(this._structureOutputFormat, new UTF8Encoding(false)), stream);
+                _structureWriter.WriteStructure(dsd, new HeaderImpl("IDREF001", "ZZ9"), new SdmxStructureV2Format(_structureOutputFormat, new UTF8Encoding(false)), stream);
                 stream.Flush();
             }
 
-            var sdmxObjects = outFile.GetSdmxObjects(this._structureParsingManager);
+            var sdmxObjects = outFile.GetSdmxObjects(_structureParsingManager);
             var readDsd = sdmxObjects.GetDataStructures(dsd.AsReference).First();
             var crossReference = readDsd.GetAttribute(attributeMutable.Id).ConceptRoles.First();
-            var extractedRole = this._componentXmlAttributeBuilder.Build(crossReference);
+            var extractedRole = _componentXmlAttributeBuilder.Build(crossReference);
             Assert.AreEqual(role, extractedRole);
         }
 

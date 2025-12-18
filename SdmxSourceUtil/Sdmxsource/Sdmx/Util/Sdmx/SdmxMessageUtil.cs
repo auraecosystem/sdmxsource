@@ -22,27 +22,25 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+
+
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Security;
+using System.Text.RegularExpressions;
+using System.Xml;
+using System.Xml.Linq;
+using Newtonsoft.Json.Linq;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.Util.Xml;
+using SysException = System.Exception;
+
 namespace Org.Sdmxsource.Sdmx.Util.Sdmx
 {
-    #region Using directives
-
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Linq;
-    using System.Security;
-    using System.Text.RegularExpressions;
-    using System.Xml;
-    using System.Xml.Linq;
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Linq;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.Util.Xml;
-
-    #endregion
-
     /// <summary>
     ///     The <c>SDMX</c> message utility class
     /// </summary>
@@ -316,7 +314,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                 throw new ArgumentException("Can not determine query type, as message is of type : " + messageType);
             }
 
-            IList<QueryMessageEnumType> returnList = new List<QueryMessageEnumType>();
+            var returnList = new List<QueryMessageEnumType>();
 
             using (Stream stream = sourceData.InputStream)
             using (XmlReader reader = XmlReader.Create(stream, new XmlReaderSettings { IgnoreComments = true, IgnoreWhitespace = true, IgnoreProcessingInstructions = true }))
@@ -599,7 +597,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
 
             char[] firstPortion;
             using (Stream stream = dataLocation.InputStream)
-            using (TextReader br = new StreamReader(stream))
+            using (var br = new StreamReader(stream))
             {
                 firstPortion = new char[100];
                 br.Read(firstPortion, 0, 10);
@@ -797,7 +795,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
         {
             char[] firstPortion;
             using (Stream stream = sourceData.InputStream)
-            using (TextReader br = new StreamReader(stream))
+            using (var br = new StreamReader(stream))
             {
                 firstPortion = new char[100];
                 br.Read(firstPortion, 0, 100);
@@ -829,7 +827,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
             {
                 throw;
             }
-            catch (Exception ex)
+            catch (SysException ex)
             {
                 Console.WriteLine($"Error processing the stream: {ex.Message}");
             }
@@ -854,7 +852,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                     var obj = JToken.Parse(input);
                     return true;
                 }
-                catch (Exception e) 
+                catch (SysException e) 
                 {
                     throw e;
                 }
@@ -875,7 +873,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
             }
             else
             {
-                throw new Exception("Version number not found in the URL");
+                throw new SysException("Version number not found in the URL");
             }
         }
     }

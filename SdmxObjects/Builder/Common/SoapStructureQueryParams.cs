@@ -22,16 +22,13 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.IO;
+using Org.Sdmxsource.Sdmx.Api.Builder.Common;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common
 {
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Text;
-    using Org.Sdmxsource.Sdmx.Api.Builder.Common;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
-
     public class SoapStructureQueryParams : ICommonStructureQueryParams
     {
         private readonly StructureOutputFormat _structureOutputFormat;
@@ -43,8 +40,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common
             {
                 throw new ArgumentNullException(nameof(request));
             }
-            this._request = request;
-            this._structureOutputFormat = structureOutputFormat;
+            _request = request;
+            _structureOutputFormat = structureOutputFormat;
         }
 
         public Stream Request()

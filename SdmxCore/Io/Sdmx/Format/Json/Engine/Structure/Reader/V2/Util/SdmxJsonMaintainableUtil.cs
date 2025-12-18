@@ -2,7 +2,6 @@
 
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-using SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2;
 
 namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util
 {

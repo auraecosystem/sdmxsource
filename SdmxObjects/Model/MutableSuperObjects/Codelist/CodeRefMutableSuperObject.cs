@@ -21,18 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Codelist
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
-
     /// <summary>
     ///     CodeRefMutableSuperObject class
     /// </summary>
@@ -58,12 +58,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Codelist
                 throw new ArgumentNullException("codeRefSuperBean");
             }
 
-            this.Code = new CodeMutableCore(codeRefSuperBean.Code);
-            this.CodelistRef = codeRefSuperBean.Code.MaintainableParent.AsReference.MaintainableReference;
-            this.CodeRefs = new List<ICodeRefMutableSuperObject>();
+            Code = new CodeMutableCore(codeRefSuperBean.Code);
+            CodelistRef = codeRefSuperBean.Code.MaintainableParent.AsReference.MaintainableReference;
+            CodeRefs = new List<ICodeRefMutableSuperObject>();
             foreach (var hierarchicalCodeSuperObject in codeRefSuperBean.CodeRefs)
             {
-                this.CodeRefs.Add(new CodeRefMutableSuperObject(hierarchicalCodeSuperObject));
+                CodeRefs.Add(new CodeRefMutableSuperObject(hierarchicalCodeSuperObject));
             }
         }
 

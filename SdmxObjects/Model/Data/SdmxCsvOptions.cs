@@ -1,10 +1,10 @@
+using System.Collections.Generic;
+using System.Text;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
 {
-    using System.Collections.Generic;
-    using System.Text;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-
     /// <summary>
     /// Class for defining Sdmx CSV options
     /// </summary>
@@ -65,11 +65,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <param name="includeHistory">Include history flag.</param>
         public SdmxCsvOptions(Encoding encoding = null, List<string> requestedComponentIds = null, bool useCultureSpecificColumnAndDecimalSeparators = false, bool isOldTestClientFormat = false, bool includeHistory = false)
         {
-            this.Encoding = encoding ?? Encoding.UTF8;
-            this.RequestedComponentIds = requestedComponentIds ?? new List<string>();
-            this.UseCultureSpecificColumnAndDecimalSeparators = useCultureSpecificColumnAndDecimalSeparators;
+            Encoding = encoding ?? Encoding.UTF8;
+            RequestedComponentIds = requestedComponentIds ?? new List<string>();
+            UseCultureSpecificColumnAndDecimalSeparators = useCultureSpecificColumnAndDecimalSeparators;
             IsOldTestClientFormat = isOldTestClientFormat;
-            this.IncludeHistory = includeHistory;
+            IncludeHistory = includeHistory;
         }
 
     }

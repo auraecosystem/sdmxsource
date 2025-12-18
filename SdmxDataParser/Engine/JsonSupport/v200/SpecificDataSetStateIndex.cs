@@ -76,7 +76,7 @@ internal class SpecificDataSetStateIndex
         _isFlat = isFlat;
         BuildDimensionIndex(dataStructureObject, dimensionAtObservation, isFlat);
 
-        this.CurrentDsdSuperObject = superObjectRetrievalManager.GetDataStructureSuperObject(dataStructureObject.AsReference.MaintainableReference);
+        CurrentDsdSuperObject = superObjectRetrievalManager.GetDataStructureSuperObject(dataStructureObject.AsReference.MaintainableReference);
         SetCurrentMsd(dataStructureObject);
         BuildAttributeIndexes(dataStructureObject, CurrentMsdObject, dimensionAtObservation, allAttributes);
 
@@ -90,11 +90,11 @@ internal class SpecificDataSetStateIndex
         AddAnnotations(dataStructureObject.Groups.SelectMany(c => c.Annotations));
         // TODO codelist annotations if needed
 
-        this._complexComponents = dataStructureObject.Attributes.Where(IsComplex)
+        _complexComponents = dataStructureObject.Attributes.Where(IsComplex)
             .Select(a => a.Id)
             .Union(dataStructureObject.Measures.Where(IsComplex).Select(m => m.Id))
             .ToImmutableHashSet(StringComparer.Ordinal);
-        this._codelistItemOrderMap = new Dictionary<string, Dictionary<string, Tuple<ICode, int>>>(StringComparer.Ordinal);
+        _codelistItemOrderMap = new Dictionary<string, Dictionary<string, Tuple<ICode, int>>>(StringComparer.Ordinal);
     }
 
     private void BuildAttributeIndexes(IDataStructureObject dataStructureObject, IMetadataStructureDefinitionObject metadataStructureDefinitionObject, string dimensionAtObservation, bool allAttributes)
@@ -177,22 +177,22 @@ internal class SpecificDataSetStateIndex
     /// </returns>
     public int GetReportedIndex(string concept, string code)
     {
-        return this._codesForComponentMap[concept].IndexOf(code);
+        return _codesForComponentMap[concept].IndexOf(code);
     }
 
     public int GetDimensionCount()
     {
-        return this._dimensionOrder.Count + (_isFlat ? 0 : 1);
+        return _dimensionOrder.Count + (_isFlat ? 0 : 1);
     }
     
     public int GetDimensionPosition(string dimensionId)
     {
-        if (this._dimensionOrder.TryGetValue(dimensionId, out var position))
+        if (_dimensionOrder.TryGetValue(dimensionId, out var position))
         {
             return position;
         }
 
-        if (!_isFlat && string.Equals(dimensionId, this._dimensionAtObservation, StringComparison.Ordinal))
+        if (!_isFlat && string.Equals(dimensionId, _dimensionAtObservation, StringComparison.Ordinal))
         {
             return GetDimensionCount() -1;
         }
@@ -292,7 +292,7 @@ internal class SpecificDataSetStateIndex
             return false;
         }
         
-        if (!this._codesForComponentMap.TryGetValue(componentId, out var valueList))
+        if (!_codesForComponentMap.TryGetValue(componentId, out var valueList))
         {
             _codesForComponentMap.Add(componentId, valueList = new List<string>());
         }
@@ -337,7 +337,7 @@ internal class SpecificDataSetStateIndex
     }
    private void SetCurrentMsd(IDataStructureObject dsd)
     {
-        if (this._objectRetrievalManager == null)
+        if (_objectRetrievalManager == null)
         {
             return;
         }
@@ -357,7 +357,7 @@ internal class SpecificDataSetStateIndex
                 "Can not read dataset, the data set references the MSD '" + msdReference.MaintainableUrn + "' which could not be resolved");
         }
 
-        this.SetCurrentMsd(msd);
+        SetCurrentMsd(msd);
     }
 
     private static IStructureReference GetMsdReference(IDataStructureObject dsd)
@@ -386,8 +386,8 @@ internal class SpecificDataSetStateIndex
     /// <param name="msd"></param>
     private void SetCurrentMsd([ValidatedNotNull] IMetadataStructureDefinitionObject msd)
     {
-        this.CurrentMsdObject = msd ?? throw new ArgumentNullException(nameof(msd));
-        this._metadataAttributes = new Dictionary<string, KeyValuePair<IMetadataAttributeObject, IConceptObject>>();
+        CurrentMsdObject = msd ?? throw new ArgumentNullException(nameof(msd));
+        _metadataAttributes = new Dictionary<string, KeyValuePair<IMetadataAttributeObject, IConceptObject>>();
         
         var conceptSchemes = new Dictionary<string, IConceptSchemeObject>();
         
@@ -397,7 +397,7 @@ internal class SpecificDataSetStateIndex
         
             if (!conceptSchemes.TryGetValue(metadataAttribute.ConceptRef.MaintainableUrn.AbsoluteUri, out var conceptScheme))
             {
-                conceptScheme = (IConceptSchemeObject) this._objectRetrievalManager.GetMaintainableObject(metadataAttribute.ConceptRef);
+                conceptScheme = (IConceptSchemeObject) _objectRetrievalManager.GetMaintainableObject(metadataAttribute.ConceptRef);
                 conceptSchemes.Add(metadataAttribute.ConceptRef.MaintainableUrn.AbsoluteUri, conceptScheme);
             }
         
@@ -408,10 +408,10 @@ internal class SpecificDataSetStateIndex
 
             if (!_codesForComponentMap.ContainsKey(metaAttributeId))
             {
-                this._codesForComponentMap.Add(metaAttributeId, new List<string>());
+                _codesForComponentMap.Add(metaAttributeId, new List<string>());
             }
 
-            this._metadataAttributes.Add(metaAttributeId, meta);
+            _metadataAttributes.Add(metaAttributeId, meta);
         }
     }
 
@@ -504,7 +504,7 @@ internal class SpecificDataSetStateIndex
 
     internal void StoreComponentOnly(IKeyValue keyValue)
     {
-        if (!this._codesForComponentMap.ContainsKey(keyValue.Concept))
+        if (!_codesForComponentMap.ContainsKey(keyValue.Concept))
         {
             _codesForComponentMap.Add(keyValue.Concept, new List<string>());
         }

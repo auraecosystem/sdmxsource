@@ -21,29 +21,27 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.MetaData.Generic;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+using Org.Sdmxsource.Util;
+
+using TargetType = Org.Sdmxsource.Sdmx.Api.Constants.TargetType;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
 {
-    #region Using directives
-
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.MetaData.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
-    using Org.Sdmxsource.Util;
-
-    using TargetType = Org.Sdmxsource.Sdmx.Api.Constants.TargetType;
-
-    #endregion
-
     /// <summary>
     ///     The reference value object core.
     /// </summary>
@@ -58,7 +56,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// <summary>
         ///     The data keys.
         /// </summary>
-        private readonly IList<IDataKey> _dataKeys;
+        private readonly List<IDataKey> _dataKeys;
 
         /// <summary>
         ///     The dataset id.
@@ -95,38 +93,38 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                 throw new ArgumentNullException("type");
             }
 
-            this._dataKeys = new List<IDataKey>();
-            this._id = type.id;
+            _dataKeys = new List<IDataKey>();
+            _id = type.id;
             if (type.ConstraintContentReference != null)
             {
-                this._constraintReference = RefUtil.CreateReference(this, type.ConstraintContentReference);
+                _constraintReference = RefUtil.CreateReference(this, type.ConstraintContentReference);
             }
 
             if (type.ObjectReference != null)
             {
-                this._identifiableReference = RefUtil.CreateReference(this, type.ObjectReference);
+                _identifiableReference = RefUtil.CreateReference(this, type.ObjectReference);
             }
 
             if (type.DataSetReference != null)
             {
-                this._datasetId = type.DataSetReference.ID;
-                this._identifiableReference = RefUtil.CreateReference(this, type.DataSetReference.DataProvider);
+                _datasetId = type.DataSetReference.ID;
+                _identifiableReference = RefUtil.CreateReference(this, type.DataSetReference.DataProvider);
             }
 
             if (type.DataKey != null)
             {
                 foreach (var cvst in type.DataKey.GetTypedKeyValue<DataKeyValueType>())
                 {
-                    this._dataKeys.Add(new DataKeyObjectCore(this, cvst));
+                    _dataKeys.Add(new DataKeyObjectCore(this, cvst));
                 }
             }
 
             if (type.ReportPeriod != null)
             {
-                this._reportPeriod = new SdmxDateCore(type.ReportPeriod.ToString());
+                _reportPeriod = new SdmxDateCore(type.ReportPeriod.ToString());
             }
 
-            this.Validate();
+            Validate();
         }
 
         /// <summary>
@@ -136,7 +134,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return this._constraintReference;
+                return _constraintReference;
             }
         }
 
@@ -147,7 +145,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return this._dataKeys.Count > 0;
+                return _dataKeys.Count > 0;
             }
         }
 
@@ -158,7 +156,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return new List<IDataKey>(this._dataKeys);
+                return new List<IDataKey>(_dataKeys);
             }
         }
 
@@ -169,7 +167,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return this._datasetId;
+                return _datasetId;
             }
         }
 
@@ -180,7 +178,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return !string.IsNullOrWhiteSpace(this._datasetId);
+                return !string.IsNullOrWhiteSpace(_datasetId);
             }
         }
 
@@ -191,7 +189,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return this._id;
+                return _id;
             }
         }
 
@@ -202,7 +200,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return this._identifiableReference;
+                return _identifiableReference;
             }
         }
 
@@ -213,7 +211,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return this._constraintReference != null;
+                return _constraintReference != null;
             }
         }
 
@@ -224,7 +222,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return !this.DatasetReference && this._identifiableReference != null;
+                return !DatasetReference && _identifiableReference != null;
             }
         }
 
@@ -235,7 +233,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return this._reportPeriod;
+                return _reportPeriod;
             }
         }
 
@@ -250,27 +248,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                if (this._constraintReference != null)
+                if (_constraintReference != null)
                 {
                     return TargetType.Constraint;
                 }
 
-                if (ObjectUtil.ValidString(this._datasetId))
+                if (ObjectUtil.ValidString(_datasetId))
                 {
                     return TargetType.Dataset;
                 }
 
-                if (this._dataKeys.Count > 0)
+                if (_dataKeys.Count > 0)
                 {
                     return TargetType.DataKey;
                 }
 
-                if (this._reportPeriod != null)
+                if (_reportPeriod != null)
                 {
                     return TargetType.ReportPeriod;
                 }
 
-                if (this._identifiableReference != null)
+                if (_identifiableReference != null)
                 {
                     return TargetType.Identifiable;
                 }
@@ -295,40 +293,40 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 IReferenceValue that = (IReferenceValue)sdmxObject;
-                if (!string.Equals(this._id, that.Id))
+                if (!string.Equals(_id, that.Id))
                 {
                     return false;
                 }
 
-                if (!string.Equals(this._datasetId, that.DatasetId))
+                if (!string.Equals(_datasetId, that.DatasetId))
                 {
                     return false;
                 }
 
-                if (!Equals(this._constraintReference, that.ContentConstraintReference))
+                if (!Equals(_constraintReference, that.ContentConstraintReference))
                 {
                     return false;
                 }
 
-                if (!Equals(this._identifiableReference, that.IdentifiableReference))
+                if (!Equals(_identifiableReference, that.IdentifiableReference))
                 {
                     return false;
                 }
 
-                if (!Equals(this._reportPeriod, that.ReportPeriod))
+                if (!Equals(_reportPeriod, that.ReportPeriod))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this._dataKeys, that.DataKeys, includeFinalProperties))
+                if (!Equivalent(_dataKeys, that.DataKeys, includeFinalProperties))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that);
+                return DeepEqualsInternal(that);
             }
 
             return false;
@@ -342,7 +340,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// </returns>
         public override string ToString()
         {
-            return "Metadata Target Reference " + this.Id;
+            return "Metadata Target Reference " + Id;
         }
 
         /// <summary>
@@ -352,7 +350,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = new HashSet<ISdmxObject>();
-            this.AddToCompositeSet(this._dataKeys, composites);
+            AddToCompositeSet(_dataKeys, composites);
             return composites;
         }
 
@@ -362,30 +360,30 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (!ObjectUtil.ValidString(this._id))
+            if (!ObjectUtil.ValidString(_id))
             {
                 throw new SdmxSemmanticException("Metadata Report must have an Id");
             }
 
-            if (ObjectUtil.ValidString(this._datasetId))
+            if (ObjectUtil.ValidString(_datasetId))
             {
-                this.ValidateDataSet();
+                ValidateDataSet();
             }
-            else if (this._dataKeys.Count > 0)
+            else if (_dataKeys.Count > 0)
             {
-                this.ValidateDataKeys();
+                ValidateDataKeys();
             }
-            else if (this._identifiableReference != null)
+            else if (_identifiableReference != null)
             {
-                this.ValidateIdentifableReference();
+                ValidateIdentifableReference();
             }
-            else if (this._reportPeriod != null)
+            else if (_reportPeriod != null)
             {
-                this.ValidateReportingPeriod();
+                ValidateReportingPeriod();
             }
-            else if (this._constraintReference != null)
+            else if (_constraintReference != null)
             {
-                this.ValidateConstraintReference();
+                ValidateConstraintReference();
             }
             else
             {
@@ -408,28 +406,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// </exception>
         private void ValidateConstraintReference()
         {
-            if (this._identifiableReference != null)
+            if (_identifiableReference != null)
             {
                 throw new SdmxSemmanticException(
-                    "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '" + this._id + "' references both a Constraint, and an Identifiable");
+                    "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '" + _id + "' references both a Constraint, and an Identifiable");
             }
 
-            if (ObjectUtil.ValidString(this._datasetId))
+            if (ObjectUtil.ValidString(_datasetId))
             {
                 throw new SdmxSemmanticException(
-                    "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '" + this._id + "' references both a Constraint, and a dataset");
+                    "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '" + _id + "' references both a Constraint, and a dataset");
             }
 
-            if (this._dataKeys.Count > 0)
+            if (_dataKeys.Count > 0)
             {
                 throw new SdmxSemmanticException(
-                    "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '" + this._id + "' references both a Constraint, and a DataKey");
+                    "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '" + _id + "' references both a Constraint, and a DataKey");
             }
 
-            if (this._reportPeriod != null)
+            if (_reportPeriod != null)
             {
                 throw new SdmxSemmanticException(
-                    "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '" + this._id + "' references both a Constraint, and a Report Period");
+                    "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '" + _id + "' references both a Constraint, and a Report Period");
             }
         }
 
@@ -447,28 +445,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// </exception>
         private void ValidateReportingPeriod()
         {
-            if (this._identifiableReference != null)
+            if (_identifiableReference != null)
             {
                 throw new SdmxSemmanticException(
-                    "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '" + this._id + "' references both a Report Period, and an Identifiable");
+                    "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '" + _id + "' references both a Report Period, and an Identifiable");
             }
 
-            if (this._dataKeys.Count > 0)
+            if (_dataKeys.Count > 0)
             {
                 throw new SdmxSemmanticException(
-                    "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '" + this._id + "' references both a Report Period, and a DataKey");
+                    "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '" + _id + "' references both a Report Period, and a DataKey");
             }
 
-            if (ObjectUtil.ValidString(this._datasetId))
+            if (ObjectUtil.ValidString(_datasetId))
             {
                 throw new SdmxSemmanticException(
-                    "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '" + this._id + "' references both a Report Period, and a dataset");
+                    "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '" + _id + "' references both a Report Period, and a dataset");
             }
 
-            if (this._constraintReference != null)
+            if (_constraintReference != null)
             {
                 throw new SdmxSemmanticException(
-                    "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '" + this._id + "' references both a Report Period, and a Constraint");
+                    "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '" + _id + "' references both a Report Period, and a Constraint");
             }
         }
 
@@ -486,28 +484,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// </exception>
         private void ValidateIdentifableReference()
         {
-            if (this._dataKeys.Count > 0)
+            if (_dataKeys.Count > 0)
             {
                 throw new SdmxSemmanticException(
-                    "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '" + this._id + "' references both an Identifiable, and a DataKey");
+                    "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '" + _id + "' references both an Identifiable, and a DataKey");
             }
 
-            if (ObjectUtil.ValidString(this._datasetId))
+            if (ObjectUtil.ValidString(_datasetId))
             {
                 throw new SdmxSemmanticException(
-                    "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '" + this._id + "' references both an Identifiable, and a dataset");
+                    "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '" + _id + "' references both an Identifiable, and a dataset");
             }
 
-            if (this._reportPeriod != null)
+            if (_reportPeriod != null)
             {
                 throw new SdmxSemmanticException(
-                    "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '" + this._id + "' references both an Identifiable, and a Report Period");
+                    "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '" + _id + "' references both an Identifiable, and a Report Period");
             }
 
-            if (this._constraintReference != null)
+            if (_constraintReference != null)
             {
                 throw new SdmxSemmanticException(
-                    "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '" + this._id + "' references both an Identifiable, and a Constraint");
+                    "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '" + _id + "' references both an Identifiable, and a Constraint");
             }
         }
 
@@ -525,28 +523,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// </exception>
         private void ValidateDataKeys()
         {
-            if (this._identifiableReference != null)
+            if (_identifiableReference != null)
             {
                 throw new SdmxSemmanticException(
-                    "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '" + this._id + "' references both a DataKey, and an Identifiable");
+                    "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '" + _id + "' references both a DataKey, and an Identifiable");
             }
 
-            if (ObjectUtil.ValidString(this._datasetId))
+            if (ObjectUtil.ValidString(_datasetId))
             {
                 throw new SdmxSemmanticException(
-                    "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '" + this._id + "' references both a DataKey, and a dataset");
+                    "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '" + _id + "' references both a DataKey, and a dataset");
             }
 
-            if (this._reportPeriod != null)
+            if (_reportPeriod != null)
             {
                 throw new SdmxSemmanticException(
-                    "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '" + this._id + "' references both a DataKey, and a Report Period");
+                    "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '" + _id + "' references both a DataKey, and a Report Period");
             }
 
-            if (this._constraintReference != null)
+            if (_constraintReference != null)
             {
                 throw new SdmxSemmanticException(
-                    "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '" + this._id + "' references both a DataKey, and a Constraint");
+                    "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '" + _id + "' references both a DataKey, and a Constraint");
             }
         }
 
@@ -562,22 +560,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// </exception>
         private void ValidateDataSet()
         {
-            if (this._dataKeys.Count > 0)
+            if (_dataKeys.Count > 0)
             {
                 throw new SdmxSemmanticException(
-                    "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '" + this._id + "' references both a dataset, and a DataKey");
+                    "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '" + _id + "' references both a dataset, and a DataKey");
             }
 
-            if (this._reportPeriod != null)
+            if (_reportPeriod != null)
             {
                 throw new SdmxSemmanticException(
-                    "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '" + this._id + "' references both a dataset, and a Report Period");
+                    "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '" + _id + "' references both a dataset, and a Report Period");
             }
 
-            if (this._constraintReference != null)
+            if (_constraintReference != null)
             {
                 throw new SdmxSemmanticException(
-                    "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '" + this._id + "' references both a dataset, and a Constraint");
+                    "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '" + _id + "' references both a dataset, and a Constraint");
             }
         }
 

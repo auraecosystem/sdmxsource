@@ -21,47 +21,46 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Xml;
+
+using NUnit.Framework;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Factory;
+using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
+using Org.Sdmxsource.Sdmx.Api.Model;
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.DataParser.Engine;
+using Org.Sdmxsource.Sdmx.DataParser.Engine.Reader;
+using Org.Sdmxsource.Sdmx.DataParser.Factory;
+using Org.Sdmxsource.Sdmx.DataParser.Manager;
+using Org.Sdmxsource.Sdmx.DataParser.Model;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
+using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
+using Org.Sdmxsource.Sdmx.Util.Date;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util.Extensions;
+using Org.Sdmxsource.Util.Io;
+
+using Is = NUnit.Framework.Is;
+
 namespace SdmxDataParserTests
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Globalization;
-    using System.IO;
-    using System.Linq;
-    using System.Xml;
-
-    using NUnit.Framework;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Factory;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
-    using Org.Sdmxsource.Sdmx.Api.Model;
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.DataParser.Engine;
-    using Org.Sdmxsource.Sdmx.DataParser.Engine.Csv;
-    using Org.Sdmxsource.Sdmx.DataParser.Engine.Reader;
-    using Org.Sdmxsource.Sdmx.DataParser.Factory;
-    using Org.Sdmxsource.Sdmx.DataParser.Manager;
-    using Org.Sdmxsource.Sdmx.DataParser.Model;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
-    using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
-    using Org.Sdmxsource.Sdmx.Util.Date;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Extensions;
-    using Org.Sdmxsource.Util.Io;
-
-    using Is = NUnit.Framework.Is;
-
     /// <summary>
     /// Test unit for <see cref="IDataReaderEngine"/>
     /// </summary>
@@ -78,7 +77,7 @@ namespace SdmxDataParserTests
         /// </summary>
         public TestDataReaderEngine()
         {
-            this._factory = new ReadableDataLocationFactory();
+            _factory = new ReadableDataLocationFactory();
         }
 
 
@@ -106,7 +105,7 @@ namespace SdmxDataParserTests
             var seriesCount = 0;
             var observationCount = 0;
 
-            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(dataFile)))
+            using (var sourceData = _factory.GetReadableDataLocation(new FileInfo(dataFile)))
             {
                 using (var dataReaderEngine = new SdmxDataReaderFactory(new DataInformationManager(), null).GetDataReaderEngine(sourceData, retrievalManager))
                 {
@@ -149,7 +148,7 @@ namespace SdmxDataParserTests
             var retrievalManager = new InMemoryRetrievalManager();
             retrievalManager.SaveStructures(GetSdmxObjects(dsdFile));
 
-            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(dataFile)))
+            using (var sourceData = _factory.GetReadableDataLocation(new FileInfo(dataFile)))
             {
                 using (var dataReaderEngine = new SdmxDataReaderFactory(new DataInformationManager(), null).GetDataReaderEngine(sourceData, retrievalManager))
                 {
@@ -218,7 +217,7 @@ namespace SdmxDataParserTests
         public void TestCompactDataReader(string file)
         {
             IDataStructureObject dsd = BuildDsd();
-            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            using (var sourceData = _factory.GetReadableDataLocation(new FileInfo(file)))
             {
                 var dataReaderEngine = new CompactDataReaderEngine(sourceData, null, dsd);
                 Assert.NotNull(dataReaderEngine.Header);
@@ -236,7 +235,7 @@ namespace SdmxDataParserTests
         public void TestCompactDataReaderForFooter(string file)
         {
             IDataStructureObject dsd = BuildDsd();
-            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            using (var sourceData = _factory.GetReadableDataLocation(new FileInfo(file)))
             {
                 var dataReaderEngine = new CompactDataReaderEngine(sourceData, null, dsd);
                 while (dataReaderEngine.MoveNextDataset())
@@ -264,7 +263,7 @@ namespace SdmxDataParserTests
         public void TestGenericDataReader(string file)
         {
             IDataStructureObject dsd = BuildDsd();
-            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            using (var sourceData = _factory.GetReadableDataLocation(new FileInfo(file)))
             {
                 var dataReaderEngine = new GenericDataReaderEngine(sourceData, null, dsd);
                 Assert.NotNull(dataReaderEngine.Header);
@@ -292,7 +291,7 @@ namespace SdmxDataParserTests
             HashSet<string> dataSetAttributes = dsd.DatasetAttributes.Select(x => x.Id).ToHashSet(StringComparer.Ordinal);
             
             
-            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(dataFile)))
+            using (var sourceData = _factory.GetReadableDataLocation(new FileInfo(dataFile)))
             {
                 var seriesCount = 0;
                 var observationCount = 0;
@@ -380,7 +379,7 @@ namespace SdmxDataParserTests
         {
             IDataStructureObject dsd = BuildDsd();
             IDataReaderManager manager = new DataReaderManager();
-            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            using (var sourceData = _factory.GetReadableDataLocation(new FileInfo(file)))
             using (var dataReaderEngine = manager.GetDataReaderEngine(sourceData, dsd, null))
             {
                 Assert.NotNull(dataReaderEngine);
@@ -411,7 +410,7 @@ namespace SdmxDataParserTests
             IDataStructureObject dsd = BuildDsd();
             IReportedDateEngine reportedDateEngine = new ReportedDateEngine();
             var sdmxDataReaderFactory = new SdmxDataReaderFactory(new DataInformationManager(new FixedConceptEngine(), reportedDateEngine), null);
-            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            using (var sourceData = _factory.GetReadableDataLocation(new FileInfo(file)))
             using (var dataReaderEngine = sdmxDataReaderFactory.GetDataReaderEngine(sourceData, dsd, null))
             {
                 Assert.NotNull(dataReaderEngine);
@@ -449,7 +448,7 @@ namespace SdmxDataParserTests
 
               IReportedDateEngine reportedDateEngine = new ReportedDateEngine();
             var sdmxDataReaderFactory = new SdmxDataReaderFactory(new DataInformationManager(new FixedConceptEngine(), reportedDateEngine), null);
-            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            using (var sourceData = _factory.GetReadableDataLocation(new FileInfo(file)))
             using (var dataReaderEngine = sdmxDataReaderFactory.GetDataReaderEngine(sourceData, retrievalManager))
             {
                 Assert.NotNull(dataReaderEngine);
@@ -490,7 +489,7 @@ namespace SdmxDataParserTests
 
             IReportedDateEngine reportedDateEngine = new ReportedDateEngine();
             var sdmxDataReaderFactory = new SdmxDataReaderFactory(new DataInformationManager(new FixedConceptEngine(), reportedDateEngine), null);
-            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            using (var sourceData = _factory.GetReadableDataLocation(new FileInfo(file)))
             using (var dataReaderEngine = sdmxDataReaderFactory.GetDataReaderEngine(sourceData, retrievalManager))
             {
                 while (dataReaderEngine.MoveNextDataset())
@@ -526,7 +525,7 @@ namespace SdmxDataParserTests
             IDataStructureObject dsd = BuildDsd();
             IReportedDateEngine reportedDateEngine = new ReportedDateEngine();
             var sdmxDataReaderFactory = new SdmxDataReaderFactory(new DataInformationManager(new FixedConceptEngine(), reportedDateEngine), null);
-            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            using (var sourceData = _factory.GetReadableDataLocation(new FileInfo(file)))
             using (var dataReaderEngine = sdmxDataReaderFactory.GetDataReaderEngine(sourceData, dsd, null))
             {
                 Assert.NotNull(dataReaderEngine);
@@ -582,7 +581,7 @@ namespace SdmxDataParserTests
             IDataStructureObject dsd = BuildDsd();
             IList<IDictionary<string, string>> dataSetStoreList = new List<IDictionary<string, string>>();
             int obscount = 0;
-            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            using (var sourceData = _factory.GetReadableDataLocation(new FileInfo(file)))
             using (var compact = manager.GetDataReaderEngine(sourceData, dsd, null))
             {
                 while (compact.MoveNextKeyable())
@@ -642,7 +641,7 @@ namespace SdmxDataParserTests
             IDataStructureObject dsd = BuildDsd();
             IList<IDictionary<string, string>> dataSetStoreList = new List<IDictionary<string, string>>();
             int obscount = 0;
-            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            using (var sourceData = _factory.GetReadableDataLocation(new FileInfo(file)))
             using (var compact = manager.GetDataReaderEngine(sourceData, dsd, null))
             {
                 while (compact.MoveNextKeyable())
@@ -699,7 +698,7 @@ namespace SdmxDataParserTests
             IDataStructureObject dsd = BuildDsd();
             IList<IDictionary<string, string>> dataSetStoreList = new List<IDictionary<string, string>>();
             int obscount = 0;
-            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            using (var sourceData = _factory.GetReadableDataLocation(new FileInfo(file)))
             using (var compact = manager.GetDataReaderEngine(sourceData, dsd, null))
             {
                 int index = 0;
@@ -801,7 +800,7 @@ namespace SdmxDataParserTests
             var originalReportingPeriods = new Queue<string>();
             string reportinStartYearDate = null;
 
-            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            using (var sourceData = _factory.GetReadableDataLocation(new FileInfo(file)))
             {
                 using (var xmlReader = XmlReader.Create(sourceData.InputStream, new XmlReaderSettings() {CloseInput = true, IgnoreWhitespace = true}))
                 {
@@ -903,7 +902,7 @@ namespace SdmxDataParserTests
             var originalReportingPeriods = new Queue<string>();
             string reportinStartYearDate = null;
 
-            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            using (var sourceData = _factory.GetReadableDataLocation(new FileInfo(file)))
             {
                 using (var xmlReader = XmlReader.Create(sourceData.InputStream, new XmlReaderSettings() { CloseInput = true, IgnoreWhitespace = true }))
                 {
@@ -1004,7 +1003,7 @@ namespace SdmxDataParserTests
             }
           
             ReportingTimePeriod e = new ReportingTimePeriod();
-            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            using (var sourceData = _factory.GetReadableDataLocation(new FileInfo(file)))
             using (var dataReaderEngine = new CompactDataReaderEngine(sourceData, retrievalManager, null, null))
             {
                 Assert.NotNull(dataReaderEngine.Header);
@@ -1058,7 +1057,7 @@ namespace SdmxDataParserTests
 
             ReportingTimePeriod e = new ReportingTimePeriod();
 
-            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            using (var sourceData = _factory.GetReadableDataLocation(new FileInfo(file)))
             using (var dataReaderEngine = new GenericDataReaderEngine(sourceData, retrievalManager, null, null))
             {
                 Assert.NotNull(dataReaderEngine.Header);
@@ -1098,7 +1097,7 @@ namespace SdmxDataParserTests
         public void TestCompactDataReader30(string structureFile,string dataFile)
         {
             IDataStructureObject dsd = GetSdmxObjects(structureFile).DataStructures.FirstOrDefault();
-            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(dataFile)))
+            using (var sourceData = _factory.GetReadableDataLocation(new FileInfo(dataFile)))
             {
                 var dataReaderEngine = new CompactDataReaderEngine(sourceData, null, dsd);
                 Assert.NotNull(dataReaderEngine.Header);

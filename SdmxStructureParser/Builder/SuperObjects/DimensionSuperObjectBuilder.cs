@@ -21,17 +21,17 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure;
+using UtilSuperObjects = Org.Sdmxsource.Sdmx.Util.Objects.Container.SuperObjects;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-
     /// <summary>
     ///     DimensionSuperObjectBuilder class
     /// </summary>
@@ -56,17 +56,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 
             if (existingBeans == null)
             {
-                existingBeans = new SuperObjects();
+                existingBeans = new UtilSuperObjects();
             }
 
-            var concept = this.GetConcept(buildFrom, retrievalManager, existingBeans);
+            var concept = GetConcept(buildFrom, retrievalManager, existingBeans);
             if (buildFrom.MeasureDimension)
             {
                 // IMPORTANT - THIS NEEDS TO GET THE CONCEPT SCHEME IF IT HAS ONE
                 return new DimensionSuperObject(buildFrom, null, concept);
             }
 
-            var codelist = this.GetCodelist(buildFrom, retrievalManager, existingBeans);
+            var codelist = GetCodelist(buildFrom, retrievalManager, existingBeans);
             return new DimensionSuperObject(buildFrom, codelist, concept);
         }
     }

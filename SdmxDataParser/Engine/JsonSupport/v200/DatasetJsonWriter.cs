@@ -65,12 +65,12 @@ internal class DatasetJsonWriter : IJsonWriter
 
     public void Start()
     {
-        if (this._status == WriterStatus.NotStarted)
+        if (_status == WriterStatus.NotStarted)
         {
             _log.Debug("{datasets}");
-            this._status = WriterStatus.Started;
-            this._jsonGenerator.WriteObjectFieldStart("data");
-            this._jsonGenerator.WriteArrayFieldStart("dataSets");
+            _status = WriterStatus.Started;
+            _jsonGenerator.WriteObjectFieldStart("data");
+            _jsonGenerator.WriteArrayFieldStart("dataSets");
         }
     }
 
@@ -86,13 +86,13 @@ internal class DatasetJsonWriter : IJsonWriter
                 _log.Debug("{/datasets}");
                 _status = WriterStatus.Finished;
                 _jsonGenerator.Flush();
-                this._jsonGenerator.WriteEndArray();
+                _jsonGenerator.WriteEndArray();
                 break;
             case WriterStatus.Started:
                 _log.Debug("{/datasets}");
                 _status = WriterStatus.Finished;
                 _jsonGenerator.Flush();
-                this._jsonGenerator.WriteEndArray();
+                _jsonGenerator.WriteEndArray();
                 break;
         }
     }
@@ -103,7 +103,7 @@ internal class DatasetJsonWriter : IJsonWriter
         {
             _log.Debug("{/dataset}");
             _status = WriterStatus.Started;
-            this._jsonGenerator.WriteEndObject();
+            _jsonGenerator.WriteEndObject();
         }
     }
 
@@ -114,12 +114,12 @@ internal class DatasetJsonWriter : IJsonWriter
             throw new ArgumentNullException(nameof(structureReference));
         }
 
-        this._structureReference = structureReference;
+        _structureReference = structureReference;
     }
 
     public void SetAction(DatasetAction action) 
     {
-        this._action = action;
+        _action = action;
     }
     public void WriteSubSection(JsonKeyEntry jsonKeyEntry)
     {
@@ -128,26 +128,26 @@ internal class DatasetJsonWriter : IJsonWriter
             return;
         }
         _log.Debug("{dataset}");
-        this._jsonGenerator.WriteStartObject();
+        _jsonGenerator.WriteStartObject();
   
-        this._jsonGenerator.WriteNumberField("structure", jsonKeyEntry.Index);
-        if (this._action != null) 
+        _jsonGenerator.WriteNumberField("structure", jsonKeyEntry.Index);
+        if (_action != null) 
         {
-            this._jsonGenerator.WriteStringField("action", _action.Action);
+            _jsonGenerator.WriteStringField("action", _action.Action);
         }
-        if (this._structureReference != null) 
+        if (_structureReference != null) 
         {
-            var rel = this._structureReference.MaintainableStructureEnumType.UrnPackage;
-            var link = new LinkObject(rel, null, null, URN.GetInstance(this._structureReference.MaintainableUrn), null);
+            var rel = _structureReference.MaintainableStructureEnumType.UrnPackage;
+            var link = new LinkObject(rel, null, null, URN.GetInstance(_structureReference.MaintainableUrn), null);
             SdmxJsonStaticHelper.WriteLinks(new [] {link}, _jsonGenerator, true);
         }
-        this._jsonGenerator.WriteArrayFieldStart("annotations");
+        _jsonGenerator.WriteArrayFieldStart("annotations");
         CommonWriter.WriteAnnotationReferences(jsonKeyEntry.Annotations, _jsonGenerator);
-        this._jsonGenerator.WriteEndArray();
+        _jsonGenerator.WriteEndArray();
          
-        this._jsonGenerator.WriteArrayFieldStart("attributes");
+        _jsonGenerator.WriteArrayFieldStart("attributes");
         CommonWriter.WriteAttributes(_jsonGenerator, jsonKeyEntry.Attributes);
-        this._jsonGenerator.WriteEndArray();
+        _jsonGenerator.WriteEndArray();
 
         _status = WriterStatus.OpenDataset;
 
@@ -160,7 +160,7 @@ internal class DatasetJsonWriter : IJsonWriter
 
     public void EnsureHasStarted()
     {
-        if (this._status.IsOneOf(WriterStatus.NotStarted, WriterStatus.Finished))
+        if (_status.IsOneOf(WriterStatus.NotStarted, WriterStatus.Finished))
         {
             throw new InvalidOperationException("dataset has not started yet or it is closed.");
         }

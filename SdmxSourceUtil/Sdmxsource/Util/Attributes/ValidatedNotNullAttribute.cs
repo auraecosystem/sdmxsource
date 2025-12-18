@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ValidatedNotNullAttribute.cs" company="EUROSTAT">
 //   Date Created : 2015-02-20
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,10 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
 namespace Org.Sdmxsource.Util.Attributes
 {
-    using System;
-
     /// <summary>
     /// Attribute class for Visual Studio Code analysis and FxCop ValidatedNotNullAttribute. This class cannot be inherited.
     /// </summary>

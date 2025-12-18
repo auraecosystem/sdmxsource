@@ -26,8 +26,6 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Net;
-using System.Net.Mime;
-using System.Text;
 using System.Threading;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 
@@ -240,7 +238,7 @@ namespace Org.Sdmxsource.Util
         /// </summary>
         public void Dispose()
         {
-            this.Dispose(true);
+            Dispose(true);
             GC.SuppressFinalize(this);
         }
 

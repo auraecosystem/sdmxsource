@@ -22,12 +22,12 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
 {
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-
     public class ConstrainedKeyValue : IConstrainedKeyValue
     {
         private static readonly Dictionary<string, ConstrainedKeyValue> cache = new Dictionary<string, ConstrainedKeyValue>();
@@ -115,13 +115,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
                 }
                 return removePrefix == that.IsRemovePrefix();
             }
-            if (obj is IKeyValue)
+            if (obj is IKeyValue t)
             {
                 if (removePrefix)
                 {
                     return false;
                 }
-                IKeyValue t = (IKeyValue)obj;
                 return kv.Equals(t);
             }
             return false;

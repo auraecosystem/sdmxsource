@@ -21,30 +21,29 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+
+using MeasureList = Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant.MeasureList;
+using PrimaryMeasureType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.PrimaryMeasureType;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Collections.ObjectModel;
-    using System.Linq;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-
-    using MeasureList = Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant.MeasureList;
-    using PrimaryMeasureType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.PrimaryMeasureType;
-
     /// <summary>
     ///     The measure list core.
     /// </summary>
     [Serializable]
     public class MeasureListCore : IdentifiableCore, IMeasureList
     {
-        private readonly IList<IMeasure> _measures = new List<IMeasure>();
+        private readonly List<IMeasure> _measures = new List<IMeasure>();
         private readonly IMeasure _primaryMeasure;
 
         /// <summary>
@@ -63,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 foreach (IMeasureMutableObject currentMeasure in measureList.Measures)
                 {
-                    this._measures.Add(new MeasureCore(currentMeasure, this));
+                    _measures.Add(new MeasureCore(currentMeasure, this));
                 }
             }
             if (measureList.PrimaryMeasure != null)
@@ -72,10 +71,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 // This constructor is *not* only for SDMX 3.0.0
                 // TODO maybe throw an exception if both are set since they are mutally exclusive ?
                 MeasureCore item = new MeasureCore(measureList.PrimaryMeasure, this);
-                this._primaryMeasure = item;
-                if (this._measures == null || !this._measures.Any())
+                _primaryMeasure = item;
+                if (_measures == null || _measures.Count == 0)
                 {
-                    this._measures.Add(item);
+                    _measures.Add(item);
                 }
             }
             
@@ -107,7 +106,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 MeasureCore item = new MeasureCore((Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.PrimaryMeasureType)
                                         measureList.Component[0].Content, this);
                 _primaryMeasure = item;
-                this._measures.Add(item);
+                _measures.Add(item);
             }
         }
 
@@ -129,7 +128,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             MeasureCore item = new MeasureCore(primaryMeasure, this);
             _primaryMeasure = item;
-            this._measures.Add(item);
+            _measures.Add(item);
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -152,7 +151,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             MeasureCore item = new MeasureCore(primaryMeasure, this);
             _primaryMeasure = item;
-            this._measures.Add(item);
+            _measures.Add(item);
         }
 
         /// <summary>
@@ -176,7 +175,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// Gets the SDMX measures
         /// Introduced in SDMX v3.0.0 schema
         /// </summary>
-        public virtual IList<IMeasure> Measures => new ReadOnlyCollection<IMeasure>(this._measures);
+        public virtual IList<IMeasure> Measures => new ReadOnlyCollection<IMeasure>(_measures);
 
         /// <summary>
         ///     The deep equals.
@@ -195,15 +194,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var that = (IMeasureList)sdmxObject;
-                if (!this.Equivalent(Measures, that.Measures, includeFinalProperties))
+                if (!Equivalent(Measures, that.Measures, includeFinalProperties))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsIdentifiable(that, includeFinalProperties);
+                return DeepEqualsIdentifiable(that, includeFinalProperties);
             }
 
             return false;
@@ -218,7 +217,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this._measures, composites);
+            AddToCompositeSet(_measures, composites);
             return composites;
         }
     }

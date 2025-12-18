@@ -20,25 +20,25 @@
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
+using System.Collections.Generic;
+using System.Linq;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Diff;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
 {
-    using System.Collections.Generic;
-    using System.Linq;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-
     public class ComponentMapV3Core : AnnotableCore, IComponentMapV3Object
     {
         private List<string> _sourceComponents = new List<string>();
         private List<string> _targetComponents = new List<string>();
-        private ICrossReference _representationMapRef;
+        private CrossReferenceImpl _representationMapRef;
         private string key;
 
         public ComponentMapV3Core(IComponentMapV3MutableObject bean, IStructureMapV3Object parent) : base(bean, parent)
@@ -60,12 +60,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
 
         private void Validate()
         {
-            if (!_sourceComponents.Any())
+            if (_sourceComponents.Count == 0)
             {
                 throw new SdmxSemmanticException("Component Map missing source component");
             }
 
-            if (!_targetComponents.Any())
+            if (_targetComponents.Count == 0)
             {
                 throw new SdmxSemmanticException("Component Map missing target component");
             }
@@ -137,7 +137,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// </summary>
         public ICrossReference RepresentationMapRef {  get { return _representationMapRef; } }
 
-        private ISet<ICrossReference> GetCrossReferences()
+        private HashSet<ICrossReference> GetCrossReferences()
         {
             var references = new HashSet<ICrossReference>();
             if (_representationMapRef != null)

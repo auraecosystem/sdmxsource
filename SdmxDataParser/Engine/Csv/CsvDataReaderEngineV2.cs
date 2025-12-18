@@ -1,31 +1,30 @@
 using Org.Sdmxsource.Sdmx.Util.Date;
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Text.RegularExpressions;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+using Org.Sdmxsource.Sdmx.DataParser.Engine.Reader;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+
+using CsvHelper;
+using CsvHelper.Configuration;
 
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Globalization;
-    using System.IO;
-    using System.Linq;
-    using System.Text.RegularExpressions;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
-    using Org.Sdmxsource.Sdmx.DataParser.Engine.Reader;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-
-    using CsvHelper;
-    using CsvHelper.Configuration;
-
     /// <summary>
     /// This class is responsible for writing SDMX-CSV 2.0 data messages.
     /// </summary>
@@ -138,7 +137,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         {
             var attributes = BuildKey(_obsAttributes);
 
-            if (_metadataAttributes != null && _metadataAttributes.Any())
+            if (_metadataAttributes != null && _metadataAttributes.Count > 0)
             {
                 attributes.AddRange(BuildKey(_metadataAttributes));
             }
@@ -492,7 +491,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 : str.Split(new[] {IdLabelSeparator}, StringSplitOptions.RemoveEmptyEntries)[0].Trim();
         }
 
-        private IDatasetHeader GetHeader(string structureType, string urn, string action, DateTime validFrom, DateTime validTo)
+        private DatasetHeaderCore GetHeader(string structureType, string urn, string action, DateTime validFrom, DateTime validTo)
         {
             urn = SanitizeValue(urn);
             var match = urnRegex.Match(urn);

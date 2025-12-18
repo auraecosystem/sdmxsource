@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="SdmxUnauthorisedException.cs" company="EUROSTAT">
 //   Date Created : 2013-05-10
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,19 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Collections.Generic;
+using System.Runtime.Serialization;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using SysException = System.Exception;
+
 namespace Org.Sdmxsource.Sdmx.Api.Exception
 {
-    #region Using Directives
-
-    using System;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-
-    #endregion
-
     /// <summary>
     ///     Access exception is a specialized form of SdmxException which
     ///     has a fixed sDMX Exception type of Unauthorized
@@ -90,7 +89,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         ///     The exception that is the cause of the current exception, or a null reference (Nothing in Visual Basic) if no inner
         ///     exception is specified.
         /// </param>
-        public SdmxConflictException(string errorMessage, Exception innerException)
+        public SdmxConflictException(string errorMessage, SysException innerException)
             : base(innerException, _sdmxErrorCode, errorMessage)
         {
         }
@@ -134,7 +133,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         protected SdmxConflictException(SerializationInfo info, StreamingContext context)
             : base(info, context)
         {
-            this._structureReference = (IList<IStructureReference>)info.GetValue("_structureReference", typeof(IList<IStructureReference>));
+            _structureReference = (IList<IStructureReference>)info.GetValue("_structureReference", typeof(IList<IStructureReference>));
         }
 
         /// <summary>
@@ -177,7 +176,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         public override void GetObjectData(SerializationInfo info, StreamingContext context)
         {
             base.GetObjectData(info, context);
-            info.AddValue("_structureReference", this._structureReference);
+            info.AddValue("_structureReference", _structureReference);
         }
     }
 }

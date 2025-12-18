@@ -22,12 +22,12 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 {
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
     /// <summary>
     /// The base implementation of the <see cref="ISentinelValueMutableObject"/> interface
     /// </summary>
@@ -56,43 +56,43 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             if (immutable.Names != null)
             {
-                this._names = new List<ITextTypeWrapperMutableObject>();
+                _names = new List<ITextTypeWrapperMutableObject>();
                 foreach (ITextTypeWrapper currentTextType in immutable.Names)
                 {
-                    this._names.Add(new TextTypeWrapperMutableCore(currentTextType));
+                    _names.Add(new TextTypeWrapperMutableCore(currentTextType));
                 }
             }
             if (immutable.Descriptions != null)
             {
-                this._descriptions = new List<ITextTypeWrapperMutableObject>();
+                _descriptions = new List<ITextTypeWrapperMutableObject>();
                 foreach (ITextTypeWrapper currentTextType in immutable.Descriptions)
                 {
-                    this._descriptions.Add(new TextTypeWrapperMutableCore(currentTextType));
+                    _descriptions.Add(new TextTypeWrapperMutableCore(currentTextType));
                 }
             }
 
-            this._value = immutable.Value;
+            _value = immutable.Value;
         }
 
         /// <inheritdoc/>
         public string Value
         {
-            get => this._value;
-            set => this._value = value;
+            get => _value;
+            set => _value = value;
         }
 
         /// <inheritdoc/>
         public IList<ITextTypeWrapperMutableObject> Names
         {
-            get => this._names;
-            set => this._names = value;
+            get => _names;
+            set => _names = value;
         }
 
         /// <inheritdoc/>
         public IList<ITextTypeWrapperMutableObject> Descriptions
         {
-            get => this._descriptions;
-            set => this._descriptions = value;
+            get => _descriptions;
+            set => _descriptions = value;
         }
 
         /// <summary>
@@ -102,11 +102,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <param name="name">The name</param>
         public void AddDescription(string locale, string name)
         {
-            if (this._descriptions == null)
+            if (_descriptions == null)
             {
-                this._descriptions = new List<ITextTypeWrapperMutableObject>();
+                _descriptions = new List<ITextTypeWrapperMutableObject>();
             }
-            foreach (ITextTypeWrapperMutableObject currentTT in this._descriptions)
+            foreach (ITextTypeWrapperMutableObject currentTT in _descriptions)
             {
                 if (currentTT.Locale.Equals(locale))
                 {
@@ -114,20 +114,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                     return;
                 }
             }
-            ITextTypeWrapperMutableObject tt = new TextTypeWrapperMutableCore();
+            var tt = new TextTypeWrapperMutableCore();
             tt.Locale = locale;
             tt.Value = name;
-            this._descriptions.Add(tt);
+            _descriptions.Add(tt);
         }
 
         /// <inheritdoc/>
         public void AddName(string locale, string name)
         {
-            if (this._names == null)
+            if (_names == null)
             {
-                this._names = new List<ITextTypeWrapperMutableObject>();
+                _names = new List<ITextTypeWrapperMutableObject>();
             }
-            foreach (ITextTypeWrapperMutableObject currentTT in this._names)
+            foreach (ITextTypeWrapperMutableObject currentTT in _names)
             {
                 if (currentTT.Locale.Equals(locale))
                 {
@@ -135,10 +135,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                     return;
                 }
             }
-            ITextTypeWrapperMutableObject tt = new TextTypeWrapperMutableCore();
+            var tt = new TextTypeWrapperMutableCore();
             tt.Locale = locale;
             tt.Value = name;
-            this._names.Add(tt);
+            _names.Add(tt);
         }
     }
 }

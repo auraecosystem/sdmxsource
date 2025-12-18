@@ -25,42 +25,40 @@
 using Newtonsoft.Json;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ConceptScheme;
+using Newtonsoft.Json.Linq;
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using Org.Sdmxsource.Util;
 
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
 {
-    using Api.Model.Mutable.CategoryScheme;
-    using Api.Model.Mutable.Codelist;
-    using Api.Model.Mutable.ConceptScheme;
-    using Newtonsoft.Json.Linq;
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util;
-    using Sdmx.SdmxObjects.Model.Mutable.Codelist;
-    using Sdmx.SdmxObjects.Model.Mutable.ConceptScheme;
-    using Sdmx.SdmxObjects.Model.Objects.Codelist;
-    using Sdmx.SdmxObjects.Model.Objects.ConceptScheme;
-    using System;
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Globalization;
-    using System.Linq;
-
     /// <summary>
     ///     This is the Parser for Json V1 Structure message.
     ///     For the time being it handles Dataflow, AgencyScheme, CategoryScheme, Categorisation, ConceptScheme, CodeList,DataStructure requests
@@ -87,7 +85,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 throw new ArgumentNullException("sdmxStructureJsonFormat");
             }
 
-            this._sdmxStructureJsonFormat = sdmxStructureJsonFormat;
+            _sdmxStructureJsonFormat = sdmxStructureJsonFormat;
         }
 
         /// <summary>
@@ -119,7 +117,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             JToken headerToken;
             if (buildFrom.TryGetValue("meta", StringComparison.OrdinalIgnoreCase, out headerToken))
             {
-                return this.Build(buildFrom, this.ProcessHeader(headerToken), null);
+                return Build(buildFrom, ProcessHeader(headerToken), null);
             }
             else
             {
@@ -142,26 +140,26 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <returns>
         /// the container of all beans built
         /// </returns>
-        private ISdmxObjects Build(JObject structures, IHeader header, DatasetAction action)
+        private SdmxObjectsImpl Build(JObject structures, IHeader header, DatasetAction action)
         {
             var beans = new SdmxObjectsImpl(header, action);
             JObject data = (JObject)structures["data"];
 
             if (data != null && data.Count > 0)
             {
-                this.ProcessDataflows(data["dataflows"], beans);
-                this.ProcessAgencySchemes(data["agencySchemes"], beans);
-                this.ProcessCategorySchemes(data["categorySchemes"], beans);
-                this.ProcessCategorisations(data["categorisations"], beans);
-                this.ProcessConceptSchemes(data["conceptSchemes"], beans);
-                this.ProcessCodeLists(data["codelists"], beans);
-                this.ProcessDatastructures(data["dataStructures"], beans);
+                ProcessDataflows(data["dataflows"], beans);
+                ProcessAgencySchemes(data["agencySchemes"], beans);
+                ProcessCategorySchemes(data["categorySchemes"], beans);
+                ProcessCategorisations(data["categorisations"], beans);
+                ProcessConceptSchemes(data["conceptSchemes"], beans);
+                ProcessCodeLists(data["codelists"], beans);
+                ProcessDatastructures(data["dataStructures"], beans);
             }
 
             return beans;
         }
 
-        private void ProcessDatastructures(JToken dataStructures, SdmxObjectsImpl beans)
+        private static void ProcessDatastructures(JToken dataStructures, SdmxObjectsImpl beans)
         {
             if (dataStructures == null || beans == null)
             {
@@ -172,7 +170,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             {
                 var dsd = JsonConvert.DeserializeObject<DataStructureDTO>(item.ToString());
 
-                IDataStructureMutableObject dataStructureMutableCore = new DataStructureMutableCore();
+                var dataStructureMutableCore = new DataStructureMutableCore();
                 foreach (var name in dsd.Names)
                 {
                     dataStructureMutableCore.AddName(name.Key, name.Value);
@@ -205,7 +203,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     {
                         foreach (var itemAttr in dsd.DataStructureComponents.AttributeList.Attributes)
                         {
-                            IAttributeMutableObject attr = new AttributeMutableCore();
+                            var attr = new AttributeMutableCore();
                             attr.Id = itemAttr.Id;
                             attr.AssignmentStatus = itemAttr.AssignmentStatus;
                             attr.ConceptRef = SetConceptRef(itemAttr.ConceptIdentity);
@@ -254,7 +252,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                         {
                             foreach (var itemDim in dsd.DataStructureComponents.DimensionList.Dimensions)
                             {
-                                IDimensionMutableObject dim = new DimensionMutableCore();
+                                var dim = new DimensionMutableCore();
                                 dim.Id = itemDim.Id;
                                 if (itemDim.ConceptRoles != null)
                                 {
@@ -283,7 +281,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                         {
                             foreach (var itemDim in dsd.DataStructureComponents.DimensionList.MeasureDimensions)
                             {
-                                IDimensionMutableObject dim = new DimensionMutableCore();
+                                var dim = new DimensionMutableCore();
                                 dim.Id = itemDim.Id;
                                 if (itemDim.ConceptRoles != null)
                                 {
@@ -309,7 +307,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                         {
                             foreach (var itemDim in dsd.DataStructureComponents.DimensionList.TimeDimensions)
                             {
-                                IDimensionMutableObject dim = new DimensionMutableCore();
+                                var dim = new DimensionMutableCore();
                                 dim.Id = itemDim.Id;
                                 if (itemDim.ConceptRoles != null)
                                 {
@@ -351,7 +349,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     {
                         foreach (var itemGrp in dsd.DataStructureComponents.Groups)
                         {
-                            IGroupMutableObject group = new GroupMutableCore();
+                            var group = new GroupMutableCore();
                             group.Id = itemGrp.Id;
                             foreach (var itemGrpDim in itemGrp.GroupDimensions)
                             {
@@ -408,13 +406,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             }
         }
 
-        private IStructureReference SetConceptRole(string urn)
+        private static StructureReferenceImpl SetConceptRole(string urn)
         {
             // item role should be a URN
             return new StructureReferenceImpl(urn);
         }
 
-        private StructureReferenceImpl SetConceptRef(string conceptIdentity)
+        private static StructureReferenceImpl SetConceptRef(string conceptIdentity)
         {
             if (string.IsNullOrWhiteSpace(conceptIdentity))
             {
@@ -447,7 +445,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             }
             return null;
         }
-        private RepresentationMutableCore SetRappresentation(DataStructureDTO.Localrepresentation representation, bool codeList)
+        private static RepresentationMutableCore SetRappresentation(DataStructureDTO.Localrepresentation representation, bool codeList)
         {
             if (representation != null && !string.IsNullOrWhiteSpace(representation.Enumeration))
             {
@@ -492,11 +490,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <returns>
         /// The <see cref="IList{IAnnotationMutableObject}"/>.
         /// </returns>
-        private void ProcessAnnotations(JToken data, IAnnotableMutableObject annotableMutableObject)
+        private static void ProcessAnnotations(JToken data, IAnnotableMutableObject annotableMutableObject)
         {
             if (data["annotations"] != null && annotableMutableObject != null)
             {
-                IAnnotationMutableObject mutable;
+                AnnotationMutableCore mutable;
                 JObject joAnnotation;
 
                 foreach (JToken annotation in (JArray)data["annotations"])
@@ -542,7 +540,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// </summary>
         /// <param name="data"></param>
         /// <param name="textTypeWrapper"></param>
-        private void setLocalTexts(JObject data, IList<ITextTypeWrapperMutableObject> textTypeWrapper)
+        private static void setLocalTexts(JObject data, IList<ITextTypeWrapperMutableObject> textTypeWrapper)
         {
             if (data != null && textTypeWrapper != null)
             {
@@ -574,7 +572,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 foreach (var agencyScheme in agencySchemes)
                 {
                     asmc = new AgencySchemeMutableCore();
-                    core = this.ProcessMaintainableMutableObject((JObject)agencyScheme, asmc);
+                    core = ProcessMaintainableMutableObject((JObject)agencyScheme, asmc);
 
                     if (agencyScheme["isPartial"] != null)
                     {
@@ -585,7 +583,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
 
                     try
                     {
-                        this.AddIfNotDuplicateURN(beans, urns, new AgencySchemeCore(asmc));
+                        AddIfNotDuplicateURN(beans, urns, new AgencySchemeCore(asmc));
                     }
                     catch (Exception th)
                     {
@@ -612,7 +610,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 foreach (var conceptScheme in conceptSchemes)
                 {
                     csmc = new ConceptSchemeMutableCore();
-                    core = this.ProcessMaintainableMutableObject((JObject)conceptScheme, csmc);
+                    core = ProcessMaintainableMutableObject((JObject)conceptScheme, csmc);
 
                     if (conceptScheme["isPartial"] != null)
                     {
@@ -623,7 +621,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
 
                     try
                     {
-                        this.AddIfNotDuplicateURN(beans, urns, new ConceptSchemeObjectCore(csmc));
+                        AddIfNotDuplicateURN(beans, urns, new ConceptSchemeObjectCore(csmc));
                     }
                     catch (Exception th)
                     {
@@ -654,7 +652,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 foreach (var categorisation in categorisations)
                 {
                     cm = new CategorisationMutableCore();
-                    core = this.ProcessMaintainableMutableObject((JObject)categorisation, cm);
+                    core = ProcessMaintainableMutableObject((JObject)categorisation, cm);
 
                     if (categorisation["target"] != null)
                     {
@@ -668,7 +666,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
 
                     try
                     {
-                        this.AddIfNotDuplicateURN(beans, urns, new CategorisationObjectCore(cm));
+                        AddIfNotDuplicateURN(beans, urns, new CategorisationObjectCore(cm));
                     }
                     catch (Exception th)
                     {
@@ -699,7 +697,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 foreach (var categoryScheme in categorySchemes)
                 {
                     csmc = new CategorySchemeMutableCore();
-                    core = this.ProcessMaintainableMutableObject((JObject)categoryScheme, csmc);
+                    core = ProcessMaintainableMutableObject((JObject)categoryScheme, csmc);
 
                     if (categoryScheme["isPartial"] != null)
                     {
@@ -710,7 +708,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
 
                     try
                     {
-                        this.AddIfNotDuplicateURN(beans, urns, new CategorySchemeObjectCore(csmc));
+                        AddIfNotDuplicateURN(beans, urns, new CategorySchemeObjectCore(csmc));
                     }
                     catch (Exception th)
                     {
@@ -737,7 +735,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 foreach (var codeList in codeLists)
                 {
                     cl = new CodelistMutableCore();
-                    core = this.ProcessMaintainableMutableObject((JObject)codeList, cl);
+                    core = ProcessMaintainableMutableObject((JObject)codeList, cl);
 
                     if (codeList["isPartial"] != null)
                     {
@@ -748,7 +746,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
 
                     try
                     {
-                        this.AddIfNotDuplicateURN(beans, urns, new CodelistObjectCore(cl));
+                        AddIfNotDuplicateURN(beans, urns, new CodelistObjectCore(cl));
                     }
                     catch (Exception th)
                     {
@@ -766,7 +764,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <param name="items"></param>
         /// <param name="type"></param>
         /// <param name="itemScheme"></param>
-        private void ProcessItems<T, V>(JArray items, string type, IEnumerable<T> itemScheme) where T : class, IItemMutableObject where V : T, new()
+        private static void ProcessItems<T, V>(JArray items, string type, IEnumerable<T> itemScheme) where T : class, IItemMutableObject where V : T, new()
         {
             if (items != null && itemScheme != null)
             {
@@ -818,7 +816,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// </summary>
         /// <param name="conceptData"></param>
         /// <param name="conceptMutableObject"></param>
-        private void ProcessConceptSpecific(JObject conceptData, IConceptMutableObject conceptMutableObject)
+        private static void ProcessConceptSpecific(JObject conceptData, IConceptMutableObject conceptMutableObject)
         {
             if (conceptData != null && conceptMutableObject != null)
             {
@@ -855,7 +853,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// </summary>
         /// <param name="textFormatData"></param>
         /// <param name="textFormatMutableObject"></param>
-        private void ProcessTextFormat(JObject textFormatData, ITextFormatMutableObject textFormatMutableObject)
+        private static void ProcessTextFormat(JObject textFormatData, ITextFormatMutableObject textFormatMutableObject)
         {
             if (textFormatData != null && textFormatMutableObject != null)
             {
@@ -944,7 +942,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <param name="dateTime"></param>
         /// <param name="timeFormatEnumType"></param>
         /// <returns></returns>
-        private SdmxDateCore getSdmxDate(DateTime? dateTime, TimeFormatEnumType timeFormatEnumType)
+        private static SdmxDateCore getSdmxDate(DateTime? dateTime, TimeFormatEnumType timeFormatEnumType)
         {
             return new SdmxDateCore(dateTime, timeFormatEnumType);
         }
@@ -970,12 +968,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     if (dataflow["structure"] != null)//Todo: confirm that if no Structure is defined then we skip the DF
                     {
                         dmc = new DataflowMutableCore();
-                        core = this.ProcessMaintainableMutableObject((JObject)dataflow, dmc);
+                        core = ProcessMaintainableMutableObject((JObject)dataflow, dmc);
                         dmc.DataStructureRef = new StructureReferenceImpl(dataflow.Value<string>("structure"));
 
                         try
                         {
-                            this.AddIfNotDuplicateURN(beans, new HashSet<Uri>(), new DataflowObjectCore(dmc));
+                            AddIfNotDuplicateURN(beans, new HashSet<Uri>(), new DataflowObjectCore(dmc));
                         }
                         catch (Exception th)
                         {
@@ -993,15 +991,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// The base header type.
         /// </param>
         /// <returns>
-        /// The <see cref="IHeader"/>.
+        /// The <see cref="HeaderImpl"/>.
         /// </returns>
-        private IHeader ProcessHeader(JToken baseHeaderType)
+        private static HeaderImpl ProcessHeader(JToken baseHeaderType)
         {
             string id = null;
             DateTime? prepared = null;
             DateTime? reportingBegin = null;
             DateTime? reportingEnd = null;
-            IList<IParty> receiver = null;
+            List<IParty> receiver = null;
             IParty sender = null;
             bool isTest = false;
 
@@ -1092,7 +1090,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <returns>
         /// The <see cref="Core"/>.
         /// </returns>
-        private Core ProcessMaintainableMutableObject(JObject data, IMaintainableMutableObject mutableCore)
+        private static Core ProcessMaintainableMutableObject(JObject data, IMaintainableMutableObject mutableCore)
         {
             Core core = new Core(data);
             mutableCore.AgencyId = core.agencyID;
@@ -1110,7 +1108,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             return core;
         }
 
-        private void ProcessNameableMutableObject(JObject data, INameableMutableObject nameableObject)
+        private static void ProcessNameableMutableObject(JObject data, INameableMutableObject nameableObject)
         {
             if (data != null && nameableObject != null)
             {
@@ -1118,7 +1116,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
 
                 setLocalTexts((JObject)data["descriptions"], nameableObject.Descriptions);
 
-                this.ProcessAnnotations(data, nameableObject);
+                ProcessAnnotations(data, nameableObject);
             }
         }
 
@@ -1173,7 +1171,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
 
                 if (jo["agencyID"] != null)
                 {
-                    this.agencyID = jo.Value<string>("agencyID");
+                    agencyID = jo.Value<string>("agencyID");
                 }//todo: Else throw exception because field is mandatory
 
                 if (jo["version"] != null)
@@ -1183,30 +1181,30 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
 
                 if (jo["isFinal"] != null)
                 {
-                    this.isFinal = jo.Value<bool>("isFinal");
+                    isFinal = jo.Value<bool>("isFinal");
                 }
                 //might be version 3.0
                 else
                 {
-                    this.isFinal = VersionableUtil.IsSemanticArtefactVersion(version) && VersionableUtil.IsFinal(this.version);
+                    isFinal = VersionableUtil.IsSemanticArtefactVersion(version) && VersionableUtil.IsFinal(this.version);
                 }
 
                 if (jo["validFrom"] != null)
                 {
-                    this.startDate = jo.Value<DateTime>("validFrom");
+                    startDate = jo.Value<DateTime>("validFrom");
                 }
 
                 if (jo["validTo"] != null)
                 {
-                    this.endDate = jo.Value<DateTime>("validTo");
+                    endDate = jo.Value<DateTime>("validTo");
                 }
 
                 if (jo["isExternalReference"] != null)
                 {
-                    this.isExternalReference = jo.Value<bool>("isExternalReference");
+                    isExternalReference = jo.Value<bool>("isExternalReference");
                 }
 
-                this.identifiable = new IdentifiableObject(jo, SdmxStructureEnumType.Any); //todo: Type
+                identifiable = new IdentifiableObject(jo, SdmxStructureEnumType.Any); //todo: Type
             }
         }
 

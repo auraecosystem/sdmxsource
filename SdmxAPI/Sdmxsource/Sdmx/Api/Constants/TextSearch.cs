@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="TextSearch.cs" company="EUROSTAT">
 //   Date Created : 2013-02-20
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,17 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Exception;
+
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    #region Using directives
-
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-
-    #endregion
-
     /// <summary>
     ///     TODO: Update summary.
     /// </summary>
@@ -148,7 +146,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private TextSearch(TextSearchEnumType enumType, string ope)
             : base(enumType)
         {
-            this._operator = ope;
+            _operator = ope;
         }
 
         /// <summary>
@@ -169,7 +167,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._operator;
+                return _operator;
             }
         }
 

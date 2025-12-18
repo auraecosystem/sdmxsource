@@ -21,12 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Text;
+using System.Threading;
+using SysRandom = System.Random;
+
 namespace Org.Sdmxsource.Util.Random
 {
-    using System;
-    using System.Text;
-    using System.Threading;
-
     /// <summary>
     ///     The random util.
     /// </summary>
@@ -41,24 +42,24 @@ namespace Org.Sdmxsource.Util.Random
         ///     The <see cref="RandomGenerator" />, one object per thread.
         /// </summary>
         [ThreadStatic]
-        private static Random _random;
+        private static SysRandom _random;
 
         /// <summary>
         ///     Seed counter
         /// </summary>
-        private static int _seedCounter = new Random().Next();
+        private static int _seedCounter = new SysRandom().Next();
 
         /// <summary>
         ///     Gets the <see cref="RandomGenerator" />, one object per thread.
         /// </summary>
-        private static Random RandomGenerator
+        private static SysRandom RandomGenerator
         {
             get
             {
                 if (_random == null)
                 {
                     int seed = Interlocked.Increment(ref _seedCounter);
-                    _random = new Random(seed);
+                    _random = new SysRandom(seed);
                 }
 
                 return _random;

@@ -23,16 +23,15 @@
 // -----------------------------------------------------------------------
 
 using System.Collections.Generic;
+using System;
+using System.Linq;
+using System.Text.RegularExpressions;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Query;
 
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 {
-    using System;
-    using System.Linq;
-    using System.Text.RegularExpressions;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
-
     /// <summary>
     /// Parses the value of 'c' query parameter of the SDMX REST 2.0
     /// </summary>

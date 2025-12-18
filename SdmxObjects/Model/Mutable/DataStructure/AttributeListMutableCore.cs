@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-
     /// <summary>
     ///     The attribute list mutable core.
     /// </summary>
@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// <summary>
         ///     The attributes.
         /// </summary>
-        private readonly IList<IAttributeMutableObject> _attributes;
+        private readonly List<IAttributeMutableObject> _attributes;
 
         /// <summary>
         ///     The metadata attributes
@@ -54,7 +54,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         public AttributeListMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AttributeDescriptor))
         {
-            this._attributes = new List<IAttributeMutableObject>();
+            _attributes = new List<IAttributeMutableObject>();
         }
 
         /// <summary>
@@ -72,17 +72,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
                 throw new ArgumentNullException("objTarget");
             }
 
-            this._attributes = new List<IAttributeMutableObject>();
+            _attributes = new List<IAttributeMutableObject>();
             if (objTarget.Attributes != null)
             {
                 foreach (IAttributeObject currentAttribute in objTarget.Attributes)
                 {
-                    this._attributes.Add(new AttributeMutableCore(currentAttribute));
+                    _attributes.Add(new AttributeMutableCore(currentAttribute));
                 }
             }
             if (objTarget.MetadataAttributes != null)
             {
-                this._metadataAttributes.AddRange(
+                _metadataAttributes.AddRange(
                     objTarget.MetadataAttributes.Select(ma => new MetadataAttributeUsageMutableCore(ma)));
             }
         }
@@ -94,12 +94,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                return this._attributes;
+                return _attributes;
             }
         }
 
         /// <inheritdoc/>
-        public IList<IMetadataAttributeUsageMutableObject> MetadataAttributes => this._metadataAttributes;
+        public IList<IMetadataAttributeUsageMutableObject> MetadataAttributes => _metadataAttributes;
 
         /// <summary>
         ///     Adds the specifiedd attribute.
@@ -109,7 +109,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// </param>
         public void AddAttribute(IAttributeMutableObject attribute)
         {
-            this._attributes.Add(attribute);
+            _attributes.Add(attribute);
         }
     }
 }

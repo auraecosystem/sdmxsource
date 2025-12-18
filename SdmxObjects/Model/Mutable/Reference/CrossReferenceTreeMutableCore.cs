@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-
     /// <summary>
     ///     Used to send to external applications that require a default constructor
     /// </summary>
@@ -39,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         /// <summary>
         ///     The _referencing objectList.
         /// </summary>
-        private readonly IList<ICrossReferenceTreeMutable> _referencingObjects;
+        private readonly List<ICrossReferenceTreeMutable> _referencingObjects;
 
         /// <summary>
         ///     The _maintainable mutable object
@@ -51,7 +51,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         /// </summary>
         public CrossReferenceTreeMutableCore()
         {
-            this._referencingObjects = new List<ICrossReferenceTreeMutable>();
+            _referencingObjects = new List<ICrossReferenceTreeMutable>();
         }
 
         /// <summary>
@@ -84,20 +84,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
                 throw new ArgumentNullException("crossReferencingTree");
             }
 
-            this._referencingObjects = new List<ICrossReferenceTreeMutable>();
+            _referencingObjects = new List<ICrossReferenceTreeMutable>();
             if (serviceRetrievalManager != null)
             {
-                this._maintainableMutableObject =
+                _maintainableMutableObject =
                     serviceRetrievalManager.CreateStub(crossReferencingTree.Maintainable).MutableInstance;
             }
             else
             {
-                this._maintainableMutableObject = crossReferencingTree.Maintainable.MutableInstance;
+                _maintainableMutableObject = crossReferencingTree.Maintainable.MutableInstance;
             }
 
             foreach (ICrossReferencingTree currentChildReference in crossReferencingTree.ReferencingStructures)
             {
-                this._referencingObjects.Add(new CrossReferenceTreeMutableCore(currentChildReference));
+                _referencingObjects.Add(new CrossReferenceTreeMutableCore(currentChildReference));
             }
         }
 
@@ -111,12 +111,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         {
             get
             {
-                return this._maintainableMutableObject;
+                return _maintainableMutableObject;
             }
 
             set
             {
-                this._maintainableMutableObject = value;
+                _maintainableMutableObject = value;
             }
         }
 
@@ -130,7 +130,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         {
             get
             {
-                return this._referencingObjects;
+                return _referencingObjects;
             }
         }
     }

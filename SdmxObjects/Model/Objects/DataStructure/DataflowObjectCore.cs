@@ -21,30 +21,30 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using log4net;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Diff;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util.Extensions;
+
+using DataflowType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.DataflowType;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 {
-    using System;
-    using System.Collections.Generic;
-
-    using log4net;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util.Extensions;
-
-    using DataflowType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.DataflowType;
-
     /// <summary>
     ///     The dataflow object core.
     /// </summary>
@@ -73,11 +73,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             Log.Debug("Building IDataflowObject from Mutable Object");
             if (itemMutableObject.DataStructureRef != null)
             {
-                this._keyFamilyRef = new CrossReferenceImpl(this, itemMutableObject.DataStructureRef);
+                _keyFamilyRef = new CrossReferenceImpl(this, itemMutableObject.DataStructureRef);
             }
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -110,12 +110,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             var dataStructureReferenceType = dataflow.GetStructure<DataStructureReferenceType>();
             if (dataStructureReferenceType != null)
             {
-                this._keyFamilyRef = RefUtil.CreateReference(this, dataStructureReferenceType);
+                _keyFamilyRef = RefUtil.CreateReference(this, dataStructureReferenceType);
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -165,11 +165,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 KeyFamilyRefType familyRef = dataflow.KeyFamilyRef;
                 if (familyRef.URN != null)
                 {
-                    this._keyFamilyRef = new CrossReferenceImpl(this, familyRef.URN);
+                    _keyFamilyRef = new CrossReferenceImpl(this, familyRef.URN);
                 }
                 else
                 {
-                    this._keyFamilyRef = new CrossReferenceImpl(
+                    _keyFamilyRef = new CrossReferenceImpl(
                         this, 
                         familyRef.KeyFamilyAgencyID, 
                         familyRef.KeyFamilyID, 
@@ -180,7 +180,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -189,7 +189,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
             if (Log.IsDebugEnabled)
             {
-                Log.DebugFormat("IDataflowObject Built {0}", this.Urn);
+                Log.DebugFormat("IDataflowObject Built {0}", Urn);
             }
         }
 
@@ -218,10 +218,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                IList<ICrossReference> returnList = new List<ICrossReference>();
-                if (this._keyFamilyRef != null)
+                var returnList = new List<ICrossReference>();
+                if (_keyFamilyRef != null)
                 {
-                    returnList.Add(this.DataStructureRef);
+                    returnList.Add(DataStructureRef);
                 }
 
                 return returnList;
@@ -235,7 +235,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                return this._keyFamilyRef;
+                return _keyFamilyRef;
             }
         }
 
@@ -274,15 +274,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties,IDiffReport diff)
         {
-            if (sdmxObject != null && sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject != null && sdmxObject.StructureType == StructureType)
             {
                 var that = (IDataflowObject)sdmxObject;
-                if (!this.Equivalent(this._keyFamilyRef, that.DataStructureRef))
+                if (!Equivalent(_keyFamilyRef, that.DataStructureRef))
                 {
                     return false;
                 }
                 bool returnVal = true;
-                if (!base.Equivalent(this._keyFamilyRef, that.DataStructureRef, diff))
+                if (!base.Equivalent(_keyFamilyRef, that.DataStructureRef, diff))
                 {
                     returnVal = false;
                 }
@@ -320,14 +320,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         private void Validate()
         {
             //// back port from 0.9.18
-            if (!this.IsExternalReference.IsTrue)
+            if (!IsExternalReference.IsTrue)
             {
-                if (this._keyFamilyRef == null)
+                if (_keyFamilyRef == null)
                 {
                     throw new SdmxSemmanticException("Dataflow must reference a Data Structure Definition");
                 }
 
-                if (this._keyFamilyRef.TargetReference.EnumType != SdmxStructureEnumType.Dsd)
+                if (_keyFamilyRef.TargetReference.EnumType != SdmxStructureEnumType.Dsd)
                 {
                     throw new SdmxSemmanticException($"Dataflow must reference a Data Structure Definition, provided reference was to a {_keyFamilyRef.TargetReference.EnumType}");
                 }

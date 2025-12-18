@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
+using Org.Sdmxsource.Sdmx.Util.Objects;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Globalization;
-    using System.Linq;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
-    using Org.Sdmxsource.Sdmx.Util.Objects;
-
     /// <summary>
     ///     AnnotationSuperObject class
     /// </summary>
@@ -44,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// <summary>
         ///     The annotation urls
         /// </summary>
-        private readonly IList<IAnnotationUrlSuperObject> _urls = new List<IAnnotationUrlSuperObject>();
+        private readonly List<IAnnotationUrlSuperObject> _urls = new List<IAnnotationUrlSuperObject>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="AnnotationSuperObject" /> class.
@@ -58,17 +58,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
                 throw new ArgumentNullException("annotation");
             }
 
-            this.Title = annotation.Title;
-            this._uri = annotation.Uri;
-            this.Type = annotation.Type;
-            this.Texts = LocaleUtil.BuildLocalMap(annotation.Text);
-            this.Value = annotation.Value;
+            Title = annotation.Title;
+            _uri = annotation.Uri;
+            Type = annotation.Type;
+            Texts = LocaleUtil.BuildLocalMap(annotation.Text);
+            Value = annotation.Value;
 
             if (annotation.Urls != null)
             {
                 foreach(var url in annotation.Urls)
                 {
-                    this._urls.Add(new AnnotationUrlSuperObject(url));
+                    _urls.Add(new AnnotationUrlSuperObject(url));
                 }
             }
         }
@@ -80,7 +80,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         {
             get
             {
-                return LocaleUtil.GetStringByDefaultLocale(this.Texts);
+                return LocaleUtil.GetStringByDefaultLocale(Texts);
             }
         }
 
@@ -106,11 +106,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         {
             get
             {
-                if (this._uri == null)
+                if (_uri == null)
                 {
                     return GetDefaultUri();
                 }
-                return this._uri;
+                return _uri;
             }
         }
 
@@ -123,7 +123,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// </returns>
         public string GetText(CultureInfo locale)
         {
-            return this.Title;
+            return Title;
         }
 
         /// <inheritdoc/>
@@ -131,7 +131,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         { 
             get
             {
-                if (!_urls.Any() && _uri != null)
+                if (_urls.Count == 0 && _uri != null)
                 {
                     return new List<IAnnotationUrlSuperObject>() { new AnnotationUrlSuperObject(_uri, null) }.AsReadOnly();
                 }
@@ -149,8 +149,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         private Uri GetDefaultUri()
         {
             IEnumerable<string> defaultLocales = LocaleUtil.DefaultLocales.Select(l => l.ThreeLetterISOLanguageName);
-            return  this._urls.FirstOrDefault(x => defaultLocales.Contains(x.Locale))?.Uri
-                ?? this.Urls.FirstOrDefault()?.Uri;
+            return  _urls.FirstOrDefault(x => defaultLocales.Contains(x.Locale))?.Uri
+                ?? Urls.FirstOrDefault()?.Uri;
         }
     }
 }

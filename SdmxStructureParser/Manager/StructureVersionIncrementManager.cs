@@ -21,26 +21,26 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using log4net;
+
+using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.CrossReference;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Structureparser.Engine;
+using Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
 {
-    using System;
-    using System.Collections.Generic;
-
-    using log4net;
-
-    using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.CrossReference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Structureparser.Engine;
-    using Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Extensions;
-
     /// <summary>
     ///     TODO: Update summary.
     /// </summary>
@@ -84,10 +84,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             ICrossReferencingRetrievalManager crossReferencingRetrievalManager, 
             IStructureVersionRetrievalManager structureVersionRetrievalManager)
         {
-            this._beanRetrievalManager = beanRetrievalManager;
-            this._crossReferenceReversionEngine = crossReferenceReversionEngine ?? new CrossReferenceReversionEngine();
-            this._crossReferencingRetrievalManager = crossReferencingRetrievalManager;
-            this._structureVersionRetrievalManager = structureVersionRetrievalManager;
+            _beanRetrievalManager = beanRetrievalManager;
+            _crossReferenceReversionEngine = crossReferenceReversionEngine ?? new CrossReferenceReversionEngine();
+            _crossReferencingRetrievalManager = crossReferencingRetrievalManager;
+            _structureVersionRetrievalManager = structureVersionRetrievalManager;
         }
 
         /// <summary>
@@ -107,22 +107,22 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             _log.Debug("Update Versions of Structures if existing structures found");
 
             // Store a map of old versions vs the new version
-            IDictionary<IStructureReference, IStructureReference> oldVsNew =
+            var oldVsNew =
                 new Dictionary<IStructureReference, IStructureReference>();
-            IDictionary<IMaintainableObject, IMaintainableObject> oldMaintVsNew =
+            var oldMaintVsNew =
                 new Dictionary<IMaintainableObject, IMaintainableObject>();
-            ISet<IMaintainableObject> updatedMaintainables = new HashSet<IMaintainableObject>();
-            ISet<IMaintainableObject> oldMaintainables = new HashSet<IMaintainableObject>();
+            var updatedMaintainables = new HashSet<IMaintainableObject>();
+            var oldMaintainables = new HashSet<IMaintainableObject>();
 
             foreach (IMaintainableObject currentMaint in sdmxObjects.GetAllMaintainables())
             {
                 _log.DebugFormat("Auto Version - check latest version for maintainable: {0}", currentMaint);
 
                 IMaintainableObject persistedMaintainable =
-                    this._structureVersionRetrievalManager.GetLatest(currentMaint);
+                    _structureVersionRetrievalManager.GetLatest(currentMaint);
                 if (persistedMaintainable == null)
                 {
-                    persistedMaintainable = this._beanRetrievalManager.GetMaintainableObject(currentMaint.AsReference);
+                    persistedMaintainable = _beanRetrievalManager.GetMaintainableObject(currentMaint.AsReference);
                 }
 
                 if (persistedMaintainable != null)
@@ -156,7 +156,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
                             }
 
                             // Increment the version number
-                            IMaintainableObject newVersion = this.IncrmentVersion(
+                            IMaintainableObject newVersion = IncrmentVersion(
                                 currentMaint, 
                                 persistedMaintainable.Version, 
                                 !containsAll);
@@ -173,7 +173,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
                             oldVsNew.Add(currentMaint.AsReference, newVersion.AsReference);
 
                             string oldVersionNumber = currentMaint.Version;
-                            this.AddOldVsNewReferences(oldVersionNumber, newVersion, oldVsNew);
+                            AddOldVsNewReferences(oldVersionNumber, newVersion, oldVsNew);
                         }
                     }
                 }
@@ -184,7 +184,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             filterSet.AddAll(sdmxObjects.GetAllMaintainables());
 
             // Get all the referencing structures to reversion them
-            IEnumerable<IMaintainableObject> referencingStructures = this.RecurseUpTree(
+            IEnumerable<IMaintainableObject> referencingStructures = RecurseUpTree(
                 oldMaintainables, 
                 new HashSet<IMaintainableObject>(), 
                 filterSet);
@@ -208,11 +208,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
                 }
 
                 IMaintainableObject updatedMaintainable =
-                    this._crossReferenceReversionEngine.UdpateReferences(
+                    _crossReferenceReversionEngine.UdpateReferences(
                         currentReferencingStructure, 
                         oldVsNew, 
                         newVersionNumber);
-                this.AddOldVsNewReferences(currentReferencingStructure.Version, updatedMaintainable, oldVsNew);
+                AddOldVsNewReferences(currentReferencingStructure.Version, updatedMaintainable, oldVsNew);
 
                 updatedMaintainables.Add(updatedMaintainable);
             }
@@ -220,7 +220,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             foreach (IMaintainableObject currentReferencingStructure in updatedMaintainables)
             {
                 IMaintainableObject updatedMaintainable =
-                    this._crossReferenceReversionEngine.UdpateReferences(
+                    _crossReferenceReversionEngine.UdpateReferences(
                         currentReferencingStructure, 
                         oldVsNew, 
                         currentReferencingStructure.Version);
@@ -231,7 +231,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             foreach (IMaintainableObject currentReferencingStructure in sdmxObjects.GetAllMaintainables())
             {
                 IMaintainableObject updatedMaintainable =
-                    this._crossReferenceReversionEngine.UdpateReferences(
+                    _crossReferenceReversionEngine.UdpateReferences(
                         currentReferencingStructure, 
                         oldVsNew, 
                         currentReferencingStructure.Version);
@@ -245,7 +245,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// <param name="value">The value.</param>
         public void SetCrossReferencingRetrievalManager(ICrossReferencingRetrievalManager value)
         {
-            this._crossReferencingRetrievalManager = value;
+            _crossReferencingRetrievalManager = value;
         }
 
         /// <summary>
@@ -254,7 +254,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// <param name="value">The value.</param>
         public void SetObjectRetrievalManager(ISdmxObjectRetrievalManager value)
         {
-            this._beanRetrievalManager = value;
+            _beanRetrievalManager = value;
         }
 
         /// <summary>
@@ -263,15 +263,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// <param name="oldVersionNumber">The old version number.</param>
         /// <param name="newVersion">The new version object.</param>
         /// <param name="oldVsNew">The old versus new map.</param>
-        private void AddOldVsNewReferences(
+        private static void AddOldVsNewReferences(
             string oldVersionNumber, 
             IMaintainableObject newVersion, 
             IDictionary<IStructureReference, IStructureReference> oldVsNew)
         {
-            this.AddOldVsNewReferencesToMap(oldVersionNumber, newVersion, oldVsNew);
+            AddOldVsNewReferencesToMap(oldVersionNumber, newVersion, oldVsNew);
             foreach (IIdentifiableObject composite in newVersion.IdentifiableComposites)
             {
-                this.AddOldVsNewReferencesToMap(oldVersionNumber, composite, oldVsNew);
+                AddOldVsNewReferencesToMap(oldVersionNumber, composite, oldVsNew);
             }
         }
 
@@ -287,7 +287,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// <param name="oldVsNew">
         ///     The old versus new map.
         /// </param>
-        private void AddOldVsNewReferencesToMap(
+        private static void AddOldVsNewReferencesToMap(
             string oldVersionNumber, 
             IIdentifiableObject newVersion, 
             IDictionary<IStructureReference, IStructureReference> oldVsNew)
@@ -308,11 +308,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// </summary>
         /// <param name="refereningStructures">The collection of referencing structures.</param>
         /// <param name="alreadyReversionedMaintainables">The set of already reversion maintainables.</param>
-        private void FilterReferencingStructures(
+        private static void FilterReferencingStructures(
             ICollection<IMaintainableObject> refereningStructures, 
             ISet<IMaintainableObject> alreadyReversionedMaintainables)
         {
-            ISet<IMaintainableObject> removeSet = new HashSet<IMaintainableObject>();
+            var removeSet = new HashSet<IMaintainableObject>();
             foreach (IMaintainableObject currentReference in refereningStructures)
             {
                 foreach (IMaintainableObject alreadyReversionedReference in alreadyReversionedMaintainables)
@@ -342,7 +342,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// <returns>
         /// The maintainable object with incremented version
         /// </returns>
-        private IMaintainableObject IncrmentVersion(
+        private static IMaintainableObject IncrmentVersion(
             IMaintainableObject currentMaint, 
             string incrementFromVersion, 
             bool majorIncrement)
@@ -364,7 +364,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// <returns>
         /// The referenced structures.
         /// </returns>
-        private IEnumerable<IMaintainableObject> RecurseUpTree(
+        private List<IMaintainableObject> RecurseUpTree(
             IEnumerable<IMaintainableObject> getParentsFor, 
             ISet<IMaintainableObject> ignoreParents, 
             ISet<IMaintainableObject> filterSet)
@@ -374,18 +374,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             foreach (IMaintainableObject oldBean in getParentsFor)
             {
                 crossReferencingStructures.AddAll(
-                    this._crossReferencingRetrievalManager.GetCrossReferencingStructures(oldBean.AsReference, false));
+                    _crossReferencingRetrievalManager.GetCrossReferencingStructures(oldBean.AsReference, false));
             }
 
             // Filter out the parents we do not want to reversion
             crossReferencingStructures.RemoveItemList(ignoreParents);
-            this.FilterReferencingStructures(crossReferencingStructures, filterSet);
+            FilterReferencingStructures(crossReferencingStructures, filterSet);
 
             ignoreParents.AddAll(crossReferencingStructures);
 
             if (crossReferencingStructures.Count > 0)
             {
-                IEnumerable<IMaintainableObject> ancestors = this.RecurseUpTree(
+                IEnumerable<IMaintainableObject> ancestors = RecurseUpTree(
                     crossReferencingStructures, 
                     ignoreParents, 
                     filterSet);

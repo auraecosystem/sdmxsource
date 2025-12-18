@@ -21,18 +21,17 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Collections.ObjectModel;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-
     /// <summary>
     ///     The related structures mutable core.
     /// </summary>
@@ -86,12 +85,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         public RelatedStructuresMutableCore(IRelatedStructures relStrucType)
             : base(relStrucType)
         {
-            this._keyFamilyRef = ConvertList(relStrucType.DataStructureRef);
-            this._metadataStructureRef = ConvertList(relStrucType.MetadataStructureRef);
-            this._conceptSchemeRef = ConvertList(relStrucType.ConceptSchemeRef);
-            this._categorySchemeRef = ConvertList(relStrucType.CategorySchemeRef);
-            this._orgSchemeRef = ConvertList(relStrucType.OrgSchemeRef);
-            this._hierCodelistRef = ConvertList(relStrucType.HierCodelistRef);
+            _keyFamilyRef = ConvertList(relStrucType.DataStructureRef);
+            _metadataStructureRef = ConvertList(relStrucType.MetadataStructureRef);
+            _conceptSchemeRef = ConvertList(relStrucType.ConceptSchemeRef);
+            _categorySchemeRef = ConvertList(relStrucType.CategorySchemeRef);
+            _orgSchemeRef = ConvertList(relStrucType.OrgSchemeRef);
+            _hierCodelistRef = ConvertList(relStrucType.HierCodelistRef);
         }
 
         /// <summary>
@@ -101,7 +100,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this._categorySchemeRef;
+                return _categorySchemeRef;
             }
         }
 
@@ -112,7 +111,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this._conceptSchemeRef;
+                return _conceptSchemeRef;
             }
         }
 
@@ -123,7 +122,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this._keyFamilyRef;
+                return _keyFamilyRef;
             }
         }
 
@@ -134,7 +133,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this._hierCodelistRef;
+                return _hierCodelistRef;
             }
         }
 
@@ -145,7 +144,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this._metadataStructureRef;
+                return _metadataStructureRef;
             }
         }
 
@@ -156,7 +155,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this._orgSchemeRef;
+                return _orgSchemeRef;
             }
         }
 
@@ -169,9 +168,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         /// <returns>
         ///     The <see cref="IList{IStructureReference}" /> .
         /// </returns>
-        private static IList<IStructureReference> ConvertList(IEnumerable<ICrossReference> inputList)
+        private static List<IStructureReference> ConvertList(IEnumerable<ICrossReference> inputList)
         {
-            IList<IStructureReference> returnList = new List<IStructureReference>();
+            var returnList = new List<IStructureReference>();
             if (inputList != null)
             {
                 foreach (ICrossReference currentCrossReference in inputList)

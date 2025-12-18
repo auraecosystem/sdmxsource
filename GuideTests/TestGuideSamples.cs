@@ -21,18 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.IO;
+
+using Chapter3WritingData;
+
+using GuideTests.Chapter1;
+using GuideTests.Chapter2;
+using GuideTests.Chapter4;
+
+using NUnit.Framework;
+
 namespace GuideTests
 {
-    using System.IO;
-
-    using Chapter3WritingData;
-
-    using GuideTests.Chapter1;
-    using GuideTests.Chapter2;
-    using GuideTests.Chapter4;
-
-    using NUnit.Framework;
-
     /// <summary>
     /// Test unit for <see cref="ReadingStructures"/>
     /// </summary>
@@ -72,7 +72,7 @@ namespace GuideTests
         [Test]
         public void TestBuildAgency()
         {
-            var agencyScheme = this._creator.BuildAgencyScheme();
+            var agencyScheme = _creator.BuildAgencyScheme();
             Assert.NotNull(agencyScheme);
             Assert.IsNotEmpty(agencyScheme.Items);
         }
@@ -80,7 +80,7 @@ namespace GuideTests
         [Test]
         public void TestBuildConceptScheme()
         {
-            var artefact = this._creator.BuildConceptScheme();
+            var artefact = _creator.BuildConceptScheme();
             Assert.NotNull(artefact);
             Assert.IsNotEmpty(artefact.Items);
         }
@@ -88,7 +88,7 @@ namespace GuideTests
         [Test]
         public void TestBuildCountryCodelist()
         {
-            var artefact = this._creator.BuildCountryCodelist();
+            var artefact = _creator.BuildCountryCodelist();
             Assert.NotNull(artefact);
             Assert.IsNotEmpty(artefact.Items);
         }
@@ -96,7 +96,7 @@ namespace GuideTests
         [Test]
         public void BuildDataStructure()
         {
-            var artefact = this._creator.BuildDataStructure();
+            var artefact = _creator.BuildDataStructure();
             Assert.NotNull(artefact);
             Assert.IsNotEmpty(artefact.Components);
             Assert.IsNotEmpty(artefact.GetDimensions());

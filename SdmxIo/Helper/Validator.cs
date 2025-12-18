@@ -21,15 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Globalization;
+
+using Estat.Sri.SdmxParseBase.Properties;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+
 namespace Estat.Sri.SdmxParseBase.Helper
 {
-    using System;
-    using System.Globalization;
-
-    using Estat.Sri.SdmxParseBase.Properties;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-
     /// <summary>
     ///     This is a utility class for checking a DSD for compliance
     ///     with producing Compact or Cross-Sectional Data.

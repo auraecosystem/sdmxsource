@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 {
-    using System;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers;
-
     /// <summary>
     ///     The categorisation xml bean builder.
     /// </summary>
@@ -55,14 +55,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 
             var returnType = new CategorisationType();
 
-            this.AssembleMaintainable(returnType, buildFrom);
+            AssembleMaintainable(returnType, buildFrom);
             if (buildFrom.StructureReference != null)
             {
                 var objRefType = new ObjectReferenceType();
                 returnType.Source = objRefType;
                 var objectRefType = new ObjectRefType();
                 objRefType.SetTypedRef(objectRefType);
-                this.SetReference(objectRefType, buildFrom.StructureReference);
+                SetReference(objectRefType, buildFrom.StructureReference);
             }
 
             if (buildFrom.CategoryReference != null)
@@ -71,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 returnType.Target = catRefType;
                 var categoryRefType = new CategoryRefType();
                 catRefType.SetTypedRef(categoryRefType);
-                this.SetReference(categoryRefType, buildFrom.CategoryReference);
+                SetReference(categoryRefType, buildFrom.CategoryReference);
             }
 
             return returnType;

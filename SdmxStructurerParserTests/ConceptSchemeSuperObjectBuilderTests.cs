@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ConceptSchemeSuperObjectBuilderTests.cs" company="EUROSTAT">
 //   Date Created : 2016-02-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -27,7 +27,6 @@ using FluentAssertions;
 using NUnit.Framework;
 
 using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme;
 using Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects;
 using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;

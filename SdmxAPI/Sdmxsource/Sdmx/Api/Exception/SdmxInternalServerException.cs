@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="SdmxInternalServerException.cs" company="EUROSTAT">
 //   Date Created : 2013-05-10
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,17 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Runtime.Serialization;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using SysException = System.Exception;
+
 namespace Org.Sdmxsource.Sdmx.Api.Exception
 {
-    #region Using directives
-
-    using System;
-    using System.Runtime.Serialization;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-
-    #endregion
-
     /// <summary>
     ///     Access exception is a specialized form of SdmxException which
     ///     has a fixed SDMX Exception type of no result found
@@ -78,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         ///     The exception that is the cause of the current exception, or a null reference (Nothing in Visual Basic) if no inner
         ///     exception is specified.
         /// </param>
-        public SdmxInternalServerException(string errorMessage, Exception innerException)
+        public SdmxInternalServerException(string errorMessage, SysException innerException)
             : base(innerException, _sdmxErrorCode, errorMessage)
         {
         }

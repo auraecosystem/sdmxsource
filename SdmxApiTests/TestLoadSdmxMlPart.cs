@@ -21,11 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using NUnit.Framework;
+
 namespace SdmxApiTests
 {
-    using NUnit.Framework;
-
-
     /// <summary>
     ///     Test unit for XTypedServices
     /// </summary>

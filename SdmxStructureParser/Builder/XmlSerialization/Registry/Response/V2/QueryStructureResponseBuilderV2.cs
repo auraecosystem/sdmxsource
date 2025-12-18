@@ -22,32 +22,32 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry;
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2;
+using Org.Sdmxsource.Sdmx.Structureparser.Factory;
+using Org.Sdmxsource.Util;
+
+using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V2
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2;
-    using Org.Sdmxsource.Sdmx.Structureparser.Factory;
-    using Org.Sdmxsource.Util;
-
-    using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType;
-
     /// <summary>
     ///     The query structure response builder v 2.
     /// </summary>
@@ -87,9 +87,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
                 throw new ArgumentNullException("structureXmlBuilder");
             }
 
-            this._structureXmlBuilder = structureXmlBuilder;
+            _structureXmlBuilder = structureXmlBuilder;
 
-            this._headerXmlsBuilder = builderFactory.GetBuilder<HeaderType, IHeader>();
+            _headerXmlsBuilder = builderFactory.GetBuilder<HeaderType, IHeader>();
         }
 
         /// <summary>
@@ -145,7 +145,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// </exception>
         public RegistryInterface BuildSuccessResponse(ISdmxObjects beans)
         {
-            return this.BuildSuccessResponse(beans, null);
+            return BuildSuccessResponse(beans, null);
         }
 
         /// <summary>
@@ -183,7 +183,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
 
             if (buildFrom.Header != null)
             {
-                headerType = this._headerXmlsBuilder.Build(buildFrom.Header);
+                headerType = _headerXmlsBuilder.Build(buildFrom.Header);
                 regInterface.Header = headerType;
             }
             else
@@ -214,7 +214,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
                 statusMessage.status = StatusTypeConstants.Success;
             }
 
-            this.BuildSupportedObjects(buildFrom, returnType);
+            BuildSupportedObjects(buildFrom, returnType);
 
             ISet<IAttachmentConstraintObject> attachmentConstraintObjects = buildFrom.AttachmentConstraints;
             if (attachmentConstraintObjects.Count > 0)
@@ -243,50 +243,50 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
 
             // GET CATEGORY SCHEMES
             var categorySchemeObjects = buildFrom.CategorySchemes;
-            returnType.CategorySchemes = this._structureXmlBuilder.Build(categorySchemeObjects, categorisations);
+            returnType.CategorySchemes = _structureXmlBuilder.Build(categorySchemeObjects, categorisations);
 
             // GET CODELISTS
             var codelistObjects = buildFrom.Codelists;
-            returnType.CodeLists = this._structureXmlBuilder.Build(codelistObjects);
+            returnType.CodeLists = _structureXmlBuilder.Build(codelistObjects);
 
             // CONCEPT SCHEMES
             ISet<IConceptSchemeObject> conceptSchemeObjects = buildFrom.ConceptSchemes;
-            returnType.Concepts = this._structureXmlBuilder.Build(conceptSchemeObjects);
+            returnType.Concepts = _structureXmlBuilder.Build(conceptSchemeObjects);
 
             // DATAFLOWS
             ISet<IDataflowObject> dataflowObjects = buildFrom.Dataflows;
-            returnType.Dataflows = this._structureXmlBuilder.Build(dataflowObjects, categorisations);
+            returnType.Dataflows = _structureXmlBuilder.Build(dataflowObjects, categorisations);
 
             // HIERARCIC CODELIST
             ISet<IHierarchicalCodelistObject> hierarchicalCodelistObjects = buildFrom.HierarchicalCodelists;
-            returnType.HierarchicalCodelists = this._structureXmlBuilder.Build(hierarchicalCodelistObjects);
+            returnType.HierarchicalCodelists = _structureXmlBuilder.Build(hierarchicalCodelistObjects);
 
             // KEY FAMILY
             ISet<IDataStructureObject> dataStructureObjects = buildFrom.DataStructures;
-            returnType.KeyFamilies = this._structureXmlBuilder.Build(dataStructureObjects);
+            returnType.KeyFamilies = _structureXmlBuilder.Build(dataStructureObjects);
 
             // METADATA FLOW
             ISet<IMetadataFlow> metadataFlows = buildFrom.Metadataflows;
-            returnType.Metadataflows = this._structureXmlBuilder.Build(metadataFlows, categorisations);
+            returnType.Metadataflows = _structureXmlBuilder.Build(metadataFlows, categorisations);
 
             // METADATA STRUCTURE
             ISet<IMetadataStructureDefinitionObject> metadataStructureDefinitionObjects = buildFrom.MetadataStructures;
-            returnType.MetadataStructureDefinitions = this._structureXmlBuilder.Build(metadataStructureDefinitionObjects);
+            returnType.MetadataStructureDefinitions = _structureXmlBuilder.Build(metadataStructureDefinitionObjects);
 
             // ORGAISATION SCHEME
-            returnType.OrganisationSchemes = this._structureXmlBuilder.BuildOrganisationSchemes(buildFrom);
+            returnType.OrganisationSchemes = _structureXmlBuilder.BuildOrganisationSchemes(buildFrom);
 
             // PROCESSES
             ISet<IProcessObject> processObjects = buildFrom.Processes;
-            returnType.Processes = this._structureXmlBuilder.Build(processObjects);
+            returnType.Processes = _structureXmlBuilder.Build(processObjects);
 
             // STRUCTURE SETS
             ISet<IStructureSetObject> structureSetObjects = buildFrom.StructureSets;
-            returnType.StructureSets = this._structureXmlBuilder.Build(structureSetObjects);
+            returnType.StructureSets = _structureXmlBuilder.Build(structureSetObjects);
 
             // REPORTING TAXONOMIES
             ISet<IReportingTaxonomyObject> reportingTaxonomyObjects = buildFrom.ReportingTaxonomys;
-            returnType.ReportingTaxonomies = this._structureXmlBuilder.Build(reportingTaxonomyObjects);
+            returnType.ReportingTaxonomies = _structureXmlBuilder.Build(reportingTaxonomyObjects);
         }
     }
 }

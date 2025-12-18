@@ -21,13 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Translator;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
 {
-    using System;
-    using System.Text;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Translator;
-
     /// <summary>
     ///     SDMX Structure Format class for Json
     /// </summary>
@@ -100,8 +99,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
                 throw new ArgumentNullException("translator");
             }
 
-            this._requestedStructureType = requestedStructureType;
-            this._translator = translator;
+            _requestedStructureType = requestedStructureType;
+            _translator = translator;
         }
 
         /// <summary>
@@ -111,7 +110,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         {
             get
             {
-                return this._requestedStructureType;
+                return _requestedStructureType;
             }
         }
 
@@ -122,7 +121,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         {
             get
             {
-                return this._translator;
+                return _translator;
             }
         }
     }

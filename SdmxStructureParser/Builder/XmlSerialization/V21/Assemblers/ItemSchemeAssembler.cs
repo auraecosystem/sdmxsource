@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ItemSchemeAssembler.cs" company="EUROSTAT">
 //   Date Created : 2015-01-12
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,11 +21,11 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers
 {
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
     /// <summary>
     ///     The item scheme assembler.
     /// </summary>
@@ -39,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         /// <param name="buildFrom">The build from.</param>
         public void AssembleItemScheme<T>(ItemSchemeType builtObj, IItemSchemeObject<T> buildFrom) where T : IItemObject
         {
-            this.AssembleMaintainable(builtObj, buildFrom);
+            AssembleMaintainable(builtObj, buildFrom);
             if (buildFrom.Partial)
             {
                 builtObj.isPartial = true;

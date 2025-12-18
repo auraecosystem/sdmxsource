@@ -21,18 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.IO;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Factory;
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+using Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
+
 namespace Org.Sdmxsource.Sdmx.DataParser.Factory
 {
-    using System;
-    using System.IO;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Factory;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data;
-    using Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
-
     /// <summary>
     /// The data writer factory.
     /// </summary>

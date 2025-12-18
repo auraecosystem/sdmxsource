@@ -21,11 +21,11 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers
 {
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-
     /// <summary>
     ///     The hierarchy hierarchicalCodelist assembler.
     /// </summary>
@@ -53,19 +53,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         public virtual void Assemble(HierarchyType assembleInto, IHierarchy assembleFrom)
         {
             // Populate it from inherited super
-            this.AssembleNameable(assembleInto, assembleFrom);
+            AssembleNameable(assembleInto, assembleFrom);
 
             // Populate it using this class's specifics
             foreach (IHierarchicalCode eachCodeRefBean in assembleFrom.HierarchicalCodeObjects)
             {
                 var eachHierarchicalCode = new HierarchicalCodeType();
                 assembleInto.HierarchicalCode.Add(eachHierarchicalCode);
-                this._hierarchicalCodeAssembler.Assemble(eachHierarchicalCode, eachCodeRefBean);
+                _hierarchicalCodeAssembler.Assemble(eachHierarchicalCode, eachCodeRefBean);
             }
 
             if (assembleFrom.Level != null)
             {
-                this._levelAssembler.Assemble(assembleInto.Level = new LevelType(), assembleFrom.Level);
+                _levelAssembler.Assemble(assembleInto.Level = new LevelType(), assembleFrom.Level);
             }
 
             assembleInto.leveled = assembleFrom.HasFormalLevels();

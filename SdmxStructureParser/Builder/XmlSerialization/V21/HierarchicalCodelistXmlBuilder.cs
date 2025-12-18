@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 {
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers;
-
     /// <summary>
     ///     The hierarchical codelist xml builder.
     /// </summary>
@@ -59,7 +59,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             var builtObj = new HierarchicalCodelistType();
 
             // Populate it from inherited super
-            this.AssembleMaintainable(builtObj, buildFrom);
+            AssembleMaintainable(builtObj, buildFrom);
 
             // Populate it using this class's specifics
             // Code refs
@@ -67,7 +67,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             {
                 var newCodelistRef = new IncludedCodelistReferenceType();
                 builtObj.IncludedCodelist.Add(newCodelistRef);
-                this._codelistRefAssemblerBean.Assemble(newCodelistRef, eachCodelistRef);
+                _codelistRefAssemblerBean.Assemble(newCodelistRef, eachCodelistRef);
             }
 
             // Hierarchies
@@ -78,7 +78,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 {
                     var newValueHierarchy = new HierarchyType();
                     builtObj.Hierarchy.Add(newValueHierarchy);
-                    this._hierarchyAssemblerBean.Assemble(newValueHierarchy, eachHierarchy);
+                    _hierarchyAssemblerBean.Assemble(newValueHierarchy, eachHierarchy);
                 }
             }
 

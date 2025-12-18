@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    #region Using directives
-
-    using System;
-
-    #endregion
-
     /// <summary>
     ///     Containing all the general exception codes used.
     /// </summary>
@@ -738,7 +736,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// </param>
         private ExceptionCode(string code_0)
         {
-            this.code = code_0;
+            code = code_0;
         }
 
         /// <summary>
@@ -2956,7 +2954,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this.code;
+                return code;
             }
         }
 
@@ -2974,7 +2972,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             var that = obj as ExceptionCode;
             if (that != null)
             {
-                return this.code.Equals(that.code);
+                return code.Equals(that.code);
             }
 
             return false;
@@ -2988,7 +2986,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// </returns>
         public override int GetHashCode()
         {
-            return this.code.GetHashCode();
+            return code.GetHashCode();
         }
 
         /// <summary>
@@ -2999,7 +2997,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// </returns>
         public override string ToString()
         {
-            return "Exception Code " + this.code;
+            return "Exception Code " + code;
         }
     }
 }

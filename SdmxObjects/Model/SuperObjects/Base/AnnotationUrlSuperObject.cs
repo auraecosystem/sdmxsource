@@ -22,14 +22,12 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Text;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
-
     /// <summary>
     /// Introduced in SDMX v3.0 to support localized annotation urls
     /// </summary>
@@ -45,8 +43,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// <param name="annotation"></param>
         public AnnotationUrlSuperObject(IAnnotationURL annotation)
         {
-            this._locale = annotation.Locale;
-            this._uri = annotation.Uri;
+            _locale = annotation.Locale;
+            _uri = annotation.Uri;
         }
 
         /// <summary>
@@ -56,14 +54,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// <param name="locale"></param>
         public AnnotationUrlSuperObject(Uri uri, string locale)
         {
-            this._locale = locale;
-            this._uri = uri;
+            _locale = locale;
+            _uri = uri;
         }
 
         /// <inheritdoc/>
-        public string Locale => this._locale;
+        public string Locale => _locale;
 
         /// <inheritdoc/>
-        public Uri Uri => this._uri;
+        public Uri Uri => _uri;
     }
 }

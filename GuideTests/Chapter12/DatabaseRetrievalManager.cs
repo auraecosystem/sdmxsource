@@ -21,31 +21,31 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Common;
+using Microsoft.Data.SqlClient;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+
 namespace SkeletonApplication
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Data;
-    using System.Data.Common;
-    using Microsoft.Data.SqlClient;
-    using System.IO;
-    using System.Linq;
-    using System.Reflection;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-
     /// <summary>
     /// The database retrieval manager.
     /// </summary>
@@ -95,7 +95,7 @@ namespace SkeletonApplication
                 case SdmxStructureEnumType.CodeList:
                     bool returnLatest = maintainableRefObject.HasVersion();
                     bool returnStub = structureQuery.RequestedDetail.EnumType == ComplexStructureQueryDetailEnumType.Stub;
-                    objects.AddIdentifiables(this.GetCodelistObjects(maintainableRefObject, returnLatest, returnStub));
+                    objects.AddIdentifiables(GetCodelistObjects(maintainableRefObject, returnLatest, returnStub));
                     break;
                 default:
                     throw new SdmxNotImplementedException(structureType.StructureType);
@@ -116,7 +116,7 @@ namespace SkeletonApplication
         /// </returns>
         public ICodelistObject GetCodelist(IMaintainableRefObject query)
         {
-            return this.GetCodelist(query, false);
+            return GetCodelist(query, false);
         }
 
         /// <summary>
@@ -134,7 +134,7 @@ namespace SkeletonApplication
         public ICodelistObject GetCodelist(IMaintainableRefObject query, bool returnStub)
         {
             var returnLatest = query == null || query.HasVersion();
-            return this.GetCodelistObjects(query, returnLatest, returnStub).FirstOrDefault();
+            return GetCodelistObjects(query, returnLatest, returnStub).FirstOrDefault();
         }
 
         /// <summary>
@@ -148,7 +148,7 @@ namespace SkeletonApplication
         /// </returns>
         public ISet<ICodelistObject> GetCodelistObjects(IMaintainableRefObject query)
         {
-            return this.GetCodelistObjects(query, false, false);
+            return GetCodelistObjects(query, false, false);
         }
 
         /// <summary>

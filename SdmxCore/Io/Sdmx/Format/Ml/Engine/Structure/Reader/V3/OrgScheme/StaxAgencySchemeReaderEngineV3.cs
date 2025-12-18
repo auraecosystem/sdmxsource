@@ -22,21 +22,21 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using Io.Sdmx.Api.Singleton;
+using Io.Sdmx.Api.Xml;
+using Io.Sdmx.Format.Ml.Api.Engine;
+using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
+using Io.Sdmx.Format.Ml.Util;
+using Io.Sdmx.Utils.Core.Application;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.OrgScheme
 {
-    using System.Collections.Generic;
-    using Io.Sdmx.Api.Singleton;
-    using Io.Sdmx.Api.Xml;
-    using Io.Sdmx.Format.Ml.Api.Engine;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
-    using Io.Sdmx.Format.Ml.Util;
-    using Io.Sdmx.Utils.Core.Application;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-
     public class StaxAgencySchemeReaderEngineV3 : StaxAbstractOrgansiationReaderV3, IStaxMaintainableReaderEngine<IAgencyScheme>, IFusionSingleton
     {
         private static StaxAgencySchemeReaderEngineV3 _instance;
@@ -64,14 +64,14 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.OrgScheme
 
         public ISdmxObjects ObtainObjectsFromSDMX(IStaxReader reader)
         {
-            ISdmxObjects objects = new SdmxObjectsImpl();
+            var objects = new SdmxObjectsImpl();
             objects.AddIdentifiables(ProcessSDMX(reader));
             return objects;
         }
       
         public ISet<IAgencyScheme> ProcessSDMX(IStaxReader reader)
         {
-            ISet<IAgencyScheme> returnSet = new HashSet<IAgencyScheme>();
+            var returnSet = new HashSet<IAgencyScheme>();
             string exitNode = reader.ElementName;
             while (reader.MoveNextNode())
             {
@@ -80,7 +80,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.OrgScheme
                 {
                     if (nodeName.Equals("AgencyScheme"))
                     {
-                        IAgencySchemeMutableObject agencyScheme = new AgencySchemeMutableCore();
+                        var agencyScheme = new AgencySchemeMutableCore();
                         StaxItemSchemeUtilV3.ProcessObject(agencyScheme, reader);
 
                         //Expected position is now Agency
@@ -110,9 +110,9 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.OrgScheme
             return returnSet;
         }
 
-        private void ProcessAgency(IAgencySchemeMutableObject objectToPopulate, IStaxReader reader)
+        private void ProcessAgency(AgencySchemeMutableCore objectToPopulate, IStaxReader reader)
         {
-            IAgencyMutableObject org = new AgencyMutableCore();
+            var org = new AgencyMutableCore();
             objectToPopulate.AddItem(org);
             base.ProcessOrganisation(org, reader); ;
         }

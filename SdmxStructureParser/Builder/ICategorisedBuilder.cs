@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IOutputBuilder.cs" company="EUROSTAT">
 //   Date Created : 2016-06-03
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -27,12 +27,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder
 {
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-    
     /// <summary>
     /// An interface for building categorized <typeparamref name="TTarget"/> objects from the <typeparamref name="TSource"/>
     /// </summary>

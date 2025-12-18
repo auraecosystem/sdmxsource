@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="DataParseManager.cs" company="EUROSTAT">
 //   Date Created : 2016-09-07
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -28,24 +28,24 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using System.IO;
+
+using log4net;
+
+using Org.Sdmxsource.Sdmx.Api.Factory;
+using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.DataParser.Transform;
+using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
+using Org.Sdmxsource.Util.Log;
+
 namespace Org.Sdmxsource.Sdmx.DataParser.Manager
 {
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-
-    using log4net;
-
-    using Org.Sdmxsource.Sdmx.Api.Factory;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.DataParser.Transform;
-    using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
-    using Org.Sdmxsource.Util.Log;
-
     /// <summary>
     /// The default implementation of <see cref="IDataParseManager"/>
     /// </summary>
@@ -96,11 +96,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
             IStructureParsingManager structureParsingManager,
             IWriteableDataLocationFactory writeableDataLocationFactory)
         {
-            this._dataReaderManager = dataReaderManager;
-            this._dataReaderWriterTransform = dataReaderWriterTransform;
-            this._dataWriterManager = dataWriterManager;
-            this._structureParsingManager = structureParsingManager;
-            this._writeableDataLocationFactory = writeableDataLocationFactory;
+            _dataReaderManager = dataReaderManager;
+            _dataReaderWriterTransform = dataReaderWriterTransform;
+            _dataWriterManager = dataWriterManager;
+            _structureParsingManager = structureParsingManager;
+            _writeableDataLocationFactory = writeableDataLocationFactory;
         }
 
         /// <summary>
@@ -112,8 +112,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// <param name="dataFormat">The data format.</param>
         public void PerformTransform(IReadableDataLocation sourceData, IReadableDataLocation dsdLocation, Stream outputStream, IDataFormat dataFormat)
         {
-            var beans = this._structureParsingManager.ParseStructures(dsdLocation).GetStructureObjects(false);
-            this.PerformTransform(sourceData, outputStream, dataFormat, new InMemoryRetrievalManager(beans));
+            var beans = _structureParsingManager.ParseStructures(dsdLocation).GetStructureObjects(false);
+            PerformTransform(sourceData, outputStream, dataFormat, new InMemoryRetrievalManager(beans));
         }
 
         /// <summary>
@@ -128,10 +128,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         {
             LoggingUtil.Debug(_log, "Perform transform request");
             using (outputStream)
-            using (var dre = this._dataReaderManager.GetDataReaderEngine(sourceData, dsd, flow))
-            using (var dwe = this._dataWriterManager.GetDataWriterEngine(dataFormat, outputStream))
+            using (var dre = _dataReaderManager.GetDataReaderEngine(sourceData, dsd, flow))
+            using (var dwe = _dataWriterManager.GetDataWriterEngine(dataFormat, outputStream))
             {
-                this._dataReaderWriterTransform.CopyToWriter(dre, dwe, true, true);
+                _dataReaderWriterTransform.CopyToWriter(dre, dwe, true, true);
             }
         }
 
@@ -148,10 +148,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
             {
                 LoggingUtil.Debug(_log, "Perform transform request");
 
-                using (var dwe = this._dataWriterManager.GetDataWriterEngine(dataFormat, outputStream))
-                using (var dre = this._dataReaderManager.GetDataReaderEngine(sourceData, beanRetrievalManager))
+                using (var dwe = _dataWriterManager.GetDataWriterEngine(dataFormat, outputStream))
+                using (var dre = _dataReaderManager.GetDataReaderEngine(sourceData, beanRetrievalManager))
                 {
-                    this._dataReaderWriterTransform.CopyToWriter(dre, dwe, true, true);
+                    _dataReaderWriterTransform.CopyToWriter(dre, dwe, true, true);
                 }
             }
         }
@@ -171,11 +171,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
 
             try
             {
-                tmpDataLocation = this._writeableDataLocationFactory.GetTemporaryWriteableDataLocation();
+                tmpDataLocation = _writeableDataLocationFactory.GetTemporaryWriteableDataLocation();
                 LoggingUtil.Debug(_log, "URI generated to write transformed dataset to :" + tmpDataLocation);
                 using (var outputStream = tmpDataLocation.OutputStream)
                 {
-                    this.PerformTransform(sourceData, outputStream, dataFormat, beanRetrievalManager);
+                    PerformTransform(sourceData, outputStream, dataFormat, beanRetrievalManager);
                 }
 
                 return tmpDataLocation;
@@ -206,12 +206,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
             IWriteableDataLocation tmpBuffer = null;
             try
             {
-                tmpBuffer = this._writeableDataLocationFactory.GetTemporaryWriteableDataLocation();
+                tmpBuffer = _writeableDataLocationFactory.GetTemporaryWriteableDataLocation();
 
                 LoggingUtil.Debug(_log, "URI generated to write transformed dataset to :" + tmpBuffer);
                 using (var outputStream = tmpBuffer.OutputStream)
                 {
-                    this.PerformTransform(sourceData, outputStream, dataFormat, dsd, flow);
+                    PerformTransform(sourceData, outputStream, dataFormat, dsd, flow);
                 }
             }
             catch (Exception)
@@ -238,9 +238,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// </returns>
         public IList<IReadableDataLocation> PerformTransformAndSplit(IReadableDataLocation sourceData, IReadableDataLocation dsdLocation, IDataFormat dataFormat)
         {
-            var beans = this._structureParsingManager.ParseStructures(dsdLocation).GetStructureObjects(false);
+            var beans = _structureParsingManager.ParseStructures(dsdLocation).GetStructureObjects(false);
             ISdmxObjectRetrievalManager retrievalManager = new InMemoryRetrievalManager(beans);
-            return this.PerformTransformAndSplit(sourceData, dataFormat, retrievalManager);
+            return PerformTransformAndSplit(sourceData, dataFormat, retrievalManager);
         }
 
         /// <summary>
@@ -255,15 +255,15 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         public IList<IReadableDataLocation> PerformTransformAndSplit(IReadableDataLocation sourceData, IDataFormat dataFormat, ISdmxObjectRetrievalManager retrievalManager)
         {
             List<IReadableDataLocation> returnList = new List<IReadableDataLocation>();
-            using (var dre = this._dataReaderManager.GetDataReaderEngine(sourceData, retrievalManager))
+            using (var dre = _dataReaderManager.GetDataReaderEngine(sourceData, retrievalManager))
             {
                 while (dre.MoveNextDataset())
                 {
-                    var tmpDataLocation = this._writeableDataLocationFactory.GetTemporaryWriteableDataLocation();
+                    var tmpDataLocation = _writeableDataLocationFactory.GetTemporaryWriteableDataLocation();
                     using (var outPutStream = tmpDataLocation.OutputStream)
                     {
-                        var dwe = this._dataWriterManager.GetDataWriterEngine(dataFormat, outPutStream);
-                        this._dataReaderWriterTransform.CopyDatasetToWriter(dre, dwe, null, true, int.MinValue, DateTime.MinValue, DateTime.MinValue, true, true);
+                        var dwe = _dataWriterManager.GetDataWriterEngine(dataFormat, outPutStream);
+                        _dataReaderWriterTransform.CopyDatasetToWriter(dre, dwe, null, true, int.MinValue, DateTime.MinValue, DateTime.MinValue, true, true);
                     }
 
                     returnList.Add(tmpDataLocation);

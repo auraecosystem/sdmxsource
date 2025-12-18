@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="GregorianPeriodDataWriterEngine.cs" company="EUROSTAT">
 //   Date Created : 2018-02-21
 //   Copyright (c) 2012, 2018 by the European Union. 
@@ -27,14 +27,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 {
-    using Api.Constants.InterfaceConstant;
-    using Api.Engine;
-    using Api.Model.Objects.Base;
-
-    using SdmxObjects.Model.Objects.Base;
-
     /// <inheritdoc />
     /// <summary>
     /// Gregorian period data writer engine
@@ -55,9 +55,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         public override void WriteAttributeValue(string id, string valueRen)
         {
             if (id != AttributeObject.Repyearstart)
-                this.DecoratedEngine.WriteAttributeValue(id, valueRen);
+                DecoratedEngine.WriteAttributeValue(id, valueRen);
             else
-                this.ReportingStartYearDate = valueRen;
+                ReportingStartYearDate = valueRen;
         }
 
         /// <summary>
@@ -69,30 +69,30 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <inheritdoc />
         public override void WriteObservation(string observationConceptId, string obsConceptValue, string obsValue, params IAnnotation[] annotations)
         {
-            if (DimensionObject.TimeDimensionFixedId.Equals(observationConceptId) && this.ReportingPeriodConverter.CheckReportingPeriod(obsConceptValue, this.ReportingStartYearDate))
+            if (DimensionObject.TimeDimensionFixedId.Equals(observationConceptId) && ReportingPeriodConverter.CheckReportingPeriod(obsConceptValue, ReportingStartYearDate))
             {
-                var gregorianPeriod = this.ReportingPeriodConverter.ToGregorianPeriod(obsConceptValue, this.ReportingStartYearDate);
+                var gregorianPeriod = ReportingPeriodConverter.ToGregorianPeriod(obsConceptValue, ReportingStartYearDate);
                 var gregorianPeriodDate = new SdmxDateCore(gregorianPeriod.PeriodStart, gregorianPeriod.Frequency);
-                this.DecoratedEngine.WriteObservation(observationConceptId, gregorianPeriodDate.DateInSdmxFormat, obsValue, annotations);
+                DecoratedEngine.WriteObservation(observationConceptId, gregorianPeriodDate.DateInSdmxFormat, obsValue, annotations);
             }
             else
             {
-                this.DecoratedEngine.WriteObservation(observationConceptId, obsConceptValue, obsValue, annotations);
+                DecoratedEngine.WriteObservation(observationConceptId, obsConceptValue, obsValue, annotations);
             }
         }
 
         /// <inheritdoc />
         public override void WriteSeriesKeyValue(string id, string value)
         {
-            if (DimensionObject.TimeDimensionFixedId.Equals(id) && this.ReportingPeriodConverter.CheckReportingPeriod(value, this.ReportingStartYearDate))
+            if (DimensionObject.TimeDimensionFixedId.Equals(id) && ReportingPeriodConverter.CheckReportingPeriod(value, ReportingStartYearDate))
             {
-                var gregorianPeriod = this.ReportingPeriodConverter.ToGregorianPeriod(value, this.ReportingStartYearDate);
+                var gregorianPeriod = ReportingPeriodConverter.ToGregorianPeriod(value, ReportingStartYearDate);
                 var gregorianPeriodDate = new SdmxDateCore(gregorianPeriod.PeriodStart, gregorianPeriod.Frequency);
-                this.DecoratedEngine.WriteSeriesKeyValue(id, gregorianPeriodDate.DateInSdmxFormat);
+                DecoratedEngine.WriteSeriesKeyValue(id, gregorianPeriodDate.DateInSdmxFormat);
             }
             else
             {
-                this.DecoratedEngine.WriteSeriesKeyValue(id, value);
+                DecoratedEngine.WriteSeriesKeyValue(id, value);
             }
         }
     }

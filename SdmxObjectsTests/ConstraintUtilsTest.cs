@@ -43,7 +43,7 @@ namespace SdmxObjectsTests
         /// <returns>The <see cref="ISdmxObjects"/>.</returns>
         private ISdmxObjects GetSdmxObjects(string fileName)
         {
-            return new FileInfo(fileName).GetSdmxObjects(this._structureParsingManager);
+            return new FileInfo(fileName).GetSdmxObjects(_structureParsingManager);
         }
 
 

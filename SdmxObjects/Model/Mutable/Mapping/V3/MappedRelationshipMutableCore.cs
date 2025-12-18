@@ -22,14 +22,14 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping.V3;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping.V3
 {
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping.V3;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-
     /// <summary> 
     ///  Defines a relationship between one or more source values (in combination) which are the equivalent to one or more
     ///  target values (in combination)
@@ -53,35 +53,35 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping.V3
             {
                 if (sdmxObject.ValidityPeriod.HasStartPeriod())
                 {
-                    this._validFrom = sdmxObject.ValidityPeriod.GetStartPeriod().DateInSdmxFormat;
+                    _validFrom = sdmxObject.ValidityPeriod.GetStartPeriod().DateInSdmxFormat;
                 }
                 if (sdmxObject.ValidityPeriod.HasEndPeriod())
                 {
-                    this._validTo = sdmxObject.ValidityPeriod.GetEndPeriod().DateInSdmxFormat;
+                    _validTo = sdmxObject.ValidityPeriod.GetEndPeriod().DateInSdmxFormat;
                 }
             }
             foreach (IMappedValueObject mappedValue in sdmxObject.SourceValue)
             {
-                this._sourceValue.Add(new MappedValueMutableCore(mappedValue));
+                _sourceValue.Add(new MappedValueMutableCore(mappedValue));
             }
-            this._targetValue = new List<string>(sdmxObject.TargetValue);
+            _targetValue = new List<string>(sdmxObject.TargetValue);
         }
      
         public void ReverseMapping(ISet<string> validSources)
         {
             IList<IMappedValueMutableObject> sourceValueCopy = _sourceValue;
 
-            this._sourceValue = new List<IMappedValueMutableObject>();
+            _sourceValue = new List<IMappedValueMutableObject>();
             foreach (string targetValue in _targetValue)
             {
                 var mappedValueMutable = new MappedValueMutableCore
                 {
                     Value = targetValue
                 };
-                this._sourceValue.Add(mappedValueMutable);
+                _sourceValue.Add(mappedValueMutable);
             }
 
-            this._targetValue = new List<string>();
+            _targetValue = new List<string>();
             foreach (IMappedValueMutableObject sourceValue in sourceValueCopy)
             {
                 string value = sourceValue.Value;
@@ -89,7 +89,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping.V3
                 {
                     //TODO 
                 }
-                this._targetValue.Add(value);
+                _targetValue.Add(value);
             }
         }
        
@@ -114,11 +114,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping.V3
         public IMappedValueMutableObject AddSourceValue()
         {
             IMappedValueMutableObject newRelationship = new MappedValueMutableCore();
-            if (this._sourceValue == null)
+            if (_sourceValue == null)
             {
-                this._sourceValue = new List<IMappedValueMutableObject>();
+                _sourceValue = new List<IMappedValueMutableObject>();
             }
-            this._sourceValue.Add(newRelationship);
+            _sourceValue.Add(newRelationship);
             return newRelationship;
         }
 
@@ -130,11 +130,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping.V3
             
         public IMappedRelationshipMutableObject AddTargetValue(string value)
         {
-            if (this._targetValue == null)
+            if (_targetValue == null)
             {
-                this._targetValue = new List<string>();
+                _targetValue = new List<string>();
             }
-            this._targetValue.Add(value);
+            _targetValue.Add(value);
             return this;
         }
     }

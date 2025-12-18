@@ -21,14 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Builder.Common;
+using Org.Sdmxsource.Sdmx.Api.Factory.Common;
+using Org.Sdmxsource.Sdmx.Api.Model.Format;
+using Org.Sdmxsource.Sdmx.Querybuilder.Builder;
+using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model;
+
 namespace Org.Sdmxsource.Sdmx.Querybuilder.Factory.Common
 {
-    using Org.Sdmxsource.Sdmx.Api.Builder.Common;
-    using Org.Sdmxsource.Sdmx.Api.Factory.Common;
-    using Org.Sdmxsource.Sdmx.Api.Model.Format;
-    using Org.Sdmxsource.Sdmx.Querybuilder.Builder;
-    using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model;
-
     public class RestAvailabilityQueryWriterFactoryV2 : IAvailabilityQueryWriterFactory
     {
 
@@ -44,9 +44,9 @@ namespace Org.Sdmxsource.Sdmx.Querybuilder.Factory.Common
         /// </returns> 
         public IAvailabilityQueryWriter GetAvailabilityQueryWriter<T>(IAvailabilityQueryWithWriterFormat<T> format)
         {
-            if (format is RestV2QueryWithWriterFormat)
+            if (format is RestV2QueryWithWriterFormat restV2QueryWithWriterFormat)
             {
-                return new RestAvailabilityQueryWriterV2(((RestV2QueryWithWriterFormat)format).GetWriter());
+                return new RestAvailabilityQueryWriterV2(restV2QueryWithWriterFormat.GetWriter());
             }
 
             return null;

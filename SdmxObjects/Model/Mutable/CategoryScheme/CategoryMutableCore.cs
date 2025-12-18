@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-
     /// <summary>
     ///     The category mutable core.
     /// </summary>
@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
         /// <summary>
         ///     The _categories.
         /// </summary>
-        private readonly IList<ICategoryMutableObject> _categories;
+        private readonly List<ICategoryMutableObject> _categories;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CategoryMutableCore" /> class.
@@ -48,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
         public CategoryMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Category))
         {
-            this._categories = new List<ICategoryMutableObject>();
+            _categories = new List<ICategoryMutableObject>();
         }
 
         /// <summary>
@@ -66,16 +66,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
                 throw new ArgumentNullException("objTarget");
             }
 
-            this._categories = new List<ICategoryMutableObject>();
+            _categories = new List<ICategoryMutableObject>();
 
             // make into mutable category beans
             if (objTarget.Items != null)
             {
-                this._categories = new List<ICategoryMutableObject>();
+                _categories = new List<ICategoryMutableObject>();
 
                 foreach (ICategoryObject category in objTarget.Items)
                 {
-                    this.AddItem(new CategoryMutableCore(category));
+                    AddItem(new CategoryMutableCore(category));
                 }
             }
         }
@@ -87,7 +87,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
         {
             get
             {
-                return this._categories;
+                return _categories;
             }
         }
 
@@ -99,7 +99,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
         /// </param>
         public void AddItem(ICategoryMutableObject item)
         {
-            this._categories.Add(item);
+            _categories.Add(item);
         }
     }
 }

@@ -21,15 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+
 namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-
     /// <summary>
     ///     The EDI document position.
     /// </summary>
@@ -157,19 +157,19 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
             DateTime reportingPeriod, 
             IList<IKeyValue> datasetAttributes)
         {
-            this._startLine = startLine;
-            this._endLine = endLine;
-            this._isStructure = isStructure;
-            this._datasetId = datasetId;
-            this._messageAgency = messageAgency;
-            this._sendingAgency = sendingAgency;
-            this._recievingAgency = recievingAgency;
-            this._datasetAction = datasetAction;
-            this._keyFamilyIdentifier = keyFamilyIdentifier;
-            this._missingValue = missingValue;
-            this._datasetPreparation = datasetPreparation;
-            this._reportingPeriod = reportingPeriod;
-            this._datasetAttributes = datasetAttributes;
+            _startLine = startLine;
+            _endLine = endLine;
+            _isStructure = isStructure;
+            _datasetId = datasetId;
+            _messageAgency = messageAgency;
+            _sendingAgency = sendingAgency;
+            _recievingAgency = recievingAgency;
+            _datasetAction = datasetAction;
+            _keyFamilyIdentifier = keyFamilyIdentifier;
+            _missingValue = missingValue;
+            _datasetPreparation = datasetPreparation;
+            _reportingPeriod = reportingPeriod;
+            _datasetAttributes = datasetAttributes;
         }
 
         /// <summary>
@@ -182,7 +182,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
         {
             get
             {
-                return this._datasetAction;
+                return _datasetAction;
             }
         }
 
@@ -194,7 +194,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
         {
             get
             {
-                return new List<IKeyValue>(this._datasetAttributes);
+                return new List<IKeyValue>(_datasetAttributes);
             }
         }
 
@@ -208,7 +208,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
         {
             get
             {
-                return this._datasetId;
+                return _datasetId;
             }
         }
 
@@ -222,7 +222,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
         {
             get
             {
-                return this._keyFamilyIdentifier;
+                return _keyFamilyIdentifier;
             }
         }
 
@@ -236,7 +236,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
         {
             get
             {
-                return this._endLine;
+                return _endLine;
             }
         }
 
@@ -250,7 +250,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
         {
             get
             {
-                return !this._isStructure;
+                return !_isStructure;
             }
         }
 
@@ -264,7 +264,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
         {
             get
             {
-                return this._isStructure;
+                return _isStructure;
             }
         }
 
@@ -278,7 +278,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
         {
             get
             {
-                return this._messageAgency;
+                return _messageAgency;
             }
         }
 
@@ -292,7 +292,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
         {
             get
             {
-                return this._missingValue;
+                return _missingValue;
             }
         }
 
@@ -306,7 +306,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
         {
             get
             {
-                return this._datasetPreparation;
+                return _datasetPreparation;
             }
         }
 
@@ -320,7 +320,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
         {
             get
             {
-                return this._recievingAgency;
+                return _recievingAgency;
             }
         }
 
@@ -334,7 +334,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
         {
             get
             {
-                return this._reportingPeriod;
+                return _reportingPeriod;
             }
         }
 
@@ -348,7 +348,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
         {
             get
             {
-                return this._sendingAgency;
+                return _sendingAgency;
             }
         }
 
@@ -362,7 +362,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
         {
             get
             {
-                return this._startLine;
+                return _startLine;
             }
         }
     }

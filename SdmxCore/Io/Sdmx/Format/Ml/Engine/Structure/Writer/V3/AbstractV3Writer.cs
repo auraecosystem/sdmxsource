@@ -22,17 +22,17 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
+using Io.Sdmx.Format.Ml.Api.Engine;
+using Io.Sdmx.Format.Ml.Constant;
+using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
+using Io.Sdmx.Utils.Core.Xml;
+using System.Collections.Generic;
+
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
 {
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
-    using Io.Sdmx.Format.Ml.Api.Engine;
-    using Io.Sdmx.Format.Ml.Constant;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
-    using Io.Sdmx.Utils.Core.Xml;
-    using System.Collections.Generic;
-
     public abstract class AbstractV3Writer<T> : IStaxMaintainableWriterEngine<T>
         where T : IMaintainableObject
     {

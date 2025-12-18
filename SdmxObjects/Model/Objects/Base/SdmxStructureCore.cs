@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Util.Attributes;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Util.Attributes;
-
     /// <summary>
     ///     The sdmx object structure core.
     /// </summary>
@@ -45,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     The identifiable composites.
         /// </summary>
-        private ISet<IIdentifiableObject> _identifiableComposites;
+        private HashSet<IIdentifiableObject> _identifiableComposites;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="SdmxStructureCore" /> class.
@@ -59,8 +59,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         protected internal SdmxStructureCore(SdmxStructureType structureType, ISdmxStructure parent)
             : base(structureType, parent)
         {
-            this.StructureType = structureType;
-            this._parent = parent;
+            StructureType = structureType;
+            _parent = parent;
         }
 
         /// <summary>
@@ -72,8 +72,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         protected internal SdmxStructureCore([ValidatedNotNull]ISdmxStructure agencyScheme)
             : base(agencyScheme)
         {
-            this.StructureType = agencyScheme.StructureType;
-            this._parent = agencyScheme.Parent;
+            StructureType = agencyScheme.StructureType;
+            _parent = agencyScheme.Parent;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -98,7 +98,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ArgumentNullException("mutableObject");
             }
 
-            this._parent = parent;
+            _parent = parent;
         }
 
         /// <summary>
@@ -108,21 +108,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                if (this._identifiableComposites == null)
+                if (_identifiableComposites == null)
                 {
-                    this._identifiableComposites = new HashSet<IIdentifiableObject>();
+                    _identifiableComposites = new HashSet<IIdentifiableObject>();
 
-                    foreach (ISdmxObject currentComposite in this.Composites)
+                    foreach (ISdmxObject currentComposite in Composites)
                     {
                         if (currentComposite.StructureType.IsIdentifiable
                             && !currentComposite.StructureType.IsMaintainable)
                         {
-                            this._identifiableComposites.Add((IIdentifiableObject)currentComposite);
+                            _identifiableComposites.Add((IIdentifiableObject)currentComposite);
                         }
                     }
                 }
 
-                return new HashSet<IIdentifiableObject>(this._identifiableComposites);
+                return new HashSet<IIdentifiableObject>(_identifiableComposites);
             }
         }
 
@@ -133,7 +133,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                ISdmxObject currentParent = this.Parent;
+                ISdmxObject currentParent = Parent;
                 while (currentParent != null)
                 {
                     if (currentParent.StructureType.IsIdentifiable)
@@ -161,7 +161,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     return maintainableObject;
                 }
 
-                return this._parent.MaintainableParent;
+                return _parent.MaintainableParent;
             }
         }
 
@@ -172,7 +172,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._parent;
+                return _parent;
             }
         }
 

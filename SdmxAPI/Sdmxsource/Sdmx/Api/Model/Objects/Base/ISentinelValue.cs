@@ -22,10 +22,10 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
 {
-    using System.Collections.Generic;
-
     /// <summary>
     /// This interface defines the structure of a sentinel value. A sentinel is a value that has a special meaning within the
     /// text format representation of a component. The value is associated with a multi-lingual name and description.

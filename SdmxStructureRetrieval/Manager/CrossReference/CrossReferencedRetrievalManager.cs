@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="CrossReferencedRetrievalManager.cs" company="EUROSTAT">
 //   Date Created : 2015-05-15
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,19 +21,19 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.CrossReference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Util.Collections;
+
 namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager.CrossReference
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.CrossReference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Util.Collections;
-
     /// <summary>
     ///     The cross referenced retrieval manager.
     /// </summary>
@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager.CrossReference
                 throw new ArgumentNullException("sdmxObjectRetrievalManager");
             }
 
-            this._sdmxObjectRetrievalManager = sdmxObjectRetrievalManager;
+            _sdmxObjectRetrievalManager = sdmxObjectRetrievalManager;
         }
 
         /// <summary>
@@ -80,8 +80,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager.CrossReference
             params SdmxStructureType[] structures)
         {
             return
-                this.GetCrossReferencedStructures(
-                    this._sdmxObjectRetrievalManager.GetMaintainableObject(structureReference), 
+                GetCrossReferencedStructures(
+                    _sdmxObjectRetrievalManager.GetMaintainableObject(structureReference), 
                     returnStub, 
                     structures);
         }
@@ -112,8 +112,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager.CrossReference
                 throw new ArgumentNullException("identifiable");
             }
 
-            ISet<IMaintainableObject> returnList = new HashSet<IMaintainableObject>();
-            IDictionaryOfSets<SdmxStructureEnumType, IMaintainableRefObject> map =
+            var returnList = new HashSet<IMaintainableObject>();
+            var map =
                 new DictionaryOfSets<SdmxStructureEnumType, IMaintainableRefObject>();
             foreach (var crossReference in identifiable.CrossReferences)
             {
@@ -131,14 +131,12 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager.CrossReference
 
                 references.Add(crossReference.MaintainableReference);
 
-                IMaintainableObject maint = this._sdmxObjectRetrievalManager.GetMaintainableObject(
+                IMaintainableObject maint = _sdmxObjectRetrievalManager.GetMaintainableObject(
                     crossReference, 
                     returnStub, 
                     false);
-                if (!returnList.Contains(maint))
-                {
-                    returnList.Add(maint);
-                }
+
+                    returnList.Add(maint);                
             }
 
             return returnList;

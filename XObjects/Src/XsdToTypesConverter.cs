@@ -6,11 +6,8 @@ using System.Xml.Schema;
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Reflection;
 using System.Text;
-using System.Linq;
 // using Xml.Fxt;
-using System.Globalization;
 
 namespace Xml.Schema.Linq.CodeGen
 {
@@ -83,9 +80,9 @@ namespace Xml.Schema.Linq.CodeGen
             ElementsToTypes();
             AttributesToTypes();
             TypesToTypes();
-            this.binding.NameMappings = 
-                this.symbolTable.schemaNameToIdentifiers;
-            return this.binding;
+            binding.NameMappings = 
+                symbolTable.schemaNameToIdentifiers;
+            return binding;
         }
 
         internal void BuildSubstitutionGroups()
@@ -198,7 +195,7 @@ namespace Xml.Schema.Linq.CodeGen
                     a.AttributeSchemaType.QualifiedName.IsEmpty && 
                     a.AttributeSchemaType.IsOrHasUnion())
                 {
-                    this.AddSimpleType(a.QualifiedName, a.AttributeSchemaType);
+                    AddSimpleType(a.QualifiedName, a.AttributeSchemaType);
                 }
             }
         }
@@ -216,7 +213,7 @@ namespace Xml.Schema.Linq.CodeGen
             typeInfo.schemaNs = xsdNamespace;
             typeInfo.typeOrigin = SchemaOrigin.Fragment;
             BuildAnnotationInformation(typeInfo, simpleType);
-            this.binding.Types.Add(typeInfo);
+            binding.Types.Add(typeInfo);
         }
 
         internal void TypeToType(XmlSchemaType st)
@@ -224,7 +221,7 @@ namespace Xml.Schema.Linq.CodeGen
             XmlSchemaSimpleType simpleType = st as XmlSchemaSimpleType;
             if (simpleType != null)
             {
-                this.AddSimpleType(simpleType.QualifiedName, simpleType);
+                AddSimpleType(simpleType.QualifiedName, simpleType);
             }
             else
             {
@@ -258,7 +255,7 @@ namespace Xml.Schema.Linq.CodeGen
         {
             foreach (XmlSchemaType st in schemas.GlobalTypes.Values)
             {
-                this.TypeToType(st);
+                TypeToType(st);
             }
         }
 
@@ -387,7 +384,7 @@ namespace Xml.Schema.Linq.CodeGen
         }
 
 
-        private void AppendMessage(List<ClrAnnotation> annotations, string section, string message)
+        private static void AppendMessage(List<ClrAnnotation> annotations, string section, string message)
         {
             Debug.Assert(message.Length != 0 && section.Length != 0);
             ClrAnnotation clrAnn = new ClrAnnotation();
@@ -396,7 +393,7 @@ namespace Xml.Schema.Linq.CodeGen
             annotations.Add(clrAnn);
         }
 
-        private void AppendXsdDocumentationInformation(List<ClrAnnotation> annotations, XmlSchemaObject schemaObject)
+        private static void AppendXsdDocumentationInformation(List<ClrAnnotation> annotations, XmlSchemaObject schemaObject)
         {
             XmlSchemaAnnotated annotatedObject = schemaObject as XmlSchemaAnnotated;
 
@@ -431,7 +428,7 @@ namespace Xml.Schema.Linq.CodeGen
 
         }
 
-        private void AppendCardinalityInformation(List<ClrAnnotation> annotations,
+        private static void AppendCardinalityInformation(List<ClrAnnotation> annotations,
                                                     ClrBasePropertyInfo basePropertyInfo,
                                                     XmlSchemaObject schemaObject,
                                                     bool isInChoice,
@@ -495,7 +492,7 @@ namespace Xml.Schema.Linq.CodeGen
             }
         }
 
-        private void AppendRegExInformation(ClrTypeInfo typeInfo)
+        private static void AppendRegExInformation(ClrTypeInfo typeInfo)
         {
             if (typeInfo.ContentModelRegEx != null &&
                 typeInfo.ContentModelRegEx.Length > 0)
@@ -505,13 +502,13 @@ namespace Xml.Schema.Linq.CodeGen
             }
         }
 
-        private void BuildAnnotationInformation(ClrTypeInfo typeInfo, XmlSchemaObject schemaObject)
+        private static void BuildAnnotationInformation(ClrTypeInfo typeInfo, XmlSchemaObject schemaObject)
         {
             AppendXsdDocumentationInformation(typeInfo.Annotations, schemaObject);
             AppendRegExInformation(typeInfo);
         }
 
-        private void BuildAnnotationInformation(ClrBasePropertyInfo propertyInfo, XmlSchemaObject schemaObject, bool isInChoice, bool isInNestedGroup)
+        private static void BuildAnnotationInformation(ClrBasePropertyInfo propertyInfo, XmlSchemaObject schemaObject, bool isInChoice, bool isInNestedGroup)
         {
             AppendXsdDocumentationInformation(propertyInfo.Annotations, schemaObject);
             AppendCardinalityInformation(propertyInfo.Annotations, propertyInfo, schemaObject, isInChoice, isInNestedGroup);
@@ -753,7 +750,7 @@ namespace Xml.Schema.Linq.CodeGen
             }
         }
 
-        private void AppendOccurenceToRegex(ContentInfo contentInfo, StringBuilder regEx)
+        private static void AppendOccurenceToRegex(ContentInfo contentInfo, StringBuilder regEx)
         {
             if (contentInfo.IsStar)
             {
@@ -807,7 +804,7 @@ namespace Xml.Schema.Linq.CodeGen
             }
         }
 
-        private XmlSchemaType BaseType(XmlSchemaComplexType ct)
+        private static XmlSchemaType BaseType(XmlSchemaComplexType ct)
         {
             XmlSchemaType baseType = ct.BaseXmlSchemaType;
             XmlQualifiedName baseTypeName = baseType.QualifiedName;
@@ -1002,7 +999,7 @@ namespace Xml.Schema.Linq.CodeGen
             return propertyInfo;
         }
 
-        private ClrWildCardPropertyInfo BuildAnyProperty(XmlSchemaAny any, bool addToTypeDef)
+        private static ClrWildCardPropertyInfo BuildAnyProperty(XmlSchemaAny any, bool addToTypeDef)
         {
 
             ClrWildCardPropertyInfo property = new ClrWildCardPropertyInfo(any.Namespace, any.GetTargetNS(), addToTypeDef, GetOccurence(any));
@@ -1033,7 +1030,7 @@ namespace Xml.Schema.Linq.CodeGen
             return schemas.GlobalElements[name] != null;
         }
 
-        private bool CheckUnhandledAttributes(XmlSchemaAnnotated annotated)
+        private static bool CheckUnhandledAttributes(XmlSchemaAnnotated annotated)
         {
             if (annotated.UnhandledAttributes != null)
             {
@@ -1048,7 +1045,7 @@ namespace Xml.Schema.Linq.CodeGen
             return false;
         }
 
-        private Occurs GetOccurence(XmlSchemaParticle particle)
+        private static Occurs GetOccurence(XmlSchemaParticle particle)
         {
             if (particle.MinOccurs == 1)
             {
@@ -1104,7 +1101,7 @@ namespace Xml.Schema.Linq.CodeGen
             //Currently only consider fixed/default values for simple types
             if (attribute.RefName != null && !attribute.RefName.IsEmpty)
             {
-                XmlSchemaAttribute globalAtt = (XmlSchemaAttribute)this.schemas.GlobalAttributes[attribute.RefName];
+                XmlSchemaAttribute globalAtt = (XmlSchemaAttribute)schemas.GlobalAttributes[attribute.RefName];
                 propertyInfo.FixedValue = globalAtt.FixedValue;
                 propertyInfo.DefaultValue = globalAtt.DefaultValue;
             }

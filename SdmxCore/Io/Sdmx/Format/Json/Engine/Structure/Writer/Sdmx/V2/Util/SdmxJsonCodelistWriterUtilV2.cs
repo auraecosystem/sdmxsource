@@ -22,16 +22,16 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using System.Linq;
+using Io.Sdmx.Utils.Json;
+using Org.Sdmxsource.Json;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Util;
+
 namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2.Util
 {
-    using System.Collections.Generic;
-    using System.Linq;
-    using Io.Sdmx.Utils.Json;
-    using Org.Sdmxsource.Json;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Util;
-
     public class SdmxJsonCodelistWriterUtilV2
     {
         //NOTE SDMXSOURCE_SDMXCORE CHANGE: USING EXISTING ICodelistInheritanceRuleObject instead of sdmxcore's ICodelistInheritanceRuleObject
@@ -80,11 +80,11 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2.Util
                         memberValues.Add(member);
                     }
                 }
-                if (wildcaredMembers.Any())
+                if (wildcaredMembers.Count > 0)
                 {
                     JsonWriterUtil.WriteStringArray(writer, "wildcardedMemberValues", wildcaredMembers);
                 }
-                if (memberValues.Any())
+                if (memberValues.Count > 0)
                 {
                     WriteInheritanceMemberValues(memberValues, writer);
                 }

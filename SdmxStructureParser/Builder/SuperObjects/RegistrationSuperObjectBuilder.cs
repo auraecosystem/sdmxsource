@@ -21,19 +21,19 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Registry;
+using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
+using UtilSuperObjects = Org.Sdmxsource.Sdmx.Util.Objects.Container.SuperObjects;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Registry;
-    using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-
     /// <summary>
     ///     Registration SuperObject Builder
     /// </summary>
@@ -50,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         /// <param name="provisionSuperObjectBuilder">The provision super object builder.</param>
         public RegistrationSuperObjectBuilder(ProvisionSuperObjectBuilder provisionSuperObjectBuilder)
         {
-            this._provisionSuperObjectBuilder = provisionSuperObjectBuilder;
+            _provisionSuperObjectBuilder = provisionSuperObjectBuilder;
         }
 
         /// <summary>
@@ -81,7 +81,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 
             if (existingBeans == null)
             {
-                existingBeans = new SuperObjects();
+                existingBeans = new UtilSuperObjects();
             }
 
             var superBeanRetrievalManager = new InMemorySdmxSuperObjectRetrievalManager(existingBeans);
@@ -103,7 +103,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
                     throw new CrossReferenceException(buildFrom.ProvisionAgreementRef);
                 }
 
-                    provisionSuperBean = this._provisionSuperObjectBuilder.Build(provision, retrievalManager, existingBeans);
+                    provisionSuperBean = _provisionSuperObjectBuilder.Build(provision, retrievalManager, existingBeans);
                 existingBeans.AddProvision(provisionSuperBean);
             }
 

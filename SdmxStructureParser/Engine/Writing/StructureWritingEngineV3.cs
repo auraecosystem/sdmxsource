@@ -22,28 +22,21 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.IO;
+using System.Text;
+using System.Xml;
+using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3;
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Text;
-    using System.Xml;
-    using Io.Sdmx.Format.Ml.Api.Engine;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
-    using Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-    using Org.Sdmxsource.Util;
-
     /// <summary>
     /// SDMX 3.0 Streaming structure writer
     /// </summary>
@@ -69,10 +62,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             {
                 throw new ArgumentNullException("OutputStream");
             }
-            this._config = config;
+            _config = config;
             try
             {
-                this._writer = CreateXMLStreamWriter(config.GetOutputStream());
+                _writer = CreateXMLStreamWriter(config.GetOutputStream());
             }
             catch (XmlException e)
             {
@@ -106,13 +99,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// <inheritdoc/>
         public void WriteStructures(ISdmxObjects objects)
         {
-            this.WriteStructures(objects, null, null);
+            WriteStructures(objects, null, null);
         }
 
         /// <inheritdoc/>
         public void WriteStructure(IMaintainableObject obj, string appVersion, string appId)
         {
-            ISdmxObjects beans = new SdmxObjectsImpl();
+            var beans = new SdmxObjectsImpl();
             beans.AddIdentifiable(obj);
             WriteStructures(beans, appVersion, appId);
         }
@@ -120,7 +113,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// <inheritdoc/>
         public void WriteStructure(IMaintainableObject obj)
         {
-            this.WriteStructure(obj, null, null);
+            WriteStructure(obj, null, null);
         }
 
         /// <inheritdoc/>
@@ -140,7 +133,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             }
         }
 
-        private XmlWriter CreateXMLStreamWriter(Stream writerOut)
+        private static XmlWriter CreateXMLStreamWriter(Stream writerOut)
         {
             var xmlWriterSeetings = new XmlWriterSettings
             {
@@ -272,7 +265,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
         public void Dispose()
         {
-            this.Dispose(true);
+            Dispose(true);
         }
 
         protected void Dispose(bool managed)
@@ -281,7 +274,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             {
                 return;
             }
-            this._disposed = true;
+            _disposed = true;
             if (managed)
             {
                 Close();

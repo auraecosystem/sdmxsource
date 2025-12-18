@@ -21,15 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+
 namespace Org.Sdmxsource.Sdmx.Api.Builder
 {
-    #region Using directives
-
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-
-    #endregion
-
     /// <summary>
     ///     Any Classes implementing this interface are capable of building an object of one type <typeparamref name="TK" />
     ///     from an object of another type <typeparamref name="TV" />, using a given Object retrieval manager

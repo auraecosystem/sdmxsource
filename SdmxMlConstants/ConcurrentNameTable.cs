@@ -21,10 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Xml;
+
 namespace Estat.Sri.SdmxXmlConstants
 {
-    using System.Xml;
-
     /// <summary>
     ///     A concurrent version of NameTable. It locks Add methods
     /// </summary>
@@ -41,7 +41,7 @@ namespace Estat.Sri.SdmxXmlConstants
         /// </summary>
         public ConcurrentNameTable()
         {
-            this._lockAdd = new object();
+            _lockAdd = new object();
         }
 
         /// <summary>
@@ -55,7 +55,7 @@ namespace Estat.Sri.SdmxXmlConstants
         /// </returns>
         public override string Add(string key)
         {
-            lock (this._lockAdd)
+            lock (_lockAdd)
             {
                 return base.Add(key);
             }
@@ -78,7 +78,7 @@ namespace Estat.Sri.SdmxXmlConstants
         /// </returns>
         public override string Add(char[] key, int start, int len)
         {
-            lock (this._lockAdd)
+            lock (_lockAdd)
             {
                 return base.Add(key, start, len);
             }

@@ -21,18 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping;
-
     /// <summary>
     ///     The structure set mutable core.
     /// </summary>
@@ -90,32 +90,32 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             if (objTarget.RelatedStructures != null)
             {
-                this._relatedStructures = new RelatedStructuresMutableCore(objTarget.RelatedStructures);
+                _relatedStructures = new RelatedStructuresMutableCore(objTarget.RelatedStructures);
             }
 
             foreach (IStructureMapObject each in objTarget.StructureMapList)
             {
-                this.AddStructureMap(new StructureMapMutableCore(each));
+                AddStructureMap(new StructureMapMutableCore(each));
             }
 
             foreach (ICodelistMapObject each0 in objTarget.CodelistMapList)
             {
-                this.AddCodelistMap(new CodelistMapMutableCore(each0));
+                AddCodelistMap(new CodelistMapMutableCore(each0));
             }
 
             foreach (ICategorySchemeMapObject each1 in objTarget.CategorySchemeMapList)
             {
-                this.AddCategorySchemeMap(new CategorySchemeMapMutableCore(each1));
+                AddCategorySchemeMap(new CategorySchemeMapMutableCore(each1));
             }
 
             foreach (IConceptSchemeMapObject each2 in objTarget.ConceptSchemeMapList)
             {
-                this.AddConceptSchemeMap(new ConceptSchemeMapMutableCore(each2));
+                AddConceptSchemeMap(new ConceptSchemeMapMutableCore(each2));
             }
 
             foreach (IOrganisationSchemeMapObject each3 in objTarget.OrganisationSchemeMapList)
             {
-                this.AddOrganisationSchemeMap(new OrganisationSchemeMapMutableCore(each3));
+                AddOrganisationSchemeMap(new OrganisationSchemeMapMutableCore(each3));
             }
         }
 
@@ -126,12 +126,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                if (this._categorySchemeMapList == null)
+                if (_categorySchemeMapList == null)
                 {
-                    this._categorySchemeMapList = new List<ICategorySchemeMapMutableObject>();
+                    _categorySchemeMapList = new List<ICategorySchemeMapMutableObject>();
                 }
 
-                return this._categorySchemeMapList;
+                return _categorySchemeMapList;
             }
         }
 
@@ -142,7 +142,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this._codelistMapList ?? (this._codelistMapList = new List<ICodelistMapMutableObject>());
+                return _codelistMapList ?? (_codelistMapList = new List<ICodelistMapMutableObject>());
             }
         }
 
@@ -153,12 +153,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                if (this._conceptSchemeMapList == null)
+                if (_conceptSchemeMapList == null)
                 {
-                    this._conceptSchemeMapList = new List<IConceptSchemeMapMutableObject>();
+                    _conceptSchemeMapList = new List<IConceptSchemeMapMutableObject>();
                 }
 
-                return this._conceptSchemeMapList;
+                return _conceptSchemeMapList;
             }
         }
 
@@ -180,8 +180,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this._organisationSchemeMapList
-                       ?? (this._organisationSchemeMapList = new List<IOrganisationSchemeMapMutableObject>());
+                return _organisationSchemeMapList
+                       ?? (_organisationSchemeMapList = new List<IOrganisationSchemeMapMutableObject>());
             }
         }
 
@@ -192,12 +192,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this._relatedStructures;
+                return _relatedStructures;
             }
 
             set
             {
-                this._relatedStructures = value;
+                _relatedStructures = value;
             }
         }
 
@@ -208,12 +208,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                if (this._structureMapList == null)
+                if (_structureMapList == null)
                 {
-                    this._structureMapList = new List<IStructureMapMutableObject>();
+                    _structureMapList = new List<IStructureMapMutableObject>();
                 }
 
-                return this._structureMapList;
+                return _structureMapList;
             }
         }
 
@@ -225,7 +225,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         /// </param>
         public void AddCategorySchemeMap(ICategorySchemeMapMutableObject categorySchemeMap)
         {
-            this.CategorySchemeMapList.Add(categorySchemeMap);
+            CategorySchemeMapList.Add(categorySchemeMap);
         }
 
         /// <summary>
@@ -236,7 +236,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         /// </param>
         public void AddCodelistMap(ICodelistMapMutableObject codelistMap)
         {
-            this.CodelistMapList.Add(codelistMap);
+            CodelistMapList.Add(codelistMap);
         }
 
         /// <summary>
@@ -247,7 +247,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         /// </param>
         public void AddConceptSchemeMap(IConceptSchemeMapMutableObject conceptSchemeMap)
         {
-            this.ConceptSchemeMapList.Add(conceptSchemeMap);
+            ConceptSchemeMapList.Add(conceptSchemeMap);
         }
 
         /// <summary>
@@ -258,7 +258,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         /// </param>
         public void AddOrganisationSchemeMap(IOrganisationSchemeMapMutableObject organisationSchemeMap)
         {
-            this.OrganisationSchemeMapList.Add(organisationSchemeMap);
+            OrganisationSchemeMapList.Add(organisationSchemeMap);
         }
 
         /// <summary>
@@ -269,7 +269,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         /// </param>
         public void AddStructureMap(IStructureMapMutableObject structureMap)
         {
-            this.StructureMapList.Add(structureMap);
+            StructureMapList.Add(structureMap);
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////

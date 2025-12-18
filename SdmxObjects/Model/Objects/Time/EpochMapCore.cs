@@ -81,7 +81,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Time
             {
                 return false;
             }
-            if (bean.StructureType == this.StructureType)
+            if (bean.StructureType == StructureType)
             {
                 IEpochMapObject that = (IEpochMapObject)bean;
                 bool returnVal = true;

@@ -2,7 +2,6 @@ using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
 using Org.Sdmxsource.Util;
 using SdmxCore.Io.Format.Json.Engine.Structure.Reader.V2.Util.Parsers;
-using SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2;
 using System.Collections.Generic;
 
 namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util
@@ -55,7 +54,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util
             return returnList;
         }
 
-        private static IAnnotationMutableObject BuildAnnotation(JsonReader jReader)
+        private static AnnotationMutableCore BuildAnnotation(JsonReader jReader)
         {
             var anAnnotation = new AnnotationMutableCore();
             string annotationText = null;

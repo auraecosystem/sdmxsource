@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ReferenceType.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -22,12 +22,12 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Xml.Linq;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
+using Xml.Schema.Linq;
+
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common
 {
-    using System.Xml.Linq;
-    using Message;
-    using Xml.Schema.Linq;
-
     /// <summary>
     ///     <para>
     ///         ReferenceType is an abstract base type. It is used as the basis for all references, to all for a top level

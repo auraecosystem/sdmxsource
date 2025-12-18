@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
 {
-    #region Using directives
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-
-    #endregion
-
     /// <summary>
     ///     Represents an SDMX Time Range
     /// </summary>

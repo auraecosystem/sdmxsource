@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Estat.Sri.SdmxStructureMutableParser.Factory;
+
+using Org.Sdmxsource.Sdmx.Structureparser.Manager;
+
 namespace Estat.Sri.SdmxStructureMutableParser.Manager
 {
-    using System.Xml;
-
-    using Estat.Sri.SdmxStructureMutableParser.Factory;
-
-    using Org.Sdmxsource.Sdmx.Structureparser.Manager;
-
     /// <summary>
     ///     The structure writing manager implementation.
     ///     It supports only a small subset of SDMX v2.0.

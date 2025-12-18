@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="MetadataReportSuperObject.cs" company="EUROSTAT">
 //   Date Created : 2016-02-15
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,22 +21,22 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Metadata;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Metadata;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-
     /// <summary>
     ///     MetadataReportSuperObject class
     /// </summary>
@@ -50,13 +50,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// <summary>
         ///     The reported attributes
         /// </summary>
-        private readonly IList<IReportedAttributeSuperObject> _reportedAttributes =
+        private readonly List<IReportedAttributeSuperObject> _reportedAttributes =
             new List<IReportedAttributeSuperObject>();
 
         /// <summary>
         ///     The target
         /// </summary>
-        private readonly ITargetSuperObject _target;
+        private readonly TargetSuperObject _target;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MetadataReportSuperObject" /> class.
@@ -76,14 +76,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
                 throw new ArgumentNullException("rs");
             }
 
-            this._builtFrom = builtFrom;
-            this._target = new TargetSuperObject(builtFrom.Target, retrievalManager);
+            _builtFrom = builtFrom;
+            _target = new TargetSuperObject(builtFrom.Target, retrievalManager);
             foreach (IReportedAttributeObject currentRa in builtFrom.ReportedAttributes)
             {
-                IMetadataAttributeObject mabean = this.GetMetadataAttributeForReportedAttribute(
+                IMetadataAttributeObject mabean = GetMetadataAttributeForReportedAttribute(
                     currentRa, 
                     rs.MetadataAttributes);
-                this._reportedAttributes.Add(new ReportedAttributeSuperObject(mabean, currentRa, retrievalManager));
+                _reportedAttributes.Add(new ReportedAttributeSuperObject(mabean, currentRa, retrievalManager));
             }
         }
 
@@ -97,7 +97,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return this._builtFrom;
+                return _builtFrom;
             }
         }
 
@@ -112,17 +112,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
             get
             {
                 ISet<IMaintainableObject> returnSet = base.CompositeObjects;
-                if (this._target != null)
+                if (_target != null)
                 {
-                    foreach (IMaintainableObject co in this._target.CompositeObjects)
+                    foreach (IMaintainableObject co in _target.CompositeObjects)
                     {
                         returnSet.Add(co);
                     }
                 }
 
-                if (this._reportedAttributes != null)
+                if (_reportedAttributes != null)
                 {
-                    foreach (IReportedAttributeSuperObject reportedAttributeSuperBean in this._reportedAttributes)
+                    foreach (IReportedAttributeSuperObject reportedAttributeSuperBean in _reportedAttributes)
                     {
                         foreach (IMaintainableObject co in reportedAttributeSuperBean.CompositeObjects)
                         {
@@ -142,7 +142,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return this._builtFrom.Id;
+                return _builtFrom.Id;
             }
         }
 
@@ -153,7 +153,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return new List<IReportedAttributeSuperObject>(this._reportedAttributes);
+                return new List<IReportedAttributeSuperObject>(_reportedAttributes);
             }
         }
 
@@ -164,7 +164,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return this._target;
+                return _target;
             }
         }
 
@@ -175,7 +175,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// <param name="attributeBeans">The m attribute beans.</param>
         /// <returns>The metadata attribute object</returns>
         /// <exception cref="SdmxReferenceException">SDMX reference exception</exception>
-        private IMetadataAttributeObject GetMetadataAttributeForReportedAttribute(
+        private static IMetadataAttributeObject GetMetadataAttributeForReportedAttribute(
             IReportedAttributeObject reportedAttribute, 
             IList<IMetadataAttributeObject> attributeBeans)
         {
@@ -189,7 +189,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
 
             IMaintainableObject maint = reportedAttribute.GetParent<IMaintainableObject>(false);
 
-            IList<string> ids = new List<string>();
+            var ids = new List<string>();
             ids.Add(reportedAttribute.Id);
             IStructureReference sref = new StructureReferenceImpl(
                 maint, 

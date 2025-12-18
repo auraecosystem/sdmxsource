@@ -22,20 +22,17 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
+using Org.Sdmxsource.Util.Extensions;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using SdmxCoreTests.TestUtils;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+
 namespace SdmxCoreTests.TestInstances
 {
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
-    using System.Linq;
-    using Org.Sdmxsource.Util.Extensions;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using SdmxCoreTests.TestUtils;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using System;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-
     public class TestCodelistInstances
     {
         /// <summary> 
@@ -49,11 +46,11 @@ namespace SdmxCoreTests.TestInstances
             ICodelistObject clEx = TestCodelistUtil.GenerateCodelist("SDMX", "CL_GENDER", "1.0.2", "ES", "FR");
 
             ICodelistMutableObject mutable = clEx.MutableInstance;
-            ICodelistInheritanceRuleMutableObject rule = new CodelistInheritanceRuleMutableCore();
+            var rule = new CodelistInheritanceRuleMutableCore();
             rule.CodelistRef = cl.AsReference;
             rule.Prefix = "EX_";
 
-            ICodeSelectionMutableObject selection = new CodeSelectionMutableCore();
+            var selection = new CodeSelectionMutableCore();
             selection.IsInclusive = !exclusiveRules;
             selection.MemberValues.AddAll(new string[] { "%US", "%EU", "UK", "FR" }.Select(s =>
             {

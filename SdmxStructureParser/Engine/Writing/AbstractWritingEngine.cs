@@ -22,22 +22,21 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Text;
+using System.Xml;
+using System.Xml.Linq;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Linq;
-    using System.Text;
-    using System.Xml;
-    using System.Xml.Linq;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-
     /// <summary>
     ///     The abstract writing engine.
     /// </summary>
@@ -95,7 +94,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 throw new ArgumentNullException("writer");
             }
 
-            this._writer = writer;
+            _writer = writer;
         }
 
         /// <summary>
@@ -112,10 +111,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 throw new ArgumentNullException("outputStream");
             }
 
-            this._outputStream = outputStream;
-            this._schemaVersion = schemaVersion;
-            this._prettyfy = prettyfy;
-            this._encoding = new UTF8Encoding(false); // default to UTF-8 without BOM
+            _outputStream = outputStream;
+            _schemaVersion = schemaVersion;
+            _prettyfy = prettyfy;
+            _encoding = new UTF8Encoding(false); // default to UTF-8 without BOM
         }
 
         /// <summary>
@@ -128,12 +127,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         {
             get
             {
-                return this._encoding ?? (this._encoding = new UTF8Encoding(false));
+                return _encoding ?? (_encoding = new UTF8Encoding(false));
             }
 
             set
             {
-                this._encoding = value;
+                _encoding = value;
             }
         }
 
@@ -143,7 +142,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// <param name="schemaLocation">The schema location.</param>
         public void SetSchemaLocationWriter(SchemaLocationWriter schemaLocation)
         {
-            this._schemaLocationWriter = schemaLocation;
+            _schemaLocationWriter = schemaLocation;
         }
 
         /// <summary>
@@ -154,9 +153,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// </param>
         public virtual void WriteStructure(IMaintainableObject bean)
         {
-            ISdmxObjects beans = new SdmxObjectsImpl();
+            var beans = new SdmxObjectsImpl();
             beans.AddIdentifiable(bean);
-            this.WriteStructures(beans);
+            WriteStructures(beans);
         }
 
         /// <summary>
@@ -167,19 +166,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// </param>
         public virtual void WriteStructures(ISdmxObjects beans)
         {
-            var docV21 = this.Build(beans);
-            this._namespaceUpdate.For(docV21);
-            if (this._writer != null)
+            var docV21 = Build(beans);
+            _namespaceUpdate.For(docV21);
+            if (_writer != null)
             {
-                Write(this._writer, docV21);
+                Write(_writer, docV21);
             }
             else
             {
-                var settings = new XmlWriterSettings() { Encoding = this.Encoding };
-                if (this._schemaLocationWriter != null)
+                var settings = new XmlWriterSettings() { Encoding = Encoding };
+                if (_schemaLocationWriter != null)
                 {
                     List<string> schemaUri = new List<string>();
-                    switch (this._schemaVersion)
+                    switch (_schemaVersion)
                     {
                         case SdmxSchemaEnumType.VersionOne:
                             schemaUri.Add(SdmxConstants.MessageNs10);
@@ -193,24 +192,24 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                         default:
                             throw new SdmxNotImplementedException(
                                 ExceptionCode.Unsupported, 
-                                "Schema Version " + this._schemaVersion);
+                                "Schema Version " + _schemaVersion);
                     }
 
-                    this._schemaLocationWriter.WriteSchemaLocation(docV21, schemaUri.ToArray());
+                    _schemaLocationWriter.WriteSchemaLocation(docV21, schemaUri.ToArray());
                 }
 
-                if (this._prettyfy)
+                if (_prettyfy)
                 {
                     settings.Indent = true;
                     settings.NamespaceHandling = NamespaceHandling.OmitDuplicates;
                 }
 
-                using (XmlWriter xmlWriter = XmlWriter.Create(this._outputStream, settings))
+                using (XmlWriter xmlWriter = XmlWriter.Create(_outputStream, settings))
                 {
                     Write(xmlWriter, docV21);
                 }
 
-                this._outputStream.Flush();
+                _outputStream.Flush();
             }
         }
 
@@ -219,7 +218,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// </summary>
         public void Dispose()
         {
-            this.Dispose(true);
+            Dispose(true);
             GC.SuppressFinalize(this);
         }
 
@@ -251,7 +250,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// <param name="message">
         ///     The SDMX message
         /// </param>
-        private void Write(XmlWriter xmlWriter, XNode message)
+        private static void Write(XmlWriter xmlWriter, XNode message)
         {
             if (xmlWriter.WriteState == WriteState.Start)
             {

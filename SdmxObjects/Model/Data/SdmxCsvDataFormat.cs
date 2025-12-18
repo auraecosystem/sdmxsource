@@ -21,15 +21,14 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Translator;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
 {
-    using System;
-    using System.Text;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Translator;
-
     /// <summary>
     /// The SDMX json data format.
     /// </summary>
@@ -68,10 +67,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
                 throw new ArgumentNullException("translator");
             }
 
-            this.SdmxSuperObjectRetrievalManager = sdmxSuperObjectRetrievalManager;
-            this.Options = csvOptions;
-            this.Translator = translator;
-            this.SdmxObjectRetrievalManager = objectRetrievalManager;
+            SdmxSuperObjectRetrievalManager = sdmxSuperObjectRetrievalManager;
+            Options = csvOptions;
+            Translator = translator;
+            SdmxObjectRetrievalManager = objectRetrievalManager;
         }
 
         /// <summary>

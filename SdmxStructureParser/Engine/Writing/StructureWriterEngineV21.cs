@@ -22,18 +22,18 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.IO;
+using System.Xml;
+using System.Xml.Linq;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.RegistryRequest;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
-    using System;
-    using System.IO;
-    using System.Xml;
-    using System.Xml.Linq;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.RegistryRequest;
-
     /// <summary>
     ///     The structure writing engine for SDMX v21.
     /// </summary>
@@ -138,19 +138,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
             if (hasRegistrations)
             {
-                return this._registrationXmlBuilderBean.BuildRegistryInterfaceDocument(
+                return _registrationXmlBuilderBean.BuildRegistryInterfaceDocument(
                     beans.Registrations, 
                     DatasetActionEnumType.Append).Untyped;
             }
 
             if (hasSubscriptions)
             {
-                return this._submitSubscriptionBuilder.BuildRegistryInterfaceDocument(
+                return _submitSubscriptionBuilder.BuildRegistryInterfaceDocument(
                     beans.Subscriptions, 
                     DatasetActionEnumType.Append).Untyped;
             }
 
-            return this._structureXmlBuilderBean.Build(beans).Untyped;
+            return _structureXmlBuilderBean.Build(beans).Untyped;
         }
     }
 }

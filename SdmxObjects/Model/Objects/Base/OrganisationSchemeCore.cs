@@ -21,21 +21,21 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Xml.Serialization;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
+using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Xml.Serialization;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
-    using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType;
-
     /// <summary>
     ///     The organisation scheme object core.
     /// </summary>
@@ -78,7 +78,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ArgumentNullException("agencyScheme");
             }
 
-            this.ValidateOrganisationSchemeAttributes();
+            ValidateOrganisationSchemeAttributes();
         }
 
         /// <summary>
@@ -94,7 +94,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ArgumentNullException("itemMutableObject");
             }
 
-            this.ValidateOrganisationSchemeAttributes();
+            ValidateOrganisationSchemeAttributes();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -115,7 +115,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ArgumentNullException("createdFrom");
             }
 
-            this.ValidateOrganisationSchemeAttributes();
+            ValidateOrganisationSchemeAttributes();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -173,7 +173,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ArgumentNullException("createdFrom");
             }
 
-            this.ValidateOrganisationSchemeAttributes();
+            ValidateOrganisationSchemeAttributes();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -205,7 +205,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType annotationsType)
             : base(createdFrom, structureType, version, agencyId, id, uri, name, isExternalReference, annotationsType)
         {
-            this.ValidateOrganisationSchemeAttributes();
+            ValidateOrganisationSchemeAttributes();
         }
 
         /// <summary>
@@ -234,7 +234,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 // TODO: Redesign
                 return
                     (IOrganisationSchemeMutableObject<IOrganisationScheme<TItem>, IOrganisationMutableObject>)
-                    this.MutableInstance;
+                    MutableInstance;
             }
         }
 
@@ -244,7 +244,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         protected internal void ValidateOrganisationSchemeAttributes()
         {
-            if (this.IsFinal.IsTrue)
+            if (IsFinal.IsTrue)
             {
                 throw new SdmxSemmanticException("Organisation Schemes can not be set to final");
             }

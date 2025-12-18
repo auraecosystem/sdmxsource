@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="AnnotationWritingTests.cs" company="EUROSTAT">
 //   Date Created : 2018-01-05
 //   Copyright (c) 2012, 2018 by the European Union. 
@@ -28,45 +28,43 @@
 // </copyright>
 // -----------------------------------------------------------------------
 using NUnit.Framework;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Xml;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Factory;
+using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.DataParser.Engine;
+using Org.Sdmxsource.Sdmx.DataParser.Manager;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
+using Org.Sdmxsource.Sdmx.Util.Date;
+using Org.Sdmxsource.Sdmx.Util.Extension;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util.Io;
+using Org.Sdmxsource.XmlHelper;
 
 namespace SdmxDataParserTests
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Diagnostics;
-    using System.Globalization;
-    using System.IO;
-    using System.Linq;
-    using System.Xml;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Factory;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
-    using Org.Sdmxsource.Sdmx.Api.Model;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.DataParser.Engine;
-    using Org.Sdmxsource.Sdmx.DataParser.Manager;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
-    using Org.Sdmxsource.Sdmx.Util.Date;
-    using Org.Sdmxsource.Sdmx.Util.Extension;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util.Io;
-    using Org.Sdmxsource.XmlHelper;
-
     [TestFixture]
     public class AnnotationWritingTests
     {
-        private readonly IDataReaderManager _dataReaderManager = new DataReaderManager();
-        private readonly IDataWriterManager _dataWriterManager = new DataWriterManager();
+        private readonly DataReaderManager _dataReaderManager = new DataReaderManager();
+        private readonly DataWriterManager _dataWriterManager = new DataWriterManager();
         private readonly IReadableDataLocationFactory _dataLocationFactory = new ReadableDataLocationFactory();
 
         private readonly IStructureParsingManager _structureParsingManager = new StructureParsingManager(SdmxSchemaEnumType.Null);
@@ -95,7 +93,7 @@ namespace SdmxDataParserTests
             using (Stream writer = File.Create(outfile))
             {
                 Stopwatch sw;
-                using (IDataWriterEngine dataWriter = this._dataWriterManager.GetDataWriterEngine(new SdmxDataFormatCore(fromEnum), writer))
+                using (IDataWriterEngine dataWriter = _dataWriterManager.GetDataWriterEngine(new SdmxDataFormatCore(fromEnum), writer))
                 {
                     var header = GetHeader(dataStructureObject);
                     dataWriter.WriteHeader(header);
@@ -243,7 +241,7 @@ namespace SdmxDataParserTests
 
             int dataSetCount = 0;
             using (var location = new FileReadableDataLocation(outfile))
-            using (var reader = this._dataReaderManager.GetDataReaderEngine(location, dataStructureObject, null))
+            using (var reader = _dataReaderManager.GetDataReaderEngine(location, dataStructureObject, null))
             {
                 while (reader.MoveNextDataset())
                 {
@@ -296,7 +294,7 @@ namespace SdmxDataParserTests
         /// <returns>The <see cref="ISdmxObjects"/>.</returns>
         private ISdmxObjects GetSdmxObjects(string fileName)
         {
-            return new FileInfo(fileName).GetSdmxObjects(this._structureParsingManager);
+            return new FileInfo(fileName).GetSdmxObjects(_structureParsingManager);
         }
 
 

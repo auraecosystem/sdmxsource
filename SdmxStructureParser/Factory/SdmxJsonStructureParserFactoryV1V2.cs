@@ -27,29 +27,29 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.IO;
+using System.Security;
+using System.Xml;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Factory;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Util;
+
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects;
+
+using log4net;
+
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
+using SdmxCore.Io.Sdmx.Parsers;
+using Org.Sdmxsource.Sdmx.Util.Sdmx;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
 {
-    using System;
-    using System.IO;
-    using System.Security;
-    using System.Xml;
-
-    using Api.Constants;
-    using Api.Exception;
-    using Api.Factory;
-    using Api.Model.Objects;
-    using Api.Util;
-
-    using Builder.SdmxObjects;
-
-    using log4net;
-
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Linq;
-    using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
-    using SdmxCore.Io.Sdmx.Parsers;
-    using Util.Sdmx;
-
     /// <inheritdoc />
     /// <summary>
     /// </summary>
@@ -86,7 +86,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         /// </summary>
         public SdmxJsonStructureParserFactoryV1V2()
         {
-            this._sdmxBeansJsonBuilder = new SdmxObjectsJsonV1Builder();
+            _sdmxBeansJsonBuilder = new SdmxObjectsJsonV1Builder();
         }
 
         /// <summary>
@@ -129,7 +129,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                     using (var sr = new StreamReader(dataLocation.InputStream))
                     using (var reader = new JsonTextReader(sr))
                     {
-                        return this._sdmxBeansJsonBuilder.Build((JObject)JToken.ReadFrom(reader)).UpdateSdmxStandard(schemaVersion.SdmxStandard);
+                        return _sdmxBeansJsonBuilder.Build((JObject)JToken.ReadFrom(reader)).UpdateSdmxStandard(schemaVersion.SdmxStandard);
                     }
                 }
                 catch (JsonException e)
@@ -168,7 +168,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         /// <returns>The <see cref="ISdmxObjects"/></returns>
         private ISdmxObjects ParseSdmxJsonStructureMessage(JObject message)
         {
-            return this._sdmxBeansJsonBuilder.Build(message);
+            return _sdmxBeansJsonBuilder.Build(message);
         }
     }
 }

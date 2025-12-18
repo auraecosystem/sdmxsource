@@ -21,18 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Registry
 {
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
-    using Org.Sdmxsource.Util.Extensions;
-
     /// <summary>
     ///     RegistrationSuperObject class
     /// </summary>
@@ -46,8 +46,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Registry
         public RegistrationSuperObject(IRegistrationObject reigstrationbean, IProvisionAgreementSuperObject provBean)
             : base(reigstrationbean)
         {
-            this.ProvisionAgreement = provBean;
-            this.BuiltFrom = reigstrationbean;
+            ProvisionAgreement = provBean;
+            BuiltFrom = reigstrationbean;
         }
 
         /// <summary>
@@ -69,8 +69,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Registry
             get
             {
                 var returnSet = base.CompositeObjects;
-                returnSet.Add(this.BuiltFrom);
-                returnSet.AddAll(this.ProvisionAgreement.CompositeObjects);
+                returnSet.Add(BuiltFrom);
+                returnSet.AddAll(ProvisionAgreement.CompositeObjects);
                 return returnSet;
             }
         }
@@ -82,7 +82,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Registry
         {
             get
             {
-                return this.BuiltFrom.DataSource;
+                return BuiltFrom.DataSource;
             }
         }
 
@@ -93,7 +93,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Registry
         {
             get
             {
-                return this.BuiltFrom.IndexAttribtues;
+                return BuiltFrom.IndexAttribtues;
             }
         }
 
@@ -104,7 +104,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Registry
         {
             get
             {
-                return this.BuiltFrom.IndexDataset;
+                return BuiltFrom.IndexDataset;
             }
         }
 
@@ -115,7 +115,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Registry
         {
             get
             {
-                return this.BuiltFrom.IndexReportingPeriod;
+                return BuiltFrom.IndexReportingPeriod;
             }
         }
 
@@ -126,7 +126,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Registry
         {
             get
             {
-                return this.BuiltFrom.IndexTimeseries;
+                return BuiltFrom.IndexTimeseries;
             }
         }
 
@@ -137,7 +137,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Registry
         {
             get
             {
-                return this.BuiltFrom.LastUpdated;
+                return BuiltFrom.LastUpdated;
             }
         }
 
@@ -153,7 +153,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Registry
         {
             get
             {
-                return this.BuiltFrom.ValidFrom;
+                return BuiltFrom.ValidFrom;
             }
         }
 
@@ -164,7 +164,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Registry
         {
             get
             {
-                return this.BuiltFrom.ValidTo;
+                return BuiltFrom.ValidTo;
             }
         }
     }

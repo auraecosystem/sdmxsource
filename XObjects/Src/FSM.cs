@@ -3,15 +3,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Xml;
-using System.Xml.Schema;
 using System.Xml.Linq;
-using System.IO;
-using System.Linq;
-using System.Threading;
-using System.Diagnostics;
-using System.Reflection;
-using Xml.Schema.Linq.CodeGen;
 using System.Text;
 
 namespace Xml.Schema.Linq 
@@ -51,14 +43,14 @@ namespace Xml.Schema.Linq
 
         public bool isAccept(int state) 
         {
-            return this.acceptStates.Contains(state);
+            return acceptStates.Contains(state);
         }
 
         internal void AddTransitions(FSM otherFSM) 
         {
             foreach(KeyValuePair<int, Transitions> pair in otherFSM.Trans) 
             {
-                this.trans.Add(pair);
+                trans.Add(pair);
             }
         }
 
@@ -169,8 +161,8 @@ namespace Xml.Schema.Linq
             Dictionary<XName, int> nameTrans, 
             Dictionary<WildCard, int> wildCardTrans)
         {
-            this.nameTransitions = nameTrans;
-            this.wildCardTransitions = wildCardTrans;
+            nameTransitions = nameTrans;
+            wildCardTransitions = wildCardTrans;
         }
 
         internal static void Add<T>(
@@ -185,12 +177,12 @@ namespace Xml.Schema.Linq
         
         internal void Add(XName name, int nextState) 
         {
-            Add(ref this.nameTransitions, name, nextState);
+            Add(ref nameTransitions, name, nextState);
         }
 
         internal void Add(WildCard wildCard, int nextState) 
         {
-            Add(ref this.wildCardTransitions, wildCard, nextState);
+            Add(ref wildCardTransitions, wildCard, nextState);
         }
 
 
@@ -301,7 +293,7 @@ namespace Xml.Schema.Linq
         {
             if (targetNamespace == null) targetNamespace = "";
             if (namespaces == null) namespaces = "##any";
-            this.nsList = new XObjectsNamespaceList(namespaces, targetNamespace);
+            nsList = new XObjectsNamespaceList(namespaces, targetNamespace);
         }
 
         public override bool Equals(object obj) 
@@ -310,7 +302,7 @@ namespace Xml.Schema.Linq
 
             if (symbol != null)
             {
-                return symbol.NsList.Equals(this.NsList);
+                return symbol.NsList.Equals(NsList);
             }
             return false;
         }
@@ -322,12 +314,12 @@ namespace Xml.Schema.Linq
         
         internal bool Allows(XName symbol) 
         {
-            return this.NsList.Allows(symbol.Namespace.ToString());
+            return NsList.Allows(symbol.Namespace.ToString());
         }
 
         public override string ToString() 
         {
-            return "<ANY> : " + this.NsList.ToString();
+            return "<ANY> : " + NsList.ToString();
         }
     }
 

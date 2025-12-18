@@ -22,47 +22,46 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Io.Sdmx.Api.Sdmx.Manager.Output;
+using Io.Sdmx.Api.Singleton;
+using Io.Sdmx.Core.Sdmx.Api.Engine.Structure;
+using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
+using Io.Sdmx.Core.Sdmx.Engine.Structure;
+using Io.Sdmx.Core.Sdmx.Util;
+using Io.Sdmx.Format.Ml.Api.Engine;
+using Io.Sdmx.Format.Ml.Constant;
+using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Categorisation;
+using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.CategoryScheme;
+using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Codelist;
+using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Mapping;
+using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Msd;
+using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.OrgScheme;
+using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Provision;
+using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
+using Io.Sdmx.Utils.Core.Application;
+using Io.Sdmx.Utils.Core.Xml;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+using Org.Sdmxsource.Util;
+using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Constraint;
+using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Hcl;
+using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Metadata;
+using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.OrgScheme;
+using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.StructureMap;
+
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
 {
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Linq;
-    using Io.Sdmx.Api.Sdmx.Manager.Output;
-    using Io.Sdmx.Api.Singleton;
-    using Io.Sdmx.Core.Sdmx.Api.Engine.Structure;
-    using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
-    using Io.Sdmx.Core.Sdmx.Engine.Structure;
-    using Io.Sdmx.Core.Sdmx.Util;
-    using Io.Sdmx.Format.Ml.Api.Engine;
-    using Io.Sdmx.Format.Ml.Constant;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Categorisation;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.CategoryScheme;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Codelist;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Mapping;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Msd;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.OrgScheme;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Provision;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
-    using Io.Sdmx.Utils.Core.Application;
-    using Io.Sdmx.Utils.Core.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
-    using Org.Sdmxsource.Util;
-    using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
-    using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Constraint;
-    using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Hcl;
-    using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Metadata;
-    using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.OrgScheme;
-    using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.StructureMap;
-
     public class StaxStructureWriterEngineV3 : AbstractStructureWriterEngine, IStructureWriterEngine, IFusionSingleton
     {
         private static StaxStructureWriterEngineV3 _instance;
@@ -298,7 +297,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
         /// </param> 
         private void WriteStructures(StaxWriter writer, ISdmxObjects objects, IDictionary<string, IExternalMaintainableLinks> additionalLinks)
         {
-            ISet<ICodelistObject> standardCodelists = new HashSet<ICodelistObject>();           
+            var standardCodelists = new HashSet<ICodelistObject>();           
             if (ObjectUtil.ValidCollection(objects.Codelists))
             {
                 foreach (ICodelistObject cl in objects.Codelists)
@@ -324,7 +323,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
             
             }
 
-            ISet<IGeographicCodelistObject> geographicalCodelists = new HashSet<IGeographicCodelistObject>();
+            var geographicalCodelists = new HashSet<IGeographicCodelistObject>();
             if (ObjectUtil.ValidCollection(objects.GeographicCodelists))
             {
                 foreach (IGeographicCodelistObject item in objects.GeographicCodelists)
@@ -333,7 +332,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
                 }
             }
 
-            ISet<IGeoGridCodelistObject> geoGridlCodelists = new HashSet<IGeoGridCodelistObject>();
+            var geoGridlCodelists = new HashSet<IGeoGridCodelistObject>();
             if (ObjectUtil.ValidCollection(objects.GeoGridCodelists))
             {
                 foreach (IGeoGridCodelistObject item in objects.GeoGridCodelists)
@@ -433,7 +432,8 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
                         maint = ItemValidityPeriodHelper.PotentiallyMutateIt((IValidatableObject<T>) maint);
                     }
                     */
-                    var additionalLinksForMaint = additionalLinks.ContainsKey(maint.Urn.AbsoluteUri) ? additionalLinks[maint.Urn.AbsoluteUri] : null;
+                    additionalLinks.TryGetValue(maint.Urn.AbsoluteUri, out var additionalLinksForMaint);
+                    additionalLinks ??= null;
                     writerEngine.WriteMaintainable(maint, additionalLinksForMaint, writer);
                 }
                 writer.WriteEndElement();

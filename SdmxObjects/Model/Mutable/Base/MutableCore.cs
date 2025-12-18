@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Util.Objects;
+using Org.Sdmxsource.Util.Attributes;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Util.Objects;
-    using Org.Sdmxsource.Util.Attributes;
-
     /// <summary>
     ///     The mutable core.
     /// </summary>
@@ -50,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// </param>
         protected internal MutableCore(SdmxStructureType structureType0)
         {
-            this._structureType = structureType0;
+            _structureType = structureType0;
         }
 
         /// <summary>
@@ -66,7 +66,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                 throw new ArgumentNullException("createdFrom");
             }
 
-            this._structureType = createdFrom.StructureType;
+            _structureType = createdFrom.StructureType;
         }
 
         /// <summary>
@@ -76,8 +76,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <param name="parent"></param>
         protected MutableCore(ISdmxObject createdFrom, IMutableObject parent)
         {
-            this._structureType = createdFrom.StructureType;
-            this._parent = parent;
+            _structureType = createdFrom.StructureType;
+            _parent = parent;
         }
 
         /// <summary>
@@ -87,12 +87,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._structureType;
+                return _structureType;
             }
 
             set
             {
-                this._structureType = value;
+                _structureType = value;
             }
         }
 

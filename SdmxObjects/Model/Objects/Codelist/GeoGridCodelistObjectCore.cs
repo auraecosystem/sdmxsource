@@ -22,24 +22,23 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Diff;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Io.Sdmx.Im.Objects.Codelist
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Collections.ObjectModel;
-    using System.Linq;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Extensions;
-
     public class GeoGridCodelistObjectCore : 
         ItemSchemeObjectCore<IGeoGridCode, IGeoGridCodelistObject, IGeoGridCodelistMutableObject, IGeoGridCodeMutableObject>
         ,IGeoGridCodelistObject
@@ -50,7 +49,7 @@ namespace Io.Sdmx.Im.Objects.Codelist
         /// <summary>
         /// The _code set. Note this does not exist in Java but included in .NET for performance reasons.
         /// </summary>
-        private IDictionary<string, IGeoGridCode> _codeSet;
+        private Dictionary<string, IGeoGridCode> _codeSet;
 
         /// <summary>
         /// The codelist extensions field.
@@ -75,7 +74,7 @@ namespace Io.Sdmx.Im.Objects.Codelist
                 {
                     foreach (var code in codelist.Items)
                     {
-                        this.AddInternalItem(new GeoCodeCore(this, code));
+                        AddInternalItem(new GeoCodeCore(this, code));
                     }
                 }
                 if (codelist.CodelistExtensions != null)
@@ -87,11 +86,11 @@ namespace Io.Sdmx.Im.Objects.Codelist
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
 
             try
@@ -100,11 +99,11 @@ namespace Io.Sdmx.Im.Objects.Codelist
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
         }
 
@@ -147,11 +146,11 @@ namespace Io.Sdmx.Im.Objects.Codelist
         }
 
         /// <inheritdoc/>
-        public IList<ICodelistInheritanceRule> CodelistExtensions => new ReadOnlyCollection<ICodelistInheritanceRule>(this._codelistExtensions);
+        public IList<ICodelistInheritanceRule> CodelistExtensions => new ReadOnlyCollection<ICodelistInheritanceRule>(_codelistExtensions);
 
         public IGeoGridCodelistObject RemovePrefix(string prefix)
         {
-            IGeoGridCodelistMutableObject mutable = this.MutableInstance;
+            IGeoGridCodelistMutableObject mutable = MutableInstance;
             foreach (ICodeMutableObject codeMutable in mutable.Items)
             {
                 if (codeMutable.Id.StartsWith(prefix))
@@ -176,15 +175,14 @@ namespace Io.Sdmx.Im.Objects.Codelist
             {
                 return false;
             }
-            if (sdmxObject is IGeoGridCodelistObject)
+            if (sdmxObject is IGeoGridCodelistObject that)
             {
-                IGeoGridCodelistObject that = (IGeoGridCodelistObject)sdmxObject;
                 bool returnVal = true;
                 if (!base.Equivalent(_gridDefinition, that.GridDefinition, "Grid Definition", diff))
                 {
                     returnVal = false;
                 }
-                return this.DeepEqualsNameable(that, includeFinalProperties) && returnVal;
+                return DeepEqualsNameable(that, includeFinalProperties) && returnVal;
             }
             return false;
         }
@@ -197,26 +195,26 @@ namespace Io.Sdmx.Im.Objects.Codelist
             // CHECK FOR DUPLICATION OF URN & ILLEGAL PARENTING
             var parentChildMap = new Dictionary<IGeoGridCode, HashSet<IGeoGridCode>>();
 
-            var duplicates = this.Items.Select(code => code.Id).GetDuplicates(StringComparer.Ordinal).FirstOrDefault();
+            var duplicates = Items.Select(code => code.Id).GetDuplicates(StringComparer.Ordinal).FirstOrDefault();
             if (duplicates != null)
             {
-                throw new SdmxSemmanticException(ExceptionCode.DuplicateUrn, this.Items.First(code => duplicates.Equals(code.Id)).Urn);
+                throw new SdmxSemmanticException(ExceptionCode.DuplicateUrn, Items.First(code => duplicates.Equals(code.Id)).Urn);
             }
 
             // NOT in Java. Added for performance reasons in .NET do not replace blindly in the next sync
-            this._codeSet = this.Items.ToDictionary(code => code.Id, StringComparer.Ordinal);
+            _codeSet = Items.ToDictionary(code => code.Id, StringComparer.Ordinal);
 
             // partial codelist might not have parent
-            if (this.Partial)
+            if (Partial)
             {
                 return;
             }
 
-            foreach (IGeoGridCode code in this.Items)
+            foreach (IGeoGridCode code in Items)
             {
                 if (!string.IsNullOrWhiteSpace(code.ParentCode))
                 {
-                    IGeoGridCode parentCode = GetCode(this._codeSet, code.ParentCode);
+                    IGeoGridCode parentCode = GetCode(_codeSet, code.ParentCode);
                     HashSet<IGeoGridCode> children;
 
                     if (!parentChildMap.TryGetValue(parentCode, out children))
@@ -251,16 +249,16 @@ namespace Io.Sdmx.Im.Objects.Codelist
         ///     The parent Child Map.
         /// </param>
         private static void IterateParentMap(
-            ISet<IGeoGridCode> children,
+            HashSet<IGeoGridCode> children,
             IGeoGridCode parentCode,
-            IDictionary<IGeoGridCode, HashSet<IGeoGridCode>> parentChildMap)
+            Dictionary<IGeoGridCode, HashSet<IGeoGridCode>> parentChildMap)
         {
             if (children == null)
             {
                 return;
             }
 
-            var stack = new Stack<ISet<IGeoGridCode>>();
+            var stack = new Stack<HashSet<IGeoGridCode>>();
             stack.Push(children);
             while (stack.Count > 0)
             {
@@ -298,7 +296,7 @@ namespace Io.Sdmx.Im.Objects.Codelist
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
-        private static IGeoGridCode GetCode(IDictionary<string, IGeoGridCode> codes, string id)
+        private static IGeoGridCode GetCode(Dictionary<string, IGeoGridCode> codes, string id)
         {
             // NOT in Java. Added for performance reasons in .NET do not replace blindly in the next sync
             IGeoGridCode code;
@@ -322,7 +320,7 @@ namespace Io.Sdmx.Im.Objects.Codelist
         public virtual IGeoGridCode GetCodeById(string id)
         {
             IGeoGridCode currentCode;
-            if (id != null && this._codeSet.TryGetValue(id, out currentCode))
+            if (id != null && _codeSet.TryGetValue(id, out currentCode))
             {
                 return currentCode;
             }
@@ -348,7 +346,7 @@ namespace Io.Sdmx.Im.Objects.Codelist
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            base.AddToCompositeSet(this._codelistExtensions, composites);
+            base.AddToCompositeSet(_codelistExtensions, composites);
             return composites;
         }
 

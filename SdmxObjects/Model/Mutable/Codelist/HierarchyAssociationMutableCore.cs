@@ -22,9 +22,6 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
@@ -58,11 +55,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         /// <param name="bean"></param>
         public HierarchyAssociationMutableCore(IHierarchyAssociation bean) : base(bean)
         {
-            this.hierarchyRef = new StructureReferenceImpl(bean.HierarchyRef.TargetUrn);
-            this.maintainableRef = new StructureReferenceImpl(bean.LinkedStructureRef.TargetUrn);
+            hierarchyRef = new StructureReferenceImpl(bean.HierarchyRef.TargetUrn);
+            maintainableRef = new StructureReferenceImpl(bean.LinkedStructureRef.TargetUrn);
             if (bean.ContextStructureRef != null)
             {
-                this.contextRef = new StructureReferenceImpl(bean.ContextStructureRef.TargetUrn);
+                contextRef = new StructureReferenceImpl(bean.ContextStructureRef.TargetUrn);
             }
         }
 
@@ -95,7 +92,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         /// <returns></returns>
         public IHierarchyAssociationMutableObject SetHierarchyRef(IStructureReference refBean)
         {
-            this.hierarchyRef = refBean;
+            hierarchyRef = refBean;
             return this;
         }
 
@@ -117,7 +114,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         /// <returns></returns>
         public IHierarchyAssociationMutableObject SetLinkedStructure(IStructureReference refBean)
         {
-            this.maintainableRef = refBean;
+            maintainableRef = refBean;
             return this;
         }
 
@@ -139,7 +136,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         /// <returns></returns>
         public IHierarchyAssociationMutableObject SetContextStructure(IStructureReference refBean)
         {
-            this.contextRef = refBean;
+            contextRef = refBean;
             return this;
         }
     }

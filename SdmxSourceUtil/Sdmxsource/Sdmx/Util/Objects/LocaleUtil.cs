@@ -21,15 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.Util.Objects
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Globalization;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Util;
-
     /// <summary>
     ///     The locale util.
     /// </summary>
@@ -67,7 +67,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
                 return null;
             }
 
-            IDictionary<CultureInfo, string> buildLocalMap = new Dictionary<CultureInfo, string>();
+            var buildLocalMap = new Dictionary<CultureInfo, string>();
 
             /* foreach */
             foreach (ITextTypeWrapper currentTextType in textTypes)

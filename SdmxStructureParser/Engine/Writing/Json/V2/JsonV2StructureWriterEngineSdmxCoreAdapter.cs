@@ -22,24 +22,24 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
+using System.IO;
+using System.Collections.Generic;
+using System;
+using Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2;
+using Org.Sdmxsource.Sdmx.Api.Engine;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.Json.V2
 {
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
-    using System.IO;
-    using System.Collections.Generic;
-    using System;
-    using Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2;
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-
     /// <summary> 
     /// Implementation of Org.Sdmxsource.Sdmx.Api.Engine for json v2. 
     /// This class internally uses SdmxJsonStructureWriterEngineV2 that is the json v2 implementation of the io.sdmx.core.sdmx.api.engine.structure.StructureWriterEngine 
     /// </summary> 
     public class JsonV2StructureWriterEngineSdmxCoreAdapter : IStructureWriterEngine
     {
-        private readonly Io.Sdmx.Core.Sdmx.Api.Engine.Structure.IStructureWriterEngine _sdmxCoreStructureWriterEngine;
+        private readonly SdmxJsonStructureWriterEngineV2 _sdmxCoreStructureWriterEngine;
         private readonly Stream _outputStream;
 
         private readonly string selectedLanguage;
@@ -51,13 +51,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.Json.V2
                 throw new ArgumentNullException(nameof(outputStream));
             }
             _outputStream = outputStream;
-            this._sdmxCoreStructureWriterEngine = SdmxJsonStructureWriterEngineV2.Instance;
-            this.selectedLanguage = sdmxStructureJsonFormat.Translator.SelectedLanguage.TwoLetterISOLanguageName;
+            _sdmxCoreStructureWriterEngine = SdmxJsonStructureWriterEngineV2.Instance;
+            selectedLanguage = sdmxStructureJsonFormat.Translator.SelectedLanguage.TwoLetterISOLanguageName;
         }
 
         public void WriteStructures(ISdmxObjects objects)
         {
-            ISet<string> selectedLocaleSet = new HashSet<string>();
+            var selectedLocaleSet = new HashSet<string>();
             selectedLocaleSet.Add(selectedLanguage);
             objects.SetSelectedLocales(selectedLocaleSet);
             _sdmxCoreStructureWriterEngine.WriteStructures(objects, null, _outputStream);

@@ -21,44 +21,40 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Text;
+
+using log4net;
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
+using Org.Sdmxsource.Json;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+using Org.Sdmxsource.Sdmx.Util.Date;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Linq;
-    using System.Reflection;
-    using System.Text;
-
-    using log4net;
-
-    using Api.Model.Base;
-    using Api.Model.Data;
-    using Api.Model.Objects.Codelist;
-    using Api.Model.Objects.ConceptScheme;
-    using Api.Model.Objects.MetadataStructure;
-    using Api.Model.Objects.Reference;
-    using Api.Model.Objects.Registry;
-    using Builder.XmlSerialization.V21;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
-    using Org.Sdmxsource.Json;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
-    using Org.Sdmxsource.Sdmx.Util.Date;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-
     /// <summary>
     ///     The Json V1.0 structure writing engine for SDMX.
     /// </summary>
@@ -539,7 +535,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         }
 
 
-        private IStructureReference NormalizedStructureReference(IStructureReference structureReference)
+        private static IStructureReference NormalizedStructureReference(IStructureReference structureReference)
         {
             if (structureReference != null)
             {
@@ -1311,20 +1307,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             {
                 WriteIdentifiableObject(component);
 
-                if (component is IDimension)
+                if (component is IDimension dimension)
                 {
-                    var dimension = component as IDimension;
-
                     // Note that a Dimensions' position is 1 indexed, but we need it 0-indexed, so subtract 1
                     _jsonGenerator.WriteNumberField("position", dimension.Position - 1);
                     _jsonGenerator.WriteStringField("type", component.StructureType.UrnClass);
 
                     WriteConceptRoles(dimension.ConceptRole);
                 }
-                else if (component is IAttributeObject)
+                else if (component is IAttributeObject attribute)
                 {
-                    var attribute = component as IAttributeObject;
-
                     WriteConceptRoles(attribute.ConceptRoles);
                 }
 
@@ -1557,7 +1549,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         private void WriteValues(string propertyName, IEnumerable<string> values)
         {
             var valuesArray = values == null ? null : values as string[] ?? values.ToArray();
-            if (valuesArray == null || !valuesArray.Any())
+            if (valuesArray == null || valuesArray.Length == 0)
             {
                 return;
             }
@@ -1902,7 +1894,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// <param name="beans">
         /// The Header to write.
         /// </param>
-        private StructureHeaderType WriteDocumentHeader(ISdmxObjects beans)
+        private static StructureHeaderType WriteDocumentHeader(ISdmxObjects beans)
         {
             //IHeader header = beans.Header;
 
@@ -2030,7 +2022,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             var maintainableObject = identifiableObject as IMaintainableObject;
 
             var shouldWriteSelfReference = HeaderScope.WriteUrn;
-            var shouldWriteCrossReferences = HeaderScope.WriteUrn && crossReferences.Any();
+            var shouldWriteCrossReferences = HeaderScope.WriteUrn && crossReferences.Count > 0;
             var shouldWriteExternalReference = maintainableObject?.IsExternalReference != null && maintainableObject.IsExternalReference.IsTrue;
 
             if (!shouldWriteSelfReference && !shouldWriteExternalReference && !shouldWriteCrossReferences)
@@ -2114,7 +2106,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                     return;
                 }
 
-                _jsonGenerator.WriteStringField(propertyName, preferredTranslations.First().Value);
+                _jsonGenerator.WriteStringField(propertyName, preferredTranslations[0].Value);
 
                 _jsonGenerator.WriteObjectFieldStart(arrayPropertyName);
 

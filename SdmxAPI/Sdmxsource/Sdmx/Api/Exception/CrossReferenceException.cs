@@ -21,19 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Runtime.Serialization;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using SysException = System.Exception;
+
 namespace Org.Sdmxsource.Sdmx.Api.Exception
 {
-    #region Using Directives
-
-    using System;
-    using System.Runtime.Serialization;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-
-    #endregion
-
     /// <summary>
     ///     Creates a reference exception from a cross reference that could not be resolved in the system
     /// </summary>
@@ -68,7 +67,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
                 throw new ArgumentNullException("crossReference");
             }
 
-            this._crossReference = crossReference;
+            _crossReference = crossReference;
         }
 
         /// <summary>
@@ -81,7 +80,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <param name="exception">
         ///     The exception
         /// </param>
-        public CrossReferenceException(string errorMessage, Exception exception)
+        public CrossReferenceException(string errorMessage, SysException exception)
             : base(exception, ExceptionCode.ReferenceErrorUnresolvable, errorMessage)
         {
         }
@@ -118,7 +117,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         protected CrossReferenceException(SerializationInfo info, StreamingContext context)
             : base(info, context)
         {
-            this._crossReference = (ICrossReference)info.GetValue("_crossReference", typeof(ICrossReference));
+            _crossReference = (ICrossReference)info.GetValue("_crossReference", typeof(ICrossReference));
         }
 
         /// <summary>
@@ -131,7 +130,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         {
             get
             {
-                return this._crossReference;
+                return _crossReference;
             }
         }
 
@@ -173,7 +172,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         public override void GetObjectData(SerializationInfo info, StreamingContext context)
         {
             base.GetObjectData(info, context);
-            info.AddValue("_crossReference", this._crossReference);
+            info.AddValue("_crossReference", _crossReference);
         }
 
         /// <summary>

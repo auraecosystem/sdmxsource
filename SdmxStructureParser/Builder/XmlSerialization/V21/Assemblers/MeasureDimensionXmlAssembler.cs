@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers
 {
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-
     /// <summary>
     ///     The measure dimension xml assembler.
     /// </summary>
@@ -50,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         /// </param>
         public virtual void Assemble(MeasureDimensionType assembleInto, IDimension assembleFrom)
         {
-            this._componentAssembler.AssembleComponent(assembleInto, assembleFrom);
+            _componentAssembler.AssembleComponent(assembleInto, assembleFrom);
 
             if (assembleFrom.ConceptRole != null)
             {
@@ -60,7 +60,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                     assembleInto.ConceptRole.Add(conceptRef);
                     var conceptRefType = new ConceptRefType();
                     conceptRef.SetTypedRef(conceptRefType);
-                    this._componentAssembler.SetReference(conceptRefType, currentConceptRole);
+                    _componentAssembler.SetReference(conceptRefType, currentConceptRole);
                 }
             }
 

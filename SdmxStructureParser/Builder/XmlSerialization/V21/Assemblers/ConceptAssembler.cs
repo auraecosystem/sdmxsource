@@ -21,12 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers
 {
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
-
     /// <summary>
     ///     The concept bean assembler.
     /// </summary>
@@ -50,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         public virtual void Assemble(ConceptType assembleInto, IConceptObject assembleFrom)
         {
             // Populate it from inherited super
-            this.AssembleNameable(assembleInto, assembleFrom);
+            AssembleNameable(assembleInto, assembleFrom);
 
             string parentConcept = assembleFrom.ParentConcept;
             if (!string.IsNullOrWhiteSpace(parentConcept))

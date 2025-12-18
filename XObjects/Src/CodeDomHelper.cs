@@ -1,17 +1,8 @@
 //Copyright (c) Microsoft Corporation.  All rights reserved.
 
 using System;
-using System.Xml;
-using System.Xml.Schema;
-using System.Xml.Linq;
-using System.Collections.Generic;
-using System.Collections;
 using System.CodeDom;
-using System.CodeDom.Compiler;
 using System.Reflection;
-using System.Text.RegularExpressions;
-using System.Diagnostics;
-using System.Text;
 
 namespace Xml.Schema.Linq.CodeGen
 {

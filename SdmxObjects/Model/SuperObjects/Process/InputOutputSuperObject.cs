@@ -21,17 +21,17 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Process;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Process
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Process;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
-
     /// <summary>
     ///     InputOutputSuperObject class
     /// </summary>
@@ -52,9 +52,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Process
                 throw new ArgumentNullException("inputOutputBean");
             }
 
-            this.BuiltFrom = inputOutputBean;
-            this.LocalId = inputOutputBean.LocalId;
-            this.Structure = structure;
+            BuiltFrom = inputOutputBean;
+            LocalId = inputOutputBean.LocalId;
+            Structure = structure;
         }
 
         /// <summary>
@@ -76,9 +76,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Process
             get
             {
                 var returnSet = base.CompositeObjects;
-                if (this.Structure != null)
+                if (Structure != null)
                 {
-                    returnSet.Add(this.Structure.MaintainableParent);
+                    returnSet.Add(Structure.MaintainableParent);
                 }
 
                 return returnSet;

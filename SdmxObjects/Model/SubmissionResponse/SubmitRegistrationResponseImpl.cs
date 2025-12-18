@@ -21,12 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Model;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.SubmissionResponse;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SubmissionResponse
 {
-    using Org.Sdmxsource.Sdmx.Api.Model;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.SubmissionResponse;
-
     /// <summary>
     ///     The submit registration response impl.
     /// </summary>
@@ -53,8 +53,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SubmissionResponse
         /// </param>
         public SubmitRegistrationResponseImpl(IRegistrationObject registration, IErrorList errors)
         {
-            this._registration = registration;
-            this._errors = errors;
+            _registration = registration;
+            _errors = errors;
         }
 
         /// <summary>
@@ -64,7 +64,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SubmissionResponse
         {
             get
             {
-                return this._errors;
+                return _errors;
             }
         }
 
@@ -75,7 +75,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SubmissionResponse
         {
             get
             {
-                return this._errors != null;
+                return _errors != null;
             }
         }
 
@@ -86,7 +86,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SubmissionResponse
         {
             get
             {
-                return this._registration;
+                return _registration;
             }
         }
     }

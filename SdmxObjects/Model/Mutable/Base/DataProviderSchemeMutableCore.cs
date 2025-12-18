@@ -21,15 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-
     /// <summary>
     ///     The data provider scheme mutable core.
     /// </summary>
@@ -49,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             foreach (IDataProvider dataProvider in dataProviderScheme.Items)
             {
-                this.AddItem(new DataProviderMutableCore(dataProvider));
+                AddItem(new DataProviderMutableCore(dataProvider));
             }
         }
 
@@ -80,10 +80,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <returns>The data provider object</returns>
         public override IDataProviderMutableObject CreateItem(string id, string name)
         {
-            IDataProviderMutableObject dataProviderMutableCore = new DataProviderMutableCore();
+            var dataProviderMutableCore = new DataProviderMutableCore();
             dataProviderMutableCore.Id = id;
             dataProviderMutableCore.AddName("en", name);
-            this.AddItem(dataProviderMutableCore);
+            AddItem(dataProviderMutableCore);
             return dataProviderMutableCore;
         }
     }

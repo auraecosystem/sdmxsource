@@ -22,10 +22,10 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
 {
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
-
     public class DataflowParsingEngine : MaintainableParsingEngine<IDataflowMutableObject>
     {       
         protected override IMaintainableParserConfig<IDataflowMutableObject> GetMaintainableParserConfig() 

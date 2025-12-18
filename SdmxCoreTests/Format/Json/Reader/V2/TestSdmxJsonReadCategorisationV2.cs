@@ -1,5 +1,3 @@
-using System;
-using NUnit.Framework;
 using SdmxCoreTests.Format.Json.Reader.Generic;
 using SdmxJsonStructureReaderManagerV2 = SdmxCore.Io.Sdmx.Parsers.SdmxJsonStructureReaderManagerV2;
 

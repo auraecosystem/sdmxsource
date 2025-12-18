@@ -22,13 +22,13 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Io.Sdmx.Api.Xml;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using System.Collections.Generic;
+
 namespace Io.Sdmx.Format.Ml.Api.Engine
 {
-    using Io.Sdmx.Api.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using System.Collections.Generic;
-
     public interface IStaxMaintainableReaderEngine<T>
         where T : IMaintainableObject
     {

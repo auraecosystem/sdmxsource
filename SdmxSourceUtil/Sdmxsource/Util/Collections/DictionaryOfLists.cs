@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="DictionaryOfLists.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,14 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Runtime.Serialization;
+
+using Org.Sdmxsource.Sdmx.Api.Util;
+
 namespace Org.Sdmxsource.Util.Collections
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Runtime.Serialization;
-
-    using Org.Sdmxsource.Sdmx.Api.Util;
-
     /// <summary>
     ///     The mapped lists.
     /// </summary>

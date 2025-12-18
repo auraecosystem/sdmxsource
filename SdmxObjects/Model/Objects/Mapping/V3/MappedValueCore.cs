@@ -21,19 +21,19 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.RegularExpressions;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Diff;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping.V3;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Text.RegularExpressions;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping.V3;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-
     /// <summary>
     ///   Defines the rule for a mapping from a single source value for example
     ///   to map a value GBP, the value should simply be GBP.  However complex rules such as value must
@@ -52,15 +52,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
 
         public MappedValueCore(IMappedValueMutableObject createdFrom, IMappedRelationshipObject parent) : base(createdFrom, parent)
         {
-            this._value = createdFrom.Value;
-            this._isRegEx = createdFrom.RegEx;
+            _value = createdFrom.Value;
+            _isRegEx = createdFrom.RegEx;
             if (createdFrom.StartIndex > 0)
             {
-                this._startIndex = createdFrom.StartIndex;
+                _startIndex = createdFrom.StartIndex;
             }
             if (createdFrom.EndIndex > 0)
             {
-                this._endIndex = createdFrom.EndIndex;
+                _endIndex = createdFrom.EndIndex;
             }
 
         }
@@ -99,11 +99,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
             {
                 if (diffReport != null)
                 {
-                    diffReport.AddDiff(this, "MappedValue", this.ToString(), null);
+                    diffReport.AddDiff(this, "MappedValue", ToString(), null);
                 }
                 return false;
             }
-            return this.Equals(sdmxObject, diffReport);
+            return Equals(sdmxObject, diffReport);
         }
        
         protected override ISet<ISdmxObject> GetCompositesInternal()
@@ -122,9 +122,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
         private bool Equals(object obj, IDiffReport diffReport)
         {
             bool returnVal = true;
-            if (obj is IMappedValueObject)
+            if (obj is IMappedValueObject mappedValue)
             {
-                IMappedValueObject mappedValue = (IMappedValueObject)obj;
                 if (!base.Equivalent(IsRegEx, mappedValue.IsRegEx, MappedValueProperties.IsRegEx.ToString(), diffReport))
                 {
                     returnVal = false;
@@ -153,7 +152,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
   
         public string ToString()
         {
-            return this.Value + "+" + this.StartIndex + "+" + this.EndIndex + "+" + this._isRegEx;
+            return Value + "+" + StartIndex + "+" + EndIndex + "+" + _isRegEx;
         }
     }
 

@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="DimensionSuperObject.cs" company="EUROSTAT">
 //   Date Created : 2016-02-15
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,18 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
 {
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
-
     /// <summary>
     ///     DimensionSuperObject class
     /// </summary>
@@ -72,7 +72,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         public DimensionSuperObject(IDimension dimension, ICodelistSuperObject codelist, IConceptSuperObject concept)
             : this(dimension, codelist, concept, null)
         {
-            this._dimensionBean = dimension;
+            _dimensionBean = dimension;
         }
 
         /// <summary>
@@ -90,15 +90,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
             ISet<IHierarchicalCodelistSuperObject> hcls)
             : base(dimension, codelist, concept)
         {
-            this._dimensionBean = dimension;
-            this._isFrequenyDimension = dimension.FrequencyDimension;
-            this._isMeasureDimension = dimension.MeasureDimension;
-            this._isTimeDimension = dimension.TimeDimension;
+            _dimensionBean = dimension;
+            _isFrequenyDimension = dimension.FrequencyDimension;
+            _isMeasureDimension = dimension.MeasureDimension;
+            _isTimeDimension = dimension.TimeDimension;
 
-            this._hcls = hcls;
+            _hcls = hcls;
             if (hcls == null)
             {
-                this._hcls = new HashSet<IHierarchicalCodelistSuperObject>();
+                _hcls = new HashSet<IHierarchicalCodelistSuperObject>();
             }
 
             if (concept == null)
@@ -120,7 +120,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             get
             {
-                return this._dimensionBean;
+                return _dimensionBean;
             }
         }
 
@@ -134,7 +134,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             get
             {
-                return this._isFrequenyDimension;
+                return _isFrequenyDimension;
             }
         }
 
@@ -145,7 +145,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             get
             {
-                return this._isFrequenyDimension;
+                return _isFrequenyDimension;
             }
         }
 
@@ -159,7 +159,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             get
             {
-                return new HashSet<IHierarchicalCodelistSuperObject>(this._hcls);
+                return new HashSet<IHierarchicalCodelistSuperObject>(_hcls);
             }
         }
 
@@ -170,7 +170,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             get
             {
-                return this._isMeasureDimension;
+                return _isMeasureDimension;
             }
         }
 
@@ -181,7 +181,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             get
             {
-                return this._isTimeDimension;
+                return _isTimeDimension;
             }
         }
     }

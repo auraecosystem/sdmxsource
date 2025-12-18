@@ -22,32 +22,30 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using Io.Sdmx.Api.Xml;
+using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
+using Io.Sdmx.Format.Ml.Util;
+using Io.Sdmx.Utils.Core.Object;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
+using Org.Sdmxsource.Util;
+
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using Io.Sdmx.Api.Xml;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
-    using Io.Sdmx.Format.Ml.Util;
-    using Io.Sdmx.Utils.Core.Object;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
-    using Org.Sdmxsource.Util;
-
     public abstract class StaxAbstractConstraintReaderEngineV3
     {
         protected void ProcessDataKeySet(IStaxReader reader, IConstraintMutableObject constraint)
         {
-            IConstraintDataKeySetMutableObject includedKeys = new ConstraintDataKeySetMutableCore();
-            IConstraintDataKeySetMutableObject excludedKeys = new ConstraintDataKeySetMutableCore();
+            ConstraintDataKeySetMutableCore includedKeys = new ConstraintDataKeySetMutableCore();
+            ConstraintDataKeySetMutableCore excludedKeys = new ConstraintDataKeySetMutableCore();
             ProcessConstraintKey(reader, includedKeys, excludedKeys);
             if (ObjectUtil.ValidCollection(includedKeys.ConstrainedDataKeys))
             {
@@ -61,8 +59,8 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
 
         protected void ProcessMetadataKeySet(IStaxReader reader, IConstraintMutableObject constraint)
         {
-            IConstraintDataKeySetMutableObject includedKeys = new ConstraintDataKeySetMutableCore();
-            IConstraintDataKeySetMutableObject excludedKeys = new ConstraintDataKeySetMutableCore();
+            ConstraintDataKeySetMutableCore includedKeys = new ConstraintDataKeySetMutableCore();
+            ConstraintDataKeySetMutableCore excludedKeys = new ConstraintDataKeySetMutableCore();
             ProcessConstraintKey(reader, includedKeys, excludedKeys);
             if (ObjectUtil.ValidCollection(includedKeys.ConstrainedDataKeys))
             {
@@ -74,9 +72,9 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
             }
         }
 
-        private void ProcessConstraintKey(IStaxReader reader,
-                                    IConstraintDataKeySetMutableObject includedKeys,
-                                    IConstraintDataKeySetMutableObject excludedKeys)
+        private static void ProcessConstraintKey(IStaxReader reader,
+                                    ConstraintDataKeySetMutableCore includedKeys,
+                                    ConstraintDataKeySetMutableCore excludedKeys)
         {
 
             bool isIncluded = StaxStructureUtil.GetAttributeAsBoolean(reader.GetAttributes(), "isIncluded", true, true);
@@ -102,7 +100,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
                         isStillIncluded = bool.TryParse(asString, out bool result);
                     }
 
-                    IConstrainedDataKeyMutableObject key = ProcessConstraintKeyValues(reader);
+                    ConstrainedDataKeyMutableCore key = ProcessConstraintKeyValues(reader);
                     key.ValidFrom = validFrom;
                     key.ValidTo = validTo; 
                     if (isIncluded)
@@ -135,9 +133,9 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
             }
         }
 
-        private IConstrainedDataKeyMutableObject ProcessConstraintKeyValues(IStaxReader reader)
+        private static ConstrainedDataKeyMutableCore ProcessConstraintKeyValues(IStaxReader reader)
         {
-            IConstrainedDataKeyMutableObject key = new ConstrainedDataKeyMutableCore();
+            var key = new ConstrainedDataKeyMutableCore();
 
             List<IConstrainedKeyValue> keyValues = new List<IConstrainedKeyValue>();
             List<IConstrainedKeyValue> componentValues = new List<IConstrainedKeyValue>();
@@ -190,9 +188,9 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
             return key;
         }
 
-        private IDataSourceMutableObject ProcessQueryableDataSourceType(IStaxReader reader)
+        private static DataSourceMutableCore ProcessQueryableDataSourceType(IStaxReader reader)
         {
-            IDataSourceMutableObject dataSourceMutableBean = new DataSourceMutableCore();
+            var dataSourceMutableBean = new DataSourceMutableCore();
 
             IDictionary<string, string> attributes = reader.GetAttributes(); ;
             dataSourceMutableBean.RESTDatasource = StaxStructureUtil.GetAttributeAsBoolean(attributes, "isRESTDatasource", false, false); 
@@ -227,7 +225,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Constraint
 
         protected IConstraintAttachmentMutableObject ProcessConstraintAttachment(IStaxReader reader)
         {
-            IConstraintAttachmentMutableObject constraintAttach = new ContentConstraintAttachmentMutableCore();
+            var constraintAttach = new ContentConstraintAttachmentMutableCore();
             while (reader.MoveNextNode())
             {
                 string elementName = reader.ElementName;

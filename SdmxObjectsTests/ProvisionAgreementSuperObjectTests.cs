@@ -26,20 +26,14 @@ using System.Collections.Generic;
 using System.Linq;
 
 using NUnit.Framework;
-
-using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Registry;
-using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
 namespace SdmxObjectsTests
 {

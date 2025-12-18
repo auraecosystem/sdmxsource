@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="RESTSchemaQueryCore.cs" company="EUROSTAT">
 //   Date Created : 2013-05-31
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,23 +21,21 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Query;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 {
-    #region Using directives
-
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util;
-
-    #endregion
-
     /// <summary>
     ///     The rest schema query core.
     /// </summary>
@@ -97,13 +95,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <param name="explicitMeasure">if set to <c>true</c> [explicit measure].</param>
         public RESTSchemaQueryCore(IStructureReference reference, string dimAtObs, bool explicitMeasure)
         {
-            this._reference = reference;
+            _reference = reference;
             if (ObjectUtil.ValidString(dimAtObs))
             {
-                this._dimAtObs = dimAtObs;
+                _dimAtObs = dimAtObs;
             }
 
-            this._explicitMeasure = explicitMeasure;
+            _explicitMeasure = explicitMeasure;
         }
 
         /// <summary>
@@ -157,7 +155,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 }
             }
 
-            this.Evaluate(queryStringArr, queryParameters);
+            Evaluate(queryStringArr, queryParameters);
         }
 
         /// <summary>
@@ -171,7 +169,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </param>
         public RESTSchemaQueryCore(string[] queryString, IDictionary<string, string> queryParameters)
         {
-            this.Evaluate(queryString, queryParameters);
+            Evaluate(queryString, queryParameters);
         }
 
         /// <summary>
@@ -181,7 +179,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._dimAtObs;
+                return _dimAtObs;
             }
         }
 
@@ -192,7 +190,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._reference;
+                return _reference;
             }
         }
 
@@ -211,7 +209,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </returns>
         public bool IsExplicitMeasure()
         {
-            return this._explicitMeasure;
+            return _explicitMeasure;
         }
 
         /// <summary>
@@ -225,10 +223,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </param>
         private void Evaluate(string[] queryString, IDictionary<string, string> queryParameters)
         {
-            this.ParseQueryString(queryString);
-            this.ParseQueryParameters(queryParameters);
+            ParseQueryString(queryString);
+            ParseQueryParameters(queryParameters);
 
-            SdmxStructureType referencedStructure = SdmxStructureType.ParseClass(this._context);
+            SdmxStructureType referencedStructure = SdmxStructureType.ParseClass(_context);
 
             if (referencedStructure != SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd)
                 && referencedStructure != SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow)
@@ -240,10 +238,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             }
 
             IMaintainableRefObject maintainableRef = new MaintainableRefObjectImpl(
-                this._agencyId, 
-                this._id, 
-                this._version);
-            this._reference = new StructureReferenceImpl(maintainableRef, referencedStructure);
+                _agencyId, 
+                _id, 
+                _version);
+            _reference = new StructureReferenceImpl(maintainableRef, referencedStructure);
         }
 
         /// <summary>
@@ -261,12 +259,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     var key = keyPair.Key;
                     if (key.Equals("dimensionAtObservation", StringComparison.OrdinalIgnoreCase))
                     {
-                        this._dimAtObs = keyPair.Value;
+                        _dimAtObs = keyPair.Value;
                     }
                     else if (key.Equals("explicitMeasure", StringComparison.OrdinalIgnoreCase))
                     {
                         string val = keyPair.Value;
-                        this._explicitMeasure = bool.Parse(val);
+                        _explicitMeasure = bool.Parse(val);
                     }
                     else
                     {
@@ -291,28 +289,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 throw new SdmxSemmanticException("Schema query expected to contain context as the second argument");
             }
 
-            this._context = queryString[1];
+            _context = queryString[1];
 
             if (queryString.Length < 3)
             {
                 throw new SdmxSemmanticException("Schema query expected to contain Agency ID as the third argument");
             }
 
-            this._agencyId = queryString[2];
+            _agencyId = queryString[2];
 
             if (queryString.Length < 4)
             {
                 throw new SdmxSemmanticException("Schema query expected to contain Resource ID as the fourth argument");
             }
 
-            this._id = queryString[3];
+            _id = queryString[3];
 
             if (queryString.Length > 4)
             {
-                this._version = queryString[4];
-                if (this._version.Equals("latest", StringComparison.OrdinalIgnoreCase))
+                _version = queryString[4];
+                if (_version.Equals("latest", StringComparison.OrdinalIgnoreCase))
                 {
-                    this._version = null;
+                    _version = null;
                 }
             }
 

@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="HierarchicalCodelistSuperObjectTests.cs" company="EUROSTAT">
 //   Date Created : 2016-02-22
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -23,7 +23,6 @@
 // -----------------------------------------------------------------------
 
 using System.Collections.Generic;
-using System.Linq;
 
 using FluentAssertions;
 

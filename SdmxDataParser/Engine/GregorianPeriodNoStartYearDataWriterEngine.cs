@@ -1,11 +1,8 @@
-﻿namespace Org.Sdmxsource.Sdmx.DataParser.Engine
+using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+using Org.Sdmxsource.Sdmx.Api.Engine;
+
+namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 {
-    using Api.Constants.InterfaceConstant;
-    using Api.Engine;
-    using Api.Model.Objects.Base;
-
-    using SdmxObjects.Model.Objects.Base;
-
     /// <inheritdoc />
     /// <summary>
     /// Data writer that calculates the TIME_PERIOD using the defaut value for StartYear
@@ -31,7 +28,7 @@
         {
             if (id != AttributeObject.Repyearstart)
             {
-                this.DecoratedEngine.WriteAttributeValue(id, valueRen);
+                DecoratedEngine.WriteAttributeValue(id, valueRen);
             }
         }
     }

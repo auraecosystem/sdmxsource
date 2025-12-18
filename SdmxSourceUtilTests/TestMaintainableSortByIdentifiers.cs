@@ -23,15 +23,14 @@
 // -----------------------------------------------------------------------
 
 using NSubstitute;
+using NUnit.Framework;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.Util.Sort;
 
 namespace SdmxSourceUtilTests
 {
-    using NUnit.Framework;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.Util.Sort;
-
     /// <summary>
     ///     Test unit class for <see cref="MaintainableSortByIdentifiers{T}" />
     /// </summary>

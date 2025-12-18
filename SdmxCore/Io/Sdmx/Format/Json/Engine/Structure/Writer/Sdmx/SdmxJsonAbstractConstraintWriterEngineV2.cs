@@ -21,21 +21,21 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
+using Io.Sdmx.Format.Json.Util;
+using Org.Sdmxsource.Json;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Util;
+
 namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
-    using Io.Sdmx.Format.Json.Util;
-    using Org.Sdmxsource.Json;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Util;
-
     public abstract class SdmxJsonAbstractConstraintWriterEngineV2<T>
         : SdmxJsonMaintainableStructureWriterEngineV2<T> where T : IConstraintObject
     {
@@ -52,9 +52,9 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             WriteKeySet(constraintList, jsonGenerator, maint);
         }
 
-        private IList<IConstraintDataKeySet> GetAsList(T maint)
+        private static List<IConstraintDataKeySet> GetAsList(T maint)
         {
-            IList<IConstraintDataKeySet> retList = new List<IConstraintDataKeySet>();
+            var retList = new List<IConstraintDataKeySet>();
             IConstraintDataKeySet includedSeriesKeys = maint.IncludedSeriesKeys;
             IConstraintDataKeySet excludedSeriesKeys = maint.ExcludedSeriesKeys;
 
@@ -152,7 +152,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
                 jsonGenerator.WriteStartObject();
                 SdmxJsonStaticHelper.WriteNonNullString(jsonGenerator, "id", kv.Concept);
                 jsonGenerator.WriteArrayFieldStart("values");
-                if (kv.ComplexNodeValues.Any())
+                if (kv.ComplexNodeValues.Count > 0)
                 {
                     foreach (var complex in kv.ComplexNodeValues)
                     {
@@ -178,7 +178,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
         }
 
         //TODO: check this
-        private void WriteConstraintAttachement(IConstraintAttachment constraintAttachment, JsonGenerator jsonGenerator)
+        private static void WriteConstraintAttachement(IConstraintAttachment constraintAttachment, JsonGenerator jsonGenerator)
         {
             if (constraintAttachment == null)
             {
@@ -259,8 +259,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             if (constraintAttachment.DataSources != null && constraintAttachment.DataSources.Any())
             {
                 IDataSource simpleDs = constraintAttachment.DataSources
-                    .Where(dataSource => dataSource.SimpleDatasource)
-                    .FirstOrDefault();
+                    .FirstOrDefault(dataSource => dataSource.SimpleDatasource);
 
                 if (simpleDs != null)
                 {
@@ -303,7 +302,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             jsonGenerator.WriteString(xsRef.TargetUrn.ToString());
         }
 
-        private static ISet<ICrossReference> FilterCrossRef(SdmxStructureEnumType strucType, ISet<ICrossReference> set)
+        private static HashSet<ICrossReference> FilterCrossRef(SdmxStructureEnumType strucType, ISet<ICrossReference> set)
         {
             return new HashSet<ICrossReference>(set.Where(xsRef => xsRef.TargetReference == strucType));
         }

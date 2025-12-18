@@ -21,20 +21,20 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Util;
+
+using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.TextType;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Util;
-
-    using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.TextType;
-
     /// <summary>
     ///     The abstract bean assembler.
     /// </summary>
@@ -76,7 +76,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
 
                 if (ObjectUtil.ValidCollection(currentAnnotationBean.Text))
                 {
-                    annotation.AnnotationText = this.GetTextType(currentAnnotationBean.Text);
+                    annotation.AnnotationText = GetTextType(currentAnnotationBean.Text);
                 }
 
                 string value1 = currentAnnotationBean.Title;
@@ -113,7 +113,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         {
             for (int i = 0; i < source.Count; i++)
             {
-                destination.Add(new Name(this.GetTextType(source[i])));
+                destination.Add(new Name(GetTextType(source[i])));
             }
         }
 
@@ -130,7 +130,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         {
             for (int i = 0; i < source.Count; i++)
             {
-                destination.Add(new Description(this.GetTextType(source[i])));
+                destination.Add(new Description(GetTextType(source[i])));
             }
         }
 
@@ -155,7 +155,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
             var textTypes = new TextType[textTypeWrappers.Count];
             for (int i = 0; i < textTypeWrappers.Count; i++)
             {
-                TextType tt = this.GetTextType(textTypeWrappers[i]);
+                TextType tt = GetTextType(textTypeWrappers[i]);
                 textTypes[i] = tt;
             }
 

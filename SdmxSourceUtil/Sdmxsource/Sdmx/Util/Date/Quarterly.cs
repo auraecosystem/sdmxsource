@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Globalization;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+
 namespace Org.Sdmxsource.Sdmx.Util.Date
 {
-    using System;
-    using System.Globalization;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-
     /// <summary>
     ///     The quarterly.
     /// </summary>
@@ -69,7 +69,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         public Quarterly()
             : base(TimeFormatEnumType.QuarterOfYear)
         {
-            this._gesmesPeriod = new GesmesPeriod(this)
+            _gesmesPeriod = new GesmesPeriod(this)
                                      {
                                          DateFormat = EdiTimeFormat.QuarterOfYear, 
                                          RangeFormat = EdiTimeFormat.RangeQuarterOfYear, 
@@ -186,12 +186,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <inheritdoc />
         public override string ToString(DateTimeOffset time)
         {
-            return PeriodicityHelper.ConvertToString(time, this.MonthsPerPeriod, this.PeriodPrefix);
+            return PeriodicityHelper.ConvertToString(time, MonthsPerPeriod, PeriodPrefix);
         }
 
         public string ToString(DateTimeOffset time, bool isStartPeriod)
         {
-            return this.ToString(time);
+            return ToString(time);
         }
     }
 }

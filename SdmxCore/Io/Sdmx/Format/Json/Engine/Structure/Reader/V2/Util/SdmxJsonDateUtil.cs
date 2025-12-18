@@ -1,5 +1,3 @@
-using Org.Sdmxsource.Sdmx.Util.Date;
-using SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2;
 using System;
 
 namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util

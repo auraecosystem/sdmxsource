@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="Sdmxv2ConceptRoleBuilder.cs" company="EUROSTAT">
 //   Date Created : 2016-06-08
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -28,17 +28,17 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+
 namespace Org.Sdmxsource.Sdmx.Util.Objects
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-
     /// <summary>
     /// The sdmxv 2 concept role builder.
     /// </summary>
@@ -67,7 +67,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         /// <summary>
         /// The _reverse map.
         /// </summary>
-        private readonly IDictionary<IStructureReference, ComponentRole> _reverseMap;
+        private readonly Dictionary<IStructureReference, ComponentRole> _reverseMap;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="Sdmxv2ConceptRoleBuilder"/> class.
@@ -82,8 +82,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
                 throw new ArgumentNullException("map");
             }
 
-            this._map = map;
-            this._reverseMap = map.ToDictionary(pair => pair.Value, pair => pair.Key);
+            _map = map;
+            _reverseMap = map.ToDictionary(pair => pair.Value, pair => pair.Key);
         }
 
         /// <summary>
@@ -104,7 +104,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         public ComponentRole Build(IStructureReference buildFrom)
         {
             ComponentRole structureReference;
-            if (this._reverseMap.TryGetValue(buildFrom, out structureReference))
+            if (_reverseMap.TryGetValue(buildFrom, out structureReference))
             {
                 return structureReference;
             }
@@ -122,7 +122,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         public IStructureReference Build(ComponentRole buildFrom)
         {
             IStructureReference structureReference;
-            if (this._map.TryGetValue(buildFrom, out structureReference))
+            if (_map.TryGetValue(buildFrom, out structureReference))
             {
                 return structureReference;
             }

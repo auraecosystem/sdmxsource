@@ -21,24 +21,24 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util.Attributes;
+using Org.Sdmxsource.Util.Extensions;
+
+using OrganisationMap = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.OrganisationMap;
+using OrganisationMapType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.OrganisationMapType;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
 {
-    using System;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util.Attributes;
-    using Org.Sdmxsource.Util.Extensions;
-
-    using OrganisationMap = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.OrganisationMap;
-    using OrganisationMapType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.OrganisationMapType;
-
     /// <summary>
     ///     The organisation scheme map core.
     /// </summary>
@@ -67,7 +67,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -94,8 +94,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         public OrganisationSchemeMapCore(OrganisationSchemeMapType organisation, IStructureSetObject parent)
             : base(organisation, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationSchemeMap), parent)
         {
-            this.SourceRef = RefUtil.CreateReference(this, organisation.GetTypedSource<OrganisationSchemeReferenceType>());
-            this.TargetRef = RefUtil.CreateReference(this, organisation.GetTypedTarget<OrganisationSchemeReferenceType>());
+            SourceRef = RefUtil.CreateReference(this, organisation.GetTypedSource<OrganisationSchemeReferenceType>());
+            TargetRef = RefUtil.CreateReference(this, organisation.GetTypedTarget<OrganisationSchemeReferenceType>());
 
             // get list of code maps
             if (organisation.ItemAssociation != null)
@@ -106,13 +106,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                         orgMap.GetTypedSource<LocalOrganisationReferenceBaseType>().GetTypedRef<LocalOrganisationRefType>().id, 
                         orgMap.GetTypedTarget<LocalOrganisationReferenceBaseType>().GetTypedRef<LocalOrganisationRefType>().id, 
                         this);
-                    this.AddInternalItem(item);
+                    AddInternalItem(item);
                 }
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -153,11 +153,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 if (orgObject.OrganisationSchemeRef.URN != null)
                 {
-                    this.SourceRef = new CrossReferenceImpl(this, orgObject.OrganisationSchemeRef.URN);
+                    SourceRef = new CrossReferenceImpl(this, orgObject.OrganisationSchemeRef.URN);
                 }
                 else
                 {
-                    this.SourceRef = new CrossReferenceImpl(
+                    SourceRef = new CrossReferenceImpl(
                         this, 
                         orgObject.OrganisationSchemeRef.AgencyID, 
                         orgObject.OrganisationSchemeRef.OrganisationSchemeID, 
@@ -170,11 +170,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 if (orgObject.TargetOrganisationSchemeRef.URN != null)
                 {
-                    this.SourceRef = new CrossReferenceImpl(this, orgObject.TargetOrganisationSchemeRef.URN);
+                    SourceRef = new CrossReferenceImpl(this, orgObject.TargetOrganisationSchemeRef.URN);
                 }
                 else
                 {
-                    this.TargetRef = new CrossReferenceImpl(
+                    TargetRef = new CrossReferenceImpl(
                         this, 
                         orgObject.TargetOrganisationSchemeRef.AgencyID, 
                         orgObject.TargetOrganisationSchemeRef.OrganisationSchemeID, 
@@ -193,13 +193,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                         orgMap.OrganisationID, 
                         orgMap.TargetOrganisationID, 
                         this);
-                    this.AddInternalItem(item);
+                    AddInternalItem(item);
                 }
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -213,27 +213,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         protected internal void Validate()
         {
-            if (this.SourceRef == null)
+            if (SourceRef == null)
             {
                 throw new SdmxSemmanticException(
                     ExceptionCode.ObjectMissingRequiredElement, 
-                    this.StructureType, 
+                    StructureType, 
                     "OrganisationSchemeRef");
             }
 
-            if (this.TargetRef == null)
+            if (TargetRef == null)
             {
                 throw new SdmxSemmanticException(
                     ExceptionCode.ObjectMissingRequiredElement, 
-                    this.StructureType, 
+                    StructureType, 
                     "TargetOrganisationSchemeRef");
             }
 
-            if (this.Items == null)
+            if (Items == null)
             {
                 throw new SdmxSemmanticException(
                     ExceptionCode.ObjectMissingRequiredElement, 
-                    this.StructureType, 
+                    StructureType, 
                     "OrganisationMap");
             }
         }

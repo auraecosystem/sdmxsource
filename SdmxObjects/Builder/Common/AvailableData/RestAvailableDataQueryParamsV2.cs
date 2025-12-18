@@ -21,12 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+
 namespace Org.Sdmxsource.Sdmx.Sdmxobjects.Builder.Common.Availabledata
 {
-
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-
     public class RestAvailableDataQueryParamsV2
     {//: CommonAvailableDataQueryParams {
 
@@ -64,21 +64,21 @@ namespace Org.Sdmxsource.Sdmx.Sdmxobjects.Builder.Common.Availabledata
             this.componentIds = componentIds;
         }
 
-        public IDictionary<string, string> QueryParameters => this.queryParameters;
+        public IDictionary<string, string> QueryParameters => queryParameters;
         
-        public ISdmxObjectRetrievalManager ObjectRetrievalManager => this.objectRetrievalManager;
+        public ISdmxObjectRetrievalManager ObjectRetrievalManager => objectRetrievalManager;
         
-        public string Context => this.context;
+        public string Context => context;
         
-        public string AgencyID => this.agencyID;
+        public string AgencyID => agencyID;
        
-        public string ResourceID => this.resourceID;
+        public string ResourceID => resourceID;
        
-        public string Version => this.version;
+        public string Version => version;
       
-        public string Key => this.key;
+        public string Key => key;
         
-        public string ComponentIds => this.componentIds;
+        public string ComponentIds => componentIds;
         
     }
 

@@ -22,29 +22,25 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Xml;
+using Estat.Sri.SdmxXmlConstants;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+using Org.Sdmxsource.XmlHelper;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects.sdmx30
 {
-    using System;
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Text;
-    using System.Xml;
-    using Estat.Sri.SdmxXmlConstants;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3;
-    using Org.Sdmxsource.Sdmx.Util.Date;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-    using Org.Sdmxsource.XmlHelper;
-
     /// <summary>
     /// Class that process structure version 3.0 SDMX document.
     /// </summary>
@@ -62,13 +58,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects.sdmx30
 
         private IHeader _headerObject;
 
-        private ISdmxObjects _sdmxObjects;
+        private SdmxObjectsImpl _sdmxObjects;
 
         private readonly StructuresParsingEngine _structures = new StructuresParsingEngine();
 
         public StructureDocumentParser(IReadableDataLocation dataLocation)
         {
-            this._dataLocation = dataLocation;
+            _dataLocation = dataLocation;
         }
 
         public ISdmxObjects Build()
@@ -76,12 +72,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects.sdmx30
             Reset();
             if (ProcessStructures())
             {
-                ISdmxObjects parse = this._structures.Parse(reader);
-                this._sdmxObjects.Merge(parse);
+                ISdmxObjects parse = _structures.Parse(reader);
+                _sdmxObjects.Merge(parse);
 
             }
             Close();
-            return this._sdmxObjects;
+            return _sdmxObjects;
         }
 
         public void Reset()
@@ -90,7 +86,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects.sdmx30
             {
                 _parserInputStream = _dataLocation.InputStream;
                 reader = XMLParser.CreateSdmxMlReader(_parserInputStream, SdmxSchemaEnumType.VersionThree);
-                this._headerObject = ProcessHeader();
+                _headerObject = ProcessHeader();
             }
             catch (XmlException e)
             {
@@ -103,7 +99,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects.sdmx30
         /// Process Structure Header
         /// </summary>
         /// <returns></returns>
-        private IHeader ProcessHeader()
+        private HeaderImpl ProcessHeader()
         {
             string id = null;
             DateTime? prepared = null;
@@ -183,8 +179,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects.sdmx30
         /// <param name="receiver">The receiver.</param>
         /// <param name="sender">The sender.</param>
         /// <param name="test">if set to <c>true</c> [test].</param>
-        /// <returns>The <see cref="IHeader"/>.</returns>
-        private IHeader BuildHeader(
+        /// <returns>The <see cref="HeaderImpl"/>.</returns>
+        private static HeaderImpl BuildHeader(
             string id,
             DateTime? prepared,
             IList<ITextTypeWrapper> name,
@@ -212,12 +208,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects.sdmx30
                 test);
         }
 
-        private void AddItemToLang(ICollection<ITextTypeWrapper> texts, string value, string lang)
+        private static void AddItemToLang(List<ITextTypeWrapper> texts, string value, string lang)
         {
             texts.Add(new TextTypeWrapperImpl(lang, value, null));
         }
 
-        private IContact ProcessContact()
+        private ContactCore ProcessContact()
         {
             var name = new List<ITextTypeWrapper>();
             var role = new List<ITextTypeWrapper>();
@@ -286,8 +282,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects.sdmx30
         /// Process Party XML element
         /// </summary>
         /// <param name="partyNodeName">Xml Node</param>
-        /// <returns>IParty</returns>
-        private IParty ProcessParty(ElementNameTable partyNodeName)
+        /// <returns>PartyCore</returns>
+        private PartyCore ProcessParty(ElementNameTable partyNodeName)
         {
             bool isEmptyElement = reader.IsEmptyElement;
             string id = reader.GetAttribute(AttributeNameTable.id);
@@ -360,11 +356,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects.sdmx30
                     throw new SystemException("Error trying to close reader : " + e);
                 }
             }
-            if (this._parserInputStream != null)
+            if (_parserInputStream != null)
             {
                 try
                 {
-                    this._parserInputStream.Close();
+                    _parserInputStream.Close();
                 }
                 catch (Exception e)
                 {
@@ -384,7 +380,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects.sdmx30
         /// <returns>bool If the Xml Element Structures was found or not</returns>
         private bool ProcessStructures()
         {
-            this._sdmxObjects = new SdmxObjectsImpl(this._headerObject);
+            _sdmxObjects = new SdmxObjectsImpl(_headerObject);
             while (reader.Read())
             {
                 var nodeType = reader.NodeType;

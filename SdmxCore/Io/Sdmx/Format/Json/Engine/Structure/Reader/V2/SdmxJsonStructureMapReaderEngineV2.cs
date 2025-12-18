@@ -21,19 +21,19 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using global::Io.Sdmx.Api.Singleton;
+using global::Io.Sdmx.Utils.Core.Application;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Time;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util;
+
 namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
 {
-    using global::Io.Sdmx.Api.Singleton;
-    using global::Io.Sdmx.Utils.Core.Application;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Time;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util;
-
     public class SdmxJsonStructureMapReaderEngineV2 : SdmxJsonMaintainableBeanReaderEngineV2<IMaintainableObject>, IFusionSingleton
     {
         private static SdmxJsonStructureMapReaderEngineV2 _instance;
@@ -63,7 +63,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
    
         protected override IMaintainableObject Build(JsonReader jReader, ISdmxObjectRetrievalManager objectRetrievalManager)
         {
-            IStructureMapV3Mutable returnObject = new StructureMapV3MutableCore();
+            var returnObject = new StructureMapV3MutableCore();
 
             while (jReader.MoveNext())
             {
@@ -110,7 +110,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
 
 
 
-        private void ProcessEpochMaps(JsonReader jReader, IStructureMapV3Mutable map)
+        private static void ProcessEpochMaps(JsonReader jReader, IStructureMapV3Mutable map)
         {
             while (jReader.MoveNext())
             {
@@ -122,7 +122,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             }
         }
 
-        private void ProcessEpochMap(JsonReader jReader, IStructureMapV3Mutable map)
+        private static void ProcessEpochMap(JsonReader jReader, IStructureMapV3Mutable map)
         {
             IEpochMapMutableObject IreturnObject = map.AddEpochMap();
             while (jReader.MoveNext())
@@ -152,7 +152,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
         }
 
 
-        private void ProcessTimePatternMaps(JsonReader jReader, IStructureMapV3Mutable map)
+        private static void ProcessTimePatternMaps(JsonReader jReader, IStructureMapV3Mutable map)
         {
             while (jReader.MoveNext())
             {
@@ -164,7 +164,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             }
         }
 
-        private void ProcessTimePatternMap(JsonReader jReader, IStructureMapV3Mutable map)
+        private static void ProcessTimePatternMap(JsonReader jReader, IStructureMapV3Mutable map)
         {
             ITimePatternMapMutableObject returnObject = map.AddTimePatternMap();
             while (jReader.MoveNext())
@@ -193,7 +193,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
         }
 
 
-        private bool ProcessBaseTimeMap(JsonReader jReader, ITimeComponentMapMutableObject returnObject)
+        private static bool ProcessBaseTimeMap(JsonReader jReader, ITimeComponentMapMutableObject returnObject)
         {
             if (SdmxJsonAnnotableUtil.ProcessBean(returnObject, jReader))
             {
@@ -236,13 +236,13 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
         }
 
 
-        private void ProcessFrequencyFormatMap(JsonReader reader, IStructureMapV3Mutable map)
+        private static void ProcessFrequencyFormatMap(JsonReader reader, IStructureMapV3Mutable map)
         {
             //TODO - can not store this information as it is not modelled in the Object
             reader.MoveToEndArray();
         }
 
-        private void ProcessComponentMaps(JsonReader jReader, IStructureMapV3Mutable map)
+        private static void ProcessComponentMaps(JsonReader jReader, IStructureMapV3Mutable map)
         {
             while (jReader.MoveNext())
             {
@@ -254,7 +254,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             }
         }
 
-        private void ProcessComponentMap(JsonReader jReader, IStructureMapV3Mutable map)
+        private static void ProcessComponentMap(JsonReader jReader, IStructureMapV3Mutable map)
         {
             IComponentMapV3MutableObject returnObject = map.AddComponentMap();
             while (jReader.MoveNext())
@@ -280,7 +280,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             }
         }
 
-        private void ProcessFixedValueMaps(JsonReader jReader, IStructureMapV3Mutable map)
+        private static void ProcessFixedValueMaps(JsonReader jReader, IStructureMapV3Mutable map)
         {
 
             while (jReader.MoveNext())
@@ -293,7 +293,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             }
         }
 
-        private void ProcessFixedValueMap(JsonReader jReader, IStructureMapV3Mutable map)
+        private static void ProcessFixedValueMap(JsonReader jReader, IStructureMapV3Mutable map)
         {
             string source = null;
             string target = null;

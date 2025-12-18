@@ -35,7 +35,6 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.ProcessExt;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
 
     public class SdmxJsonProcessExtWriterEngineV2 : SdmxJsonMaintainableStructureWriterEngineV2<IProcessExtObject>, IFusionSingleton

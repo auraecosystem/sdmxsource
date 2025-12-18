@@ -21,18 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry;
-    using Org.Sdmxsource.Util;
-
     /// <summary>
     ///     The cube region mutable core.
     /// </summary>
@@ -55,8 +55,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         public CubeRegionMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CubeRegion))
         {
-            this._keyValues = new List<IKeyValuesMutable>();
-            this._attributeValues = new List<IKeyValuesMutable>();
+            _keyValues = new List<IKeyValuesMutable>();
+            _attributeValues = new List<IKeyValuesMutable>();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -72,13 +72,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         public CubeRegionMutableCore(ICubeRegion immutable)
             : base(immutable)
         {
-            this._keyValues = new List<IKeyValuesMutable>();
-            this._attributeValues = new List<IKeyValuesMutable>();
+            _keyValues = new List<IKeyValuesMutable>();
+            _attributeValues = new List<IKeyValuesMutable>();
             if (ObjectUtil.ValidCollection(immutable.KeyValues))
             {
                 foreach (IKeyValues mutable in immutable.KeyValues)
                 {
-                    this._keyValues.Add(new KeyValuesMutableImpl(mutable));
+                    _keyValues.Add(new KeyValuesMutableImpl(mutable));
                 }
             }
 
@@ -86,7 +86,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
             {
                 foreach (IKeyValues keyValues in immutable.AttributeValues)
                 {
-                    this._attributeValues.Add(new KeyValuesMutableImpl(keyValues));
+                    _attributeValues.Add(new KeyValuesMutableImpl(keyValues));
                 }
             }
         }
@@ -98,13 +98,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._attributeValues;
+                return _attributeValues;
             }
             set
             {
                 if (value != null)
                 {
-                    this._attributeValues = value;
+                    _attributeValues = value;
                 }
                 
             }
@@ -117,11 +117,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._keyValues;
+                return _keyValues;
             }
             set 
             {
-                this._keyValues = value;
+                _keyValues = value;
             }
         }
 
@@ -185,7 +185,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// </param>
         public virtual void AddAttributeValue(IKeyValuesMutable attvalue)
         {
-            this._attributeValues.Add(attvalue);
+            _attributeValues.Add(attvalue);
         }
 
         /// <summary>

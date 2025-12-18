@@ -21,18 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-
     /// <summary>
     ///     The level core.
     /// </summary>
@@ -63,12 +63,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         {
             if (levelMutable.CodingFormat != null)
             {
-                this._textFormat = new TextFormatObjectCore(levelMutable.CodingFormat, this);
+                _textFormat = new TextFormatObjectCore(levelMutable.CodingFormat, this);
             }
 
             if (levelMutable.ChildLevel != null)
             {
-                this._childLevel = new LevelCore(this, levelMutable.ChildLevel);
+                _childLevel = new LevelCore(this, levelMutable.ChildLevel);
             }
         }
 
@@ -101,14 +101,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             LevelType level = GetLevel(levels, pos);
             if (level.CodingType != null)
             {
-                this._textFormat = new TextFormatObjectCore(level.CodingType, this);
+                _textFormat = new TextFormatObjectCore(level.CodingType, this);
             }
 
             checked
             {
                 if (levels.Count > pos + 1)
                 {
-                    this._childLevel = new LevelCore(this, levels, ++pos);
+                    _childLevel = new LevelCore(this, levels, ++pos);
                 }
             }
         }
@@ -131,12 +131,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         {
             if (level.CodingFormat != null)
             {
-                this._textFormat = new TextFormatObjectCore(level.CodingFormat, this);
+                _textFormat = new TextFormatObjectCore(level.CodingFormat, this);
             }
 
             if (level.Level != null)
             {
-                this._childLevel = new LevelCore(this, level.Level);
+                _childLevel = new LevelCore(this, level.Level);
             }
         }
 
@@ -147,7 +147,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         {
             get
             {
-                return this._childLevel;
+                return _childLevel;
             }
         }
 
@@ -158,7 +158,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         {
             get
             {
-                return this._textFormat;
+                return _textFormat;
             }
         }
 
@@ -179,20 +179,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var that = (ILevelObject)sdmxObject;
-                if (!this.Equivalent(this._childLevel, that.ChildLevel, includeFinalProperties))
+                if (!Equivalent(_childLevel, that.ChildLevel, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this._textFormat, that.CodingFormat, includeFinalProperties))
+                if (!Equivalent(_textFormat, that.CodingFormat, includeFinalProperties))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsNameable(that, includeFinalProperties);
+                return DeepEqualsNameable(that, includeFinalProperties);
             }
 
             return false;
@@ -204,7 +204,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <returns> The <see cref="bool" /> . </returns>
         public virtual bool HasChild()
         {
-            return this._childLevel != null;
+            return _childLevel != null;
         }
 
         /// <summary>
@@ -216,8 +216,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this._childLevel, composites);
-            this.AddToCompositeSet(this._textFormat, composites);
+            AddToCompositeSet(_childLevel, composites);
+            AddToCompositeSet(_textFormat, composites);
             return composites;
         }
 

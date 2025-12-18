@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="TestSdmxException.cs" company="EUROSTAT">
 //   Date Created : 2014-04-25
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,17 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using NUnit.Framework;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
+using System;
+using System.Collections.Generic;
+
 namespace SdmxApiTests
 {
-    using NUnit.Framework;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
-    using Org.Sdmxsource.Util.ResourceBundle;
-    using System;
-    using System.Collections.Generic;
-
     /// <summary>
     /// Test unit for <see cref="SdmxException"/>
     /// </summary>

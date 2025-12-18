@@ -25,7 +25,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
@@ -35,7 +34,6 @@ using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
-using Org.Sdmxsource.Sdmx.Util.Date;
 using Org.Sdmxsource.Util;
 
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
@@ -58,7 +56,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         {
             if (bean.HierarchicalCodeObjects != null)
             {
-                codeRefs = bean.HierarchicalCodeObjects.ToList()
+                codeRefs = bean.HierarchicalCodeObjects
                             .Select(currentBean => new CodeRefMutableCore(currentBean))
                             .Cast<ICodeRefMutableObject>().ToList();
             }
@@ -121,7 +119,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
             return this;
         }
 
-        private List<ICodeRefMutableObject> EvaluateCodeRefs(IList<ICodeRefMutableObject> hierarchicalCodeBeans, DateTime aDate)
+        private static List<ICodeRefMutableObject> EvaluateCodeRefs(IList<ICodeRefMutableObject> hierarchicalCodeBeans, DateTime aDate)
         {
             List<ICodeRefMutableObject> retVal = new List<ICodeRefMutableObject>();
             foreach (ICodeRefMutableObject aCodeRef in hierarchicalCodeBeans)

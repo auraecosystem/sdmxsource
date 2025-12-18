@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="DataQueryBuilderManager.cs" company="EUROSTAT">
 //   Date Created : 2013-05-27
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -22,20 +22,18 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+
+
+using Org.Sdmxsource.Sdmx.Api.Factory;
+using Org.Sdmxsource.Sdmx.Api.Manager.Query;
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
+using Org.Sdmxsource.Sdmx.Api.Model.Format;
+using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory;
+using Org.Sdmxsource.Sdmx.Structureparser.Model;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
 {
-    #region Using Directives
-
-    using Org.Sdmxsource.Sdmx.Api.Factory;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Query;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
-    using Org.Sdmxsource.Sdmx.Api.Model.Format;
-    using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory;
-    using Org.Sdmxsource.Sdmx.Structureparser.Model;
-    using Org.Sdmxsource.Util;
-
-    #endregion
-
     /// <summary>
     ///     DataQueryBuilderManager class
     /// </summary>
@@ -53,7 +51,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
         /// <param name="dataQueryFactory">The data query factory</param>
         public DataQueryBuilderManager(IToolIndicator toolIndicator, params IDataQueryFactory[] dataQueryFactory)
         {
-            this._dataDataQueryFactory = ObjectUtil.ValidArray(dataQueryFactory)
+            _dataDataQueryFactory = ObjectUtil.ValidArray(dataQueryFactory)
                                              ? dataQueryFactory
                                              : new IDataQueryFactory[] { new DataQueryFactory(toolIndicator) };
         }
@@ -64,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
         /// <param name="dataQueryFactory">The data query factory</param>
         public DataQueryBuilderManager(params IDataQueryFactory[] dataQueryFactory)
         {
-            this._dataDataQueryFactory = ObjectUtil.ValidArray(dataQueryFactory)
+            _dataDataQueryFactory = ObjectUtil.ValidArray(dataQueryFactory)
                                              ? dataQueryFactory
                                              : new IDataQueryFactory[] { new DataQueryFactory() };
         }
@@ -86,7 +84,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
         /// </returns>
         public T BuildDataQuery<T>(IDataQuery dataQuery, IDataQueryFormat<T> dataQueryFormat)
         {
-            foreach (var dataQueryFactory in this._dataDataQueryFactory)
+            foreach (var dataQueryFactory in _dataDataQueryFactory)
             {
                 var builder = dataQueryFactory.GetDataQueryBuilder(dataQueryFormat);
                 if (builder != null)

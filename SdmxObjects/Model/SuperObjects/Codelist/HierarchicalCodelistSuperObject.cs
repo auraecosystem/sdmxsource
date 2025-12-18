@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
 {
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
-    using Org.Sdmxsource.Util.Extensions;
-
     /// <summary>
     ///     HierarchicalCodelistSuperObject class
     /// </summary>
@@ -46,10 +46,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
             IList<ICodelistObject> referencedCodelists)
             : base(hcl)
         {
-            this.Hierarchies = new HashSet<IHierarchySuperObject<IHierarchicalCodelistSuperObject>>();
+            Hierarchies = new HashSet<IHierarchySuperObject<IHierarchicalCodelistSuperObject>>();
             foreach (var hierarchy in hcl.Hierarchies)
             {
-                this.Hierarchies.Add(new HierarchySuperObject(hierarchy, this, referencedCodelists));
+                Hierarchies.Add(new HierarchySuperObject(hierarchy, this, referencedCodelists));
             }
         }
 
@@ -64,7 +64,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
             get
             {
                 var returnSet = base.CompositeObjects;
-                foreach (var hierarchySuperObject in this.Hierarchies)
+                foreach (var hierarchySuperObject in Hierarchies)
                 {
                     returnSet.AddAll(hierarchySuperObject.CompositeObjects);
                 }

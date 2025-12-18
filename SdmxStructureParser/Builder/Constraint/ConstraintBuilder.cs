@@ -21,23 +21,23 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Constraint
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
-    using Org.Sdmxsource.Util.Extensions;
-
     /// <summary>
     ///     The constraint builder implementation.
     /// </summary>
@@ -114,13 +114,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Constraint
             // Create mutable Maintainable
             var mutableBean = BuildContentConstraintMutableObject(attachment, refParameters);
 
-            IConstraintDataKeySetMutableObject dataKeySet = null;
+            ConstraintDataKeySetMutableCore dataKeySet = null;
 
             IDictionary<string, ISet<string>> cubeRegionMap = new Dictionary<string, ISet<string>>();
             IDictionary<string, ISet<string>> attributeMap = new Dictionary<string, ISet<string>>();
             DateTime? reportFrom = null;
             DateTime? reportTo = null;
-            ISet<string> processedDates = new HashSet<string>();
+            var processedDates = new HashSet<string>();
 
             while (dataReaderEngine.MoveNextKeyable())
             {
@@ -137,7 +137,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Constraint
                             mutableBean.IncludedSeriesKeys = dataKeySet;
                         }
 
-                        IConstrainedDataKeyMutableObject dataKey = new ConstrainedDataKeyMutableCore();
+                        var dataKey = new ConstrainedDataKeyMutableCore();
                         dataKey.KeyValues.AddAll(key.Key);
                         dataKeySet.AddConstrainedDataKey(dataKey);
                     }
@@ -194,7 +194,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Constraint
 
             if (indexReportingPeriod && reportFrom != null)
             {
-                IReferencePeriodMutableObject refPeriodMutable = new ReferencePeriodMutableCore();
+                var refPeriodMutable = new ReferencePeriodMutableCore();
                 refPeriodMutable.EndTime = reportTo.Value;
                 refPeriodMutable.StartTime = reportFrom.Value;
                 mutableBean.ReferencePeriod = refPeriodMutable;
@@ -208,10 +208,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Constraint
         /// </summary>
         /// <param name="attachment">The attachment.</param>
         /// <param name="refParameters">The reference parameters.</param>
-        /// <returns>The <see cref="IContentConstraintMutableObject"/></returns>
-        private static IContentConstraintMutableObject BuildContentConstraintMutableObject(IStructureReference attachment, IMaintainableRefObject refParameters)
+        /// <returns>The <see cref="ContentConstraintMutableCore"/></returns>
+        private static ContentConstraintMutableCore BuildContentConstraintMutableObject(IStructureReference attachment, IMaintainableRefObject refParameters)
         {
-            IContentConstraintMutableObject mutableBean = new ContentConstraintMutableCore();
+            var mutableBean = new ContentConstraintMutableCore();
             mutableBean.AgencyId = refParameters.AgencyId;
             mutableBean.Id = refParameters.MaintainableId;
             mutableBean.Version = refParameters.Version;
@@ -276,11 +276,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Constraint
         /// <param name="mutableBean">The mutable bean.</param>
         /// <param name="attributeMap">The attribute map.</param>
         /// <param name="cubeRegionMap">The cube region map.</param>
-        private static void CreateIndex(bool indexAttributes, bool indexDataset, IContentConstraintMutableObject mutableBean, IDictionary<string, ISet<string>> attributeMap, IDictionary<string, ISet<string>> cubeRegionMap)
+        private static void CreateIndex(bool indexAttributes, bool indexDataset, ContentConstraintMutableCore mutableBean, IDictionary<string, ISet<string>> attributeMap, IDictionary<string, ISet<string>> cubeRegionMap)
         {
             if (indexAttributes || indexDataset)
             {
-                ICubeRegionMutableObject cubeRegionMutableBean = new CubeRegionMutableCore();
+                var cubeRegionMutableBean = new CubeRegionMutableCore();
                 mutableBean.IncludedCubeRegion = cubeRegionMutableBean;
                 if (indexAttributes)
                 {
@@ -301,11 +301,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Constraint
         ///     The attachment.
         /// </param>
         /// <returns>
-        ///     The <see cref="IConstraintAttachmentMutableObject" />.
+        ///     The <see cref="ContentConstraintAttachmentMutableCore" />.
         /// </returns>
-        private static IConstraintAttachmentMutableObject BuildAttachement(IStructureReference attachment)
+        private static ContentConstraintAttachmentMutableCore BuildAttachement(IStructureReference attachment)
         {
-            IConstraintAttachmentMutableObject mutable = new ContentConstraintAttachmentMutableCore();
+            var mutable = new ContentConstraintAttachmentMutableCore();
             mutable.AddStructureReference(attachment);
             return mutable;
         }
@@ -325,7 +325,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Constraint
         {
             foreach (var currentConcept in cubeRegionMap)
             {
-                IKeyValuesMutable kvs = new KeyValuesMutableImpl();
+                var kvs = new KeyValuesMutableImpl();
                 kvs.Id = currentConcept.Key;
                 kvs.KeyValues.AddAll(currentConcept.Value);
                 populateMap.Add(kvs);

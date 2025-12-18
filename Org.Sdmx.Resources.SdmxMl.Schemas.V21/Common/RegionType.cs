@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="RegionType.cs" company="EUROSTAT">
 //   Date Created : 2014-09-25
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -22,13 +22,13 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using System.Xml.Linq;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
+using Xml.Schema.Linq;
+
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common
 {
-    using System.Collections.Generic;
-    using System.Xml.Linq;
-    using Message;
-    using Xml.Schema.Linq;
-
     /// <summary>
     ///     The region type class
     /// </summary>

@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference;
-    using Org.Sdmxsource.Util;
-
     /// <summary>
     ///     The data and metadata set reference impl.
     /// </summary>
@@ -73,15 +73,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 // this.IcrossReference = new CrossReferenceCore(this, mutable.getDataSetReference());
             }
 
-            this._id = mutable.SetId;
-            this._isIsDataSetReference = mutable.IsDataSetReference;
-            if (this._icrossReference == null)
+            _id = mutable.SetId;
+            _isIsDataSetReference = mutable.IsDataSetReference;
+            if (_icrossReference == null)
             {
                 throw new SdmxSemmanticException(
                     "DataAndMetadataSetReferenceCore expects IcrossReference (null was provided)");
             }
 
-            if (this._id == null)
+            if (_id == null)
             {
                 throw new SdmxSemmanticException("DataAndMetadataSetReferenceCore expects id (null was provided)");
             }
@@ -104,9 +104,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </exception>
         public DataAndMetadataSetReferenceCore(ICrossReference crossReference, string id1, bool isIsDataSetReference2)
         {
-            this._icrossReference = crossReference;
-            this._id = id1;
-            this._isIsDataSetReference = isIsDataSetReference2;
+            _icrossReference = crossReference;
+            _id = id1;
+            _isIsDataSetReference = isIsDataSetReference2;
             if (crossReference == null)
             {
                 throw new SdmxSemmanticException(
@@ -126,7 +126,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._icrossReference;
+                return _icrossReference;
             }
         }
 
@@ -137,7 +137,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._isIsDataSetReference;
+                return _isIsDataSetReference;
             }
         }
 
@@ -148,7 +148,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._id;
+                return _id;
             }
         }
 
@@ -175,17 +175,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             var that = obj as IDataAndMetadataSetReference;
             if (that != null)
             {
-                if (!ObjectUtil.Equivalent(that.DataSetReference, this.DataSetReference))
+                if (!ObjectUtil.Equivalent(that.DataSetReference, DataSetReference))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(that.SetId, this.SetId))
+                if (!ObjectUtil.Equivalent(that.SetId, SetId))
                 {
                     return false;
                 }
 
-                if (this._isIsDataSetReference != that.IsDataSetReference)
+                if (_isIsDataSetReference != that.IsDataSetReference)
                 {
                     return false;
                 }
@@ -202,7 +202,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <returns> The <see cref="int" /> . </returns>
         public override int GetHashCode()
         {
-            return (this._icrossReference.TargetUrn + this._id + this._isIsDataSetReference).GetHashCode();
+            return (_icrossReference.TargetUrn + _id + _isIsDataSetReference).GetHashCode();
         }
     }
 }

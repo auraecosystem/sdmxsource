@@ -22,23 +22,21 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Diagnostics;
+using System.Text;
+using Io.Sdmx.Core.Sdmx.Api.Engine.Structure;
+using Io.Sdmx.Utils.Core.Xml;
+using NUnit.Framework;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+using Org.Sdmxsource.Util.Io;
+using Org.Sdmxsource.XmlHelper;
+using Sdmx.TestUtils.XmlRoundtripTests;
+
 namespace SdmxCoreTests.Format.Ml.Writer
 {
-    using System.Diagnostics;
-    using System.IO;
-    using System.Text;
-    using Io.Sdmx.Core.Sdmx.Api.Engine.Structure;
-    using Io.Sdmx.Utils.Core.Xml;
-    using NUnit.Framework;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-    using Org.Sdmxsource.Util.Io;
-    using Org.Sdmxsource.XmlHelper;
-    using Sdmx.TestUtils.XmlRoundtripTests;
-    using SdmxCoreTests.Format.Ml;
-
     public abstract class AbstractStaxWriterTest : AbstractReadWriteTests
     {
         private readonly SdmxStructureEnumType? _structureType;
@@ -49,14 +47,14 @@ namespace SdmxCoreTests.Format.Ml.Writer
         public AbstractStaxWriterTest(SdmxStructureEnumType? structureType, SdmxSchema version, IStructureWriterEngine writer)
             : base(structureType, version)
         {
-            this._structureType = structureType;
-            this._writer = writer;
-            this._version = version;
+            _structureType = structureType;
+            _writer = writer;
+            _version = version;
         }
 
         protected void AssertWriter(params IMaintainableObject[] maints)
         {
-            ISdmxObjects objects = new SdmxObjectsImpl();
+            var objects = new SdmxObjectsImpl();
             foreach (IMaintainableObject maint in maints)
             {
                 objects.AddIdentifiable(maint);

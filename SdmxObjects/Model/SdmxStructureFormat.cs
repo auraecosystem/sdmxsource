@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="SdmxStructureFormat.cs" company="EUROSTAT">
 //   Date Created : 2013-03-20
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,18 +21,17 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Text;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
 {
-    using System;
-    using System.Text;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Format;
-
     /// <summary>
     ///     SdmxStructureFormat class
     /// </summary>
-    public class SdmxStructureFormat : AbstractSdmxStructureFormat, IStructureFormat
+    public class SdmxStructureFormat : AbstractSdmxStructureFormat
     {
         /// <summary>
         /// The output Encoding
@@ -59,7 +58,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         public SdmxStructureFormat(StructureOutputFormat structureFormat, Encoding encoding)
             : base(structureFormat)
         {
-            this._outputEncoding = encoding ?? new UTF8Encoding(false);
+            _outputEncoding = encoding ?? new UTF8Encoding(false);
         }
 
         /// <summary>
@@ -72,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         {
             get
             {
-                return this._outputEncoding;
+                return _outputEncoding;
             }
         }
     }

@@ -21,39 +21,37 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.ProcessExt;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Valuelist;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Util.Sort;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
 {
-    #region Using directives
-
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.ProcessExt;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Valuelist;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Util.Sort;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Extensions;
-
-    #endregion
-
     /// <summary>
     ///     The sdmx objects impl.
     /// </summary>
@@ -3442,7 +3440,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             /// <returns>
             ///     A copy of the set of requested objects
             /// </returns>
-            public static ISet<T> FilterSet(string agencyId, IEnumerable<T> walkSet)
+            public static SortedSet<T> FilterSet(string agencyId, IEnumerable<T> walkSet)
             {
                 var returnSet = new SortedSet<T>(new MaintainableSortByIdentifiers<T>());
 
@@ -3480,7 +3478,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             /// <returns>
             ///     A copy of the set of requested objects
             /// </returns>
-            public static ISet<T> FilterSet(IEnumerable<T> input, IMaintainableRefObject maintainableRefObject, SdmxStructureEnumType structureType)
+            public static SortedSet<T> FilterSet(IEnumerable<T> input, IMaintainableRefObject maintainableRefObject, SdmxStructureEnumType structureType)
             {
                 var returnSet = new SortedSet<T>(new MaintainableSortByIdentifiers<T>());
                 if (maintainableRefObject == null)
@@ -3523,7 +3521,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             /// <returns>
             ///     A copy of the set of requested objects
             /// </returns>
-            public static ISet<T> CreateReturnSet(IEnumerable<T> immutableSet)
+            public static SortedSet<T> CreateReturnSet(IEnumerable<T> immutableSet)
             {
                 var returnSet = new SortedSet<T>(new MaintainableSortByIdentifiers<T>());
                 returnSet.AddAll(immutableSet);
@@ -3553,7 +3551,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                     }
                 }
 
-                if (crossReferences.Any())
+                if (crossReferences.Count > 0)
                 {
                     foreach (var crossReference in crossReferences)
                     {

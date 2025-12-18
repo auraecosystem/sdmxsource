@@ -21,30 +21,30 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util;
+
+using CategorySchemeRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.CategorySchemeRefType;
+using ConceptSchemeRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ConceptSchemeRefType;
+using HierarchicalCodelistRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.HierarchicalCodelistRefType;
+using MetadataStructureRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.MetadataStructureRefType;
+using OrganisationSchemeRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.OrganisationSchemeRefType;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util;
-
-    using CategorySchemeRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.CategorySchemeRefType;
-    using ConceptSchemeRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ConceptSchemeRefType;
-    using HierarchicalCodelistRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.HierarchicalCodelistRefType;
-    using MetadataStructureRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.MetadataStructureRefType;
-    using OrganisationSchemeRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.OrganisationSchemeRefType;
-
     /// <summary>
     ///     The related object structures core.
     /// </summary>
@@ -54,32 +54,32 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <summary>
         ///     The category scheme ref.
         /// </summary>
-        private readonly IList<ICrossReference> _categorySchemeRef;
+        private readonly List<ICrossReference> _categorySchemeRef;
 
         /// <summary>
         ///     The concept scheme ref.
         /// </summary>
-        private readonly IList<ICrossReference> _conceptSchemeRef;
+        private readonly List<ICrossReference> _conceptSchemeRef;
 
         /// <summary>
         ///     The hier codelist ref.
         /// </summary>
-        private readonly IList<ICrossReference> _hierCodelistRef;
+        private readonly List<ICrossReference> _hierCodelistRef;
 
         /// <summary>
         ///     The key family ref.
         /// </summary>
-        private readonly IList<ICrossReference> _keyFamilyRef;
+        private readonly List<ICrossReference> _keyFamilyRef;
 
         /// <summary>
         ///     The metadata structure ref.
         /// </summary>
-        private readonly IList<ICrossReference> _metadataStructureRef;
+        private readonly List<ICrossReference> _metadataStructureRef;
 
         /// <summary>
         ///     The org scheme ref.
         /// </summary>
-        private readonly IList<ICrossReference> _orgSchemeRef;
+        private readonly List<ICrossReference> _orgSchemeRef;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="RelatedStructuresCore" /> class.
@@ -95,19 +95,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             ISdmxStructure parent)
             : base(relatedStructuresMutableObject, parent)
         {
-            this._keyFamilyRef = new List<ICrossReference>();
-            this._metadataStructureRef = new List<ICrossReference>();
-            this._conceptSchemeRef = new List<ICrossReference>();
-            this._categorySchemeRef = new List<ICrossReference>();
-            this._orgSchemeRef = new List<ICrossReference>();
-            this._hierCodelistRef = new List<ICrossReference>();
-            this._keyFamilyRef = this.CreateCrossReferenceList(relatedStructuresMutableObject.DataStructureRef);
-            this._metadataStructureRef =
-                this.CreateCrossReferenceList(relatedStructuresMutableObject.MetadataStructureRef);
-            this._conceptSchemeRef = this.CreateCrossReferenceList(relatedStructuresMutableObject.ConceptSchemeRef);
-            this._categorySchemeRef = this.CreateCrossReferenceList(relatedStructuresMutableObject.CategorySchemeRef);
-            this._orgSchemeRef = this.CreateCrossReferenceList(relatedStructuresMutableObject.OrgSchemeRef);
-            this._hierCodelistRef = this.CreateCrossReferenceList(relatedStructuresMutableObject.HierCodelistRef);
+            _keyFamilyRef = new List<ICrossReference>();
+            _metadataStructureRef = new List<ICrossReference>();
+            _conceptSchemeRef = new List<ICrossReference>();
+            _categorySchemeRef = new List<ICrossReference>();
+            _orgSchemeRef = new List<ICrossReference>();
+            _hierCodelistRef = new List<ICrossReference>();
+            _keyFamilyRef = CreateCrossReferenceList(relatedStructuresMutableObject.DataStructureRef);
+            _metadataStructureRef =
+                CreateCrossReferenceList(relatedStructuresMutableObject.MetadataStructureRef);
+            _conceptSchemeRef = CreateCrossReferenceList(relatedStructuresMutableObject.ConceptSchemeRef);
+            _categorySchemeRef = CreateCrossReferenceList(relatedStructuresMutableObject.CategorySchemeRef);
+            _orgSchemeRef = CreateCrossReferenceList(relatedStructuresMutableObject.OrgSchemeRef);
+            _hierCodelistRef = CreateCrossReferenceList(relatedStructuresMutableObject.HierCodelistRef);
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -135,12 +135,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 throw new ArgumentNullException("relStrucTypeList");
             }
 
-            this._keyFamilyRef = new List<ICrossReference>();
-            this._metadataStructureRef = new List<ICrossReference>();
-            this._conceptSchemeRef = new List<ICrossReference>();
-            this._categorySchemeRef = new List<ICrossReference>();
-            this._orgSchemeRef = new List<ICrossReference>();
-            this._hierCodelistRef = new List<ICrossReference>();
+            _keyFamilyRef = new List<ICrossReference>();
+            _metadataStructureRef = new List<ICrossReference>();
+            _conceptSchemeRef = new List<ICrossReference>();
+            _categorySchemeRef = new List<ICrossReference>();
+            _orgSchemeRef = new List<ICrossReference>();
+            _hierCodelistRef = new List<ICrossReference>();
 
             foreach (StructureOrUsageReferenceType relStrucType in relStrucTypeList)
             {
@@ -148,22 +148,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 switch (structureReference.TargetReference.EnumType)
                 {
                     case SdmxStructureEnumType.Dsd:
-                        this._keyFamilyRef.Add(structureReference);
+                        _keyFamilyRef.Add(structureReference);
                         break;
                     case SdmxStructureEnumType.Msd:
-                        this._metadataStructureRef.Add(structureReference);
+                        _metadataStructureRef.Add(structureReference);
                         break;
                     case SdmxStructureEnumType.ConceptScheme:
-                        this._conceptSchemeRef.Add(structureReference);
+                        _conceptSchemeRef.Add(structureReference);
                         break;
                     case SdmxStructureEnumType.CategoryScheme:
-                        this._categorySchemeRef.Add(structureReference);
+                        _categorySchemeRef.Add(structureReference);
                         break;
                     case SdmxStructureEnumType.OrganisationUnitScheme:
-                        this._orgSchemeRef.Add(structureReference);
+                        _orgSchemeRef.Add(structureReference);
                         break;
                     case SdmxStructureEnumType.HierarchicalCodelist:
-                        this._hierCodelistRef.Add(structureReference);
+                        _hierCodelistRef.Add(structureReference);
                         break;
                     default:
                         throw new SdmxSemmanticException(
@@ -194,47 +194,47 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 throw new ArgumentNullException("relStrucType");
             }
 
-            this._keyFamilyRef = new List<ICrossReference>();
-            this._metadataStructureRef = new List<ICrossReference>();
-            this._conceptSchemeRef = new List<ICrossReference>();
-            this._categorySchemeRef = new List<ICrossReference>();
-            this._orgSchemeRef = new List<ICrossReference>();
-            this._hierCodelistRef = new List<ICrossReference>();
+            _keyFamilyRef = new List<ICrossReference>();
+            _metadataStructureRef = new List<ICrossReference>();
+            _conceptSchemeRef = new List<ICrossReference>();
+            _categorySchemeRef = new List<ICrossReference>();
+            _orgSchemeRef = new List<ICrossReference>();
+            _hierCodelistRef = new List<ICrossReference>();
 
             // get list of key family ref
             if (relStrucType.KeyFamilyRef != null)
             {
-                this.BuildKeyFamilyRef(relStrucType);
+                BuildKeyFamilyRef(relStrucType);
             }
 
             // get list of metadata structure ref
             if (relStrucType.MetadataStructureRef != null)
             {
-                this.BuildMetadataStructureRef(relStrucType);
+                BuildMetadataStructureRef(relStrucType);
             }
 
             // get list of concept scheme ref
             if (relStrucType.ConceptSchemeRef != null)
             {
-                this.BuildConceptSchemeRef(relStrucType);
+                BuildConceptSchemeRef(relStrucType);
             }
 
             // get list of category scheme ref
             if (relStrucType.CategorySchemeRef != null)
             {
-                this.BuildCategorySchemeRef(relStrucType);
+                BuildCategorySchemeRef(relStrucType);
             }
 
             // get list of organisation scheme ref
             if (relStrucType.OrganisationSchemeRef != null)
             {
-                this.BuildOrganisationSchemeRef(relStrucType);
+                BuildOrganisationSchemeRef(relStrucType);
             }
 
             // get list of hierarchical codelist ref
             if (relStrucType.HierarchicalCodelistRef != null)
             {
-                this.BuildHierarchicalCodelistRef(relStrucType);
+                BuildHierarchicalCodelistRef(relStrucType);
             }
         }
 
@@ -245,7 +245,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             get
             {
-                return new List<ICrossReference>(this._categorySchemeRef);
+                return new List<ICrossReference>(_categorySchemeRef);
             }
         }
 
@@ -256,7 +256,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             get
             {
-                return new List<ICrossReference>(this._conceptSchemeRef);
+                return new List<ICrossReference>(_conceptSchemeRef);
             }
         }
 
@@ -271,7 +271,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             get
             {
-                return new List<ICrossReference>(this._keyFamilyRef);
+                return new List<ICrossReference>(_keyFamilyRef);
             }
         }
 
@@ -282,7 +282,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             get
             {
-                return new List<ICrossReference>(this._hierCodelistRef);
+                return new List<ICrossReference>(_hierCodelistRef);
             }
         }
 
@@ -293,7 +293,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             get
             {
-                return new List<ICrossReference>(this._metadataStructureRef);
+                return new List<ICrossReference>(_metadataStructureRef);
             }
         }
 
@@ -304,7 +304,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             get
             {
-                return new List<ICrossReference>(this._orgSchemeRef);
+                return new List<ICrossReference>(_orgSchemeRef);
             }
         }
 
@@ -325,35 +325,35 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var that = (IRelatedStructures)sdmxObject;
-                if (!ObjectUtil.EquivalentCollection(this._keyFamilyRef, that.DataStructureRef))
+                if (!ObjectUtil.EquivalentCollection(_keyFamilyRef, that.DataStructureRef))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.EquivalentCollection(this._metadataStructureRef, that.MetadataStructureRef))
+                if (!ObjectUtil.EquivalentCollection(_metadataStructureRef, that.MetadataStructureRef))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.EquivalentCollection(this._conceptSchemeRef, that.ConceptSchemeRef))
+                if (!ObjectUtil.EquivalentCollection(_conceptSchemeRef, that.ConceptSchemeRef))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.EquivalentCollection(this._categorySchemeRef, that.CategorySchemeRef))
+                if (!ObjectUtil.EquivalentCollection(_categorySchemeRef, that.CategorySchemeRef))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.EquivalentCollection(this._orgSchemeRef, that.OrgSchemeRef))
+                if (!ObjectUtil.EquivalentCollection(_orgSchemeRef, that.OrgSchemeRef))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.EquivalentCollection(this._hierCodelistRef, that.HierCodelistRef))
+                if (!ObjectUtil.EquivalentCollection(_hierCodelistRef, that.HierCodelistRef))
                 {
                     return false;
                 }
@@ -374,11 +374,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 if (hierCode.URN != null)
                 {
-                    this._hierCodelistRef.Add(new CrossReferenceImpl(this, hierCode.URN));
+                    _hierCodelistRef.Add(new CrossReferenceImpl(this, hierCode.URN));
                 }
                 else
                 {
-                    this._hierCodelistRef.Add(
+                    _hierCodelistRef.Add(
                         new CrossReferenceImpl(this, hierCode.AgencyID, hierCode.HierarchicalCodelistID, hierCode.Version, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCodelist)));
                 }
             }
@@ -394,11 +394,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 if (orgScheme.URN != null)
                 {
-                    this._orgSchemeRef.Add(new CrossReferenceImpl(this, orgScheme.URN));
+                    _orgSchemeRef.Add(new CrossReferenceImpl(this, orgScheme.URN));
                 }
                 else
                 {
-                    this._orgSchemeRef.Add(
+                    _orgSchemeRef.Add(
                         new CrossReferenceImpl(this, orgScheme.AgencyID, orgScheme.OrganisationSchemeID, orgScheme.Version, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationUnitScheme)));
                 }
             }
@@ -414,11 +414,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 if (catStruc.URN != null)
                 {
-                    this._categorySchemeRef.Add(new CrossReferenceImpl(this, catStruc.URN));
+                    _categorySchemeRef.Add(new CrossReferenceImpl(this, catStruc.URN));
                 }
                 else
                 {
-                    this._categorySchemeRef.Add(
+                    _categorySchemeRef.Add(
                         new CrossReferenceImpl(this, catStruc.AgencyID, catStruc.CategorySchemeID, catStruc.Version, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CategoryScheme)));
                 }
             }
@@ -434,11 +434,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 if (conStruc.URN != null)
                 {
-                    this._conceptSchemeRef.Add(new CrossReferenceImpl(this, conStruc.URN));
+                    _conceptSchemeRef.Add(new CrossReferenceImpl(this, conStruc.URN));
                 }
                 else
                 {
-                    this._conceptSchemeRef.Add(new CrossReferenceImpl(this, conStruc.AgencyID, conStruc.ConceptSchemeID, conStruc.Version, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme)));
+                    _conceptSchemeRef.Add(new CrossReferenceImpl(this, conStruc.AgencyID, conStruc.ConceptSchemeID, conStruc.Version, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme)));
                 }
             }
         }
@@ -453,11 +453,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 if (metStruc.URN != null)
                 {
-                    this._metadataStructureRef.Add(new CrossReferenceImpl(this, metStruc.URN));
+                    _metadataStructureRef.Add(new CrossReferenceImpl(this, metStruc.URN));
                 }
                 else
                 {
-                    this._metadataStructureRef.Add(
+                    _metadataStructureRef.Add(
                         new CrossReferenceImpl(this, metStruc.MetadataStructureAgencyID, metStruc.MetadataStructureID, metStruc.Version, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Msd)));
                 }
             }
@@ -473,11 +473,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 if (keyFam.URN != null)
                 {
-                    this._keyFamilyRef.Add(new CrossReferenceImpl(this, keyFam.URN));
+                    _keyFamilyRef.Add(new CrossReferenceImpl(this, keyFam.URN));
                 }
                 else
                 {
-                    this._keyFamilyRef.Add(new CrossReferenceImpl(this, keyFam.KeyFamilyAgencyID, keyFam.KeyFamilyID, keyFam.Version, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd)));
+                    _keyFamilyRef.Add(new CrossReferenceImpl(this, keyFam.KeyFamilyAgencyID, keyFam.KeyFamilyID, keyFam.Version, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd)));
                 }
             }
         }
@@ -489,11 +489,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         ///     The structure references.
         /// </param>
         /// <returns>
-        ///     The <see cref="IList{ICrossReference}" /> .
+        ///     The <see cref="List{ICrossReference}" /> .
         /// </returns>
-        private IList<ICrossReference> CreateCrossReferenceList(IEnumerable<IStructureReference> structureReferences)
+        private List<ICrossReference> CreateCrossReferenceList(IEnumerable<IStructureReference> structureReferences)
         {
-            IList<ICrossReference> retrurnList = new List<ICrossReference>();
+            var retrurnList = new List<ICrossReference>();
             if (structureReferences != null)
             {
                 foreach (IStructureReference currentStructureReference in structureReferences)

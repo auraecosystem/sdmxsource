@@ -22,15 +22,13 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Text;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
     /// <summary>
     ///     The mutable implementation of the annotation url.
     /// </summary>
@@ -73,8 +71,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         public AnnotationUrlMutableCore(string locale, string uri)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AnnotationUrl))
         {
-            this._locale = locale;
-            this._uri = uri;
+            _locale = locale;
+            _uri = uri;
         }
 
         /// <summary>
@@ -84,10 +82,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         public AnnotationUrlMutableCore(IAnnotationURL annotationURL)
             : base(annotationURL)
         {
-            this._locale = annotationURL.Locale;
+            _locale = annotationURL.Locale;
             if (annotationURL.Uri != null)
             {
-                this._uri = annotationURL.Uri.ToString();
+                _uri = annotationURL.Uri.ToString();
             }
         }
 
@@ -98,12 +96,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._locale;
+                return _locale;
             }
 
             set
             {
-                this._locale = value;
+                _locale = value;
             }
         }
 
@@ -114,12 +112,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._uri;
+                return _uri;
             }
 
             set
             {
-                this._uri = value;
+                _uri = value;
             }
         }
     }

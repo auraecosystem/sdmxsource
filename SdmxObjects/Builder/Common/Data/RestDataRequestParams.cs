@@ -21,16 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Collections.Immutable;
+using System.Linq;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Collections.Immutable;
-    using System.Linq;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common;
-    using Org.Sdmxsource.Util.Extensions;
-
     /// <summary> 
     /// Used for carrying rest data request parameters 
     /// </summary> 
@@ -65,28 +64,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
                                      IDictionary<string, string> queryParameters)
         {
 
-            this._apiVersion = apiVersion;
+            _apiVersion = apiVersion;
             if (apiVersion == RestApiVersion.V2)
             {
-                this._context = context ?? throw new ArgumentNullException(nameof(context));
-                this._agencyID = agencyID ?? throw new ArgumentNullException(nameof(agencyID));
-                this._resourceID = resourceID ?? throw new ArgumentNullException(nameof(resourceID));
-                this._version = version ?? throw new ArgumentNullException(nameof(version));
-                this._flowRef = null;
-                this._providerRef = null;
+                _context = context ?? throw new ArgumentNullException(nameof(context));
+                _agencyID = agencyID ?? throw new ArgumentNullException(nameof(agencyID));
+                _resourceID = resourceID ?? throw new ArgumentNullException(nameof(resourceID));
+                _version = version ?? throw new ArgumentNullException(nameof(version));
+                _flowRef = null;
+                _providerRef = null;
             }
             else
             {
-                this._context = null;
-                this._agencyID = null;
-                this._resourceID = null;
-                this._version = null;
-                this._flowRef = flowRef ?? throw new ArgumentNullException(nameof(flowRef));
-                this._providerRef = providerRef ?? throw new ArgumentNullException(nameof(providerRef));
+                _context = null;
+                _agencyID = null;
+                _resourceID = null;
+                _version = null;
+                _flowRef = flowRef ?? throw new ArgumentNullException(nameof(flowRef));
+                _providerRef = providerRef ?? throw new ArgumentNullException(nameof(providerRef));
             }
 
-            this._key = key;
-            this._queryParameters = queryParameters;
+            _key = key;
+            _queryParameters = queryParameters;
         }
 
         public static RestDataRequestParams CreateV1RequestParams(string flowRef, string key, string providerRef, IDictionary<string, string> queryParameters)

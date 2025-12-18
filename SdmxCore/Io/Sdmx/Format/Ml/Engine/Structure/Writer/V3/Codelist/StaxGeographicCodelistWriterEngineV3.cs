@@ -72,7 +72,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Codelist
             WriteCodes(maint.Items, externalLinks, writer);
         }
 
-        private void WriteCodes(IList<IGeoFeatureSetCode> codes, IExternalMaintainableLinks externalMaintainableLinks, StaxWriter writer)
+        private static void WriteCodes(IList<IGeoFeatureSetCode> codes, IExternalMaintainableLinks externalMaintainableLinks, StaxWriter writer)
         {
             foreach (IGeoFeatureSetCode code in codes)
             {              

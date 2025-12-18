@@ -22,23 +22,23 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using Io.Sdmx.Api.Singleton;
+using Io.Sdmx.Api.Xml;
+using Io.Sdmx.Format.Ml.Api.Engine;
+using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
+using Io.Sdmx.Format.Ml.Util;
+using Io.Sdmx.Utils.Core.Application;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping.V3;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping.V3;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.RepresentationMap
 {
-    using System.Collections.Generic;
-    using Io.Sdmx.Api.Singleton;
-    using Io.Sdmx.Api.Xml;
-    using Io.Sdmx.Format.Ml.Api.Engine;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
-    using Io.Sdmx.Format.Ml.Util;
-    using Io.Sdmx.Utils.Core.Application;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping.V3;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping.V3;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-
     public class StaxRepresentationMapReaderEngineV3 : IStaxMaintainableReaderEngine<IRepresentationMapObject>, IFusionSingleton
     {
 
@@ -68,14 +68,14 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.RepresentationMap
 
         public ISdmxObjects ObtainObjectsFromSDMX(IStaxReader reader)
         {
-            ISdmxObjects objects = new SdmxObjectsImpl();
+            var objects = new SdmxObjectsImpl();
             objects.AddIdentifiables(ProcessSDMX(reader));
             return objects;
         }
 
         public ISet<IRepresentationMapObject> ProcessSDMX(IStaxReader reader)
         {
-            ISet<IRepresentationMapObject> returnSet = new HashSet<IRepresentationMapObject>();
+            var returnSet = new HashSet<IRepresentationMapObject>();
 
             string containerElement = reader.ElementName;
             while (reader.MoveNextNode())
@@ -111,9 +111,9 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.RepresentationMap
         /// </param>
         /// <returns>
         /// </returns> 
-        private IRepresentationMapObject ProcessMaint(IStaxReader reader)
+        private static IRepresentationMapObject ProcessMaint(IStaxReader reader)
         {
-            IRepresentationMapMutableObject IreturnObject = new RepresentationMapMutableCore();
+            var IreturnObject = new RepresentationMapMutableCore();
 
             StaxMaintainableUtilV3.ProcessObject(IreturnObject, reader);
 
@@ -158,7 +158,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.RepresentationMap
         /// <returns>
         /// 
         /// </returns> 
-        private void ProcessMappedRelationship(IStaxReader reader, IRepresentationMapMutableObject mutable)
+        private static void ProcessMappedRelationship(IStaxReader reader, RepresentationMapMutableCore mutable)
         {
             IMappedRelationshipMutableObject mr = mutable.AddMappedRelationship();
 

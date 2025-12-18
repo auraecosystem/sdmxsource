@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+
 namespace Org.Sdmxsource.Sdmx.Util.Date
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-
     /// <summary>
     ///     The periodicity factory.
     /// </summary>
@@ -36,7 +36,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <summary>
         ///     The time format to periodicities dictionary
         /// </summary>
-        private static readonly IDictionary<TimeFormatEnumType, IPeriodicity> _periodicities =
+        private static readonly Dictionary<TimeFormatEnumType, IPeriodicity> _periodicities =
             new Dictionary<TimeFormatEnumType, IPeriodicity>();
 
         /// <summary>

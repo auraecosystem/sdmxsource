@@ -21,15 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Io.Sdmx.Utils.Core.Object
 {
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Linq;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Util.Extensions;
-
     /// <summary> 
     /// Utility class providing helper methods for generic Objects. 
     /// </summary> 
@@ -177,7 +176,7 @@ namespace Io.Sdmx.Utils.Core.Object
 
         public static bool IsInteger(string s, int radix)
         {
-            if (s.Any())
+            if (s.Length > 0)
             {
                 return false;
             }
@@ -713,7 +712,7 @@ namespace Io.Sdmx.Utils.Core.Object
         /// </returns> 
         public static bool ValidCollection<T>(ICollection<T> collection)
         {
-            return collection != null && collection.Any();
+            return collection != null && collection.Count > 0;
         }
 
         /// <summary> 

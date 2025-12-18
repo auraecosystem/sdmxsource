@@ -21,23 +21,21 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Util.Attributes;
+
+using AnnotationsType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.AnnotationsType;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
-    #region Using directives
-
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Util.Attributes;
-
-    using AnnotationsType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.AnnotationsType;
-
-    #endregion
-
     /// <summary>
     ///     The annotable core.
     /// </summary>
@@ -47,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     The annotations.
         /// </summary>
-        private readonly IList<IAnnotation> _annotations = new List<IAnnotation>();
+        private readonly List<IAnnotation> _annotations = new List<IAnnotation>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="AnnotableCore" /> class.
@@ -74,7 +72,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 foreach (IAnnotationMutableObject currentAnnotation in mutableObject.Annotations)
                 {
-                    this._annotations.Add(new AnnotationObjectCore(currentAnnotation, this));
+                    _annotations.Add(new AnnotationObjectCore(currentAnnotation, this));
                 }
             }
         }
@@ -115,7 +113,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     {
                         foreach (AnnotationType currentAnnotation in annotationType)
                         {
-                            this._annotations.Add(new AnnotationObjectCore(currentAnnotation, this));
+                            _annotations.Add(new AnnotationObjectCore(currentAnnotation, this));
                         }
                     }
                 }
@@ -143,7 +141,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.AnnotationType currentAnnotation in
                     annotationType.Annotation)
                 {
-                    this._annotations.Add(new AnnotationObjectCore(currentAnnotation, this));
+                    _annotations.Add(new AnnotationObjectCore(currentAnnotation, this));
                 }
             }
         }
@@ -169,7 +167,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationType currentAnnotation in
                     annotationType.Annotation)
                 {
-                    this._annotations.Add(new AnnotationObjectCore(currentAnnotation, this));
+                    _annotations.Add(new AnnotationObjectCore(currentAnnotation, this));
                 }
             }
         }
@@ -181,7 +179,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return new List<IAnnotation>(this._annotations);
+                return new List<IAnnotation>(_annotations);
             }
         }
 
@@ -195,8 +193,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </returns>
         public ISet<IAnnotation> GetAnnotationsByTitle(string title)
         {
-            ISet<IAnnotation> returnSet = new HashSet<IAnnotation>();
-            foreach (IAnnotation currentAnnotation in this._annotations)
+            var returnSet = new HashSet<IAnnotation>();
+            foreach (IAnnotation currentAnnotation in _annotations)
             {
                 if (currentAnnotation.Title != null && currentAnnotation.Title.Equals(title))
                 {
@@ -217,8 +215,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </returns>
         public ISet<IAnnotation> GetAnnotationsByType(string type)
         {
-            ISet<IAnnotation> returnSet = new HashSet<IAnnotation>();
-            foreach (IAnnotation currentAnnotation in this._annotations)
+            var returnSet = new HashSet<IAnnotation>();
+            foreach (IAnnotation currentAnnotation in _annotations)
             {
                 if (currentAnnotation.Type != null && currentAnnotation.Type.Equals(type))
                 {
@@ -236,7 +234,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <returns> The <see cref="bool" /> . </returns>
         public virtual bool HasAnnotationType(string annoationType)
         {
-            return this.GetAnnotationsByType(annoationType).Count > 0;
+            return GetAnnotationsByType(annoationType).Count > 0;
         }
 
         /// <summary>
@@ -259,7 +257,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             if (includeFinalProperties)
             {
                 IList<IAnnotation> thatAnnotations = annotableObject.Annotations;
-                if (!this.Equivalent(thatAnnotations, this._annotations, includeFinalProperties))
+                if (!Equivalent(thatAnnotations, _annotations, includeFinalProperties))
                 {
                     return false;
                 }
@@ -275,7 +273,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this._annotations, composites);
+            AddToCompositeSet(_annotations, composites);
             return composites;
         }
     }

@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IStructureVersionIncrementManager.cs" company="EUROSTAT">
 //   Date Created : 2013-02-20
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,10 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Parse
 {
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-
     /// <summary>
     ///     Increments the version of any maintainable beans if the bean already exists.  The rules are:
     ///     <ul>

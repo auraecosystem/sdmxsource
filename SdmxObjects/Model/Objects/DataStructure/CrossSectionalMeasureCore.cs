@@ -21,19 +21,19 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 {
-    using System;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Util.Extensions;
-
     /// <summary>
     ///     The cross sectional measure core.
     /// </summary>
@@ -67,19 +67,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             ICrossSectionalDataStructureObject parent)
             : base(itemMutableObject, parent)
         {
-            this._measureDimension = itemMutableObject.MeasureDimension;
-            this._code = itemMutableObject.Code;
+            _measureDimension = itemMutableObject.MeasureDimension;
+            _code = itemMutableObject.Code;
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.SafeGenerateUrn());
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, SafeGenerateUrn());
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.SafeGenerateUrn());
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, SafeGenerateUrn());
             }
         }
 
@@ -115,19 +115,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 createdFrom.PassNoNull("createdFrom").conceptRef, 
                 parent)
         {
-            this._measureDimension = createdFrom.measureDimension;
-            this._code = createdFrom.code;
+            _measureDimension = createdFrom.measureDimension;
+            _code = createdFrom.code;
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.SafeGenerateUrn());
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, SafeGenerateUrn());
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.SafeGenerateUrn());
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, SafeGenerateUrn());
             }
         }
 
@@ -138,7 +138,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                return this._code;
+                return _code;
             }
         }
 
@@ -149,7 +149,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                return this._measureDimension;
+                return _measureDimension;
             }
         }
 
@@ -170,9 +170,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
-                return this.DeepEqualsComponent((ICrossSectionalMeasure)sdmxObject, includeFinalProperties);
+                return DeepEqualsComponent((ICrossSectionalMeasure)sdmxObject, includeFinalProperties);
             }
 
             return false;
@@ -215,22 +215,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (this._measureDimension == null)
+            if (_measureDimension == null)
             {
                 throw new SdmxSemmanticException(
                     "Cross Sectional Measure Dimensions missing mandatory Measure Dimensions reference");
             }
 
-            if (this._code == null)
+            if (_code == null)
             {
                 throw new SdmxSemmanticException("Cross Sectional Measure Dimensions missing mandatory Code reference");
             }
 
-            if (((ICrossSectionalDataStructureObject)this.MaintainableParent).GetDimension(this._measureDimension)
+            if (((ICrossSectionalDataStructureObject)MaintainableParent).GetDimension(_measureDimension)
                 == null)
             {
                 throw new SdmxSemmanticException(
-                    "Cross Sectional Measure Dimensions references non-existent dimension " + this._measureDimension);
+                    "Cross Sectional Measure Dimensions references non-existent dimension " + _measureDimension);
             }
         }
 

@@ -21,19 +21,19 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Collections.ObjectModel;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry;
-
     /// <summary>
     ///     The subscription mutable core.
     /// </summary>
@@ -43,12 +43,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <summary>
         ///     The http post to.
         /// </summary>
-        private readonly IList<string> _httpPostTo;
+        private readonly List<string> _httpPostTo;
 
         /// <summary>
         ///     The mail to.
         /// </summary>
-        private readonly IList<string> _mailTo;
+        private readonly List<string> _mailTo;
 
         /// <summary>
         ///     The owner.
@@ -58,7 +58,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <summary>
         ///     The references.
         /// </summary>
-        private IList<IStructureReference> _references;
+        private List<IStructureReference> _references;
 
         /// <summary>
         ///     The subscription type.
@@ -71,9 +71,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         public SubscriptionMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Subscription))
         {
-            this._mailTo = new List<string>();
-            this._httpPostTo = new List<string>();
-            this._references = new List<IStructureReference>();
+            _mailTo = new List<string>();
+            _httpPostTo = new List<string>();
+            _references = new List<IStructureReference>();
         }
 
         /// <summary>
@@ -85,30 +85,30 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         public SubscriptionMutableCore(ISubscriptionObject subscription)
             : base(subscription)
         {
-            this._mailTo = new List<string>();
-            this._httpPostTo = new List<string>();
-            this._references = new List<IStructureReference>();
+            _mailTo = new List<string>();
+            _httpPostTo = new List<string>();
+            _references = new List<IStructureReference>();
             if (subscription.HTTPPostTo != null)
             {
-                this._httpPostTo = new List<string>(subscription.HTTPPostTo);
+                _httpPostTo = new List<string>(subscription.HTTPPostTo);
             }
 
             if (subscription.MailTo != null)
             {
-                this._mailTo = new List<string>(subscription.MailTo);
+                _mailTo = new List<string>(subscription.MailTo);
             }
 
             if (subscription.References != null)
             {
                 foreach (IStructureReference structureReference in subscription.References)
                 {
-                    this._references.Add(structureReference.CreateCopy());
+                    _references.Add(structureReference.CreateCopy());
                 }
             }
 
-            this.StructureType = subscription.StructureType;
-            this._owner = subscription.Owner.CreateMutableInstance();
-            this._subscriptionType = subscription.SubscriptionType;
+            StructureType = subscription.StructureType;
+            _owner = subscription.Owner.CreateMutableInstance();
+            _subscriptionType = subscription.SubscriptionType;
         }
 
         /// <summary>
@@ -118,7 +118,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._httpPostTo;
+                return _httpPostTo;
             }
         }
 
@@ -140,7 +140,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._mailTo;
+                return _mailTo;
             }
         }
 
@@ -151,12 +151,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._owner;
+                return _owner;
             }
 
             set
             {
-                this._owner = value;
+                _owner = value;
             }
         }
 
@@ -167,7 +167,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return new ReadOnlyCollection<IStructureReference>(this._references);
+                return new ReadOnlyCollection<IStructureReference>(_references);
             }
         }
 
@@ -178,12 +178,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._subscriptionType;
+                return _subscriptionType;
             }
 
             set
             {
-                this._subscriptionType = value;
+                _subscriptionType = value;
             }
         }
 
@@ -195,12 +195,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// </param>
         public virtual void AddReference(IStructureReference reference)
         {
-            if (this._references == null)
+            if (_references == null)
             {
-                this._references = new List<IStructureReference>();
+                _references = new List<IStructureReference>();
             }
 
-            this._references.Add(reference);
+            _references.Add(reference);
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="MetadataSetSuperObject.cs" company="EUROSTAT">
 //   Date Created : 2016-02-15
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,20 +21,20 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Metadata;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Metadata;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
-
     /// <summary>
     ///     MetadataSetSuperObject class
     /// </summary>
@@ -74,20 +74,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
                 throw new ArgumentNullException("retrievalManager");
             }
 
-            this._builtFrom = builtFrom;
-            this._metadataStructure =
+            _builtFrom = builtFrom;
+            _metadataStructure =
                 retrievalManager.GetIdentifiableObject<IMetadataStructureDefinitionObject>(builtFrom.MsdReference);
             if (builtFrom.DataProviderReference != null)
             {
-                this._dataProvider = retrievalManager.GetIdentifiableObject<IDataProvider>(builtFrom.DataProviderReference);
+                _dataProvider = retrievalManager.GetIdentifiableObject<IDataProvider>(builtFrom.DataProviderReference);
             }
 
             if (builtFrom.Reports != null)
             {
                 foreach (IMetadataReport currentMr in builtFrom.Reports)
                 {
-                    IReportStructure rs = this.GetReportStructure(currentMr, this._metadataStructure.ReportStructures);
-                    this._reports.Add(new MetadataReportSuperObject(rs, currentMr, retrievalManager));
+                    IReportStructure rs = GetReportStructure(currentMr, _metadataStructure.ReportStructures);
+                    _reports.Add(new MetadataReportSuperObject(rs, currentMr, retrievalManager));
                 }
             }
         }
@@ -102,7 +102,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return this._builtFrom;
+                return _builtFrom;
             }
         }
 
@@ -118,16 +118,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
             {
                 ISet<IMaintainableObject> returnSet = base.CompositeObjects;
 
-                returnSet.Add(this._metadataStructure);
+                returnSet.Add(_metadataStructure);
 
-                if (this._dataProvider != null)
+                if (_dataProvider != null)
                 {
-                    returnSet.Add(this._dataProvider.MaintainableParent);
+                    returnSet.Add(_dataProvider.MaintainableParent);
                 }
 
-                if (this._reports != null)
+                if (_reports != null)
                 {
-                    foreach (IMetadataReportSuperObject report in this._reports)
+                    foreach (IMetadataReportSuperObject report in _reports)
                     {
                         foreach (IMaintainableObject co in report.CompositeObjects)
                         {
@@ -147,7 +147,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return this._dataProvider;
+                return _dataProvider;
             }
         }
 
@@ -159,7 +159,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return this._metadataStructure;
+                return _metadataStructure;
             }
         }
 
@@ -170,7 +170,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return this._builtFrom.PublicationPeriod;
+                return _builtFrom.PublicationPeriod;
             }
         }
 
@@ -181,7 +181,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return this._builtFrom.PublicationYear;
+                return _builtFrom.PublicationYear;
             }
         }
 
@@ -192,7 +192,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return this._builtFrom.ReportingBeginDate;
+                return _builtFrom.ReportingBeginDate;
             }
         }
 
@@ -203,7 +203,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return this._builtFrom.ReportingEndDate;
+                return _builtFrom.ReportingEndDate;
             }
         }
 
@@ -214,7 +214,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return new List<IMetadataReportSuperObject>(this._reports);
+                return new List<IMetadataReportSuperObject>(_reports);
             }
         }
 
@@ -225,7 +225,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return this._builtFrom.ValidFromDate;
+                return _builtFrom.ValidFromDate;
             }
         }
 
@@ -236,7 +236,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return this._builtFrom.ValidToDate;
+                return _builtFrom.ValidToDate;
             }
         }
 
@@ -247,7 +247,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// <param name="reportStructures">The report structures.</param>
         /// <returns>The report structure</returns>
         /// <exception cref="SdmxSemmanticException">Can not find reference to report structure with id  + currentMR.id</exception>
-        private IReportStructure GetReportStructure(IMetadataReport currentMr, IList<IReportStructure> reportStructures)
+        private static IReportStructure GetReportStructure(IMetadataReport currentMr, IList<IReportStructure> reportStructures)
         {
             foreach (IReportStructure currentRs in reportStructures)
             {

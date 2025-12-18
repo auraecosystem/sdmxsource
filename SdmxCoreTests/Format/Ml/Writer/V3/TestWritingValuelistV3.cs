@@ -21,12 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using SdmxCoreTests.Format.Ml.Writer.Generic;
+
 namespace SdmxCoreTests.Format.Ml.Writer.V3
 {
-    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using SdmxCoreTests.Format.Ml.Writer.Generic;
-
     /// <summary>  
     ///  Writes in version 3.0 format - the response files are in src/test/resources/engine/structure/3.0/ValueList   
     ///  and the names follow the test names, which are in the abstract supertype  

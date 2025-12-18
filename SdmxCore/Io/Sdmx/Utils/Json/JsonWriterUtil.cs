@@ -21,16 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Io.Sdmx.Utils.Core.Object;
+using Org.Sdmxsource.Json;
+using System.IO;
+using System;
+using System.Text;
+using System.Collections.Generic;
+
 namespace Io.Sdmx.Utils.Json
 {
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Io.Sdmx.Utils.Core.Object;
-    using Org.Sdmxsource.Json;
-    using System.IO;
-    using System;
-    using System.Text;
-    using System.Collections.Generic;
-
     /// <summary> 
     /// Json Utility class for output using the JsonGenerator 
     /// </summary> 

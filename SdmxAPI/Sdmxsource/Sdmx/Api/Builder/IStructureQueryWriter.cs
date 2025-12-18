@@ -21,10 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common;
+
 namespace Org.Sdmxsource.Sdmx.Api.Builder
 {
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common;
-
     public interface IStructureQueryWriter<out T>
     {
         /// <summary>

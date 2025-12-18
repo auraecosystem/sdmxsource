@@ -22,7 +22,6 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using System;
 using System.Text.RegularExpressions;
 using NUnit.Framework;
 using Org.Sdmxsource.Util.Regexpr;

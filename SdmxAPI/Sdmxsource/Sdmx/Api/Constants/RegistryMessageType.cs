@@ -21,15 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    #region Using directives
-
-    using System;
-    using System.Collections.Generic;
-
-    #endregion
-
     /// <summary>
     ///     Contains a list of all the Registry Message Types as found under the RegistryInterfaceDocument XML node
     ///     <p />
@@ -332,13 +330,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             string twoPointOneType)
             : base(enumType)
         {
-            this._enumType = enumType;
-            this._artifactType = artifactType;
-            this._type = type;
-            this._twoPointOneType = twoPointOneType;
-            if (this.TwoPointOneType == null)
+            _enumType = enumType;
+            _artifactType = artifactType;
+            _type = type;
+            _twoPointOneType = twoPointOneType;
+            if (TwoPointOneType == null)
             {
-                this._twoPointOneType = type;
+                _twoPointOneType = type;
             }
         }
 
@@ -360,7 +358,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._artifactType;
+                return _artifactType;
             }
         }
 
@@ -375,7 +373,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._type;
+                return _type;
             }
         }
 
@@ -386,7 +384,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._twoPointOneType;
+                return _twoPointOneType;
             }
         }
 
@@ -440,7 +438,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// </returns>
         public bool IsNotifyEvent()
         {
-            return this._enumType == RegistryMessageEnumType.NotifyRegistryEvent;
+            return _enumType == RegistryMessageEnumType.NotifyRegistryEvent;
         }
 
         /// <summary>
@@ -456,7 +454,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// </returns>
         public bool IsQueryRequest()
         {
-            switch (this._enumType)
+            switch (_enumType)
             {
                 case RegistryMessageEnumType.QueryProvisionRequest:
                 case RegistryMessageEnumType.QueryRegistrationRequest:
@@ -481,7 +479,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// </returns>
         public bool IsQueryResponse()
         {
-            switch (this._enumType)
+            switch (_enumType)
             {
                 case RegistryMessageEnumType.QueryProvisionResponse:
                 case RegistryMessageEnumType.QueryRegistrationResponse:
@@ -500,7 +498,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// </returns>
         public bool IsSubmissionRequest()
         {
-            switch (this._enumType)
+            switch (_enumType)
             {
                 case RegistryMessageEnumType.SubmitStructureRequest:
                 case RegistryMessageEnumType.SubmitProvisionRequest:
@@ -526,7 +524,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// </returns>
         public bool IsSubmissionResponse()
         {
-            switch (this._enumType)
+            switch (_enumType)
             {
                 case RegistryMessageEnumType.SubmitStructureResponse:
                 case RegistryMessageEnumType.SubmitProvisionResponse:

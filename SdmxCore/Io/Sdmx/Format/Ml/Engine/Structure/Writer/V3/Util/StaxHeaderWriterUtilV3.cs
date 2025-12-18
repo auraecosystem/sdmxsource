@@ -22,16 +22,16 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Io.Sdmx.Utils.Core.Xml;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Util.Date;
+using System;
+using Org.Sdmxsource.Util;
+using System.Collections.Generic;
+
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util
 {
-    using Io.Sdmx.Utils.Core.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Util.Date;
-    using System;
-    using Org.Sdmxsource.Util;
-    using System.Collections.Generic;
-
     public class StaxHeaderWriterUtilV3
     {
         public static void WriteHeader(StaxWriter writer, Namespace messageNs, IHeader header, bool includeReceiver, bool isRegistryInterfaceMessage)

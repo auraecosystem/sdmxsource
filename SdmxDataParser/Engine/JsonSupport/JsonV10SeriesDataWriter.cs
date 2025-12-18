@@ -28,34 +28,31 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using Org.Sdmxsource.Sdmx.Api.Model.Header;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+
+using log4net;
+
+using Org.Sdmxsource.Json;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model;
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
+using Org.Sdmxsource.Sdmx.DataParser.Model;
+using Org.Sdmxsource.Sdmx.Util.Date;
+using Org.Sdmxsource.Translator;
+using Org.Sdmxsource.Util;
 
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Globalization;
-    using System.IO;
-    using System.Linq;
-    using System.Reflection;
-
-    using log4net;
-
-    using Org.Sdmxsource.Json;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
-    using Org.Sdmxsource.Sdmx.DataParser.Model;
-    using Org.Sdmxsource.Sdmx.Util.Date;
-    using Org.Sdmxsource.Translator;
-    using Org.Sdmxsource.Util;
-
     /// <summary>
     /// SeriesDataWriter class.
     /// </summary>
@@ -106,13 +103,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             try
             {
-                this.CloseDataSet(true);
+                CloseDataSet(true);
 
-                this.JsonGenerator.WriteEnd(); // Closes dataSets array
+                JsonGenerator.WriteEnd(); // Closes dataSets array
 
-                this.WriteStructure();
+                WriteStructure();
 
-                this.WriteErrors();
+                WriteErrors();
             }
             catch (IOException e)
             {
@@ -120,7 +117,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             }
             finally
             {
-                this.JsonGenerator.Close();
+                JsonGenerator.Close();
             }
         }
 
@@ -132,12 +129,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         {
             base.StartSeries(annotations);
 
-            if (!this._seriesArrayStarted)
+            if (!_seriesArrayStarted)
             {
                 _log.Debug("{series}");
-                this.JsonGenerator.WriteObjectFieldStart("series");
+                JsonGenerator.WriteObjectFieldStart("series");
 
-                this._seriesArrayStarted = true;
+                _seriesArrayStarted = true;
             }
         }
 
@@ -146,19 +143,19 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </summary>
         protected override void CloseSeries()
         {
-            if (!this._seriesArrayStarted)
+            if (!_seriesArrayStarted)
             {
                 return;
             }
 
-            this.CloseObservations();
+            CloseObservations();
 
             // If series array has been started at the previous dataset then close it
-             this.JsonGenerator.WriteEnd(); // Closes the last series key object written
+             JsonGenerator.WriteEnd(); // Closes the last series key object written
 
-            this.JsonGenerator.WriteEnd(); // Closes "series" object
+            JsonGenerator.WriteEnd(); // Closes "series" object
 
-            this._seriesArrayStarted = false;
+            _seriesArrayStarted = false;
         }
 
         /// <summary>
@@ -166,12 +163,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </summary>
         protected override void CloseObservations()
         {
-            if (this.CurrentPosition != DataPosition.Observation && this.CurrentPosition != DataPosition.ObservationAttribute)
+            if (CurrentPosition != DataPosition.Observation && CurrentPosition != DataPosition.ObservationAttribute)
             {
                 return;
             }
 
-            this.JsonGenerator.WriteEnd(); // Closes observations object
+            JsonGenerator.WriteEnd(); // Closes observations object
         }
 
         /// <summary>
@@ -180,68 +177,68 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         protected override void WriteAttributes()
         {
             _log.Debug("{attributes}");
-            this.JsonGenerator.WriteObjectFieldStart("attributes");
-            this.JsonGenerator.WriteArrayFieldStart("dataSet");
+            JsonGenerator.WriteObjectFieldStart("attributes");
+            JsonGenerator.WriteArrayFieldStart("dataSet");
 
-            foreach (var attr in this.DataStructureDefinition.DatasetAttributes)
+            foreach (var attr in DataStructureDefinition.DatasetAttributes)
             {
-                var superAttr = (IAttributeSuperObject)this.CurrentDsdSuperObject.GetComponentById(attr.Id);
+                var superAttr = (IAttributeSuperObject)CurrentDsdSuperObject.GetComponentById(attr.Id);
 
                 if (superAttr != null)
                 {
-                    this.WriteComponent(superAttr, -1);
+                    WriteComponent(superAttr, -1);
                 }
             }
 
-            this.JsonGenerator.WriteEndArray();
+            JsonGenerator.WriteEndArray();
 
-            this.JsonGenerator.WriteArrayFieldStart("series");
+            JsonGenerator.WriteArrayFieldStart("series");
 
-            var seriesAttributes = this.CurrentDsdSuperObject.Attributes.Where(a =>
+            var seriesAttributes = CurrentDsdSuperObject.Attributes.Where(a =>
                 a.AttachmentLevel == AttributeAttachmentLevel.DimensionGroup ||
                 a.AttachmentLevel == AttributeAttachmentLevel.Group).ToList();
 
-            foreach (var attribute in this.DataStructureDefinition.Attributes.Where(a =>
+            foreach (var attribute in DataStructureDefinition.Attributes.Where(a =>
                 a.AttachmentLevel == AttributeAttachmentLevel.DimensionGroup || a.AttachmentLevel == AttributeAttachmentLevel.Group))
             {
-                if (attribute.AttachmentLevel == AttributeAttachmentLevel.DimensionGroup && attribute.DimensionReferences.Contains(this.DimensionAtObservation))
+                if (attribute.AttachmentLevel == AttributeAttachmentLevel.DimensionGroup && attribute.DimensionReferences.Contains(DimensionAtObservation))
                 {
                     continue;
                 }
 
                 if (attribute.AttachmentLevel == AttributeAttachmentLevel.Group)
                 {
-                    var group = this.CurrentDsdSuperObject.Groups.First(x => x.Id.Equals(attribute.AttachmentGroup));
+                    var group = CurrentDsdSuperObject.Groups.First(x => x.Id.Equals(attribute.AttachmentGroup));
 
-                    if (group.Dimensions.Any(x => x.Id.Equals(this.DimensionAtObservation)))
+                    if (group.Dimensions.Any(x => x.Id.Equals(DimensionAtObservation)))
                     {
                         continue;
                     }
                 }
 
-                this.WriteComponent(seriesAttributes.First(x => x.Id.Equals(attribute.Id)), -1);
+                WriteComponent(seriesAttributes.First(x => x.Id.Equals(attribute.Id)), -1);
             }
 
-            this.JsonGenerator.WriteEndArray();
+            JsonGenerator.WriteEndArray();
 
             _log.Debug("[observation]");
-            this.JsonGenerator.WriteArrayFieldStart("observation");
+            JsonGenerator.WriteArrayFieldStart("observation");
 
-            foreach (var attr in this.DataStructureDefinition.GetObservationAttributes(this.DimensionAtObservation))
+            foreach (var attr in DataStructureDefinition.GetObservationAttributes(DimensionAtObservation))
             {
-                var superAttr = (IAttributeSuperObject)this.CurrentDsdSuperObject.GetComponentById(attr.Id);
+                var superAttr = (IAttributeSuperObject)CurrentDsdSuperObject.GetComponentById(attr.Id);
 
                 if (superAttr != null)
                 {
-                    this.WriteComponent(superAttr, -1);
+                    WriteComponent(superAttr, -1);
                 }
             }
 
             _log.Debug("[/observation]");
-            this.JsonGenerator.WriteEndArray();
+            JsonGenerator.WriteEndArray();
 
             _log.Debug("{/attributes}");
-            this.JsonGenerator.WriteEndObject();
+            JsonGenerator.WriteEndObject();
         }
 
         /// <summary>
@@ -249,8 +246,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </summary>
         protected override void WriteDimensionsDataset()
         {
-            this.JsonGenerator.WriteArrayFieldStart("dataset");
-            this.JsonGenerator.WriteEndArray();
+            JsonGenerator.WriteArrayFieldStart("dataset");
+            JsonGenerator.WriteEndArray();
         }
 
         /// <summary>
@@ -259,16 +256,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         protected override void WriteDimensionsObservation()
         {
             _log.Debug("[observation]");
-            this.JsonGenerator.WriteArrayFieldStart("observation");
+            JsonGenerator.WriteArrayFieldStart("observation");
 
-            var dimension = this.DataStructureDefinition.GetDimension(this.DimensionAtObservation);
-            var superObject = this.CurrentDsdSuperObject.GetDimensionById(this.DimensionAtObservation);
+            var dimension = DataStructureDefinition.GetDimension(DimensionAtObservation);
+            var superObject = CurrentDsdSuperObject.GetDimensionById(DimensionAtObservation);
 
             // Note that a Dimensions' position is 1 indexed, but we need it 0-indexed, so subtract 1
-            this.WriteComponent(dimension, superObject, dimension.Position - 1);
+            WriteComponent(dimension, superObject, dimension.Position - 1);
 
             _log.Debug("[/observation]");
-            this.JsonGenerator.WriteEndArray();
+            JsonGenerator.WriteEndArray();
         }
 
         /// <summary>
@@ -277,14 +274,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         protected override void WriteDimensionsSeries()
         {
             _log.Debug("[series]");
-            this.JsonGenerator.WriteArrayFieldStart("series");
+            JsonGenerator.WriteArrayFieldStart("series");
 
             var position = 0;
             IDimensionSuperObject timeDimension = null;
 
-            foreach (var dimension in this.CurrentDsdSuperObject.Dimensions)
+            foreach (var dimension in CurrentDsdSuperObject.Dimensions)
             {
-                if (dimension.Id.Equals(this.DimensionAtObservation))
+                if (dimension.Id.Equals(DimensionAtObservation))
                 {
                     continue;
                 }
@@ -296,18 +293,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 }
                 else
                 {
-                    this.WriteComponent(dimension, position);
+                    WriteComponent(dimension, position);
                     position++;
                 }
             }
 
             if (timeDimension != null)
             {
-                this.WriteComponent(timeDimension, position);
+                WriteComponent(timeDimension, position);
             }
 
             _log.Debug("[/series]");
-            this.JsonGenerator.WriteEndArray();
+            JsonGenerator.WriteEndArray();
         }
 
         /// <summary>
@@ -318,8 +315,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         protected override void WriteObs(IObservation obs)
         {
-            this.WriteJsonObs(this.CurrentKey, this.PrevKey, obs);
-            this.PrevKey = this.CurrentKey;
+            WriteJsonObs(CurrentKey, PrevKey, obs);
+            PrevKey = CurrentKey;
         }
 
         /// <summary>
@@ -331,39 +328,39 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         private void WriteComponent(IComponent component, IComponentSuperObject superObject, int position)
         {
             _log.Debug("{}");
-            this.JsonGenerator.WriteStartObject();
-            this.JsonGenerator.WriteStringField("id", component.Id);
+            JsonGenerator.WriteStartObject();
+            JsonGenerator.WriteStringField("id", component.Id);
             base.WriteLocalizedText("name","names", superObject.Concept.Names);
 
             if (position >= 0)
             {
-                this.JsonGenerator.WriteNumberField("keyPosition", position);
+                JsonGenerator.WriteNumberField("keyPosition", position);
             }
 
             var isTime = component.Id.Equals(DimensionObject.TimeDimensionFixedId);
 
-            this.JsonGenerator.WriteArrayFieldStart("roles");
-            this.JsonGenerator.WriteString(component.ConceptRef.FullId); // Todo: to check!
-            this.JsonGenerator.WriteEndArray();
+            JsonGenerator.WriteArrayFieldStart("roles");
+            JsonGenerator.WriteString(component.ConceptRef.FullId); // Todo: to check!
+            JsonGenerator.WriteEndArray();
 
             _log.Debug("[values]");
-            this.JsonGenerator.WriteArrayFieldStart("values");
-            var allCodes = this.GetReportedValues(component.Id);
+            JsonGenerator.WriteArrayFieldStart("values");
+            var allCodes = GetReportedValues(component.Id);
 
             foreach (var currentCode in allCodes)
             {
                 _log.Debug("{}");
-                this.JsonGenerator.WriteStartObject();
+                JsonGenerator.WriteStartObject();
                 var id = currentCode;
 
                 if (isTime)
                 {
                     var start = DateUtil.FormatDate(DateUtil.FormatDate(currentCode, true), TimeFormatEnumType.DateTime);
                     var end = DateUtil.FormatDate(DateUtil.FormatDate(currentCode, false), TimeFormatEnumType.DateTime);
-                    this.JsonGenerator.WriteStringField("start", start);
-                    this.JsonGenerator.WriteStringField("end", end);
-                    this.JsonGenerator.WriteStringField("id", id);
-                    this.WriteLocalizedText("name", "names", currentCode);
+                    JsonGenerator.WriteStringField("start", start);
+                    JsonGenerator.WriteStringField("end", end);
+                    JsonGenerator.WriteStringField("id", id);
+                    WriteLocalizedText("name", "names", currentCode);
                 }
                 else
                 {
@@ -376,7 +373,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                         if (code != null)
                         {
                             id = code.Id;
-                            this.JsonGenerator.WriteStringField("id", id);
+                            JsonGenerator.WriteStringField("id", id);
                             WriteLocalizedText("name", "names", code.Names, true);
                         }
                         else
@@ -387,13 +384,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 }
 
                 _log.Debug("{/}");
-                this.JsonGenerator.WriteEndObject();
+                JsonGenerator.WriteEndObject();
             }
 
             _log.Debug("[/values]");
-            this.JsonGenerator.WriteEndArray();
+            JsonGenerator.WriteEndArray();
             _log.Debug("{/}");
-            this.JsonGenerator.WriteEndObject();
+            JsonGenerator.WriteEndObject();
         }
 
         /// <summary>
@@ -410,11 +407,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         private void WriteJsonObs(string currentKey, string prevKey, IObservation obs)
         {
-            var idx = this.GetReportedIndex(this.DimensionAtObservation, obs.ObsTime);
+            var idx = GetReportedIndex(DimensionAtObservation, obs.ObsTime);
 
             if (currentKey.Equals(prevKey))
             {
-                this.WriteJsonObs(obs, idx);
+                WriteJsonObs(obs, idx);
             }
             else
             {
@@ -423,40 +420,40 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 {
                     // End current object.
                     _log.Debug("{/}");
-                    this.JsonGenerator.WriteEndObject();
+                    JsonGenerator.WriteEndObject();
 
                     // End Observations.
                     _log.Debug("/observations]");
-                    this.JsonGenerator.WriteEndObject();
+                    JsonGenerator.WriteEndObject();
                 }
 
                 var seriesIndex = currentKey;
 
                 // Start Series.
                 _log.Debug("{series}");
-                this.JsonGenerator.WriteObjectFieldStart(seriesIndex);
+                JsonGenerator.WriteObjectFieldStart(seriesIndex);
 
                 _log.Debug("[attributes]");
-                this.JsonGenerator.WriteArrayFieldStart("attributes");
+                JsonGenerator.WriteArrayFieldStart("attributes");
 
-                var seriesAttributes = this.CurrentDsdSuperObject.Attributes.Where(a =>
+                var seriesAttributes = CurrentDsdSuperObject.Attributes.Where(a =>
                     a.AttachmentLevel == AttributeAttachmentLevel.DimensionGroup ||
                     a.AttachmentLevel == AttributeAttachmentLevel.Group);
 
-                var timeSeries = this.DimensionAtObservation.Equals(DimensionObject.TimeDimensionFixedId);
+                var timeSeries = DimensionAtObservation.Equals(DimensionObject.TimeDimensionFixedId);
 
                 foreach (var attribute in seriesAttributes)
                 {
-                    if (attribute.AttachmentLevel == AttributeAttachmentLevel.DimensionGroup && attribute.DimensionReferences.Contains(this.DimensionAtObservation))
+                    if (attribute.AttachmentLevel == AttributeAttachmentLevel.DimensionGroup && attribute.DimensionReferences.Contains(DimensionAtObservation))
                     {
                         continue;
                     }
 
                     if (attribute.AttachmentLevel == AttributeAttachmentLevel.Group)
                     {
-                        var group = this.CurrentDsdSuperObject.Groups.First(x => x.Id.Equals(attribute.AttachmentGroup));
+                        var group = CurrentDsdSuperObject.Groups.First(x => x.Id.Equals(attribute.AttachmentGroup));
 
-                        if (group.Dimensions.Any(x => x.Id.Equals(this.DimensionAtObservation)))
+                        if (group.Dimensions.Any(x => x.Id.Equals(DimensionAtObservation)))
                         {
                             continue;
                         }
@@ -496,28 +493,28 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
                     if (value == null)
                     {
-                        this.JsonGenerator.WriteNull();
+                        JsonGenerator.WriteNull();
                     }
                     else
                     {
-                        var reportedIndex = this.GetReportedIndex(attribute.Id, value);
-                        this.JsonGenerator.WriteNumber(reportedIndex);
+                        var reportedIndex = GetReportedIndex(attribute.Id, value);
+                        JsonGenerator.WriteNumber(reportedIndex);
                     }
                 }
 
                 _log.Debug("[/attributes]");
-                this.JsonGenerator.WriteEndArray();
+                JsonGenerator.WriteEndArray();
 
                 _log.Debug("[annotations]");
-                this.JsonGenerator.WriteArrayFieldStart("annotations");
-                this.WriteAnnotationReferences(obs.SeriesKey.Annotations);
+                JsonGenerator.WriteArrayFieldStart("annotations");
+                WriteAnnotationReferences(obs.SeriesKey.Annotations);
                 _log.Debug("[/annotations]");
-                this.JsonGenerator.WriteEndArray();
+                JsonGenerator.WriteEndArray();
 
                 _log.Debug("{observations}");
-                this.JsonGenerator.WriteObjectFieldStart("observations");
+                JsonGenerator.WriteObjectFieldStart("observations");
 
-                this.WriteJsonObs(obs, idx);
+                WriteJsonObs(obs, idx);
             }
         }
 
@@ -530,32 +527,32 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         {
             var seriesKey = idx.ToString(CultureInfo.InvariantCulture);
             _log.Debug("['variable series key']");
-            this.JsonGenerator.WriteArrayFieldStart(seriesKey);
+            JsonGenerator.WriteArrayFieldStart(seriesKey);
 
             // Write the observation value as the first array field.
-            this.WriteObservationValue(obs.ObservationValue);
+            WriteObservationValue(obs.ObservationValue);
 
             // Write the attribute values.
-            IList<int?> obsAttrs = new List<int?>();
+            var obsAttrs = new List<int?>();
 
-            var seriesAttributes = this.CurrentDsdSuperObject.Attributes.Where(a =>
+            var seriesAttributes = CurrentDsdSuperObject.Attributes.Where(a =>
                 a.AttachmentLevel == AttributeAttachmentLevel.DimensionGroup ||
                 a.AttachmentLevel == AttributeAttachmentLevel.Group);
 
-            var timeSeries = this.DimensionAtObservation.Equals(DimensionObject.TimeDimensionFixedId);
+            var timeSeries = DimensionAtObservation.Equals(DimensionObject.TimeDimensionFixedId);
 
             foreach (var attribute in seriesAttributes)
             {
-                if (attribute.AttachmentLevel == AttributeAttachmentLevel.DimensionGroup && !attribute.DimensionReferences.Contains(this.DimensionAtObservation))
+                if (attribute.AttachmentLevel == AttributeAttachmentLevel.DimensionGroup && !attribute.DimensionReferences.Contains(DimensionAtObservation))
                 {
                     continue;
                 }
 
                 if (attribute.AttachmentLevel == AttributeAttachmentLevel.Group)
                 {
-                    var group = this.CurrentDsdSuperObject.Groups.First(x => x.Id.Equals(attribute.AttachmentGroup));
+                    var group = CurrentDsdSuperObject.Groups.First(x => x.Id.Equals(attribute.AttachmentGroup));
 
-                    if (!group.Dimensions.Any(x => x.Id.Equals(this.DimensionAtObservation)))
+                    if (!group.Dimensions.Any(x => x.Id.Equals(DimensionAtObservation)))
                     {
                         continue;
                     }
@@ -570,12 +567,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 }
                 else
                 {
-                    var index = this.GetReportedIndex(attribute.Id, attrValue);
+                    var index = GetReportedIndex(attribute.Id, attrValue);
                     obsAttrs.Add(index);
                 }
             }
 
-            foreach (var attr in this.CurrentDsdSuperObject.ObservationAttributes)
+            foreach (var attr in CurrentDsdSuperObject.ObservationAttributes)
             {
                 var kv = obs.GetAttribute(attr.Id) ?? obs.SeriesKey.GetAttribute(attr.Id);
                 var attrValue = kv?.Code;
@@ -586,13 +583,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 }
                 else
                 {
-                    var index = this.GetReportedIndex(attr.Id, attrValue);
+                    var index = GetReportedIndex(attr.Id, attrValue);
                     obsAttrs.Add(index);
                 }
             }
 
             // Only write out the attributes, if they are not all null and there are no annotations following.
-            if (ObjectUtil.ValidCollection(obsAttrs))
+            if (ObjectUtil.ValidCollection<int?>(obsAttrs))
             {
                 if (obsAttrs.Any(a => a.HasValue) || obs.Annotations.Count > 0)
                 {
@@ -600,20 +597,20 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                     {
                         if (!attrIdx.HasValue)
                         {
-                            this.JsonGenerator.WriteNull();
+                            JsonGenerator.WriteNull();
                         }
                         else
                         {
-                            this.JsonGenerator.WriteNumber(attrIdx.Value);
+                            JsonGenerator.WriteNumber(attrIdx.Value);
                         }
                     }
                 }
             }
 
-            this.WriteAnnotationReferences(obs.Annotations);
+            WriteAnnotationReferences(obs.Annotations);
 
             _log.Debug("[/'variable series key']");
-            this.JsonGenerator.WriteEndArray();
+            JsonGenerator.WriteEndArray();
         }
     }
 }

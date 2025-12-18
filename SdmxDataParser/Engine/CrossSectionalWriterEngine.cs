@@ -21,23 +21,23 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Globalization;
+using System.IO;
+using System.Text;
+using System.Xml;
+
+using Estat.Sri.SdmxParseBase.Model;
+using Estat.Sri.SdmxXmlConstants;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.DataParser.Properties;
+
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 {
-    using System;
-    using System.Globalization;
-    using System.IO;
-    using System.Text;
-    using System.Xml;
-
-    using Estat.Sri.SdmxParseBase.Model;
-    using Estat.Sri.SdmxXmlConstants;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.DataParser.Properties;
-
     /// <summary>
     ///     The cross sectional writer.
     /// </summary>
@@ -117,7 +117,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         public CrossSectionalWriterEngine(Stream writer, SdmxSchema sdmxVersion, Encoding encoding)
             : this(XmlWriter.Create(writer, new XmlWriterSettings { Encoding = encoding }), sdmxVersion)
         {
-            this._closeXmlWriter = true;
+            _closeXmlWriter = true;
         }
 
         /// <summary>
@@ -155,7 +155,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 throw new ArgumentException(Resources.ErrorCrossWith21, "sdmxVersion");
             }
 
-            this.Namespaces.UseEstatUrn = useEstatUrn;
+            Namespaces.UseEstatUrn = useEstatUrn;
         }
 
         /// <summary>
@@ -193,7 +193,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             get
             {
-                return this._totalObservationsWritten;
+                return _totalObservationsWritten;
             }
         }
 
@@ -204,7 +204,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             get
             {
-                return this._totalSectionsWritten;
+                return _totalSectionsWritten;
             }
         }
 
@@ -215,7 +215,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             get
             {
-                return this._totalXSGroupsWritten;
+                return _totalXSGroupsWritten;
             }
         }
 
@@ -237,7 +237,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             get
             {
-                return this.Namespaces.DataSetStructureSpecific;
+                return Namespaces.DataSetStructureSpecific;
             }
         }
 
@@ -269,7 +269,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         public void Close()
         {
-            this.Dispose();
+            Dispose();
         }
 
         /// <summary>
@@ -277,7 +277,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         public void Dispose()
         {
-            this.Dispose(true);
+            Dispose(true);
             GC.SuppressFinalize(this);
         }
 
@@ -309,7 +309,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             base.StartDataset(dataflow, dsd, header);
             if (dsd.CrossSectionalMeasures.Count == 0)
             {
-                this._primaryMeasureName = dsd.PrimaryMeasure.ConceptRef.ChildReference.Id;
+                _primaryMeasureName = dsd.PrimaryMeasure.ConceptRef.ChildReference.Id;
             }
         }
 
@@ -318,18 +318,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         public void StartSection()
         {
-            this.CheckDataSet("Can not StartSection, no call has been made to StartDataset");
-            if (!this._startedGroup)
+            CheckDataSet("Can not StartSection, no call has been made to StartDataset");
+            if (!_startedGroup)
             {
-                this.StartXSGroup();
+                StartXSGroup();
             }
 
-            this.EndSection();
+            EndSection();
 
             // <biscs:Section
-            this.WriteStartElement(this.Namespaces.DataSetStructureSpecific, ElementNameTable.Section);
-            this._startedSection = true;
-            this._totalSectionsWritten++;
+            WriteStartElement(Namespaces.DataSetStructureSpecific, ElementNameTable.Section);
+            _startedSection = true;
+            _totalSectionsWritten++;
         }
 
         /// <summary>
@@ -337,13 +337,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         public void StartXSGroup()
         {
-            this.CheckDataSet("Can not StartXSGroup, no call has been made to StartDataset");
-            this.EndGroup();
+            CheckDataSet("Can not StartXSGroup, no call has been made to StartDataset");
+            EndGroup();
 
             // <biscs:Group
-            this.WriteStartElement(this.Namespaces.DataSetStructureSpecific, ElementNameTable.Group);
-            this._startedGroup = true;
-            this._totalXSGroupsWritten++;
+            WriteStartElement(Namespaces.DataSetStructureSpecific, ElementNameTable.Group);
+            _startedGroup = true;
+            _totalXSGroupsWritten++;
         }
 
         /// <summary>
@@ -358,26 +358,26 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </param>
         public void StartXSObservation(string measure, string value)
         {
-            this.CheckDataSet("Can not StartXSObservation, no call has been made to StartDataset");
-            if (!this._startedSection)
+            CheckDataSet("Can not StartXSObservation, no call has been made to StartDataset");
+            if (!_startedSection)
             {
                 throw new InvalidOperationException(Resources.ErrorStartSectionNotCalled);
             }
 
-            this.EndObservation();
+            EndObservation();
 
-            if (!string.IsNullOrEmpty(this._primaryMeasureName))
+            if (!string.IsNullOrEmpty(_primaryMeasureName))
             {
-                this.WriteStartElement(this.Namespaces.DataSetStructureSpecific, this._primaryMeasureName);
+                WriteStartElement(Namespaces.DataSetStructureSpecific, _primaryMeasureName);
             }
             else
             {
-                this.WriteStartElement(this.Namespaces.DataSetStructureSpecific, measure);
+                WriteStartElement(Namespaces.DataSetStructureSpecific, measure);
             }
             
-            this.TryWriteAttribute(AttributeNameTable.value, string.IsNullOrEmpty(value) ? this.DefaultObs : value);
-            this._startedObservation = true;
-            this._totalObservationsWritten++;
+            TryWriteAttribute(AttributeNameTable.value, string.IsNullOrEmpty(value) ? DefaultObs : value);
+            _startedObservation = true;
+            _totalObservationsWritten++;
         }
 
         /// <summary>
@@ -391,9 +391,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </param>
         public void WriteAttributeValue(string attribute, string value)
         {
-            attribute = this.GetComponentId(attribute);
-            this.CheckDataSet("Can not WriteAttributeValue, no call has been made to StartDataset");
-            this.WriteAttributeString(attribute, value);
+            attribute = GetComponentId(attribute);
+            CheckDataSet("Can not WriteAttributeValue, no call has been made to StartDataset");
+            WriteAttributeString(attribute, value);
         }
 
         /// <summary>
@@ -407,9 +407,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </param>
         public void WriteDataSetKeyValue(string key, string value)
         {
-            key = this.GetComponentId(key);
-            this.CheckDataSet("Can not WriteXSDataSetKeyValue, no call has been made to StartDataset");
-            this.WriteAttributeString(key, value);
+            key = GetComponentId(key);
+            CheckDataSet("Can not WriteXSDataSetKeyValue, no call has been made to StartDataset");
+            WriteAttributeString(key, value);
         }
 
         /// <summary>
@@ -423,14 +423,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </param>
         public void WriteSectionKeyValue(string key, string value)
         {
-            key = this.GetComponentId(key);
-            this.CheckDataSet("Can not WriteSectionKeyValue, no call has been made to StartDataset");
-            if (!this._startedSection)
+            key = GetComponentId(key);
+            CheckDataSet("Can not WriteSectionKeyValue, no call has been made to StartDataset");
+            if (!_startedSection)
             {
                 throw new InvalidOperationException(Resources.ErrorStartSectionNotCalled);
             }
 
-            this.WriteAttributeString(key, value);
+            WriteAttributeString(key, value);
         }
 
         /// <summary>
@@ -444,14 +444,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </param>
         public void WriteXSGroupKeyValue(string key, string value)
         {
-            key = this.GetComponentId(key);
-            this.CheckDataSet("Can not WriteXSGroupKeyValue, no call has been made to StartDataset");
-            if (!this._startedGroup)
+            key = GetComponentId(key);
+            CheckDataSet("Can not WriteXSGroupKeyValue, no call has been made to StartDataset");
+            if (!_startedGroup)
             {
                 throw new InvalidOperationException(Resources.ErrorStartGroupNotCalled);
             }
 
-            this.WriteAttributeString(key, value);
+            WriteAttributeString(key, value);
         }
 
         /// <summary>
@@ -465,14 +465,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </param>
         public void WriteXSObservationKeyValue(string key, string value)
         {
-            key = this.GetComponentId(key);
-            this.CheckDataSet("Can not WriteXSObservationKeyValue, no call has been made to StartDataset");
-            if (!this._startedObservation)
+            key = GetComponentId(key);
+            CheckDataSet("Can not WriteXSObservationKeyValue, no call has been made to StartDataset");
+            if (!_startedObservation)
             {
                 throw new InvalidOperationException(Resources.ErrorStartObsNotCalled);
             }
 
-            this.WriteAttributeString(key, value);
+            WriteAttributeString(key, value);
         }
 
         /// <summary>
@@ -489,23 +489,23 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </returns>
         protected override NamespacePrefixPair BuildArtefactSpecificUrn(string namespacePrefix, IMaintainableObject artefactForHeader)
         {
-            if (this.TargetSchema.EnumType != SdmxSchemaEnumType.VersionTwoPointOne && this.Namespaces.UseEstatUrn)
+            if (TargetSchema.EnumType != SdmxSchemaEnumType.VersionTwoPointOne && Namespaces.UseEstatUrn)
             {
-                this.Namespace = string.Format(
+                Namespace = string.Format(
                     CultureInfo.InvariantCulture, 
                     "{0}{1}:{2}:{3}:cross", 
                     "urn:estat:sdmx.infomodel.keyfamily.KeyFamily=", 
-                    this.KeyFamily.AgencyId, 
-                    this.KeyFamily.Id, 
-                    this.KeyFamily.Version);
+                    KeyFamily.AgencyId, 
+                    KeyFamily.Id, 
+                    KeyFamily.Version);
             }
             else
             {
                 // TODO explict measure possibly in a different implementation ?
-                this.Namespace = string.Format(CultureInfo.InvariantCulture, "{0}:cross", this.KeyFamily.Urn);
+                Namespace = string.Format(CultureInfo.InvariantCulture, "{0}:cross", KeyFamily.Urn);
             }
 
-            return new NamespacePrefixPair(this.Namespace, this.NamespacePrefix);
+            return new NamespacePrefixPair(Namespace, NamespacePrefix);
         }
 
         /// <summary>
@@ -517,21 +517,21 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </param>
         protected virtual void Dispose(bool disposable)
         {
-            if (!this._disposed)
+            if (!_disposed)
             {
                 if (disposable)
                 {
-                    this.EndObservation();
-                    this.EndSection();
-                    this.EndGroup();
-                    this.EndDataSet();
-                    this.CloseMessageTag();
-                    if (this._closeXmlWriter)
+                    EndObservation();
+                    EndSection();
+                    EndGroup();
+                    EndDataSet();
+                    CloseMessageTag();
+                    if (_closeXmlWriter)
                     {
-                        this.SdmxMLWriter.Close();
+                        SdmxMLWriter.Close();
                     }
 
-                    this._disposed = true;
+                    _disposed = true;
                 }
             }
         }
@@ -542,9 +542,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         protected override void EndDataSet()
         {
             base.EndDataSet();
-            if (this._startedDataSet)
+            if (_startedDataSet)
             {
-                this._startedDataSet = false;
+                _startedDataSet = false;
             }
         }
 
@@ -572,18 +572,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <param name="dataflow"></param>
         protected override void WriteFormatDataSet(IDatasetHeader header, IDataflowObject dataflow)
         {
-            if (this._startedDataSet)
+            if (_startedDataSet)
             {
                 return;
             }
 
-            this.WriteStartElement(this.Namespaces.DataSetStructureSpecific, ElementNameTable.DataSet);
-            this.WriteDataSetHeader(header);
-            if (dataflow != null && !this.IsHigherThanTwoPoinZero)
+            WriteStartElement(Namespaces.DataSetStructureSpecific, ElementNameTable.DataSet);
+            WriteDataSetHeader(header);
+            if (dataflow != null && !IsHigherThanTwoPoinZero)
             {
-                this.WriteDataflowValues(dataflow);
+                WriteDataflowValues(dataflow);
             }
-            this._startedDataSet = true;
+            _startedDataSet = true;
         }
 
         /// <summary>
@@ -591,12 +591,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         private void EndGroup()
         {
-            this.EndSection();
+            EndSection();
 
-            if (this._startedGroup)
+            if (_startedGroup)
             {
-                this.WriteEndElement();
-                this._startedGroup = false;
+                WriteEndElement();
+                _startedGroup = false;
             }
         }
 
@@ -605,10 +605,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         private void EndObservation()
         {
-            if (this._startedObservation)
+            if (_startedObservation)
             {
-                this.WriteEndElement();
-                this._startedObservation = false;
+                WriteEndElement();
+                _startedObservation = false;
             }
         }
 
@@ -617,13 +617,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         private void EndSection()
         {
-            this.EndObservation();
+            EndObservation();
 
-            if (this._startedSection)
+            if (_startedSection)
             {
                 // in which case close it
-                this.WriteEndElement();
-                this._startedSection = false;
+                WriteEndElement();
+                _startedSection = false;
             }
         }
     }

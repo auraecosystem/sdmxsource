@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="DateFormat.cs" company="EUROSTAT">
 //   Date Created : 2014-07-24
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,11 +21,11 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Globalization;
+
 namespace Org.Sdmxsource.Sdmx.Util.Date
 {
-    using System;
-    using System.Globalization;
-
     /// <summary>
     ///     The date format.
     /// </summary>
@@ -53,8 +53,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// </param>
         public DateFormat(string formatString)
         {
-            this._invariantCulture = CultureInfo.InvariantCulture;
-            this._formatString = formatString;
+            _invariantCulture = CultureInfo.InvariantCulture;
+            _formatString = formatString;
         }
 
         /// <summary>
@@ -68,7 +68,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// </returns>
         public string Format(DateTime input)
         {
-            return input.ToString(this._formatString, this._invariantCulture);
+            return input.ToString(_formatString, _invariantCulture);
         }
 
         /// <summary>
@@ -84,8 +84,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             return DateTime.ParseExact(
                 input, 
-                this._formatString, 
-                this._invariantCulture, 
+                _formatString, 
+                _invariantCulture, 
                 DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal | DateTimeStyles.AllowWhiteSpaces);
         }
     }

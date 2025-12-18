@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="SdmxNotImplementedException.cs" company="EUROSTAT">
 //   Date Created : 2013-05-10
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,17 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Runtime.Serialization;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using SysException = System.Exception;
+
 namespace Org.Sdmxsource.Sdmx.Api.Exception
 {
-    #region Using Directives
-
-    using System;
-    using System.Runtime.Serialization;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-
-    #endregion
-
     /// <summary>
     ///     Access exception is a specialized form of SdmxException which
     ///     has a fixed SDMX not implemented Exception types
@@ -99,7 +98,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <param name="exception">
         ///     The exception
         /// </param>
-        public SdmxNotImplementedException(Exception exception)
+        public SdmxNotImplementedException(SysException exception)
             : this(exception, null, null)
         {
         }
@@ -117,7 +116,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <param name="args">
         ///     The arguments
         /// </param>
-        public SdmxNotImplementedException(Exception exception, ExceptionCode code, params object[] args)
+        public SdmxNotImplementedException(SysException exception, ExceptionCode code, params object[] args)
             : base(exception, _sdmxErrorCode, code, args)
         {
         }
@@ -134,7 +133,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         ///     The exception that is the cause of the current exception, or a null reference (Nothing in Visual Basic) if no inner
         ///     exception is specified.
         /// </param>
-        public SdmxNotImplementedException(string errorMessage, Exception innerException)
+        public SdmxNotImplementedException(string errorMessage, SysException innerException)
             : base(innerException, _sdmxErrorCode, errorMessage)
         {
         }

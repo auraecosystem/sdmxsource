@@ -22,18 +22,18 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
+using System.Linq;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using System.Text.RegularExpressions;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
 {
-    using System;
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
-    using System.Linq;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using System.Text.RegularExpressions;
-
     /// <summary>
     /// The request for the version(s) of sdmx maintainable(s). 
     /// </summary>
@@ -106,7 +106,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                 _versionQueryType = GetVersionQueryType(wildCardInt, particles.Length == 3, defaultQueryType);
                 if (wildCardInt.wildCardPosition > -1 && wildCardInt.wildCardPosition < PositionValues.Count)
                 {
-                    this._wildcard = new VersionWildcardCore(wildCardInt.wildCardType.Value, PositionValues[wildCardInt.wildCardPosition]);
+                    _wildcard = new VersionWildcardCore(wildCardInt.wildCardType.Value, PositionValues[wildCardInt.wildCardPosition]);
                 }
                 //if particles.Length it means that we just have an wildcard
                 //and that should match all possible versions and we don't need to populate
@@ -117,10 +117,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                     PopulateVersionParticles(particles);
                 }
             }
-            this._validFrom = null;
-            this._validTo = null;
+            _validFrom = null;
+            _validTo = null;
 
-            this._versionString = version;
+            _versionString = version;
         }
 
         /// <summary>
@@ -151,10 +151,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                 }
             }
 
-            this._validFrom = versionReference.VersionValidFrom;
-            this._validTo = versionReference.VersionValidTo;
+            _validFrom = versionReference.VersionValidFrom;
+            _validTo = versionReference.VersionValidTo;
 
-            this._versionString = versionReference.Version;
+            _versionString = versionReference.Version;
         }
 
         #endregion
@@ -212,7 +212,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
             public VersionQueryTypeEnum? wildCardType = null;
         }
 
-        private Wildcard GetWildcard(string[] particles)
+        private static Wildcard GetWildcard(string[] particles)
         {
             Wildcard wildCardInt = new Wildcard();
 
@@ -273,7 +273,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
             }
         }
 
-        private int VersionAsInt(string particle)
+        private static int VersionAsInt(string particle)
         {
             // Define regex to match any wildcard character
             Regex wildCardRegex = new Regex(@"[+~*]");
@@ -322,9 +322,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
         /// <inheritdoc/>
         public int? VersionPart(VersionPosition position)
         {
-            if (_versionParticles.ContainsKey(position))
+            if (_versionParticles.TryGetValue(position, out var versionPart))
             {
-                return _versionParticles[position];
+                return versionPart;
             }
             return null;
         }
@@ -364,11 +364,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
             }
 
             var other = obj as VersionRequestCore;
-            return Equals(this.Major, other.Major)&&
-                   Equals(this.Minor, other.Minor)&&
-                   Equals(this.Patch, other.Patch)&&
-                   Equals(this.Extension, other.Extension)&&
-                   Equals(this.WildCard, other.WildCard);
+            return Equals(Major, other.Major)&&
+                   Equals(Minor, other.Minor)&&
+                   Equals(Patch, other.Patch)&&
+                   Equals(Extension, other.Extension)&&
+                   Equals(WildCard, other.WildCard);
         }
         /// <inheritdoc/>
 

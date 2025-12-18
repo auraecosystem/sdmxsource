@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IMutableCrossReferencingTree.cs" company="EUROSTAT">
 //   Date Created : 2013-03-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,16 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Reference
 {
-    #region Using directives
-
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-
-    #endregion
-
     /// <summary>
     ///     Defines a tree structure of Identifiable along with a set of all the structures that cross reference the
     ///     Identifiable

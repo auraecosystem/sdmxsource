@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="CommentDataQueryBuilder.cs" company="EUROSTAT">
 //   Date Created : 2016-08-17
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -28,14 +28,14 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Xml.Linq;
+
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
+using Org.Sdmxsource.Sdmx.Structureparser.Model;
+
 namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
 {
-    using System.Xml.Linq;
-
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
-    using Org.Sdmxsource.Sdmx.Structureparser.Model;
-
     /// <summary>
     /// A <see cref="IDataQueryBuilder{XDocument}" /> that can insert comments.
     /// </summary>
@@ -63,8 +63,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
         /// </param>
         public CommentDataQueryBuilder(IToolIndicator toolIndicator, IDataQueryBuilder<XDocument> dataQueryBuilder)
         {
-            this._toolIndicator = toolIndicator;
-            this._dataQueryBuilder = dataQueryBuilder;
+            _toolIndicator = toolIndicator;
+            _dataQueryBuilder = dataQueryBuilder;
         }
 
         /// <summary>
@@ -78,10 +78,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
         /// </returns>
         public XDocument BuildDataQuery(IDataQuery query)
         {
-            var doc = this._dataQueryBuilder.BuildDataQuery(query);
-            if (this._toolIndicator != null)
+            var doc = _dataQueryBuilder.BuildDataQuery(query);
+            if (_toolIndicator != null)
             {
-                var comm = new XComment(this._toolIndicator.GetComment());
+                var comm = new XComment(_toolIndicator.GetComment());
                 if (doc.Root != null)
                 {
                     doc.Root.FirstNode.AddBeforeSelf(comm);

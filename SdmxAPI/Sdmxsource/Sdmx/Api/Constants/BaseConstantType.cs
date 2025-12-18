@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="BaseConstantType.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    #region Using directives
-
-    using System;
-
-    #endregion
-
     /// <summary>
     ///     Base class for Constant classes which glues them with the specified <typeparamref name="T" />
     /// </summary>
@@ -52,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <exception cref="ArgumentException">T must be an enumerated type</exception>
         protected BaseConstantType(T enumType)
         {
-            this._enumType = enumType;
+            _enumType = enumType;
             if (!typeof(T).IsEnum)
             {
                 throw new ArgumentException("T must be an enumerated type");
@@ -66,7 +64,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._enumType;
+                return _enumType;
             }
         }
 
@@ -86,7 +84,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <returns>The enumeration type</returns>
         public T ToEnumType()
         {
-            return this.EnumType;
+            return EnumType;
         }
     }
 }

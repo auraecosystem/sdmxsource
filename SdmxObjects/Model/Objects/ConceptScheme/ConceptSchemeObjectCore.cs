@@ -21,29 +21,29 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+using log4net;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Diff;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ConceptScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Util.Extensions;
+
+using ConceptType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ConceptType;
+using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Text;
-
-    using log4net;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Util.Extensions;
-
-    using ConceptType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ConceptType;
-    using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType;
-
     /// <summary>
     ///     The concept scheme object core.
     /// </summary>
@@ -61,7 +61,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         ///     The item by identifier
         /// </summary>
         [NonSerialized]
-        private IDictionary<string, IConceptObject> _itemById = new Dictionary<string, IConceptObject>();
+        private Dictionary<string, IConceptObject> _itemById = new Dictionary<string, IConceptObject>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ConceptSchemeObjectCore" /> class.
@@ -85,22 +85,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
                 {
                     foreach (IConceptMutableObject concept in conceptScheme.Items)
                     {
-                        this.AddInternalItem(new ConceptCore(this, concept));
+                        AddInternalItem(new ConceptCore(this, concept));
                     }
                 }
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -141,21 +141,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
             {
                 foreach (Concept currentItem in conceptScheme.Item)
                 {
-                    this.AddInternalItem(new ConceptCore(this, currentItem.Content));
+                    AddInternalItem(new ConceptCore(this, currentItem.Content));
                 }
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -209,21 +209,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
             {
                 foreach (ConceptType currentItem in conceptScheme.Concept)
                 {
-                    this.AddInternalItem(new ConceptCore(this, currentItem));
+                    AddInternalItem(new ConceptCore(this, currentItem));
                 }
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -276,7 +276,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
             {
                 foreach (ConceptType currentItem in concepts)
                 {
-                    if (!currentItem.agencyID.Equals(this.AgencyId))
+                    if (!currentItem.agencyID.Equals(AgencyId))
                     {
                         var sb =
                             new StringBuilder(
@@ -284,26 +284,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
                         sb.Append("a concept that reference different agency reference ('");
                         sb.Append(currentItem.agencyID);
                         sb.Append("') to the scheme agency ('");
-                        sb.Append(this.AgencyId);
+                        sb.Append(AgencyId);
                         sb.Append("')");
                         throw new SdmxSemmanticException(ExceptionCode.FailValidation, sb.ToString());
                     }
 
-                    this.AddInternalItem(new ConceptCore(this, currentItem));
+                    AddInternalItem(new ConceptCore(this, currentItem));
                 }
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -362,34 +362,34 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
             {
                 foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.ConceptType currentItem in concepts)
                 {
-                    if (!currentItem.agency.Equals(this.AgencyId))
+                    if (!currentItem.agency.Equals(AgencyId))
                     {
                         var sb =
                             new StringBuilder(
                                 "Attempting to create Default Concept Scheme from v1.0 List of concepts, and was provided with ");
                         sb.Append("a concept that reference different agency reference ('");
                         sb.Append("') to the scheme agency ('");
-                        sb.Append(this.AgencyId);
+                        sb.Append(AgencyId);
                         sb.Append("')");
 
                         throw new SdmxSemmanticException(ExceptionCode.FailValidation, sb.ToString());
                     }
 
-                    this.AddInternalItem(new ConceptCore(this, currentItem));
+                    AddInternalItem(new ConceptCore(this, currentItem));
                 }
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -431,7 +431,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         {
             get
             {
-                return this.Id.Equals(ConceptSchemeObject.DefaultSchemeId);
+                return Id.Equals(ConceptSchemeObject.DefaultSchemeId);
             }
         }
 
@@ -453,7 +453,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         {
             get
             {
-                IList<TextType> returnList = new List<TextType>();
+                var returnList = new List<TextType>();
 
                 var tt = new TextType { TypedValue = ConceptSchemeObject.DefaultSchemeName };
                 returnList.Add(tt);
@@ -479,9 +479,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
-                return this.DeepEqualsInternal((IConceptSchemeObject)sdmxObject, includeFinalProperties,"Concept",diff);
+                return DeepEqualsInternal((IConceptSchemeObject)sdmxObject, includeFinalProperties,"Concept",diff);
             }
 
             return false;
@@ -496,16 +496,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         /// </returns>
         public IConceptObject GetItemById(string id)
         {
-            if (this._itemById == null || this._itemById.Count == 0)
+            if (_itemById == null || _itemById.Count == 0)
             {
-                this._itemById = new Dictionary<string, IConceptObject>();
-                foreach (IConceptObject currentConcept in this.Items)
+                _itemById = new Dictionary<string, IConceptObject>();
+                foreach (IConceptObject currentConcept in Items)
                 {
-                    this._itemById.Add(currentConcept.Id, currentConcept);
+                    _itemById.Add(currentConcept.Id, currentConcept);
                 }
             }
 
-            return this._itemById.GetOrDefault(id);
+            return _itemById.GetOrDefault(id);
         }
 
         /// <summary>
@@ -552,7 +552,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
-        private IConceptObject GetConcept(IList<IConceptObject> concepts, string id)
+        private static IConceptObject GetConcept(IList<IConceptObject> concepts, string id)
         {
             foreach (IConceptObject current in concepts)
             {
@@ -576,7 +576,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         ///     The parent.
         /// </param>
         /// <param name="parentChildMap">Parent list. </param>
-        private void RecurseParentMap(
+        private static void RecurseParentMap(
             ISet<IConceptObject> children, 
             IConceptObject parent, 
             IDictionary<IConceptObject, ISet<IConceptObject>> parentChildMap)
@@ -591,7 +591,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
 
                 foreach (IConceptObject currentChild in children)
                 {
-                    this.RecurseParentMap(parentChildMap.GetOrDefault(currentChild), parent, parentChildMap);
+                    RecurseParentMap(parentChildMap.GetOrDefault(currentChild), parent, parentChildMap);
                 }
             }
         }
@@ -603,16 +603,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         private void Validate()
         {
             var urns = new HashSet<Uri>();
-            if (this.Id.Equals(ConceptSchemeObject.DefaultSchemeId))
+            if (Id.Equals(ConceptSchemeObject.DefaultSchemeId))
             {
-                if (!this.Version.Equals(ConceptSchemeObject.DefaultSchemeVersion))
+                if (!Version.Equals(ConceptSchemeObject.DefaultSchemeVersion))
                 {
                     throw new SdmxSemmanticException(
                         ExceptionCode.FailValidation, 
                         ConceptSchemeObject.DefaultSchemeId + " can only be version " + ConceptSchemeObject.DefaultSchemeVersion);
                 }
 
-                if (this.IsFinal.IsTrue)
+                if (IsFinal.IsTrue)
                 {
                     throw new SdmxSemmanticException(
                         ExceptionCode.FailValidation, 
@@ -620,11 +620,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
                 }
             }
 
-            if (this.Items != null)
+            if (Items != null)
             {
                 var parentChildMap = new Dictionary<IConceptObject, ISet<IConceptObject>>();
 
-                foreach (IConceptObject concept in this.Items)
+                foreach (IConceptObject concept in Items)
                 {
                     if (urns.Contains(concept.Urn))
                     {
@@ -636,7 +636,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
                     {
                         if (!string.IsNullOrWhiteSpace(concept.ParentConcept))
                         {
-                            IConceptObject parent = this.GetConcept(this.Items, concept.ParentConcept);
+                            IConceptObject parent = GetConcept(Items, concept.ParentConcept);
                             ISet<IConceptObject> children;
                             if (!parentChildMap.TryGetValue(parent, out children))
                             {
@@ -649,17 +649,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
                             if (parentChildMap.TryGetValue(concept, out childSet))
                             {
                                 // Check that the parent code is not directly or indirectly a child of the code it is parenting
-                                this.RecurseParentMap(childSet, parent, parentChildMap);
+                                RecurseParentMap(childSet, parent, parentChildMap);
                             }
                         }
                     }
                     catch (SdmxSemmanticException ex)
                     {
-                        throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                        throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
                     }
                     catch (Exception th)
                     {
-                        throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                        throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
                     }
                 }
             }

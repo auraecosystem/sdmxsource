@@ -21,18 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using log4net;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure;
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Util.Objects;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
 {
-    using System;
-
-    using log4net;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Util.Objects;
-
     /// <summary>
     ///     Builds a v1 CategorySchemeType from a schema independent ICategorySchemeObject
     /// </summary>
@@ -72,9 +72,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
             }
             
             var builtObj = new AttributeType();
-            if (this.HasAnnotations(buildFrom))
+            if (HasAnnotations(buildFrom))
             {
-                builtObj.Annotations = this.GetAnnotationsType(buildFrom);
+                builtObj.Annotations = GetAnnotationsType(buildFrom);
             }
 
             string assignmentStatus = buildFrom.AssignmentStatus;
@@ -138,7 +138,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
             if (buildFrom.Representation != null && buildFrom.Representation.TextFormat != null)
             {
                 var textFormatType = new TextFormatType();
-                this.PopulateTextFormatType(textFormatType, buildFrom.Representation.TextFormat);
+                PopulateTextFormatType(textFormatType, buildFrom.Representation.TextFormat);
                 builtObj.TextFormat = textFormatType;
             }
 

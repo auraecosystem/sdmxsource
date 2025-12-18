@@ -21,15 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-
     /// <summary>
     ///     The release calendar mutable core.
     /// </summary>
@@ -72,9 +72,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         public ReleaseCalendarMutableCore(IReleaseCalendar immutable)
             : base(immutable)
         {
-            this._periodicity = immutable.Periodicity;
-            this._offset = immutable.Offset;
-            this._tolerance = immutable.Tolerance;
+            _periodicity = immutable.Periodicity;
+            _offset = immutable.Offset;
+            _tolerance = immutable.Tolerance;
         }
 
         /// <summary>
@@ -84,12 +84,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._offset;
+                return _offset;
             }
 
             set
             {
-                this._offset = value;
+                _offset = value;
             }
         }
 
@@ -100,12 +100,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._periodicity;
+                return _periodicity;
             }
 
             set
             {
-                this._periodicity = value;
+                _periodicity = value;
             }
         }
 
@@ -116,12 +116,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this._tolerance;
+                return _tolerance;
             }
 
             set
             {
-                this._tolerance = value;
+                _tolerance = value;
             }
         }
     }

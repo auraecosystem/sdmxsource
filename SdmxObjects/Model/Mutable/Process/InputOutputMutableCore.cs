@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Process;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Process;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-
     /// <summary>
     ///     The input output mutable core.
     /// </summary>
@@ -64,10 +64,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         public InputOutputMutableCore(IInputOutputObject inputOutputObject)
             : base(inputOutputObject)
         {
-            this._localId = inputOutputObject.LocalId;
+            _localId = inputOutputObject.LocalId;
             if (inputOutputObject.StructureReference != null)
             {
-                this._structureReference = inputOutputObject.StructureReference.CreateMutableInstance();
+                _structureReference = inputOutputObject.StructureReference.CreateMutableInstance();
             }
         }
 
@@ -78,12 +78,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         {
             get
             {
-                return this._localId;
+                return _localId;
             }
 
             set
             {
-                this._localId = value;
+                _localId = value;
             }
         }
 
@@ -94,12 +94,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         {
             get
             {
-                return this._structureReference;
+                return _structureReference;
             }
 
             set
             {
-                this._structureReference = value;
+                _structureReference = value;
             }
         }
     }

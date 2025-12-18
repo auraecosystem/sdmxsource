@@ -21,18 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+using Org.Sdmxsource.Sdmx.Api.Exception;
+
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    #region Using directives
-
-    using System;
-    using System.Collections.Generic;
-    using System.Text;
-
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-
-    #endregion
-
     /// <summary>
     ///     For a 2.1 REST data query, this enumeration contains a list of the parameters.
     ///     <p />
@@ -119,7 +117,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private ComplexMaintainableQueryDetail(ComplexMaintainableQueryDetailEnumType enumType, string value)
             : base(enumType)
         {
-            this._value = value;
+            _value = value;
         }
 
         /// <summary>
@@ -140,7 +138,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._value;
+                return _value;
             }
         }
 

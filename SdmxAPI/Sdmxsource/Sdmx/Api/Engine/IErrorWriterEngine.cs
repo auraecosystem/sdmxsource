@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IErrorWriterEngine.cs" company="EUROSTAT">
 //   Date Created : 2013-05-21
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,15 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.IO;
+using SysException = System.Exception;
+
 namespace Org.Sdmxsource.Sdmx.Api.Engine
 {
-    #region Using directives
-
-    using System;
-    using System.IO;
-
-    #endregion
-
     /// <summary>
     ///     Writes Throw messages to the output stream, in the format defined by the implementation
     /// </summary>
@@ -47,6 +45,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
         /// <returns>
         ///     The HTTP Status code
         /// </returns>
-        int WriteError(Exception ex, Stream outPutStream);
+        int WriteError(SysException ex, Stream outPutStream);
     }
 }

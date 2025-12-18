@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ReadingStructuresFromStream.cs" company="EUROSTAT">
 //   Date Created : 2015-04-08
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,28 +21,27 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Xml;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
+using Org.Sdmxsource.Sdmx.Api.Model;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.DataParser.Engine;
+using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util.Io;
+
 namespace GuideTests.Chapter12.DataRetrievalExample
 {
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Linq;
-    using System.Xml;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
-    using Org.Sdmxsource.Sdmx.Api.Model;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.DataParser.Engine;
-    using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util.Io;
-
     class ReadingStructuresFromStream
     {
 
@@ -51,20 +50,20 @@ namespace GuideTests.Chapter12.DataRetrievalExample
 
             // Step 2. Implementing a helper class that parses DSD, Dataflow and writes datasets.
             // 1)	Call the method getXmlWriter
-            XmlWriter xmlWriter = this.getXmlWriter(output);
+            XmlWriter xmlWriter = getXmlWriter(output);
 
             // 2)	Obtain IDataWriterEngine
             IDataWriterEngine compactWriter = new CompactDataWriterEngine(xmlWriter, SdmxSchema.GetFromEnum(schema));
 
             // 3)	Read a structure file from a stream
-            this.spm = new StructureParsingManager();
+            spm = new StructureParsingManager();
             ISdmxObjects structureObjects = new SdmxObjectsImpl();
 
             using (FileStream stream = File.Open(structureFile, FileMode.Open, FileAccess.Read))
             {
                 using (IReadableDataLocation rdl = new ReadableDataLocationTmp(stream))
                 {
-                    IStructureWorkspace structureWorkspace = this.spm.ParseStructures(rdl);
+                    IStructureWorkspace structureWorkspace = spm.ParseStructures(rdl);
                     structureObjects = structureWorkspace.GetStructureObjects(false);
                 }
             }

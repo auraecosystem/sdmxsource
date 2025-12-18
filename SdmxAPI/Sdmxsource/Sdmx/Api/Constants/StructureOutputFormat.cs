@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    #region Using directives
-
-    using System.Collections.Generic;
-
-    #endregion
-
     /// <summary>
     ///     The structure output format enumeration type.
     /// </summary>
@@ -313,9 +311,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             bool isRegistryDocument)
             : base(enumType)
         {
-            this._outputVersion = version;
-            this._isQueryResponse = isQueryResponse;
-            this._isRegistryDocument = isRegistryDocument;
+            _outputVersion = version;
+            _isQueryResponse = isQueryResponse;
+            _isRegistryDocument = isRegistryDocument;
         }
 
         /// <summary>
@@ -336,7 +334,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._isQueryResponse;
+                return _isQueryResponse;
             }
         }
 
@@ -347,7 +345,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._isRegistryDocument;
+                return _isRegistryDocument;
             }
         }
 
@@ -358,7 +356,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return SdmxSchema.GetFromEnum(this._outputVersion);
+                return SdmxSchema.GetFromEnum(_outputVersion);
             }
         }
 

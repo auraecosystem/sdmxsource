@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
+using Org.Sdmxsource.Util.Attributes;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
-    using Org.Sdmxsource.Util.Attributes;
-
     /// <summary>
     ///     The AnnotableMutableSuperObject class
     /// </summary>
@@ -50,10 +50,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
 
             if (superBean.Annotations != null)
             {
-                this.Annotations = new HashSet<IAnnotationMutableSuperObject>();
+                Annotations = new HashSet<IAnnotationMutableSuperObject>();
                 foreach (var annotation in superBean.Annotations)
                 {
-                    this.Annotations.Add(new AnnotationMutableSuperObject(annotation));
+                    Annotations.Add(new AnnotationMutableSuperObject(annotation));
                 }
             }
         }
@@ -72,10 +72,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
 
             if (superBean.Annotations != null)
             {
-                this.Annotations = new HashSet<IAnnotationMutableSuperObject>();
+                Annotations = new HashSet<IAnnotationMutableSuperObject>();
                 foreach (var annotationSuperObject in superBean.Annotations)
                 {
-                    this.Annotations.Add(new AnnotationMutableSuperObject(annotationSuperObject));
+                    Annotations.Add(new AnnotationMutableSuperObject(annotationSuperObject));
                 }
             }
         }

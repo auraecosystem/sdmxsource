@@ -21,23 +21,23 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry;
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+
+using StructureType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry.StructureType;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-
-    using StructureType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry.StructureType;
-
     /// <summary>
     ///     The sdmx beans v 2 registry interface doc builder.
     /// </summary>
@@ -75,13 +75,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             {
                 if (rit.SubmitStructureRequest.Structure != null)
                 {
-                    return this.Build(rit.SubmitStructureRequest.Structure, beans);
+                    return Build(rit.SubmitStructureRequest.Structure, beans);
                 }
             }
 
             if (rit.QueryStructureResponse != null)
             {
-                return this.Build(rit.QueryStructureResponse, beans);
+                return Build(rit.QueryStructureResponse, beans);
             }
 
             return beans;
@@ -114,37 +114,37 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             var urns = new HashSet<Uri>();
 
             // CATEGORY SCHEMES
-            this.ProcessCategorySchemes(structures.CategorySchemes, beans);
+            ProcessCategorySchemes(structures.CategorySchemes, beans);
 
             // CODELISTS
-            this.ProcessCodelists(structures.CodeLists, beans, urns);
+            ProcessCodelists(structures.CodeLists, beans, urns);
 
             // CONCEPT SCHEMES
-            this.ProcessConceptSchemes(structures.Concepts, beans, urns);
+            ProcessConceptSchemes(structures.Concepts, beans, urns);
 
             // DATAFLOWS
-            this.ProcessDataflows(structures.Dataflows, beans);
+            ProcessDataflows(structures.Dataflows, beans);
 
             // HIERARCHICAL CODELISTS
-            this.ProcessHierarchicalCodelists(structures.HierarchicalCodelists, beans, urns);
+            ProcessHierarchicalCodelists(structures.HierarchicalCodelists, beans, urns);
 
             // KEY FAMILIES
-            this.ProcessKeyFamilies(structures.KeyFamilies, beans, urns);
+            ProcessKeyFamilies(structures.KeyFamilies, beans, urns);
 
             // METADATA FLOWS
-            this.ProcessMetadataFlows(structures.Metadataflows, beans);
+            ProcessMetadataFlows(structures.Metadataflows, beans);
 
             // METADATASTRUCTURE DEFINITIONS
-            this.ProcessMetadataStructureDefinitions(structures.MetadataStructureDefinitions, beans, urns);
+            ProcessMetadataStructureDefinitions(structures.MetadataStructureDefinitions, beans, urns);
 
             // ORGANISATION SCHEMES
-            this.ProcessOrganisationSchemes(structures.OrganisationSchemes, beans, urns);
+            ProcessOrganisationSchemes(structures.OrganisationSchemes, beans, urns);
 
-            this.ProcessProcesses(structures.Processes, beans, urns);
+            ProcessProcesses(structures.Processes, beans, urns);
 
-            this.ProcessReportingTaxonomies(structures.ReportingTaxonomies, beans, urns);
+            ProcessReportingTaxonomies(structures.ReportingTaxonomies, beans, urns);
 
-            this.ProcessStructureSets(structures.StructureSets, beans, urns);
+            ProcessStructureSets(structures.StructureSets, beans, urns);
 
             return beans;
         }
@@ -169,37 +169,37 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             var urns = new HashSet<Uri>();
 
             // CATEGORY SCHEMES
-            this.ProcessCategorySchemes(structures.CategorySchemes, beans);
+            ProcessCategorySchemes(structures.CategorySchemes, beans);
 
             // CODELISTS
-            this.ProcessCodelists(structures.CodeLists, beans, urns);
+            ProcessCodelists(structures.CodeLists, beans, urns);
 
             // CONCEPT SCHEMES
-            this.ProcessConceptSchemes(structures.Concepts, beans, urns);
+            ProcessConceptSchemes(structures.Concepts, beans, urns);
 
             // DATAFLOWS
-            this.ProcessDataflows(structures.Dataflows, beans);
+            ProcessDataflows(structures.Dataflows, beans);
 
             // HIERARCHICAL CODELISTS
-            this.ProcessHierarchicalCodelists(structures.HierarchicalCodelists, beans, urns);
+            ProcessHierarchicalCodelists(structures.HierarchicalCodelists, beans, urns);
 
             // KEY FAMILIES
-            this.ProcessKeyFamilies(structures.KeyFamilies, beans, urns);
+            ProcessKeyFamilies(structures.KeyFamilies, beans, urns);
 
             // METADATA FLOWS
-            this.ProcessMetadataFlows(structures.Metadataflows, beans);
+            ProcessMetadataFlows(structures.Metadataflows, beans);
 
             // METADATASTRUCTURE DEFINITIONS
-            this.ProcessMetadataStructureDefinitions(structures.MetadataStructureDefinitions, beans, urns);
+            ProcessMetadataStructureDefinitions(structures.MetadataStructureDefinitions, beans, urns);
 
             // ORGANISATION SCHEMES
-            this.ProcessOrganisationSchemes(structures.OrganisationSchemes, beans, urns);
+            ProcessOrganisationSchemes(structures.OrganisationSchemes, beans, urns);
 
-            this.ProcessProcesses(structures.Processes, beans, urns);
+            ProcessProcesses(structures.Processes, beans, urns);
 
-            this.ProcessReportingTaxonomies(structures.ReportingTaxonomies, beans, urns);
+            ProcessReportingTaxonomies(structures.ReportingTaxonomies, beans, urns);
 
-            this.ProcessStructureSets(structures.StructureSets, beans, urns);
+            ProcessStructureSets(structures.StructureSets, beans, urns);
 
             return beans;
         }

@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="RestQueryFormat.cs" company="EUROSTAT">
 //   Date Created : 2013-05-17
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.Api.Model.Format;
+
 namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model
 {
-    #region Using Directives
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Format;
-
-    #endregion
-
     /// <summary>
     ///     RestQueryFormat class
     /// </summary>

@@ -23,13 +23,11 @@
 // -----------------------------------------------------------------------
 
 using System;
-using System.Text;
 using Org.Sdmxsource.Sdmx.Api.Exception;
+using System.Collections.Generic;
 
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    using System.Collections.Generic;
-
     /// <summary>
     /// The measures enum type.
     /// </summary>
@@ -81,7 +79,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private Measures(MeasuresEnumType enumType, string restParam)
             : base(enumType)
         {
-            this._restParam = restParam;
+            _restParam = restParam;
         }
 
         /// <summary>
@@ -105,7 +103,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._restParam;
+                return _restParam;
             }
         }
 

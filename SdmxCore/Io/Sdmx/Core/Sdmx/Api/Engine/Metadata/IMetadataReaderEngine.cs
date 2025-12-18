@@ -21,12 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using Io.Sdmx.Api.Sdmx.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Util;
+
 namespace Io.Sdmx.Core.Sdmx.Api.Engine.Metadata
 {
-
-    using Io.Sdmx.Api.Sdmx.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-
     public interface IMetadataReaderEngine
     {
 

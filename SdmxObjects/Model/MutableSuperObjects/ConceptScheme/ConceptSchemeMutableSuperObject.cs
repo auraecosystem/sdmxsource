@@ -21,14 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.ConceptScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.ConceptScheme
 {
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
-
     /// <summary>
     ///     ConceptSchemeMutableSuperObject class
     /// </summary>
@@ -43,10 +43,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.ConceptSchem
         {
             if (conceptSchemeType.Concepts != null)
             {
-                this.Concepts = new HashSet<IConceptMutableSuperObject>();
+                Concepts = new HashSet<IConceptMutableSuperObject>();
                 foreach (var conceptMutableSuperObject in conceptSchemeType.Concepts)
                 {
-                    this.Concepts.Add(new ConceptMutableSuperObject(conceptMutableSuperObject));
+                    Concepts.Add(new ConceptMutableSuperObject(conceptMutableSuperObject));
                 }
             }
         }

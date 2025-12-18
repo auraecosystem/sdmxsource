@@ -21,29 +21,29 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using Org.Sdmxsource.Sdmx.Api.Builder.Common;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.Sdmxobjects.Builder.Common.Data;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Text;
-    using Org.Sdmxsource.Sdmx.Api.Builder.Common;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.Sdmxobjects.Builder.Common.Data;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry;
-    using Org.Sdmxsource.Util;
-
     public class RestCommonDataQueryBuilder : ICommonDataQueryBuilder<RestDataQueryParams>
     {
 
@@ -57,8 +57,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
         public ICommonDataQuery BuildCommonDataQuery(RestDataQueryParams queryParams)
         {
 
-            IList<ICommonTimePeriodFilter> commonTimePeriodFilters = new List<ICommonTimePeriodFilter>();
-            IList<ITimeRange> lastUpdatedDateTimeRange = null;
+            var commonTimePeriodFilters = new List<ICommonTimePeriodFilter>();
+            List<ITimeRange> lastUpdatedDateTimeRange = null;
             if (queryParams.Request.UpdatedAfter != null)
             {
                 lastUpdatedDateTimeRange = new List<ITimeRange>();
@@ -112,8 +112,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
                 }
             }
 
-            IList<IComplexDataQuerySelectionGroup> complexDataQuerySelectionGroups = new List<IComplexDataQuerySelectionGroup>();
-            ISet<IComplexDataQuerySelection> selections = new HashSet<IComplexDataQuerySelection>();
+            var complexDataQuerySelectionGroups = new List<IComplexDataQuerySelectionGroup>();
+            var selections = new HashSet<IComplexDataQuerySelection>();
             if (queryParams.Request.QueryList.Count > 0)
             {
                 int i = 0;
@@ -127,7 +127,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
                     ISet<string> queriesForDimension = queryParams.Request.QueryList[i];
                     if (queriesForDimension != null && queriesForDimension.Count > 0)
                     {
-                        selections.Add(this.GetComplexDataQuerySelection(new List<string>(queriesForDimension), dimension.Id));
+                        selections.Add(GetComplexDataQuerySelection(new List<string>(queriesForDimension), dimension.Id));
                     }
 
                     i++;
@@ -159,18 +159,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
             // TODO move this to another class and should apply to all data queries
             if (queryParams.IsApplyContentConstraints)
             {
-                IList<IContentConstraintObject> allowedContentConstraintObjects = this.GetAllowedContentConstraints(queryParams);
+                IList<IContentConstraintObject> allowedContentConstraintObjects = GetAllowedContentConstraints(queryParams);
 
                 if (allowedContentConstraintObjects != null)
                 {
-                    if (complexDataQuerySelectionGroups.Any())
+                    if (complexDataQuerySelectionGroups.Count > 0)
                     {
                         complexDataQuerySelectionGroups.Add(new ComplexDataQuerySelectionGroupImpl(new HashSet<IComplexDataQuerySelection>(), null, orderedOperatorFrom, null, orderedOperatorTo, null));
                     }
 
                     IComplexDataQuerySelectionGroup complexDataQuerySelectionGroup = complexDataQuerySelectionGroups[0];
 
-                    ISet<IComplexDataQuerySelection> complexSelections = new HashSet<IComplexDataQuerySelection>();
+                    var complexSelections = new HashSet<IComplexDataQuerySelection>();
 
                     // finalize dateFrom, dateTo before setting
                     ISdmxDate dateFrom = null;
@@ -267,7 +267,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
                             // No user filter, add filter from the constraint.
                             if (dataQuerySelection == null)
                             {
-                                complexSelections.Add(this.GetComplexDataQuerySelection(constraintCubeRegion.Values, constraintCubeRegion.Id));
+                                complexSelections.Add(GetComplexDataQuerySelection(constraintCubeRegion.Values, constraintCubeRegion.Id));
                             }
 
                             // TODO Check if needed (dataQuerySelection is not being used)
@@ -307,7 +307,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
                                 continue;
                             }
 
-                            complexSelections.Add(this.GetComplexDataQuerySelection(constraintAttribute.Values, constraintAttribute.Id));
+                            complexSelections.Add(GetComplexDataQuerySelection(constraintAttribute.Values, constraintAttribute.Id));
                         }
                     }
 
@@ -333,7 +333,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
             return commonDataQueryBuilder.Build();
         }
 
-        private IList<IContentConstraintObject> GetAllowedContentConstraints(RestDataQueryParams queryParams)
+        private static List<IContentConstraintObject> GetAllowedContentConstraints(RestDataQueryParams queryParams)
         {
 
             try
@@ -351,7 +351,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
                 if (sdmxObjects.ContentConstraintObjects != null && !sdmxObjects.ContentConstraintObjects.Any())
                 {
 
-                    IList<IContentConstraintObject> allowedContentConstraintObjects = new List<IContentConstraintObject>();
+                    var allowedContentConstraintObjects = new List<IContentConstraintObject>();
 
                     foreach (IContentConstraintObject contentConstraintObject in sdmxObjects.ContentConstraintObjects)
                     {
@@ -371,9 +371,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
             }
         }
 
-        private IComplexDataQuerySelection GetComplexDataQuerySelection(IList<string> constraintAttributeValues, string constraintAttributeId)
+        private static ComplexDataQuerySelectionImpl GetComplexDataQuerySelection(IList<string> constraintAttributeValues, string constraintAttributeId)
         {
-            ISet<IComplexComponentValue> complexComponentValues = new HashSet<IComplexComponentValue>();
+            var complexComponentValues = new HashSet<IComplexComponentValue>();
 
             if (constraintAttributeValues != null)
             {

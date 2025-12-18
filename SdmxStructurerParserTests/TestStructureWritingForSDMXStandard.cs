@@ -25,28 +25,27 @@
 using System.Collections.Generic;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Util.Extensions;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using NUnit.Framework;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Manager.Output;
+using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
+using Org.Sdmxsource.Sdmx.Api.Model.Format;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
+using Org.Sdmxsource.Sdmx.Structureparser.Factory;
+using Org.Sdmxsource.Sdmx.Structureparser.Manager;
+using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
+using Org.Sdmxsource.Sdmx.Util.Objects.Annotation;
+using Org.Sdmxsource.Translator;
+using Org.Sdmxsource.Util.Io;
 
 namespace SdmxStructureParserTests
 {
-    using System.Globalization;
-    using System.IO;
-    using System.Linq;
-    using NUnit.Framework;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Output;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
-    using Org.Sdmxsource.Sdmx.Api.Model.Format;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
-    using Org.Sdmxsource.Sdmx.Structureparser.Factory;
-    using Org.Sdmxsource.Sdmx.Structureparser.Manager;
-    using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Annotation;
-    using Org.Sdmxsource.Translator;
-    using Org.Sdmxsource.Util.Io;
-
     /// <summary>
     /// Test unit for <see cref="StructureWriterManager"/>
     /// </summary>
@@ -69,7 +68,7 @@ namespace SdmxStructureParserTests
         [SetUp]
         public void Setup()
         {
-            this._parsingManager = new StructureParsingManager();
+            _parsingManager = new StructureParsingManager();
             _writerManager = new StructureWriterManager(new SdmxJsonStructureWriterFactory(), new SdmxStructureWriterFactory());
         }
 
@@ -87,7 +86,7 @@ namespace SdmxStructureParserTests
             var fileInfo = new FileInfo("tests/v20/na_main+1.6.xml");
             using (IReadableDataLocation location = new FileReadableDataLocation(fileInfo))
             {
-                var structureWorkspace = this._parsingManager.ParseStructures(location);
+                var structureWorkspace = _parsingManager.ParseStructures(location);
                 originalObjects = structureWorkspace.GetStructureObjects(false);
             }
 
@@ -96,13 +95,13 @@ namespace SdmxStructureParserTests
             var outputFileName = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}-output" + extension, fileInfo.Name);
             using (var stream = File.Create(outputFileName))
             {
-                this._writerManager.WriteStructures(originalObjects, sdmxStructureFormat, stream);
+                _writerManager.WriteStructures(originalObjects, sdmxStructureFormat, stream);
             }
 
             ISdmxObjects requestedObjects;
             using (IReadableDataLocation location = new FileReadableDataLocation(outputFileName))
             {
-                var structureWorkspace = this._parsingManager.ParseStructures(location);
+                var structureWorkspace = _parsingManager.ParseStructures(location);
                 requestedObjects = structureWorkspace.GetStructureObjects(false);
             }
 
@@ -125,7 +124,7 @@ namespace SdmxStructureParserTests
             var fileInfo = new FileInfo("tests/v20/demo_xs_dsd.xml");
             using (IReadableDataLocation location = new FileReadableDataLocation(fileInfo))
             {
-                var structureWorkspace = this._parsingManager.ParseStructures(location);
+                var structureWorkspace = _parsingManager.ParseStructures(location);
                 originalObjects = structureWorkspace.GetStructureObjects(false);
             }
 
@@ -134,13 +133,13 @@ namespace SdmxStructureParserTests
             var outputFileName = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}-output-TestDsd20CrossSectional" + extension, fileInfo.Name);
             using (var stream = File.Create(outputFileName))
             {
-                this._writerManager.WriteStructures(originalObjects, sdmxStructureFormat, stream);
+                _writerManager.WriteStructures(originalObjects, sdmxStructureFormat, stream);
             }
 
             ISdmxObjects requestedObjects;
             using (IReadableDataLocation location = new FileReadableDataLocation(outputFileName))
             {
-                var structureWorkspace = this._parsingManager.ParseStructures(location);
+                var structureWorkspace = _parsingManager.ParseStructures(location);
                 requestedObjects = structureWorkspace.GetStructureObjects(false);
             }
 
@@ -163,7 +162,7 @@ namespace SdmxStructureParserTests
             var fileInfo = new FileInfo("tests/v21/Structure/test-sdmxv2.1-ESTAT+STS+2.0.xml");
             using (IReadableDataLocation location = new FileReadableDataLocation(fileInfo))
             {
-                var structureWorkspace = this._parsingManager.ParseStructures(location);
+                var structureWorkspace = _parsingManager.ParseStructures(location);
                 originalObjects = structureWorkspace.GetStructureObjects(false);
             }
 
@@ -172,13 +171,13 @@ namespace SdmxStructureParserTests
             var outputFileName = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}-output" + extension, fileInfo.Name);
             using (var stream = File.Create(outputFileName))
             {
-                this._writerManager.WriteStructures(originalObjects, sdmxStructureFormat, stream);
+                _writerManager.WriteStructures(originalObjects, sdmxStructureFormat, stream);
             }
 
             ISdmxObjects requestedObjects;
             using (IReadableDataLocation location = new FileReadableDataLocation(outputFileName))
             {
-                var structureWorkspace = this._parsingManager.ParseStructures(location);
+                var structureWorkspace = _parsingManager.ParseStructures(location);
                 requestedObjects = structureWorkspace.GetStructureObjects(false);
             }
 
@@ -200,7 +199,7 @@ namespace SdmxStructureParserTests
             var fileInfo = new FileInfo("tests/v30/ECB_EXR.xml");
             using (IReadableDataLocation location = new FileReadableDataLocation(fileInfo))
             {
-                var structureWorkspace = this._parsingManager.ParseStructures(location);
+                var structureWorkspace = _parsingManager.ParseStructures(location);
                 originalObjects = structureWorkspace.GetStructureObjects(false);
             }
 
@@ -209,13 +208,13 @@ namespace SdmxStructureParserTests
             var outputFileName = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}-output" + extension, fileInfo.Name);
             using (var stream = File.Create(outputFileName))
             {
-                this._writerManager.WriteStructures(originalObjects, sdmxStructureFormat, stream);
+                _writerManager.WriteStructures(originalObjects, sdmxStructureFormat, stream);
             }
 
             ISdmxObjects requestedObjects;
             using (IReadableDataLocation location = new FileReadableDataLocation(outputFileName))
             {
-                var structureWorkspace = this._parsingManager.ParseStructures(location);
+                var structureWorkspace = _parsingManager.ParseStructures(location);
                 requestedObjects = structureWorkspace.GetStructureObjects(false);
             }
 
@@ -238,7 +237,7 @@ namespace SdmxStructureParserTests
             var fileInfo = new FileInfo("tests/v30/ECB_EXR_with_version.xml");
             using (IReadableDataLocation location = new FileReadableDataLocation(fileInfo))
             {
-                var structureWorkspace = this._parsingManager.ParseStructures(location);
+                var structureWorkspace = _parsingManager.ParseStructures(location);
                 originalObjects = structureWorkspace.GetStructureObjects(false);
             }
 
@@ -248,13 +247,13 @@ namespace SdmxStructureParserTests
             using (var stream = File.Create(outputFileName))
             {
                 
-                this._writerManager.WriteStructures(originalObjects, sdmxStructureFormat, stream);
+                _writerManager.WriteStructures(originalObjects, sdmxStructureFormat, stream);
             }
             
             ISdmxObjects requestedObjects;
             using (IReadableDataLocation location = new FileReadableDataLocation(outputFileName))
             {
-                var structureWorkspace = this._parsingManager.ParseStructures(location);
+                var structureWorkspace = _parsingManager.ParseStructures(location);
                 requestedObjects = structureWorkspace.GetStructureObjects(false);
             }
 
@@ -275,7 +274,7 @@ namespace SdmxStructureParserTests
             var fileInfo = new FileInfo("tests/v30/datastructure-3.0.xml");
             using (IReadableDataLocation location = new FileReadableDataLocation(fileInfo))
             {
-                var structureWorkspace = this._parsingManager.ParseStructures(location);
+                var structureWorkspace = _parsingManager.ParseStructures(location);
                 originalObjects = structureWorkspace.GetStructureObjects(false);
             }
 
@@ -284,13 +283,13 @@ namespace SdmxStructureParserTests
             var outputFileName = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}-output" + extension, fileInfo.Name);
             using (var stream = File.Create(outputFileName))
             {
-                this._writerManager.WriteStructures(originalObjects, sdmxStructureFormat, stream);
+                _writerManager.WriteStructures(originalObjects, sdmxStructureFormat, stream);
             }
             
             ISdmxObjects requestedObjects;
             using (IReadableDataLocation location = new FileReadableDataLocation(outputFileName))
             {
-                var structureWorkspace = this._parsingManager.ParseStructures(location);
+                var structureWorkspace = _parsingManager.ParseStructures(location);
                 requestedObjects = structureWorkspace.GetStructureObjects(false);
             }
 
@@ -311,7 +310,7 @@ namespace SdmxStructureParserTests
             var fileInfo = new FileInfo("tests/v21/Structure/MSDv21-TEST.xml");
             using (IReadableDataLocation location = new FileReadableDataLocation(fileInfo))
             {
-                var structureWorkspace = this._parsingManager.ParseStructures(location);
+                var structureWorkspace = _parsingManager.ParseStructures(location);
                 originalObjects = structureWorkspace.GetStructureObjects(false);
             }
             if (expectedFormat.IsOneOf(StructureOutputFormatEnumType.JsonV20))
@@ -323,7 +322,7 @@ namespace SdmxStructureParserTests
             var outputFileName = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}-output" + extension, fileInfo.Name);
             using (var stream = File.Create(outputFileName))
             {
-                this._writerManager.WriteStructures(originalObjects, sdmxStructureFormat, stream);
+                _writerManager.WriteStructures(originalObjects, sdmxStructureFormat, stream);
             }
 
             if (expectedFormat.IsOneOf(StructureOutputFormatEnumType.JsonV10, StructureOutputFormatEnumType.JsonV20))
@@ -333,7 +332,7 @@ namespace SdmxStructureParserTests
             ISdmxObjects requestedObjects;
             using (IReadableDataLocation location = new FileReadableDataLocation(outputFileName))
             {
-                var structureWorkspace = this._parsingManager.ParseStructures(location);
+                var structureWorkspace = _parsingManager.ParseStructures(location);
                 requestedObjects = structureWorkspace.GetStructureObjects(false);
             }
 
@@ -376,7 +375,7 @@ namespace SdmxStructureParserTests
             var fileInfo = new FileInfo("tests/v20/ESTAT+ESMS_MSD+2.2.xml");
             using (IReadableDataLocation location = new FileReadableDataLocation(fileInfo))
             {
-                var structureWorkspace = this._parsingManager.ParseStructures(location);
+                var structureWorkspace = _parsingManager.ParseStructures(location);
                 originalObjects = structureWorkspace.GetStructureObjects(false);
             } 
             if (expectedFormat.IsOneOf(StructureOutputFormatEnumType.JsonV20))
@@ -389,7 +388,7 @@ namespace SdmxStructureParserTests
             var outputFileName = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}-output" + extension, fileInfo.Name);
             using (var stream = File.Create(outputFileName))
             {
-                this._writerManager.WriteStructures(originalObjects, sdmxStructureFormat, stream);
+                _writerManager.WriteStructures(originalObjects, sdmxStructureFormat, stream);
             }
 
             if (expectedFormat.IsOneOf(StructureOutputFormatEnumType.JsonV10, StructureOutputFormatEnumType.JsonV20))
@@ -399,7 +398,7 @@ namespace SdmxStructureParserTests
             ISdmxObjects requestedObjects;
             using (IReadableDataLocation location = new FileReadableDataLocation(outputFileName))
             {
-                var structureWorkspace = this._parsingManager.ParseStructures(location);
+                var structureWorkspace = _parsingManager.ParseStructures(location);
                 requestedObjects = structureWorkspace.GetStructureObjects(false);
             }
 
@@ -420,7 +419,7 @@ namespace SdmxStructureParserTests
             var fileInfo = new FileInfo("tests/v30/samples/Confluence/estat+esms_msd+2.2.xml");
             using (IReadableDataLocation location = new FileReadableDataLocation(fileInfo))
             {
-                var structureWorkspace = this._parsingManager.ParseStructures(location);
+                var structureWorkspace = _parsingManager.ParseStructures(location);
                 originalObjects = structureWorkspace.GetStructureObjects(false);
             }
             if (expectedFormat.IsOneOf(StructureOutputFormatEnumType.JsonV20))
@@ -433,7 +432,7 @@ namespace SdmxStructureParserTests
             var outputFileName = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}-output" + extension, fileInfo.Name);
             using (var stream = File.Create(outputFileName))
             {
-                this._writerManager.WriteStructures(originalObjects, sdmxStructureFormat, stream);
+                _writerManager.WriteStructures(originalObjects, sdmxStructureFormat, stream);
             }
 
             
@@ -444,7 +443,7 @@ namespace SdmxStructureParserTests
             ISdmxObjects requestedObjects;
             using (IReadableDataLocation location = new FileReadableDataLocation(outputFileName))
             {
-                var structureWorkspace = this._parsingManager.ParseStructures(location);
+                var structureWorkspace = _parsingManager.ParseStructures(location);
                 requestedObjects = structureWorkspace.GetStructureObjects(false);
             }
 
@@ -465,7 +464,7 @@ namespace SdmxStructureParserTests
             var fileInfo = new FileInfo("tests/v30/samples/Confluence/estat+esms_msd+2.2.xml");
             using (IReadableDataLocation location = new FileReadableDataLocation(fileInfo))
             {
-                var structureWorkspace = this._parsingManager.ParseStructures(location);
+                var structureWorkspace = _parsingManager.ParseStructures(location);
                 originalObjects = structureWorkspace.GetStructureObjects(false);
             }
             if (expectedFormat.IsOneOf(StructureOutputFormatEnumType.JsonV20))
@@ -478,7 +477,7 @@ namespace SdmxStructureParserTests
             var outputFileName = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}-output" + extension, fileInfo.Name);
             using (var stream = File.Create(outputFileName))
             {
-                this._writerManager.WriteStructures(originalObjects, sdmxStructureFormat, stream);
+                _writerManager.WriteStructures(originalObjects, sdmxStructureFormat, stream);
             }
 
             
@@ -489,7 +488,7 @@ namespace SdmxStructureParserTests
             ISdmxObjects requestedObjects;
             using (IReadableDataLocation location = new FileReadableDataLocation(outputFileName))
             {
-                var structureWorkspace = this._parsingManager.ParseStructures(location);
+                var structureWorkspace = _parsingManager.ParseStructures(location);
                 requestedObjects = structureWorkspace.GetStructureObjects(false);
             }
 
@@ -510,7 +509,7 @@ namespace SdmxStructureParserTests
             var fileInfo = new FileInfo("tests/v21/Structure/MetadataflowWithMSDv21-TEST.xml");
             using (IReadableDataLocation location = new FileReadableDataLocation(fileInfo))
             {
-                var structureWorkspace = this._parsingManager.ParseStructures(location);
+                var structureWorkspace = _parsingManager.ParseStructures(location);
                 originalObjects = structureWorkspace.GetStructureObjects(false);
             }
             if (expectedFormat.IsOneOf(StructureOutputFormatEnumType.JsonV20))
@@ -523,7 +522,7 @@ namespace SdmxStructureParserTests
             var outputFileName = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}-output" + extension, fileInfo.Name);
             using (var stream = File.Create(outputFileName))
             {
-                this._writerManager.WriteStructures(originalObjects, sdmxStructureFormat, stream);
+                _writerManager.WriteStructures(originalObjects, sdmxStructureFormat, stream);
             }
 
             if (expectedFormat.IsOneOf(StructureOutputFormatEnumType.JsonV10, StructureOutputFormatEnumType.JsonV20))
@@ -533,7 +532,7 @@ namespace SdmxStructureParserTests
             ISdmxObjects requestedObjects;
             using (IReadableDataLocation location = new FileReadableDataLocation(outputFileName))
             {
-                var structureWorkspace = this._parsingManager.ParseStructures(location);
+                var structureWorkspace = _parsingManager.ParseStructures(location);
                 requestedObjects = structureWorkspace.GetStructureObjects(false);
             }
 

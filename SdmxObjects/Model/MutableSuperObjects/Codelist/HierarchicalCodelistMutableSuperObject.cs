@@ -21,14 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Codelist
 {
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
-
     /// <summary>
     ///     HierarchicalCodelistMutableSuperObject class
     /// </summary>
@@ -49,10 +49,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Codelist
         public HierarchicalCodelistMutableSuperObject(IHierarchicalCodelistSuperObject hcodelist)
             : base(hcodelist)
         {
-            this.Hierarchies = new HashSet<IHierarchyMutableSuperObject>();
+            Hierarchies = new HashSet<IHierarchyMutableSuperObject>();
             foreach (var hierarchySuperObject in hcodelist.Hierarchies)
             {
-                this.Hierarchies.Add(new HierarchyMutableSuperObject(hierarchySuperObject));
+                Hierarchies.Add(new HierarchyMutableSuperObject(hierarchySuperObject));
             }
         }
 

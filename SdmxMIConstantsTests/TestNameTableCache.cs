@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="TestNameTableCache.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,12 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Estat.Sri.SdmxXmlConstants;
+
+using NUnit.Framework;
+
 namespace SdmxMlConstantsTests
 {
-    using Estat.Sri.SdmxXmlConstants;
-
-    using NUnit.Framework;
-
     /// <summary>
     ///     Test unit for <see cref="NameTableCache" />
     /// </summary>

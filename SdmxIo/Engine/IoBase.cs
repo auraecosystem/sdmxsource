@@ -21,17 +21,17 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Globalization;
+
+using Estat.Sri.SdmxParseBase.Model;
+using Estat.Sri.SdmxXmlConstants;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Util.Attributes;
+
 namespace Estat.Sri.SdmxParseBase.Engine
 {
-    using System;
-    using System.Globalization;
-
-    using Estat.Sri.SdmxParseBase.Model;
-    using Estat.Sri.SdmxXmlConstants;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Util.Attributes;
-
     /// <summary>
     ///     The writer/reader base.
     /// </summary>
@@ -71,8 +71,8 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 throw new ArgumentNullException("schema");
             }
 
-            this._targetSchema = schema;
-            this._namespaces = namespaces ?? CreateNamespaces(schema.EnumType);
+            _targetSchema = schema;
+            _namespaces = namespaces ?? CreateNamespaces(schema.EnumType);
         }
 
         /// <summary>
@@ -82,8 +82,8 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             get
             {
-                return this._targetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne ||
-                    this._targetSchema.EnumType == SdmxSchemaEnumType.VersionThree;
+                return _targetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne ||
+                    _targetSchema.EnumType == SdmxSchemaEnumType.VersionThree;
             }
         }
 
@@ -94,7 +94,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             get
             {
-                return this._targetSchema.EnumType == SdmxSchemaEnumType.VersionThree;
+                return _targetSchema.EnumType == SdmxSchemaEnumType.VersionThree;
             }
         }
 
@@ -105,7 +105,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             get
             {
-                return this._namespaces;
+                return _namespaces;
             }
         }
 
@@ -116,7 +116,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             get
             {
-                return this._targetSchema;
+                return _targetSchema;
             }
         }
 

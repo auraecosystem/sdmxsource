@@ -27,25 +27,23 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Model;
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.DataParser.Model;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
+using Org.Sdmxsource.Sdmx.Util.Date;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 {
-    using System;
-    using System.Collections.Generic;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Model;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.DataParser.Model;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
-    using Org.Sdmxsource.Sdmx.Util.Date;
-    using Org.Sdmxsource.Util;
-
     /// <summary>
     /// DecoratedDataWriterEngine class.
     /// </summary>
@@ -58,7 +56,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <summary>
         /// The _attribute list.
         /// </summary>
-        private IList<IKeyValue> _attributeList;
+        private List<IKeyValue> _attributeList;
 
         /// <summary>
         /// The _current annotations.
@@ -98,7 +96,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <summary>
         /// The _key list.
         /// </summary>
-        private IList<IKeyValue> _keyList;
+        private List<IKeyValue> _keyList;
 
         /// <summary>
         /// The _obs concept id.
@@ -129,10 +127,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         public DecoratedDataWriterEngine(IDataWriterEngine dwe)
         {
-            this.DataWriterEngine = dwe;
-            this.CurrentPosition = DataPosition.Dataset;
+            DataWriterEngine = dwe;
+            CurrentPosition = DataPosition.Dataset;
 
-            this.ClearCurrentKeys();
+            ClearCurrentKeys();
         }
 
         /// <summary>
@@ -173,19 +171,19 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         public virtual void Close(params IFooterMessage[] footer)
         {
-            if (this._isClosed)
+            if (_isClosed)
             {
                 return;
             }
 
-            this._isClosed = true;
-            this.FlushDatasetAttributes();
-            this.FlushKey();
-            this.FlushObs();
+            _isClosed = true;
+            FlushDatasetAttributes();
+            FlushKey();
+            FlushObs();
 
-            if (this.DataWriterEngine != null)
+            if (DataWriterEngine != null)
             {
-                this.DataWriterEngine.Close();
+                DataWriterEngine.Close();
             }
         }
 
@@ -194,7 +192,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </summary>
         public void Dispose()
         {
-            this.Dispose(true);
+            Dispose(true);
             GC.SuppressFinalize(this);
         }
 
@@ -221,38 +219,38 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         public virtual void StartDataset(IDataflowObject dataflow, IDataStructureObject dsd, IDatasetHeader header, params IAnnotation[] annotations)
         {
-            this.CheckClosed();
+            CheckClosed();
 
-            this.FlushDatasetAttributes();
-            this.FlushKey();
-            this.FlushObs();
-            this.ClearCurrentKeys();
+            FlushDatasetAttributes();
+            FlushKey();
+            FlushObs();
+            ClearCurrentKeys();
 
-            this._isNewDataset = this.Dataflow == null || this.Dataflow.Urn != dataflow.Urn;
-            this.CloseDataSet(this._isNewDataset);
-            this.InitDataset(dataflow, dsd);
+            _isNewDataset = Dataflow == null || Dataflow.Urn != dataflow.Urn;
+            CloseDataSet(_isNewDataset);
+            InitDataset(dataflow, dsd);
 
-            this.Dataflow = dataflow;
-            this.DataStructureDefinition = dsd;
+            Dataflow = dataflow;
+            DataStructureDefinition = dsd;
 
-            this.CurrentPosition = DataPosition.Dataset;
+            CurrentPosition = DataPosition.Dataset;
 
-            if (this.DataWriterEngine != null)
+            if (DataWriterEngine != null)
             {
-                this.DataWriterEngine.StartDataset(dataflow, dsd, header, annotations);
+                DataWriterEngine.StartDataset(dataflow, dsd, header, annotations);
             }
 
             if (header != null && header.DataStructureReference != null)
             {
-                this.DimensionAtObservation = header.DataStructureReference.DimensionAtObservation;
+                DimensionAtObservation = header.DataStructureReference.DimensionAtObservation;
             }
 
-            if (!ObjectUtil.ValidString(this.DimensionAtObservation))
+            if (!ObjectUtil.ValidString(DimensionAtObservation))
             {
-                this.DimensionAtObservation = DimensionObject.TimeDimensionFixedId;
+                DimensionAtObservation = DimensionObject.TimeDimensionFixedId;
             }
 
-            this.DataType = DataTypeRepresentation.GetDataType(this.DimensionAtObservation);
+            DataType = DataTypeRepresentation.GetDataType(DimensionAtObservation);
         }
 
         protected virtual void InitDataset(IDataflowObject dataflow, IDataStructureObject dsd)
@@ -269,13 +267,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         public virtual void StartGroup(string groupId, params IAnnotation[] annotations)
         {
-            this.CheckClosed();
-            this.FlushDatasetAttributes();
-            this.FlushKey();
-            this.FlushObs();
-            this.CurrentPosition = DataPosition.Group;
-            this._groupName = groupId;
-            this._currentAnnotations = annotations;
+            CheckClosed();
+            FlushDatasetAttributes();
+            FlushKey();
+            FlushObs();
+            CurrentPosition = DataPosition.Group;
+            _groupName = groupId;
+            _currentAnnotations = annotations;
         }
 
         /// <summary>
@@ -286,13 +284,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         public virtual void StartSeries(params IAnnotation[] annotations)
         {
-            this.CheckClosed();
-            this.FlushDatasetAttributes();
-            this.FlushKey();
-            this.FlushObs();
-            this.CurrentPosition = DataPosition.SeriesKey;
-            this._currentAnnotations = annotations;
-            this._flushKeyRequired = true;
+            CheckClosed();
+            FlushDatasetAttributes();
+            FlushKey();
+            FlushObs();
+            CurrentPosition = DataPosition.SeriesKey;
+            _currentAnnotations = annotations;
+            _flushKeyRequired = true;
         }
 
         /// <summary>
@@ -306,27 +304,27 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         public virtual void WriteAttributeValue(string id, string valueRen)
         {
-            this.CheckClosed();
+            CheckClosed();
 
-            if (this.CurrentPosition == DataPosition.SeriesKey)
+            if (CurrentPosition == DataPosition.SeriesKey)
             {
-                this.CurrentPosition = DataPosition.SeriesKeyAttribute;
+                CurrentPosition = DataPosition.SeriesKeyAttribute;
             }
-            else if (this.CurrentPosition == DataPosition.Observation)
+            else if (CurrentPosition == DataPosition.Observation)
             {
-                this.CurrentPosition = DataPosition.ObservationAttribute;
+                CurrentPosition = DataPosition.ObservationAttribute;
             }
-            else if (this.CurrentPosition == DataPosition.GroupKey)
+            else if (CurrentPosition == DataPosition.GroupKey)
             {
-                this.CurrentPosition = DataPosition.GroupKeyAttribute;
+                CurrentPosition = DataPosition.GroupKeyAttribute;
             }
-            else if (this.CurrentPosition == DataPosition.Dataset)
+            else if (CurrentPosition == DataPosition.Dataset)
             {
-                this.CurrentPosition = DataPosition.DatasetAttribute;
-                this._flushDatasetAttributesRequired = true;
+                CurrentPosition = DataPosition.DatasetAttribute;
+                _flushDatasetAttributesRequired = true;
             }
 
-            this._attributeList.Add(new KeyValueImpl(valueRen, id));
+            _attributeList.Add(new KeyValueImpl(valueRen, id));
         }
 
         /// <summary>
@@ -340,10 +338,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         public virtual void WriteGroupKeyValue(string id, string valueRen)
         {
-            this.CheckClosed();
-            this.CurrentPosition = DataPosition.GroupKeyAttribute;
-            this._flushKeyRequired = true;
-            this._keyList.Add(new KeyValueImpl(valueRen, id));
+            CheckClosed();
+            CurrentPosition = DataPosition.GroupKeyAttribute;
+            _flushKeyRequired = true;
+            _keyList.Add(new KeyValueImpl(valueRen, id));
         }
 
         /// <summary>
@@ -354,11 +352,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         public virtual void WriteHeader(IHeader header)
         {
-            this.CheckClosed();
+            CheckClosed();
 
-            if (this.DataWriterEngine != null)
+            if (DataWriterEngine != null)
             {
-                this.DataWriterEngine.WriteHeader(header);
+                DataWriterEngine.WriteHeader(header);
             }
         }
 
@@ -376,14 +374,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         public virtual void WriteObservation(string obsConceptValue, string obsValue, params IAnnotation[] annotations)
         {
-            if (this.DimensionAtObservation.Equals(Api.Constants.DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.All).Value))
+            if (DimensionAtObservation.Equals(Api.Constants.DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.All).Value))
             {
                 throw new ArgumentException(
                     "Cannot write observation, as no observation concept id was given, and this is writing a flat dataset. "
                     + "Please use the method: writeObservation(String obsConceptId, String obsIdValue, String obsValue, AnnotationBean... annotations)");
             }
 
-            this.WriteObservation(this.DimensionAtObservation, obsConceptValue, obsValue, annotations);
+            WriteObservation(DimensionAtObservation, obsConceptValue, obsValue, annotations);
         }
 
         /// <summary>
@@ -403,16 +401,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         public virtual void WriteObservation(string obsConceptId, string obsConceptValue, string obsValue, params IAnnotation[] annotations)
         {
-            this.CheckClosed();
-            this.CurrentPosition = DataPosition.Observation;
-            this.FlushDatasetAttributes();
-            this.FlushKey();
-            this.FlushObs();
-            this._obsConceptId = obsConceptId;
-            this._obsConceptValue = obsConceptValue;
-            this._obsValue = obsValue;
-            this._currentAnnotations = annotations;
-            this._flushObsRequired = true;
+            CheckClosed();
+            CurrentPosition = DataPosition.Observation;
+            FlushDatasetAttributes();
+            FlushKey();
+            FlushObs();
+            _obsConceptId = obsConceptId;
+            _obsConceptValue = obsConceptValue;
+            _obsValue = obsValue;
+            _currentAnnotations = annotations;
+            _flushObsRequired = true;
         }
 
         /// <summary>
@@ -432,10 +430,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         public void WriteObservation(DateTime obsTime, string obsValue, TimeFormat sdmxSwTimeFormat, params IAnnotation[] annotations)
         {
-            this.CheckClosed();
+            CheckClosed();
 
-            this.CurrentPosition = DataPosition.Observation;
-            this.WriteObservation(DateUtil.FormatDate(obsTime, sdmxSwTimeFormat), obsValue, annotations);
+            CurrentPosition = DataPosition.Observation;
+            WriteObservation(DateUtil.FormatDate(obsTime, sdmxSwTimeFormat), obsValue, annotations);
         }
 
         /// <summary>
@@ -449,15 +447,15 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         public virtual void WriteSeriesKeyValue(string id, string valueRen)
         {
-            this.CheckClosed();
-            this.CurrentPosition = DataPosition.SeriesKey;
-            if (!this._flushKeyRequired)
+            CheckClosed();
+            CurrentPosition = DataPosition.SeriesKey;
+            if (!_flushKeyRequired)
             {
-                this.FlushObs();
+                FlushObs();
             }
 
-            this._flushKeyRequired = true;
-            this._keyList.Add(new KeyValueImpl(valueRen, id));
+            _flushKeyRequired = true;
+            _keyList.Add(new KeyValueImpl(valueRen, id));
         }
 
         /// <summary>
@@ -475,14 +473,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </summary>
         protected void FlushDatasetAttributes()
         {
-            if (!this._flushDatasetAttributesRequired)
+            if (!_flushDatasetAttributesRequired)
             {
                 return;
             }
 
-            this.WriteDatasetAttributes(this._attributeList);
-            this._attributeList = new List<IKeyValue>();
-            this._flushDatasetAttributesRequired = false;
+            WriteDatasetAttributes(_attributeList);
+            _attributeList = new List<IKeyValue>();
+            _flushDatasetAttributesRequired = false;
         }
 
         /// <summary>
@@ -490,14 +488,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </summary>
         protected void FlushKey()
         {
-            if (!this._flushKeyRequired)
+            if (!_flushKeyRequired)
             {
                 return;
             }
 
-            this._currentKey = new KeyableImpl(this.Dataflow, this.DataStructureDefinition, this._keyList, this._attributeList, this._groupName, this._currentAnnotations);
-            this.WriteKey(this._currentKey);
-            this.ClearCurrentKeys();
+            _currentKey = new KeyableImpl(Dataflow, DataStructureDefinition, _keyList, _attributeList, _groupName, _currentAnnotations);
+            WriteKey(_currentKey);
+            ClearCurrentKeys();
         }
 
         /// <summary>
@@ -505,25 +503,25 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </summary>
         protected void FlushObs()
         {
-            if (!this._flushObsRequired)
+            if (!_flushObsRequired)
             {
                 return;
             }
 
             IObservation obs;
 
-            if (this.DataType.Equals(DataTypeRepresentationEnumType.TimeSeries))
+            if (DataType.Equals(DataTypeRepresentationEnumType.TimeSeries))
             {
-                obs = new ObservationImpl(this._currentKey, this._obsConceptValue, this._obsValue, this._attributeList, null, this._currentAnnotations);
+                obs = new ObservationImpl(_currentKey, _obsConceptValue, _obsValue, _attributeList, null, _currentAnnotations);
             }
             else
             {
-                IKeyValue kv = new KeyValueImpl(this._obsConceptValue, this._obsConceptId);
-                obs = new ObservationImpl(this._currentKey, this._obsConceptValue, this._obsValue, this._attributeList, kv, this._currentAnnotations);
+                IKeyValue kv = new KeyValueImpl(_obsConceptValue, _obsConceptId);
+                obs = new ObservationImpl(_currentKey, _obsConceptValue, _obsValue, _attributeList, kv, _currentAnnotations);
             }
 
-            this.WriteObs(obs);
-            this.ClearCurrentKeys();
+            WriteObs(obs);
+            ClearCurrentKeys();
         }
 
         /// <summary>
@@ -534,7 +532,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         protected virtual void WriteDatasetAttributes(IList<IKeyValue> datasetAttributes)
         {
-            if (this.DataWriterEngine == null)
+            if (DataWriterEngine == null)
             {
                 return;
             }
@@ -546,7 +544,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             foreach (var attr in datasetAttributes)
             {
-                this.DataWriterEngine.WriteAttributeValue(attr.Concept, attr.Code);
+                DataWriterEngine.WriteAttributeValue(attr.Concept, attr.Code);
             }
         }
 
@@ -558,7 +556,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         protected virtual void WriteKey(IKeyable key)
         {
-            if (this.DataWriterEngine == null)
+            if (DataWriterEngine == null)
             {
                 return;
             }
@@ -570,26 +568,26 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             if (key.Series)
             {
-                this.DataWriterEngine.StartSeries();
+                DataWriterEngine.StartSeries();
 
                 foreach (var kv in key.Key)
                 {
-                    this.DataWriterEngine.WriteSeriesKeyValue(kv.Concept, kv.Code);
+                    DataWriterEngine.WriteSeriesKeyValue(kv.Concept, kv.Code);
                 }
             }
             else
             {
-                this.DataWriterEngine.StartGroup(key.GroupName);
+                DataWriterEngine.StartGroup(key.GroupName);
 
                 foreach (var kv in key.Key)
                 {
-                    this.DataWriterEngine.WriteGroupKeyValue(kv.Concept, kv.Code);
+                    DataWriterEngine.WriteGroupKeyValue(kv.Concept, kv.Code);
                 }
             }
 
             foreach (var kv in key.Attributes)
             {
-                this.DataWriterEngine.WriteAttributeValue(kv.Concept, kv.Code);
+                DataWriterEngine.WriteAttributeValue(kv.Concept, kv.Code);
             }
         }
 
@@ -601,7 +599,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         protected virtual void WriteObs(IObservation observation)
         {
-            if (this.DataWriterEngine == null)
+            if (DataWriterEngine == null)
             {
                 return;
             }
@@ -611,11 +609,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 throw new ArgumentNullException("observation");
             }
 
-            this.DataWriterEngine.WriteObservation(observation.ObsTime, observation.ObservationValue);
+            DataWriterEngine.WriteObservation(observation.ObsTime, observation.ObservationValue);
 
             foreach (var kv in observation.Attributes)
             {
-                this.DataWriterEngine.WriteAttributeValue(kv.Concept, kv.Code);
+                DataWriterEngine.WriteAttributeValue(kv.Concept, kv.Code);
             }
         }
 
@@ -625,7 +623,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <exception cref="System.InvalidOperationException">Data Writer has already been closed and cannot have any more information written to it!</exception>
         private void CheckClosed()
         {
-            if (this._isClosed)
+            if (_isClosed)
             {
                 throw new InvalidOperationException("Data Writer has already been closed and cannot have any more information written to it!");
             }
@@ -636,40 +634,40 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </summary>
         private void ClearCurrentKeys()
         {
-            this._keyList = new List<IKeyValue>();
-            this._attributeList = new List<IKeyValue>();
-            this._groupName = null;
-            this._obsConceptValue = null;
-            this._obsValue = null;
-            this._flushDatasetAttributesRequired = false;
-            this._flushObsRequired = false;
-            this._flushKeyRequired = false;
-            this._currentAnnotations = null;
+            _keyList = new List<IKeyValue>();
+            _attributeList = new List<IKeyValue>();
+            _groupName = null;
+            _obsConceptValue = null;
+            _obsValue = null;
+            _flushDatasetAttributesRequired = false;
+            _flushObsRequired = false;
+            _flushKeyRequired = false;
+            _currentAnnotations = null;
         }
 
         public void WriteComplexAttributeValue(IKeyValue keyValue)
         {
-            this.CheckClosed();
+            CheckClosed();
 
-            if (this.CurrentPosition == DataPosition.SeriesKey)
+            if (CurrentPosition == DataPosition.SeriesKey)
             {
-                this.CurrentPosition = DataPosition.SeriesKeyAttribute;
+                CurrentPosition = DataPosition.SeriesKeyAttribute;
             }
-            else if (this.CurrentPosition == DataPosition.Observation)
+            else if (CurrentPosition == DataPosition.Observation)
             {
-                this.CurrentPosition = DataPosition.ObservationAttribute;
+                CurrentPosition = DataPosition.ObservationAttribute;
             }
-            else if (this.CurrentPosition == DataPosition.GroupKey)
+            else if (CurrentPosition == DataPosition.GroupKey)
             {
-                this.CurrentPosition = DataPosition.GroupKeyAttribute;
+                CurrentPosition = DataPosition.GroupKeyAttribute;
             }
-            else if (this.CurrentPosition == DataPosition.Dataset)
+            else if (CurrentPosition == DataPosition.Dataset)
             {
-                this.CurrentPosition = DataPosition.DatasetAttribute;
-                this._flushDatasetAttributesRequired = true;
+                CurrentPosition = DataPosition.DatasetAttribute;
+                _flushDatasetAttributesRequired = true;
             }
 
-            this._attributeList.Add(keyValue);
+            _attributeList.Add(keyValue);
             StoreComponentValue(keyValue);
         }
 
@@ -707,21 +705,21 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         protected virtual void StoreComponentValue(string componentId, string componentValue, bool isDimension)
         {
-            if (this.codesForComponentMap.ContainsKey(componentId) && !this.codesForComponentMap[componentId].Contains(componentValue))
+            if (codesForComponentMap.TryGetValue(componentId, out var componentValues) && !componentValues.Contains(componentValue))
             {
-                this.codesForComponentMap[componentId].Add(componentValue);
+                codesForComponentMap[componentId].Add(componentValue);
             }
         }
 
         private void StoreComponentValue(IKeyValue keyValue)
         {
-            if (this.codesForComponentMap.ContainsKey(keyValue.Concept))
+            if (codesForComponentMap.ContainsKey(keyValue.Concept))
             {
                 foreach (var item in keyValue.ComplexNodeValues)
                 {
-                    if (!this.codesForComponentMap[keyValue.Concept].Contains(item.Code))
+                    if (!codesForComponentMap[keyValue.Concept].Contains(item.Code))
                     {
-                        this.codesForComponentMap[keyValue.Concept].Add(item.Code);
+                        codesForComponentMap[keyValue.Concept].Add(item.Code);
                     }
                 }
             }

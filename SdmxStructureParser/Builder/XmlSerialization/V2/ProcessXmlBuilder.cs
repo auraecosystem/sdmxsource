@@ -22,19 +22,19 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Extensions;
-
     /// <summary>
     ///     The process xml codelistRef builder.
     /// </summary>
@@ -109,18 +109,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             IList<ITextTypeWrapper> names = buildFrom.Names;
             if (ObjectUtil.ValidCollection(names))
             {
-                builtObj.Name = this.GetTextType(names);
+                builtObj.Name = GetTextType(names);
             }
 
             IList<ITextTypeWrapper> descriptions = buildFrom.Descriptions;
             if (ObjectUtil.ValidCollection(descriptions))
             {
-                builtObj.Description = this.GetTextType(descriptions);
+                builtObj.Description = GetTextType(descriptions);
             }
 
-            if (this.HasAnnotations(buildFrom))
+            if (HasAnnotations(buildFrom))
             {
-                builtObj.Annotations = this.GetAnnotationsType(buildFrom);
+                builtObj.Annotations = GetAnnotationsType(buildFrom);
             }
 
             if (buildFrom.IsExternalReference.IsSet())
@@ -138,7 +138,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             {
                 var processStepType = new ProcessStepType();
                 builtObj.ProcessStep.Add(processStepType);
-                this.ProcessProcessStep(processStep, processStepType);
+                ProcessProcessStep(processStep, processStepType);
             }
 
             return builtObj;
@@ -164,13 +164,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             IList<ITextTypeWrapper> names = buildFrom.Names;
             if (ObjectUtil.ValidCollection(names))
             {
-                builtObj.Name = this.GetTextType(names);
+                builtObj.Name = GetTextType(names);
             }
 
             IList<ITextTypeWrapper> descriptions = buildFrom.Descriptions;
             if (ObjectUtil.ValidCollection(descriptions))
             {
-                builtObj.Description = this.GetTextType(descriptions);
+                builtObj.Description = GetTextType(descriptions);
             }
 
             IList<IInputOutputObject> inputObjects = buildFrom.Input;
@@ -203,7 +203,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 
             if (buildFrom.Computation != null)
             {
-                builtObj.Computation.AddAll(this.GetTextType(buildFrom.Computation.Description));
+                builtObj.Computation.AddAll(GetTextType(buildFrom.Computation.Description));
             }
 
             IList<ITransition> transitions = buildFrom.Transitions;
@@ -222,7 +222,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                     IList<ITextTypeWrapper> textTypeWrappers = transition.Condition;
                     if (ObjectUtil.ValidCollection(textTypeWrappers))
                     {
-                        transitionType.Condition = this.GetTextType(textTypeWrappers[0]);
+                        transitionType.Condition = GetTextType(textTypeWrappers[0]);
                     }
                 }
             }
@@ -235,13 +235,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 {
                     var newProcessStepType = new ProcessStepType();
                     builtObj.ProcessStep.Add(newProcessStepType);
-                    this.ProcessProcessStep(processStep, newProcessStepType);
+                    ProcessProcessStep(processStep, newProcessStepType);
                 }
             }
 
-            if (this.HasAnnotations(buildFrom))
+            if (HasAnnotations(buildFrom))
             {
-                builtObj.Annotations = this.GetAnnotationsType(buildFrom);
+                builtObj.Annotations = GetAnnotationsType(buildFrom);
             }
         }
     }

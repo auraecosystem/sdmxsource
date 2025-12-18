@@ -1,13 +1,11 @@
 //Copyright (c) Microsoft Corporation.  All rights reserved.
 
+using System.Xml;
+using System.Xml.Schema;
+using System.Collections.Generic;
+
 namespace Xml.Fxt
 {
-    using System;
-    using System.Linq;
-    using System.Xml;
-    using System.Xml.Schema;
-    using System.Collections.Generic;
-
     // Lazy transformation object
     public class ExtractType : IFxtTransformation
     {

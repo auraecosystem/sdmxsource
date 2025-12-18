@@ -22,11 +22,11 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Text.RegularExpressions;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3
 {
-    using System.Text.RegularExpressions;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
     /// <summary>
     ///  Defines the rule for a mapping from a single source value for example
     ///  to map a value GBP, the value should simply be GBP.  However complex rules such as value must

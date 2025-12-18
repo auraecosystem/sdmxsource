@@ -21,15 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Xml;
+
+using Estat.Sri.SdmxParseBase.Model;
+using Estat.Sri.SdmxStructureMutableParser.Model;
+using Estat.Sri.SdmxXmlConstants;
+
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 {
-    using System;
-    using System.Xml;
-
-    using Estat.Sri.SdmxParseBase.Model;
-    using Estat.Sri.SdmxStructureMutableParser.Model;
-    using Estat.Sri.SdmxXmlConstants;
-
     /// <summary>
     ///     The query structure response writer v 2.
     /// </summary>
@@ -64,7 +64,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 
             if (registry.QueryStructureResponse != null)
             {
-                this.WriteQueryStructureResponse(registry.QueryStructureResponse);
+                WriteQueryStructureResponse(registry.QueryStructureResponse);
             }
         }
 
@@ -76,18 +76,18 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </param>
         private void WriteQueryStructureResponse(IQueryStructureResponseInfo response)
         {
-            this.WriteStartElement(ElementNameTable.QueryStructureResponse);
+            WriteStartElement(ElementNameTable.QueryStructureResponse);
 
-            this.WriteStatusMessage(response.StatusMessage);
+            WriteStatusMessage(response.StatusMessage);
 
-            using (var structureWriter = new StructureWriterV2(this.SdmxMLWriter))
+            using (var structureWriter = new StructureWriterV2(SdmxMLWriter))
             {
-                structureWriter.SetTopElementsNS(this.Namespaces.Registry);
-                structureWriter.ComponentRoleBuilder = this.ComponentRoleBuilder;
+                structureWriter.SetTopElementsNS(Namespaces.Registry);
+                structureWriter.ComponentRoleBuilder = ComponentRoleBuilder;
                 structureWriter.WriteStructure(response.Structure, null);
             }
 
-            this.WriteEndElement(); // </QueryStructureResponse>
+            WriteEndElement(); // </QueryStructureResponse>
         }
     }
 }

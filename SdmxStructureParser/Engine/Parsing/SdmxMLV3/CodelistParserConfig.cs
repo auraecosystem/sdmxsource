@@ -22,14 +22,14 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
+using Org.Sdmxsource.Util.Extensions;
+using static Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3.CommonParsingEngine;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
 {
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Util.Extensions;
-    using static Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3.CommonParsingEngine;
-
     internal class CodelistParserConfig : IItemSchemeParserConfig<ICodelistMutableObject, ICodeMutableObject>
     {
         private readonly XmlParsingConsumer<ICodelistMutableObject> _consumer;
@@ -62,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
         public Dictionary<string, XmlParsingConsumer<ICodelistMutableObject>> GetSchemeExtraTagMap()
         {
             Dictionary<string, XmlParsingConsumer<ICodelistMutableObject>> consumerMap = new Dictionary<string, XmlParsingConsumer<ICodelistMutableObject>>();
-            consumerMap.Put("CodelistExtension", this._consumer);
+            consumerMap.Put("CodelistExtension", _consumer);
             return consumerMap;
         }
 

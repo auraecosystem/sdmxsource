@@ -21,19 +21,19 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Text;
+
+using Estat.Sri.SdmxEdiDataWriter.Constants;
+using Estat.Sri.SdmxEdiDataWriter.Engine;
+
+using Org.Sdmxsource.Sdmx.EdiParser.Constants;
+using Org.Sdmxsource.Sdmx.EdiParser.Helper;
+
 namespace Estat.Sri.SdmxEdiDataWriter.Model
 {
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Text;
-
-    using Estat.Sri.SdmxEdiDataWriter.Constants;
-    using Estat.Sri.SdmxEdiDataWriter.Engine;
-
-    using Org.Sdmxsource.Sdmx.EdiParser.Constants;
-    using Org.Sdmxsource.Sdmx.EdiParser.Helper;
-
     /// <summary>
     ///     This class holds <see cref="FileStream" /> and <see cref="GesmesAttributeGroupWriter" /> instances for attribute
     ///     value on-disk buffering
@@ -85,9 +85,9 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         public AttributeTempFile(string tempPath, GesmesKeyMap map, RelStatus level)
         {
             string filePath = Path.Combine(tempPath, Path.GetRandomFileName());
-            this._fileStream = File.Create(filePath, BufferSize, FileOptions.DeleteOnClose | FileOptions.SequentialScan);
-            this._writer = new GesmesAttributeGroupWriter(this._fileStream);
-            this._currentGroup = new GesmesAttributeGroup(map, level);
+            _fileStream = File.Create(filePath, BufferSize, FileOptions.DeleteOnClose | FileOptions.SequentialScan);
+            _writer = new GesmesAttributeGroupWriter(_fileStream);
+            _currentGroup = new GesmesAttributeGroup(map, level);
         }
 
         /// <summary>
@@ -97,7 +97,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         {
             get
             {
-                return this._currentGroup;
+                return _currentGroup;
             }
         }
 
@@ -108,7 +108,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         {
             get
             {
-                return this._totalAttributeWritten;
+                return _totalAttributeWritten;
             }
         }
 
@@ -118,7 +118,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         /// <filterpriority>2</filterpriority>
         public void Dispose()
         {
-            this.Dispose(true);
+            Dispose(true);
             GC.SuppressFinalize(this);
         }
 
@@ -136,17 +136,17 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         /// </returns>
         public int StreamToGesmes(TextWriter gesmesWriter, IDictionary<string, object> codedAttributes)
         {
-            this._writer.Flush();
-            this._fileStream.Position = 0;
+            _writer.Flush();
+            _fileStream.Position = 0;
 
             var builder = new StringBuilder();
-            GesmesHelper.StartSegment(builder, EdiConstants.RelZ01Tag).AppendFormat("{0:D}", this.CurrentGroup.Level);
+            GesmesHelper.StartSegment(builder, EdiConstants.RelZ01Tag).AppendFormat("{0:D}", CurrentGroup.Level);
             GesmesHelper.EndSegment(builder);
             gesmesWriter.Write(builder);
 
-            using (var reader = new GesmesAttributeGroupReader(this._fileStream))
+            using (var reader = new GesmesAttributeGroupReader(_fileStream))
             {
-                return reader.StreamToGesmes(gesmesWriter, codedAttributes, this._totalAttributeWritten) + 1;
+                return reader.StreamToGesmes(gesmesWriter, codedAttributes, _totalAttributeWritten) + 1;
             }
         }
 
@@ -155,9 +155,9 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         /// </summary>
         public void WriteCurrentGroup()
         {
-            this._writer.Write(this._currentGroup);
-            this._currentGroup.Clear();
-            this._totalAttributeWritten++;
+            _writer.Write(_currentGroup);
+            _currentGroup.Clear();
+            _totalAttributeWritten++;
         }
 
         /// <summary>
@@ -168,25 +168,25 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         /// </param>
         protected virtual void Dispose(bool disposing)
         {
-            if (this._disposed)
+            if (_disposed)
             {
                 return;
             }
 
             if (disposing)
             {
-                if (this._writer != null)
+                if (_writer != null)
                 {
-                    this._writer.Close();
+                    _writer.Close();
                 }
 
-                if (this._fileStream != null)
+                if (_fileStream != null)
                 {
-                    this._fileStream.Dispose();
+                    _fileStream.Dispose();
                 }
             }
 
-            this._disposed = true;
+            _disposed = true;
         }
     }
 }

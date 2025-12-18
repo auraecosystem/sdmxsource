@@ -1,14 +1,13 @@
 //Copyright (c) Microsoft Corporation.  All rights reserved.
 
+using System;
+using System.Xml;
+using System.Xml.Schema;
+using System.Xml.Linq;
+using System.Collections.Generic;
+
 namespace Xml.Fxt
 {
-    using System;
-    using System.Linq;
-    using System.Xml;
-    using System.Xml.Schema;
-    using System.Xml.Linq;
-    using System.Collections.Generic;
-
     public class FxtScope
     {
         public bool Test(XmlSchemaElement el) 

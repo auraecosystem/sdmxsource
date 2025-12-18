@@ -22,12 +22,12 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
 {
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common;
-
     /// <summary>
     /// Contains all properties needed for a Soap 2.0 structure query.
     /// </summary>
@@ -47,18 +47,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
         /// <param name="returnStub"></param>
         public Soap20CommonStructureQueryCore(IList<IStructureReference> simpleStructureQueries, bool resolveReferences, bool returnStub)
         {
-            this._simpleStructureQueries = simpleStructureQueries;
-            this._resolveReferences = resolveReferences;
-            this._returnStub = returnStub;
+            _simpleStructureQueries = simpleStructureQueries;
+            _resolveReferences = resolveReferences;
+            _returnStub = returnStub;
         }
 
         /// <inheritdoc/>
-        public IList<IStructureReference> SimpleStructureQueries => this._simpleStructureQueries;
+        public IList<IStructureReference> SimpleStructureQueries => _simpleStructureQueries;
 
         /// <inheritdoc/>
-        public bool ResolveReferences => this._resolveReferences;
+        public bool ResolveReferences => _resolveReferences;
 
         /// <inheritdoc/>
-        public bool ReturnStub => this._returnStub;
+        public bool ReturnStub => _returnStub;
     }
 }

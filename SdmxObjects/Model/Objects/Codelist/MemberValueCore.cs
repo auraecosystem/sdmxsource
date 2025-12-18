@@ -22,15 +22,15 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 {
-    using System;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Util;
-
     /// <summary>
     /// The base implementation of the <see cref="IMemberValue"/> interface
     /// </summary>
@@ -51,21 +51,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 throw new ArgumentNullException(nameof(mutableObj));
             }
 
-            this._cascade = mutableObj.Cascade;
-            this._value = mutableObj.Value;
+            _cascade = mutableObj.Cascade;
+            _value = mutableObj.Value;
 
             Validate();
         }
 
         /// <inheritdoc/>
-        public CascadeSelection Cascade => this._cascade;
+        public CascadeSelection Cascade => _cascade;
 
         /// <inheritdoc/>
-        public string Value => this._value;
+        public string Value => _value;
 
         private void Validate()
         {
-            if (!ObjectUtil.ValidString(this._value))
+            if (!ObjectUtil.ValidString(_value))
             {
                 // TODO ExceptionCode
                 throw new SdmxSemmanticException("Value not set");

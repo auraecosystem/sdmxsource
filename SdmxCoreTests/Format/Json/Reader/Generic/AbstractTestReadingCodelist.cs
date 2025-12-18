@@ -1,4 +1,3 @@
-using System;
 using SdmxCoreTests.TestInstances;
 using NUnit.Framework;
 using Org.Sdmxsource.Sdmx.Api.Constants;

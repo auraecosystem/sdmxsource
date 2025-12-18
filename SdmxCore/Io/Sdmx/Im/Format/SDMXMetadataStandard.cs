@@ -22,12 +22,12 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Io.Sdmx.Api.Singleton;
+using Io.Sdmx.Api.Sdmx.Model;
+using Io.Sdmx.Utils.Core.Application;
+
 namespace Io.Sdmx.Im.Format
 {
-    using Io.Sdmx.Api.Singleton;
-    using Io.Sdmx.Api.Sdmx.Model;
-    using Io.Sdmx.Utils.Core.Application;
-
     public class SdmxMetadataStandard : IMetadataStandard, IFusionSingleton
     {
         private static SdmxMetadataStandard _instance;

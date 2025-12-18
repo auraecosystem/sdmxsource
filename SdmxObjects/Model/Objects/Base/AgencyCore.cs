@@ -21,21 +21,20 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Diff;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util.Extensions;
+
+using OrganisationType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.OrganisationType;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
-    using System;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Diff;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Extensions;
-
-    using OrganisationType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.OrganisationType;
-
     /// <summary>
     ///     The agency core.
     /// </summary>
@@ -135,13 +134,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                var parent = this.MaintainableParent;
+                var parent = MaintainableParent;
                 if (parent.DefaultScheme)
                 {
-                    return this.Id;
+                    return Id;
                 }
 
-                return parent.AgencyId + "." + this.Id;
+                return parent.AgencyId + "." + Id;
             }
         }
 
@@ -180,12 +179,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             if (sdmxObject != null && sdmxObject.StructureType.EnumType == SdmxStructureEnumType.Agency)
             {
                 var that = (IAgency)sdmxObject;
-                if (!ObjectUtil.Equivalent(this.FullId, that.FullId))
+                if (!ObjectUtil.Equivalent(FullId, that.FullId))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that, includeFinalProperties);
+                return DeepEqualsInternal(that, includeFinalProperties);
             }
 
             return false;
@@ -203,13 +202,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             if (sdmxObject != null && sdmxObject.StructureType.EnumType == SdmxStructureEnumType.Agency)
             {
                 var that = (IAgency)sdmxObject;
-                if (!ObjectUtil.Equivalent(this.FullId, that.FullId))
+                if (!ObjectUtil.Equivalent(FullId, that.FullId))
                 {
-                    diff.AddDiff(sdmxObject, "FullId", this.FullId, that.FullId);
+                    diff.AddDiff(sdmxObject, "FullId", FullId, that.FullId);
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that, includeFinalProperties);
+                return DeepEqualsInternal(that, includeFinalProperties);
             }
 
             return false;

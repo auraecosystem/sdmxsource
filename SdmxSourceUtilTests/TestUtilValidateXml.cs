@@ -23,19 +23,17 @@
 // -----------------------------------------------------------------------
 
 using System;
+using System.IO;
+using System.Xml;
+
+using NUnit.Framework;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.XmlHelper;
 
 namespace SdmxSourceUtilTests
 {
-    using System.IO;
-    using System.Xml;
-    using System.Xml.Schema;
-
-    using NUnit.Framework;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.XmlHelper;
-
     /// <summary>
     ///     The test validate xml.
     /// </summary>

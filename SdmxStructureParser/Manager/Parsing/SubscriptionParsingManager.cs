@@ -21,23 +21,23 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+using System.IO;
+using System.Xml;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.SubscriptionObjects;
+using Org.Sdmxsource.XmlHelper;
+
+using SubmitSubscriptionsRequestType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry.SubmitSubscriptionsRequestType;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
 {
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Xml;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.SubscriptionObjects;
-    using Org.Sdmxsource.XmlHelper;
-
-    using SubmitSubscriptionsRequestType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry.SubmitSubscriptionsRequestType;
-
     /// <summary>
     ///     The subscription parsing manager implementation.
     /// </summary>
@@ -46,7 +46,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// <summary>
         ///     The subscription beans builder.
         /// </summary>
-        private readonly ISubscriptionObjectsBuilder _subscriptionObjectsBuilder = new SubscriptionObjectsBuilder();
+        private readonly SubscriptionObjectsBuilder _subscriptionObjectsBuilder = new SubscriptionObjectsBuilder();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="SubscriptionParsingManager" /> class.
@@ -78,7 +78,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// </returns>
         public virtual IList<ISubscriptionObject> ParseSubscriptionXML(IReadableDataLocation dataLocation)
         {
-            SdmxSchemaEnumType schemaVersion = this.GetSchemaVersion(dataLocation);
+            SdmxSchemaEnumType schemaVersion = GetSchemaVersion(dataLocation);
 
             //// XMLParser.ValidateXml(dataLocation, schemaVersion);
             using (Stream stream = dataLocation.InputStream)
@@ -97,7 +97,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                                 && submitSubscriptionsRequestType.SubscriptionRequest != null)
                             {
                                 SubmitSubscriptionsRequestType subscritpionRequestType = submitSubscriptionsRequestType;
-                                returnList = this._subscriptionObjectsBuilder.Build(subscritpionRequestType);
+                                returnList = _subscriptionObjectsBuilder.Build(subscritpionRequestType);
                             }
 
                             break;

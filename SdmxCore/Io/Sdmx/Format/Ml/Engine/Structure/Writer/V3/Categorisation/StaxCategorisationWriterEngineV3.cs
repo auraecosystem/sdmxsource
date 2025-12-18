@@ -22,16 +22,15 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Io.Sdmx.Api.Singleton;
+using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
+using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
+using Io.Sdmx.Utils.Core.Application;
+using Io.Sdmx.Utils.Core.Xml;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
+
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Categorisation
 {
-    using Io.Sdmx.Api.Singleton;
-    using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
-    using Io.Sdmx.Utils.Core.Application;
-    using Io.Sdmx.Utils.Core.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-
     public class StaxCategorisationWriterEngineV3 : AbstractV3Writer<ICategorisationObject>, IFusionSingleton
     {
         private static StaxCategorisationWriterEngineV3 _instance;

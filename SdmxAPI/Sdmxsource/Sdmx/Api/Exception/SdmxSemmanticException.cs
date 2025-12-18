@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="SdmxSemmanticException.cs" company="EUROSTAT">
 //   Date Created : 2013-05-10
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,17 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Runtime.Serialization;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using SysException = System.Exception;
+
 namespace Org.Sdmxsource.Sdmx.Api.Exception
 {
-    #region Using Directives
-
-    using System;
-    using System.Runtime.Serialization;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-
-    #endregion
-
     /// <summary>
     ///     Access exception is a specialized form of SdmxException which
     ///     has a fixed Sdmx Exception type of SemanticError
@@ -63,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <param name="exception">
         ///     The exception
         /// </param>
-        public SdmxSemmanticException(string errorMessage, Exception exception)
+        public SdmxSemmanticException(string errorMessage, SysException exception)
             : base(exception, _sdmxErrorCode, errorMessage)
         {
         }
@@ -81,7 +80,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <param name="args">
         ///     The arguments
         /// </param>
-        public SdmxSemmanticException(Exception exception, ExceptionCode code, params object[] args)
+        public SdmxSemmanticException(SysException exception, ExceptionCode code, params object[] args)
             : base(exception, _sdmxErrorCode, code, args)
         {
         }

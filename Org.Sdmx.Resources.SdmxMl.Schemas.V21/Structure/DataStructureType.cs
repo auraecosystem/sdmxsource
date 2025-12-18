@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="DataStructureType.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -53,12 +53,12 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         {
             get
             {
-                return (DataStructureComponents)this.Grouping;
+                return (DataStructureComponents)Grouping;
             }
 
             set
             {
-                this.Grouping = value;
+                Grouping = value;
             }
         }
     }

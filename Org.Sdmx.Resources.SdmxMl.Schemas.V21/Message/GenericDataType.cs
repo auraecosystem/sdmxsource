@@ -21,17 +21,17 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Xml.Linq;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Data.Generic;
+
+using Xml.Schema.Linq;
+
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Diagnostics;
-    using System.Xml.Linq;
-
-    using Data.Generic;
-
-    using Xml.Schema.Linq;
-
     /// <summary>
     ///     Additions to the auto-generated <see cref="GenericDataType" />
     /// </summary>
@@ -104,8 +104,8 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                return this._dataSetType
-                       ?? (this._dataSetType =
+                return _dataSetType
+                       ?? (_dataSetType =
                            new XTypedList<DataSetType>(this, LinqToXsdTypeManager.Instance, _contentsXName));
             }
 
@@ -113,13 +113,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
             {
                 if (value == null)
                 {
-                    this._dataSetType = null;
+                    _dataSetType = null;
                 }
                 else
                 {
-                    if (this._dataSetType == null)
+                    if (_dataSetType == null)
                     {
-                        this._dataSetType = XTypedList<DataSetType>.Initialize(
+                        _dataSetType = XTypedList<DataSetType>.Initialize(
                             this, 
                             LinqToXsdTypeManager.Instance, 
                             value, 
@@ -127,7 +127,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
                     }
                     else
                     {
-                        XTypedServices.SetList(this._dataSetType, value);
+                        XTypedServices.SetList(_dataSetType, value);
                     }
                 }
             }
@@ -140,13 +140,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = this.GetElement(_headerXName);
+                XElement x = GetElement(_headerXName);
                 return (GenericDataHeaderType)x;
             }
 
             set
             {
-                this.SetElement(_headerXName, value);
+                SetElement(_headerXName, value);
             }
         }
 

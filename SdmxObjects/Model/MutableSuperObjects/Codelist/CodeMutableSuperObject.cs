@@ -21,14 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Codelist
 {
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
-
     /// <summary>
     ///     CodeMutableSuperObject class
     /// </summary>
@@ -49,15 +49,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Codelist
         {
             if (code.HasChildren())
             {
-                this.Children = new List<ICodeMutableSuperObject>();
+                Children = new List<ICodeMutableSuperObject>();
 
                 foreach (var codeSuperObject in code.Children)
                 {
-                    this.Children.Add(new CodeMutableSuperObject(codelist, codeSuperObject, this));
+                    Children.Add(new CodeMutableSuperObject(codelist, codeSuperObject, this));
                 }
             }
 
-            this.Parent = parent;
+            Parent = parent;
         }
 
         /// <summary>

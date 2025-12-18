@@ -21,21 +21,21 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using log4net;
+
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure;
+using UtilSuperObjects = Org.Sdmxsource.Sdmx.Util.Objects.Container.SuperObjects;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 {
-    using System;
-    using System.Collections.Generic;
-
-    using log4net;
-
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-
     /// <summary>
     ///     DataStructureSuperObjectBuilder class
     /// </summary>
@@ -79,10 +79,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
             PrimaryMeasureSuperObjectBuilder primaryMeasureSuperObjectBuilder,
             MeasureSuperObjectBuilder measureSuperObjectBuilder)
         {
-            this._attributeSuperObjectBuilder = attributeSuperObjectBuilder;
-            this._dimensionSuperObjectBuilder = dimensionSuperObjectBuilder;
-            this._primaryMeasureSuperObjectBuilder = primaryMeasureSuperObjectBuilder;
-            this._measureSuperObjectBuilder = measureSuperObjectBuilder;
+            _attributeSuperObjectBuilder = attributeSuperObjectBuilder;
+            _dimensionSuperObjectBuilder = dimensionSuperObjectBuilder;
+            _primaryMeasureSuperObjectBuilder = primaryMeasureSuperObjectBuilder;
+            _measureSuperObjectBuilder = measureSuperObjectBuilder;
         }
 
         /// <summary>
@@ -122,7 +122,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 
             if (existingBeans == null)
             {
-                existingBeans = new SuperObjects();
+                existingBeans = new UtilSuperObjects();
             }
 
             _log.Debug("Build KeyFamilySuperBean SuperBean");
@@ -132,13 +132,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
             foreach (var dimension in buildFrom.GetDimensions())
             {
                 _log.DebugFormat("Build Dimension: {0}", dimension.Urn);
-                dimensions.Add(this._dimensionSuperObjectBuilder.Build(dimension, retrievalManager, existingBeans));
+                dimensions.Add(_dimensionSuperObjectBuilder.Build(dimension, retrievalManager, existingBeans));
             }
 
             foreach (var attribute in buildFrom.Attributes)
             {
                 _log.DebugFormat("Build Attribute: {0}", attribute.Urn);
-                attributes.Add(this._attributeSuperObjectBuilder.Build(attribute, retrievalManager, existingBeans));
+                attributes.Add(_attributeSuperObjectBuilder.Build(attribute, retrievalManager, existingBeans));
             }
 
             IPrimaryMeasureSuperObject primaryMeasure = null;

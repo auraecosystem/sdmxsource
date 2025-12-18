@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using Org.Sdmxsource.Sdmx.Api.Builder.Common;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
 {
-
-    using Org.Sdmxsource.Sdmx.Api.Builder.Common;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-
     public class RestDataQueryParamsV2 : ICommonDataQueryParams
     {
 
@@ -51,13 +51,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common.Data
             this.applyContentConstraints = applyContentConstraints;
         }
 
-        public RestDataRequestParams QueryParameters => this.queryParameters;
+        public RestDataRequestParams QueryParameters => queryParameters;
 
-        public ISdmxObjectRetrievalManager IgetObjectRetrievalManager => this.objectRetrievalManager;
+        public ISdmxObjectRetrievalManager IgetObjectRetrievalManager => objectRetrievalManager;
 
-        public DataType DataType => this.dataType;
+        public DataType DataType => dataType;
 
-        public bool IsApplyContentConstraints => this.applyContentConstraints;
+        public bool IsApplyContentConstraints => applyContentConstraints;
 
     }
 

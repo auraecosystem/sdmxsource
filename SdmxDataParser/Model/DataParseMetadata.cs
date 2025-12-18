@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="DataParseMetadata.cs" company="EUROSTAT">
 //   Date Created : 2013-05-21
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,18 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.IO;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Util;
+
 namespace Org.Sdmxsource.Sdmx.DataParser.Model
 {
-    #region Using directives
-
-    using System.IO;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-
-    #endregion
-
     /// <summary>
     ///     Contains information required for data parsing.
     /// </summary>
@@ -79,10 +77,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Model
             SdmxSchema outputSchemaVersion, 
             IDataStructureObject keyFamily)
         {
-            this._sourceData = sourceData;
-            this._outPutStream = outPutStream;
-            this._dataStructure = keyFamily;
-            this._outputSchemaVersion = outputSchemaVersion;
+            _sourceData = sourceData;
+            _outPutStream = outPutStream;
+            _dataStructure = keyFamily;
+            _outputSchemaVersion = outputSchemaVersion;
         }
 
         /// <summary>
@@ -92,7 +90,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Model
         {
             get
             {
-                return this._dataStructure;
+                return _dataStructure;
             }
         }
 
@@ -103,7 +101,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Model
         {
             get
             {
-                return this._outputSchemaVersion;
+                return _outputSchemaVersion;
             }
         }
 
@@ -114,7 +112,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Model
         {
             get
             {
-                return this._outPutStream;
+                return _outPutStream;
             }
         }
 
@@ -125,7 +123,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Model
         {
             get
             {
-                return this._sourceData;
+                return _sourceData;
             }
         }
     }

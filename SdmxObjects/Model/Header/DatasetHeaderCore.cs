@@ -21,20 +21,20 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Globalization;
+using System.Xml;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Util.Date;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
 {
-    using System;
-    using System.Globalization;
-    using System.Xml;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Util.Date;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-
     /// <summary>
     ///     The dataset header core.
     /// </summary>
@@ -109,15 +109,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             DatasetAction action, 
             IDatasetStructureReference datasetStructureReference)
         {
-            this._action = DatasetAction.GetFromEnum(DatasetActionEnumType.Information);
-            this._publicationYear = -1;
-            this._datasetId = datasetId;
+            _action = DatasetAction.GetFromEnum(DatasetActionEnumType.Information);
+            _publicationYear = -1;
+            _datasetId = datasetId;
             if (action != null)
             {
-                this._action = action;
+                _action = action;
             }
 
-            this._datasetStructureReference = datasetStructureReference;
+            _datasetStructureReference = datasetStructureReference;
         }
 
         public DatasetHeaderCore(
@@ -126,16 +126,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             IDatasetStructureReference datasetStructureReference,
             SdmxStructureEnumType structureUsage)
         {
-            this._action = DatasetAction.GetFromEnum(DatasetActionEnumType.Information);
-            this._publicationYear = -1;
-            this._datasetId = datasetId;
+            _action = DatasetAction.GetFromEnum(DatasetActionEnumType.Information);
+            _publicationYear = -1;
+            _datasetId = datasetId;
             if (action != null)
             {
-                this._action = action;
+                _action = action;
             }
 
-            this._datasetStructureReference = datasetStructureReference;
-            this._structureUsage = structureUsage;
+            _datasetStructureReference = datasetStructureReference;
+            _structureUsage = structureUsage;
         }
 
         /// <summary>
@@ -188,18 +188,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             string publicationPeriod, 
             string reportingYearStartDate)
         {
-            this._action = DatasetAction.GetFromEnum(DatasetActionEnumType.Information);
-            this._publicationYear = -1;
-            this._dataProviderRef = dataProviderRef;
-            this._datasetStructureReference = datasetStructureReference;
-            this._datasetId = datasetId;
-            this._reportingBeginDate = reportingBeginDate;
-            this._reportingEndDate = reportingEndDate;
-            this._validFrom = validFrom;
-            this._validTo = validTo;
-            this._action = action;
-            this._publicationYear = publicationYear;
-            this._publicationPeriod = publicationPeriod;
+            _action = DatasetAction.GetFromEnum(DatasetActionEnumType.Information);
+            _publicationYear = -1;
+            _dataProviderRef = dataProviderRef;
+            _datasetStructureReference = datasetStructureReference;
+            _datasetId = datasetId;
+            _reportingBeginDate = reportingBeginDate;
+            _reportingEndDate = reportingEndDate;
+            _validFrom = validFrom;
+            _validTo = validTo;
+            _action = action;
+            _publicationYear = publicationYear;
+            _publicationPeriod = publicationPeriod;
         }
 
         public DatasetHeaderCore(
@@ -216,7 +216,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             string publicationPeriod,
             string reportingYearStartDate) : this(datasetId, action, datasetStructureReference, dataProviderRef, reportingBeginDate, reportingEndDate, validFrom, validTo, publicationYear, publicationPeriod, reportingYearStartDate)
         {
-            this._structureUsage = structureUsage;
+            _structureUsage = structureUsage;
         }
 
         /// <summary>
@@ -243,13 +243,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
                 throw new ArgumentNullException("datasetHeader");
             }
 
-            this._action = DatasetAction.GetFromEnum(DatasetActionEnumType.Information);
-            this._publicationYear = -1;
+            _action = DatasetAction.GetFromEnum(DatasetActionEnumType.Information);
+            _publicationYear = -1;
             if (parser.GetAttribute("structureRef") != null)
             {
                 string structureRef = parser.GetAttribute("structureRef");
-                this._datasetStructureReference = GetStructureFromHeader(datasetHeader, structureRef);
-                if (this._datasetStructureReference == null)
+                _datasetStructureReference = GetStructureFromHeader(datasetHeader, structureRef);
+                if (_datasetStructureReference == null)
                 {
                     throw new SdmxSemmanticException(
                         "Dataset references CategorisationStructure that is not defined in the Header of the message.  CategorisationStructure reference defined by Dataset is:"
@@ -258,16 +258,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             }
             else
             {
-                this._datasetStructureReference = GenerateOrUseDefaultStructure(parser, datasetHeader);
+                _datasetStructureReference = GenerateOrUseDefaultStructure(parser, datasetHeader);
             }
 
             if (parser.GetAttribute("action") != null)
             {
-                this._action = DatasetAction.GetAction(parser.GetAttribute("action"));
+                _action = DatasetAction.GetAction(parser.GetAttribute("action"));
             }
             else if (datasetHeader.Action != null)
             {
-                this._action = datasetHeader.Action;
+                _action = datasetHeader.Action;
             }
 
             // if(parser.getAttributeValue(null, "dataProviderID") != null) {
@@ -282,37 +282,37 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             // TODO use switch & parser.MoveToNextAttribute()
             if (parser.GetAttribute("datasetID") != null)
             {
-                this._datasetId = parser.GetAttribute("datasetID");
+                _datasetId = parser.GetAttribute("datasetID");
             }
 
             if (parser.GetAttribute("publicationPeriod") != null)
             {
-                this._publicationPeriod = parser.GetAttribute("publicationPeriod");
+                _publicationPeriod = parser.GetAttribute("publicationPeriod");
             }
 
             if (parser.GetAttribute("publicationYear") != null)
             {
-                this._publicationYear = int.Parse(parser.GetAttribute("publicationYear"), NumberStyles.Integer, CultureInfo.InvariantCulture);
+                _publicationYear = int.Parse(parser.GetAttribute("publicationYear"), NumberStyles.Integer, CultureInfo.InvariantCulture);
             }
 
             if (parser.GetAttribute("reportingBeginDate") != null)
             {
-                this._reportingBeginDate = DateUtil.FormatDate(parser.GetAttribute("reportingBeginDate"), true);
+                _reportingBeginDate = DateUtil.FormatDate(parser.GetAttribute("reportingBeginDate"), true);
             }
 
             if (parser.GetAttribute("reportingEndDate") != null)
             {
-                this._reportingEndDate = DateUtil.FormatDate(parser.GetAttribute("reportingEndDate"), true);
+                _reportingEndDate = DateUtil.FormatDate(parser.GetAttribute("reportingEndDate"), true);
             }
 
             if (parser.GetAttribute("validFromDate") != null)
             {
-                this._validFrom = DateUtil.FormatDate(parser.GetAttribute("validFromDate"), true);
+                _validFrom = DateUtil.FormatDate(parser.GetAttribute("validFromDate"), true);
             }
 
             if (parser.GetAttribute("validToDate") != null)
             {
-                this._validTo = DateUtil.FormatDate(parser.GetAttribute("validToDate"), true);
+                _validTo = DateUtil.FormatDate(parser.GetAttribute("validToDate"), true);
             }
         }
 
@@ -323,7 +323,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                return this._action;
+                return _action;
             }
         }
 
@@ -334,7 +334,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                return this._dataProviderRef;
+                return _dataProviderRef;
             }
         }
 
@@ -345,7 +345,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                return this._datasetId;
+                return _datasetId;
             }
         }
 
@@ -356,7 +356,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                return this._datasetStructureReference;
+                return _datasetStructureReference;
             }
         }
 
@@ -367,7 +367,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                return this._publicationPeriod;
+                return _publicationPeriod;
             }
         }
 
@@ -378,7 +378,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                return this._publicationYear;
+                return _publicationYear;
             }
         }
 
@@ -389,7 +389,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                return this._reportingBeginDate;
+                return _reportingBeginDate;
             }
         }
 
@@ -400,7 +400,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                return this._reportingEndDate;
+                return _reportingEndDate;
             }
         }
 
@@ -411,12 +411,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                if (this._datasetStructureReference == null)
+                if (_datasetStructureReference == null)
                 {
                     return true;
                 }
 
-                return this._datasetStructureReference.Timeseries;
+                return _datasetStructureReference.Timeseries;
             }
         }
 
@@ -427,7 +427,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                return this._validFrom;
+                return _validFrom;
             }
         }
 
@@ -438,7 +438,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                return this._validTo;
+                return _validTo;
             }
         }
 
@@ -449,7 +449,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                return this._structureUsage;
+                return _structureUsage;
             }
         }
 
@@ -465,16 +465,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         public virtual IDatasetHeader ModifyDataStructureReference(IDatasetStructureReference datasetStructureRef)
         {
             return new DatasetHeaderCore(
-                this.DatasetId, 
-                this.Action, 
+                DatasetId, 
+                Action, 
                 datasetStructureRef, 
-                this.DataProviderReference, 
-                this.ReportingBeginDate, 
-                this.ReportingEndDate, 
-                this.ValidFrom, 
-                this.ValidTo, 
-                this.PublicationYear, 
-                this.PublicationPeriod, 
+                DataProviderReference, 
+                ReportingBeginDate, 
+                ReportingEndDate, 
+                ValidFrom, 
+                ValidTo, 
+                PublicationYear, 
+                PublicationPeriod, 
                 null); // TODO reportingYearStartDate
         }
 
@@ -533,7 +533,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// <returns>
         ///     The <see cref="IMaintainableRefObject" /> .
         /// </returns>
-        private static IMaintainableRefObject GetDataflowReference(XmlReader parser)
+        private static MaintainableRefObjectImpl GetDataflowReference(XmlReader parser)
         {
             string dataflowAgencyId = null;
             string dataflowId = null;
@@ -570,7 +570,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             if (parser.GetAttribute("keyFamilyURI") != null)
             {
                 string dsdUri = parser.GetAttribute("keyFamilyURI");
-                IStructureReference dsdRef = new StructureReferenceImpl(dsdUri);
+                var dsdRef = new StructureReferenceImpl(dsdUri);
                 return dsdRef.MaintainableReference;
             }
 

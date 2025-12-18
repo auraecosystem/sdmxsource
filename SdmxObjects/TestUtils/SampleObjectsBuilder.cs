@@ -22,23 +22,20 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ConceptScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.TestUtils
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Text;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-
     /// <summary>
     /// Creates sample ojects used by many tests
     /// </summary>
@@ -52,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.TestUtils
 
         public static IDataStructureMutableObject BuildDataStructureMutableObject()
         {
-            IDataStructureMutableObject dsd = new DataStructureMutableCore();
+            var dsd = new DataStructureMutableCore();
             // Mandatory information
             // agency
             dsd.AgencyId = TEST_AGENCY_ID;
@@ -70,7 +67,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.TestUtils
 
         public static IAttributeMutableObject BuildAttributeMutableObject()
         {
-            IAttributeMutableObject unit = new AttributeMutableCore();
+            var unit = new AttributeMutableCore();
             unit.Id = "UNIT";
             unit.AttachmentLevel = AttributeAttachmentLevel.DataSet;
             unit.ConceptRef = new StructureReferenceImpl(TEST_AGENCY_ID, TEST_CONCEPT_SCHEME_ID, TEST_VERSION, SdmxStructureEnumType.Concept, "UNIT");
@@ -79,8 +76,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.TestUtils
 
         public static IRepresentationMutableObject BuildMutableRepresentationObjectWithTextFormat()
         {
-            IRepresentationMutableObject representationMutableObject = new RepresentationMutableCore();
-            ITextFormatMutableObject textFormat = new TextFormatMutableCore();
+            var representationMutableObject = new RepresentationMutableCore();
+            var textFormat = new TextFormatMutableCore();
             textFormat.TextType = TextType.GetFromEnum(TextEnumType.String);
             representationMutableObject.TextFormat = textFormat;
 
@@ -89,7 +86,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.TestUtils
 
         public static IRepresentationMutableObject BuildMutableRepresentationObjectWithCodelist()
         {
-            IRepresentationMutableObject representationMutableObject = new RepresentationMutableCore();
+            var representationMutableObject = new RepresentationMutableCore();
             IStructureReference codelistReference = new StructureReferenceImpl(TEST_AGENCY_ID, TEST_CODELIST_ID, TEST_VERSION, SdmxStructureEnumType.CodeList);
             representationMutableObject.Representation = codelistReference;
 
@@ -101,9 +98,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.TestUtils
             return BuildCodelistMutableObject(TEST_CODELIST_ID);
         }
 
-        private static ICodelistMutableObject BuildCodelistMutableObject(string id)
+        private static CodelistMutableCore BuildCodelistMutableObject(string id)
         {
-            ICodelistMutableObject codelist = new CodelistMutableCore();
+            var codelist = new CodelistMutableCore();
             codelist.Id = id;
             codelist.AgencyId = TEST_AGENCY_ID;
             codelist.Version = TEST_VERSION;
@@ -117,7 +114,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.TestUtils
 
         public static void AddCodeToCodelist(ICodelistMutableObject codelist, string codeId)
         {
-            ICodeMutableObject code = new CodeMutableCore();
+            var code = new CodeMutableCore();
             code.Id = codeId;
             code.AddName("en", string.Format("code %1$s from %2$s", codeId, codelist.Id));
             codelist.AddItem(code);
@@ -125,7 +122,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.TestUtils
 
         public static IConceptSchemeMutableObject BuildConceptSchemeMutableObject()
         {
-            IConceptSchemeMutableObject conceptSchemeMutableObject = new ConceptSchemeMutableCore();
+            var conceptSchemeMutableObject = new ConceptSchemeMutableCore();
 
             conceptSchemeMutableObject.AgencyId = TEST_AGENCY_ID;
             conceptSchemeMutableObject.Id = TEST_CONCEPT_SCHEME_ID;

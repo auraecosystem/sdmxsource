@@ -5,10 +5,8 @@ using System.Collections.Generic;
 using System.Text;
 using System.Xml;
 using System.Xml.Schema;
-using System.Xml.Linq;
 using System.Collections;
 using System.Text.RegularExpressions;
-using Xml.Schema.Linq.CodeGen;
 using System.Diagnostics;
 
 namespace Xml.Schema.Linq
@@ -58,42 +56,42 @@ namespace Xml.Schema.Linq
             hasValueFacets = false;
             hasLexicalFacets = false;
            if ((flags & RestrictionFlags.Enumeration) != 0) {
-               this.Enumeration = new ArrayList();
+               Enumeration = new ArrayList();
                foreach(object o in enumeration) {
-                   this.Enumeration.Add(o);
+                   Enumeration.Add(o);
                }
                hasValueFacets = true;
            }
            if ((flags & RestrictionFlags.FractionDigits) != 0) {
-               this.FractionDigits = fractionDigits;
+               FractionDigits = fractionDigits;
                hasValueFacets = true;
            }
            if ((flags & RestrictionFlags.Length) != 0) {
-               this.Length = length;
+               Length = length;
                hasValueFacets = true;
            }
            if ((flags & RestrictionFlags.MaxExclusive) != 0) {
-               this.MaxExclusive = maxExclusive;
+               MaxExclusive = maxExclusive;
                hasValueFacets = true;
            }
            if ((flags & RestrictionFlags.MaxInclusive) != 0) {
-               this.MaxInclusive = maxInclusive;
+               MaxInclusive = maxInclusive;
                hasValueFacets = true;
            }
            if ((flags & RestrictionFlags.MaxLength) != 0) {
-               this.MaxLength = maxLength;
+               MaxLength = maxLength;
                hasValueFacets = true;
            }
            if ((flags & RestrictionFlags.MinExclusive) != 0) {
-               this.MinExclusive = minExclusive;
+               MinExclusive = minExclusive;
                hasValueFacets = true;
            }
            if ((flags & RestrictionFlags.MinInclusive) != 0) {
-               this.MinInclusive = minInclusive;
+               MinInclusive = minInclusive;
                hasValueFacets = true;
            }
            if ((flags & RestrictionFlags.MinLength) != 0) {
-               this.MinLength = minLength;
+               MinLength = minLength;
                hasValueFacets = true;
            }
            if ((flags & RestrictionFlags.Pattern) != 0) {
@@ -101,15 +99,15 @@ namespace Xml.Schema.Linq
                hasLexicalFacets = true;
            }
            if ((flags & RestrictionFlags.TotalDigits) != 0) {
-               this.TotalDigits = totalDigits;
+               TotalDigits = totalDigits;
                hasValueFacets = true;
            }
            if ((flags & RestrictionFlags.WhiteSpace) != 0) {
                hasLexicalFacets = true;
-               this.WhiteSpace = whiteSpace;
+               WhiteSpace = whiteSpace;
            }
 
-           this.Flags = flags;
+           Flags = flags;
            
        }
 
@@ -138,9 +136,9 @@ namespace Xml.Schema.Linq
                                   XmlSchemaSimpleType type,
                                   FacetsChecker facetsChecker,
                                   RestrictionFacets facets) {
-            this.restrictionFacets = facets;
+            restrictionFacets = facets;
             this.facetsChecker = facetsChecker;
-            this.dataType = type.Datatype;
+            dataType = type.Datatype;
             this.variety = variety;
         }
         
@@ -231,13 +229,13 @@ namespace Xml.Schema.Linq
                 if (e == null) { 
                     matchingType = this;
                     // Do not cast the dates to DateTime object. They must be as they appear in the XML
-                    if (this.DataType.ValueType == typeof(DateTime))
+                    if (DataType.ValueType == typeof(DateTime))
                     {
                         typedValue = value;
                     }
                     else
                     {
-                        typedValue = DataType.ChangeType(value, this.DataType.ValueType);    
+                        typedValue = DataType.ChangeType(value, DataType.ValueType);    
                     }
                     
                 }
@@ -341,12 +339,11 @@ namespace Xml.Schema.Linq
         //Two helper functions for the two-way conversions between list and string
         internal static Exception ToList(object value, ref IList list) {
             Exception e = null;
-            if (value is IList) {
-                list = (IList)value;
+            if (value is IList listValue) {
+                list = listValue;
             }
-            else if (value is string) {
-                string strValue = value as string;
-                string[] items = strValue.Split(' ');
+            else if (value is string stringValue) {
+                string[] items = stringValue.Split(' ');
                 list = new List<object>(items);
             }
             else e = new InvalidCastException();

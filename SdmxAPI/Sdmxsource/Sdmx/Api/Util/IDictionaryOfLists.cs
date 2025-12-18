@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IDictionaryOfLists.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,10 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.Api.Util
 {
-    using System.Collections.Generic;
-
     /// <summary>
     ///     A <see cref="IDictionary{TKey,TValue}" /> between <typeparamref name="TKey" /> and a <see cref="IList{T}" /> of
     ///     <typeparamref name="TValue" />

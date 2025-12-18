@@ -21,18 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V2
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2;
-    using Org.Sdmxsource.Util;
-
     /// <summary>
     ///     The query provision response builder v 2.
     /// </summary>
@@ -53,7 +53,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// </summary>
         private QueryProvisionResponseBuilderV2()
         {
-            this._provBuilder = ProvisionAgreementXmlBuilder.Instance;
+            _provBuilder = ProvisionAgreementXmlBuilder.Instance;
         }
 
         /// <summary>
@@ -86,7 +86,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
 
             returnType.StatusMessage = new StatusMessageType();
 
-            this.AddStatus(returnType.StatusMessage, th);
+            AddStatus(returnType.StatusMessage, th);
 
             return responseType;
         }
@@ -111,7 +111,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             var statusMessage = new StatusMessageType();
             returnType.StatusMessage = statusMessage;
 
-            this.AddStatus(returnType.StatusMessage, null);
+            AddStatus(returnType.StatusMessage, null);
 
             if (!ObjectUtil.ValidCollection(provisions))
             {
@@ -131,7 +131,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
                 /* foreach */
                 foreach (IProvisionAgreementObject currentProv in provisions)
                 {
-                    provTypes[i] = this._provBuilder.Build(currentProv);
+                    provTypes[i] = _provBuilder.Build(currentProv);
                     i++;
                 }
 

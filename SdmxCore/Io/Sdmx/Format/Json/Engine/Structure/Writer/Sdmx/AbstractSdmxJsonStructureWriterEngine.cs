@@ -22,19 +22,17 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using System.Collections.Generic;
+using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
+using System.IO;
+using System;
+using Org.Sdmxsource.Json;
+using Io.Sdmx.Format.Json.Util;
+
 namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx
 {
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using System.Collections.Generic;
-    using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
-    using System.IO;
-    using System;
-    using Org.Sdmxsource.Json;
-    using Io.Sdmx.Format.Json.Util;
-    using Io.Sdmx.Api.Singleton;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
     public abstract class AbstractSdmxJsonStructureWriterEngine : AbstractJsonStructureWriterEngine
     {
         protected AbstractSdmxJsonStructureWriterEngine(bool include, params SdmxStructureType[] types)

@@ -22,17 +22,17 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using System.Text;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
 namespace Io.Sdmx.Utils.Sdmx.Xs
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Text;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
     public class SdmxVersion : ISdmxVersion
     {
-        private static readonly IDictionary<string, SdmxVersion> _cache = new Dictionary<string, SdmxVersion>();
+        private static readonly Dictionary<string, SdmxVersion> _cache = new Dictionary<string, SdmxVersion>();
         private readonly string _version;
         private readonly string _suffix;
         private readonly int _major;
@@ -70,11 +70,11 @@ namespace Io.Sdmx.Utils.Sdmx.Xs
 
         private SdmxVersion(string version)
         {
-            this._version = version;
+            _version = version;
             string[] splitSuffix = version.Split("-".ToCharArray(), 2);
             if (splitSuffix.Length > 1)
             {
-                this._suffix = splitSuffix[1];
+                _suffix = splitSuffix[1];
             }
             string[] versionParts = splitSuffix[0].Split('.');
             if (versionParts.Length > 3)
@@ -101,22 +101,22 @@ namespace Io.Sdmx.Utils.Sdmx.Xs
 
         public int CompareTo(ISdmxVersion that)
         {
-            int i = this._major - that.Major;
+            int i = _major - that.Major;
             if (i == 0)
             {
-                i = this._minor - that.Minor;
+                i = _minor - that.Minor;
             }
             if (i == 0)
             {
-                i = this._patch - that.Patch;
+                i = _patch - that.Patch;
             }
             if (i == 0)
             {
-                if (this._suffix != null)
+                if (_suffix != null)
                 {
                     if (that.Suffix != null)
                     {
-                        return this._suffix.CompareTo(that.Suffix);
+                        return _suffix.CompareTo(that.Suffix);
                     }
                     return -1;
                 }
@@ -130,7 +130,7 @@ namespace Io.Sdmx.Utils.Sdmx.Xs
 
         public bool IsLater(ISdmxVersion that)
         {
-            return this.CompareTo(that) > 0;
+            return CompareTo(that) > 0;
         }
 
         public bool IsStable()
@@ -167,10 +167,9 @@ namespace Io.Sdmx.Utils.Sdmx.Xs
             {
                 return true;
             }
-            if (obj is SdmxVersion)
+            if (obj is SdmxVersion that)
             {
-                SdmxVersion that = (SdmxVersion)obj;
-                return this._version.Equals(that._version);
+                return _version.Equals(that._version);
             }
             return false;
         }

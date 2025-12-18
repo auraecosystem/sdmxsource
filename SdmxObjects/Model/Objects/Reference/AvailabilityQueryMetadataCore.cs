@@ -22,13 +22,11 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Model.Query;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 {
-    using System.Collections.Generic;
-    using System.Linq;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
-
     /// <summary>
     /// Holds the query metadata for the availability requests.
     /// </summary>
@@ -62,19 +60,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// Parses a query string to get query metadata.
         /// </summary>
         /// <param name="queryString">The query string to parse.</param>
-        private void ParserQuerystring(IReadOnlyList<string> queryString)
+        private void ParserQuerystring(string[] queryString)
         {
-            if (queryString.Count > 4)
+            if (queryString.Length > 4)
             {
                 string version = queryString[4];
                 if (version.Equals("~"))
                 {
-                    this.IsReturnLatest = true;
+                    IsReturnLatest = true;
                 }
                 else if (version.Equals("+"))
                 {
-                    this.IsReturnLatest = true;
-                    this.IsReturnStable = true;
+                    IsReturnLatest = true;
+                    IsReturnStable = true;
                 }
             }
         }

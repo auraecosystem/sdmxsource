@@ -22,22 +22,22 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using System.Xml;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Extensions;
-
     public abstract class CommonParsingEngine
     {
         public delegate bool XmlParsingFunction<T>(T obj, XmlReader reader);
@@ -191,7 +191,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
 
         protected IRepresentationMutableObject ParseRepresentation(XmlReader reader, string endTag)
         {
-            IRepresentationMutableObject representation = new RepresentationMutableCore();
+            var representation = new RepresentationMutableCore();
             string unboundedLiteral = UnboundedOccurenceObjectCore.Instance.ToString();
 
             IOccurenceObject maxOccurs = ParseAttributeValue(reader, "maxOccurs",
@@ -218,7 +218,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
                 representation.MinOccurs = minOccurs.Value;
             }
 
-            ParseNext(reader, representation, this.ParseRepresentation, endTag);
+            ParseNext(reader, representation, ParseRepresentation, endTag);
             return representation;
         }
 
@@ -241,7 +241,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
                 reader.MoveToElement();
             }
             
-            ParseNext(reader, obj, this.ParseSentinel, endTag);
+            ParseNext(reader, obj, ParseSentinel, endTag);
 
             return obj;
         }
@@ -282,7 +282,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
             // validation should catch any errors
             return ParseAttributeValue(reader, attributeName, v => ObjectUtil.ValidString(v), v => new SdmxDateCore(v));
         }
-        private static ISdmxDate ParseStandardTimePeriodTypeAttributeValue(string value)
+        private static SdmxDateCore ParseStandardTimePeriodTypeAttributeValue(string value)
         {
             // validation should catch any errors
             return ParseAttributeValue(v => ObjectUtil.ValidString(v), v => new SdmxDateCore(v), value);
@@ -319,7 +319,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
         {
             if (reader.LocalName.Equals("SentinelValue"))
             {
-                ISentinelValueMutableObject sentinel = new SentinelValueMutableCore();
+                var sentinel = new SentinelValueMutableCore();
                 mutableObj.SentinelValues.Add(sentinel);
                 ParseStringAttributeValue(reader, "value").IfNotNull(v => sentinel.Value = v);
                 Dictionary<string, XmlParsingConsumer<ISentinelValueMutableObject>> consumerMap = new Dictionary<string, XmlParsingConsumer<ISentinelValueMutableObject>>();

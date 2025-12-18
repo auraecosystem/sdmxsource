@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Globalization;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+
 namespace Org.Sdmxsource.Sdmx.Util.Date
 {
-    using System;
-    using System.Globalization;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-
     /// <summary>
     ///     Monthly Frequency
     /// </summary>
@@ -74,7 +74,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         public Monthly()
             : base(TimeFormatEnumType.Month)
         {
-            this._gesmesPeriod = new GesmesPeriod(this)
+            _gesmesPeriod = new GesmesPeriod(this)
                                      {
                                          DateFormat = EdiTimeFormat.Month, 
                                          RangeFormat = EdiTimeFormat.RangeMonthly, 
@@ -231,7 +231,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {          
             if(isStrart)
             {
-               return this.ToString(time);
+               return ToString(time);
             }
 
             // Try to maintain compatibility, do not add 'Z'

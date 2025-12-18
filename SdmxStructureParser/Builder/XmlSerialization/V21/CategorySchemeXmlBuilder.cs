@@ -21,15 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 {
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers;
-
     /// <summary>
     ///     The category scheme xml bean builder.
     /// </summary>
@@ -55,15 +55,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             var builtObj = new CategorySchemeType();
 
             // Populate it from inherited super
-            this.AssembleItemScheme(builtObj, buildFrom);
+            AssembleItemScheme(builtObj, buildFrom);
 
             // Populate it using this class's specifics
             foreach (ICategoryObject eachCat in buildFrom.Items)
             {
                 var newCat = new Category();
                 builtObj.Item.Add(newCat);
-                this._categoryAssemblerBean.Assemble(newCat.Content, eachCat);
-                this.AssembleChildCategories(newCat.Content, eachCat);
+                _categoryAssemblerBean.Assemble(newCat.Content, eachCat);
+                AssembleChildCategories(newCat.Content, eachCat);
             }
 
             return builtObj;
@@ -92,7 +92,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 {
                     var newCat = new Category();
                     catType.Item.Add(newCat);
-                    this._categoryAssemblerBean.Assemble(newCat.Content, eachCat);
+                    _categoryAssemblerBean.Assemble(newCat.Content, eachCat);
                     stack.Push(new KeyValuePair<CategoryType, ICategoryObject>(newCat.Content, eachCat));
 
                     ////this.AssembleChildCategories(newCat, eachCat);

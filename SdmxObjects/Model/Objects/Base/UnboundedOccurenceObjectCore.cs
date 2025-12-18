@@ -22,11 +22,11 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
     /// <summary>
     /// An implementation for unbounded occurrence
     /// For bounded <see cref="FiniteOccurenceObjectCore"/>.
@@ -63,7 +63,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return true;
             }
 
-            return o != null && this.GetType() == o.GetType();
+            return o != null && GetType() == o.GetType();
         }
 
         /// <summary>
@@ -72,7 +72,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <returns></returns>
         public override int GetHashCode()
         {
-            return this.IsUnbounded.GetHashCode();
+            return IsUnbounded.GetHashCode();
         }
 
         /// <summary>

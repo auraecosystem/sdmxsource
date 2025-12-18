@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ReportingPeriodDataWriterEngine.cs" company="EUROSTAT">
 //   Date Created : 2017-10-02
 //   Copyright (c) 2012, 2017 by the European Union. 
@@ -27,26 +27,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 {
-    using System;
-
-    using Api.Constants;
-    using Api.Constants.InterfaceConstant;
-    using Api.Engine;
-    using Api.Model;
-    using Api.Model.Header;
-    using Api.Model.Objects.Base;
-    using Api.Model.Objects.DataStructure;
-
-    using Manager;
-
-    using SdmxObjects.Model.Objects.Base;
-
-    using Sdmxsource.Util;
-
-    using Util.Date;
-
     /// <inheritdoc />
     /// <summary>
     /// ReportingPeriodDataWriterEngine
@@ -68,12 +56,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             if (DimensionObject.TimeDimensionFixedId.Equals(observationConceptId))
             {
-                var newValue = this.ReportingPeriodConverter.ToReportingPeriod(new SdmxDateCore(obsConceptValue), this.ReportingStartYearDate);
-                this.DecoratedEngine.WriteObservation(observationConceptId, newValue, obsValue, annotations);
+                var newValue = ReportingPeriodConverter.ToReportingPeriod(new SdmxDateCore(obsConceptValue), ReportingStartYearDate);
+                DecoratedEngine.WriteObservation(observationConceptId, newValue, obsValue, annotations);
             }
             else
             {
-                this.DecoratedEngine.WriteObservation(observationConceptId, obsConceptValue, obsValue, annotations);
+                DecoratedEngine.WriteObservation(observationConceptId, obsConceptValue, obsValue, annotations);
             }
         }
 
@@ -82,12 +70,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             if (DimensionObject.TimeDimensionFixedId.Equals(id))
             {
-                var newValue = this.ReportingPeriodConverter.ToReportingPeriod(new SdmxDateCore(value), this.ReportingStartYearDate);
-                this.DecoratedEngine.WriteSeriesKeyValue(id, newValue);
+                var newValue = ReportingPeriodConverter.ToReportingPeriod(new SdmxDateCore(value), ReportingStartYearDate);
+                DecoratedEngine.WriteSeriesKeyValue(id, newValue);
             }
             else
             {
-                this.DecoratedEngine.WriteSeriesKeyValue(id, value);
+                DecoratedEngine.WriteSeriesKeyValue(id, value);
             }
         }
     }

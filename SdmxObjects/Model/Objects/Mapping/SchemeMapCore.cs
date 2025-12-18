@@ -21,26 +21,26 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Xml.Serialization;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util.Attributes;
+
+using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Xml.Serialization;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Attributes;
-
-    using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType;
-
     /// <summary>
     ///     The scheme map core.
     /// </summary>
@@ -71,12 +71,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             if (itemMutableObject.SourceRef != null)
             {
-                this._sourceRef = new CrossReferenceImpl(this, itemMutableObject.SourceRef);
+                _sourceRef = new CrossReferenceImpl(this, itemMutableObject.SourceRef);
             }
 
             if (itemMutableObject.TargetRef != null)
             {
-                this._targetRef = new CrossReferenceImpl(this, itemMutableObject.TargetRef);
+                _targetRef = new CrossReferenceImpl(this, itemMutableObject.TargetRef);
             }
         }
 
@@ -157,12 +157,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             get
             {
-                return this._sourceRef;
+                return _sourceRef;
             }
 
             set
             {
-                this._sourceRef = value;
+                _sourceRef = value;
             }
         }
 
@@ -173,12 +173,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             get
             {
-                return this._targetRef;
+                return _targetRef;
             }
 
             set
             {
-                this._targetRef = value;
+                _targetRef = value;
             }
         }
 
@@ -199,20 +199,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var that = (ISchemeMapObject)sdmxObject;
-                if (ObjectUtil.Equivalent(this._sourceRef, that.SourceRef))
+                if (ObjectUtil.Equivalent(_sourceRef, that.SourceRef))
                 {
                     return false;
                 }
 
-                if (ObjectUtil.Equivalent(this._targetRef, that.TargetRef))
+                if (ObjectUtil.Equivalent(_targetRef, that.TargetRef))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsNameable(that, includeFinalProperties);
+                return DeepEqualsNameable(that, includeFinalProperties);
             }
 
             return false;

@@ -21,15 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-
     /// <summary>
     ///     The organisation unit scheme mutable core.
     /// </summary>
@@ -49,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             foreach (IOrganisationUnit organisationUnit in organisationUnitSchemeObject.Items)
             {
-                this.AddItem(new OrganisationUnitMutableCore(organisationUnit));
+                AddItem(new OrganisationUnitMutableCore(organisationUnit));
 
                 // organisationUnits.add(new OrganisationUnitMutableCore(organisationUnit));
             }
@@ -84,10 +84,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// </returns>
         public override IOrganisationUnitMutableObject CreateItem(string id, string name)
         {
-            IOrganisationUnitMutableObject orgUnit = new OrganisationUnitMutableCore();
+            var orgUnit = new OrganisationUnitMutableCore();
             orgUnit.Id = id;
             orgUnit.AddName("en", name);
-            this.AddItem(orgUnit);
+            AddItem(orgUnit);
             return orgUnit;
         }
     }

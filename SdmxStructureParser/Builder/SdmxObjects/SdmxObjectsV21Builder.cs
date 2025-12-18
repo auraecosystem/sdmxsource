@@ -21,39 +21,39 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+using Org.Sdmxsource.Util;
+
+using DataStructureType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.DataStructureType;
+using MetadataStructureType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.MetadataStructureType;
+using StructureType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.StructureType;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-    using Org.Sdmxsource.Util;
-
-    using DataStructureType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.DataStructureType;
-    using MetadataStructureType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.MetadataStructureType;
-    using StructureType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.StructureType;
-
     /// <summary>
     ///     The sdmx beans v 21 builder.
     /// </summary>
@@ -99,7 +99,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                         }
                     }
 
-                    return this.Build(rit.SubmitStructureRequest.Structures.Content, ProcessHeader(rit.Header), action);
+                    return Build(rit.SubmitStructureRequest.Structures.Content, ProcessHeader(rit.Header), action);
                 }
             }
 
@@ -126,7 +126,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             StructureType structures = structuresDoc.Content;
             if (structures != null && structures.Structures != null)
             {
-                return this.Build(structures.Structures, ProcessHeader(structures.Header), null);
+                return Build(structures.Structures, ProcessHeader(structures.Header), null);
             }
 
             return new SdmxObjectsImpl();
@@ -139,9 +139,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         ///     The base header type.
         /// </param>
         /// <returns>
-        ///     The <see cref="IHeader" />.
+        ///     The <see cref="HeaderImpl" />.
         /// </returns>
-        private static IHeader ProcessHeader(BaseHeaderType baseHeaderType)
+        private static HeaderImpl ProcessHeader(BaseHeaderType baseHeaderType)
         {
             return new HeaderImpl(baseHeaderType);
         }
@@ -153,24 +153,24 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <param name="header">The header.</param>
         /// <param name="action">The action.</param>
         /// <returns>the container of all beans built</returns>
-        private ISdmxObjects Build(StructuresType structures, IHeader header, DatasetAction action)
+        private SdmxObjectsImpl Build(StructuresType structures, IHeader header, DatasetAction action)
         {
             var beans = new SdmxObjectsImpl(header, action);
-            this.ProcessOrganisationSchemes(structures.OrganisationSchemes, beans);
-            this.ProcessDataflows(structures.Dataflows, beans);
-            this.ProcessMetadataFlows(structures.Metadataflows, beans);
-            this.ProcessCategorySchemes(structures.CategorySchemes, beans);
-            this.ProcessCategorisations(structures.Categorisations, beans);
-            this.ProcessCodelists(structures.Codelists, beans);
-            this.ProcessHierarchicalCodelists(structures.HierarchicalCodelists, beans);
-            this.ProcessConcepts(structures.Concepts, beans);
-            this.ProcessMetadataStructures(structures.MetadataStructures, beans);
-            this.ProcessDataStructures(structures.DataStructures, beans);
-            this.ProcessStructureSets(structures.StructureSets, beans);
-            this.ProcessReportingTaxonomies(structures.ReportingTaxonomies, beans);
-            this.ProcessProcesses(structures.Processes, beans);
-            this.ProcessConstraints(structures.Constraints, beans);
-            this.ProcessProvisions(structures.ProvisionAgreements, beans);
+            ProcessOrganisationSchemes(structures.OrganisationSchemes, beans);
+            ProcessDataflows(structures.Dataflows, beans);
+            ProcessMetadataFlows(structures.Metadataflows, beans);
+            ProcessCategorySchemes(structures.CategorySchemes, beans);
+            ProcessCategorisations(structures.Categorisations, beans);
+            ProcessCodelists(structures.Codelists, beans);
+            ProcessHierarchicalCodelists(structures.HierarchicalCodelists, beans);
+            ProcessConcepts(structures.Concepts, beans);
+            ProcessMetadataStructures(structures.MetadataStructures, beans);
+            ProcessDataStructures(structures.DataStructures, beans);
+            ProcessStructureSets(structures.StructureSets, beans);
+            ProcessReportingTaxonomies(structures.ReportingTaxonomies, beans);
+            ProcessProcesses(structures.Processes, beans);
+            ProcessConstraints(structures.Constraints, beans);
+            ProcessProvisions(structures.ProvisionAgreements, beans);
             return beans;
         }
 
@@ -196,7 +196,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 foreach (CategorisationType currentCategorisation in categorisations.Categorisation)
                 {
                     ICategorisationObject categorisationObject = new CategorisationObjectCore(currentCategorisation);
-                    this.AddIfNotDuplicateURN(beans, urns, categorisationObject);
+                    AddIfNotDuplicateURN(beans, urns, categorisationObject);
                 }
             }
         }
@@ -219,7 +219,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 foreach (CategorySchemeType currentCatScheme in catSchemes.CategoryScheme)
                 {
                     ICategorySchemeObject categorySchemeObject = new CategorySchemeObjectCore(currentCatScheme);
-                    this.AddIfNotDuplicateURN(beans, urns, categorySchemeObject);
+                    AddIfNotDuplicateURN(beans, urns, categorySchemeObject);
                 }
             }
         }
@@ -241,7 +241,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 /* foreach */
                 foreach (CodelistType currentType in codelists.Codelist)
                 {
-                    this.AddIfNotDuplicateURN(beans, urns, new CodelistObjectCore(currentType));
+                    AddIfNotDuplicateURN(beans, urns, new CodelistObjectCore(currentType));
                 }
             }
         }
@@ -263,7 +263,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 /* foreach */
                 foreach (ConceptSchemeType currentType in concepts.ConceptScheme)
                 {
-                    this.AddIfNotDuplicateURN(beans, urns, new ConceptSchemeObjectCore(currentType));
+                    AddIfNotDuplicateURN(beans, urns, new ConceptSchemeObjectCore(currentType));
                 }
             }
         }
@@ -285,13 +285,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 /* foreach */
                 foreach (AttachmentConstraintType currentType in constraints.AttachmentConstraint)
                 {
-                        this.AddIfNotDuplicateURN(beans, urns, new AttachmentConstraintObjectCore(currentType));
+                        AddIfNotDuplicateURN(beans, urns, new AttachmentConstraintObjectCore(currentType));
                 }
 
                 /* foreach */
                 foreach (ContentConstraintType currentType0 in constraints.ContentConstraint)
                 {
-                    this.AddIfNotDuplicateURN(beans, urns, new ContentConstraintObjectCore(currentType0));
+                    AddIfNotDuplicateURN(beans, urns, new ContentConstraintObjectCore(currentType0));
                 }
             }
         }
@@ -314,7 +314,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 foreach (DataflowType currentType in dataflowsType.Dataflow)
                 {
                     IDataflowObject currentDataflow = new DataflowObjectCore(currentType);
-                    this.AddIfNotDuplicateURN(beans, urns, currentDataflow);
+                    AddIfNotDuplicateURN(beans, urns, currentDataflow);
                 }
             }
         }
@@ -336,7 +336,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 /* foreach */
                 foreach (DataStructureType currentType in keyfamilies.DataStructure)
                 {
-                    this.AddIfNotDuplicateURN(beans, urns, new DataStructureObjectCore(currentType));
+                    AddIfNotDuplicateURN(beans, urns, new DataStructureObjectCore(currentType));
                 }
             }
         }
@@ -358,7 +358,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 /* foreach */
                 foreach (HierarchicalCodelistType currentType in hcodelists.HierarchicalCodelist)
                 {
-                    this.AddIfNotDuplicateURN(beans, urns, new HierarchicalCodelistObjectCore(currentType));
+                    AddIfNotDuplicateURN(beans, urns, new HierarchicalCodelistObjectCore(currentType));
                 }
             }
         }
@@ -381,7 +381,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 foreach (MetadataflowType currentType in mdfType.Metadataflow)
                 {
                     IMetadataFlow currentMetadataflow = new MetadataflowObjectCore(currentType);
-                    this.AddIfNotDuplicateURN(beans, urns, currentMetadataflow);
+                    AddIfNotDuplicateURN(beans, urns, currentMetadataflow);
                 }
             }
         }
@@ -403,7 +403,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 /* foreach */
                 foreach (MetadataStructureType currentType in metadataStructures.MetadataStructure)
                 {
-                    this.AddIfNotDuplicateURN(beans, urns, new MetadataStructureDefinitionObjectCore(currentType));
+                    AddIfNotDuplicateURN(beans, urns, new MetadataStructureDefinitionObjectCore(currentType));
                 }
             }
         }
@@ -427,7 +427,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     /* foreach */
                     foreach (AgencySchemeType currentType in orgSchemesType.AgencyScheme)
                     {
-                        this.AddIfNotDuplicateURN(beans, urns, new AgencySchemeCore(currentType));
+                        AddIfNotDuplicateURN(beans, urns, new AgencySchemeCore(currentType));
                     }
                 }
 
@@ -436,7 +436,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     /* foreach */
                     foreach (DataProviderSchemeType currentType0 in orgSchemesType.DataProviderScheme)
                     {
-                        this.AddIfNotDuplicateURN(beans, urns, new DataProviderSchemeCore(currentType0));
+                        AddIfNotDuplicateURN(beans, urns, new DataProviderSchemeCore(currentType0));
                     }
                 }
 
@@ -445,7 +445,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     /* foreach */
                     foreach (DataConsumerSchemeType currentType2 in orgSchemesType.DataConsumerScheme)
                     {
-                        this.AddIfNotDuplicateURN(beans, urns, new DataConsumerSchemeCore(currentType2));
+                        AddIfNotDuplicateURN(beans, urns, new DataConsumerSchemeCore(currentType2));
                     }
                 }
 
@@ -454,7 +454,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     /* foreach */
                     foreach (OrganisationUnitSchemeType currentType4 in orgSchemesType.OrganisationUnitScheme)
                     {
-                        this.AddIfNotDuplicateURN(beans, urns, new OrganisationUnitSchemeObjectCore(currentType4));
+                        AddIfNotDuplicateURN(beans, urns, new OrganisationUnitSchemeObjectCore(currentType4));
                     }
                 }
             }
@@ -477,7 +477,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 /* foreach */
                 foreach (ProcessType currentType in processes.Process)
                 {
-                    this.AddIfNotDuplicateURN(beans, urns, new ProcessObjectCore(currentType));
+                    AddIfNotDuplicateURN(beans, urns, new ProcessObjectCore(currentType));
                 }
             }
         }
@@ -502,7 +502,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 /* foreach */
                 foreach (ProvisionAgreementType currentType in provisions.ProvisionAgreement)
                 {
-                    this.AddIfNotDuplicateURN(beans, urns, new ProvisionAgreementObjectCore(currentType));
+                    AddIfNotDuplicateURN(beans, urns, new ProvisionAgreementObjectCore(currentType));
                 }
             }
         }
@@ -524,7 +524,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 /* foreach */
                 foreach (ReportingTaxonomyType currentType in reportingTaxonomies.ReportingTaxonomy)
                 {
-                    this.AddIfNotDuplicateURN(beans, urns, new ReportingTaxonomyObjectCore(currentType));
+                    AddIfNotDuplicateURN(beans, urns, new ReportingTaxonomyObjectCore(currentType));
                 }
             }
         }
@@ -546,7 +546,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 /* foreach */
                 foreach (StructureSetType currentType in structureSets.StructureSet)
                 {
-                    this.AddIfNotDuplicateURN(beans, urns, new StructureSetObjectCore(currentType));
+                    AddIfNotDuplicateURN(beans, urns, new StructureSetObjectCore(currentType));
                 }
             }
         }

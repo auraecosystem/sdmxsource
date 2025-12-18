@@ -24,22 +24,18 @@
 
 using System.Linq;
 
+
+using System;
+using System.Collections.Generic;
+using System.Text;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 {
-    #region Using directives
-
-    using System;
-    using System.Collections.Generic;
-    using System.Text;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util;
-
-    #endregion
-
     /// <summary>
     ///     The rest structure query core.
     /// </summary>
@@ -47,7 +43,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     [Obsolete("use RestV2CommonStructureQueryBuilder")]
     public class RESTStructureQueryCoreV2 : RESTStructureQueryCore
     {
-        private ISet<IStructureReference> _structureReferences = new HashSet<IStructureReference>();
+        private HashSet<IStructureReference> _structureReferences = new HashSet<IStructureReference>();
 
         private readonly string _latestLiteral = ArtefactVersionQueryType.GetFromEnum(ArtefactVersionQueryEnumType.Latest).VersionType;
 
@@ -77,7 +73,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         public RESTStructureQueryCoreV2(IStructureReference structureReference)
             : base(structureReference)
         {
-            this.StructureReferences.Add(structureReference);
+            StructureReferences.Add(structureReference);
         }
 
         /// <summary>
@@ -114,7 +110,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <summary>
         ///     Gets the structure reference.
         /// </summary>
-        public override IStructureReference StructureReference => this._structureReferences.FirstOrDefault();
+        public override IStructureReference StructureReference => _structureReferences.FirstOrDefault();
 
         /// <summary>
         ///     Gets the structure references.
@@ -123,7 +119,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._structureReferences;
+                return _structureReferences;
             }
         }
 
@@ -136,7 +132,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            foreach (var structureReference in this._structureReferences)
+            foreach (var structureReference in _structureReferences)
             {
                 string line = "ref: " + structureReference + "-detail:" + StructureQueryMetadata.StructureQueryDetail
                    + "-references:" + structureReference + "-specific"
@@ -185,7 +181,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </param>
         protected override void ParserQueryString(string[] queryString)
         {
-            this.FormatQuery(queryString);
+            FormatQuery(queryString);
 
             if (queryString.Length < 1)
             {
@@ -231,7 +227,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                         {
                             versionVal = null;
                         }
-                        this._structureReferences.Add(new StructureReferenceImpl(agencyId, id, versionVal, structureTypeHolder));
+                        _structureReferences.Add(new StructureReferenceImpl(agencyId, id, versionVal, structureTypeHolder));
                     }
                 }
             }

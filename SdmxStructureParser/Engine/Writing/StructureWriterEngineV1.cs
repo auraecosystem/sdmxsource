@@ -22,18 +22,16 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.IO;
+using System.Xml;
+using System.Xml.Linq;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
-    using System;
-    using System.IO;
-    using System.Xml;
-    using System.Xml.Linq;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1;
-
-    using Xml.Schema.Linq;
-
     /// <summary>
     ///     The structure writing engine for SDMX v1.0
     /// </summary>
@@ -94,7 +92,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// </returns>
         public override XNode Build(ISdmxObjects beans)
         {
-            return this._structureXmlBuilder.Build(beans).Untyped;
+            return _structureXmlBuilder.Build(beans).Untyped;
         }
     }
 }

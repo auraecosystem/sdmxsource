@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme;
-
     /// <summary>
     ///     The category scheme mutable core.
     /// </summary>
@@ -61,7 +61,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
             {
                 foreach (ICategoryObject category in categorySchemeObject.Items)
                 {
-                    this.AddItem(new CategoryMutableCore(category));
+                    AddItem(new CategoryMutableCore(category));
                 }
             }
         }
@@ -87,10 +87,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
         /// </returns>
         public override ICategoryMutableObject CreateItem(string id, string name)
         {
-            ICategoryMutableObject cat = new CategoryMutableCore();
+            var cat = new CategoryMutableCore();
             cat.Id = id;
             cat.AddName("en", name);
-            this.AddItem(cat);
+            AddItem(cat);
             return cat;
         }
     }

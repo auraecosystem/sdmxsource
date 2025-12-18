@@ -22,33 +22,33 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using System.Collections.Immutable;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Diff;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping.V3;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
 {
-    using System.Collections.Generic;
-    using System.Collections.Immutable;
-    using System.Linq;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping.V3;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     public class RepresentationMapRef : SdmxObjectCore, IRepresentationMapRefObject
     {
         private static readonly long serialVersionUID = 1L;
-        private ICrossReference enumerationRef;
+        private CrossReferenceImpl enumerationRef;
         private TextType tt;
 
         public RepresentationMapRef(IRepresentationMapRefMutableObject ImutableObject, ISdmxObject parent)
                 : base(ImutableObject, parent)
         {
-            this.tt = ImutableObject.TextType;
+            tt = ImutableObject.TextType;
             if (ImutableObject.EnumerationRef != null)
             {
-                this.enumerationRef = new CrossReferenceImpl(this, ImutableObject.EnumerationRef);
+                enumerationRef = new CrossReferenceImpl(this, ImutableObject.EnumerationRef);
             }
             Validate();
         }
@@ -90,9 +90,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping.V3
             {
                 return false;
             }
-            if (sdmxObject is IRepresentationMapRefObject)
+            if (sdmxObject is IRepresentationMapRefObject that)
             {
-                IRepresentationMapRefObject that = (IRepresentationMapRefObject)sdmxObject;
                 bool returnVal = true;
                 if (!base.Equivalent(enumerationRef, that.EnumerationRef, "Reference", diff))
                 {

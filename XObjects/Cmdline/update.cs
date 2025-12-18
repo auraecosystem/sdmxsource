@@ -1,9 +1,9 @@
-﻿namespace XObjectsGenerator
-{
-    using S = global::System;
-    using IO = global::System.IO;
-    using T = global::System.Text;
+using S = global::System;
+using IO = global::System.IO;
+using T = global::System.Text;
 
+namespace XObjectsGenerator
+{
     internal class Update: S.IDisposable
     {
         private readonly IO.MemoryStream stream = new IO.MemoryStream();
@@ -18,18 +18,18 @@
         {
             this.filename = filename;
             this.encoding = encoding;
-            this.Writer = new IO.StreamWriter(this.stream, encoding);
+            Writer = new IO.StreamWriter(stream, encoding);
         }
 
         public bool Close()
         {
-            this.Writer.Close();
+            Writer.Close();
             var memoryString = new IO.StreamReader(
-                    new IO.MemoryStream(this.stream.ToArray()), this.encoding).
+                    new IO.MemoryStream(stream.ToArray()), encoding).
                 ReadToEnd();
             var fileString = "";
             using (var file = new IO.FileStream(
-                this.filename, IO.FileMode.OpenOrCreate))
+                filename, IO.FileMode.OpenOrCreate))
             {
                 using (var fileReader = new IO.StreamReader(file))
                 {
@@ -40,11 +40,11 @@
             {
                 using (
                     var file = 
-                        new IO.FileStream(this.filename, IO.FileMode.Create))
+                        new IO.FileStream(filename, IO.FileMode.Create))
                 {
                     using (
                         var fileWriter = 
-                            new IO.StreamWriter(file, this.encoding))
+                            new IO.StreamWriter(file, encoding))
                     {
                         fileWriter.Write(memoryString);
                         file.SetLength(file.Position);
@@ -62,7 +62,7 @@
 
         public void Dispose()
         {
-            this.Close();
+            Close();
         }
 
         #endregion

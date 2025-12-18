@@ -22,20 +22,21 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Query;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Globalization;
-    using System.Linq;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util;
-
     /// <summary>
     /// Stores an availability rest query based on sdmx rest v2.
     /// protocol://ws-entry-point/availability/{context}/{agencyID}/{resourceID}/{version}/{key}/{componentId}?{c}amp{updatedAfter}amp{references}amp{mode}
@@ -44,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     {
         #region fields
 
-        private readonly IList<IStructureReference> _structureReferences = new List<IStructureReference>();
+        private readonly List<IStructureReference> _structureReferences = new List<IStructureReference>();
 
         private readonly string[] _versionWildcards = new string[] {"*", "~", "+" };
 
@@ -72,7 +73,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <summary>
         /// The iterator to use for iterating through the <see cref="IStructureReference"/>s of the query.
         /// </summary>
-        private readonly IStructureReferenceIterator _structureReferenceIterator;
+        private readonly StructureReferenceIteratorCore _structureReferenceIterator;
 
         #endregion fields
 
@@ -84,7 +85,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         public RestAvailabilityQuery(string restString, IDictionary<string, string> queryParameter)
             : base(restString, queryParameter)
         {
-            this._dataQuery = DataQuery as IRestDataQueryV2;
+            _dataQuery = DataQuery as IRestDataQueryV2;
             QueryMetadata = new AvailabilityQueryMetadataCore(Path.ToArray());
             _structureReferenceIterator = new StructureReferenceIteratorCore(_structureReferences);
         }
@@ -95,13 +96,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// Gets the dataflow reference.
         /// If the <see cref="StartFlowRefIterator"/> is run, this property will change its value in every iteration.
         /// </summary>
-        public override IStructureReference FlowRef => this._structureReferenceIterator.Current;
+        public override IStructureReference FlowRef => _structureReferenceIterator.Current;
 
         /// <inheritdoc />
         public IObjectQueryMetadata QueryMetadata { get; }
 
         /// <inheritdoc />
-        public IList<ComponentFilter> ComponentFilters => this._dataQuery.ComponentFilters;
+        public IList<ComponentFilter> ComponentFilters => _dataQuery.ComponentFilters;
 
         /// <summary>
         /// Get the context of the query. 
@@ -109,7 +110,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </summary>
         public SdmxStructureType Context => _contextHolder ?? _structureReferences.FirstOrDefault()?.MaintainableStructureEnumType;
 
-        public IList<ICommonTimePeriodFilter> TimeFilters => this._dataQuery?.TimeFilters;
+        public IList<ICommonTimePeriodFilter> TimeFilters => _dataQuery?.TimeFilters;
 
         #endregion properties
 
@@ -130,9 +131,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
             _contextHolder = GetStructureType(queryString[1]);
 
-            string[] agencyIds = {};
-            string[] resourceIds = {};
-            string[] versions = {};
+            string[] agencyIds = Array.Empty<string>();
+            string[] resourceIds = Array.Empty<string>();
+            string[] versions = Array.Empty<string>();
             if (queryString.Count > 2)
             {
                 agencyIds = queryString[2].Split(',');
@@ -155,13 +156,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     foreach (string version in versions)
                     {
                         string versionVal = version;
-                        if (this._versionWildcards.Contains(version))
+                        if (_versionWildcards.Contains(version))
                         {
                             // the new wildcards will not pass the validation.
                             // the information will be passed in the Metadata property.
                             versionVal = WildCard;
                         }
-                        this._structureReferences.Add(new StructureReferenceImpl(agencyId, id, versionVal, _contextHolder));
+                        _structureReferences.Add(new StructureReferenceImpl(agencyId, id, versionVal, _contextHolder));
                     }
                 }
             }

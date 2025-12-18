@@ -21,17 +21,17 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Util;
-
     /// <summary>
     ///     The hierarchical codelist xml bean builder.
     /// </summary>
@@ -107,18 +107,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             IList<ITextTypeWrapper> names = buildFrom.Names;
             if (ObjectUtil.ValidCollection(names))
             {
-                builtObj.Name = this.GetTextType(names);
+                builtObj.Name = GetTextType(names);
             }
 
             IList<ITextTypeWrapper> descriptions = buildFrom.Descriptions;
             if (ObjectUtil.ValidCollection(descriptions))
             {
-                builtObj.Description = this.GetTextType(descriptions);
+                builtObj.Description = GetTextType(descriptions);
             }
 
-            if (this.HasAnnotations(buildFrom))
+            if (HasAnnotations(buildFrom))
             {
-                builtObj.Annotations = this.GetAnnotationsType(buildFrom);
+                builtObj.Annotations = GetAnnotationsType(buildFrom);
             }
 
             if (buildFrom.IsExternalReference.IsSet())
@@ -137,7 +137,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 /* foreach */
                 foreach (IHierarchy hierarchyBean in hierarchyBeans)
                 {
-                    builtObj.Hierarchy.Add(this._hierarchyXmlBuilder.Build(hierarchyBean));
+                    builtObj.Hierarchy.Add(_hierarchyXmlBuilder.Build(hierarchyBean));
                 }
             }
 
@@ -147,7 +147,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 /* foreach */
                 foreach (ICodelistRef codelistRefBean in codelistRefBeans)
                 {
-                    builtObj.CodelistRef.Add(this._codelistRefXmlBuilder.Build(codelistRefBean));
+                    builtObj.CodelistRef.Add(_codelistRefXmlBuilder.Build(codelistRefBean));
                 }
             }
 

@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ResolveStructures.cs" company="EUROSTAT">
 //   Date Created : 2013-04-19
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,23 +21,23 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.IO;
+
+using Org.Sdmxsource.Sdmx.Api.Factory;
+using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
+using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
+using Org.Sdmxsource.Util.Io;
+
 namespace GuideTests.Chapter2
 {
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-
-    using Org.Sdmxsource.Sdmx.Api.Factory;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
-    using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
-    using Org.Sdmxsource.Util.Io;
-
     /// <summary>
 	/// Description of ResolveStructures.
 	/// </summary>
@@ -49,25 +49,25 @@ namespace GuideTests.Chapter2
 		
 		public ResolveStructures()
 		{
-			this._structureParsingManager = new StructureParsingManager();
-            this._dataLocationFactory = new ReadableDataLocationFactory();
+			_structureParsingManager = new StructureParsingManager();
+            _dataLocationFactory = new ReadableDataLocationFactory();
 		}
 		
 		public void Resolve(FileInfo codelistsConceptsFile, FileInfo dsdFile) 
         {
 		    ISdmxObjectRetrievalManager retManager;
-		    using (IReadableDataLocation codelistRdl = this._dataLocationFactory.GetReadableDataLocation(codelistsConceptsFile))
+		    using (IReadableDataLocation codelistRdl = _dataLocationFactory.GetReadableDataLocation(codelistsConceptsFile))
 		    {
-		        retManager = new InMemoryRetrievalManager(codelistRdl, this._structureParsingManager, null);
+		        retManager = new InMemoryRetrievalManager(codelistRdl, _structureParsingManager, null);
 		    }
 
 		    Console.WriteLine("In memory objects built!!!");
 
 		    IStructureWorkspace workspace;
-		    using (IReadableDataLocation dsdRdl = this._dataLocationFactory.GetReadableDataLocation(dsdFile))
+		    using (IReadableDataLocation dsdRdl = _dataLocationFactory.GetReadableDataLocation(dsdFile))
 		    {
 		        ResolutionSettings settings = new ResolutionSettings(ResolveExternalSetting.Resolve, ResolveCrossReferences.ResolveExcludeAgencies);
-		        workspace = this._structureParsingManager.ParseStructures(dsdRdl, settings, retManager);
+		        workspace = _structureParsingManager.ParseStructures(dsdRdl, settings, retManager);
 		    }
 
 		    ISdmxObjects sdmxObjects = workspace.GetStructureObjects(true);

@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Util.Extensions;
-
     /// <summary>
     /// The Reporting Taxonomy CrossReference Updater Engine.
     /// </summary>
@@ -57,7 +57,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
             IReportingTaxonomyMutableObject reportingTaxonomy = maintainable.MutableInstance;
             reportingTaxonomy.Version = newVersionNumber;
 
-            this.UpdateReportingCategories(reportingTaxonomy.Items, updateReferences);
+            UpdateReportingCategories(reportingTaxonomy.Items, updateReferences);
 
             return reportingTaxonomy.ImmutableInstance;
         }
@@ -71,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
             ICollection<IStructureReference> references, 
             IDictionary<IStructureReference, IStructureReference> updateReferences)
         {
-            IList<IStructureReference> newReferences = new List<IStructureReference>();
+            var newReferences = new List<IStructureReference>();
             if (references != null)
             {
                 foreach (IStructureReference currentSRef in references)
@@ -101,7 +101,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
         /// <param name="updateReferences">
         ///     The update references.
         /// </param>
-        private void UpdateReportingCategories(
+        private static void UpdateReportingCategories(
             IEnumerable<IReportingCategoryMutableObject> reportingCategories, 
             IDictionary<IStructureReference, IStructureReference> updateReferences)
         {
@@ -109,7 +109,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
             {
                 foreach (IReportingCategoryMutableObject reportingCategory in reportingCategories)
                 {
-                    this.UpdateReportingCategories(reportingCategory.Items, updateReferences);
+                    UpdateReportingCategories(reportingCategory.Items, updateReferences);
                     UpdateRelatedStructures(reportingCategory.ProvisioningMetadata, updateReferences);
                     UpdateRelatedStructures(reportingCategory.StructuralMetadata, updateReferences);
                 }

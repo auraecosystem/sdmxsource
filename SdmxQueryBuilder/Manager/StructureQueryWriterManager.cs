@@ -1,8 +1,5 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using Org.Sdmxsource.Sdmx.Api.Builder;
 using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Sdmx.Api.Factory;
 using Org.Sdmxsource.Sdmx.Api.Manager.Query;
@@ -22,7 +19,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
                 throw new ArgumentNullException();
             }
             
-            if (structureQueryCommonFactories.Count() == 0)
+            if (structureQueryCommonFactories.Length == 0)
             {
                 throw new ArgumentException("Empty structure query common factories");
             }

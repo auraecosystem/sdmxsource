@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="TestInMemoryRetrievalManager.cs" company="EUROSTAT">
 //   Date Created : 2015-05-15
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,23 +21,23 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.IO;
+
+using NUnit.Framework;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
+using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
+using Org.Sdmxsource.Sdmx.Util.Extension;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+
 namespace SdmxStructureRetrievalTests
 {
-    using System.IO;
-
-    using NUnit.Framework;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
-    using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
-    using Org.Sdmxsource.Sdmx.Util.Extension;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-
     /// <summary>
     /// Test unit for <see cref="InMemoryRetrievalManager"/>
     /// </summary>
@@ -54,7 +54,7 @@ namespace SdmxStructureRetrievalTests
         /// </summary>
         public TestInMemoryRetrievalManager()
         {
-            this._structureParsingManager = new StructureParsingManager();
+            _structureParsingManager = new StructureParsingManager();
         }
 
         /// <summary>
@@ -80,7 +80,7 @@ namespace SdmxStructureRetrievalTests
         [TestCase(@"tests/v21/structures.xml", "datastructure/SDMXSOURCE/WDI/ALL?references=children")]
         public void TestGetMaintainablesRest(string structureFilePath, string restQuery)
         {
-            ISdmxObjects objects = new FileInfo(structureFilePath).GetSdmxObjects(this._structureParsingManager);
+            ISdmxObjects objects = new FileInfo(structureFilePath).GetSdmxObjects(_structureParsingManager);
             var retrievalManager = new InMemoryRetrievalManager(objects);
             ISdmxObjects sdmxObjects = retrievalManager.GetMaintainables(new RESTStructureQueryCore(restQuery));
             Assert.NotNull(sdmxObjects);

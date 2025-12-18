@@ -28,23 +28,23 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Query;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Util.Extension;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Util.Extension;
-    using Org.Sdmxsource.Util.Extensions;
-
     /// <summary>
     /// The data query implementation for SDMX REST 2.0
     /// </summary>
@@ -67,10 +67,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         public DataQueryV2Impl(IRestDataQueryV2 dataQuery, ISdmxObjectRetrievalManager retrievalManager, bool applyContentConstraints = false)
             : base(dataQuery, retrievalManager, applyContentConstraints)
         {
-            this.DataQuery = dataQuery;
-            this._limit = dataQuery.Limit;
-            this._offset = dataQuery.OffSet;
-            this._sortFilters = dataQuery.SortFilters;
+            DataQuery = dataQuery;
+            _limit = dataQuery.Limit;
+            _offset = dataQuery.OffSet;
+            _sortFilters = dataQuery.SortFilters;
         }
 
         /// <summary>
@@ -79,12 +79,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         public IRestDataQueryV2 DataQuery { get; }
 
         /// <inheritdoc />
-        public IList<ComponentFilter> ComponentFilters => this.DataQuery.ComponentFilters;
+        public IList<ComponentFilter> ComponentFilters => DataQuery.ComponentFilters;
 
         /// <inheritdoc />
         public IDataQueryIterator StartIterator()
         {
-            return new DataQueryIteratorCore(SetStructureReferences, this.DataQuery);
+            return new DataQueryIteratorCore(SetStructureReferences, DataQuery);
         }
 
         /// <summary>

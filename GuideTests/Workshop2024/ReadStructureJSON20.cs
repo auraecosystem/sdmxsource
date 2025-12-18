@@ -1,9 +1,6 @@
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using NUnit.Framework;
 using Org.Sdmxsource.Sdmx.Api.Factory;
 using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
@@ -48,7 +45,7 @@ namespace GuideTests.Workshop2024
             IReadableDataLocation rdl = new ReadableDataLocationTmp(fileInfo);
             ISdmxObjects sdmxBeans = SdmxJsonStructureReaderManagerV2.Instance.ReadJson(rdl, new InMemoryRetrievalManager());
             Assert.IsNotNull(sdmxBeans);
-            Assert.AreEqual(sdmxBeans.GetAllMaintainables().Count(), 2);
+            Assert.AreEqual(sdmxBeans.GetAllMaintainables().Count, 2);
         }
     }
 }

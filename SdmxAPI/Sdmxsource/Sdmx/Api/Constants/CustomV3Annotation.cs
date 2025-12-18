@@ -21,12 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    using System;
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
     public enum CustomV3AnnotationEnumType
     {
         
@@ -55,8 +55,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private CustomV3Annotation(CustomV3AnnotationEnumType enumType, string type, string title)
             : base(enumType) 
         {
-            this._title = title;
-            this._type = type;
+            _title = title;
+            _type = type;
         }
 
         /// <summary>

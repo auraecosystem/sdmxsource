@@ -1,4 +1,3 @@
-using System;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Io.Sdmx.Api.Singleton;
 using Io.Sdmx.Utils.Core.Application;
@@ -42,7 +41,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
 
         protected override IMaintainableObject Build(JsonReader jReader, ISdmxObjectRetrievalManager beanRetrievalManager)
         {
-            ICategorisationMutableObject aCategorisation = new CategorisationMutableCore();
+            var aCategorisation = new CategorisationMutableCore();
 
             while (jReader.MoveNext())
             {

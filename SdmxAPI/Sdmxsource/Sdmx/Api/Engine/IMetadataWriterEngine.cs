@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IMetadataWriterEngine.cs" company="EUROSTAT">
 //   Date Created : 2013-05-17
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,12 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.IO;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
+
 namespace Org.Sdmxsource.Sdmx.Api.Engine
 {
-    using System.IO;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
-
     /// <summary>
     ///     Writes a MetadataSet to the output stream
     /// </summary>

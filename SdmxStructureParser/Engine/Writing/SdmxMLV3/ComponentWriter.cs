@@ -22,24 +22,24 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Xml;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
 {
-    using System.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
     public class ComponentWriter
     {
         private readonly IdentifiableWriter _identifiableWriter;
 
         internal ComponentWriter(IdentifiableWriter identifiableWriter)
         {
-            this._identifiableWriter = identifiableWriter;
+            _identifiableWriter = identifiableWriter;
         }
 
         public void Write(IComponent componentObject, XmlWriter writer)
         {
-            this._identifiableWriter.Write(componentObject, writer);
+            _identifiableWriter.Write(componentObject, writer);
             if (componentObject.ConceptRef != null) 
             {
                 writer.WriteStartElement("ConceptIdentity", SdmxConstants.StructureNs300);

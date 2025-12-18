@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="HierarchicCodelistCrossReferenceUpdaterEngine.cs" company="EUROSTAT">
 //   Date Created : 2013-03-20
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,17 +21,17 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-
     /// <summary>
     /// The Hierarchic Codelist CrossReference Updater Engine.
     /// </summary>
@@ -82,7 +82,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
             {
                 foreach (IHierarchyMutableObject hierarchyMutable in codelistMutableObject.Hierarchies)
                 {
-                    this.UpdateCodeRefs(hierarchyMutable.HierarchicalCodeObjects, updateReferences);
+                    UpdateCodeRefs(hierarchyMutable.HierarchicalCodeObjects, updateReferences);
                 }
             }
 
@@ -98,7 +98,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
         /// <param name="updateReferences">
         ///     The update references.
         /// </param>
-        private void UpdateCodeRefs(
+        private static void UpdateCodeRefs(
             IList<ICodeRefMutableObject> codeRef, 
             IDictionary<IStructureReference, IStructureReference> updateReferences)
         {
@@ -106,7 +106,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
             {
                 foreach (ICodeRefMutableObject currentCodeRef in codeRef)
                 {
-                    this.UpdateCodeRefs(currentCodeRef.CodeRefs, updateReferences);
+                    UpdateCodeRefs(currentCodeRef.CodeRefs, updateReferences);
 
                     if (currentCodeRef.CodeReference != null)
                     {

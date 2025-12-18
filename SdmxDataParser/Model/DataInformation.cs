@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="DataInformation.cs" company="EUROSTAT">
 //   Date Created : 2013-05-21
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,18 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+
 namespace Org.Sdmxsource.Sdmx.DataParser.Model
 {
-    #region Using directives
-
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data;
-
-    #endregion
-
     /// <summary>
     ///     The Data Information model.
     /// </summary>
@@ -68,8 +66,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Model
             }
 
             dre.Reset();
-            ISet<string> keySet = new HashSet<string>();
-            ISet<string> groupSet = new HashSet<string>();
+            var keySet = new HashSet<string>();
+            var groupSet = new HashSet<string>();
 
             while (dre.MoveNextKeyable())
             {
@@ -86,12 +84,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Model
 
                 while (dre.MoveNextObservation())
                 {
-                    this._observations++;
+                    _observations++;
                 }
             }
 
-            this._keys = keySet.Count;
-            this._groups = groupSet.Count;
+            _keys = keySet.Count;
+            _groups = groupSet.Count;
         }
 
         /// <summary>
@@ -101,7 +99,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Model
         {
             get
             {
-                return this._groups;
+                return _groups;
             }
         }
 
@@ -112,7 +110,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Model
         {
             get
             {
-                return this._observations;
+                return _observations;
             }
         }
 
@@ -123,7 +121,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Model
         {
             get
             {
-                return this._keys;
+                return _keys;
             }
         }
     }

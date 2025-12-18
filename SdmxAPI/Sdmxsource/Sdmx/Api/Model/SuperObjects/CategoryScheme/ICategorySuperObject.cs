@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.CategoryScheme
 {
-    #region Using directives
-
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
-
-    #endregion
-
     /// <summary>
     ///     A Category represents a statistical subject matter domain, it can have reference to a dataflow, and they can be
     ///     hierarchical

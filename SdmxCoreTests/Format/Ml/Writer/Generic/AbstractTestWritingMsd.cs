@@ -21,16 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Io.Sdmx.Core.Sdmx.Api.Engine.Structure;
 using NUnit.Framework;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using SdmxCoreTests.TestInstances;
-using SdmxCoreTests.TestInstances.io.sdmx.im.util.model;
 
 namespace SdmxCoreTests.Format.Ml.Writer.Generic
 {

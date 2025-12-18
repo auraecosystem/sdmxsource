@@ -22,23 +22,23 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util;
+using SdmxCore.IO.Sdmx.Utils.Sdmx.Xs;
+
 namespace Io.Sdmx.Utils.Sdmx.Xs
 {
-    using System;
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util;
-    using SdmxCore.IO.Sdmx.Utils.Sdmx.Xs;
-
     public class URN : URNabstract, IURN
     {
-        private static readonly IDictionary<string, IURN> cache
+        private static readonly Dictionary<string, IURN> cache
             = new Dictionary<string, IURN>();
 
-        private readonly IStructureReference _sRef;
+        private readonly StructureReferenceImpl _sRef;
         private IVersionRef _version;
         private readonly string _urn;
         private readonly string _shortUrn;
@@ -81,19 +81,19 @@ namespace Io.Sdmx.Utils.Sdmx.Xs
             {
                 throw new ArgumentException("urn can not be null");
             }
-            this._urn = urn;
-            this._shortUrn = urn.Split('=')[0];
-            this._sRef = new StructureReferenceImpl(urn);
+            _urn = urn;
+            _shortUrn = urn.Split('=')[0];
+            _sRef = new StructureReferenceImpl(urn);
         }
 
         public string GetURN()
         {
-            return this._urn;
+            return _urn;
         }
 
         public override IStructureReference StructureReference => _sRef;
 
-        public string ShortURN => this._shortUrn;
+        public string ShortURN => _shortUrn;
 
         public IVersionRef Version
         {
@@ -118,10 +118,9 @@ namespace Io.Sdmx.Utils.Sdmx.Xs
             {
                 return true;
             }
-            if (obj is IURN)
+            if (obj is IURN that)
             {
-                IURN that = (IURN)obj;
-                if (!ObjectUtil.Equivalent(this.GetURN(), that.GetURN()))
+                if (!ObjectUtil.Equivalent(GetURN(), that.GetURN()))
                 {
                     return false;
                 }
@@ -132,7 +131,7 @@ namespace Io.Sdmx.Utils.Sdmx.Xs
 
         public override string ToString()
         {
-            return this.GetURN();
+            return GetURN();
         }
     }
 }

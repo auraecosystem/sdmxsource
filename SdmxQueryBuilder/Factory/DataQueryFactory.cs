@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="DataQueryFactory.cs" company="EUROSTAT">
 //   Date Created : 2013-05-27
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -22,24 +22,22 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+
+
+using System.Xml.Linq;
+
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Factory;
+using Org.Sdmxsource.Sdmx.Api.Model.Format;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder;
+using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2;
+using Org.Sdmxsource.Sdmx.Structureparser.Model;
+
 namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
 {
-    #region Using Directives
-
-    using System.Xml.Linq;
-
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Factory;
-    using Org.Sdmxsource.Sdmx.Api.Model.Format;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
-    using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder;
-    using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2;
-    using Org.Sdmxsource.Sdmx.Structureparser.Model;
-
-    #endregion
-
     /// <summary>
     ///     The data query factory implementation.
     /// </summary>
@@ -73,8 +71,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
         public DataQueryFactory(IHeader defaultHeader, IToolIndicator toolIndicator)
         {
             //// TODO header factory.
-            this._defaultHeader = defaultHeader;
-            this._toolIndicator = toolIndicator;
+            _defaultHeader = defaultHeader;
+            _toolIndicator = toolIndicator;
         }
 
         /// <summary>
@@ -83,8 +81,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
         /// <param name="toolIndicator">The tool indicator.</param>
         public DataQueryFactory(IToolIndicator toolIndicator)
         {
-            this._toolIndicator = toolIndicator;
-            this._defaultHeader = new HeaderImpl(UnknownId, UnknownId);
+            _toolIndicator = toolIndicator;
+            _defaultHeader = new HeaderImpl(UnknownId, UnknownId);
         }
 
         /// <summary>
@@ -107,12 +105,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
         {
             if (format is RestQueryFormat)
             {
-                return (IDataQueryBuilder<T>)this._dataQueryBuilderRest;
+                return (IDataQueryBuilder<T>)_dataQueryBuilderRest;
             }
 
             if (format is QueryMessageV2Format)
             {
-                IDataQueryBuilder<XDocument> dataQueryBuilder = new CommentDataQueryBuilder(this._toolIndicator, new XDocumentDataQueryBuilderV2(this._defaultHeader, new StructureHeaderXmlBuilder()));
+                IDataQueryBuilder<XDocument> dataQueryBuilder = new CommentDataQueryBuilder(_toolIndicator, new XDocumentDataQueryBuilderV2(_defaultHeader, new StructureHeaderXmlBuilder()));
                 return dataQueryBuilder as IDataQueryBuilder<T>;
             }
 

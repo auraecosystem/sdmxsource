@@ -23,20 +23,15 @@
 // -----------------------------------------------------------------------
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Linq;
-using System.Security.Policy;
-using System.Text;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Sdmx.Api.Model.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Diff;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
 
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
@@ -49,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
     public class HierarchyCore30 : MaintainableObjectCore<IHierarchyV30, IHierarchyMutableObjectV30>, IHierarchyV30
     {
         private const long serialVersionUID = 14L;
-        private IList<IHierarchicalCode> codeRefs = new List<IHierarchicalCode>();
+        private List<IHierarchicalCode> codeRefs = new List<IHierarchicalCode>();
         private ILevelObject level;
         private bool hasFormalLevels;
 
@@ -76,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             // LEVELS MUST BE SET BEFORE ANYTHING ELSE
             if (hierarchy.GetChildLevel() != null)
             {
-                this.level = new LevelCore(this, hierarchy.GetChildLevel());
+                level = new LevelCore(this, hierarchy.GetChildLevel());
             }
 
             if (hierarchy.GetHierarchicalCodeBeans() != null)
@@ -87,7 +82,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 }
             }
 
-            this.hasFormalLevels = hierarchy.IsFormalLevels();
+            hasFormalLevels = hierarchy.IsFormalLevels();
 
             try
             {
@@ -95,11 +90,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
         }
 
@@ -120,7 +115,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 IHierarchyV30 that = (IHierarchyV30)sdmxObject;
                 bool returnVal = true;
@@ -152,7 +147,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             return false;
         }
 
-        private List<IHierarchicalCode> GetAllCodeRefsFlat(IList<IHierarchicalCode> codeRefs)
+        private static List<IHierarchicalCode> GetAllCodeRefsFlat(IList<IHierarchicalCode> codeRefs)
         {
             List<IHierarchicalCode> returnList = new List<IHierarchicalCode>();
 
@@ -169,7 +164,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             return returnList;
         }
 
-        private List<IHierarchicalCode> GetValidityPeriods(IHierarchicalCode item, List<IHierarchicalCode> allItems)
+        private static List<IHierarchicalCode> GetValidityPeriods(IHierarchicalCode item, List<IHierarchicalCode> allItems)
         {
             List<IHierarchicalCode> returnList = new List<IHierarchicalCode>();
 
@@ -227,7 +222,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                         continue;
                     }
 
-                    ISdmxPeriod datePeriod = new SdmxPeriodCore(validFrom, validTo);
+                    SdmxPeriodCore datePeriod = new SdmxPeriodCore(validFrom, validTo);
 
                     if (datePeriod.IsInPeriod(thisDatePeriod))
                     {
@@ -269,7 +264,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                             continue;
                         }
 
-                        ISdmxPeriod datePeriod = new SdmxPeriodCore(validFrom, validTo);
+                        SdmxPeriodCore datePeriod = new SdmxPeriodCore(validFrom, validTo);
 
                         if (!datePeriod.IsFullyInPeriod(thisDatePeriod))
                         {
@@ -281,7 +276,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         }
 
 
-        private void ValidateHasLevel(IList<IHierarchicalCode> codeRefs)
+        private static void ValidateHasLevel(IList<IHierarchicalCode> codeRefs)
         {
             if (codeRefs != null)
             {
@@ -300,7 +295,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <inheritdoc />
         public IHierarchyV30 CloneForDate(DateTime aDate)
         {
-            var clone = this.MutableInstance.StripItems(aDate);
+            var clone = MutableInstance.StripItems(aDate);
             return clone.ImmutableInstance;
         }
 

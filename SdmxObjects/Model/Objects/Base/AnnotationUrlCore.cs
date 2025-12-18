@@ -22,20 +22,18 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Util.Objects;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Globalization;
-    using System.Linq;
-    using System.Text;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Util.Objects;
-    using Org.Sdmxsource.Util;
-
     /// <summary>
     /// The core implementation of the <see cref="IAnnotationURL"/>.
     /// </summary>
@@ -45,7 +43,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         /// The default value for the locale
         /// </summary>
-        public static string DefaultLocale = LocaleUtil.DefaultLocales.First().TwoLetterISOLanguageName;
+        public static string DefaultLocale = LocaleUtil.DefaultLocales[0].TwoLetterISOLanguageName;
 
         /// <summary>
         /// The locale.
@@ -62,8 +60,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </summary>
         public Uri Uri
         {
-            get => this._uri;
-            set => this._uri = value;
+            get => _uri;
+            set => _uri = value;
         }
 
         /// <summary>
@@ -73,20 +71,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._locale;
+                return _locale;
             }
 
             set
             {
-                if (!ObjectUtil.ValidString(this._locale))
+                if (!ObjectUtil.ValidString(_locale))
                 {
-                    this._locale = null;
+                    _locale = null;
                 }
                 else
                 {
                     // Bug fix, in XML Locale contains a '-' to be valid, in Java '_' is used
-                    this._locale = this._locale.Replace("_", "-");
-                    this._locale = value;
+                    _locale = _locale.Replace("_", "-");
+                    _locale = value;
                 }
             }
         }
@@ -115,9 +113,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         public AnnotationUrlCore(string locale, Uri uri, ISdmxObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AnnotationUrl), parent)
         {
-            this._locale = locale;
-            this._uri = uri;
-            this.Validate();
+            _locale = locale;
+            _uri = uri;
+            Validate();
         }
 
         /// <summary>
@@ -143,9 +141,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         public AnnotationUrlCore(IAnnotationUrlMutableObject mutable, ISdmxObject parent)
             : base(mutable, parent)
         {
-            this._locale = mutable.Locale;
-            this._uri = new Uri(mutable.Uri);
-            this.Validate();
+            _locale = mutable.Locale;
+            _uri = new Uri(mutable.Uri);
+            Validate();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -169,15 +167,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var that = (IAnnotationURL)sdmxObject;
-                if (!ObjectUtil.Equivalent(this._locale, that.Locale))
+                if (!ObjectUtil.Equivalent(_locale, that.Locale))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._uri, that.Uri))
+                if (!ObjectUtil.Equivalent(_uri, that.Uri))
                 {
                     return false;
                 }
@@ -194,18 +192,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         
         private void Validate()
         {
-            if (!ObjectUtil.ValidString(this._locale))
+            if (!ObjectUtil.ValidString(_locale))
             {
                 // Default to no locale
-                this._locale = null;
+                _locale = null;
             }
             // if locale was provided, check if it is valid
-            else if (!this.ParseLocale(this._locale))
+            else if (!ParseLocale(_locale))
             {
-                throw new SdmxSemmanticException("Illegal Locale: " + this._locale);
+                throw new SdmxSemmanticException("Illegal Locale: " + _locale);
             }
 
-            if (this._uri == null)
+            if (_uri == null)
             {
                 throw new SdmxSemmanticException("Annotation URL can not have an empty uri value");
             }
@@ -216,7 +214,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </summary>
         /// <param name="locale">The locale.</param>
         /// <returns>True if parse</returns>
-        private bool ParseLocale(string locale)
+        private static bool ParseLocale(string locale)
         {
             return LocaleConstants.ValidLocaleSet.Contains(locale);
         }

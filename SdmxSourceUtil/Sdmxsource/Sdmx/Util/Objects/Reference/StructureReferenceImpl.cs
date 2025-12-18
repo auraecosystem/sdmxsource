@@ -21,24 +21,22 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Collections.Generic;
+using System.Text;
+using System.Text.RegularExpressions;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
 {
-    #region Using directives
-
-    using System;
-    using System.Collections.Generic;
-    using System.Text;
-    using System.Text.RegularExpressions;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Util;
-
-    #endregion
-
     /// <summary>
     ///     This bean guarantees that agencyId, MaintainableId and Version will always be non null.
     ///     <p />
@@ -90,7 +88,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// </summary>
         public StructureReferenceImpl()
         {
-            this._hashcode = -1;
+            _hashcode = -1;
 
             // Default Constructor
         }
@@ -121,20 +119,20 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
 
             // TODO make UrnUtil work with Uri
             string urnvalue = urn.ToString();
-            this._hashcode = -1;
+            _hashcode = -1;
             SdmxStructureType targetStructureEnum = UrnUtil.GetIdentifiableType(urnvalue);
             UrnUtil.ValidateURN(urnvalue, targetStructureEnum);
             string[] components = UrnUtil.GetUrnComponents(urnvalue);
-            this._agencyId = components[0].Length == 0 || components[0].Equals("*") ? null : components[0];         
-            this._maintainableId = components[1].Length == 0 || components[1].Equals("*") ? null : components[1];
+            _agencyId = components[0].Length == 0 || components[0].Equals("*") ? null : components[0];         
+            _maintainableId = components[1].Length == 0 || components[1].Equals("*") ? null : components[1];
             var tempVersion = UrnUtil.GetVersionFromUrn(urnvalue);
-            this._version = tempVersion != null && (tempVersion.Length == 0 || tempVersion.Equals("*")) ? null : tempVersion;   
+            _version = tempVersion != null && (tempVersion.Length == 0 || tempVersion.Equals("*")) ? null : tempVersion;   
             //if (string.IsNullOrEmpty(this._version))
             //{
             //    this._version = MaintainableObject.DefaultVersion;
             //}
 
-            this._targetStructureType = targetStructureEnum;
+            _targetStructureType = targetStructureEnum;
 
             if (!targetStructureEnum.IsMaintainable && targetStructureEnum.IsIdentifiable)
             {
@@ -142,24 +140,24 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
 
                 // $$$ String[] identfiableIds = Arrays.copyOfRange(components, 2, components.length);
                 Array.ConstrainedCopy(components, 2, identfiableIds, 0, components.Length - 2);
-                this._childReference = new IdentifiableRefObjetcImpl(this, identfiableIds, targetStructureEnum);
+                _childReference = new IdentifiableRefObjetcImpl(this, identfiableIds, targetStructureEnum);
                 while (true)
                 {
                     targetStructureEnum = targetStructureEnum.ParentStructureType;
                     if (targetStructureEnum.IsMaintainable)
                     {
-                        this._structureEnumType = targetStructureEnum;
+                        _structureEnumType = targetStructureEnum;
                         break;
                     }
                 }
-                if (this._childReference.Id.Length == 0 || this._childReference.Id.Equals("*"))
+                if (_childReference.Id.Length == 0 || _childReference.Id.Equals("*"))
                 {
-                    this._childReference = null;
+                    _childReference = null;
                 }
             }
             else
             {
-                this._structureEnumType = targetStructureEnum;
+                _structureEnumType = targetStructureEnum;
             }
         }
 
@@ -174,14 +172,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// </param>
         public StructureReferenceImpl(IMaintainableRefObject xref, SdmxStructureType structureEnumType)
         {
-            this._hashcode = -1;
+            _hashcode = -1;
             if (xref != null)
             {
-                this.SetInformation(xref.AgencyId, xref.MaintainableId, xref.Version, structureEnumType);
+                SetInformation(xref.AgencyId, xref.MaintainableId, xref.Version, structureEnumType);
             }
             else
             {
-                this.SetInformation(null, null, null, structureEnumType);
+                SetInformation(null, null, null, structureEnumType);
             }
         }
 
@@ -230,7 +228,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
                 throw new ArgumentNullException("parentMaint");
             }
 
-            this.SetInformationFromList(
+            SetInformationFromList(
                 parentMaint.AgencyId, 
                 parentMaint.Id, 
                 parentMaint.Version, 
@@ -263,8 +261,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
             SdmxStructureType targetStructureEnum, 
             IList<string> identfiableIds)
         {
-            this._hashcode = -1;
-            this.SetInformationFromList(agencyId, maintainableId, version, targetStructureEnum, identfiableIds);
+            _hashcode = -1;
+            SetInformationFromList(agencyId, maintainableId, version, targetStructureEnum, identfiableIds);
         }
 
         /// <summary>
@@ -280,8 +278,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
                 throw new ArgumentNullException("structureReference");
             }
 
-            this._hashcode = -1;
-            this.SetInformationFromList(
+            _hashcode = -1;
+            SetInformationFromList(
                 structureReference.MaintainableReference.AgencyId, 
                 structureReference.MaintainableReference.MaintainableId, 
                 structureReference.MaintainableReference.Version, 
@@ -314,8 +312,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
             SdmxStructureType targetStructureEnum, 
             params string[] identfiableIds)
         {
-            this._hashcode = -1;
-            this.SetInformation(agencyId, maintainableId, version, targetStructureEnum, identfiableIds);
+            _hashcode = -1;
+            SetInformation(agencyId, maintainableId, version, targetStructureEnum, identfiableIds);
         }
 
         /// <summary>
@@ -367,12 +365,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         {
             get
             {
-                return this._agencyId;
+                return _agencyId;
             }
 
             set
             {
-                this._agencyId = !string.IsNullOrWhiteSpace(value) ? value : null;
+                _agencyId = !string.IsNullOrWhiteSpace(value) ? value : null;
             }
         }
 
@@ -383,11 +381,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         {
             get
             {
-                return this._childReference;
+                return _childReference;
             }
             set
             {
-                this._childReference = value;
+                _childReference = value;
             }
         }
 
@@ -398,7 +396,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         {
             get
             {
-                if (this._childReference == null)
+                if (_childReference == null)
                 {
                     return null;
                 }
@@ -407,17 +405,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
 
                 string concat = string.Empty;
 
-                foreach (string currentId in this.IdentifiableIds)
+                foreach (string currentId in IdentifiableIds)
                 {
                     returnString += concat + currentId;
                     concat = ".";
                 }
 
-                if (this._targetStructureType.EnumType == SdmxStructureEnumType.Agency)
+                if (_targetStructureType.EnumType == SdmxStructureEnumType.Agency)
                 {
-                    if (this._agencyId != null && !this._agencyId.Equals(AgencyScheme.DefaultScheme))
+                    if (_agencyId != null && !_agencyId.Equals(AgencyScheme.DefaultScheme))
                     {
-                        returnString = this._agencyId + "." + returnString;
+                        returnString = _agencyId + "." + returnString;
                     }
                 }
 
@@ -432,13 +430,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         {
             get
             {
-                if (this._childReference == null)
+                if (_childReference == null)
                 {
-                    return new string[0];
+                    return Array.Empty<string>();
                 }
 
                 var ids = new List<string>();
-                IIdentifiableRefObject currentRef = this._childReference;
+                IIdentifiableRefObject currentRef = _childReference;
                 while (currentRef != null)
                 {
                     ids.Add(currentRef.Id);
@@ -457,12 +455,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         {
             get
             {
-                return this._maintainableId;
+                return _maintainableId;
             }
 
             set
             {
-                this._maintainableId = !string.IsNullOrWhiteSpace(value) ? value : null;
+                _maintainableId = !string.IsNullOrWhiteSpace(value) ? value : null;
             }
         }
 
@@ -473,7 +471,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         {
             get
             {
-                return new MaintainableRefObjectImpl(this._agencyId, this._maintainableId, this._version);
+                return new MaintainableRefObjectImpl(_agencyId, _maintainableId, _version);
             }
         }
 
@@ -485,14 +483,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         {
             get
             {
-                return this._structureEnumType;
+                return _structureEnumType;
             }
 
             set
             {
                 if (value != null)
                 {
-                    this._structureEnumType = value;
+                    _structureEnumType = value;
                     if (!value.IsIdentifiable)
                     {
                         throw new SdmxException("Can not set maintainable structure type to '" + value + "' as it is not identifiable or maintainable ");
@@ -506,7 +504,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
                             targetStructureEnum = targetStructureEnum.ParentStructureType;
                             if (targetStructureEnum.IsMaintainable)
                             {
-                                this._structureEnumType = targetStructureEnum;
+                                _structureEnumType = targetStructureEnum;
                                 break;
                             }
                         }
@@ -526,10 +524,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         {
             get
             {
-                if (!string.IsNullOrWhiteSpace(this._agencyId) && !string.IsNullOrWhiteSpace(this._maintainableId)
-                    && !string.IsNullOrWhiteSpace(this._version))
+                if (!string.IsNullOrWhiteSpace(_agencyId) && !string.IsNullOrWhiteSpace(_maintainableId)
+                    && !string.IsNullOrWhiteSpace(_version))
                 {
-                    return this._structureEnumType.GenerateUrn(this._agencyId, this._maintainableId, this._version);
+                    return _structureEnumType.GenerateUrn(_agencyId, _maintainableId, _version);
                 }
 
                 return null;
@@ -543,7 +541,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         {
             get
             {
-                return this._targetStructureType;
+                return _targetStructureType;
             }
         }
 
@@ -555,13 +553,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         {
             get
             {
-                return this._targetStructureType;
+                return _targetStructureType;
             }
 
             set
             {
-                this._targetStructureType = value;
-                this.MaintainableStructureEnumType = value;
+                _targetStructureType = value;
+                MaintainableStructureEnumType = value;
             }
         }
 
@@ -572,24 +570,24 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         {
             get
             {
-                if (this._targetStructureType == SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Agency)
-                    && this._childReference != null && !string.IsNullOrWhiteSpace(this._childReference.Id))
+                if (_targetStructureType == SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Agency)
+                    && _childReference != null && !string.IsNullOrWhiteSpace(_childReference.Id))
                 {
-                    if (this._agencyId.Equals(AgencyScheme.DefaultScheme))
+                    if (_agencyId.Equals(AgencyScheme.DefaultScheme))
                     {
-                        return new Uri(this._targetStructureType.UrnPrefix + this._childReference.Id);
+                        return new Uri(_targetStructureType.UrnPrefix + _childReference.Id);
                     }
 
-                    return new Uri(this._targetStructureType.UrnPrefix + this._agencyId + "." + this._childReference.Id);
+                    return new Uri(_targetStructureType.UrnPrefix + _agencyId + "." + _childReference.Id);
                 }
 
-                if (!string.IsNullOrWhiteSpace(this._agencyId) && !string.IsNullOrWhiteSpace(this._maintainableId)
-                    && !string.IsNullOrWhiteSpace(this._version))
+                if (!string.IsNullOrWhiteSpace(_agencyId) && !string.IsNullOrWhiteSpace(_maintainableId)
+                    && !string.IsNullOrWhiteSpace(_version))
                 {
                     var ids = new List<string>();
-                    if (this._childReference != null)
+                    if (_childReference != null)
                     {
-                        IIdentifiableRefObject currentRef = this._childReference;
+                        IIdentifiableRefObject currentRef = _childReference;
                         while (currentRef != null)
                         {
                             // Ignore identifiable targets that do no have the ids in the URN
@@ -598,7 +596,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
                                 case SdmxStructureEnumType.AttributeDescriptor:
                                 case SdmxStructureEnumType.DimensionDescriptor:
                                 case SdmxStructureEnumType.MeasureDescriptor:
-                                    if (this._targetStructureType == currentRef.StructureEnumType)
+                                    if (_targetStructureType == currentRef.StructureEnumType)
                                     {
                                         ids.Add(currentRef.Id);
                                     }
@@ -614,10 +612,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
                         }
                     }
 
-                    return this._targetStructureType.GenerateUrn(
-                        this._agencyId, 
-                        this._maintainableId, 
-                        this._version, 
+                    return _targetStructureType.GenerateUrn(
+                        _agencyId, 
+                        _maintainableId, 
+                        _version, 
                         ids.ToArray());
                 }
 
@@ -716,12 +714,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         {
             get
             {
-                return this._version;
+                return _version;
             }
 
             set
             {
-                this._version = !string.IsNullOrWhiteSpace(value) ? VersionableUtil.FormatWildcardVersion(value) : null;
+                _version = !string.IsNullOrWhiteSpace(value) ? VersionableUtil.FormatWildcardVersion(value) : null;
             }
         }
 
@@ -732,11 +730,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         public virtual IStructureReference CreateCopy()
         {
             return new StructureReferenceImpl(
-                this._agencyId, 
-                this._maintainableId, 
-                this._version, 
-                this._targetStructureType, 
-                this.IdentifiableIds);
+                _agencyId, 
+                _maintainableId, 
+                _version, 
+                _targetStructureType, 
+                IdentifiableIds);
         }
 
         /// <summary>
@@ -757,12 +755,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
             if (that != null)
             {
                 IMaintainableRefObject thatMRef = that.MaintainableReference;
-                IMaintainableRefObject thisMRef = this.MaintainableReference;
+                IMaintainableRefObject thisMRef = MaintainableReference;
 
                 return ObjectUtil.Equivalent(thatMRef.MaintainableId, thisMRef.MaintainableId)
                        && ObjectUtil.Equivalent(thatMRef.AgencyId, thisMRef.AgencyId)
                        && ObjectUtil.Equivalent(thatMRef.Version, thisMRef.Version)
-                       && ObjectUtil.Equivalent(this.ChildReference, that.ChildReference);
+                       && ObjectUtil.Equivalent(ChildReference, that.ChildReference);
             }
 
             return false;
@@ -777,23 +775,23 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         {
             // TODO _hashcode & _childReference need to be read-only
             // TODO Need to check if this is used
-            if (this._hashcode < 0)
+            if (_hashcode < 0)
             {
                 string concat = string.Empty;
-                if (this._childReference != null)
+                if (_childReference != null)
                 {
-                    concat = " - Identifiable Reference " + this._childReference;
+                    concat = " - Identifiable Reference " + _childReference;
                 }
 
-                IMaintainableRefObject maintainableReference = this.MaintainableReference;
-                string str = "Target: " + this.TargetReference + "Agency Id: " + maintainableReference.AgencyId + " - "
+                IMaintainableRefObject maintainableReference = MaintainableReference;
+                string str = "Target: " + TargetReference + "Agency Id: " + maintainableReference.AgencyId + " - "
                              + "Maintainable Id: " + maintainableReference.MaintainableId + " - " + "Version: "
                              + maintainableReference.Version + concat;
 
-                this._hashcode = str.GetHashCode();
+                _hashcode = str.GetHashCode();
             }
 
-            return this._hashcode;
+            return _hashcode;
         }
 
         /// <summary>
@@ -813,16 +811,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
                 throw new ArgumentNullException("maintainableObject");
             }
 
-            if (this.MaintainableStructureEnumType == maintainableObject.StructureType)
+            if (MaintainableStructureEnumType == maintainableObject.StructureType)
             {
-                if (ObjectUtil.ValidString(this.AgencyId))
+                if (ObjectUtil.ValidString(AgencyId))
                 {
                     // If the AgencyId has the wildcard character then we will use Java's matches method to see if the value matches
                     // otherwise just use the equals method. Only use 'matches' when the wildcard is present to avoid any other side-effects
                     // of RegEx (e.g. the dot character)
-                    if (this.AgencyId.Contains("*"))
+                    if (AgencyId.Contains("*"))
                     {
-                        string y = Regex.Replace(this.AgencyId, "\\*", ".*");
+                        string y = Regex.Replace(AgencyId, "\\*", ".*");
                         if (!Regex.IsMatch(maintainableObject.AgencyId, y))
                         {
                             return null;
@@ -830,18 +828,18 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
                     }
                     else
                     {
-                        if (!this.AgencyId.Equals(maintainableObject.AgencyId))
+                        if (!AgencyId.Equals(maintainableObject.AgencyId))
                         {
                             return null;
                         }
                     }
                 }
 
-                if (ObjectUtil.ValidString(this.MaintainableId))
+                if (ObjectUtil.ValidString(MaintainableId))
                 {
-                    if (this.MaintainableId.Contains("*"))
+                    if (MaintainableId.Contains("*"))
                     {
-                        string y = Regex.Replace(this.MaintainableId, "\\*", ".*");
+                        string y = Regex.Replace(MaintainableId, "\\*", ".*");
                         if (!Regex.IsMatch(maintainableObject.Id, y))
                         {
                             return null;
@@ -849,29 +847,29 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
                     }
                     else
                     {
-                        if (!this.MaintainableId.Equals(maintainableObject.Id))
+                        if (!MaintainableId.Equals(maintainableObject.Id))
                         {
                             return null;
                         }
                     }
                 }
 
-                if (ObjectUtil.ValidString(this.Version))
+                if (ObjectUtil.ValidString(Version))
                 {
-                    if (!WildcardHelper.IsWildcard(this.Version) )
+                    if (!WildcardHelper.IsWildcard(Version) )
                     {
-                        if (!VersionableUtil.IsMatch(this.Version, maintainableObject.Version))
+                        if (!VersionableUtil.IsMatch(Version, maintainableObject.Version))
                         {
                             return null;
                         }
                     }
                 }
 
-                if (this.ChildReference != null)
+                if (ChildReference != null)
                 {
                     foreach (IIdentifiableObject currentComposite in maintainableObject.IdentifiableComposites)
                     {
-                        IIdentifiableObject matchedIdentifiable = this.ChildReference.GetMatch(currentComposite);
+                        IIdentifiableObject matchedIdentifiable = ChildReference.GetMatch(currentComposite);
                         if (matchedIdentifiable != null)
                         {
                             return matchedIdentifiable;
@@ -895,7 +893,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// </returns>
         public bool HasAgencyId()
         {
-            return ObjectUtil.ValidString(this._agencyId);
+            return ObjectUtil.ValidString(_agencyId);
         }
 
         /// <summary>
@@ -904,7 +902,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// <returns> The <see cref="bool" /> . </returns>
         public virtual bool HasChildReference()
         {
-            return this.ChildReference != null;
+            return ChildReference != null;
         }
 
         /// <summary>
@@ -915,7 +913,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// </returns>
         public bool HasMaintainableId()
         {
-            return ObjectUtil.ValidString(this._maintainableId);
+            return ObjectUtil.ValidString(_maintainableId);
         }
 
         /// <summary>
@@ -924,7 +922,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// <returns> The <see cref="bool" /> . </returns>
         public virtual bool HasMaintainableUrn()
         {
-            return this.TargetUrn != null;
+            return TargetUrn != null;
         }
 
         /// <summary>
@@ -933,7 +931,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// <returns> The <see cref="bool" /> . </returns>
         public virtual bool HasTargetUrn()
         {
-            return this.TargetUrn != null;
+            return TargetUrn != null;
         }
 
         /// <summary>
@@ -944,7 +942,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// </returns>
         public bool HasVersion()
         {
-            return ObjectUtil.ValidString(this._version);
+            return ObjectUtil.ValidString(_version);
         }
 
         /// <summary>
@@ -958,7 +956,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// </returns>
         public virtual bool IsMatch(IMaintainableObject maintainbleBean)
         {
-            return this.GetMatch(maintainbleBean) != null;
+            return GetMatch(maintainbleBean) != null;
         }
 
         /// <summary>
@@ -968,13 +966,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         public override string ToString()
         {
             string concat = string.Empty;
-            if (this._childReference != null)
+            if (_childReference != null)
             {
-                concat = " - Identifiable Reference: " + this._childReference;
+                concat = " - Identifiable Reference: " + _childReference;
             }
 
-            IMaintainableRefObject maintainableReference = this.MaintainableReference;
-            return "Target :" + this.TargetReference + " - " + "Agency Id: " + maintainableReference.AgencyId + " - "
+            IMaintainableRefObject maintainableReference = MaintainableReference;
+            return "Target :" + TargetReference + " - " + "Agency Id: " + maintainableReference.AgencyId + " - "
                    + "Maintainable Id: " + maintainableReference.MaintainableId + " - " + "Version: "
                    + maintainableReference.Version + concat;
         }
@@ -985,7 +983,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// <param name="version">The version.</param>
         protected void UpdateVersion(string version)
         {
-            this._version = version;
+            _version = version;
         }
 
         /// <summary>
@@ -1020,7 +1018,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
             SdmxStructureType targetStructureEnum, 
             params string[] identfiableIds)
         {
-            this.SetInformationFromList(agencyId, maintainableId, version, targetStructureEnum, identfiableIds);
+            SetInformationFromList(agencyId, maintainableId, version, targetStructureEnum, identfiableIds);
         }
 
         /// <summary>
@@ -1055,12 +1053,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
             SdmxStructureType targetStructureEnum, 
             IList<string> identfiableIds)
         {
-            this._agencyId = agencyId;
-            this._maintainableId = maintainableId;
+            _agencyId = agencyId;
+            _maintainableId = maintainableId;
 
             if (!string.IsNullOrWhiteSpace(version))
             {
-                this._version = VersionableUtil.FormatWildcardVersion(version);
+                _version = VersionableUtil.FormatWildcardVersion(version);
             }
 
             if (targetStructureEnum == null)
@@ -1076,14 +1074,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
             //        "Can not create reference, target structure is not maintainable, and no identifiable reference parameters present");
             //}
 
-            this._targetStructureType = targetStructureEnum;
+            _targetStructureType = targetStructureEnum;
 
             if (!targetStructureEnum.IsMaintainable && targetStructureEnum.IsIdentifiable)
             {
                 if (identfiableIds != null && identfiableIds.Count > 0)
                 {
                     //// TODO set this._childReference only on ctor to make it read-only for hash method
-                    this._childReference = new IdentifiableRefObjetcImpl(this, identfiableIds, targetStructureEnum);
+                    _childReference = new IdentifiableRefObjetcImpl(this, identfiableIds, targetStructureEnum);
                 }
 
                 while (true)
@@ -1091,37 +1089,37 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
                     targetStructureEnum = targetStructureEnum.ParentStructureType;
                     if (targetStructureEnum.IsMaintainable)
                     {
-                        this._structureEnumType = targetStructureEnum;
+                        _structureEnumType = targetStructureEnum;
                         break;
                     }
                 }
             }
             else
             {
-                this._structureEnumType = targetStructureEnum;
+                _structureEnumType = targetStructureEnum;
             }
 
-            switch(this._structureEnumType.EnumType)
+            switch(_structureEnumType.EnumType)
             {
                 case SdmxStructureEnumType.AgencyScheme:
                 case SdmxStructureEnumType.Agency:
-                    this._maintainableId = AgencyScheme.FixedId;
-                    this._version = AgencyScheme.FixedVersion;
+                    _maintainableId = AgencyScheme.FixedId;
+                    _version = AgencyScheme.FixedVersion;
                     break;
                 case SdmxStructureEnumType.DataProviderScheme:
                 case SdmxStructureEnumType.DataProvider:
-                    this._maintainableId = DataProviderScheme.FixedId;
-                    this._version = DataProviderScheme.FixedVersion;
+                    _maintainableId = DataProviderScheme.FixedId;
+                    _version = DataProviderScheme.FixedVersion;
                     break;
                 case SdmxStructureEnumType.DataConsumerScheme:
                 case SdmxStructureEnumType.DataConsumer:
-                    this._maintainableId = DataConsumerScheme.FixedId;
-                    this._version = DataConsumerScheme.FixedVersion;
+                    _maintainableId = DataConsumerScheme.FixedId;
+                    _version = DataConsumerScheme.FixedVersion;
                     break;
                 case SdmxStructureEnumType.MetadataProviderScheme:
                 case SdmxStructureEnumType.MetadataProvider:
-                    this._maintainableId = MetaDataProviderScheme.FixedId;
-                    this._version = MetaDataProviderScheme.FixedVersion;
+                    _maintainableId = MetaDataProviderScheme.FixedId;
+                    _version = MetaDataProviderScheme.FixedVersion;
                     break;
             }
         }
@@ -1136,7 +1134,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// </param> 
         public static IStructureReference BuildAndVerify(string urn, params SdmxStructureEnumType[] expectedTypes)
         {
-            IStructureReference sRef = new StructureReferenceImpl(urn);
+            var sRef = new StructureReferenceImpl(urn);
             if (expectedTypes != null && expectedTypes.Length > 0)
             {
                 bool isExpectedType = false;

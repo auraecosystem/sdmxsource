@@ -26,7 +26,6 @@ using Io.Fmr.Validation.Service;
 using Io.Fmr.Validation.Util;
 using Io.Sdmx.Api.Sdmx.Model.Objects;
 using NUnit.Framework;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 using Org.Sdmxsource.Sdmx.Api.Model.Refmetadata;
 using Org.Sdmxsource.Sdmx.Api.Util;
 using Org.Sdmxsource.Util.Io;

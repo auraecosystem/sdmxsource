@@ -21,27 +21,27 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using log4net;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Factory;
+using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
+using Org.Sdmxsource.Sdmx.Api.Model;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
+using Org.Sdmxsource.Sdmx.Util.Objects;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+using Org.Sdmxsource.Util.Io;
+using Org.Sdmxsource.Util.Log;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
 {
-    using System;
-    using System.Collections.Generic;
-
-    using log4net;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Factory;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
-    using Org.Sdmxsource.Sdmx.Api.Model;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
-    using Org.Sdmxsource.Sdmx.Util.Objects;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-    using Org.Sdmxsource.Util.Io;
-    using Org.Sdmxsource.Util.Log;
-
     /// <summary>
     ///     The external reference manager implementation.
     /// </summary>
@@ -75,8 +75,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// <param name="structureParsingManager">The structure parsing manager.</param>
         public ExternalReferenceManager(IReadableDataLocationFactory readableDataLocationFactory, IStructureParsingManager structureParsingManager)
         {
-            this._readableDataLocationFactory = readableDataLocationFactory ?? new ReadableDataLocationFactory();
-            this._structureParsingManager = structureParsingManager ?? new StructureParsingManager(this);
+            _readableDataLocationFactory = readableDataLocationFactory ?? new ReadableDataLocationFactory();
+            _structureParsingManager = structureParsingManager ?? new StructureParsingManager(this);
         }
 
         /// <summary>
@@ -104,13 +104,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             bool isLienient)
         {
             _log.DebugFormat("Check for External References, Substititue={0} Lienient={1}", isSubstitute, isLienient);
-            ISdmxObjects returnBeans = new SdmxObjectsImpl();
+            var returnBeans = new SdmxObjectsImpl();
             if (structures == null)
             {
                 return returnBeans;
             }
 
-            this.ResolveBeans(structures.GetAllMaintainables(), returnBeans, isLienient);
+            ResolveBeans(structures.GetAllMaintainables(), returnBeans, isLienient);
             _log.DebugFormat("Number of External References={0}", returnBeans.GetAllMaintainables().Count);
             if (isSubstitute)
             {
@@ -209,8 +209,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
                 }
                 else
                 {
-                    IReadableDataLocation dataLocation = this._readableDataLocationFactory.GetReadableDataLocation(urlLocation);
-                    IStructureWorkspace sw = this._structureParsingManager.ParseStructures(
+                    IReadableDataLocation dataLocation = _readableDataLocationFactory.GetReadableDataLocation(urlLocation);
+                    IStructureWorkspace sw = _structureParsingManager.ParseStructures(
                         dataLocation, 
                         _retriervalSettings, 
                         null);
@@ -266,7 +266,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             {
                 if (currentBean.IsExternalReference.IsTrue)
                 {
-                    ISdmxObjects retrievedStructures = this.Resolve(currentBean, isLenient);
+                    ISdmxObjects retrievedStructures = Resolve(currentBean, isLenient);
 
                     // CHECK THERE WAS SOMETHING RETURNED
                     if (retrievedStructures != null)

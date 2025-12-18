@@ -23,19 +23,18 @@
 // -----------------------------------------------------------------------
 
 using System;
+using System.Collections.Generic;
+using System.Globalization;
+
+using NUnit.Framework;
+
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Util.Objects;
 
 namespace SdmxSourceUtilTests
 {
-    using System.Collections.Generic;
-    using System.Globalization;
-
-    using NUnit.Framework;
-
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Util.Objects;
-
     /// <summary> Test unit class for <see cref="LocaleUtil"/> </summary>
     [TestFixture]
     public class TestLocaleUtil

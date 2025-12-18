@@ -21,11 +21,11 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
 {
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
-
     /// <summary>
     ///     The Mutable <see cref="ICrossSectionalDataStructureMutableObject" /> to <see cref="IDataStructureMutableObject" />
     ///     builder interface.

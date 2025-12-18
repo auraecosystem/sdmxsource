@@ -21,21 +21,21 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+
+using QueryableDataSourceType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry.QueryableDataSourceType;
+using StatusMessageType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry.StatusMessageType;
+using SubmitRegistrationsResponseType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry.SubmitRegistrationsResponseType;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V21
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-
-    using QueryableDataSourceType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry.QueryableDataSourceType;
-    using StatusMessageType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry.StatusMessageType;
-    using SubmitRegistrationsResponseType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry.SubmitRegistrationsResponseType;
-
     /// <summary>
     ///     The submit registration response builder v 21.
     /// </summary>
@@ -83,7 +83,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             V21Helper.SetHeader(regInterface);
             var registrationStatusType = new RegistrationStatusType();
             returnType.RegistrationStatus.Add(registrationStatusType);
-            this.AddStatus(registrationStatusType.StatusMessage = new StatusMessageType(), th);
+            AddStatus(registrationStatusType.StatusMessage = new StatusMessageType(), th);
             return responseType;
         }
 
@@ -112,7 +112,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
 
             foreach (KeyValuePair<IRegistrationObject, Exception> registration in response)
             {
-                this.ProcessResponse(returnType, registration.Key, registration.Value);
+                ProcessResponse(returnType, registration.Key, registration.Value);
             }
 
             return responseType;
@@ -140,7 +140,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             var statusMessageType = new StatusMessageType();
             registrationStatusType.StatusMessage = statusMessageType;
 
-            this.AddStatus(statusMessageType, exception);
+            AddStatus(statusMessageType, exception);
             var registrationType = new RegistrationType();
             registrationStatusType.Registration = registrationType;
             registrationType.id = registrationBean.Id;

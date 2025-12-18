@@ -21,12 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+
 namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
 {
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-
     /// <summary>
     ///     The sdmx objects info impl.
     /// </summary>
@@ -42,7 +42,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </summary>
         public SdmxObjectsInfoImpl()
         {
-            this._agencyMetadata = new List<IAgencyMetadata>();
+            _agencyMetadata = new List<IAgencyMetadata>();
         }
 
         /// <summary>
@@ -52,7 +52,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._agencyMetadata;
+                return _agencyMetadata;
             }
         }
 
@@ -66,7 +66,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 int i = 0;
 
                 /* foreach */
-                foreach (IAgencyMetadata currentAgencyMetadata in this.AgencyMetadata)
+                foreach (IAgencyMetadata currentAgencyMetadata in AgencyMetadata)
                 {
                     i += currentAgencyMetadata.NumberMaintainables;
                 }

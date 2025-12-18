@@ -5,7 +5,6 @@ using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme;
 using SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util;
-using System;
 using System.Collections.Generic;
 
 namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
@@ -57,7 +56,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             return returnList;
         }
 
-        private ICategoryMutableObject ReadCategoryBean(JsonReader jReader)
+        private CategoryMutableCore ReadCategoryBean(JsonReader jReader)
         {
             var aCategory = new CategoryMutableCore();
             while (jReader.MoveNext())

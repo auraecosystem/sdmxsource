@@ -21,17 +21,17 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers;
-
     /// <summary>
     ///     The structure map bean assembler.
     /// </summary>
@@ -59,11 +59,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         public virtual void Assemble(StructureMapType assembleInto, IStructureMapObject assembleFrom)
         {
             // Populate it using this class's specifics
-            this.AssembleNameable(assembleInto, assembleFrom);
+            AssembleNameable(assembleInto, assembleFrom);
             assembleInto.isExtension = assembleFrom.Extension;
 
             // Source
-            this.SetSourceTarget(assembleInto, assembleFrom);
+            SetSourceTarget(assembleInto, assembleFrom);
 
             // Child maps
             foreach (IComponentMapObject eachMapBean in assembleFrom.Components)
@@ -75,10 +75,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 assembleInto.ComponentMapTypes.Add(newMap);
 
                 // Common source and target id allocation
-                this.SetSourceTarget(newMap, eachMapBean);
+                SetSourceTarget(newMap, eachMapBean);
 
                 // Representation mapping
-                this.BuildRepresentationMapping(eachMapBean, newMap);
+                BuildRepresentationMapping(eachMapBean, newMap);
             }
         }
 
@@ -125,12 +125,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 
                 if (repMapRef.ToTextFormat != null)
                 {
-                    this._textFormatAssembler.Assemble(repMap.ToTextFormat = new TextFormatType(), repMapRef.ToTextFormat);
+                    _textFormatAssembler.Assemble(repMap.ToTextFormat = new TextFormatType(), repMapRef.ToTextFormat);
                 }
 
                 if (repMapRef.ToValueType != ToValue.Null)
                 {
-                    repMap.ToValueType = this._toValueTypeTypeBuilder.Build(repMapRef.ToValueType);
+                    repMap.ToValueType = _toValueTypeTypeBuilder.Build(repMapRef.ToValueType);
                 }
 
                 if (repMapRef.ValueMappings.Count > 0)
@@ -167,13 +167,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             var sourceRef = new StructureOrUsageRefType();
             source.SetTypedRef(sourceRef);
             assembleInto.Source = source;
-            this.SetReference(sourceRef, assembleFrom.SourceRef);
+            SetReference(sourceRef, assembleFrom.SourceRef);
 
             var target = new StructureOrUsageReferenceType();
             var targetRef = new StructureOrUsageRefType();
             target.SetTypedRef(targetRef);
             assembleInto.Target = target;
-            this.SetReference(targetRef, assembleFrom.TargetRef);
+            SetReference(targetRef, assembleFrom.TargetRef);
         }
 
         /// <summary>
@@ -192,8 +192,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             sourceComponent.SetTypedRef(sourceComponentRef);
             targetComponent.SetTypedRef(targetComponentRef);
 
-            this.SetComponentReference(sourceComponentRef, eachMapBean.MapConceptRef);
-            this.SetComponentReference(targetComponentRef, eachMapBean.MapTargetConceptRef);
+            SetComponentReference(sourceComponentRef, eachMapBean.MapConceptRef);
+            SetComponentReference(targetComponentRef, eachMapBean.MapTargetConceptRef);
         }
     }
 }

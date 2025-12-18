@@ -8,11 +8,9 @@ using System.Xml.Schema;
 using System.Xml.Linq;
 using System.IO;
 using System.Linq;
-using System.Threading; 
+using System.Threading;
 using System.Diagnostics;
 using System.Reflection;
-using Xml.Schema.Linq.CodeGen;
-using System.Text;
 using System.Xml.Serialization;
 
 namespace Xml.Schema.Linq {
@@ -31,7 +29,7 @@ namespace Xml.Schema.Linq {
         }
 
         public override string ToString() {
-            return this.Untyped.ToString();
+            return Untyped.ToString();
         }
 
         public static explicit operator XElement(XTypedElement xo) {
@@ -72,7 +70,7 @@ namespace Xml.Schema.Linq {
         }
 
         public virtual XTypedElement Clone() {
-            XElement toCloneElement = this.Untyped;
+            XElement toCloneElement = Untyped;
             XTypedElement newObject = new XTypedElement();
             newObject.Untyped = new XElement(toCloneElement);
             return newObject;
@@ -119,11 +117,11 @@ namespace Xml.Schema.Linq {
         void IXmlSerializable.ReadXml(XmlReader reader) {
             XElement deserializedElement = new XElement(((IXMetaData)this).SchemaName);
             ((IXmlSerializable)deserializedElement).ReadXml(reader);
-            this.Untyped = deserializedElement;
+            Untyped = deserializedElement;
         }
 
         void IXmlSerializable.WriteXml(XmlWriter writer) {
-            IXmlSerializable serializable = this.Untyped as IXmlSerializable;
+            IXmlSerializable serializable = Untyped as IXmlSerializable;
             serializable.WriteXml(writer);
         }
 
@@ -132,15 +130,15 @@ namespace Xml.Schema.Linq {
         }
 
         protected XElement Element(XName xname) {
-            return this.GetUntyped().Element(xname);
+            return GetUntyped().Element(xname);
         }
 
         protected XAttribute Attribute(XName name) {
-            return this.GetUntyped().Attribute(name);
+            return GetUntyped().Attribute(name);
         }
 
         protected void SetAttribute(XName name, object value, XmlSchemaDatatype datatype) {
-            XElement element = this.GetUntyped();
+            XElement element = GetUntyped();
             string stringValue = null;
             if (value != null) {
                 stringValue = XTypedServices.GetXmlString(value, datatype, element);
@@ -176,7 +174,7 @@ namespace Xml.Schema.Linq {
         private XElement GetElement(XName requestingName, WildCard requestingWildCard) {
             if (ValidationStates == null) {
                 Debug.Assert(requestingName != null);
-                return this.GetUntyped().Element(requestingName);
+                return GetUntyped().Element(requestingName);
             }
             else {
                 StartFsm();
@@ -187,12 +185,12 @@ namespace Xml.Schema.Linq {
         
         protected void SetValue(object value, XmlSchemaDatatype datatype) {
             Debug.Assert((value as XTypedElement) == null, "Cannot set an XTypedElement value as type of simple typed root element");
-            XElement element = this.GetUntyped();
+            XElement element = GetUntyped();
             element.Value = XTypedServices.GetXmlString(value, datatype, element);
         }
         
         internal void SetElement(XName name, object value, bool addToExisting, XmlSchemaDatatype datatype) {
-            XElement parentElement = this.GetUntyped();
+            XElement parentElement = GetUntyped();
             CheckXsiNil(parentElement);
             if (value == null) { //Delete existing node
                 Debug.Assert(addToExisting == false);
@@ -206,7 +204,7 @@ namespace Xml.Schema.Linq {
             }
         }
 
-        private void CheckXsiNil(XElement parentElement) {
+        private static void CheckXsiNil(XElement parentElement) {
             XAttribute xsiNil = parentElement.Attributes(XName.Get("nil", XmlSchema.InstanceNamespace)).FirstOrDefault();
             if (xsiNil != null && xsiNil.Value == "true") { //Since we are adding content
                 xsiNil.Remove();
@@ -214,7 +212,7 @@ namespace Xml.Schema.Linq {
         }
         
         private void DeleteChild(XName name) {
-            XElement elementToDelete = this.GetElement(name);
+            XElement elementToDelete = GetElement(name);
             if (elementToDelete != null) {
                 elementToDelete.Remove();
             }
@@ -680,9 +678,9 @@ namespace Xml.Schema.Linq {
                 Debug.Assert(qName != null);
                 stringValue = XTypedServices.QNameToString(qName, element);
             }
-            else if (value is DateTime)
+            else if (value is DateTime dateTime)
             {
-                stringValue = XmlConvert.ToString((DateTime)value, XmlDateTimeSerializationMode.RoundtripKind);
+                stringValue = XmlConvert.ToString(dateTime, XmlDateTimeSerializationMode.RoundtripKind);
             }
             else {
 
@@ -751,42 +749,42 @@ namespace Xml.Schema.Linq {
 
         public XListContent(string value, XElement containerElement, XName name, ContainerType type, XmlSchemaDatatype datatype) {
             this.containerElement = containerElement;
-            this.itemXName = name;
+            itemXName = name;
             this.datatype = datatype;
-            this.containerType = type;
+            containerType = type;
             GenerateList(value);
         }
 
         public XListContent(IList value, XElement containerElement, XName name, ContainerType type, XmlSchemaDatatype datatype) {
             this.containerElement = containerElement;
-            this.itemXName = name;
+            itemXName = name;
             this.datatype = datatype;
-            this.containerType = type;
+            containerType = type;
             CopyList(value);
         }
         
         private void CopyList(IList value) {
-            if (this.items == null) {
-                this.items = new List<T>();
+            if (items == null) {
+                items = new List<T>();
             }
             else {
-                this.items.Clear();
+                items.Clear();
             }
             
-            foreach(T t in value) this.items.Add(t);
+            foreach(T t in value) items.Add(t);
         }
         
         internal void GenerateList(string value) {
             string[] strs = value.Split(' ');
 
             if (value == string.Empty || strs.Length == 0) {
-                this.items = new List<T>();
+                items = new List<T>();
             }
             else {
-                this.items = new List<T>(strs.Length);
+                items = new List<T>(strs.Length);
                 foreach (string item in strs)
                 {
-                    this.items.Add(XTypedServices.ParseValue<T>(item, containerElement, datatype));
+                    items.Add(XTypedServices.ParseValue<T>(item, containerElement, datatype));
                 }   
             }
         }
@@ -796,7 +794,7 @@ namespace Xml.Schema.Linq {
             if (value == null) {
                 throw new ArgumentNullException("Argument value should not be null.");
             }
-            return this.items.IndexOf(value);
+            return items.IndexOf(value);
         }
 
         private void SaveValue() {
@@ -804,12 +802,12 @@ namespace Xml.Schema.Linq {
             switch(containerType) {
                 
                 case ContainerType.Element:
-                    containerElement.Value = ListSimpleTypeValidator.ToString(this.items);
+                    containerElement.Value = ListSimpleTypeValidator.ToString(items);
                     return;
                 case ContainerType.Attribute:
                     XAttribute attr = containerElement.Attribute(itemXName);
                     Debug.Assert(attr != null);
-                    attr.Value = ListSimpleTypeValidator.ToString(this.items);
+                    attr.Value = ListSimpleTypeValidator.ToString(items);
                     return;
                 
             }
@@ -821,7 +819,7 @@ namespace Xml.Schema.Linq {
                 throw new ArgumentNullException("Argument value should not be null.");
             }
 
-            this.items.Insert(index, value);
+            items.Insert(index, value);
                         
             //Save the value in the tree
             SaveValue();
@@ -829,7 +827,7 @@ namespace Xml.Schema.Linq {
         }
 
         public void RemoveAt(int index) {
-            this.items.RemoveAt(index);
+            items.RemoveAt(index);
             SaveValue();
         }
 
@@ -837,7 +835,7 @@ namespace Xml.Schema.Linq {
             if (value == null) {
                 throw new ArgumentNullException("Argument value should not be null.");
             }
-            if (this.items.Remove(value)){
+            if (items.Remove(value)){
                 SaveValue();
                 return true;
             }
@@ -848,33 +846,33 @@ namespace Xml.Schema.Linq {
         }
 
         public void Add(T value) {
-            this.items.Add(value);
+            items.Add(value);
             SaveValue();
         }
 
         public void Clear() {
-            this.items.Clear();
+            items.Clear();
             SaveValue();
         }
 
         public T this[int index] { 
             get {
-                return this.items[index];
+                return items[index];
             } 
             set {
-                this.items[index] = value;
+                items[index] = value;
                 SaveValue();
             } 
         }
 
         public void CopyTo(T[] valuesArray, int arrayIndex) {
-            this.items.CopyTo(valuesArray, arrayIndex);
+            items.CopyTo(valuesArray, arrayIndex);
         }
 
             
         public int Count {
             get {
-                return this.items.Count;
+                return items.Count;
             }
         }
 
@@ -885,11 +883,11 @@ namespace Xml.Schema.Linq {
         }
 
         public bool Contains(T value) {
-            return this.items.Contains(value);
+            return items.Contains(value);
         }
 
         public IEnumerator<T> GetEnumerator() {
-            return this.items.GetEnumerator();
+            return items.GetEnumerator();
         }
 
         IEnumerator IEnumerable.GetEnumerator() {
@@ -943,7 +941,7 @@ namespace Xml.Schema.Linq {
                 
         protected XList(XTypedElement container, params XName[] names) {
             this.container = container;
-            this.containerElement = container.Untyped;
+            containerElement = container.Untyped;
             namesInList = names;
             itemXName = names[names.Length - 1]; //Head is the last element name in the list
         }
@@ -987,7 +985,7 @@ namespace Xml.Schema.Linq {
                 throw new ArgumentNullException("Argument value should not be null.");
             }
             XElement element = GetElementForValue(value, false);
-            XElement x = containerElement.Elements(element.Name).Where(e => e == element).FirstOrDefault();
+            XElement x = containerElement.Elements(element.Name).FirstOrDefault(e => e == element);
             if (x != null) { //Found it in the list
                 element.Remove();
                 return true;
@@ -1225,7 +1223,7 @@ namespace Xml.Schema.Linq {
         XmlSchemaDatatype schemaDatatype;
 
         public XSimpleList(XTypedElement container, XmlSchemaDatatype dataType, XName itemXName) : base(container, itemXName) {
-            this.schemaDatatype = dataType;
+            schemaDatatype = dataType;
         }
 
         public override void Add(T value) {
@@ -1325,7 +1323,7 @@ namespace Xml.Schema.Linq {
         
         internal SubstitutionMembersList(XTypedElement container, params XName[] memberNames) {
             this.container = container;
-            this.namesInList = memberNames;
+            namesInList = memberNames;
         }
         
         public IEnumerator<XElement> GetEnumerator() {

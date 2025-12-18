@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Collections.ObjectModel;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
-
     /// <summary>
     ///     The category scheme map mutable core.
     /// </summary>
@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         /// <summary>
         ///     The category maps.
         /// </summary>
-        private readonly IList<ICategoryMapMutableObject> _categoryMaps;
+        private readonly List<ICategoryMapMutableObject> _categoryMaps;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CategorySchemeMapMutableCore" /> class.
@@ -48,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         public CategorySchemeMapMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CategorySchemeMap))
         {
-            this._categoryMaps = new List<ICategoryMapMutableObject>();
+            _categoryMaps = new List<ICategoryMapMutableObject>();
         }
 
         /// <summary>
@@ -60,12 +60,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         public CategorySchemeMapMutableCore(ICategorySchemeMapObject objTarget)
             : base(objTarget)
         {
-            this._categoryMaps = new List<ICategoryMapMutableObject>();
+            _categoryMaps = new List<ICategoryMapMutableObject>();
 
             // change CategoryMap list objectList to mutable CategoryMap objectList
             foreach (ICategoryMap map in objTarget.CategoryMaps)
             {
-                this.AddCategoryMap(new CategoryMapMutableCore(map));
+                AddCategoryMap(new CategoryMapMutableCore(map));
             }
         }
 
@@ -76,7 +76,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return new ReadOnlyCollection<ICategoryMapMutableObject>(this._categoryMaps);
+                return new ReadOnlyCollection<ICategoryMapMutableObject>(_categoryMaps);
             }
         }
 
@@ -88,7 +88,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         /// </param>
         public void AddCategoryMap(ICategoryMapMutableObject categoryMap)
         {
-            this._categoryMaps.Add(categoryMap);
+            _categoryMaps.Add(categoryMap);
         }
     }
 }

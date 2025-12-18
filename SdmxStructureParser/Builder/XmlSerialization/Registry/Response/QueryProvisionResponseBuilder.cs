@@ -21,21 +21,21 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V2;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V21;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+
+using Xml.Schema.Linq;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V2;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V21;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-
-    using Xml.Schema.Linq;
-
     /// <summary>
     ///     Builds error and success responses for querying provisions.
     /// </summary>
@@ -64,9 +64,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// <param name="queryStructureResponseBuilder">The query structure response builder.</param>
         public QueryProvisionResponseBuilder(ErrorResponseBuilder errorResponseBuilder21, QueryProvisionResponseBuilderV2 queryProvisionResponseBuilderV2, IQueryStructureResponseBuilder queryStructureResponseBuilder)
         {
-            this._errorResponseBuilder21 = errorResponseBuilder21;
-            this._queryProvisionResponseBuilderV2 = queryProvisionResponseBuilderV2;
-            this._queryStructureResponseBuilder = queryStructureResponseBuilder;
+            _errorResponseBuilder21 = errorResponseBuilder21;
+            _queryProvisionResponseBuilderV2 = queryProvisionResponseBuilderV2;
+            _queryStructureResponseBuilder = queryStructureResponseBuilder;
         }
 
         /// <summary>
@@ -74,9 +74,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// </summary>
         public QueryProvisionResponseBuilder()
         {
-            this._queryProvisionResponseBuilderV2 = QueryProvisionResponseBuilderV2.Instance;
-            this._errorResponseBuilder21 = new ErrorResponseBuilder();
-            this._queryStructureResponseBuilder = new QueryStructureResponseBuilder();
+            _queryProvisionResponseBuilderV2 = QueryProvisionResponseBuilderV2.Instance;
+            _errorResponseBuilder21 = new ErrorResponseBuilder();
+            _queryStructureResponseBuilder = new QueryStructureResponseBuilder();
         }
 
         /// <summary>
@@ -98,16 +98,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             switch (schemaVersion)
             {
                 case SdmxSchemaEnumType.VersionTwo:
-                    response = this._queryProvisionResponseBuilderV2.BuildErrorResponse(exception);
+                    response = _queryProvisionResponseBuilderV2.BuildErrorResponse(exception);
                     break;
                 case SdmxSchemaEnumType.VersionTwoPointOne:
-                    response = this._errorResponseBuilder21.BuildErrorResponse(exception);
+                    response = _errorResponseBuilder21.BuildErrorResponse(exception);
                     break;
                 default:
                     throw new SdmxNotImplementedException(ExceptionCode.Unsupported, schemaVersion);
             }
 
-            this.WriteSchemaLocation(response, schemaVersion);
+            WriteSchemaLocation(response, schemaVersion);
             return response;
         }
 
@@ -133,18 +133,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             switch (schemaVersion)
             {
                 case SdmxSchemaEnumType.VersionTwo:
-                    response = this._queryProvisionResponseBuilderV2.BuildSuccessResponse(provisions);
+                    response = _queryProvisionResponseBuilderV2.BuildSuccessResponse(provisions);
                     break;
                 case SdmxSchemaEnumType.VersionTwoPointOne:
-                    ISdmxObjects beans = new SdmxObjectsImpl();
+                    var beans = new SdmxObjectsImpl();
                     beans.AddIdentifiables(provisions);
-                    response = this._queryStructureResponseBuilder.BuildSuccessResponse(beans, schemaVersion, false);
+                    response = _queryStructureResponseBuilder.BuildSuccessResponse(beans, schemaVersion, false);
                     break;
                 default:
                     throw new SdmxNotImplementedException(ExceptionCode.Unsupported, schemaVersion);
             }
 
-            this.WriteSchemaLocation(response, schemaVersion);
+            WriteSchemaLocation(response, schemaVersion);
             return response;
         }
     }

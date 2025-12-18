@@ -22,18 +22,18 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Xml;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
 {
-    using System.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
     public abstract class IdentifiableWriter : AnnotableWriter
     {
         private readonly WriterConfig _config;
 
         protected IdentifiableWriter(WriterConfig config)
         {
-            this._config = config;
+            _config = config;
         }
 
         public void Write(IIdentifiableObject identifiableObject, XmlWriter writer)

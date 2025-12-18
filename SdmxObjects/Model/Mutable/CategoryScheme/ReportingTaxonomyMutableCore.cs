@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme;
-
     /// <summary>
     ///     The reporting taxonomy mutable core.
     /// </summary>
@@ -61,7 +61,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
             {
                 foreach (IReportingCategoryObject categoryObject in reportingTaxonomy.Items)
                 {
-                    this.AddReportingCategory(new ReportingCategoryMutableCore(categoryObject));
+                    AddReportingCategory(new ReportingCategoryMutableCore(categoryObject));
                 }
             }
         }
@@ -85,7 +85,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
         /// </param>
         public void AddReportingCategory(IReportingCategoryMutableObject category)
         {
-            this.AddItem(category);
+            AddItem(category);
         }
 
         /// <summary>
@@ -98,10 +98,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
         /// </returns>
         public override IReportingCategoryMutableObject CreateItem(string id, string name)
         {
-            IReportingCategoryMutableObject mutableObject = new ReportingCategoryMutableCore();
+            var mutableObject = new ReportingCategoryMutableCore();
             mutableObject.Id = id;
             mutableObject.AddName("en", name);
-            this.AddItem(mutableObject);
+            AddItem(mutableObject);
             return mutableObject;
         }
     }

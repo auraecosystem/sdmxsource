@@ -21,18 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+using System.Collections.Immutable;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Diff;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.Sdmxobjects.Model.Objects.Base
 {
-    using System.Collections.Generic;
-    using System.Collections.Immutable;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
-    using Org.Sdmxsource.Util;
-
     public class TextTypeCore : SdmxObjectCore, ITextTypeObject
     {
 
@@ -63,7 +63,7 @@ namespace Org.Sdmxsource.Sdmx.Sdmxobjects.Model.Objects.Base
                     }
                 }
             }
-            this._textTypes = new List<ITextTypeWrapper>(_textTypes).AsReadOnly();
+            _textTypes = new List<ITextTypeWrapper>(_textTypes).AsReadOnly();
             Validate();
         }
 
@@ -82,11 +82,11 @@ namespace Org.Sdmxsource.Sdmx.Sdmxobjects.Model.Objects.Base
             {
                 return false;
             }
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 ITextTypeObject that = (ITextTypeObject)sdmxObject;
                 bool returnVal = true;
-                if (!base.Equivalent(this._textTypes, that.Text, includeFinalProperties, property, diffReport))
+                if (!base.Equivalent(_textTypes, that.Text, includeFinalProperties, property, diffReport))
                 {
                     returnVal = false;
                 }

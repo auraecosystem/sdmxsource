@@ -21,31 +21,30 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using log4net;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Diff;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util.Extensions;
+
+using MetadataStructureRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.MetadataStructureRefType;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Collections.ObjectModel;
-    using System.Linq;
-    using log4net;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util.Extensions;
-
-    using MetadataStructureRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.MetadataStructureRefType;
-
     /// <summary>
     ///     The metadataflow object core.
     /// </summary>
@@ -77,25 +76,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             Log.Debug("Building IMetadataFlow from Mutable Object");
             if (itemMutableObject.MetadataStructureRef != null)
             {
-                this._metadataStructureRef = new CrossReferenceImpl(this, itemMutableObject.MetadataStructureRef);
+                _metadataStructureRef = new CrossReferenceImpl(this, itemMutableObject.MetadataStructureRef);
             }
 
             if(itemMutableObject.Targets != null)
             {
                 foreach (IStructureReference target in itemMutableObject.Targets) 
                 { 
-                    this._targets.Add(target);
+                    _targets.Add(target);
                 }
 
                 if (_targets.Any())
                 {
-                    _targets = new ReadOnlyCollection<IStructureReference>(this._targets);
+                    _targets = new ReadOnlyCollection<IStructureReference>(_targets);
                 }
             }
 
             if (Log.IsDebugEnabled)
             {
-                Log.DebugFormat("IMetadataFlow Built {0}", this.Urn);
+                Log.DebugFormat("IMetadataFlow Built {0}", Urn);
             }
         
         }
@@ -119,13 +118,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             {
                 if (dataStructureReferenceType != null)
                 {
-                    this._metadataStructureRef = RefUtil.CreateReference(this, dataStructureReferenceType);
+                    _metadataStructureRef = RefUtil.CreateReference(this, dataStructureReferenceType);
                 }
             }
 
             if (Log.IsDebugEnabled)
             {
-                Log.DebugFormat("IMetadataFlow Built {0}", this.Urn);
+                Log.DebugFormat("IMetadataFlow Built {0}", Urn);
             }
         }
 
@@ -167,11 +166,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                 MetadataStructureRefType xref = metadataflow.MetadataStructureRef;
                 if (xref.URN != null)
                 {
-                    this._metadataStructureRef = new CrossReferenceImpl(this, xref.URN);
+                    _metadataStructureRef = new CrossReferenceImpl(this, xref.URN);
                 }
                 else
                 {
-                    this._metadataStructureRef = new CrossReferenceImpl(
+                    _metadataStructureRef = new CrossReferenceImpl(
                         this, 
                         xref.MetadataStructureAgencyID, 
                         xref.MetadataStructureID, 
@@ -182,7 +181,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
 
             if (Log.IsDebugEnabled)
             {
-                Log.DebugFormat("IMetadataFlow Built {0}", this.Urn);
+                Log.DebugFormat("IMetadataFlow Built {0}", Urn);
             }
         }
 
@@ -219,7 +218,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             get
             {
-                return this._metadataStructureRef;
+                return _metadataStructureRef;
             }
         }
 
@@ -260,21 +259,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties, IDiffReport diffReport)
         {
-            if (sdmxObject != null && sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject != null && sdmxObject.StructureType == StructureType)
             {
                 var that = (IMetadataFlow)sdmxObject;
                 var retValue = true;
-                if (!this.Equivalent(this._metadataStructureRef, that.MetadataStructureRef, diffReport))
+                if (!Equivalent(_metadataStructureRef, that.MetadataStructureRef, diffReport))
                 {
                     retValue = false;
                 }            
 
-                if(!EquivalentCollection(this, this.Targets, that.Targets, "Target", diffReport))
+                if(!EquivalentCollection(this, Targets, that.Targets, "Target", diffReport))
                 {
                     retValue = false;
                 }
 
-                return this.DeepEqualsMaintainable(that, includeFinalProperties, diffReport) && retValue;
+                return DeepEqualsMaintainable(that, includeFinalProperties, diffReport) && retValue;
             }
 
             return false;

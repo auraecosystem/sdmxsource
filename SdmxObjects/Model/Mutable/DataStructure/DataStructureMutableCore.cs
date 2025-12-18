@@ -21,19 +21,19 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure;
-
     /// <summary>
     ///     The data structure mutable core.
     /// </summary>
@@ -43,7 +43,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// <summary>
         ///     The _groups.
         /// </summary>
-        private readonly IList<IGroupMutableObject> _groups;
+        private readonly List<IGroupMutableObject> _groups;
 
         /// <summary>
         ///     The _attribtue list.
@@ -71,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         public DataStructureMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd))
         {
-            this._groups = new List<IGroupMutableObject>();
+            _groups = new List<IGroupMutableObject>();
         }
 
         /// <summary>
@@ -89,33 +89,33 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
                 throw new ArgumentNullException("objTarget");
             }
 
-            this._groups = new List<IGroupMutableObject>();
+            _groups = new List<IGroupMutableObject>();
             if (objTarget.Groups != null)
             {
                 foreach (IGroup group in objTarget.Groups)
                 {
-                    this._groups.Add(new GroupMutableCore(group));
+                    _groups.Add(new GroupMutableCore(group));
                 }
             }
 
             if (objTarget.DimensionList != null)
             {
-                this._dimensionList = new DimensionListMutableCore(objTarget.DimensionList);
+                _dimensionList = new DimensionListMutableCore(objTarget.DimensionList);
             }
 
             if (objTarget.AttributeList != null)
             {
-                this._attributeList = new AttributeListMutableCore(objTarget.AttributeList);
+                _attributeList = new AttributeListMutableCore(objTarget.AttributeList);
             }
 
             if (objTarget.MeasureList != null)
             {
-                this._measureList = new MeasureListMutableCore(objTarget.MeasureList);
+                _measureList = new MeasureListMutableCore(objTarget.MeasureList);
             }
 
             if (objTarget.MetadataStructure != null)
             {
-                this._metadataStructure = objTarget.MetadataStructure.CreateMutableInstance();
+                _metadataStructure = objTarget.MetadataStructure.CreateMutableInstance();
             }
         }
 
@@ -126,12 +126,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                return this._attributeList;
+                return _attributeList;
             }
 
             set
             {
-                this._attributeList = value;
+                _attributeList = value;
             }
         }
 
@@ -145,9 +145,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                if (this._attributeList != null)
+                if (_attributeList != null)
                 {
-                    return this._attributeList.Attributes;
+                    return _attributeList.Attributes;
                 }
 
                 return null;
@@ -161,12 +161,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                return this._dimensionList;
+                return _dimensionList;
             }
 
             set
             {
-                this._dimensionList = value;
+                _dimensionList = value;
             }
         }
 
@@ -177,9 +177,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                if (this._dimensionList != null)
+                if (_dimensionList != null)
                 {
-                    return this._dimensionList.Dimensions;
+                    return _dimensionList.Dimensions;
                 }
 
                 return null;
@@ -193,7 +193,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                return this._groups;
+                return _groups;
             }
         }
 
@@ -215,12 +215,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                return this._measureList;
+                return _measureList;
             }
 
             set
             {
-                this._measureList = value;
+                _measureList = value;
             }
         }
 
@@ -232,7 +232,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                var measureListMutableObject = this._measureList;
+                var measureListMutableObject = _measureList;
                 if (measureListMutableObject != null)
                 {
                     return measureListMutableObject.PrimaryMeasure;
@@ -243,12 +243,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
 
             set
             {
-                if (this._measureList == null)
+                if (_measureList == null)
                 {
-                    this._measureList = new MeasureListMutableCore();
+                    _measureList = new MeasureListMutableCore();
                 }
 
-                this._measureList.PrimaryMeasure = value;
+                _measureList.PrimaryMeasure = value;
             }
         }
 
@@ -260,11 +260,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                if (this._measureList == null)
+                if (_measureList == null)
                 {
                     return null;
                 }
-                return this._measureList.Measures;
+                return _measureList.Measures;
             }
             set
             {
@@ -275,8 +275,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// <inheritdoc/>
         public IStructureReference MetadataStructure
         {
-            get => this._metadataStructure;
-            set => this._metadataStructure = value;
+            get => _metadataStructure;
+            set => _metadataStructure = value;
         }
 
         /// <summary>
@@ -287,12 +287,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// </param>
         public virtual void AddAttribute(IAttributeMutableObject attribute)
         {
-            if (this._attributeList == null)
+            if (_attributeList == null)
             {
-                this._attributeList = new AttributeListMutableCore();
+                _attributeList = new AttributeListMutableCore();
             }
 
-            this._attributeList.AddAttribute(attribute);
+            _attributeList.AddAttribute(attribute);
         }
 
         /// <summary>
@@ -305,16 +305,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// </returns>
         public IAttributeMutableObject AddAttribute(IStructureReference conceptRef, IStructureReference codelistRef)
         {
-            IAttributeMutableObject newAttribute = new AttributeMutableCore();
+            var newAttribute = new AttributeMutableCore();
             newAttribute.ConceptRef = conceptRef;
             if (codelistRef != null)
             {
-                IRepresentationMutableObject representation = new RepresentationMutableCore();
+                var representation = new RepresentationMutableCore();
                 representation.Representation = codelistRef;
                 newAttribute.Representation = representation;
             }
 
-            this.AddAttribute(newAttribute);
+            AddAttribute(newAttribute);
             return newAttribute;
         }
 
@@ -326,12 +326,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// </param>
         public virtual void AddDimension(IDimensionMutableObject dimension)
         {
-            if (this._dimensionList == null)
+            if (_dimensionList == null)
             {
-                this._dimensionList = new DimensionListMutableCore();
+                _dimensionList = new DimensionListMutableCore();
             }
 
-            this._dimensionList.AddDimension(dimension);
+            _dimensionList.AddDimension(dimension);
         }
 
         /// <summary>
@@ -344,16 +344,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// </returns>
         public IDimensionMutableObject AddDimension(IStructureReference conceptRef, IStructureReference codelistRef)
         {
-            IDimensionMutableObject newDimension = new DimensionMutableCore();
+            var newDimension = new DimensionMutableCore();
             newDimension.ConceptRef = conceptRef;
             if (codelistRef != null)
             {
-                IRepresentationMutableObject representation = new RepresentationMutableCore();
+                var representation = new RepresentationMutableCore();
                 representation.Representation = codelistRef;
                 newDimension.Representation = representation;
             }
 
-            this.AddDimension(newDimension);
+            AddDimension(newDimension);
             return newDimension;
         }
 
@@ -365,17 +365,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// </param>
         public virtual void AddGroup(IGroupMutableObject group)
         {
-            this._groups.Add(group);
+            _groups.Add(group);
         }
 
         /// <inheritdoc/>
         public void AddMeasure(IMeasureMutableObject measure)
         {
-            if (this._measureList == null)
+            if (_measureList == null)
             {
-                this._measureList = new MeasureListMutableCore();
+                _measureList = new MeasureListMutableCore();
             }
-            this._measureList.AddMeasure(measure);
+            _measureList.AddMeasure(measure);
         }
 
         /// <summary>
@@ -387,9 +387,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// </returns>
         public IPrimaryMeasureMutableObject AddPrimaryMeasure(IStructureReference conceptRef)
         {
-            IPrimaryMeasureMutableObject primaryMeasure = new PrimaryMeasureMutableCore();
+            var primaryMeasure = new PrimaryMeasureMutableCore();
             primaryMeasure.ConceptRef = conceptRef;
-            this.PrimaryMeasure = primaryMeasure;
+            PrimaryMeasure = primaryMeasure;
             return primaryMeasure;
         }
 
@@ -402,7 +402,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// </returns>
         public virtual IAttributeMutableObject GetAttribute(string id)
         {
-            return this.GetComponentById(this.Attributes, id);
+            return GetComponentById(Attributes, id);
         }
 
         /// <summary>
@@ -414,7 +414,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// </returns>
         public virtual IDimensionMutableObject GetDimension(string id)
         {
-            return this.GetComponentById(this.Dimensions, id);
+            return GetComponentById(Dimensions, id);
         }
 
         /// <summary>
@@ -426,8 +426,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// </returns>
         public virtual IDataStructureMutableObject RemoveComponent(string id)
         {
-            this.RemoveComponent(this.Dimensions, id);
-            this.RemoveComponent(this.Attributes, id);
+            RemoveComponent(Dimensions, id);
+            RemoveComponent(Attributes, id);
             return this;
         }
 
@@ -438,7 +438,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// <param name="comps">The comps.</param>
         /// <param name="removeId">The remove identifier.</param>
         /// <returns>The component</returns>
-        private T GetComponentById<T>(IList<T> comps, string removeId) where T : IComponentMutableObject
+        private static T GetComponentById<T>(IList<T> comps, string removeId) where T : IComponentMutableObject
         {
             if (comps == null)
             {
@@ -462,14 +462,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// <typeparam name="T">The generic type</typeparam>
         /// <param name="comps">The comps.</param>
         /// <param name="removeId">The remove identifier.</param>
-        private void RemoveComponent<T>(IList<T> comps, string removeId) where T : IComponentMutableObject
+        private static void RemoveComponent<T>(IList<T> comps, string removeId) where T : IComponentMutableObject
         {
             if (comps == null)
             {
                 return;
             }
 
-            T toRemove = this.GetComponentById(comps, removeId);
+            T toRemove = GetComponentById(comps, removeId);
             if (!EqualityComparer<T>.Default.Equals(toRemove, default(T)))
             {
                 comps.Remove(toRemove);

@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ComplexDataQuerySelectionGroupImpl.cs" company="EUROSTAT">
 //   Date Created : 2013-06-04
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,17 +21,17 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex;
-    using Org.Sdmxsource.Util.Extensions;
-
     /// <summary>
     ///     The complex data query selection group class
     /// </summary>
@@ -41,7 +41,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         /// <summary>
         ///     The _complex selection for concept
         /// </summary>
-        private readonly IDictionary<string, IComplexDataQuerySelection> _complexSelectionForConcept =
+        private readonly Dictionary<string, IComplexDataQuerySelection> _complexSelectionForConcept =
             new Dictionary<string, IComplexDataQuerySelection>();
 
         /// <summary>
@@ -115,23 +115,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
                 return;
             }
 
-            this._dateFrom = dateFrom;
-            this._dateFromOperator = dateFromOperator;
-            this._dateTo = dateTo;
-            this._dateToOperator = dateToOperator;
-            this._complexSelections = complexSelections;
-            this._primaryMeasureValues = primaryMeasureValues;
+            _dateFrom = dateFrom;
+            _dateFromOperator = dateFromOperator;
+            _dateTo = dateTo;
+            _dateToOperator = dateToOperator;
+            _complexSelections = complexSelections;
+            _primaryMeasureValues = primaryMeasureValues;
 
             // Add each of the Component Selections to the selection concept map. 
-            foreach (IComplexDataQuerySelection compSel in this._complexSelections)
+            foreach (IComplexDataQuerySelection compSel in _complexSelections)
             {
-                if (this._complexSelectionForConcept.ContainsKey(compSel.ComponentId))
+                if (_complexSelectionForConcept.ContainsKey(compSel.ComponentId))
                 {
                     // TODO Does this require a exception, or can the code selections be merged?
                     throw new ArgumentException("Duplicate concept");
                 }
 
-                this._complexSelectionForConcept.Add(compSel.ComponentId, compSel);
+                _complexSelectionForConcept.Add(compSel.ComponentId, compSel);
             }
         }
 
@@ -142,7 +142,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         {
             get
             {
-                return this._dateFrom;
+                return _dateFrom;
             }
         }
 
@@ -154,7 +154,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         {
             get
             {
-                return this._dateFromOperator;
+                return _dateFromOperator;
             }
         }
 
@@ -165,7 +165,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         {
             get
             {
-                return this._dateTo;
+                return _dateTo;
             }
         }
 
@@ -177,7 +177,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         {
             get
             {
-                return this._dateToOperator;
+                return _dateToOperator;
             }
         }
 
@@ -188,7 +188,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         {
             get
             {
-                return this._primaryMeasureValues;
+                return _primaryMeasureValues;
             }
         }
 
@@ -199,7 +199,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         {
             get
             {
-                return this._complexSelections;
+                return _complexSelections;
             }
         }
 
@@ -220,7 +220,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         /// </returns>
         public IComplexDataQuerySelection GetSelectionsForConcept(string componentId)
         {
-            return this._complexSelectionForConcept.GetOrDefault(componentId);
+            return _complexSelectionForConcept.GetOrDefault(componentId);
         }
 
         /// <summary>
@@ -232,7 +232,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         /// </returns>
         public bool HasSelectionForConcept(string componentId)
         {
-            return this._complexSelectionForConcept.ContainsKey(componentId);
+            return _complexSelectionForConcept.ContainsKey(componentId);
         }
     }
 }

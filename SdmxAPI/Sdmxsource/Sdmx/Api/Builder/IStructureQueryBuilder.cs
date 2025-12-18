@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.Api.Model.Query;
+
 namespace Org.Sdmxsource.Sdmx.Api.Builder
 {
-    #region Using directives
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
-
-    #endregion
-
     /// <summary>
     ///     Responsible for building a Structure Query that can be used to query services external to the
     ///     SdmxSource framework

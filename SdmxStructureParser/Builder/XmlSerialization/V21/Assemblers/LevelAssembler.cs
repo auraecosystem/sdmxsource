@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers
 {
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-
     /// <summary>
     ///     The level assembler.
     /// </summary>
@@ -58,12 +58,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                 assembleInto = pair.Key;
                 assembleFrom = pair.Value;
 
-                this.AssembleNameable(assembleInto, assembleFrom);
+                AssembleNameable(assembleInto, assembleFrom);
                 if (assembleFrom.CodingFormat != null)
                 {
                     var codingTextFormatType = new CodingTextFormatType();
                     assembleInto.CodingFormat = codingTextFormatType;
-                    this._textFormatAssembler.Assemble(codingTextFormatType, assembleFrom.CodingFormat);
+                    _textFormatAssembler.Assemble(codingTextFormatType, assembleFrom.CodingFormat);
                 }
 
                 if (assembleFrom.ChildLevel != null)

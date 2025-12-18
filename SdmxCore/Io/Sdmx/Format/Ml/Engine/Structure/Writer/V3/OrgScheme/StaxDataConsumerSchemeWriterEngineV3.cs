@@ -21,12 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Io.Sdmx.Api.Singleton;
+using Io.Sdmx.Utils.Core.Application;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.OrgScheme
 {
-    using Io.Sdmx.Api.Singleton;
-    using Io.Sdmx.Utils.Core.Application;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
     public class StaxDataConsumerSchemeWriterEngineV3 : StaxAbstractOrganisationSchemeWriterEngine<IDataConsumerScheme, IDataConsumer>, IFusionSingleton
     {
         private static StaxDataConsumerSchemeWriterEngineV3 _instance;

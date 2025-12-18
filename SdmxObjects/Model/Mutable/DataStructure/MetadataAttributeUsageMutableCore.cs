@@ -22,15 +22,15 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
 {
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-
     /// <summary>
     /// The base implementation of the <see cref="IMetadataAttributeUsageMutableObject"/> interface.
     /// </summary>
@@ -58,31 +58,31 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         public MetadataAttributeUsageMutableCore(IMetadataAttributeUsage immutableObject)
             : base(immutableObject)
         {
-            this._attachmentLevel = immutableObject.AttachmentLevel;
-            this._attachmentGroup = immutableObject.AttachmentGroup;
-            this._dimensionReference = immutableObject.DimensionReferences;
-            this._metadataAttributeId = immutableObject.MetadataAttributeReference;
+            _attachmentLevel = immutableObject.AttachmentLevel;
+            _attachmentGroup = immutableObject.AttachmentGroup;
+            _dimensionReference = immutableObject.DimensionReferences;
+            _metadataAttributeId = immutableObject.MetadataAttributeReference;
         }
 
         /// <inheritdoc/>
         public string MetadataAttributeReference
         {
-            get => this._metadataAttributeId;
-            set => this._metadataAttributeId = value;
+            get => _metadataAttributeId;
+            set => _metadataAttributeId = value;
         }
 
         /// <inheritdoc/>
         public IList<string> DimensionReferences
         {
-            get => this._dimensionReference;
-            set => this._dimensionReference = value;
+            get => _dimensionReference;
+            set => _dimensionReference = value;
         }
 
         /// <inheritdoc/>
         public string AttachmentGroup
         {
-            get => this._attachmentGroup;
-            set => this._attachmentGroup = value;
+            get => _attachmentGroup;
+            set => _attachmentGroup = value;
         }
 
         /// <inheritdoc/>
@@ -95,8 +95,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// <inheritdoc/>
         public AttributeAttachmentLevel AttachmentLevel
         {
-            get => this._attachmentLevel;
-            set => this._attachmentLevel = value;
+            get => _attachmentLevel;
+            set => _attachmentLevel = value;
         }
     }
 }

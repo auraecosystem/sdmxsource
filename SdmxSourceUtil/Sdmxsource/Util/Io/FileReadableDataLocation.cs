@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="FileReadableDataLocation.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,11 +21,11 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.IO;
+
 namespace Org.Sdmxsource.Util.Io
 {
-    using System;
-    using System.IO;
-
     /// <summary>
     ///     The readable data location stream.
     /// </summary>
@@ -53,7 +53,7 @@ namespace Org.Sdmxsource.Util.Io
                 throw new ArgumentNullException("fileName");
             }
 
-            this._file = new FileInfo(fileName);
+            _file = new FileInfo(fileName);
         }
 
         /// <summary>
@@ -73,7 +73,7 @@ namespace Org.Sdmxsource.Util.Io
                 throw new ArgumentNullException("file");
             }
 
-            this._file = file;
+            _file = file;
         }
 
         /// <summary>
@@ -84,8 +84,8 @@ namespace Org.Sdmxsource.Util.Io
         {
             get
             {
-                FileStream fileStream = this._file.OpenRead();
-                this.AddDisposable(fileStream);
+                FileStream fileStream = _file.OpenRead();
+                AddDisposable(fileStream);
                 return fileStream;
             }
         }

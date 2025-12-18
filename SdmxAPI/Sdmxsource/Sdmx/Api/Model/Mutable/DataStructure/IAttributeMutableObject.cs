@@ -21,21 +21,19 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure
 {
-    #region Using directives
-
-    using System;
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-
-    #endregion
-
     /// <summary>
     ///     The AttributeMutableObject interface.
     /// </summary>
-    public interface IAttributeMutableObject : IComponentMutableObject, IAttributeRelationshipMutableObject, IUsageMutableObject
+    public interface IAttributeMutableObject : IComponentMutableObject, IAttributeRelationshipMutableObject
     {
         /// <summary>
         ///     Gets or sets the assignment status.

@@ -21,27 +21,27 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util;
-
     /// <summary>
     ///     The constraint attachment core.
     /// </summary>
@@ -51,7 +51,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     The cross reference.
         /// </summary>
-        private readonly ISet<ICrossReference> _crossReference;
+        private readonly HashSet<ICrossReference> _crossReference;
 
         /// <summary>
         ///     The data or metadata set reference.
@@ -61,7 +61,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     The data sources.
         /// </summary>
-        private readonly IList<IDataSource> _dataSources;
+        private readonly List<IDataSource> _dataSources;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ConstraintAttachmentCore" /> class.
@@ -80,12 +80,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 throw new ArgumentNullException("mutable");
             }
 
-            this._crossReference = new HashSet<ICrossReference>();
-            this._dataSources = new List<IDataSource>();
+            _crossReference = new HashSet<ICrossReference>();
+            _dataSources = new List<IDataSource>();
             if (mutable.DataOrMetadataSetReference != null)
             {
                 var crossReferenceImpl = new CrossReferenceImpl(this, mutable.DataOrMetadataSetReference.DataSetReference);
-                this._dataOrMetadataSetReference = new DataAndMetadataSetReferenceCore(crossReferenceImpl,
+                _dataOrMetadataSetReference = new DataAndMetadataSetReferenceCore(crossReferenceImpl,
                     mutable.DataOrMetadataSetReference.SetId,
                     mutable.DataOrMetadataSetReference.IsDataSetReference);
             }
@@ -94,7 +94,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 foreach (IStructureReference structureReference in mutable.StructureReference)
                 {
-                    this._crossReference.Add(new CrossReferenceImpl(this, structureReference));
+                    _crossReference.Add(new CrossReferenceImpl(this, structureReference));
                 }
             }
 
@@ -102,11 +102,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 foreach (IDataSourceMutableObject each in mutable.DataSources)
                 {
-                    this._dataSources.Add(new DataSourceCore(each, this));
+                    _dataSources.Add(new DataSourceCore(each, this));
                 }
             }
 
-            this.Validate();
+            Validate();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -131,19 +131,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 throw new ArgumentNullException("type");
             }
 
-            this._crossReference = new HashSet<ICrossReference>();
-            this._dataSources = new List<IDataSource>();
+            _crossReference = new HashSet<ICrossReference>();
+            _dataSources = new List<IDataSource>();
             if (type.SimpleDataSource != null)
             {
                 foreach (Uri dataSource in type.SimpleDataSource)
                 {
-                    this._dataSources.Add(new DataSourceCore(dataSource.ToString(), this));
+                    _dataSources.Add(new DataSourceCore(dataSource.ToString(), this));
                 }
             }
 
             if (type.DataProvider != null)
             {
-                this._crossReference.Add(RefUtil.CreateReference(this, type.DataProvider));
+                _crossReference.Add(RefUtil.CreateReference(this, type.DataProvider));
             }
 
             if (ObjectUtil.ValidCollection(type.DataSet))
@@ -151,7 +151,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 // THERE IS ONLY ONE DATA SET
                 SetReferenceType setRef = type.DataSet[0];
                 ICrossReference xref = RefUtil.CreateReference(this, setRef.DataProvider);
-                this._dataOrMetadataSetReference = new DataAndMetadataSetReferenceCore(xref, setRef.ID, true);
+                _dataOrMetadataSetReference = new DataAndMetadataSetReferenceCore(xref, setRef.ID, true);
             }
 
             if (ObjectUtil.ValidCollection(type.MetadataSet))
@@ -159,21 +159,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 // THERE IS ONLY ONE METADATA SET
                 SetReferenceType setRef0 = type.MetadataSet[0];
                 ICrossReference ref1 = RefUtil.CreateReference(this, setRef0.DataProvider);
-                this._dataOrMetadataSetReference = new DataAndMetadataSetReferenceCore(ref1, setRef0.ID, false);
+                _dataOrMetadataSetReference = new DataAndMetadataSetReferenceCore(ref1, setRef0.ID, false);
             }
 
-            this.AddRef(type.DataStructure);
-            this.AddRef(type.MetadataStructure);
-            this.AddRef(type.Dataflow);
-            this.AddRef(type.Metadataflow);
-            this.AddRef(type.ProvisionAgreement);
+            AddRef(type.DataStructure);
+            AddRef(type.MetadataStructure);
+            AddRef(type.Dataflow);
+            AddRef(type.Metadataflow);
+            AddRef(type.ProvisionAgreement);
 
             foreach (QueryableDataSourceType queryableDataSource in type.QueryableDataSource)
             {
-                this._dataSources.Add(new DataSourceCore(queryableDataSource, this));
+                _dataSources.Add(new DataSourceCore(queryableDataSource, this));
             }
 
-            this.Validate();
+            Validate();
         }
 
         /// <summary>
@@ -183,7 +183,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this._dataOrMetadataSetReference;
+                return _dataOrMetadataSetReference;
             }
         }
 
@@ -194,7 +194,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return new List<IDataSource>(this._dataSources);
+                return new List<IDataSource>(_dataSources);
             }
         }
 
@@ -205,7 +205,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this._crossReference;
+                return _crossReference;
             }
         }
 
@@ -235,20 +235,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var that = (IConstraintAttachment)sdmxObject;
-                if (!ObjectUtil.Equivalent(this._dataOrMetadataSetReference, that.DataOrMetadataSetReference))
+                if (!ObjectUtil.Equivalent(_dataOrMetadataSetReference, that.DataOrMetadataSetReference))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.EquivalentCollection(this._crossReference, that.StructureReference))
+                if (!ObjectUtil.EquivalentCollection(_crossReference, that.StructureReference))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this._dataSources, that.DataSources, includeFinalProperties))
+                if (!Equivalent(_dataSources, that.DataSources, includeFinalProperties))
                 {
                     return false;
                 }
@@ -268,7 +268,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this._dataSources, composites);
+            AddToCompositeSet(_dataSources, composites);
             return composites;
         }
 
@@ -288,7 +288,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 foreach (T xref in refListType)
                 {
                     ICrossReference crossRef = RefUtil.CreateReference(this, xref);
-                    this._crossReference.Add(crossRef);
+                    _crossReference.Add(crossRef);
                 }
             }
         }
@@ -302,13 +302,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             SdmxStructureType constrainingType = default(SdmxStructureType) /* was: null */;
 
             // Checking that there is at least something in this Attachment
-            if (this._dataOrMetadataSetReference == null && !ObjectUtil.ValidCollection(this._crossReference)
-                && !ObjectUtil.ValidCollection(this._dataSources))
+            if (_dataOrMetadataSetReference == null && !ObjectUtil.ValidCollection(_crossReference)
+                && !ObjectUtil.ValidCollection<IDataSource>(_dataSources))
             {
                 throw new SdmxSemmanticException("The ContentConstraint doesn't have a Constraint Attachment defined");
             }
 
-            foreach (ICrossReference xsRef in this._crossReference)
+            foreach (ICrossReference xsRef in _crossReference)
             {
                 if (constrainingType == null)
                 {

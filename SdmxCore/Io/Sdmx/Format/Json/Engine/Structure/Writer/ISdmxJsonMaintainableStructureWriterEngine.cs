@@ -22,10 +22,10 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
 namespace Io.Sdmx.Format.Json.Engine.Structure.Writer
 {
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
     public interface ISdmxJsonMaintainableStructureWriterEngine<T> : IJsonMaintainableStructureWriterEngine<T>
         where T : IMaintainableObject
     {

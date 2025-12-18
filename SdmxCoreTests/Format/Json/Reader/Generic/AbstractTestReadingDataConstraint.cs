@@ -21,14 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using NUnit.Framework;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using SdmxCore.Io.Sdmx.Parsers;
+using SdmxCoreTests.TestInstances;
+
 namespace SdmxCoreTests.Format.Json.Reader.Generic
 {
-
-    using NUnit.Framework;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using SdmxCore.Io.Sdmx.Parsers;
-    using SdmxCoreTests.TestInstances;
-
     public abstract class AbstractTestReadingDataConstraint : AbstractReaderTests
     {
 

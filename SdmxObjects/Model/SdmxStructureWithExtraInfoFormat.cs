@@ -22,11 +22,11 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Format;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
 {
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Format;
-
     public class SdmxStructureWithExtraInfoFormat : SdmxStructureFormat, IWithUrnFormat, IWithAppVersionFormat
     {
         private readonly bool _writeUrn;
@@ -36,9 +36,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         public SdmxStructureWithExtraInfoFormat(StructureOutputFormat structureFormat, bool writeUrn, string app, string appVersion)
             : base(structureFormat)
         {
-            this._writeUrn = writeUrn;
-            this._app = app;
-            this._appVersion = appVersion;
+            _writeUrn = writeUrn;
+            _app = app;
+            _appVersion = appVersion;
         }
 
         public string GetApp()

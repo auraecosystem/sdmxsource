@@ -27,13 +27,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+
 namespace Org.Sdmxsource.Sdmx.Util.Date
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-
     /// <summary>
     /// An object representing a Gregorian Period. This is an internal object. It shouldn't be used outside SdmxSourceUtil
     /// For SdmxSource Time period representation please use <see cref="ISdmxDate"/>
@@ -61,8 +61,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// </param>
         public SDMXGregorianPeriod(DateTimeOffset periodStart, TimeFormat frequency)
         {
-            this._periodStart = periodStart;
-            this._frequency = frequency;
+            _periodStart = periodStart;
+            _frequency = frequency;
         }
 
         /// <summary>
@@ -75,7 +75,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             get
             {
-                return this._frequency;
+                return _frequency;
             }
         }
 
@@ -89,7 +89,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             get
             {
-                return this._periodStart;
+                return _periodStart;
             }
         }
     }

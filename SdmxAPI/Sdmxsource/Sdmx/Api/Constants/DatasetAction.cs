@@ -21,16 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Collections.Generic;
+using System.Text;
+
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    #region Using directives
-
-    using System;
-    using System.Collections.Generic;
-    using System.Text;
-
-    #endregion
-
     /// <summary>
     ///     Defines all the actions that are available in the header of a SDMX message
     /// </summary>
@@ -119,8 +117,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private DatasetAction(DatasetActionEnumType enumType, string action, string shortFormat)
             : base(enumType)
         {
-            this._action = action;
-            this._shortFormat = shortFormat;
+            _action = action;
+            _shortFormat = shortFormat;
         }
 
         /// <summary>
@@ -141,7 +139,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._action;
+                return _action;
             }
         }
 
@@ -152,7 +150,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._shortFormat;
+                return _shortFormat;
             }
         }
 
@@ -251,7 +249,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <returns>The <see cref="DatasetActionEnumType"/>.</returns>
         public DatasetActionEnumType ToDatasetActionEnumType()
         {
-            return this.EnumType;
+            return EnumType;
         }
     }
 }

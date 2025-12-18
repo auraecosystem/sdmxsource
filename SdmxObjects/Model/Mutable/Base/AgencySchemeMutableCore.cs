@@ -21,15 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-
     /// <summary>
     ///     The agency scheme mutable core.
     /// </summary>
@@ -48,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             foreach (IAgency acy in agencyScheme.Items)
             {
-                this.AddItem(new AgencyMutableCore(acy));
+                AddItem(new AgencyMutableCore(acy));
             }
         }
 
@@ -79,10 +79,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <returns>The agency mutable object</returns>
         public override IAgencyMutableObject CreateItem(string id, string name)
         {
-            IAgencyMutableObject acy = new AgencyMutableCore();
+            var acy = new AgencyMutableCore();
             acy.Id = id;
             acy.AddName("en", name);
-            this.AddItem(acy);
+            AddItem(acy);
             return acy;
         }
     }

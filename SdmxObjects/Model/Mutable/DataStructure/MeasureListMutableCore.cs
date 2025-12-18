@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-
     /// <summary>
     ///     The measure list mutable core.
     /// </summary>
@@ -63,12 +63,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             if (objTarget.PrimaryMeasure != null)
             {
-                this._primaryMeasureMutableObject = new PrimaryMeasureMutableCore(objTarget.PrimaryMeasure);
+                _primaryMeasureMutableObject = new PrimaryMeasureMutableCore(objTarget.PrimaryMeasure);
             }
             if (objTarget.Measures != null)
             {
                 List<MeasureMutableCore> mutableMeasures = objTarget.Measures.Select(m => new MeasureMutableCore(m)).ToList();
-                this._measureMutables.AddRange(mutableMeasures);
+                _measureMutables.AddRange(mutableMeasures);
             }
         }
 
@@ -80,12 +80,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                return this._primaryMeasureMutableObject;
+                return _primaryMeasureMutableObject;
             }
 
             set
             {
-                this._primaryMeasureMutableObject = value;
+                _primaryMeasureMutableObject = value;
             }
         }
 
@@ -95,17 +95,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// </summary>
         public virtual IList<IMeasureMutableObject> Measures
         {
-            get { return this._measureMutables; }
+            get { return _measureMutables; }
             set
             {
-                this._measureMutables.AddRange(value);
+                _measureMutables.AddRange(value);
             }
         }
 
         /// <inheritdoc/>
         public void AddMeasure(IMeasureMutableObject measure)
         {
-            this._measureMutables.Add(measure);
+            _measureMutables.Add(measure);
         }
     }
 }

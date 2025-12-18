@@ -21,21 +21,21 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Util;
+
+using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.TextType;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Globalization;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Util;
-
-    using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.TextType;
-
     /// <summary>
     ///     The text type wrapper impl.
     /// </summary>
@@ -75,9 +75,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         public TextTypeWrapperImpl(string locale0, string valueren, ISdmxObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TextType), parent)
         {
-            this.Locale = locale0;
-            this.Value = valueren;
-            this.Validate();
+            Locale = locale0;
+            Value = valueren;
+            Validate();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -96,9 +96,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         public TextTypeWrapperImpl(ITextTypeWrapperMutableObject textType, ISdmxObject parent)
             : base(textType, parent)
         {
-            this.Locale = textType.Locale;
-            this.Value = textType.Value;
-            this.Validate();
+            Locale = textType.Locale;
+            Value = textType.Value;
+            Validate();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -123,9 +123,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ArgumentNullException("textType");
             }
 
-            this.Locale = textType.lang;
-            this.Value = textType.TypedValue;
-            this.Validate();
+            Locale = textType.lang;
+            Value = textType.TypedValue;
+            Validate();
         }
 
         /// <summary>
@@ -146,9 +146,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ArgumentNullException("textType");
             }
 
-            this.Locale = textType.lang;
-            this.Value = textType.TypedValue;
-            this.Validate();
+            Locale = textType.lang;
+            Value = textType.TypedValue;
+            Validate();
         }
 
         /// <summary>
@@ -169,9 +169,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ArgumentNullException("textType");
             }
 
-            this.Locale = textType.lang;
-            this.Value = textType.TypedValue;
-            this.Validate();
+            Locale = textType.lang;
+            Value = textType.TypedValue;
+            Validate();
         }
 
         /// <summary>
@@ -193,10 +193,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
 
             // XPathNavigator cursor = textType.;
-            this.Locale = textType.lang;
-            this.Value = textType.Untyped.Value; // ??? cursor?
-            this._isHtmlText = true;
-            this.Validate();
+            Locale = textType.lang;
+            Value = textType.Untyped.Value; // ??? cursor?
+            _isHtmlText = true;
+            Validate();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -221,9 +221,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ArgumentNullException("textType");
             }
 
-            this.Locale = textType.lang;
-            this.Value = textType.TypedValue;
-            this.Validate();
+            Locale = textType.lang;
+            Value = textType.TypedValue;
+            Validate();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -248,9 +248,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ArgumentNullException("textType");
             }
 
-            this.Locale = textType.lang;
-            this.Value = textType.TypedValue;
-            this.Validate();
+            Locale = textType.lang;
+            Value = textType.TypedValue;
+            Validate();
         }
 
         /// <summary>
@@ -260,7 +260,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._isHtmlText;
+                return _isHtmlText;
             }
         }
 
@@ -275,19 +275,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._locale;
+                return _locale;
             }
 
             set
             {
-                if (!ObjectUtil.ValidString(this._locale))
+                if (!ObjectUtil.ValidString(_locale))
                 {
-                    this._locale = "en";
+                    _locale = "en";
                 }
 
                 // Bug fix, in XML Locale contains a '-' to be valid, in Java '_' is used
-                this._locale = this._locale.Replace("_", "-");
-                this._locale = value;
+                _locale = _locale.Replace("_", "-");
+                _locale = value;
             }
         }
 
@@ -298,14 +298,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._valueren;
+                return _valueren;
             }
 
             set
             {
                 if (value != null)
                 {
-                    this._valueren = value.Trim();
+                    _valueren = value.Trim();
                 }
             }
         }
@@ -332,20 +332,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var that = (ITextTypeWrapper)sdmxObject;
-                if (!ObjectUtil.Equivalent(this._locale, that.Locale))
+                if (!ObjectUtil.Equivalent(_locale, that.Locale))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._valueren, that.Value))
+                if (!ObjectUtil.Equivalent(_valueren, that.Value))
                 {
                     return false;
                 }
 
-                if (this._isHtmlText != that.Html)
+                if (_isHtmlText != that.Html)
                 {
                     return false;
                 }
@@ -372,7 +372,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </summary>
         /// <param name="locale">The locale.</param>
         /// <returns>True if parse</returns>
-        private bool ParseLocale(string locale)
+        private static bool ParseLocale(string locale)
         {
             return LocaleConstants.ValidLocaleSet.Contains(locale);
         }
@@ -383,18 +383,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (string.IsNullOrWhiteSpace(this._locale))
+            if (string.IsNullOrWhiteSpace(_locale))
             {
                 // Default to english
-                this._locale = CultureInfo.CreateSpecificCulture("en").TwoLetterISOLanguageName;
+                _locale = CultureInfo.CreateSpecificCulture("en").TwoLetterISOLanguageName;
             }
 
-            if (!this.ParseLocale(this._locale))
+            if (!ParseLocale(_locale))
             {
-                throw new SdmxSemmanticException("Illegal Locale: " + this._locale);
+                throw new SdmxSemmanticException("Illegal Locale: " + _locale);
             }
 
-            if (string.IsNullOrWhiteSpace(this._valueren))
+            if (string.IsNullOrWhiteSpace(_valueren))
             {
                 throw new SdmxSemmanticException("Text Type can not have an empty string value");
             }

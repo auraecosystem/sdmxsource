@@ -21,12 +21,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-using System;
 using System.Collections.Generic;
-using System.Text;
 using Io.Sdmx.Api.Singleton;
 using Io.Sdmx.Api.Xml;
-using Io.Sdmx.Format.Ml.Api.Engine;
 using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
 using Io.Sdmx.Format.Ml.Util;
 using Io.Sdmx.Utils.Core.Application;
@@ -102,7 +99,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Hcl
          * @param reader
          * @return
          */
-        private IHierarchyAssociation ProcessHierarchyAssociation(IStaxReader reader)
+        private static IHierarchyAssociation ProcessHierarchyAssociation(IStaxReader reader)
         {
             var returnBean = new HierarchyAssociationMutableCore();
             StaxMaintainableUtilV3.ProcessObject(returnBean, reader);

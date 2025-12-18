@@ -28,11 +28,11 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Model.Query;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
 {
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
-    
     /// <summary>
     /// This interface extends the <see cref="IDataQuery"/> for the SDMX REST 2.0 data query.
     /// </summary>

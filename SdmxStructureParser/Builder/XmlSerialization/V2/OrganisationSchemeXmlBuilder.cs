@@ -21,19 +21,19 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Structureparser.Factory;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Structureparser.Factory;
-    using Org.Sdmxsource.Util;
-
     /// <summary>
     ///     The organisation scheme xml bean builder.
     /// </summary>
@@ -57,7 +57,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 throw new ArgumentNullException("builderFactory");
             }
 
-            this._organisationRoleXmlBuilder = builderFactory.GetBuilder<OrganisationType, IOrganisation>();
+            _organisationRoleXmlBuilder = builderFactory.GetBuilder<OrganisationType, IOrganisation>();
         }
 
         /// <summary>
@@ -72,7 +72,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 throw new ArgumentNullException("organisationRoleXmlBuilder");
             }
 
-            this._organisationRoleXmlBuilder = organisationRoleXmlBuilder;
+            _organisationRoleXmlBuilder = organisationRoleXmlBuilder;
         }
 
         /// <summary>
@@ -92,7 +92,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 throw new ArgumentNullException("dataProviderSchemeBean");
             }
 
-            OrganisationSchemeType builtObj = this.GetOrganisationSchemeType(dataProviderSchemeBean);
+            OrganisationSchemeType builtObj = GetOrganisationSchemeType(dataProviderSchemeBean);
             if (dataProviderSchemeBean.Items.Count > 0)
             {
                 var type = new DataProvidersType();
@@ -101,7 +101,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 /* foreach */
                 foreach (IDataProvider currentDc in dataProviderSchemeBean.Items)
                 {
-                    type.DataProvider.Add(this._organisationRoleXmlBuilder.Build(currentDc));
+                    type.DataProvider.Add(_organisationRoleXmlBuilder.Build(currentDc));
                 }
             }
 
@@ -119,7 +119,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// </returns>
         public OrganisationSchemeType Build(IDataConsumerScheme dataConsumerScheme)
         {
-            OrganisationSchemeType builtObj = this.GetOrganisationSchemeType(dataConsumerScheme);
+            OrganisationSchemeType builtObj = GetOrganisationSchemeType(dataConsumerScheme);
             if (dataConsumerScheme.Items.Count > 0)
             {
                 var dataConsumersType = new DataConsumersType();
@@ -128,7 +128,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 /* foreach */
                 foreach (IDataConsumer currentDc in dataConsumerScheme.Items)
                 {
-                    dataConsumersType.DataConsumer.Add(this._organisationRoleXmlBuilder.Build(currentDc));
+                    dataConsumersType.DataConsumer.Add(_organisationRoleXmlBuilder.Build(currentDc));
                 }
             }
 
@@ -146,7 +146,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// </returns>
         public OrganisationSchemeType Build(IAgencyScheme agencySchemeBean)
         {
-            OrganisationSchemeType builtObj = this.GetOrganisationSchemeType(agencySchemeBean);
+            OrganisationSchemeType builtObj = GetOrganisationSchemeType(agencySchemeBean);
             if (agencySchemeBean.Items.Count > 0)
             {
                 var type = new AgenciesType();
@@ -155,7 +155,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 /* foreach */
                 foreach (IAgency currentBean in agencySchemeBean.Items)
                 {
-                    type.Agency.Add(this._organisationRoleXmlBuilder.Build(currentBean));
+                    type.Agency.Add(_organisationRoleXmlBuilder.Build(currentBean));
                 }
             }
 
@@ -246,18 +246,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             IList<ITextTypeWrapper> names = buildFrom.Names;
             if (ObjectUtil.ValidCollection(names))
             {
-                builtObj.Name = this.GetTextType(names);
+                builtObj.Name = GetTextType(names);
             }
 
             IList<ITextTypeWrapper> descriptions = buildFrom.Descriptions;
             if (ObjectUtil.ValidCollection(descriptions))
             {
-                builtObj.Description = this.GetTextType(descriptions);
+                builtObj.Description = GetTextType(descriptions);
             }
 
-            if (this.HasAnnotations(buildFrom))
+            if (HasAnnotations(buildFrom))
             {
-                builtObj.Annotations = this.GetAnnotationsType(buildFrom);
+                builtObj.Annotations = GetAnnotationsType(buildFrom);
             }
 
             if (buildFrom.IsExternalReference.IsSet())

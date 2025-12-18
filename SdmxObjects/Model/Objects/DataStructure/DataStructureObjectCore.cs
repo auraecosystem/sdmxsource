@@ -21,33 +21,33 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+using log4net;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Diff;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util.Extensions;
+
+using GroupType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.GroupType;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-
-    using log4net;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Extensions;
-
-    using GroupType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.GroupType;
-
     // using System.ComponentModel;
 
     /// <summary>
@@ -132,7 +132,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         public DataStructureObjectCore(IDataStructureMutableObject itemMutableObject)
             : base(itemMutableObject)
         {
-            this._groups = new List<IGroup>();
+            _groups = new List<IGroup>();
             _log.Debug("Building DataStructureObject from Mutable Object");
             try
             {
@@ -140,57 +140,57 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 {
                     foreach (IGroupMutableObject mutable in itemMutableObject.Groups)
                     {
-                        this._groups.Add(new GroupCore(mutable, this));
+                        _groups.Add(new GroupCore(mutable, this));
                     }
                 }
 
                 if (itemMutableObject.MeasureList != null)
                 {
-                    this._measureList = new MeasureListCore(itemMutableObject.MeasureList, this);
+                    _measureList = new MeasureListCore(itemMutableObject.MeasureList, this);
                 }
 
                 if (itemMutableObject.DimensionList != null)
                 {
-                    this._dimensionList = new DimensionListCore(itemMutableObject.DimensionList, this);
+                    _dimensionList = new DimensionListCore(itemMutableObject.DimensionList, this);
                 }
 
                 if (itemMutableObject.AttributeList != null)
                 {
-                    this._attributeList = new AttributeListCore(itemMutableObject.AttributeList, this);
+                    _attributeList = new AttributeListCore(itemMutableObject.AttributeList, this);
                 }
 
                 if (itemMutableObject.MetadataStructure != null)
                 {
-                    this._metadataStructure = new CrossReferenceImpl(this, itemMutableObject.MetadataStructure);
+                    _metadataStructure = new CrossReferenceImpl(this, itemMutableObject.MetadataStructure);
                 }
 
-                this.PopulateComponentDic();
+                PopulateComponentDic();
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
 
             if (_log.IsDebugEnabled)
             {
-                _log.DebugFormat("DataStructureObject Built {0}", this.Urn);
+                _log.DebugFormat("DataStructureObject Built {0}", Urn);
             }
         }
 
@@ -214,7 +214,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         public DataStructureObjectCore(DataStructureType dataStructure)
             : base(dataStructure, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd))
         {
-            this._groups = new List<IGroup>();
+            _groups = new List<IGroup>();
             _log.Debug("Building DataStructureObject from 2.1 SDMX");
             DataStructureComponentsType components = null;
 
@@ -229,25 +229,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 {
                     foreach (Group currentGroup in components.Group)
                     {
-                        this._groups.Add(new GroupCore(currentGroup.Content, this));
+                        _groups.Add(new GroupCore(currentGroup.Content, this));
                     }
 
                     if (components.DimensionList != null)
                     {
-                        this._dimensionList = new DimensionListCore(components.DimensionList.Content, this);
+                        _dimensionList = new DimensionListCore(components.DimensionList.Content, this);
                     }
 
                     if (components.AttributeList != null)
                     {
-                        this._attributeList = new AttributeListCore(components.AttributeList.Content, this);
+                        _attributeList = new AttributeListCore(components.AttributeList.Content, this);
                     }
 
                     if (components.MeasureList != null)
                     {
-                        this._measureList = new MeasureListCore(components.MeasureList.Content, this);
+                        _measureList = new MeasureListCore(components.MeasureList.Content, this);
                     }
 
-                    this.PopulateComponentDic();
+                    PopulateComponentDic();
                 }
             }
             catch (SdmxException)
@@ -261,7 +261,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -270,7 +270,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
             if (_log.IsDebugEnabled)
             {
-                _log.DebugFormat("DataStructureObject Built {0}", this.Urn);
+                _log.DebugFormat("DataStructureObject Built {0}", Urn);
             }
         }
 
@@ -336,7 +336,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 throw new ArgumentNullException("keyFamilyType");
             }
 
-            this._groups = new List<IGroup>();
+            _groups = new List<IGroup>();
             _log.Debug("Building DataStructureObject from 2.0 SDMX");
             ComponentsType components = keyFamilyType.Components;
             try
@@ -345,39 +345,39 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 {
                     foreach (GroupType currentGroup in components.Group)
                     {
-                        this._groups.Add(new GroupCore(currentGroup, this));
+                        _groups.Add(new GroupCore(currentGroup, this));
                     }
 
                     if (components.Dimension != null)
                     {
-                        this._dimensionList = new DimensionListCore(keyFamilyType, this, conceptRoleBuilder);
+                        _dimensionList = new DimensionListCore(keyFamilyType, this, conceptRoleBuilder);
                     }
 
                     if (components.PrimaryMeasure != null)
                     {
-                        this._measureList = new MeasureListCore(components.PrimaryMeasure, this);
+                        _measureList = new MeasureListCore(components.PrimaryMeasure, this);
                     }
 
                     if (ObjectUtil.ValidCollection(components.Attribute))
                     {
-                        this._attributeList = new AttributeListCore(keyFamilyType, this, conceptRoleBuilder);
+                        _attributeList = new AttributeListCore(keyFamilyType, this, conceptRoleBuilder);
                     }
 
-                    this.PopulateComponentDic();
+                    PopulateComponentDic();
                 }
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -386,7 +386,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
             if (_log.IsDebugEnabled)
             {
-                _log.DebugFormat("DataStructureObject Built {0}", this.Urn);
+                _log.DebugFormat("DataStructureObject Built {0}", Urn);
             }
         }
 
@@ -420,37 +420,37 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 throw new ArgumentNullException("keyFamilyType");
             }
 
-            this._groups = new List<IGroup>();
+            _groups = new List<IGroup>();
             _log.Debug("Building DataStructureObject from 1.0 SDMX");
             Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.ComponentsType components = keyFamilyType.Components;
             if (components != null)
             {
                 foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.GroupType currentGroup in components.Group)
                 {
-                    this._groups.Add(new GroupCore(currentGroup, this));
+                    _groups.Add(new GroupCore(currentGroup, this));
                 }
 
                 if (components.Dimension != null)
                 {
-                    this._dimensionList = new DimensionListCore(keyFamilyType, this);
+                    _dimensionList = new DimensionListCore(keyFamilyType, this);
                 }
 
                 if (components.PrimaryMeasure != null)
                 {
-                    this._measureList = new MeasureListCore(components.PrimaryMeasure, this);
+                    _measureList = new MeasureListCore(components.PrimaryMeasure, this);
                 }
 
                 if (components.Attribute != null)
                 {
-                    this._attributeList = new AttributeListCore(keyFamilyType, this);
+                    _attributeList = new AttributeListCore(keyFamilyType, this);
                 }
 
-                this.PopulateComponentDic();
+                PopulateComponentDic();
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -478,7 +478,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         private DataStructureObjectCore(IDataStructureObject agencyScheme, Uri actualLocation, bool isServiceUrl)
             : base(agencyScheme, actualLocation, isServiceUrl)
         {
-            this._groups = new List<IGroup>();
+            _groups = new List<IGroup>();
             _log.Debug("Stub DataStructureObject Built");
         }
 
@@ -489,7 +489,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                return this._attributeList;
+                return _attributeList;
             }
         }
 
@@ -500,9 +500,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                if (this._attributeList != null)
+                if (_attributeList != null)
                 {
-                    return this._attributeList.Attributes;
+                    return _attributeList.Attributes;
                 }
 
                 return new List<IAttributeObject>();
@@ -517,9 +517,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             get
             {
                 IList<IComponent> returnList = new List<IComponent>();
-                returnList.AddAll(this._dimensionList.Dimensions);
-                returnList.AddAll(this.Attributes);
-                returnList.AddAll(this.Measures); 
+                returnList.AddAll(_dimensionList.Dimensions);
+                returnList.AddAll(Attributes);
+                returnList.AddAll(Measures); 
                 return returnList;
             }
         }
@@ -546,7 +546,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                return this.GetAttribute(AttributeAttachmentLevel.DataSet);
+                return GetAttribute(AttributeAttachmentLevel.DataSet);
             }
         }
 
@@ -557,7 +557,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                return this.GetAttribute(AttributeAttachmentLevel.DimensionGroup);
+                return GetAttribute(AttributeAttachmentLevel.DimensionGroup);
             }
         }
 
@@ -568,7 +568,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                return this._dimensionList;
+                return _dimensionList;
             }
         }
 
@@ -581,7 +581,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 if (_frequencyDimension == null && !_frequencyDimensionChecked)
                 {
-                    foreach (IDimension currentDimension in this.GetDimensions())
+                    foreach (IDimension currentDimension in GetDimensions())
                     {
                         if (currentDimension.FrequencyDimension)
                         {
@@ -602,7 +602,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                return this.GetAttribute(AttributeAttachmentLevel.Group);
+                return GetAttribute(AttributeAttachmentLevel.Group);
             }
         }
 
@@ -613,7 +613,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                return new List<IGroup>(this._groups);
+                return new List<IGroup>(_groups);
             }
         }
 
@@ -624,7 +624,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                return this._measureList;
+                return _measureList;
             }
         }
 
@@ -646,7 +646,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                return this.GetAttribute(AttributeAttachmentLevel.Observation);
+                return GetAttribute(AttributeAttachmentLevel.Observation);
             }
         }
 
@@ -658,9 +658,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                if (this._measureList != null)
+                if (_measureList != null)
                 {
-                    return this._measureList.PrimaryMeasure;
+                    return _measureList.PrimaryMeasure;
                 }
 
                 return null;
@@ -675,12 +675,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                if (this._measureList == null)
+                if (_measureList == null)
                 {
                     return new List<IMeasure>();
                 }
 
-                return this._measureList.Measures;
+                return _measureList.Measures;
             }
         }
 
@@ -693,7 +693,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 if (_timeDimension == null && !_timeDimensionChecked)
                 {
-                    foreach (IDimension currentDimension in this.GetDimensions())
+                    foreach (IDimension currentDimension in GetDimensions())
                     {
                         if (currentDimension.TimeDimension)
                         {
@@ -725,12 +725,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                return this.MutableInstance;
+                return MutableInstance;
             }
         }
 
         /// <inheritdoc/>
-        public ICrossReference MetadataStructure => this._metadataStructure;
+        public ICrossReference MetadataStructure => _metadataStructure;
 
         /// <summary>
         ///     The deep equals.
@@ -750,36 +750,36 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 bool returnVal = true;
                 var that = (IDataStructureObject)sdmxObject;
-                if (!this.Equivalent(this._groups, that.Groups, includeFinalProperties,"Group",diffReport))
+                if (!Equivalent(_groups, that.Groups, includeFinalProperties,"Group",diffReport))
                 {
                     returnVal = false;
                 }
 
-                if (!this.Equivalent(this._dimensionList, that.DimensionList, includeFinalProperties, diffReport))
+                if (!Equivalent(_dimensionList, that.DimensionList, includeFinalProperties, diffReport))
                 {
                     returnVal = false;
                 }
 
-                if (!this.Equivalent(this._attributeList, that.AttributeList, includeFinalProperties, diffReport))
+                if (!Equivalent(_attributeList, that.AttributeList, includeFinalProperties, diffReport))
                 {
                     returnVal = false;
                 }
 
-                if (!this.Equivalent(this._measureList, that.MeasureList, includeFinalProperties, diffReport))
+                if (!Equivalent(_measureList, that.MeasureList, includeFinalProperties, diffReport))
                 {
                     returnVal = false;
                 }
 
-                if (!this.Equivalent(this._metadataStructure, that.MetadataStructure, diffReport))
+                if (!Equivalent(_metadataStructure, that.MetadataStructure, diffReport))
                 {
                     returnVal = false;
                 }
 
-                return this.DeepEqualsMaintainable(that, includeFinalProperties, diffReport) && returnVal;
+                return DeepEqualsMaintainable(that, includeFinalProperties, diffReport) && returnVal;
             }
 
             return false;
@@ -798,7 +798,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             if (!string.IsNullOrWhiteSpace(id))
             {
-                foreach (IAttributeObject currentAttribtue in this.Attributes)
+                foreach (IAttributeObject currentAttribtue in Attributes)
                 {
                     if (currentAttribtue.Id.Equals(id))
                     {
@@ -822,7 +822,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         public IComponent GetComponent(string id)
         {
             IComponent component = null;
-            if (this._componentIdToComponent.TryGetValue(id, out component))
+            if (_componentIdToComponent.TryGetValue(id, out component))
             {
                 return component;
             }
@@ -842,7 +842,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         public IDimension GetDimension(string id)
         {
             IComponent component;
-            if (this._componentIdToComponent.TryGetValue(id, out component))
+            if (_componentIdToComponent.TryGetValue(id, out component))
             {
                 var dimension = component as IDimension;
                 return dimension;
@@ -862,7 +862,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </returns>
         public IAttributeObject GetDimensionGroupAttribute(string id)
         {
-            return this.GetAttribute(AttributeAttachmentLevel.DimensionGroup, id);
+            return GetAttribute(AttributeAttachmentLevel.DimensionGroup, id);
         }
 
         /// <summary>
@@ -875,14 +875,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         public IList<IDimension> GetDimensions(params SdmxStructureEnumType[] include)
         {
             var returnList = new List<IDimension>();
-            if (this._dimensionList != null)
+            if (_dimensionList != null)
             {
                 if (include == null || include.Length == 0)
                 {
-                    return this._dimensionList.Dimensions;
+                    return _dimensionList.Dimensions;
                 }
 
-                foreach (IDimension dimensionCore in this._dimensionList.Dimensions)
+                foreach (IDimension dimensionCore in _dimensionList.Dimensions)
                 {
                     foreach (SdmxStructureEnumType currentType in include)
                     {
@@ -908,7 +908,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </returns>
         public IGroup GetGroup(string groupId)
         {
-            foreach (IGroup currentGroup in this._groups)
+            foreach (IGroup currentGroup in _groups)
             {
                 if (currentGroup.Id.Equals(groupId))
                 {
@@ -930,7 +930,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </returns>
         public IAttributeObject GetGroupAttribute(string id)
         {
-            return this.GetAttribute(AttributeAttachmentLevel.Group, id);
+            return GetAttribute(AttributeAttachmentLevel.Group, id);
         }
 
         /// <summary>
@@ -947,14 +947,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </returns>
         public IList<IAttributeObject> GetGroupAttributes(string groupId, bool includeDimensionGroups)
         {
-            IGroup group = this.GetGroup(groupId);
+            IGroup group = GetGroup(groupId);
             if (group == null)
             {
                 throw new ArgumentNullException(
-                    "Group not found on Data Structure '" + this.Urn + "' with id: " + groupId);
+                    "Group not found on Data Structure '" + Urn + "' with id: " + groupId);
             }
 
-            IList<IAttributeObject> allGroupAttributes = this.GroupAttributes;
+            IList<IAttributeObject> allGroupAttributes = GroupAttributes;
             IList<IAttributeObject> returnList = new List<IAttributeObject>();
 
             foreach (IAttributeObject currentAttribtue in allGroupAttributes)
@@ -968,7 +968,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 }
             }
 
-            foreach (IAttributeObject attributeBean in this.DimensionGroupAttributes)
+            foreach (IAttributeObject attributeBean in DimensionGroupAttributes)
             {
                 IList<string> attrDimRefs = attributeBean.DimensionReferences;
                 IList<string> grpDimRefs = group.DimensionRefs;
@@ -993,7 +993,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </returns>
         public IAttributeObject GetObservationAttribute(string id)
         {
-            return this.GetAttribute(AttributeAttachmentLevel.Observation, id);
+            return GetAttribute(AttributeAttachmentLevel.Observation, id);
         }
 
         /// <summary>
@@ -1009,12 +1009,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             if (crossSectionalConcept == null)
             {
-                return this.ObservationAttributes;
+                return ObservationAttributes;
             }
 
             IList<IAttributeObject> returnList = new List<IAttributeObject>();
 
-            foreach (IAttributeObject att in this.DimensionGroupAttributes)
+            foreach (IAttributeObject att in DimensionGroupAttributes)
             {
                 if (att.DimensionReferences.Contains(crossSectionalConcept))
                 {
@@ -1022,9 +1022,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 }
             }
 
-            foreach (IAttributeObject att in this.GetAttribute(AttributeAttachmentLevel.Group))
+            foreach (IAttributeObject att in GetAttribute(AttributeAttachmentLevel.Group))
             {
-                var group = this.Groups.First(x => x.Id.Equals(att.AttachmentGroup));
+                var group = Groups.First(x => x.Id.Equals(att.AttachmentGroup));
 
                 if (group.DimensionRefs.Contains(crossSectionalConcept))
                 {
@@ -1032,7 +1032,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 }
             }
 
-            returnList.AddAll(this.ObservationAttributes);
+            returnList.AddAll(ObservationAttributes);
 
             return returnList;
         }
@@ -1050,12 +1050,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             if (crossSectionalConcept == null)
             {
-                return this.DimensionGroupAttributes;
+                return DimensionGroupAttributes;
             }
 
             IList<IAttributeObject> returnList = new List<IAttributeObject>();
 
-            foreach (IAttributeObject att in this.DimensionGroupAttributes)
+            foreach (IAttributeObject att in DimensionGroupAttributes)
             {
                 if (!att.DimensionReferences.Contains(crossSectionalConcept))
                 {
@@ -1118,24 +1118,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 case SdmxSchemaEnumType.Csv:
                     // NOTE there could be workarounds/conventions for all the following
                     // multiple measures
-                    if (this.Measures.Count > 1)
+                    if (Measures.Count > 1)
                     {
                         return false;
                     }
                     // no measures or the one measure does not have the fixed id OBS_VALUE
-                    if ((!this.Measures.Any() || this.Measures.Count == 1) && this.PrimaryMeasure == null)
+                    if ((!Measures.Any() || Measures.Count == 1) && PrimaryMeasure == null)
                     {
                         return false;
                     }
-                    if (this.Attributes != null)
+                    if (Attributes != null)
                     {
                         // array values
-                        if (this.Attributes.Any(a => !a.RepresentationMaxOccurs.Equals(FiniteOccurenceObjectCore.DefaultValue)))
+                        if (Attributes.Any(a => !a.RepresentationMaxOccurs.Equals(FiniteOccurenceObjectCore.DefaultValue)))
                         {
                             return false;
                         }
                         // multi lingual
-                        if (this.Attributes
+                        if (Attributes
                                 .Where(a => a.Representation != null && a.Representation.TextFormat != null)
                                 .Any(a =>a.Representation.TextFormat.Multilingual.IsTrue))
                         {
@@ -1157,7 +1157,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     if (schemaVersion.EnumType == SdmxSchemaEnumType.VersionOne)
                     {
                         foreach (IComponent currentComponent in
-                            this.GetDimensions(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dimension).EnumType))
+                            GetDimensions(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dimension).EnumType))
                         {
                             if (currentComponent.Representation == null
                                 || currentComponent.Representation.Representation == null)
@@ -1169,7 +1169,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
                     // Intensionally no break, as version 2.0 compatability checks also apply to version 1.0
                     ISet<string> componentIds = new HashSet<string>();
-                    foreach (IComponent currentComponent in this.Components)
+                    foreach (IComponent currentComponent in Components)
                     {
                         if (currentComponent.ConceptRef.TargetReference
                             == SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Concept))
@@ -1201,10 +1201,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this._groups, composites);
-            this.AddToCompositeSet(this._dimensionList, composites);
-            this.AddToCompositeSet(this._attributeList, composites);
-            this.AddToCompositeSet(this._measureList, composites);
+            AddToCompositeSet(_groups, composites);
+            AddToCompositeSet(_dimensionList, composites);
+            AddToCompositeSet(_attributeList, composites);
+            AddToCompositeSet(_measureList, composites);
             return composites;
         }
 
@@ -1221,7 +1221,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             IList<IAttributeObject> returnList = new List<IAttributeObject>();
 
-            foreach (IAttributeObject currentAttribtue in this.Attributes)
+            foreach (IAttributeObject currentAttribtue in Attributes)
             {
                 if (currentAttribtue.AttachmentLevel == type)
                 {
@@ -1264,7 +1264,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </returns>
         private IAttributeObject GetAttribute(AttributeAttachmentLevel type, string conceptId)
         {
-            foreach (IAttributeObject currentAttribtue in this.GetAttribute(type))
+            foreach (IAttributeObject currentAttribtue in GetAttribute(type))
             {
                 if (currentAttribtue.Id.Equals(conceptId))
                 {
@@ -1287,7 +1287,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
-        private void ValidateUniqueComponent(ISet<string> conceptIds, IComponent component)
+        private static void ValidateUniqueComponent(ISet<string> conceptIds, IComponent component)
         {
             string conceptId = component.Id;
             if (conceptIds.Contains(conceptId))
@@ -1305,21 +1305,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </summary>
         private void PopulateComponentDic()
         {
-            var dimensionList = this._dimensionList;
+            var dimensionList = _dimensionList;
             if (dimensionList != null)
             {
-                this.PopulateComponentDic(dimensionList.Dimensions);
+                PopulateComponentDic(dimensionList.Dimensions);
             }
 
-            var attribtueList = this._attributeList;
+            var attribtueList = _attributeList;
             if (attribtueList != null)
             {
-                this.PopulateComponentDic(attribtueList.Attributes);
+                PopulateComponentDic(attribtueList.Attributes);
             }
 
-            if (this._measureList != null)
+            if (_measureList != null)
             {
-                this.PopulateComponentDic(this.MeasureList.Measures ?? new[] { this._measureList.PrimaryMeasure });
+                PopulateComponentDic(MeasureList.Measures ?? new[] { _measureList.PrimaryMeasure });
             }
 
         }
@@ -1338,7 +1338,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             foreach (TComponent component in components)
             {
                 string id = component.Id;
-                this._componentIdToComponent.Add(id, component);
+                _componentIdToComponent.Add(id, component);
             }
         }
 
@@ -1348,7 +1348,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (!this.IsExternalReference.IsTrue)
+            if (!IsExternalReference.IsTrue)
             {
                 IDictionary<string, IDimension> dimensionMap = new Dictionary<string, IDimension>(
                     StringComparer.Ordinal);
@@ -1356,20 +1356,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 ISet<string> conceptIds = new HashSet<string>(StringComparer.Ordinal);
 
                 // VALIDATE DIMENSIONS
-                this.ValidateDimensions(conceptIds, dimensionMap);
+                ValidateDimensions(conceptIds, dimensionMap);
 
                 // VALIDATE ONLY ONE FREQUENCY DIMENSION
-                this.ValidateFrequencyDimension();
+                ValidateFrequencyDimension();
 
                 // VALIDATE GROUPS
                 ISet<string> groupIds = new HashSet<string>();
-                this.ValidateGroups(dimensionMap, groupIds);
+                ValidateGroups(dimensionMap, groupIds);
 
                 // VALIDATE PRIMARY MEASURE
-                this.ValidatePrimaryMeasure(conceptIds);
+                ValidatePrimaryMeasure(conceptIds);
 
                 // VALIDATE ATTRIBUTES
-                this.ValidateAttributes(conceptIds, groupIds);
+                ValidateAttributes(conceptIds, groupIds);
             }
         }
 
@@ -1386,12 +1386,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         private void ValidateDimensions(ISet<string> conceptIds, IDictionary<string, IDimension> dimensionMap)
         {
             ISet<int> dimPos = new HashSet<int>();
-            if (!ObjectUtil.ValidCollection(this.GetDimensions()))
+            if (!ObjectUtil.ValidCollection(GetDimensions()))
             {
                 throw new SdmxSemmanticException("DSD must have at least one dimension");
             }
 
-            foreach (IDimension dimension in this.GetDimensions())
+            foreach (IDimension dimension in GetDimensions())
             {
                 if (dimPos.Contains(dimension.Position))
                 {
@@ -1408,7 +1408,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
                 dimPos.Add(dimension.Position);
                 string conceptId = dimension.Id;
-                this.ValidateUniqueComponent(conceptIds, dimension);
+                ValidateUniqueComponent(conceptIds, dimension);
                 dimensionMap.Add(conceptId, dimension);
             }
         }
@@ -1421,7 +1421,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             bool foundFreq = false;
 
-            foreach (IDimension dimension0 in this.GetDimensions())
+            foreach (IDimension dimension0 in GetDimensions())
             {
                 if (dimension0.FrequencyDimension)
                 {
@@ -1443,13 +1443,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <exception cref="SdmxSemmanticException">Duplicate group found</exception>
         private void ValidateGroups(IDictionary<string, IDimension> dimensionMap, ISet<string> groupIds)
         {
-            if (this._groups != null)
+            if (_groups != null)
             {
-                foreach (IGroup group in this._groups)
+                foreach (IGroup group in _groups)
                 {
                     foreach (string dimensionRef in @group.DimensionRefs)
                     {
-                        this.ValidateGroupDimensionRef(dimensionMap, dimensionRef, @group);
+                        ValidateGroupDimensionRef(dimensionMap, dimensionRef, @group);
                     }
 
                     if (groupIds.Contains(@group.Id))
@@ -1475,7 +1475,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             if (!dimensionMap.ContainsKey(dimensionRef))
             {
-                IDimension timeDimension = this.TimeDimension;
+                IDimension timeDimension = TimeDimension;
                 if (timeDimension != null)
                 {
                     if (timeDimension.Id.Equals(dimensionRef))
@@ -1499,19 +1499,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <exception cref="SdmxSemmanticException">Missing PrimaryMeasure</exception>
         private void ValidatePrimaryMeasure(ISet<string> conceptIds)
         {
-            if (this.PrimaryMeasure != null)
+            if (PrimaryMeasure != null)
             {
-                this.ValidateUniqueComponent(conceptIds, this.PrimaryMeasure);
+                ValidateUniqueComponent(conceptIds, PrimaryMeasure);
             }
             // if there is primary measure
-            else if (this.Measures.Any())
+            else if (Measures.Any())
             {
-                foreach (IMeasure currentBean in this.Measures)
+                foreach (IMeasure currentBean in Measures)
                 {
-                    this.ValidateUniqueComponent(conceptIds, currentBean);
+                    ValidateUniqueComponent(conceptIds, currentBean);
                 }
             }
-            else if (!this.IsExternalReference.IsTrue)
+            else if (!IsExternalReference.IsTrue)
             {
                 // SDMX 3.0.0 it is possible to have no measures
                 // throw new SdmxSemmanticException(ExceptionCode.ObjectMissingRequiredElement, this.StructureType, "PrimaryMeasure");
@@ -1526,9 +1526,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <exception cref="SdmxSemmanticException">Group attribute missing group id.</exception>
         private void ValidateAttributes(ISet<string> conceptIds, ISet<string> groupIds)
         {
-            foreach (IAttributeObject current in this.Attributes)
+            foreach (IAttributeObject current in Attributes)
             {
-                this.ValidateUniqueComponent(conceptIds, current);
+                ValidateUniqueComponent(conceptIds, current);
                 if (current.AttachmentLevel == AttributeAttachmentLevel.Group)
                 {
                     if (current.AttachmentGroup == null)
@@ -1565,14 +1565,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 }
             }
 
-            if (this._attributeList != null && this._attributeList.MetadataAttributes != null)
+            if (_attributeList != null && _attributeList.MetadataAttributes != null)
             {
-                if (this._metadataStructure == null && this.GetMetadataAttributes().Any())
+                if (_metadataStructure == null && GetMetadataAttributes().Any())
                 {
                     // TODO introduce ExceptionCode
                     throw new SdmxSemmanticException("Metadata Structure not set in DSD but metadata attribute usages defined");
                 }
-                foreach (IMetadataAttributeUsage currentBean in this.AttributeList.MetadataAttributes)
+                foreach (IMetadataAttributeUsage currentBean in AttributeList.MetadataAttributes)
                 {
                     if (currentBean.AttachmentLevel == AttributeAttachmentLevel.Group)
                     {
@@ -1592,11 +1592,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <inheritdoc/>
         public IList<IMetadataAttributeUsage> GetMetadataAttributes()
         {
-            if (this._attributeList == null || this._attributeList.MetadataAttributes == null)
+            if (_attributeList == null || _attributeList.MetadataAttributes == null)
             {
                 return new List<IMetadataAttributeUsage>();
             }
-            return this._attributeList.MetadataAttributes;
+            return _attributeList.MetadataAttributes;
         }
 
         /// <inheritdoc/>

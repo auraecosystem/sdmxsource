@@ -21,19 +21,19 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme;
+using Org.Sdmxsource.Util.Attributes;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme;
-    using Org.Sdmxsource.Util.Attributes;
-    using Org.Sdmxsource.Util.Extensions;
-
     /// <summary>
     ///     ComponentSuperObject class
     /// </summary>
@@ -68,8 +68,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             IConceptSuperObject conceptSuperBean)
             : base(componentBean)
         {
-            this._componentBean = componentBean;
-            this._codelistBean = codelistBean;
+            _componentBean = componentBean;
+            _codelistBean = codelistBean;
 
             if (conceptSuperBean == null)
             {
@@ -78,10 +78,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
 
             if (codelistBean == null)
             {
-                this._codelistBean = conceptSuperBean.CoreRepresentation;
+                _codelistBean = conceptSuperBean.CoreRepresentation;
             }
 
-            this._conceptSuperBean = conceptSuperBean;
+            _conceptSuperBean = conceptSuperBean;
         }
 
         /// <summary>
@@ -94,7 +94,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         {
             get
             {
-                return this._componentBean;
+                return _componentBean;
             }
         }
 
@@ -109,15 +109,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             get
             {
                 var returnSet = base.CompositeObjects;
-                returnSet.Add(this._componentBean.MaintainableParent);
-                if (this._codelistBean != null)
+                returnSet.Add(_componentBean.MaintainableParent);
+                if (_codelistBean != null)
                 {
-                    returnSet.AddAll(this._codelistBean.CompositeObjects);
+                    returnSet.AddAll(_codelistBean.CompositeObjects);
                 }
 
-                if (this._conceptSuperBean != null)
+                if (_conceptSuperBean != null)
                 {
-                    returnSet.AddAll(this._conceptSuperBean.CompositeObjects);
+                    returnSet.AddAll(_conceptSuperBean.CompositeObjects);
                 }
 
                 return returnSet;
@@ -131,7 +131,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         {
             get
             {
-                return this._conceptSuperBean;
+                return _conceptSuperBean;
             }
         }
 
@@ -142,9 +142,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         {
             get
             {
-                if (this._componentBean.Representation != null)
+                if (_componentBean.Representation != null)
                 {
-                    return this._componentBean.Representation.TextFormat;
+                    return _componentBean.Representation.TextFormat;
                 }
 
                 return null;
@@ -163,12 +163,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// </returns>
         public ICodelistSuperObject GetCodelist(bool useConceptIfRequired)
         {
-            if (this._codelistBean == null)
+            if (_codelistBean == null)
             {
-                return this._conceptSuperBean.CoreRepresentation;
+                return _conceptSuperBean.CoreRepresentation;
             }
 
-            return this._codelistBean;
+            return _codelistBean;
         }
 
         /// <summary>
@@ -177,7 +177,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// <returns>The code list super object</returns>
         public ICodelistSuperObject GetCodelist()
         {
-            return this.GetCodelist(true);
+            return GetCodelist(true);
         }
     }
 }

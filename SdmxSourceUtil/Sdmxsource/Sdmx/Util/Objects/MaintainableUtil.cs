@@ -21,22 +21,19 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.Sdmxsource.Sdmx.Util.Objects
-{
-    #region Using directives
 
-    using System;
-    using System.Collections;
-    using System.Collections.Generic;
+
+using System;
+using System.Collections.Generic;
     using System.Linq;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Util;
 
-    #endregion
-
+namespace Org.Sdmxsource.Sdmx.Util.Objects
+{
     /// <summary>
     ///     This class provides utility methods that can be performed on a IMaintainableObject
     /// </summary>
@@ -334,7 +331,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
                 throw new ArgumentNullException("maintianables");
             }
 
-            ISet<T> returnSet = new HashSet<T>();
+            var returnSet = new HashSet<T>();
 
             string agencyId = null;
             string id = null;
@@ -422,9 +419,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         /// <returns></returns>       
         public static bool IsReferencedByFinal(IStructureReference reference)
         {
-            if (reference is ICrossReference)
+            if (reference is ICrossReference crossReference)
             {
-                IMaintainableObject referencedFrom = ((ICrossReference)reference).ReferencedFrom.GetParent<IMaintainableObject>(true);
+                IMaintainableObject referencedFrom = crossReference.ReferencedFrom.GetParent<IMaintainableObject>(true);
                 if (referencedFrom != null)
                 {
                     return VersionableUtil.IsFinal(referencedFrom.Version) && referencedFrom.IsFinal.IsTrue;

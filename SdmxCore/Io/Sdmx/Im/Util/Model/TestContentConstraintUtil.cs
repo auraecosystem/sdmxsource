@@ -1,12 +1,13 @@
+using System;
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
+
 namespace Io.Sdmx.Im.Util.Model
 {
-    using System;
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
     public class TestContentConstraintUtil
     {
         public static IContentConstraintMutableObject Create(string agencyId, string id, string version, params IStructureReference [] attach)
@@ -16,7 +17,7 @@ namespace Io.Sdmx.Im.Util.Model
 
         public static IContentConstraintMutableObject Create(string agencyId, string id, string version, bool isDefiningActualData, params IStructureReference[] attach)
         {
-            IContentConstraintMutableObject mutable = new ContentConstraintMutableCore();
+            var mutable = new ContentConstraintMutableCore();
             mutable.AgencyId = agencyId;
             mutable.Id = id;
             mutable.Version =  version;
@@ -24,7 +25,7 @@ namespace Io.Sdmx.Im.Util.Model
             mutable.IsDefiningActualDataPresent = isDefiningActualData;
             if (attach != null)
             {
-                IConstraintAttachmentMutableObject cAttach = new ContentConstraintAttachmentMutableCore();
+                var cAttach = new ContentConstraintAttachmentMutableCore();
                 foreach (IStructureReference currentAttach in attach)
                 {
                     cAttach.AddStructureReference(currentAttach);
@@ -89,11 +90,11 @@ namespace Io.Sdmx.Im.Util.Model
         /// <returns></returns>
         public static IConstraintDataKeySetMutableObject AddKeyset(IContentConstraintMutableObject mutable, bool includeMode, params string[]constrainedKeys)
         {
-            IConstraintDataKeySetMutableObject keyset = new ConstraintDataKeySetMutableCore();
+            var keyset = new ConstraintDataKeySetMutableCore();
 
             foreach (string currentKey in constrainedKeys)
             {
-                IConstrainedDataKeyMutableObject cds = new ConstrainedDataKeyMutableCore();
+                var cds = new ConstrainedDataKeyMutableCore();
                 keyset.AddConstrainedDataKey(cds);
                 string[] dimAndAtt = currentKey.Split(';');
 

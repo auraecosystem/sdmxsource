@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IMetadataStructureCrossReferenceUpdaterEngine.cs" company="EUROSTAT">
 //   Date Created : 2013-02-20
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,10 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine
 {
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
-
     /// <summary>
     ///     TODO: Update summary.
     /// </summary>

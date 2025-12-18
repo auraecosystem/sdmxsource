@@ -21,9 +21,6 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Io.Sdmx.Format.Ml.Constant;
 using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
 using Io.Sdmx.Utils.Core.Xml;

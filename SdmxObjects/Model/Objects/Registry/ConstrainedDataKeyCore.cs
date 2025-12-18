@@ -21,27 +21,26 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+using Org.Sdmxsource.Sdmx.Api.Model.Diff;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data;
-    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Util;
-
     /// <summary>
     ///     The constrained data key core.
     /// </summary>
@@ -51,12 +50,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     The _key values.
         /// </summary>
-        private readonly IList<IConstrainedKeyValue> _keyValues;
+        private readonly List<IConstrainedKeyValue> _keyValues;
 
         /// <summary>
         ///     The _component values
         /// </summary>
-        private readonly IList<IConstrainedKeyValue> _componentValues;
+        private readonly List<IConstrainedKeyValue> _componentValues;
 
         /// <summary>
         ///     The validity Period
@@ -96,9 +95,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             if (mutable.ValidFrom != null || mutable.ValidTo != null)
             {
-                this._validityPeriod = new SdmxPeriodCore(mutable.ValidFrom, mutable.ValidTo);
+                _validityPeriod = new SdmxPeriodCore(mutable.ValidFrom, mutable.ValidTo);
             }
-            this.Validate();
+            Validate();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -126,7 +125,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 throw new ArgumentNullException("dataKeyType");
             }
 
-            this._keyValues = new List<IConstrainedKeyValue>();
+            _keyValues = new List<IConstrainedKeyValue>();
 
             foreach (var componentValueSet in dataKeyType.GetTypedKeyValue<DataKeyValueType>())
             {
@@ -138,10 +137,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 }
 
                 string valueren = componentValueSet.Value[0].TypedValue;
-                this._keyValues.Add(ConstrainedKeyValue.GetInstance(concept, false, valueren));
+                _keyValues.Add(ConstrainedKeyValue.GetInstance(concept, false, valueren));
             }
 
-            this.Validate();
+            Validate();
         }
 
         /// <summary>
@@ -165,7 +164,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 throw new ArgumentNullException("dataKeyType");
             }
 
-            this._keyValues = new List<IConstrainedKeyValue>();
+            _keyValues = new List<IConstrainedKeyValue>();
 
             foreach (var componentValueSet in dataKeyType.GetTypedKeyValue<MetadataKeyValueType>())
             {
@@ -177,10 +176,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 }
 
                 string valueren = componentValueSet.Value[0].TypedValue;
-                this._keyValues.Add(ConstrainedKeyValue.GetInstance(concept, false, valueren));
+                _keyValues.Add(ConstrainedKeyValue.GetInstance(concept, false, valueren));
             }
 
-            this.Validate();
+            Validate();
         }
 
         /// <summary>
@@ -190,7 +189,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return new List<IKeyValue>(this._keyValues);
+                return new List<IKeyValue>(_keyValues);
             }
         }
 
@@ -203,7 +202,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///   Gets the Constraint values.
         /// </summary>
-        public virtual IList<IConstrainedKeyValue> ConstrainedKeyValues => new List<IConstrainedKeyValue>(this._keyValues);
+        public virtual IList<IConstrainedKeyValue> ConstrainedKeyValues => new List<IConstrainedKeyValue>(_keyValues);
         /// <summary>
         ///     The deep equals.
         /// </summary>
@@ -222,14 +221,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var that = (IConstrainedDataKey)sdmxObject;
-                if (!ObjectUtil.EquivalentCollection(this.KeyValues, that.KeyValues))
+                if (!ObjectUtil.EquivalentCollection(KeyValues, that.KeyValues))
                 {
                     return false;
                 }
-                if (!this.Equivalent(_validityPeriod, that.ValidityPeriod, "Validity Period", diffReport))
+                if (!Equivalent(_validityPeriod, that.ValidityPeriod, "Validity Period", diffReport))
                 {
                      return false;
                 }
@@ -290,7 +289,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 return false;
             }
 
-            if (key.KeyValues.Count != this.KeyValues.Count)
+            if (key.KeyValues.Count != KeyValues.Count)
             {
                 return false;
             }
@@ -299,7 +298,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 bool found = false;
 
-                foreach (IKeyValue thisKv in this.KeyValues)
+                foreach (IKeyValue thisKv in KeyValues)
                 {
                     if (otherKv.Equals(thisKv))
                     {
@@ -323,7 +322,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <returns> The <see cref="int" /> . </returns>
         public override int GetHashCode()
         {
-            return this._keyValues != null ? this._keyValues.GetHashCode() : 0;
+            return _keyValues != null ? _keyValues.GetHashCode() : 0;
         }
 
         /// <summary>
@@ -333,7 +332,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <returns>The key value.</returns>
         public IKeyValue GetKeyValue(string dimensionId)
         {
-            return this.KeyValues.FirstOrDefault(kv => kv.Concept.Equals(dimensionId));
+            return KeyValues.FirstOrDefault(kv => kv.Concept.Equals(dimensionId));
         }
 
         /// <summary>
@@ -342,11 +341,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            ISet<string> idSet = new HashSet<string>();
+            var idSet = new HashSet<string>();
             int count = 0;
             int coundWildCard = 0;
 
-            foreach (IKeyValue kv in this._keyValues)
+            foreach (IKeyValue kv in _keyValues)
             {
                 if (idSet.Contains(kv.Concept))
                 {

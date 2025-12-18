@@ -24,21 +24,20 @@
 
 using System.Net.Http;
 using Org.Sdmxsource.Util.Extensions;
+using System;
+using System.IO;
+using System.IO.Compression;
+using System.Net;
+using System.Net.Sockets;
+using System.Security;
+
+using log4net;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
 
 namespace Org.Sdmxsource.Util.Io
 {
-    using System;
-    using System.IO;
-    using System.IO.Compression;
-    using System.Net;
-    using System.Net.Sockets;
-    using System.Security;
-
-    using log4net;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-
     /// <summary>
     ///     URLUtil class
     /// </summary>

@@ -21,21 +21,21 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Util;
-
     /// <summary>
     ///     The component map core.
     /// </summary>
@@ -79,22 +79,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
 
             if (compMap.MapConceptRef != null)
             {
-                this._mapConceptRef = compMap.MapConceptRef;
+                _mapConceptRef = compMap.MapConceptRef;
             }
 
             if (compMap.MapTargetConceptRef != null)
             {
-                this._mapTargetConceptRef = compMap.MapTargetConceptRef;
+                _mapTargetConceptRef = compMap.MapTargetConceptRef;
             }
 
             if (compMap.RepMapRef != null)
             {
-                this._repMapRef = new RepresentationMapRefCore(compMap.RepMapRef, this);
+                _repMapRef = new RepresentationMapRefCore(compMap.RepMapRef, this);
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -126,16 +126,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 throw new ArgumentNullException("compMap");
             }
 
-            this._mapConceptRef = compMap.Source.GetTypedRef<LocalComponentListComponentRefType>().id;
-            this._mapTargetConceptRef = compMap.Target.GetTypedRef<LocalComponentListComponentRefType>().id;
+            _mapConceptRef = compMap.Source.GetTypedRef<LocalComponentListComponentRefType>().id;
+            _mapTargetConceptRef = compMap.Target.GetTypedRef<LocalComponentListComponentRefType>().id;
             if (compMap.RepresentationMapping != null)
             {
-                this._repMapRef = new RepresentationMapRefCore(compMap.RepresentationMapping, this);
+                _repMapRef = new RepresentationMapRefCore(compMap.RepresentationMapping, this);
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -200,7 +200,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             get
             {
-                return this._mapConceptRef;
+                return _mapConceptRef;
             }
         }
 
@@ -211,7 +211,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             get
             {
-                return this._mapTargetConceptRef;
+                return _mapTargetConceptRef;
             }
         }
 
@@ -222,7 +222,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             get
             {
-                return this._repMapRef;
+                return _repMapRef;
             }
         }
 
@@ -243,25 +243,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var that = (IComponentMapObject)sdmxObject;
-                if (!ObjectUtil.Equivalent(this._mapConceptRef, that.MapConceptRef))
+                if (!ObjectUtil.Equivalent(_mapConceptRef, that.MapConceptRef))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._mapTargetConceptRef, that.MapTargetConceptRef))
+                if (!ObjectUtil.Equivalent(_mapTargetConceptRef, that.MapTargetConceptRef))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this._repMapRef, that.RepMapRef, includeFinalProperties))
+                if (!Equivalent(_repMapRef, that.RepMapRef, includeFinalProperties))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsInternalAnnotable(that, includeFinalProperties);
+                return DeepEqualsInternalAnnotable(that, includeFinalProperties);
             }
 
             return false;
@@ -276,7 +276,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this._repMapRef, composites);
+            AddToCompositeSet(_repMapRef, composites);
             return composites;
         }
 
@@ -286,17 +286,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (!ObjectUtil.ValidObject(this._mapConceptRef))
+            if (!ObjectUtil.ValidObject(_mapConceptRef))
             {
                 throw new SdmxSemmanticException("Component Map missing source component");
             }
 
-            if (!ObjectUtil.ValidObject(this._mapTargetConceptRef))
+            if (!ObjectUtil.ValidObject(_mapTargetConceptRef))
             {
                 throw new SdmxSemmanticException("Component Map missing target component");
             }
 
-            ISet<SdmxStructureType> allowedTypes = new HashSet<SdmxStructureType>();
+            var allowedTypes = new HashSet<SdmxStructureType>();
             allowedTypes.Add(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AttributeDescriptor));
             allowedTypes.Add(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConstraintContentTarget));
             allowedTypes.Add(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DatasetTarget));

@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Time;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Time;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Time
 {
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Time;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Time;
-
     // A specialisation of TimeComponentMapMutableBean used to describe a numerical representation of time,
     // and how this maps to SDMX Time Periods.
     // For example, 1605719750 is 2020-11-18 if the Epoch is milliseconds and the base period is 1970 with output frequency as daily.
@@ -41,12 +41,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Time
         public EpochMapMutableCore(IEpochMapObject bean, IStructureMapV3Mutable parent) : base(bean, parent)
         {
             // Initialize properties from the provided bean
-            this.BasePeriod = bean.BasePeriod.DateInSdmxFormat;
-            this.EpochInterval = bean.EpochInterval;
-            this.SourceComponent = bean.SourceComponent;
-            this.TargetComponent = bean.TargetComponent;
-            this.OutputFrequencyId = bean.OutputFrequencyId;
-            this.OutputFrequencyDimId = bean.OutputFrequencyDimId;
+            BasePeriod = bean.BasePeriod.DateInSdmxFormat;
+            EpochInterval = bean.EpochInterval;
+            SourceComponent = bean.SourceComponent;
+            TargetComponent = bean.TargetComponent;
+            OutputFrequencyId = bean.OutputFrequencyId;
+            OutputFrequencyDimId = bean.OutputFrequencyDimId;
         }
     }
 

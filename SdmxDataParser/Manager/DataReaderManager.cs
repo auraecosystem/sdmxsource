@@ -21,18 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Factory;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.DataParser.Factory;
+using Org.Sdmxsource.Sdmx.EdiParser.Manager;
+
 namespace Org.Sdmxsource.Sdmx.DataParser.Manager
 {
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Factory;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.DataParser.Factory;
-    using Org.Sdmxsource.Sdmx.EdiParser.Manager;
-
     /// <summary>
     ///     The data reader manager.
     /// </summary>
@@ -53,14 +53,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         {
             if (factories == null || factories.Length == 0)
             {
-                this._factories = new IDataReaderFactory[]
+                _factories = new IDataReaderFactory[]
                                     {
                                        new SdmxDataReaderFactory(new DataInformationManager(), new EdiParseManager()) 
                                     };
             }
             else
             {
-                this._factories = factories;
+                _factories = factories;
             }
         }
 
@@ -89,7 +89,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
             IDataflowObject dataflowObject,
             IMetadataStructureDefinitionObject msd = null)
         {
-            foreach (var currentFactory in this._factories)
+            foreach (var currentFactory in _factories)
             {
                 IDataReaderEngine dre = currentFactory.GetDataReaderEngine(sourceData, dsd, dataflowObject, msd);
                 if (dre != null)
@@ -118,7 +118,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
             IReadableDataLocation sourceData, 
             ISdmxObjectRetrievalManager retrievalManager)
         {
-            foreach (var currentFactory in this._factories)
+            foreach (var currentFactory in _factories)
             {
                 IDataReaderEngine dre = currentFactory.GetDataReaderEngine(sourceData, retrievalManager);
                 if (dre != null)

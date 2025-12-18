@@ -24,28 +24,27 @@
 
 using System;
 using System.Linq;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using NUnit.Framework;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Manager.Output;
+using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Structureparser.Factory;
+using Org.Sdmxsource.Sdmx.Structureparser.Manager;
+using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
+using Org.Sdmxsource.Translator;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Util.Extension;
 
 namespace SdmxStructureParserTests
 {
-    using System.Collections.Generic;
-    using System.Globalization;
-    using System.IO;
-    using NUnit.Framework;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Output;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Structureparser.Factory;
-    using Org.Sdmxsource.Sdmx.Structureparser.Manager;
-    using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
-    using Org.Sdmxsource.Translator;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Util.Extension;
-
     /// <summary>
     /// Unit Test for Json Structure message.
     /// </summary>
@@ -96,7 +95,7 @@ namespace SdmxStructureParserTests
         public void TestWriteJsonFormatV10(string file)
         {
             //0: Read from xml file source
-            var sourceSdmxObjects = new FileInfo(file).GetSdmxObjects(this._parsingManager);
+            var sourceSdmxObjects = new FileInfo(file).GetSdmxObjects(_parsingManager);
 
             sourceSdmxObjects.Header.Sender = BuildSender();
 
@@ -127,7 +126,7 @@ namespace SdmxStructureParserTests
             }
             
             //Get the sdmx objects from the newly created JSON file
-            var jsonResultobjects = new FileInfo(outputFileName).GetSdmxObjects(this._parsingManager);
+            var jsonResultobjects = new FileInfo(outputFileName).GetSdmxObjects(_parsingManager);
 
             // dataflows
 
@@ -164,7 +163,7 @@ namespace SdmxStructureParserTests
         public void TestWriteJsonFormatV10WithBestMatchLanguageTranslator(string file)
         {
             //0: Read from xml file source
-            var sdmxObjects = new FileInfo(Path.Combine(TestContext.CurrentContext.TestDirectory, file)).GetSdmxObjects(this._parsingManager);
+            var sdmxObjects = new FileInfo(Path.Combine(TestContext.CurrentContext.TestDirectory, file)).GetSdmxObjects(_parsingManager);
 
             sdmxObjects.Header.Sender = BuildSender();
 

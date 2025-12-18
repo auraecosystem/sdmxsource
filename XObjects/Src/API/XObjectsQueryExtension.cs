@@ -1,15 +1,9 @@
 //Copyright (c) Microsoft Corporation.  All rights reserved.
 
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Xml;
-using System.Xml.Schema;
 using System.Xml.Linq;
-using System.IO;
-using System.Linq;
 using System.Diagnostics;
-using System.Reflection;
 
 namespace Xml.Schema.Linq {
 
@@ -101,7 +95,7 @@ namespace Xml.Schema.Linq {
             
         }
 
-        private XTypedElement GetContentType(XTypedElement clrRootObject) {
+        private static XTypedElement GetContentType(XTypedElement clrRootObject) {
             IXMetaData childMetaData = clrRootObject as IXMetaData;
             Debug.Assert(childMetaData.TypeOrigin == SchemaOrigin.Element);
             XTypedElement content = childMetaData.Content;
@@ -120,7 +114,7 @@ namespace Xml.Schema.Linq {
         }
 
         XTypedElement getTypedParent() {
-            XElement parentElement = this.Untyped.Parent;
+            XElement parentElement = Untyped.Parent;
             if (parentElement != null){
                 XTypedElementAnnotation annotation = parentElement.Annotation<XTypedElementAnnotation>();
                 if (annotation != null){
@@ -150,7 +144,7 @@ namespace Xml.Schema.Linq {
             }
         }
 
-        private XTypedElement TypeChildElement(XElement element, Dictionary<XName, System.Type> localElementsDict, ILinqToXsdTypeManager typeManager) {
+        private static XTypedElement TypeChildElement(XElement element, Dictionary<XName, System.Type> localElementsDict, ILinqToXsdTypeManager typeManager) {
             Type clrType = null;
             XTypedElement childTypedElement = null;
             if (localElementsDict.TryGetValue(element.Name, out clrType)) {
@@ -168,7 +162,7 @@ namespace Xml.Schema.Linq {
             return childTypedElement;
         }
         
-        private bool IsAnnoatedElemTypeOf<T>(XElement element, out XTypedElement childTypedElement) where T : XTypedElement {
+        private static bool IsAnnoatedElemTypeOf<T>(XElement element, out XTypedElement childTypedElement) where T : XTypedElement {
             childTypedElement = null;
             T typedChild = XTypedServices.GetAnnotation<T>(element); 
             if (typedChild != null) {

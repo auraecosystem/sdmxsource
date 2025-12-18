@@ -22,22 +22,22 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using Io.Sdmx.Api.Singleton;
+using Io.Sdmx.Api.Xml;
+using Io.Sdmx.Format.Ml.Api.Engine;
+using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
+using Io.Sdmx.Format.Ml.Util;
+using Io.Sdmx.Utils.Core.Application;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Valuelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Valuelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Valuelist;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+
 namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist
 {
-    using System.Collections.Generic;
-    using Io.Sdmx.Api.Singleton;
-    using Io.Sdmx.Api.Xml;
-    using Io.Sdmx.Format.Ml.Api.Engine;
-    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
-    using Io.Sdmx.Format.Ml.Util;
-    using Io.Sdmx.Utils.Core.Application;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Valuelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Valuelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Valuelist;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-
     public class StaxValueListReaderEngineV3 : IStaxMaintainableReaderEngine<IValueListObject>, IFusionSingleton
     {
         private static StaxValueListReaderEngineV3 _instance;
@@ -66,7 +66,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist
      
         public ISet<IValueListObject> ProcessSDMX(IStaxReader reader)
         {
-            ISet<IValueListObject> returnSet = new HashSet<IValueListObject>();
+            var returnSet = new HashSet<IValueListObject>();
 
             string containerElement = reader.ElementName;
             while (reader.MoveNextNode())
@@ -97,12 +97,12 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist
 
         public ISdmxObjects ObtainObjectsFromSDMX(IStaxReader reader)
         {
-            ISdmxObjects objects = new SdmxObjectsImpl();
+            var objects = new SdmxObjectsImpl();
             objects.AddIdentifiables(ProcessSDMX(reader));
             return objects;
         }
 
-        private IValueListObject ProcessCodelistObject(IStaxReader reader)
+        private static IValueListObject ProcessCodelistObject(IStaxReader reader)
         {
             IValueListMutableObject maint = new ValueListMutableCore();
             StaxMaintainableUtilV3.ProcessObject(maint, reader);
@@ -131,7 +131,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Codelist
             return (IValueListObject)maint.ImmutableInstance;
         }
 
-        private IValueItemMutableObject ProcessValueItem(IStaxReader reader)
+        private static ValueItemMutableCore ProcessValueItem(IStaxReader reader)
         {
             var code = new ValueItemMutableCore();
             code.Id = reader.GetAttributeValue("id");

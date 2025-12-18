@@ -22,30 +22,28 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+
+
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Text;
+using System.Text.RegularExpressions;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Query;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Util.Date;
+using Org.Sdmxsource.Sdmx.Util.Objects;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 {
-    #region Using directives
-
-    using System;
-    using System.Collections.Generic;
-    using System.Globalization;
-    using System.Text;
-    using System.Text.RegularExpressions;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Util.Date;
-    using Org.Sdmxsource.Sdmx.Util.Objects;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util;
-
-    #endregion
-
     /// <summary>
     ///     The rest data query.
     /// </summary>
@@ -86,7 +84,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <summary>
         ///     The end period
         /// </summary>
-        private ISdmxDate _endPeriod;
+        private SdmxDateCore _endPeriod;
 
         /// <summary>
         ///     The first n observation
@@ -96,7 +94,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <summary>
         ///     The flow ref
         /// </summary>
-        private IStructureReference _flowRef;
+        private StructureReferenceImpl _flowRef;
 
         /// <summary>
         ///     The last n observation
@@ -106,7 +104,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <summary>
         ///     The provider ref
         /// </summary>
-        private IStructureReference _providerRef;
+        private StructureReferenceImpl _providerRef;
 
         /// <summary>
         ///     The query detail
@@ -116,12 +114,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <summary>
         ///     The start period
         /// </summary>
-        private ISdmxDate _startPeriod;
+        private SdmxDateCore _startPeriod;
 
         /// <summary>
         ///     The updated after
         /// </summary>
-        private ISdmxDate _updatedAfter;
+        private SdmxDateCore _updatedAfter;
 
         private bool _includeHistory;
 
@@ -171,7 +169,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 throw new ArgumentNullException("reststring");
             }
 
-            this._queryList = new List<ISet<string>>();
+            _queryList = new List<ISet<string>>();
             int dataIndex = reststring.IndexOf("data/", StringComparison.Ordinal);
             if (dataIndex < 0)
             {
@@ -186,8 +184,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             string querystring = reststring.Substring(dataIndex);
             var path = UrnUtil.ExtractPathAndQueryParameters(querystring, queryParameters);
 
-            this.ParserQuerystring(path);
-            this.ParserQueryParameters(queryParameters);
+            ParserQuerystring(path);
+            ParserQueryParameters(queryParameters);
         }
 
         /// <summary>
@@ -202,9 +200,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </exception>
         public RESTDataQueryCore(IList<string> querystring, IDictionary<string, string> queryParameters)
         {
-            this._queryList = new List<ISet<string>>();
-            this.ParserQuerystring(querystring);
-            this.ParserQueryParameters(queryParameters);
+            _queryList = new List<ISet<string>>();
+            ParserQuerystring(querystring);
+            ParserQueryParameters(queryParameters);
         }
 
         /// <summary>
@@ -214,7 +212,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._dimensionAtObservation;
+                return _dimensionAtObservation;
             }
         }
 
@@ -225,7 +223,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._endPeriod;
+                return _endPeriod;
             }
         }
 
@@ -236,14 +234,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._firstNObs;
+                return _firstNObs;
             }
         }
 
         /// <summary>Gets a value indicating whether [include history].</summary>
         /// <value>
         ///   <c>true</c> if [include history]; otherwise, <c>false</c>.</value>
-        public virtual bool IncludeHistory => this._includeHistory;
+        public virtual bool IncludeHistory => _includeHistory;
 
         /// <summary>
         ///     Gets the dataflow reference
@@ -252,7 +250,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._flowRef;
+                return _flowRef;
             }
         }
 
@@ -263,7 +261,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._lastNObs;
+                return _lastNObs;
             }
         }
 
@@ -274,7 +272,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._providerRef;
+                return _providerRef;
             }
         }
 
@@ -285,7 +283,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._queryDetail;
+                return _queryDetail;
             }
         }
 
@@ -296,7 +294,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._queryList;
+                return _queryList;
             }
         }
 
@@ -310,7 +308,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this.ToString();
+                return ToString();
             }
         }
 
@@ -321,7 +319,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._startPeriod;
+                return _startPeriod;
             }
         }
 
@@ -332,14 +330,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._updatedAfter;
+                return _updatedAfter;
             }
         }
 
         /// <summary>
         ///  A collection of time filters
         /// </summary>
-        public IList<ICommonTimePeriodFilter> TimeFilters => this._timeFilters;      
+        public IList<ICommonTimePeriodFilter> TimeFilters => _timeFilters;      
 
         /// <summary>
         ///     Sets the end period.
@@ -350,15 +348,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             try
             {
-                if (this._reportingTimePeriod.CheckReportingPeriod(endPeriod, null))
+                if (_reportingTimePeriod.CheckReportingPeriod(endPeriod, null))
                 {
-                    var date = this._reportingTimePeriod.ToGregorianPeriod(endPeriod, null);
+                    var date = _reportingTimePeriod.ToGregorianPeriod(endPeriod, null);
 
-                    this._endPeriod = new SdmxDateCore(date.PeriodStart, date.Frequency);
+                    _endPeriod = new SdmxDateCore(date.PeriodStart, date.Frequency);
                 }
                 else
                 {
-                    this._endPeriod = new SdmxDateCore(endPeriod);
+                    _endPeriod = new SdmxDateCore(endPeriod);
                 }
             }
             catch (FormatException e)
@@ -385,7 +383,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
             if (!flowRef.Equals(AllKeyword, StringComparison.OrdinalIgnoreCase))
             {
-                this._flowRef = ParseFlowRef(flowRef);
+                _flowRef = ParseFlowRef(flowRef);
             }
         }
 
@@ -398,15 +396,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             try
             {
-                if (this._reportingTimePeriod.CheckReportingPeriod(startPeriod, null))
+                if (_reportingTimePeriod.CheckReportingPeriod(startPeriod, null))
                 {
-                    var date = this._reportingTimePeriod.ToGregorianPeriod(startPeriod, null);
+                    var date = _reportingTimePeriod.ToGregorianPeriod(startPeriod, null);
 
-                    this._startPeriod = new SdmxDateCore(date.PeriodStart, date.Frequency);
+                    _startPeriod = new SdmxDateCore(date.PeriodStart, date.Frequency);
                 }
                 else
                 {
-                    this._startPeriod = new SdmxDateCore(startPeriod);
+                    _startPeriod = new SdmxDateCore(startPeriod);
                 }
             }
             catch (FormatException e)
@@ -426,7 +424,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             try
             {
-                this._updatedAfter = new SdmxDateCore(updatedAfter);
+                _updatedAfter = new SdmxDateCore(updatedAfter);
             }
             catch (FormatException e)
             {
@@ -447,13 +445,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             var sb = new StringBuilder();
 
             sb.Append("data/");
-            if (this._flowRef == null)
+            if (_flowRef == null)
             {
                 sb.Append("ALL");
             }
             else
             {
-                IMaintainableRefObject flowRefMaint = this._flowRef.MaintainableReference;
+                IMaintainableRefObject flowRefMaint = _flowRef.MaintainableReference;
                 string flowAgency = flowRefMaint.AgencyId ?? "ALL";
                 string flowId = flowRefMaint.MaintainableId ?? "ALL";
                 string flowVersion = flowRefMaint.Version ?? "ALL";
@@ -462,13 +460,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
             sb.Append("/");
             string concat = string.Empty;
-            if (!ObjectUtil.ValidCollection(this._queryList))
+            if (!ObjectUtil.ValidCollection(_queryList))
             {
                 sb.Append("ALL");
             }
             else
             {
-                foreach (ISet<string> currentQuery in this._queryList)
+                foreach (ISet<string> currentQuery in _queryList)
                 {
                     sb.Append(concat);
                     concat = string.Empty;
@@ -485,59 +483,59 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             }
 
             sb.Append("/");
-            if (this._providerRef == null)
+            if (_providerRef == null)
             {
                 sb.Append("ALL");
             }
             else
             {
-                IMaintainableRefObject provRefMaint = this._providerRef.MaintainableReference;
+                IMaintainableRefObject provRefMaint = _providerRef.MaintainableReference;
 
                 string provAgency = provRefMaint.AgencyId ?? "ALL";
-                string provId = (this._providerRef.ChildReference == null) ? "ALL" : this._providerRef.ChildReference.Id;
+                string provId = (_providerRef.ChildReference == null) ? "ALL" : _providerRef.ChildReference.Id;
                 sb.Append(provAgency + "," + provId);
             }
 
             concat = "?";
-            if (this._startPeriod != null)
+            if (_startPeriod != null)
             {
-                sb.Append(concat + "startPeriod=" + this._startPeriod.DateInSdmxFormat);
+                sb.Append(concat + "startPeriod=" + _startPeriod.DateInSdmxFormat);
                 concat = "&";
             }
 
-            if (this._endPeriod != null)
+            if (_endPeriod != null)
             {
-                sb.Append(concat + "endPeriod=" + this._endPeriod.DateInSdmxFormat);
+                sb.Append(concat + "endPeriod=" + _endPeriod.DateInSdmxFormat);
                 concat = "&";
             }
 
-            if (this._updatedAfter != null)
+            if (_updatedAfter != null)
             {
-                sb.Append(concat + "updatedAfter=" + this._updatedAfter.DateInSdmxFormat);
+                sb.Append(concat + "updatedAfter=" + _updatedAfter.DateInSdmxFormat);
                 concat = "&";
             }
 
-            if (this._firstNObs != null)
+            if (_firstNObs != null)
             {
-                sb.Append(concat + "firstNObservations=" + this._firstNObs);
+                sb.Append(concat + "firstNObservations=" + _firstNObs);
                 concat = "&";
             }
 
-            if (this._lastNObs != null)
+            if (_lastNObs != null)
             {
-                sb.Append(concat + "lastNObservations=" + this._lastNObs);
+                sb.Append(concat + "lastNObservations=" + _lastNObs);
                 concat = "&";
             }
 
-            if (this._queryDetail != null)
+            if (_queryDetail != null)
             {
-                sb.Append(concat + "detail=" + this._queryDetail.RestParam);
+                sb.Append(concat + "detail=" + _queryDetail.RestParam);
                 concat = "&";
             }
 
-            if (ObjectUtil.ValidString(this._dimensionAtObservation))
+            if (ObjectUtil.ValidString(_dimensionAtObservation))
             {
-                sb.Append(concat + "dimensionAtObservation=" + this._dimensionAtObservation);
+                sb.Append(concat + "dimensionAtObservation=" + _dimensionAtObservation);
             }
 
             return sb.ToString();
@@ -554,7 +552,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         ///     Unexpected number of reference arguments (, separated) for reference:
         ///     expecting a maximum of three arguments (Agency Id, Id, and Version)
         /// </exception>
-        private IStructureReference ParseFlowRef(string str)
+        private StructureReferenceImpl ParseFlowRef(string str)
         {
             string[] split = str.Split(',');
             if (split.Length > 3)
@@ -615,7 +613,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         ///     Unexpected number of data provider reference arguments (, separated) for reference:
         ///     expecting a maximum of two arguments (Agency Id, Id)
         /// </exception>
-        private static IStructureReference ParseProviderRef(string str)
+        private static StructureReferenceImpl ParseProviderRef(string str)
         {
             string[] split = str.Split(',');
             if (split.Length > 2)
@@ -661,44 +659,44 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     var value = keyValue.Value;
                     if (key.Equals("startPeriod", StringComparison.OrdinalIgnoreCase))
                     {
-                        this.SetStartPeriod(value);
+                        SetStartPeriod(value);
                     }
                     else if (key.Equals("endPeriod", StringComparison.OrdinalIgnoreCase))
                     {
-                        this.SetEndPeriod(value);
+                        SetEndPeriod(value);
                     }
                     else if (key.Equals("updatedAfter", StringComparison.OrdinalIgnoreCase))
                     {
-                        this.SetUpdatedAfter(value);
+                        SetUpdatedAfter(value);
                     }
                     else if (key.Equals("firstNObservations", StringComparison.OrdinalIgnoreCase))
                     {
-                        this.SetFirstXObs(value);
+                        SetFirstXObs(value);
                     }
                     else if (key.Equals("lastNObservations", StringComparison.OrdinalIgnoreCase))
                     {
-                        this.SetLastXObs(value);
+                        SetLastXObs(value);
                     }
                     else if (key.Equals("dimensionAtObservation", StringComparison.OrdinalIgnoreCase))
                     {
-                        this.SetDimensionAtObservation(value);
+                        SetDimensionAtObservation(value);
                     }
                     else if (key.Equals("detail", StringComparison.OrdinalIgnoreCase))
                     {
-                        this.SetDetail(value);
+                        SetDetail(value);
                     }
                     else if (key.Equals("includeHistory", StringComparison.OrdinalIgnoreCase))
                     {
-                        this.SetIncludeHistory(value);
+                        SetIncludeHistory(value);
                     }
                     else if (key.Equals("asOf", StringComparison.OrdinalIgnoreCase))
                     {
-                        this.SetAsOfDate(value);
+                        SetAsOfDate(value);
                     }
                     else if (_cParamRegex.IsMatch(key))
                     {
                         string component = _cParamRegex.Match(key).Value;
-                        this.SetComponentValue(component, value);
+                        SetComponentValue(component, value);
                     }
                     else if (key.Equals("limit", StringComparison.OrdinalIgnoreCase))
                     {
@@ -718,7 +716,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     }
                 }
 
-                this.ValidateAsOfAndUpdatedAfter();
+                ValidateAsOfAndUpdatedAfter();
             }
         }
 
@@ -728,9 +726,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <exception cref="SdmxSemmanticException">Throws with status code 422 when updatedAfter is more recent than asOf</exception>
         protected void ValidateAsOfAndUpdatedAfter()
         {
-            if (this.AsOfDate != null && this._updatedAfter != null)
+            if (AsOfDate != null && _updatedAfter != null)
             {
-                if (this._updatedAfter.IsLater(this.AsOfDate))
+                if (_updatedAfter.IsLater(AsOfDate))
                 {
                     throw new SdmxSemmanticException(
                         "Invalid query parameters: updatedAfter cannot be more recent than asOf", null);
@@ -758,7 +756,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             if (bool.TryParse(value,out bool includeHistory))
             {
-                this._includeHistory = includeHistory;
+                _includeHistory = includeHistory;
             }
             else
             {
@@ -774,7 +772,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <param name="value">The value</param>
         protected void SetDimensionAtObservation(string value)
         {
-            this._dimensionAtObservation = value;
+            _dimensionAtObservation = value;
         }
 
         /// <summary>
@@ -793,20 +791,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 throw new SdmxSemmanticException("Data query expected to contain Flow as the second argument");
             }
 
-            this.SetFlowRef(querystring[1]);
+            SetFlowRef(querystring[1]);
 
             if (querystring.Count < 3)
             {
-                this.SetKey(AllKeyword);
+                SetKey(AllKeyword);
             }
             else
             {
-                this.SetKey(querystring[2]);
+                SetKey(querystring[2]);
             }
 
             if (querystring.Count > 3)
             {
-                this.SetProvider(querystring[3]);
+                SetProvider(querystring[3]);
             }
 
             if (querystring.Count > 4 && !string.IsNullOrWhiteSpace(querystring[4]))
@@ -823,7 +821,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             if (detail != null)
             {
-                this._queryDetail = DataQueryDetail.ParseString(detail);
+                _queryDetail = DataQueryDetail.ParseString(detail);
             }
         }
 
@@ -836,7 +834,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             try
             {
-                this._firstNObs = int.Parse(value, CultureInfo.InvariantCulture);
+                _firstNObs = int.Parse(value, CultureInfo.InvariantCulture);
             }
             catch (FormatException e)
             {
@@ -859,8 +857,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
                 foreach (string currentKey in split)
                 {
-                    ISet<string> selectionsList = new HashSet<string>();
-                    this._queryList.Add(selectionsList);
+                    var selectionsList = new HashSet<string>();
+                    _queryList.Add(selectionsList);
 
                     // NOTE in .NET Split does not accept regex like in Java.
                     foreach (string currentSelection in currentKey.Split('+'))
@@ -883,7 +881,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             try
             {
-                this._lastNObs = int.Parse(value, CultureInfo.InvariantCulture);
+                _lastNObs = int.Parse(value, CultureInfo.InvariantCulture);
             }
             catch (FormatException e)
             {
@@ -901,7 +899,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             if (!value.Equals(AllKeyword, StringComparison.OrdinalIgnoreCase) && !string.IsNullOrWhiteSpace(value))
             {
-                this._providerRef = ParseProviderRef(value);
+                _providerRef = ParseProviderRef(value);
             }
         }
 
@@ -919,7 +917,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             try
             {
-                this.AsOfDate = new SdmxDateCore(asOfDate);
+                AsOfDate = new SdmxDateCore(asOfDate);
             }
             catch (FormatException e)
             {

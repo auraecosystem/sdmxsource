@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="TestCategoryReferenceFullPath.cs" company="EUROSTAT">
 //   Date Created : 2016-09-23
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -27,26 +27,26 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.IO;
+using System.Linq;
+using System.Xml.Linq;
+
+using NUnit.Framework;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Manager.Output;
+using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme;
+using Org.Sdmxsource.Sdmx.Structureparser.Manager;
+using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
+using Org.Sdmxsource.Sdmx.Util.Extension;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+
 namespace SdmxStructureParserTests
 {
-    using System.IO;
-    using System.Linq;
-    using System.Xml.Linq;
-
-    using NUnit.Framework;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Output;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Structureparser.Manager;
-    using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
-    using Org.Sdmxsource.Sdmx.Util.Extension;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-
     /// <summary>
     /// Test related to category reference including full path
     /// </summary>
@@ -81,7 +81,7 @@ namespace SdmxStructureParserTests
 
             using (var stream = file.Create())
             {
-                this._writerManager.WriteStructure(categorisation.ImmutableInstance, new HeaderImpl("TEST_ID", "ZZ9"), new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument)), stream);
+                _writerManager.WriteStructure(categorisation.ImmutableInstance, new HeaderImpl("TEST_ID", "ZZ9"), new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument)), stream);
                 stream.Flush();
             }
 
@@ -103,7 +103,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/Structure/esms.xml")]
         public void TestParsingXmlWithCategoryFullPath(string file)
         {
-            var sdmxObjects = new FileInfo(file).GetSdmxObjects(this._parsingManager);
+            var sdmxObjects = new FileInfo(file).GetSdmxObjects(_parsingManager);
             Assert.That(sdmxObjects.Categorisations, Is.Not.Empty);
             foreach (var categorisationObject in sdmxObjects.Categorisations)
             {

@@ -22,17 +22,17 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using System.Xml;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Util.Date;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Util.Date;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-
     public abstract class MaintainableParsingEngine<T> : NameableParsingEngine, IMaintainableArtefactParsingEngine
         where T : IMaintainableMutableObject
     {
@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
         /// <returns>The Mutable objects container usually filled with <code>T</code> type of artefacts</returns>
         protected IMutableObjects ParseMaintainable(XmlReader reader, string rootTag, Func<T> artefactBuilder, Dictionary<string, XmlParsingConsumer<T>> consumerMap)
         {
-            IMutableObjects mutableObjects = new MutableObjectsImpl();
+            var mutableObjects = new MutableObjectsImpl();
             ParseNext<IMutableObject>(reader, null, (b, r) => {
                 if (r.LocalName.Equals(rootTag))
                 {

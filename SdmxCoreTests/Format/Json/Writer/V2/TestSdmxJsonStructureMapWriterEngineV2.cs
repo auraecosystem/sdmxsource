@@ -22,12 +22,11 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using global::Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2;
+using Test.Io.Sdmx.Format.Json.Engine.Structure.Writer.Generic;
+
 namespace SdmxCoreTests.Format.Json.Engine.Structure.Writer.Sdmx.V2
 {
-    using global::Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2;
-    using Test.Io.Sdmx.Format.Json.Engine.Structure.Writer.Generic;
-
-
     /// <summary> 
     /// Writes in SDMX-JSON v2.0 format - the response files are in src/test/resources/engine/structure/SdmxJsonV2/StructureMap 
     /// and the names follow the test names, which are in the abstract supertype 

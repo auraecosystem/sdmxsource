@@ -21,21 +21,21 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 {
-    using System;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Util;
-
     /// <summary>
     ///     The reference period core.
     /// </summary>
@@ -76,20 +76,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             // These items are mandatory and thus should exist
             if (mutable.StartTime != null)
             {
-                this._startTime = new SdmxDateCore(mutable.StartTime, TimeFormatEnumType.DateTime);
+                _startTime = new SdmxDateCore(mutable.StartTime, TimeFormatEnumType.DateTime);
             }
 
             if (mutable.EndTime != null)
             {
-                this._endTime = new SdmxDateCore(mutable.EndTime, TimeFormatEnumType.DateTime);
+                _endTime = new SdmxDateCore(mutable.EndTime, TimeFormatEnumType.DateTime);
             }
 
-            if (this._startTime == null)
+            if (_startTime == null)
             {
                 throw new SdmxSemmanticException("ReferencePeriodCore - start time can not be null");
             }
 
-            if (this._endTime == null)
+            if (_endTime == null)
             {
                 throw new SdmxSemmanticException("ReferencePeriodCore - end time can not be null");
             }
@@ -120,14 +120,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 throw new ArgumentNullException("refPeriodType");
             }
 
-            this._startTime = new SdmxDateCore(refPeriodType.startTime, TimeFormatEnumType.DateTime);
-            this._endTime = new SdmxDateCore(refPeriodType.endTime, TimeFormatEnumType.DateTime);
-            if (this._startTime == null)
+            _startTime = new SdmxDateCore(refPeriodType.startTime, TimeFormatEnumType.DateTime);
+            _endTime = new SdmxDateCore(refPeriodType.endTime, TimeFormatEnumType.DateTime);
+            if (_startTime == null)
             {
                 throw new SdmxSemmanticException("ReferencePeriodCore - start time can not be null");
             }
 
-            if (this._endTime == null)
+            if (_endTime == null)
             {
                 throw new SdmxSemmanticException("ReferencePeriodCore - start time can not be null");
             }
@@ -140,7 +140,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this._endTime;
+                return _endTime;
             }
         }
 
@@ -151,7 +151,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this._startTime;
+                return _startTime;
             }
         }
 
@@ -181,15 +181,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var that = (IReferencePeriod)sdmxObject;
-                if (!ObjectUtil.Equivalent(this._startTime, that.StartTime))
+                if (!ObjectUtil.Equivalent(_startTime, that.StartTime))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._endTime, that.EndTime))
+                if (!ObjectUtil.Equivalent(_endTime, that.EndTime))
                 {
                     return false;
                 }

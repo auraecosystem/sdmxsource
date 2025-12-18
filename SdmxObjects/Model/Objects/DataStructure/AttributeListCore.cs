@@ -21,27 +21,27 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+
+using Attribute = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.Attribute;
+using AttributeType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.AttributeType;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Collections.ObjectModel;
-    using System.Linq;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-
-    using Attribute = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.Attribute;
-    using AttributeType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.AttributeType;
-
     /// <summary>
     ///     The attributeObject list core.
     /// </summary>
@@ -51,7 +51,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     The attributes.
         /// </summary>
-        private readonly IList<IAttributeObject> _attributes;
+        private readonly List<IAttributeObject> _attributes;
 
         /// <summary>
         ///     The metadata attribute usage
@@ -76,17 +76,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 throw new ArgumentNullException("itemMutableObject");
             }
 
-            this._attributes = new List<IAttributeObject>();
+            _attributes = new List<IAttributeObject>();
             if (itemMutableObject.Attributes != null)
             {
                 foreach (IAttributeMutableObject currentAttribute in itemMutableObject.Attributes)
                 {
-                    this._attributes.Add(new AttributeObjectCore(currentAttribute, this));
+                    _attributes.Add(new AttributeObjectCore(currentAttribute, this));
                 }
             }
             if (itemMutableObject.MetadataAttributes != null)
             {
-                this._metadataAttributeUsage.AddRange(itemMutableObject.MetadataAttributes
+                _metadataAttributeUsage.AddRange(itemMutableObject.MetadataAttributes
                     .Select(ma => new MetadataAttributeUsageCore(ma, this)));
             }
         }
@@ -113,19 +113,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 throw new ArgumentNullException("attributeList");
             }
 
-            this._attributes = new List<IAttributeObject>();
+            _attributes = new List<IAttributeObject>();
             if (attributeList.Attribute != null)
             {
                 foreach (Attribute currentAttribute in attributeList.Attribute)
                 {
-                    this._attributes.Add(new AttributeObjectCore(currentAttribute.Content, this));
+                    _attributes.Add(new AttributeObjectCore(currentAttribute.Content, this));
                 }
             }
             if (attributeList.ReportingYearStartDay != null)
             {
                 foreach (var reportingYearStartDay in attributeList.ReportingYearStartDay)
                 {
-                    this._attributes.Add(new AttributeObjectCore(reportingYearStartDay.Content, this));
+                    _attributes.Add(new AttributeObjectCore(reportingYearStartDay.Content, this));
                 }
             }
         }
@@ -175,12 +175,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 throw new ArgumentNullException("keyFamily");
             }
 
-            this._attributes = new List<IAttributeObject>();
+            _attributes = new List<IAttributeObject>();
             if (keyFamily.Components != null && keyFamily.Components.Attribute != null)
             {
                 foreach (AttributeType currentAttribute in keyFamily.Components.Attribute)
                 {
-                    this._attributes.Add(new AttributeObjectCore(currentAttribute, this, conceptRoleBuilder));
+                    _attributes.Add(new AttributeObjectCore(currentAttribute, this, conceptRoleBuilder));
                 }
             }
         }
@@ -218,13 +218,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 throw new ArgumentNullException("keyFamily");
             }
 
-            this._attributes = new List<IAttributeObject>();
+            _attributes = new List<IAttributeObject>();
             if (keyFamily.Components != null && keyFamily.Components.Attribute != null)
             {
                 foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.AttributeType currentAttribute in
                     keyFamily.Components.Attribute)
                 {
-                    this._attributes.Add(new AttributeObjectCore(currentAttribute, this));
+                    _attributes.Add(new AttributeObjectCore(currentAttribute, this));
                 }
             }
         }
@@ -236,7 +236,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                return new List<IAttributeObject>(this._attributes);
+                return new List<IAttributeObject>(_attributes);
             }
         }
 
@@ -247,7 +247,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
         /// <inheritdoc/>
         public IList<IMetadataAttributeUsage> MetadataAttributes => 
-            new ReadOnlyCollection<IMetadataAttributeUsage>(this._metadataAttributeUsage);
+            new ReadOnlyCollection<IMetadataAttributeUsage>(_metadataAttributeUsage);
 
         /// <summary>
         ///     The deep equals.
@@ -266,21 +266,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var that = (IAttributeList)sdmxObject;
 
-                if (!this.Equivalent(this._attributes, that.Attributes, includeFinalProperties))
+                if (!Equivalent(_attributes, that.Attributes, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this._metadataAttributeUsage, that.MetadataAttributes, includeFinalProperties))
+                if (!Equivalent(_metadataAttributeUsage, that.MetadataAttributes, includeFinalProperties))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsIdentifiable(that, includeFinalProperties);
+                return DeepEqualsIdentifiable(that, includeFinalProperties);
             }
 
             return false;
@@ -295,7 +295,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this._attributes, composites);
+            AddToCompositeSet(_attributes, composites);
             return composites;
         }
     }

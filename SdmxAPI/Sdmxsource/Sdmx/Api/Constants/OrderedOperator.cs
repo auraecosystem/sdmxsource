@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="OrderedOperator.cs" company="EUROSTAT">
 //   Date Created : 2013-05-17
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,18 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+using Org.Sdmxsource.Sdmx.Api.Exception;
+
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    #region Using directives
-
-    using System;
-    using System.Collections.Generic;
-    using System.Text;
-
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-
-    #endregion
-
     /// <summary>
     ///     For a 2.1 REST data query, this enumeration contains a list of the parameters.
     ///     <p />
@@ -150,7 +148,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private OrderedOperator(OrderedOperatorEnumType enumType, string ordOperator)
             : base(enumType)
         {
-            this._ordOperator = ordOperator;
+            _ordOperator = ordOperator;
         }
 
         /// <summary>
@@ -171,7 +169,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._ordOperator;
+                return _ordOperator;
             }
         }
 
@@ -243,7 +241,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// </returns>
         public override string ToString()
         {
-            return this._ordOperator;
+            return _ordOperator;
         }
     }
 }

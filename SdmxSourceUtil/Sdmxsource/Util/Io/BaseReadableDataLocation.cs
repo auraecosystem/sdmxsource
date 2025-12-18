@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="BaseReadableDataLocation.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,14 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Concurrent;
+using System.IO;
+
+using Org.Sdmxsource.Sdmx.Api.Util;
+
 namespace Org.Sdmxsource.Util.Io
 {
-    using System;
-    using System.Collections.Concurrent;
-    using System.IO;
-
-    using Org.Sdmxsource.Sdmx.Api.Util;
-
     /// <summary>
     ///     The base readable data location.
     /// </summary>
@@ -61,7 +61,7 @@ namespace Org.Sdmxsource.Util.Io
         /// </summary>
         public void Close()
         {
-            this.Dispose();
+            Dispose();
         }
 
         /// <summary>
@@ -70,7 +70,7 @@ namespace Org.Sdmxsource.Util.Io
         /// <filterpriority>2</filterpriority>
         public void Dispose()
         {
-            this.Dispose(true);
+            Dispose(true);
             GC.SuppressFinalize(this);
         }
 
@@ -82,7 +82,7 @@ namespace Org.Sdmxsource.Util.Io
         /// </param>
         protected void AddDisposable(IDisposable disposable)
         {
-            this._disposables.Enqueue(disposable);
+            _disposables.Enqueue(disposable);
         }
 
         /// <summary>
@@ -96,10 +96,10 @@ namespace Org.Sdmxsource.Util.Io
         {
             if (dispose)
             {
-                while (this._disposables.Count > 0)
+                while (_disposables.Count > 0)
                 {
                     IDisposable disposable;
-                    if (this._disposables.TryDequeue(out disposable))
+                    if (_disposables.TryDequeue(out disposable))
                     {
                         disposable.Dispose();
                     }

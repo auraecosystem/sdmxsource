@@ -23,9 +23,7 @@
 // -----------------------------------------------------------------------
 using System;
 using System.Collections.Generic;
-using System.Text;
 using Org.Sdmxsource.Sdmx.Api.Constants;
-using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
 using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Sdmx.Api.Model.Diff;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -43,9 +41,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
     /// </summary>
     public class HierarchyAssociationCore : MaintainableObjectCore<IHierarchyAssociation,IHierarchyAssociationMutableObject>, IHierarchyAssociation
     {
-        private ICrossReference hierarchyRef;
-        private ICrossReference linkRef;
-        private ICrossReference contextRef;
+        private CrossReferenceImpl hierarchyRef;
+        private CrossReferenceImpl linkRef;
+        private CrossReferenceImpl contextRef;
 
         /// <summary>
         /// <inheritdoc/>
@@ -94,11 +92,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn.ToString());
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn.ToString());
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn.ToString());
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn.ToString());
             }
         }
 
@@ -108,7 +106,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <exception cref="SdmxSemmanticException"></exception>
         protected void Validate()
         {
-            if (!this.IsExternalReference.IsTrue)
+            if (!IsExternalReference.IsTrue)
             {
                 if (hierarchyRef == null)
                 {
@@ -141,27 +139,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 return false;
             }
 
-            if (bean.StructureType == this.StructureType)
+            if (bean.StructureType == StructureType)
             {
                 IHierarchyAssociation that = (IHierarchyAssociation)bean;
                 bool returnVal = true;
 
-                if (!this.Equivalent(hierarchyRef, that.HierarchyRef, "Hierarchy Reference", diff))
+                if (!Equivalent(hierarchyRef, that.HierarchyRef, "Hierarchy Reference", diff))
                 {
                     returnVal = false;
                 }
 
-                if (!this.Equivalent(linkRef, that.LinkedStructureRef, "Linked Structure", diff))
+                if (!Equivalent(linkRef, that.LinkedStructureRef, "Linked Structure", diff))
                 {
                     returnVal = false;
                 }
 
-                if (!this.Equivalent(contextRef, that.ContextStructureRef, "Context Structure", diff))
+                if (!Equivalent(contextRef, that.ContextStructureRef, "Context Structure", diff))
                 {
                     returnVal = false;
                 }
 
-                return this.DeepEqualsInternal(that, includeFinalProperties, diff) && returnVal;
+                return DeepEqualsInternal(that, includeFinalProperties, diff) && returnVal;
             }
 
             return false;

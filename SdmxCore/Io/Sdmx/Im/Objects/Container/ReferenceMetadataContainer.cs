@@ -21,19 +21,19 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+using System.Linq;
+using Io.Sdmx.Api.Sdmx.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Refmetadata;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+
 namespace Io.Sdmx.Im.Objects.Container
 {
-    using System.Collections.Generic;
-    using System.Linq;
-    using Io.Sdmx.Api.Sdmx.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Refmetadata;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-
     public class ReferenceMetadataContainer : MetadataContainer, IReferenceMetadataContainer
     {
 
-        private ISet<IReportedMetadataSetObject> _set;
+        private HashSet<IReportedMetadataSetObject> _set;
 
         public ISet<IReportedMetadataSetObject> ReferenceMetadata
         {

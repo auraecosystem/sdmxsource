@@ -21,29 +21,29 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Text.RegularExpressions;
+
+using log4net;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+
+using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util.Extensions;
+using TextFormatType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.TextFormatType;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Collections.ObjectModel;
-    using System.Linq;
-    using System.Text.RegularExpressions;
-
-    using log4net;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
-
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Extensions;
-    using TextFormatType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.TextFormatType;
-
     /// <summary>
     ///     The text format dataStructureObject core.
     /// </summary>
@@ -114,7 +114,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     The _start time.
         /// </summary>
-        private readonly ISdmxDate _startTime;
+        private readonly SdmxDateCore _startTime;
 
         /// <summary>
         ///     The _start value.
@@ -161,22 +161,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         public TextFormatObjectCore(ITextFormatMutableObject textFormatMutable, ISdmxObject parent)
             : base(textFormatMutable, parent)
         {
-            this._textType = textFormatMutable.TextType;
+            _textType = textFormatMutable.TextType;
             if (textFormatMutable.Sequence != null)
             {
-                this._isSequence = textFormatMutable.Sequence;
+                _isSequence = textFormatMutable.Sequence;
             }
 
-            this._maxLength = textFormatMutable.MaxLength;
-            this._minLength = textFormatMutable.MinLength;
-            this._startValue = textFormatMutable.StartValue;
-            this._endValue = textFormatMutable.EndValue;
-            this._maxValue = textFormatMutable.MaxValue;
-            this._minValue = textFormatMutable.MinValue;
-            this._interval = textFormatMutable.Interval;
-            this._timeInterval = textFormatMutable.TimeInterval;
-            this._decimals = textFormatMutable.Decimals;
-            this._pattern = textFormatMutable.Pattern;
+            _maxLength = textFormatMutable.MaxLength;
+            _minLength = textFormatMutable.MinLength;
+            _startValue = textFormatMutable.StartValue;
+            _endValue = textFormatMutable.EndValue;
+            _maxValue = textFormatMutable.MaxValue;
+            _minValue = textFormatMutable.MinValue;
+            _interval = textFormatMutable.Interval;
+            _timeInterval = textFormatMutable.TimeInterval;
+            _decimals = textFormatMutable.Decimals;
+            _pattern = textFormatMutable.Pattern;
 
             // This is correct. See SDMXRI-488
             // workaround Multilingual was true in the past for metadata attributes
@@ -184,22 +184,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             // https://github.com/sdmx-twg/sdmx-json/blob/71fe5eaa9fcd29e3c15f2f0216a19b9b650b1dbd/metadata-message/docs/1-sdmx-json-field-guide.md?plain=1#L337
             if (_textType != null && !_textType.EnumType.IsOneOf(TextEnumType.String, TextEnumType.Xhtml))
             {
-                this._multilingual = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+                _multilingual = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             }
             else if (!(parent is IMetadataAttributeObject) && (textFormatMutable.Multilingual == null || textFormatMutable.Multilingual.IsUnset()))
             {
-                this._multilingual = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+                _multilingual = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             }
             else 
             {
-                this._multilingual = textFormatMutable.Multilingual;
+                _multilingual = textFormatMutable.Multilingual;
             }
 
             if (textFormatMutable.SentinelValues != null)
             {
-                this._sentinelValues.AddRange(textFormatMutable.SentinelValues.Select(v => new SentinelValueCore(v, this)));
+                _sentinelValues.AddRange(textFormatMutable.SentinelValues.Select(v => new SentinelValueCore(v, this)));
             }
-            this.Validate();
+            Validate();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -229,82 +229,82 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             if (textFormatType.textType != null)
             {
-                this._textType = TextTypeUtil.GetTextType(textFormatType.textType);
+                _textType = TextTypeUtil.GetTextType(textFormatType.textType);
             }
 
             // This is correct as the default value is true. So only if it is false we need to set it
             // See SDMXRI-488 for more information
-            if (textFormatType.textType != null && (this._textType.EnumType == TextEnumType.String || this._textType.EnumType == TextEnumType.Xhtml) && parent.Parent.StructureType.EnumType == SdmxStructureEnumType.MetadataAttribute)
+            if (textFormatType.textType != null && (_textType.EnumType == TextEnumType.String || _textType.EnumType == TextEnumType.Xhtml) && parent.Parent.StructureType.EnumType == SdmxStructureEnumType.MetadataAttribute)
             {
-                this._multilingual = TertiaryBool.ParseBoolean(textFormatType.isMultiLingual);
+                _multilingual = TertiaryBool.ParseBoolean(textFormatType.isMultiLingual);
             }
 
             if (textFormatType.isSequence != null && textFormatType.isSequence.Value)
             {
-                this._isSequence = TertiaryBool.ParseBoolean(textFormatType.isSequence.Value);
+                _isSequence = TertiaryBool.ParseBoolean(textFormatType.isSequence.Value);
             }
 
             if (textFormatType.maxLength.HasValue)
             {
-                this._maxLength = (long?)textFormatType.maxLength;
+                _maxLength = (long?)textFormatType.maxLength;
             }
 
             if (textFormatType.minLength != null)
             {
-                this._minLength = (long?)textFormatType.minLength;
+                _minLength = (long?)textFormatType.minLength;
             }
 
             if (textFormatType.startValue.HasValue)
             {
-                this._startValue = textFormatType.startValue.Value;
+                _startValue = textFormatType.startValue.Value;
             }
 
             if (textFormatType.endValue.HasValue)
             {
-                this._endValue = textFormatType.endValue.Value;
+                _endValue = textFormatType.endValue.Value;
             }
 
             if (textFormatType.maxValue.HasValue)
             {
-                this._maxValue = textFormatType.maxValue.Value;
+                _maxValue = textFormatType.maxValue.Value;
             }
 
             if (textFormatType.minValue.HasValue)
             {
-                this._minValue = (long)textFormatType.minValue.Value;
+                _minValue = (long)textFormatType.minValue.Value;
             }
 
             if (textFormatType.interval.HasValue)
             {
-                this._interval = textFormatType.interval.Value;
+                _interval = textFormatType.interval.Value;
             }
 
             if (textFormatType.timeInterval != null)
             {
-                this._timeInterval = textFormatType.timeInterval.ToString();
+                _timeInterval = textFormatType.timeInterval.ToString();
             }
 
             if (textFormatType.decimals.HasValue)
             {
-                this._decimals = (long)textFormatType.decimals.Value;
+                _decimals = (long)textFormatType.decimals.Value;
             }
 
             if (!string.IsNullOrEmpty(textFormatType.pattern))
             {
-                this._pattern = textFormatType.pattern;
+                _pattern = textFormatType.pattern;
             }
 
             if (textFormatType.endTime != null)
             {
-                this._endTime = new SdmxDateCore(textFormatType.endTime.ToString());
+                _endTime = new SdmxDateCore(textFormatType.endTime.ToString());
             }
 
             if (textFormatType.startTime != null)
             {
-                this._startTime = new SdmxDateCore(textFormatType.startTime.ToString());
+                _startTime = new SdmxDateCore(textFormatType.startTime.ToString());
             }
 
-            this.Validate();
+            Validate();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -335,55 +335,55 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 string textType = textFormat.textType;
 
-                this._textType = BuildTextType(textType);
+                _textType = BuildTextType(textType);
 
                 if (textFormat.isSequence.HasValue)
                 {
-                    this._isSequence = TertiaryBool.ParseBoolean(textFormat.isSequence);
+                    _isSequence = TertiaryBool.ParseBoolean(textFormat.isSequence);
                 }
 
                 if (textFormat.maxLength.HasValue)
                 {
-                    this._maxLength = (long?)textFormat.maxLength;
+                    _maxLength = (long?)textFormat.maxLength;
                 }
 
                 if (textFormat.minLength.HasValue)
                 {
-                    this._minLength = (long?)textFormat.minLength;
+                    _minLength = (long?)textFormat.minLength;
                 }
 
                 if (textFormat.startValue.HasValue)
                 {
-                    this._startValue = (decimal)textFormat.startValue.Value;
+                    _startValue = (decimal)textFormat.startValue.Value;
                 }
 
                 if (textFormat.endValue.HasValue)
                 {
-                    this._endValue = new decimal(textFormat.endValue.Value);
+                    _endValue = new decimal(textFormat.endValue.Value);
                 }
 
                 if (textFormat.interval.HasValue)
                 {
-                    this._interval = new decimal(textFormat.interval.Value);
+                    _interval = new decimal(textFormat.interval.Value);
                 }
 
                 if (textFormat.timeInterval != null)
                 {
-                    this._timeInterval = textFormat.timeInterval.ToString();
+                    _timeInterval = textFormat.timeInterval.ToString();
                 }
 
                 if (textFormat.decimals.HasValue)
                 {
-                    this._decimals = (long)textFormat.decimals.Value;
+                    _decimals = (long)textFormat.decimals.Value;
                 }
 
                 if (!string.IsNullOrEmpty(textFormat.pattern))
                 {
-                    this._pattern = textFormat.pattern;
+                    _pattern = textFormat.pattern;
                 }
             }
 
-            this.Validate();
+            Validate();
         }
 
         /// <summary>
@@ -393,7 +393,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._decimals;
+                return _decimals;
             }
         }
 
@@ -408,7 +408,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._endTime;
+                return _endTime;
             }
         }
 
@@ -419,7 +419,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._endValue;
+                return _endValue;
             }
         }
 
@@ -430,7 +430,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._interval;
+                return _interval;
             }
         }
 
@@ -441,7 +441,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._maxLength;
+                return _maxLength;
             }
         }
 
@@ -452,7 +452,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._maxValue;
+                return _maxValue;
             }
         }
 
@@ -463,7 +463,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._minLength;
+                return _minLength;
             }
         }
 
@@ -474,7 +474,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._minValue;
+                return _minValue;
             }
         }
 
@@ -485,7 +485,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._multilingual;
+                return _multilingual;
             }
         }
 
@@ -496,12 +496,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._pattern;
+                return _pattern;
             }
         }
 
         /// <inheritdoc/>
-        public IList<ISentinelValue> SentinelValues => new ReadOnlyCollection<ISentinelValue>(this._sentinelValues);
+        public IList<ISentinelValue> SentinelValues => new ReadOnlyCollection<ISentinelValue>(_sentinelValues);
 
         /// <summary>
         ///     Gets whether the values are intended to be ordered, and it may work in combination with the interval attribute
@@ -514,7 +514,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._isSequence;
+                return _isSequence;
             }
         }
 
@@ -525,7 +525,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._startTime;
+                return _startTime;
             }
         }
 
@@ -536,7 +536,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._startValue;
+                return _startValue;
             }
         }
 
@@ -547,7 +547,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._textType;
+                return _textType;
             }
         }
 
@@ -558,7 +558,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this._timeInterval;
+                return _timeInterval;
             }
         }
 
@@ -579,85 +579,85 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var that = (ITextFormat)sdmxObject;
-                if (!ObjectUtil.Equivalent(this._textType, that.TextType))
+                if (!ObjectUtil.Equivalent(_textType, that.TextType))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._isSequence, that.Sequence))
+                if (!ObjectUtil.Equivalent(_isSequence, that.Sequence))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._multilingual, that.Multilingual))
+                if (!ObjectUtil.Equivalent(_multilingual, that.Multilingual))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._minLength, that.MinLength))
+                if (!ObjectUtil.Equivalent(_minLength, that.MinLength))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._maxLength, that.MaxLength))
+                if (!ObjectUtil.Equivalent(_maxLength, that.MaxLength))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._minValue, that.MinValue))
+                if (!ObjectUtil.Equivalent(_minValue, that.MinValue))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._maxValue, that.MaxValue))
+                if (!ObjectUtil.Equivalent(_maxValue, that.MaxValue))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._startValue, that.StartValue))
+                if (!ObjectUtil.Equivalent(_startValue, that.StartValue))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._endValue, that.EndValue))
+                if (!ObjectUtil.Equivalent(_endValue, that.EndValue))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._interval, that.Interval))
+                if (!ObjectUtil.Equivalent(_interval, that.Interval))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._timeInterval, that.TimeInterval))
+                if (!ObjectUtil.Equivalent(_timeInterval, that.TimeInterval))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._decimals, that.Decimals))
+                if (!ObjectUtil.Equivalent(_decimals, that.Decimals))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._pattern, that.Pattern))
+                if (!ObjectUtil.Equivalent(_pattern, that.Pattern))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._startTime, that.StartTime))
+                if (!ObjectUtil.Equivalent(_startTime, that.StartTime))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._endTime, that.EndTime))
+                if (!ObjectUtil.Equivalent(_endTime, that.EndTime))
                 {
                     return false;
                 }
 
-                if (!Equivalent(this._sentinelValues, that.SentinelValues, includeFinalProperties))
+                if (!Equivalent(_sentinelValues, that.SentinelValues, includeFinalProperties))
                 {
                     return false;
                 }
@@ -778,76 +778,76 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (this._minLength != null)
+            if (_minLength != null)
             {
-                if (this._minLength == 0)
+                if (_minLength == 0)
                 {
                     _log.Debug("Text format of 0 converted to 1");
-                    this._minLength = 1;
+                    _minLength = 1;
                 }
-                else if (this._minLength < 0)
+                else if (_minLength < 0)
                 {
                     throw new SdmxSemmanticException(
                         "Invalid Text Format, min length must be a positive integer - got "
-                        + this._minLength);
+                        + _minLength);
                 }
             }
 
-            if (this._maxLength <= 0)
+            if (_maxLength <= 0)
             {
                 throw new SdmxSemmanticException(
                     "Invalid Text Format, max length must be a positive integer - got "
-                    + this._maxLength);
+                    + _maxLength);
             }
 
-            if (this._minLength != null && this._maxLength != null)
+            if (_minLength != null && _maxLength != null)
             {
-                if (this._minLength.Value > this._maxLength.Value)
+                if (_minLength.Value > _maxLength.Value)
                 {
                     throw new SdmxSemmanticException(
                         "Invalid Text Format, min length can not be greater then max length");
                 }
             }
 
-            if (this._minValue != null && this._maxValue != null)
+            if (_minValue != null && _maxValue != null)
             {
-                if (this._minValue.Value > this._maxValue)
+                if (_minValue.Value > _maxValue)
                 {
                     throw new SdmxSemmanticException("Invalid Text Format, min value can not be greater then max value");
                 }
             }
 
-            if (this._decimals <= 0)
+            if (_decimals <= 0)
             {
                 throw new SdmxSemmanticException(
                     "Invalid Text Format, decimals must be a positive integer - got "
-                    + this._decimals);
+                    + _decimals);
             }
 
-            if (this._startTime != null && this._endTime != null)
+            if (_startTime != null && _endTime != null)
             {
-                if (this._startTime.IsLater(this._endTime))
+                if (_startTime.IsLater(_endTime))
                 {
                     throw new SdmxSemmanticException("Invalid Text Format, start time can not be after end time");
                 }
             }
 
-            if (this._isSequence.IsTrue)
+            if (_isSequence.IsTrue)
             {
-                this.ValidateSequence();
+                ValidateSequence();
             }
             else
             {
-                this.ValidateNonSequence();
+                ValidateNonSequence();
             }
 
-            if (!string.IsNullOrWhiteSpace(this._timeInterval))
+            if (!string.IsNullOrWhiteSpace(_timeInterval))
             {
                 // Validate that the time interval matches the allowed xs:duration format PnYnMnDTnHnMnS - Use the RegEx, and make sure the string
                 // is greater then length 1, as the regex does not ensure that there is any content after the P
                 // The Regex ensures if there is anything after the P, it is of the valid type, example P5Y and P91DT12M are both valid formats
                 // Pattern timeIntervalPattern = ILOG.J2CsMapping.Text.Pattern.Compile("P(([0-9]+Y)?([0-9]+M)?([0-9]+D)?)(T([0-9]+H)?([0-9]+M)?([0-9]+S)?)?");
-                if (this._timeInterval.Length == 1 || !_timeIntervalRegex.IsMatch(this._timeInterval))
+                if (_timeInterval.Length == 1 || !_timeIntervalRegex.IsMatch(_timeInterval))
                 {
                     throw new SdmxSemmanticException(
                         "Invalid time interval, pattern must be PnYnMnDTnHnMnS, where n=positive integer, and each section is optional after each n (example P5Y)");
@@ -869,22 +869,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </exception>
         private void ValidateNonSequence()
         {
-            if (!string.IsNullOrWhiteSpace(this._timeInterval))
+            if (!string.IsNullOrWhiteSpace(_timeInterval))
             {
                 throw new SdmxSemmanticException("Invalid Text Format, time interval can only be set if isSequence is set to true");
             }
 
-            if (this._startTime != null)
+            if (_startTime != null)
             {
                 throw new SdmxSemmanticException("Invalid Text Format, start time can only be set if isSequence is set to true");
             }
 
-            if (this._interval != null)
+            if (_interval != null)
             {
                 throw new SdmxSemmanticException("Invalid Text Format, interval can only be set if isSequence is set to true");
             }
 
-            if (this._startValue != null)
+            if (_startValue != null)
             {
                 throw new SdmxSemmanticException("Invalid Text Format, start value can only be set if isSequence is set to true");
             }
@@ -902,17 +902,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </exception>
         private void ValidateSequence()
         {
-            if (this._timeInterval == null && this._interval == null)
+            if (_timeInterval == null && _interval == null)
             {
                 throw new SdmxSemmanticException("Invalid Text Format, time interval or interval must be set if isSequence is set to true");
             }
 
-            if (!string.IsNullOrWhiteSpace(this._timeInterval) && this._startTime == null)
+            if (!string.IsNullOrWhiteSpace(_timeInterval) && _startTime == null)
             {
                 throw new SdmxSemmanticException("Invalid Text Format, start time must be set if time interval is set");
             }
 
-            if (this._interval != null && this._startValue == null)
+            if (_interval != null && _startValue == null)
             {
                 throw new SdmxSemmanticException("Invalid Text Format, start value must be set if interval is set");
             }

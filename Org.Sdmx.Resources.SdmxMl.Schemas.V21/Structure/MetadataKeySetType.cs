@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="MetadataKeySetType.cs" company="EUROSTAT">
 //   Date Created : 2016-08-08
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -27,12 +27,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
 {
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-
     /// <summary>
     /// The metadata key set type.
     /// </summary>
@@ -48,7 +48,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         {
             get
             {
-                return this.GetTypedKey<MetadataKeyType>();
+                return GetTypedKey<MetadataKeyType>();
             }
         }
     }

@@ -21,18 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.IO;
+using System.Text;
+
+using log4net;
+
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Util.Io;
+using Org.Sdmxsource.Util.Text;
+
 namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
 {
-    using System;
-    using System.IO;
-    using System.Text;
-
-    using log4net;
-
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Util.Io;
-    using Org.Sdmxsource.Util.Text;
-
     /// <summary>
     ///     The file reader implementation.
     /// </summary>
@@ -105,9 +105,9 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors", Justification = "This seems to work. We follow SdmxSource Java design.")]
         public FileReaderImpl(IReadableDataLocation dataFile, string endOfLineTag)
         {
-            this._dataFile = dataFile;
-            this._endOfLineTag = endOfLineTag;
-            this.ResetReader();
+            _dataFile = dataFile;
+            _endOfLineTag = endOfLineTag;
+            ResetReader();
         }
 
         /// <summary>
@@ -125,10 +125,10 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors", Justification = "This seems to work. We follow SdmxSource Java design.")]
         public FileReaderImpl(IReadableDataLocation dataFile, string endOfLineTag, Encoding charset)
         {
-            this._dataFile = dataFile;
-            this._endOfLineTag = endOfLineTag;
-            this._charset = charset;
-            this.ResetReader();
+            _dataFile = dataFile;
+            _endOfLineTag = endOfLineTag;
+            _charset = charset;
+            ResetReader();
         }
 
         /// <summary>
@@ -149,11 +149,11 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors", Justification = "This seems to work. We follow SdmxSource Java design.")]
         public FileReaderImpl(IReadableDataLocation dataFile, string endOfLineTag, int startindex, int endIndex)
         {
-            this._dataFile = dataFile;
-            this._endOfLineTag = endOfLineTag;
-            this._startIndex = startindex;
-            this._endIndex = endIndex;
-            this.ResetReader();
+            _dataFile = dataFile;
+            _endOfLineTag = endOfLineTag;
+            _startIndex = startindex;
+            _endIndex = endIndex;
+            ResetReader();
         }
 
         /// <summary>
@@ -182,12 +182,12 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
             int endIndex, 
             Encoding charset)
         {
-            this._dataFile = dataFile;
-            this._endOfLineTag = endOfLineTag;
-            this._startIndex = startindex;
-            this._endIndex = endIndex;
-            this._charset = charset;
-            this.ResetReader();
+            _dataFile = dataFile;
+            _endOfLineTag = endOfLineTag;
+            _startIndex = startindex;
+            _endIndex = endIndex;
+            _charset = charset;
+            ResetReader();
         }
 
         /// <summary>
@@ -200,12 +200,12 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         {
             get
             {
-                return this._currentLine;
+                return _currentLine;
             }
 
             protected set
             {
-                this._currentLine = value;
+                _currentLine = value;
             }
         }
 
@@ -221,7 +221,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         {
             get
             {
-                return this._backLine;
+                return _backLine;
             }
         }
 
@@ -235,7 +235,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         {
             get
             {
-                return this._filePosition;
+                return _filePosition;
             }
         }
 
@@ -254,15 +254,15 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         {
             get
             {
-                if (this._backLine)
+                if (_backLine)
                 {
-                    this._backLine = false;
-                    return this._currentLine;
+                    _backLine = false;
+                    return _currentLine;
                 }
 
-                if (this.MoveNext())
+                if (MoveNext())
                 {
-                    return this.CurrentLine;
+                    return CurrentLine;
                 }
 
                 return null;
@@ -279,12 +279,12 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         {
             get
             {
-                return this._backLine;
+                return _backLine;
             }
 
             set
             {
-                this._backLine = value;
+                _backLine = value;
             }
         }
 
@@ -298,12 +298,12 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         {
             get
             {
-                return this._dataFile;
+                return _dataFile;
             }
 
             set
             {
-                this._dataFile = value;
+                _dataFile = value;
             }
         }
 
@@ -317,12 +317,12 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         {
             get
             {
-                return this._filePosition;
+                return _filePosition;
             }
 
             set
             {
-                this._filePosition = value;
+                _filePosition = value;
             }
         }
 
@@ -331,7 +331,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         /// </summary>
         public void Close()
         {
-            this.Dispose();
+            Dispose();
         }
 
         /// <summary>
@@ -342,7 +342,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         /// </param>
         public void CopyToStream(Stream output)
         {
-            StreamUtil.CopyStream(this._dataFile.InputStream, output);
+            StreamUtil.CopyStream(_dataFile.InputStream, output);
         }
 
         /// <summary>
@@ -350,7 +350,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         /// </summary>
         public void Dispose()
         {
-            this.Dispose(true);
+            Dispose(true);
             GC.SuppressFinalize(this);
         }
 
@@ -359,7 +359,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         /// </summary>
         public void MoveBackLine()
         {
-            this._backLine = true;
+            _backLine = true;
         }
 
         /// <summary>
@@ -370,25 +370,25 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         /// </returns>
         public virtual bool MoveNext()
         {
-            if (this._filePosition == this._endIndex)
+            if (_filePosition == _endIndex)
             {
-                this._currentLine = null;
+                _currentLine = null;
                 return false;
             }
 
-            if (this._scanner.HasNext())
+            if (_scanner.HasNext())
             {
-                this._filePosition++;
-                this._currentLine = this._scanner.Next();
-                _log.DebugFormat("Move Next : {0}", this._currentLine);
+                _filePosition++;
+                _currentLine = _scanner.Next();
+                _log.DebugFormat("Move Next : {0}", _currentLine);
             }
             else
             {
-                this._currentLine = null;
+                _currentLine = null;
             }
 
-            this.CleanLine();
-            return !string.IsNullOrEmpty(this._currentLine);
+            CleanLine();
+            return !string.IsNullOrEmpty(_currentLine);
         }
 
         /// <summary>
@@ -396,20 +396,20 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         /// </summary>
         public void ResetReader()
         {
-            if (this._scanner != null)
+            if (_scanner != null)
             {
-                this._scanner.Close();
+                _scanner.Close();
             }
 
-            this._scanner = new Scanner(this._dataFile.InputStream, this._charset);
+            _scanner = new Scanner(_dataFile.InputStream, _charset);
 
-            this._scanner.UseDelimiter(this._endOfLineTag);
-            this._filePosition = 0;
-            if (this._startIndex > 0)
+            _scanner.UseDelimiter(_endOfLineTag);
+            _filePosition = 0;
+            if (_startIndex > 0)
             {
-                while (this._filePosition != this._startIndex)
+                while (_filePosition != _startIndex)
                 {
-                    this.MoveNext();
+                    MoveNext();
                 }
             }
         }
@@ -423,17 +423,17 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         /// </param>
         protected virtual void Dispose(bool managed)
         {
-            if (this._disposed)
+            if (_disposed)
             {
                 return;
             }
 
             if (managed)
             {
-                this._scanner.Close();
+                _scanner.Close();
             }
 
-            this._disposed = true;
+            _disposed = true;
         }
 
         /// <summary>
@@ -441,12 +441,12 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         /// </summary>
         private void CleanLine()
         {
-            if (this._currentLine != null)
+            if (_currentLine != null)
             {
-                this._currentLine = this._currentLine.Replace("\\u000A", string.Empty);
+                _currentLine = _currentLine.Replace("\\u000A", string.Empty);
 
                 // Removes all new-line characters 
-                this._currentLine = this._currentLine.Replace("\\u000D", string.Empty);
+                _currentLine = _currentLine.Replace("\\u000D", string.Empty);
 
                 // Removes all carriage-return characters
             }

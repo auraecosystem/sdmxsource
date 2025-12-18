@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using Io.Sdmx.Api.Singleton;
@@ -8,7 +7,6 @@ using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
 using Org.Sdmxsource.Sdmx.Util.Objects;
@@ -74,7 +72,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             return dsdBean.ImmutableInstance;
         }
 
-        private void BuildDataStructure(JsonReader jReader, IDataStructureMutableObject dsdBean)
+        private static void BuildDataStructure(JsonReader jReader, DataStructureMutableCore dsdBean)
         {
             while (jReader.MoveNext())
             {
@@ -108,7 +106,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             }
         }
 
-        private IMeasureListMutableObject ReadMeasureList(JsonReader jReader)
+        private static MeasureListMutableCore ReadMeasureList(JsonReader jReader)
         {
             var ret = new MeasureListMutableCore();
             while (jReader.MoveNext())
@@ -129,7 +127,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             return ret;
         }
 
-        private List<IMeasureMutableObject> ReadMeasures(JsonReader jReader)
+        private static List<IMeasureMutableObject> ReadMeasures(JsonReader jReader)
         {
             var retList = new List<IMeasureMutableObject>();
             while (jReader.MoveNext())
@@ -158,7 +156,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             return retList;
         }
 
-        private List<IGroupMutableObject> ReadGroups(JsonReader jReader)
+        private static List<IGroupMutableObject> ReadGroups(JsonReader jReader)
         {
             List<IGroupMutableObject> retList = new List<IGroupMutableObject>();
             while (jReader.MoveNext())
@@ -199,7 +197,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             return retList;
         }
 
-        private IDimensionListMutableObject ReadDimensions(JsonReader jReader)
+        private static IDimensionListMutableObject ReadDimensions(JsonReader jReader)
         {
             IDimensionListMutableObject dimList = new DimensionListMutableCore();
             while (jReader.MoveNext())
@@ -228,12 +226,12 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             return dimList;
         }
 
-        private void AddDimensions(List<IDimensionMutableObject> dims, IDimensionListMutableObject dimList)
+        private static void AddDimensions(List<IDimensionMutableObject> dims, IDimensionListMutableObject dimList)
         {
             dims.ForEach(dimList.AddDimension);
         }
 
-        private List<IDimensionMutableObject> ReadDims(JsonReader jReader, SdmxStructureEnumType dimensionType)
+        private static List<IDimensionMutableObject> ReadDims(JsonReader jReader, SdmxStructureEnumType dimensionType)
         {
             List<IDimensionMutableObject> rtestList = new List<IDimensionMutableObject>();
             while (jReader.MoveNext())
@@ -286,7 +284,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             return dim;
         }
 
-        private IAttributeListMutableObject GetAttributes(JsonReader jReader)
+        private static AttributeListMutableCore GetAttributes(JsonReader jReader)
         {
             var attrList = new AttributeListMutableCore();
             while (jReader.MoveNext())
@@ -357,12 +355,12 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
             return attrList;
         }
 
-        private List<IStructureReference> ReadConceptRoles(JsonReader jReader)
+        private static List<IStructureReference> ReadConceptRoles(JsonReader jReader)
         {
             return jReader.ReadStringArray().Select(item => new StructureReferenceImpl(item)).ToList<IStructureReference>();
         }
 
-        private void ReadAttributeRelationship(JsonReader jReader, IAttributeMutableObject atBean)
+        private static void ReadAttributeRelationship(JsonReader jReader, AttributeMutableCore atBean)
         {
             while (jReader.MoveNext())
             {

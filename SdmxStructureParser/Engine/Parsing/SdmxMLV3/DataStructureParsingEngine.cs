@@ -22,18 +22,16 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using System.Xml;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Text;
-    using System.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Util.Extensions;
-
     public class DataStructureParsingEngine : MaintainableParsingEngine<IDataStructureMutableObject>
     {
         protected override IMaintainableParserConfig<IDataStructureMutableObject> GetMaintainableParserConfig()
@@ -41,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
             return new DataStructureParserConfig(ParseDataStructureComponents2, ParseURN);
         }
 
-        private Dictionary<string, XmlParsingConsumer<T>> ParseAttributeRelationship<T>()
+        private static Dictionary<string, XmlParsingConsumer<T>> ParseAttributeRelationship<T>()
             where T : IAttributeRelationshipMutableObject
         {
             Dictionary<string, XmlParsingConsumer<T>> consumerMap = new Dictionary<string, XmlParsingConsumer<T>>();
@@ -73,9 +71,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
             return consumerMap;
         }
 
-        private IDimensionMutableObject ParseDimension(XmlReader reader, string endTag)
+        private DimensionMutableCore ParseDimension(XmlReader reader, string endTag)
         {
-            IDimensionMutableObject component = new DimensionMutableCore();
+            var component = new DimensionMutableCore();
             component.TimeDimension = endTag.Equals("TimeDimension");
             Dictionary<string, XmlParsingConsumer<IDimensionMutableObject>> consumerMap = 
                 new Dictionary<string, XmlParsingConsumer<IDimensionMutableObject>>();
@@ -83,9 +81,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
             return component;
         }
 
-        private IAttributeMutableObject ParseAttribute(XmlReader reader)
+        private AttributeMutableCore ParseAttribute(XmlReader reader)
         {
-            IAttributeMutableObject component = new AttributeMutableCore();
+            var component = new AttributeMutableCore();
             ParseUsage(reader, component);
             Dictionary<string, XmlParsingConsumer<IAttributeMutableObject>> consumerMap = 
                 new Dictionary<string, XmlParsingConsumer<IAttributeMutableObject>>();
@@ -95,7 +93,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
             return component;
         }
 
-        private Dictionary<string, XmlParsingConsumer<IAttributeMutableObject>> ParseMeasureRelationShip()
+        private static Dictionary<string, XmlParsingConsumer<IAttributeMutableObject>> ParseMeasureRelationShip()
         {
             Dictionary<string, XmlParsingConsumer<IAttributeMutableObject>> consumerMap = 
                 new Dictionary<string, XmlParsingConsumer<IAttributeMutableObject>>();
@@ -131,7 +129,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
         private IGroupMutableObject ParseGroup(XmlReader reader)
         {
             IGroupMutableObject groupMutableBean = new GroupMutableCore();
-            ParseIdentifiableNext(reader, groupMutableBean, this.ParseStartGroup());
+            ParseIdentifiableNext(reader, groupMutableBean, ParseStartGroup());
             return groupMutableBean;
         }
 
@@ -193,7 +191,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
             });
             consumerMap.Put("MeasureList", (bean, reader) => {
                 bean.MeasureList = new MeasureListMutableCore();
-                ParseAnnotableNext(reader, bean.MeasureList, this.ParseMeasureList());
+                ParseAnnotableNext(reader, bean.MeasureList, ParseMeasureList());
             });
 
             ParseNext(r, b, consumerMap);

@@ -21,23 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+using System.Text;
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common;
+using Org.Sdmxsource.Util;
+using System.Linq;
+
 namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
 {
-    using System.Collections.Generic;
-    using System.Security.Policy;
-    using System.Text;
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Extensions;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
-    using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Properties;
-    using System.Linq;
-
     public class RestStructureQueryWriterV2 : IStructureQueryWriter<StringBuilder>
     {
 
@@ -82,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
 
             this.stringBuilder = stringBuilder;
         }
-        private string GetResource(ICommonStructureQuery structureQuery)
+        private static string GetResource(ICommonStructureQuery structureQuery)
         {
             maint2PathV2.TryGetValue(structureQuery.MaintainableTarget, out var resource);
             if (ObjectUtil.ValidString(resource))
@@ -92,17 +87,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
             // copied from SdmxCore
             return structureQuery.MaintainableTarget.UrnClass.ToLower();
         }
-        private void AppendPathPart(StringBuilder sb, string append)
+        private static void AppendPathPart(StringBuilder sb, string append)
         {
             sb.Append(append).Append("/");
         }
 
-        private void AppendPathPart(StringBuilder sb, IList<string> append)
+        private static void AppendPathPart(StringBuilder sb, IList<string> append)
         {
             AppendPathPart(sb, string.Join(",", append));
         }
 
-        private void AppendPathWildCard(StringBuilder sb)
+        private static void AppendPathWildCard(StringBuilder sb)
         {
             AppendPathPart(sb, "*");
         }

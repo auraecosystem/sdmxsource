@@ -21,17 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Exception;
+
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    #region Using directives
-
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-
-    #endregion
-
     /// <summary>
     ///     The sdmx constants.
     /// </summary>
@@ -395,17 +393,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The version 1 to version 2 map.
         /// </summary>
-        private static readonly IDictionary<string, string> _version1ToVersion2Map = IntitV1ToV2Mapping();
+        private static readonly Dictionary<string, string> _version1ToVersion2Map = IntitV1ToV2Mapping();
 
         /// <summary>
         ///     The version 2 to version 1 map.
         /// </summary>
-        private static readonly IDictionary<string, string> _version2ToVersion1Map = IntitV2ToV1Mapping();
+        private static readonly Dictionary<string, string> _version2ToVersion1Map = IntitV2ToV1Mapping();
 
         /// <summary>
         ///     The namespace to schema
         /// </summary>
-        private static readonly IDictionary<string, string> _namespaceToSchema = IntitNamespaceToSchemaMapping();
+        private static readonly Dictionary<string, string> _namespaceToSchema = IntitNamespaceToSchemaMapping();
 
         /// <summary>
         ///     Gets the namespaces v 1.
@@ -414,7 +412,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                IList<string> allNamespaces = new List<string>();
+                var allNamespaces = new List<string>();
                 allNamespaces.Add(GenericNs10);
                 allNamespaces.Add(MessageNs10);
                 allNamespaces.Add(CompactNs10);
@@ -437,7 +435,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                IList<string> allNamespaces = new List<string>();
+                var allNamespaces = new List<string>();
                 allNamespaces.Add(GenericNs20);
                 allNamespaces.Add(MessageNs20);
                 allNamespaces.Add(CompactNs20);
@@ -460,7 +458,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                IList<string> allNamespaces = new List<string>();
+                var allNamespaces = new List<string>();
                 allNamespaces.Add(GenericNs21);
                 allNamespaces.Add(MessageNs21);
                 allNamespaces.Add(CompactNs21);
@@ -482,7 +480,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                IList<string> allNamespaces = new List<string>();
+                var allNamespaces = new List<string>();
                 allNamespaces.Add(MessageNs300);
                 allNamespaces.Add(StructureSpecificDataNs300);
                 allNamespaces.Add(CommonNs300);
@@ -504,7 +502,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                IList<string> allNamespaces = new List<string>();
+                var allNamespaces = new List<string>();
                 allNamespaces.Add(GenericNs20Registry);
                 allNamespaces.Add(MessageNs20Registry);
                 allNamespaces.Add(CompactNs20Registry);
@@ -694,9 +692,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <returns>
         ///     The v2 to v1 mapping
         /// </returns>
-        private static IDictionary<string, string> IntitNamespaceToSchemaMapping()
+        private static Dictionary<string, string> IntitNamespaceToSchemaMapping()
         {
-            IDictionary<string, string> retVal = new Dictionary<string, string>();
+            var retVal = new Dictionary<string, string>();
             retVal.Add(CommonNs10, "SDMXCommon.xsd");
             retVal.Add(CommonNs20, "SDMXCommon.xsd");
             retVal.Add(CommonNs21, "SDMXCommon.xsd");
@@ -740,9 +738,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         ///     Initialize SDMX v 1 to v 2 mapping.
         /// </summary>
         /// <returns> The SDMX v 1 to v 2 mapping </returns>
-        private static IDictionary<string, string> IntitV1ToV2Mapping()
+        private static Dictionary<string, string> IntitV1ToV2Mapping()
         {
-            IDictionary<string, string> retVal = new Dictionary<string, string>();
+            var retVal = new Dictionary<string, string>();
             retVal.Add(GenericNs10, GenericNs20);
             retVal.Add(MessageNs10, MessageNs20);
             retVal.Add(CompactNs10, CompactNs20);
@@ -764,9 +762,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <returns>
         ///     The v2 to v1 mapping
         /// </returns>
-        private static IDictionary<string, string> IntitV2ToV1Mapping()
+        private static Dictionary<string, string> IntitV2ToV1Mapping()
         {
-            IDictionary<string, string> retVal = new Dictionary<string, string>();
+            var retVal = new Dictionary<string, string>();
             retVal.Add(GenericNs20, GenericNs10);
             retVal.Add(MessageNs20, MessageNs10);
             retVal.Add(CompactNs20, CompactNs10);

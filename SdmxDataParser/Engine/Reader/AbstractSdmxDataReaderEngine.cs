@@ -21,32 +21,32 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Xml;
+
+using Estat.Sri.SdmxXmlConstants.Builder;
+
+using log4net;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.DataParser.Manager;
+using Org.Sdmxsource.Sdmx.DataParser.Model;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Util.Date;
+using Org.Sdmxsource.Sdmx.Util.Sdmx;
+using Org.Sdmxsource.Util.Attributes;
+
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
 {
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Linq;
-    using System.Xml;
-
-    using Estat.Sri.SdmxXmlConstants.Builder;
-
-    using log4net;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.DataParser.Manager;
-    using Org.Sdmxsource.Sdmx.DataParser.Model;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Util.Date;
-    using Org.Sdmxsource.Sdmx.Util.Sdmx;
-    using Org.Sdmxsource.Util.Attributes;
-
     /// <summary>
     ///     The abstract SDMX data reader engine.
     /// </summary>
@@ -65,7 +65,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <summary>
         ///     The concept automatic component unique identifier
         /// </summary>
-        private readonly IDictionary<string, string> _conceptToComponentId =
+        private readonly Dictionary<string, string> _conceptToComponentId =
             new Dictionary<string, string>(StringComparer.Ordinal);
 
         /// <summary>
@@ -86,7 +86,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <summary>
         ///     The XML reader builder
         /// </summary>
-        private readonly IXmlReaderBuilder _xmlReaderBuilder = new XmlReaderBuilder();
+        private readonly XmlReaderBuilder _xmlReaderBuilder = new XmlReaderBuilder();
 
         /// <summary>
         /// The _sdmx schema version.
@@ -162,10 +162,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             IDataStructureObject defaultDsd)
             : base(dataLocation, objectRetrieval, defaultDataflow, defaultDsd)
         {
-            this._sdmxSchemaVersion = SdmxSchema.GetFromEnum(SdmxMessageUtil.GetSchemaVersion(dataLocation));
-            this._isTwo = this._sdmxSchemaVersion.EnumType == SdmxSchemaEnumType.VersionTwo;
-            this._isTwoPointOne = this._sdmxSchemaVersion.EnumType == SdmxSchemaEnumType.VersionTwoPointOne;
-            this._isThreePointZero = _sdmxSchemaVersion.EnumType == SdmxSchemaEnumType.VersionThree;
+            _sdmxSchemaVersion = SdmxSchema.GetFromEnum(SdmxMessageUtil.GetSchemaVersion(dataLocation));
+            _isTwo = _sdmxSchemaVersion.EnumType == SdmxSchemaEnumType.VersionTwo;
+            _isTwoPointOne = _sdmxSchemaVersion.EnumType == SdmxSchemaEnumType.VersionTwoPointOne;
+            _isThreePointZero = _sdmxSchemaVersion.EnumType == SdmxSchemaEnumType.VersionThree;
         }
 
         /// <summary>
@@ -226,12 +226,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._groupId;
+                return _groupId;
             }
 
             set
             {
-                this._groupId = value;
+                _groupId = value;
             }
         }
 
@@ -245,7 +245,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._isTwo;
+                return _isTwo;
             }
         }
 
@@ -259,7 +259,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._isTwoPointOne;
+                return _isTwoPointOne;
             }
         }
 
@@ -273,7 +273,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._isThreePointZero;
+                return _isThreePointZero;
             }
         }
 
@@ -287,7 +287,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._noSeries;
+                return _noSeries;
             }
         }
 
@@ -301,7 +301,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._parser;
+                return _parser;
             }
         }
 
@@ -315,7 +315,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._runAheadParser;
+                return _runAheadParser;
             }
         }
 
@@ -326,7 +326,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._sdmxSchemaVersion;
+                return _sdmxSchemaVersion;
             }
         }
 
@@ -337,31 +337,31 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         public override void Reset()
         {
             base.Reset();
-            this.CloseStreams();
-            this._lastCall = LastCall.Null;
-            this.GroupId = null;
-            this._flatObs = null;
+            CloseStreams();
+            _lastCall = LastCall.Null;
+            GroupId = null;
+            _flatObs = null;
             try
             {
-                this._parseInputStream = this.DataLocation.InputStream;
-                this._parser = this._xmlReaderBuilder.Build(this._parseInputStream);
-                this._runAheadParserInputStream = this.DataLocation.InputStream;
-                this._runAheadParser = this._xmlReaderBuilder.Build(this._runAheadParserInputStream);
-                IHeaderRetrievalManager headerRetrievalManager = new DataHeaderRetrievalManager(
-                    this._parser, 
-                    this.DefaultDsd);
-                this.Header = headerRetrievalManager.Header;
+                _parseInputStream = DataLocation.InputStream;
+                _parser = _xmlReaderBuilder.Build(_parseInputStream);
+                _runAheadParserInputStream = DataLocation.InputStream;
+                _runAheadParser = _xmlReaderBuilder.Build(_runAheadParserInputStream);
+                var headerRetrievalManager = new DataHeaderRetrievalManager(
+                    _parser, 
+                    DefaultDsd);
+                Header = headerRetrievalManager.Header;
                 string dimensionAll = DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.All).Value;
 
                 // .NET Implementation note. Because we need to share the ProcessHeader with CrossSectionalDataReaderEngine
-                this._noSeries =
-                    this.Header.Structures.Any(
+                _noSeries =
+                    Header.Structures.Any(
                         reference => string.Equals(reference.DimensionAtObservation, dimensionAll));
             }
             catch (XmlException e)
             {
                 _log.Error("While reseting the reader and processing the header", e);
-                this.Close();
+                Close();
                 throw;
             }
         }
@@ -377,11 +377,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             if (managed)
             {
-                this.CloseStreams();
-                if (this.DataLocation != null)
+                CloseStreams();
+                if (DataLocation != null)
                 {
-                    this.DataLocation.Close();
-                    this.DataLocation = null;
+                    DataLocation.Close();
+                    DataLocation = null;
                 }
             }
 
@@ -399,13 +399,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </returns>
         protected string GetComponentId(string componentId)
         {
-            if (this.IsTwoPointOne || this.IsThreePointZero)
+            if (IsTwoPointOne || IsThreePointZero)
             {
                 return componentId;
             }
 
             string actualComponentId;
-            if (this._conceptToComponentId.TryGetValue(componentId, out actualComponentId))
+            if (_conceptToComponentId.TryGetValue(componentId, out actualComponentId))
             {
                 return actualComponentId;
             }
@@ -425,20 +425,20 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             {
                 // If the last call was to read the next series, then we are reading the one after that, so move on,
                 // Otherwise, if we're not on a series, group, or obs as series, move on
-                if (this._lastCall == LastCall.NextSeries
-                    || (this.DatasetPositionInternal != Api.Constants.DatasetPosition.Series
-                        && this.DatasetPositionInternal != Api.Constants.DatasetPosition.Group
-                        && this.DatasetPositionInternal != Api.Constants.DatasetPosition.ObservationAsSeries))
+                if (_lastCall == LastCall.NextSeries
+                    || (DatasetPositionInternal != Api.Constants.DatasetPosition.Series
+                        && DatasetPositionInternal != Api.Constants.DatasetPosition.Group
+                        && DatasetPositionInternal != Api.Constants.DatasetPosition.ObservationAsSeries))
                 {
-                    if (!this.MoveNextKeyable())
+                    if (!MoveNextKeyable())
                     {
                         return null;
                     }
                 }
 
-                if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.Group)
+                if (DatasetPositionInternal == Api.Constants.DatasetPosition.Group)
                 {
-                    IKeyable key = this.ProcessGroupNode();
+                    IKeyable key = ProcessGroupNode();
                     if (_log.IsDebugEnabled)
                     {
                         _log.DebugFormat("Read Key {0}", key);
@@ -446,11 +446,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
 
                     return key;
                 }
-                else if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.Series
-                         || this.DatasetPositionInternal == Api.Constants.DatasetPosition.ObservationAsSeries)
+                else if (DatasetPositionInternal == Api.Constants.DatasetPosition.Series
+                         || DatasetPositionInternal == Api.Constants.DatasetPosition.ObservationAsSeries)
                 {
-                    var key = this.ProcessSeriesNode();
-                    this._flatObs = this.CurrentObs;
+                    var key = ProcessSeriesNode();
+                    _flatObs = CurrentObs;
 
                     // STORE THE OBSERVATION LOCALLY IN THIS CLASS THAT WAS CREATED AS PART OF GENERATING THE SERIES
                     if (_log.IsDebugEnabled)
@@ -469,7 +469,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             }
             finally
             {
-                this._lastCall = LastCall.NextSeries;
+                _lastCall = LastCall.NextSeries;
             }
         }
 
@@ -484,45 +484,45 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             try
             {
                 // There are no more observations, or even series return null
-                if (!this.HasNext)
+                if (!HasNext)
                 {
                     return null;
                 }
 
                 // Series and Observation are on the same node (2.1
-                if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.ObservationAsSeries)
+                if (DatasetPositionInternal == Api.Constants.DatasetPosition.ObservationAsSeries)
                 {
                     // The current node is a series and obs node as one, the last call was to get the next observation, there is only one so this time we return null
-                    if (this._lastCall == LastCall.NextObs)
+                    if (_lastCall == LastCall.NextObs)
                     {
                         return null;
                     }
 
                     // The current node is a series and obs node as one, the last call was not to process the next series but to move onto it, so we will process it now, to get the next observation
-                    if (this._lastCall == LastCall.HasNextSeries)
+                    if (_lastCall == LastCall.HasNextSeries)
                     {
-                        this.ProcessSeriesNode();
+                        ProcessSeriesNode();
                     }
 
                     // The series has now been processed, return the observation that resulted from that reading
-                    return this._flatObs;
+                    return _flatObs;
                 }
 
                 // If the user has not yet called has next observation, then make a call now to check and return the next obs, if there is one
-                if (this._lastCall != LastCall.HasNextObs)
+                if (_lastCall != LastCall.HasNextObs)
                 {
-                    if (this.MoveNextObservation())
+                    if (MoveNextObservation())
                     {
-                        return this.ProcessObsNode(this.Parser);
+                        return ProcessObsNode(Parser);
                     }
 
                     return null;
                 }
 
                 // The last call was has next observation, so make sure, the dataset position is on the observation node (i.e - there was a next one), and process it
-                if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.Observation)
+                if (DatasetPositionInternal == Api.Constants.DatasetPosition.Observation)
                 {
-                    return this.ProcessObsNode(this.Parser);
+                    return ProcessObsNode(Parser);
                 }
 
                 // The last call was has next obs, and it returned false, so this call returns null
@@ -534,7 +534,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             }
             finally
             {
-                this._lastCall = LastCall.NextObs;
+                _lastCall = LastCall.NextObs;
             }
         }
 
@@ -549,17 +549,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             try
             {
                 // If a check was made to hasNextSeries, the parser may have moved forward to the next dataset,
-                if (this._lastCall != LastCall.HasNextDataSet
-                    && this.DatasetPositionInternal == Api.Constants.DatasetPosition.Dataset)
+                if (_lastCall != LastCall.HasNextDataSet
+                    && DatasetPositionInternal == Api.Constants.DatasetPosition.Dataset)
                 {
                     return true;
                 }
 
                 // Set the dataset to null at this point, as it may be recreated
-                this.DatasetHeader = null;
-                while (this.Next(false))
+                DatasetHeader = null;
+                while (Next(false))
                 {
-                    if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.Dataset)
+                    if (DatasetPositionInternal == Api.Constants.DatasetPosition.Dataset)
                     {
                         return true;
                     }
@@ -573,7 +573,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             }
             finally
             {
-                this._lastCall = LastCall.HasNextDataSet;
+                _lastCall = LastCall.HasNextDataSet;
             }
         }
 
@@ -587,8 +587,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             try
             {
-                if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.Dataset
-                    && this._lastCall != LastCall.HasNextDataSet)
+                if (DatasetPositionInternal == Api.Constants.DatasetPosition.Dataset
+                    && _lastCall != LastCall.HasNextDataSet)
                 {
                     return false;
                 }
@@ -596,24 +596,24 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 // If a check was made to hasNextObservation, the parser may have moved forward to the next series as obs,
                 // and this may not yet have been processed, in which case check to see if a call has been made to hasNextKeyable since the last 
                 // call to hasNextObservation
-                if (this._lastCall == LastCall.HasNextObs
-                    && (this.DatasetPositionInternal == Api.Constants.DatasetPosition.ObservationAsSeries
-                        || this.DatasetPositionInternal == Api.Constants.DatasetPosition.Series
-                        || this.DatasetPositionInternal == Api.Constants.DatasetPosition.Group))
+                if (_lastCall == LastCall.HasNextObs
+                    && (DatasetPositionInternal == Api.Constants.DatasetPosition.ObservationAsSeries
+                        || DatasetPositionInternal == Api.Constants.DatasetPosition.Series
+                        || DatasetPositionInternal == Api.Constants.DatasetPosition.Group))
                 {
                     return true;
                 }
 
-                while (this.Next(false))
+                while (Next(false))
                 {
-                    if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.Series
-                        || this.DatasetPositionInternal == Api.Constants.DatasetPosition.Group
-                        || this.DatasetPositionInternal == Api.Constants.DatasetPosition.ObservationAsSeries)
+                    if (DatasetPositionInternal == Api.Constants.DatasetPosition.Series
+                        || DatasetPositionInternal == Api.Constants.DatasetPosition.Group
+                        || DatasetPositionInternal == Api.Constants.DatasetPosition.ObservationAsSeries)
                     {
                         return true;
                     }
 
-                    if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.Dataset)
+                    if (DatasetPositionInternal == Api.Constants.DatasetPosition.Dataset)
                     {
                         return false;
                     }
@@ -631,7 +631,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             }
             finally
             {
-                this._lastCall = LastCall.HasNextSeries;
+                _lastCall = LastCall.HasNextSeries;
             }
         }
 
@@ -645,12 +645,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             try
             {
-                this.CurrentObs = null;
+                CurrentObs = null;
 
                 // Set the current observation to null, this is so when the user reads the observation it can generate it on demand 
 
                 // If we are at the end of the file, then return false, there is no point in processing anything
-                if (!this.HasNext)
+                if (!HasNext)
                 {
                     return false;
                 }
@@ -659,27 +659,27 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 // 1. The user has made a call on hasNextSeries, this has returned true, but they have not processed the series, in this case, we need to process the series to extract the observation
                 // 2. The user's last call was readNextSeries, in which case there will be an observation, as the series IS also the observation
                 // 3. The user's last call was hasNextObservation, or readNextObs in both cases we return false, as there is only one observation here 
-                if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.ObservationAsSeries)
+                if (DatasetPositionInternal == Api.Constants.DatasetPosition.ObservationAsSeries)
                 {
-                    if (this._lastCall == LastCall.HasNextSeries)
+                    if (_lastCall == LastCall.HasNextSeries)
                     {
-                        this.ProcessSeriesNode();
+                        ProcessSeriesNode();
                         return true;
                     }
 
-                    if (this._lastCall == LastCall.NextSeries)
+                    if (_lastCall == LastCall.NextSeries)
                     {
                         return true;
                     }
 
                     // We have read the next obs, or already made this call, set the position to null and return false
-                    this.DatasetPositionInternal = Api.Constants.DatasetPosition.Null;
+                    DatasetPositionInternal = Api.Constants.DatasetPosition.Null;
                     return false;
                 }
 
-                if (this.Next(true))
+                if (Next(true))
                 {
-                    return this.DatasetPositionInternal == Api.Constants.DatasetPosition.Observation;
+                    return DatasetPositionInternal == Api.Constants.DatasetPosition.Observation;
                 }
 
                 return false;
@@ -694,7 +694,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             }
             finally
             {
-                this._lastCall = LastCall.HasNextObs;
+                _lastCall = LastCall.HasNextObs;
             }
         }
 
@@ -747,7 +747,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             base.SetCurrentDsd(currentDsd);
             foreach (var component in currentDsd.Components)
             {
-                this._conceptToComponentId[component.ConceptRef.FullId] = component.Id;
+                _conceptToComponentId[component.ConceptRef.FullId] = component.Id;
             }
         }
 
@@ -762,25 +762,25 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </returns>
         protected string GetNormalizedTimeDimensionValue(string timeDimensionValueFromXml)
         {
-            if (this.ReportingPeriodTranslationBehavior == ReportingPeriodBehavior.NoTranslation)
+            if (ReportingPeriodTranslationBehavior == ReportingPeriodBehavior.NoTranslation)
             {
                 return timeDimensionValueFromXml;
             }
 
-            if (!this.IsTwoPointOne)
+            if (!IsTwoPointOne)
             {
                 return timeDimensionValueFromXml;
             }
 
-            string reportinStartYearDate = this.ReportingYearStartDayValue;
+            string reportinStartYearDate = ReportingYearStartDayValue;
             switch (ReportingPeriodTranslationBehavior)
             {
                 case ReportingPeriodBehavior.NoTranslation:
                     return timeDimensionValueFromXml;
                 case ReportingPeriodBehavior.TranslateWithReportingYearStartDay:
-                    if (!ReportingTimePeriod.IsDefaultReportingYearStartDay(reportinStartYearDate) && this._reportingTimePeriod.CheckReportingPeriod(timeDimensionValueFromXml, reportinStartYearDate))
+                    if (!ReportingTimePeriod.IsDefaultReportingYearStartDay(reportinStartYearDate) && _reportingTimePeriod.CheckReportingPeriod(timeDimensionValueFromXml, reportinStartYearDate))
                     {
-                        return this.NormalizedTimeDimensionValue(timeDimensionValueFromXml, reportinStartYearDate);
+                        return NormalizedTimeDimensionValue(timeDimensionValueFromXml, reportinStartYearDate);
                     }
 
                     break;
@@ -788,7 +788,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                     var format = DateUtil.GetTimeFormatOfDate(timeDimensionValueFromXml);
                     if (DateUtil.IsReportingPeriod(format))
                     {
-                        return this.NormalizedTimeDimensionValue20(timeDimensionValueFromXml, reportinStartYearDate);
+                        return NormalizedTimeDimensionValue20(timeDimensionValueFromXml, reportinStartYearDate);
                     }
 
                     break;
@@ -812,13 +812,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         private string NormalizedTimeDimensionValue(string timeDimensionValueFromXml, string reportinStartYearDate)
         {
             // TODO should we convert to gregorian ?
-            var normalizedValue = this._reportingTimePeriod.ToGregorianPeriod(timeDimensionValueFromXml, reportinStartYearDate);
+            var normalizedValue = _reportingTimePeriod.ToGregorianPeriod(timeDimensionValueFromXml, reportinStartYearDate);
             if (DateUtil.IsGregorianCompatible(normalizedValue.PeriodStart, normalizedValue.Frequency))
             {
                 return new SdmxDateCore(normalizedValue.PeriodStart, normalizedValue.Frequency).DateInSdmxFormat;
             }
 
-            return this._reportingTimePeriod.ToTimeRange(timeDimensionValueFromXml, reportinStartYearDate);
+            return _reportingTimePeriod.ToTimeRange(timeDimensionValueFromXml, reportinStartYearDate);
         }
         
         /// <summary>
@@ -835,7 +835,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </returns>
         private string NormalizedTimeDimensionValue20(string timeDimensionValueFromXml, string reportinStartYearDate)
         {
-            var normalizedValue = this._reportingTimePeriod.ToGregorianPeriod(timeDimensionValueFromXml, reportinStartYearDate);
+            var normalizedValue = _reportingTimePeriod.ToGregorianPeriod(timeDimensionValueFromXml, reportinStartYearDate);
             TimeFormat normalizedFormat = normalizedValue.Frequency;
             var sdmxDateCore = new SdmxDateCore(normalizedValue.PeriodStart, normalizedFormat);
             return sdmxDateCore.DateInSdmxFormat;
@@ -846,24 +846,24 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </summary>
         private void CloseStreams()
         {
-            if (this.Parser != null)
+            if (Parser != null)
             {
-                this.Parser.Close();
+                Parser.Close();
             }
 
-            if (this._parseInputStream != null)
+            if (_parseInputStream != null)
             {
-                this._parseInputStream.Close();
+                _parseInputStream.Close();
             }
 
-            if (this.RunAheadParser != null)
+            if (RunAheadParser != null)
             {
-                this.RunAheadParser.Close();
+                RunAheadParser.Close();
             }
 
-            if (this._runAheadParserInputStream != null)
+            if (_runAheadParserInputStream != null)
             {
-                this._runAheadParserInputStream.Close();
+                _runAheadParserInputStream.Close();
             }
         }
         

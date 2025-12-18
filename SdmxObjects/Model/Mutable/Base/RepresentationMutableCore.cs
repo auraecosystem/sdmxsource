@@ -21,15 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-
     /// <summary>
     ///     The representation mutable core.
     /// </summary>
@@ -75,16 +75,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             if (representation.TextFormat != null)
             {
-                this._textFormat = new TextFormatMutableCore(representation.TextFormat);
+                _textFormat = new TextFormatMutableCore(representation.TextFormat);
             }
 
             if (representation.Representation != null)
             {
-                this._representationRef = representation.Representation.CreateMutableInstance();
+                _representationRef = representation.Representation.CreateMutableInstance();
             }
 
-            this._maxOccurs = representation.MaxOccurs;
-            this._minOccurs = representation.MinOccurs;
+            _maxOccurs = representation.MaxOccurs;
+            _minOccurs = representation.MinOccurs;
         }
 
         /// <summary>
@@ -94,12 +94,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._representationRef;
+                return _representationRef;
             }
 
             set
             {
-                this._representationRef = value;
+                _representationRef = value;
             }
         }
 
@@ -110,12 +110,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._textFormat;
+                return _textFormat;
             }
 
             set
             {
-                this._textFormat = value;
+                _textFormat = value;
             }
         }
 
@@ -124,11 +124,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._minOccurs;
+                return _minOccurs;
             }
             set
             {
-                this._minOccurs = value;
+                _minOccurs = value;
             }
         }
 
@@ -137,11 +137,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._maxOccurs;
+                return _maxOccurs;
             }
             set
             {
-                this._maxOccurs = value;
+                _maxOccurs = value;
             }
         }
     }

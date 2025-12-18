@@ -21,29 +21,29 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Text;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Globalization;
-    using System.Text;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Extensions;
-
     /// <summary>
     ///     The cross sectional data structure object core.
     /// </summary>
@@ -55,12 +55,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     The _attribute to measures map.
         /// </summary>
-        private readonly IDictionary<string, IList<ICrossSectionalMeasure>> _attributeToMeasuresMap = new Dictionary<string, IList<ICrossSectionalMeasure>>();
+        private readonly Dictionary<string, IList<ICrossSectionalMeasure>> _attributeToMeasuresMap = new Dictionary<string, IList<ICrossSectionalMeasure>>();
 
         /// <summary>
         ///     The codelist map.
         /// </summary>
-        private readonly IDictionary<string, ICrossReference> _codelistMap = new Dictionary<string, ICrossReference>();
+        private readonly Dictionary<string, ICrossReference> _codelistMap = new Dictionary<string, ICrossReference>();
 
         /// <summary>
         ///     The _cross sectional attach data set.
@@ -85,15 +85,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     The _cross sectional measures.
         /// </summary>
-        private readonly IList<ICrossSectionalMeasure> _crossSectionalMeasures = new List<ICrossSectionalMeasure>();
+        private readonly List<ICrossSectionalMeasure> _crossSectionalMeasures = new List<ICrossSectionalMeasure>();
 
         /// <summary>
         ///     The measure dimensions.
         /// </summary>
-        private readonly IList<string> _measureDimensions = new List<string>();
+        private readonly List<string> _measureDimensions = new List<string>();
 
         #endregion
-
+        
         #region Constructors and Destructors
 
         /// <summary>
@@ -111,33 +111,33 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             if (!itemMutableObject.Stub)
             {
-                this.BuildXSMeasures(itemMutableObject);
+                BuildXSMeasures(itemMutableObject);
 
-                this.BuildMeasureDimCodelistMapping(itemMutableObject);
+                BuildMeasureDimCodelistMapping(itemMutableObject);
 
-                this.BuildMeasureDimension(itemMutableObject);
+                BuildMeasureDimension(itemMutableObject);
 
-                this.BuildCrossSectionalDatasetList(itemMutableObject);
+                BuildCrossSectionalDatasetList(itemMutableObject);
 
-                this.BuildCrossSectionalGroupList(itemMutableObject);
+                BuildCrossSectionalGroupList(itemMutableObject);
 
-                this.BuildCrossSectionalSectionList(itemMutableObject);
+                BuildCrossSectionalSectionList(itemMutableObject);
 
-                this.BuildCrossSectionalObsList(itemMutableObject);
+                BuildCrossSectionalObsList(itemMutableObject);
 
-                this.BuildAttributeMeasureMap(itemMutableObject);
+                BuildAttributeMeasureMap(itemMutableObject);
             }
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.SafeGenerateUrn());
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, SafeGenerateUrn());
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.SafeGenerateUrn());
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, SafeGenerateUrn());
             }
         }
 
@@ -191,25 +191,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 throw new SdmxSemmanticException("Can not create ICrossSectionalDataStructureObject as there are no CrossSectional Measures defined");
             }
 
-            this.BuildXSMeasures(keyFamilyType);
+            BuildXSMeasures(keyFamilyType);
 
-            this.BuildDimensions(keyFamilyType);
+            BuildDimensions(keyFamilyType);
 
-            this.BuildAttributes(keyFamilyType);
+            BuildAttributes(keyFamilyType);
 
-            this.BuildTimeDimension(keyFamilyType);
+            BuildTimeDimension(keyFamilyType);
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
         }
 
@@ -225,7 +225,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             get
             {
                 IList<IComponent> components = base.Components;
-                components.AddAll(this._crossSectionalMeasures);
+                components.AddAll(_crossSectionalMeasures);
                 return components;
             }
         }
@@ -237,7 +237,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                return new List<ICrossSectionalMeasure>(this._crossSectionalMeasures);
+                return new List<ICrossSectionalMeasure>(_crossSectionalMeasures);
             }
         }
 
@@ -263,7 +263,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                return this.MutableInstance;
+                return MutableInstance;
             }
         }
 
@@ -291,7 +291,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
 
             IList<ICrossSectionalMeasure> val;
-            if (this._attributeToMeasuresMap.TryGetValue(attributeObject.Id, out val))
+            if (_attributeToMeasuresMap.TryGetValue(attributeObject.Id, out val))
             {
                 return val;
             }
@@ -311,7 +311,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         public ICrossReference GetCodelistForMeasureDimension(string dimensionId)
         {
             ICrossReference codelistRef;
-            if (this._codelistMap.TryGetValue(dimensionId, out codelistRef))
+            if (_codelistMap.TryGetValue(dimensionId, out codelistRef))
             {
                 return codelistRef;
             }
@@ -333,12 +333,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </returns>
         public IList<IComponent> GetCrossSectionalAttachDataSet(bool returnOnlyIfLowestLevel, params SdmxStructureType[] returnTypes)
         {
-            IList<IComponent> returnList = GetComponets(this._crossSectionalAttachDataSet, returnTypes);
+            IList<IComponent> returnList = GetComponets(_crossSectionalAttachDataSet, returnTypes);
             if (returnOnlyIfLowestLevel)
             {
-                returnList.RemoveItemList(this._crossSectionalAttachGroup);
-                returnList.RemoveItemList(this._crossSectionalAttachSection);
-                returnList.RemoveItemList(this._crossSectionalAttachObservation);
+                returnList.RemoveItemList(_crossSectionalAttachGroup);
+                returnList.RemoveItemList(_crossSectionalAttachSection);
+                returnList.RemoveItemList(_crossSectionalAttachObservation);
             }
 
             return returnList;
@@ -358,11 +358,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </returns>
         public IList<IComponent> GetCrossSectionalAttachGroup(bool returnOnlyIfLowestLevel, params SdmxStructureType[] returnTypes)
         {
-            IList<IComponent> returnList = GetComponets(this._crossSectionalAttachGroup, returnTypes);
+            IList<IComponent> returnList = GetComponets(_crossSectionalAttachGroup, returnTypes);
             if (returnOnlyIfLowestLevel)
             {
-                returnList.RemoveItemList(this._crossSectionalAttachSection);
-                returnList.RemoveItemList(this._crossSectionalAttachObservation);
+                returnList.RemoveItemList(_crossSectionalAttachSection);
+                returnList.RemoveItemList(_crossSectionalAttachObservation);
             }
 
             return returnList;
@@ -379,7 +379,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </returns>
         public IList<IComponent> GetCrossSectionalAttachObservation(params SdmxStructureType[] returnTypes)
         {
-            return GetComponets(this._crossSectionalAttachObservation, returnTypes);
+            return GetComponets(_crossSectionalAttachObservation, returnTypes);
         }
 
         /// <summary>
@@ -396,10 +396,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </returns>
         public IList<IComponent> GetCrossSectionalAttachSection(bool returnOnlyIfLowestLevel, params SdmxStructureType[] returnTypes)
         {
-            IList<IComponent> returnList = GetComponets(this._crossSectionalAttachSection, returnTypes);
+            IList<IComponent> returnList = GetComponets(_crossSectionalAttachSection, returnTypes);
             if (returnOnlyIfLowestLevel)
             {
-                returnList.RemoveItemList(this._crossSectionalAttachObservation);
+                returnList.RemoveItemList(_crossSectionalAttachObservation);
             }
 
             return returnList;
@@ -416,7 +416,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </returns>
         public ICrossSectionalMeasure GetCrossSectionalMeasure(string id)
         {
-            foreach (ICrossSectionalMeasure currentMeasure in this._crossSectionalMeasures)
+            foreach (ICrossSectionalMeasure currentMeasure in _crossSectionalMeasures)
             {
                 if (currentMeasure.Id.Equals(id) || string.Equals(currentMeasure.Code, id))
                 {
@@ -444,7 +444,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 throw new ArgumentNullException("dimension");
             }
 
-            return this._measureDimensions.Contains(dimension.Id);
+            return _measureDimensions.Contains(dimension.Id);
         }
 
         #endregion
@@ -465,7 +465,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </returns>
         IMaintainableObject IMaintainableObject.GetStub(Uri actualLocation, bool isServiceUrl)
         {
-            return this.GetStub(actualLocation, isServiceUrl);
+            return GetStub(actualLocation, isServiceUrl);
         }
 
         #endregion
@@ -479,11 +479,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this._crossSectionalAttachDataSet, composites);
-            this.AddToCompositeSet(this._crossSectionalAttachGroup, composites);
-            this.AddToCompositeSet(this._crossSectionalAttachSection, composites);
-            this.AddToCompositeSet(this._crossSectionalAttachObservation, composites);
-            this.AddToCompositeSet(this._crossSectionalMeasures, composites);
+            AddToCompositeSet(_crossSectionalAttachDataSet, composites);
+            AddToCompositeSet(_crossSectionalAttachGroup, composites);
+            AddToCompositeSet(_crossSectionalAttachSection, composites);
+            AddToCompositeSet(_crossSectionalAttachObservation, composites);
+            AddToCompositeSet(_crossSectionalMeasures, composites);
             return composites;
         }
 
@@ -497,11 +497,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///     The return types.
         /// </param>
         /// <returns>
-        ///     The <see cref="IList{T}" /> .
+        ///     The <see cref="List{T}" /> .
         /// </returns>
-        private static IList<IComponent> GetComponets(IEnumerable<IComponent> listToGetFrom, params SdmxStructureType[] returnTypes)
+        private static List<IComponent> GetComponets(IEnumerable<IComponent> listToGetFrom, params SdmxStructureType[] returnTypes)
         {
-            IList<IComponent> returnList = new List<IComponent>();
+            var returnList = new List<IComponent>();
 
             foreach (IComponent currentComponent in listToGetFrom)
             {
@@ -559,7 +559,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         private void AddComponentToList(string componentId, ICollection<IComponent> listToAddTo)
         {
             // TODO BUG in Java 0.9.4. It assumes that component id == concept ref always
-            IComponent component = this.GetComponent(componentId);
+            IComponent component = GetComponent(componentId);
             if (component == null)
             {
                 throw new SdmxSemmanticException("Can not find referenced component with id " + componentId);
@@ -578,7 +578,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 foreach (KeyValuePair<string, IList<string>> pair in itemMutableObject.AttributeToMeasureMap)
                 {
-                    this.SetAttributeMeasures(pair.Key, pair.Value);
+                    SetAttributeMeasures(pair.Key, pair.Value);
                 }
             }
         }
@@ -595,25 +595,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
                 if (currentComponent0.crossSectionalAttachDataSet != null && currentComponent0.crossSectionalAttachDataSet.Value)
                 {
-                    this.AddComponentToList(componentId1, this._crossSectionalAttachDataSet);
+                    AddComponentToList(componentId1, _crossSectionalAttachDataSet);
                 }
 
                 if (currentComponent0.crossSectionalAttachGroup != null && currentComponent0.crossSectionalAttachGroup.Value)
                 {
-                    this.AddComponentToList(componentId1, this._crossSectionalAttachGroup);
+                    AddComponentToList(componentId1, _crossSectionalAttachGroup);
                 }
 
                 if (currentComponent0.crossSectionalAttachObservation != null && currentComponent0.crossSectionalAttachObservation.Value)
                 {
-                    this.AddComponentToList(componentId1, this._crossSectionalAttachObservation);
+                    AddComponentToList(componentId1, _crossSectionalAttachObservation);
                 }
 
                 if (currentComponent0.crossSectionalAttachSection != null && currentComponent0.crossSectionalAttachSection.Value)
                 {
-                    this.AddComponentToList(componentId1, this._crossSectionalAttachSection);
+                    AddComponentToList(componentId1, _crossSectionalAttachSection);
                 }
 
-                this.SetAttributeMeasures(componentId1, currentComponent0.AttachmentMeasure);
+                SetAttributeMeasures(componentId1, currentComponent0.AttachmentMeasure);
             }
         }
 
@@ -627,7 +627,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 foreach (string componentId in itemMutableObject.CrossSectionalAttachDataSet)
                 {
-                    this.AddComponentToList(componentId, this._crossSectionalAttachDataSet);
+                    AddComponentToList(componentId, _crossSectionalAttachDataSet);
                 }
             }
         }
@@ -642,7 +642,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 foreach (string componentId0 in itemMutableObject.CrossSectionalAttachGroup)
                 {
-                    this.AddComponentToList(componentId0, this._crossSectionalAttachGroup);
+                    AddComponentToList(componentId0, _crossSectionalAttachGroup);
                 }
             }
         }
@@ -657,7 +657,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 foreach (string componentId2 in itemMutableObject.CrossSectionalAttachObservation)
                 {
-                    this.AddComponentToList(componentId2, this._crossSectionalAttachObservation);
+                    AddComponentToList(componentId2, _crossSectionalAttachObservation);
                 }
             }
         }
@@ -672,7 +672,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 foreach (string componentId1 in itemMutableObject.CrossSectionalAttachSection)
                 {
-                    this.AddComponentToList(componentId1, this._crossSectionalAttachSection);
+                    AddComponentToList(componentId1, _crossSectionalAttachSection);
                 }
             }
         }
@@ -688,11 +688,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 string componentId = currentComponent.conceptRef;
                 if (currentComponent.isMeasureDimension)
                 {
-                    this._measureDimensions.Add(componentId);
+                    _measureDimensions.Add(componentId);
                     string codelistAgency = currentComponent.codelistAgency;
                     if (string.IsNullOrWhiteSpace(codelistAgency))
                     {
-                        codelistAgency = this.BaseAgencyId;
+                        codelistAgency = BaseAgencyId;
                     }
 
                     ICrossReference codelistRef = new CrossReferenceImpl(
@@ -701,27 +701,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                         currentComponent.codelist, 
                         currentComponent.codelistVersion, 
                         SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList));
-                    this._codelistMap.Add(componentId, codelistRef);
+                    _codelistMap.Add(componentId, codelistRef);
                 }
 
                 if (currentComponent.crossSectionalAttachDataSet != null && currentComponent.crossSectionalAttachDataSet.Value)
                 {
-                    this.AddComponentToList(componentId, this._crossSectionalAttachDataSet);
+                    AddComponentToList(componentId, _crossSectionalAttachDataSet);
                 }
 
                 if (currentComponent.crossSectionalAttachGroup != null && currentComponent.crossSectionalAttachGroup.Value)
                 {
-                    this.AddComponentToList(componentId, this._crossSectionalAttachGroup);
+                    AddComponentToList(componentId, _crossSectionalAttachGroup);
                 }
 
                 if (currentComponent.crossSectionalAttachObservation != null && currentComponent.crossSectionalAttachObservation.Value)
                 {
-                    this.AddComponentToList(componentId, this._crossSectionalAttachObservation);
+                    AddComponentToList(componentId, _crossSectionalAttachObservation);
                 }
 
                 if (currentComponent.crossSectionalAttachSection != null && currentComponent.crossSectionalAttachSection.Value)
                 {
-                    this.AddComponentToList(componentId, this._crossSectionalAttachSection);
+                    AddComponentToList(componentId, _crossSectionalAttachSection);
                 }
             }
         }
@@ -736,7 +736,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 foreach (KeyValuePair<string, IStructureReference> pair in itemMutableObject.MeasureDimensionCodelistMapping)
                 {
-                    this._codelistMap.Add(pair.Key, new CrossReferenceImpl(this, pair.Value));
+                    _codelistMap.Add(pair.Key, new CrossReferenceImpl(this, pair.Value));
                 }
             }
         }
@@ -751,7 +751,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 if (dim.MeasureDimension)
                 {
-                    this._measureDimensions.Add(dim.ConceptRef.IdentifiableIds[0]);
+                    _measureDimensions.Add(dim.ConceptRef.IdentifiableIds[0]);
                 }
             }
         }
@@ -767,22 +767,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 TimeDimensionType timeDimensionType = keyFamilyType.Components.TimeDimension;
                 if (timeDimensionType.crossSectionalAttachDataSet != null && timeDimensionType.crossSectionalAttachDataSet.Value)
                 {
-                    this.AddComponentToList(DimensionObject.TimeDimensionFixedId, this._crossSectionalAttachDataSet);
+                    AddComponentToList(DimensionObject.TimeDimensionFixedId, _crossSectionalAttachDataSet);
                 }
 
                 if (timeDimensionType.crossSectionalAttachGroup != null && timeDimensionType.crossSectionalAttachGroup.Value)
                 {
-                    this.AddComponentToList(DimensionObject.TimeDimensionFixedId, this._crossSectionalAttachGroup);
+                    AddComponentToList(DimensionObject.TimeDimensionFixedId, _crossSectionalAttachGroup);
                 }
 
                 if (timeDimensionType.crossSectionalAttachObservation != null && timeDimensionType.crossSectionalAttachObservation.Value)
                 {
-                    this.AddComponentToList(DimensionObject.TimeDimensionFixedId, this._crossSectionalAttachObservation);
+                    AddComponentToList(DimensionObject.TimeDimensionFixedId, _crossSectionalAttachObservation);
                 }
 
                 if (timeDimensionType.crossSectionalAttachSection != null && timeDimensionType.crossSectionalAttachSection.Value)
                 {
-                    this.AddComponentToList(DimensionObject.TimeDimensionFixedId, this._crossSectionalAttachSection);
+                    AddComponentToList(DimensionObject.TimeDimensionFixedId, _crossSectionalAttachSection);
                 }
             }
         }
@@ -797,7 +797,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 foreach (ICrossSectionalMeasureMutableObject currentMeasure in itemMutableObject.CrossSectionalMeasures)
                 {
-                    this._crossSectionalMeasures.Add(new CrossSectionalMeasureCore(currentMeasure, this));
+                    _crossSectionalMeasures.Add(new CrossSectionalMeasureCore(currentMeasure, this));
                 }
             }
         }
@@ -810,7 +810,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             foreach (CrossSectionalMeasureType xsMeasureType in keyFamilyType.Components.CrossSectionalMeasure)
             {
-                this._crossSectionalMeasures.Add(new CrossSectionalMeasureCore(xsMeasureType, this));
+                _crossSectionalMeasures.Add(new CrossSectionalMeasureCore(xsMeasureType, this));
             }
         }
 
@@ -836,7 +836,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             try
             {
                 // TODO BUG in Java 0.9.4. It assumes that component id == concept ref always
-                IComponent component = this.GetComponent(attributeId);
+                IComponent component = GetComponent(attributeId);
                 if (component == null)
                 {
                     throw new SdmxSemmanticException("Could not resolve reference to attributeObject with id '" + attributeId + "' " + "referenced from cross sectional data structure");
@@ -865,7 +865,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                         "Cross Sectional Measure attributeObject reference id '" + attributeId + "' " + "is referencing structure of type '" + component.StructureType.StructureType + "'");
                 }
 
-                IList<ICrossSectionalMeasure> measureList = new List<ICrossSectionalMeasure>();
+                var measureList = new List<ICrossSectionalMeasure>();
 
                 foreach (string measureId in measureIds)
                 {
@@ -874,7 +874,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                         continue;
                     }
 
-                    ICrossSectionalMeasure crossSectionalMeasure = this.GetCrossSectionalMeasure(measureId);
+                    ICrossSectionalMeasure crossSectionalMeasure = GetCrossSectionalMeasure(measureId);
                     if (crossSectionalMeasure == null)
                     {
                         throw new SdmxSemmanticException(
@@ -884,15 +884,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     measureList.Add(crossSectionalMeasure);
                 }
 
-                this._attributeToMeasuresMap.Add(attributeId, measureList);
+                _attributeToMeasuresMap.Add(attributeId, measureList);
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, Urn);
             }
         }
 
@@ -905,19 +905,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </summary>
         private void Validate()
         {
-            if (this.IsExternalReference != null && this.IsExternalReference.IsTrue)
+            if (IsExternalReference != null && IsExternalReference.IsTrue)
             {
                 return;
             }
 
             //// Reverted changes that were made during sync
             //// Please do not change unless you are sure.
-            ISet<IComponent> crossSectionalAttached = new HashSet<IComponent>(this._crossSectionalAttachDataSet);
-            crossSectionalAttached.UnionWith(this._crossSectionalAttachGroup);
-            crossSectionalAttached.UnionWith(this._crossSectionalAttachSection);
-            crossSectionalAttached.UnionWith(this._crossSectionalAttachObservation);
+            var crossSectionalAttached = new HashSet<IComponent>(_crossSectionalAttachDataSet);
+            crossSectionalAttached.UnionWith(_crossSectionalAttachGroup);
+            crossSectionalAttached.UnionWith(_crossSectionalAttachSection);
+            crossSectionalAttached.UnionWith(_crossSectionalAttachObservation);
 
-            var dimensions = this.GetDimensions(SdmxStructureEnumType.Dimension);
+            var dimensions = GetDimensions(SdmxStructureEnumType.Dimension);
             foreach (IDimension dimension in dimensions)
             {
                 if (!dimension.FrequencyDimension && !crossSectionalAttached.Contains(dimension))
@@ -927,7 +927,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 }
             }
 
-            var attributes = this.Attributes;
+            var attributes = Attributes;
             foreach (IAttributeObject attribute in attributes)
             {
                 if (!crossSectionalAttached.Contains(attribute))

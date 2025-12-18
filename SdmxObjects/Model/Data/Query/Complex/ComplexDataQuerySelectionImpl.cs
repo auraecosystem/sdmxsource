@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ComplexDataQuerySelectionImpl.cs" company="EUROSTAT">
 //   Date Created : 2013-06-04
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,18 +21,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Text;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex;
-    using Org.Sdmxsource.Util;
-
     /// <summary>
     ///     The complex data query selection class
     /// </summary>
@@ -47,7 +47,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         /// <summary>
         ///     The _values
         /// </summary>
-        private readonly ISet<IComplexComponentValue> _values = new HashSet<IComplexComponentValue>();
+        private readonly HashSet<IComplexComponentValue> _values = new HashSet<IComplexComponentValue>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ComplexDataQuerySelectionImpl" /> class.
@@ -62,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
                 throw new SdmxSemmanticException(ExceptionCode.QuerySelectionMissingConcept);
             }
 
-            this._componentId = componentId;
+            _componentId = componentId;
 
             if (value == null || value.Count == 0)
             {
@@ -72,7 +72,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
             // check 
             foreach (IComplexComponentValue currentValue in value)
             {
-                this._values.Add(currentValue);
+                _values.Add(currentValue);
             }
         }
 
@@ -89,14 +89,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
                 throw new SdmxSemmanticException(ExceptionCode.QuerySelectionMissingConcept);
             }
 
-            this._componentId = componentId;
+            _componentId = componentId;
 
             if (!ObjectUtil.ValidCollection(values))
             {
                 throw new SdmxSemmanticException(ExceptionCode.QuerySelectionMissingConceptValue);
             }
 
-            this._values = new HashSet<IComplexComponentValue>(values);
+            _values = new HashSet<IComplexComponentValue>(values);
         }
 
         /// <summary>
@@ -108,7 +108,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         {
             get
             {
-                return this._componentId;
+                return _componentId;
             }
         }
 
@@ -123,7 +123,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         {
             get
             {
-                return this._values.SingleOrDefault();
+                return _values.SingleOrDefault();
             }
         }
 
@@ -134,7 +134,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         {
             get
             {
-                return this._values;
+                return _values;
             }
         }
 
@@ -144,7 +144,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         /// <param name="value">The value.</param>
         public void AddValue(IComplexComponentValue value)
         {
-            this._values.Add(value);
+            _values.Add(value);
         }
 
         /// <summary>
@@ -164,8 +164,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         public override bool Equals(object obj)
         {
             var selection = obj as IComplexDataQuerySelection;
-            return selection != null && this.ComponentId.Equals(selection.ComponentId)
-                   && this.Values.SetEquals(selection.Values);
+            return selection != null && ComponentId.Equals(selection.ComponentId)
+                   && Values.SetEquals(selection.Values);
         }
 
         /// <summary>
@@ -176,7 +176,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         /// </returns>
         public override int GetHashCode()
         {
-            return this.ToString().GetHashCode();
+            return ToString().GetHashCode();
         }
 
         /// <summary>
@@ -187,7 +187,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         /// </returns>
         public bool HasMultipleValues()
         {
-            return this._values.Count > 1;
+            return _values.Count > 1;
         }
 
         /// <summary>
@@ -200,11 +200,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         {
             StringBuilder sb = new StringBuilder();
             sb.Append(string.Empty);
-            sb.Append(this._componentId);
+            sb.Append(_componentId);
             sb.Append(string.Empty);
             sb.Append(" : ");
             string concat = string.Empty;
-            foreach (IComplexComponentValue currentValue in this._values)
+            foreach (IComplexComponentValue currentValue in _values)
             {
                 sb.Append(concat);
                 sb.Append(currentValue.Value);

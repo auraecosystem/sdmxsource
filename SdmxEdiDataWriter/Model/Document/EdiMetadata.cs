@@ -21,11 +21,11 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
 {
-    using System;
-    using System.Collections.Generic;
-
     /// <summary>
     ///     The EDI metadata.
     /// </summary>
@@ -44,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
         /// <summary>
         ///     The document positions.
         /// </summary>
-        private readonly IList<IEdiDocumentPosition> _documentPositions = new List<IEdiDocumentPosition>();
+        private readonly List<IEdiDocumentPosition> _documentPositions = new List<IEdiDocumentPosition>();
 
         /// <summary>
         ///     The interchange reference.
@@ -104,13 +104,13 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
             DateTime reportingEnd, 
             bool isTest)
         {
-            this._receiverIdentification = receiverIdentification;
-            this._dateOfPreparation = dateOfPreparation;
-            this._interchangeReference = interchangeReference;
-            this._applicationReference = applicationReference;
-            this._reportingBegin = reportingBegin;
-            this._reportingEnd = reportingEnd;
-            this._isTest = isTest;
+            _receiverIdentification = receiverIdentification;
+            _dateOfPreparation = dateOfPreparation;
+            _interchangeReference = interchangeReference;
+            _applicationReference = applicationReference;
+            _reportingBegin = reportingBegin;
+            _reportingEnd = reportingEnd;
+            _isTest = isTest;
         }
 
         /// <summary>
@@ -123,7 +123,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
         {
             get
             {
-                return this._applicationReference;
+                return _applicationReference;
             }
         }
 
@@ -137,7 +137,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
         {
             get
             {
-                return this._dateOfPreparation;
+                return _dateOfPreparation;
             }
         }
 
@@ -151,7 +151,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
         {
             get
             {
-                return this._documentPositions;
+                return _documentPositions;
             }
         }
 
@@ -165,7 +165,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
         {
             get
             {
-                return this._interchangeReference;
+                return _interchangeReference;
             }
         }
 
@@ -179,7 +179,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
         {
             get
             {
-                return this._isTest;
+                return _isTest;
             }
         }
 
@@ -193,7 +193,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
         {
             get
             {
-                return this._receiverIdentification;
+                return _receiverIdentification;
             }
         }
 
@@ -207,12 +207,12 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
         {
             get
             {
-                return this._reportingBegin;
+                return _reportingBegin;
             }
 
             set
             {
-                this._reportingBegin = value;
+                _reportingBegin = value;
             }
         }
 
@@ -226,12 +226,12 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
         {
             get
             {
-                return this._reportingEnd;
+                return _reportingEnd;
             }
 
             set
             {
-                this._reportingEnd = value;
+                _reportingEnd = value;
             }
         }
 
@@ -243,7 +243,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
         /// </param>
         public void AddDocumentIndex(IEdiDocumentPosition pos)
         {
-            this._documentPositions.Add(pos);
+            _documentPositions.Add(pos);
         }
     }
 }

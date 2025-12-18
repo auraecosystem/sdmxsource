@@ -21,18 +21,17 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using SysException = System.Exception;
+
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    #region Using directives
-
-    using System;
-    using System.Collections.Generic;
-    using System.Text;
-
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-
-    #endregion
-
     /// <summary>
     ///     For a 2.1 REST structure query, this represents the detail parameter
     /// </summary>
@@ -146,7 +145,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private StructureQueryDetail(StructureQueryDetailEnumType enumType, string name)
             : base(enumType)
         {
-            this._value = name;
+            _value = name;
         }
 
         /// <summary>
@@ -167,7 +166,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._value;
+                return _value;
             }
         }
 
@@ -235,7 +234,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         + " allowed parameters: " + sb);
                 }
             }
-            catch (Exception)
+            catch (SysException)
             {
                 foreach (StructureQueryDetail currentQueryDetail in Values)
                 {
@@ -257,7 +256,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <returns> The <see cref="string" /> . </returns>
         public override string ToString()
         {
-            return this.Value;
+            return Value;
         }
     }
 }

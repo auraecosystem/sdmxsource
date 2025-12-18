@@ -3,12 +3,7 @@
 using System;
 using System.Xml;
 using System.Xml.Schema;
-using System.Xml.Linq;
-using System.Collections;
-using System.Collections.Generic;
 using System.Diagnostics;
-using System.Reflection;
-using System.Globalization;
 
 namespace Xml.Schema.Linq.CodeGen
 {

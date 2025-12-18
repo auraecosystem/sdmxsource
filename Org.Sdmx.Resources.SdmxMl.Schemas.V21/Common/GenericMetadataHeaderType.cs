@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="GenericMetadataHeaderType.cs" company="EUROSTAT">
 //   Date Created : 2016-03-01
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -22,13 +22,13 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using System.Xml.Linq;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Xml.Schema.Linq;
+
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
 {
-    using System.Collections.Generic;
-    using System.Xml.Linq;
-    using Common;
-    using Xml.Schema.Linq;
-
     /// <summary>
     ///     The base header type class
     /// </summary>

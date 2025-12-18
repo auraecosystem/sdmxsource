@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    #region Using directives
-
-    using System.Collections.Generic;
-
-    #endregion
-
     /// <summary>
     ///     Contains the base query types, without concern for the detail of the query.
     ///     <p />
@@ -113,7 +111,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private BaseQueryMessageType(BaseQueryMessageEnumType enumType, string queryType)
             : base(enumType)
         {
-            this._queryType = queryType;
+            _queryType = queryType;
         }
 
         /// <summary>
@@ -138,7 +136,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._queryType;
+                return _queryType;
             }
         }
 

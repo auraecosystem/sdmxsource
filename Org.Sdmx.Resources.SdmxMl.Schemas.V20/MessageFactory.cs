@@ -22,13 +22,13 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Xml;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.compact;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
+using Xml.Schema.Linq;
+
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V20
 {
-    using System.Xml;
-    using compact;
-    using Message;
-    using Xml.Schema.Linq;
-
     /// <summary>
     ///     Load SDMX Messages into memory objects
     /// </summary>

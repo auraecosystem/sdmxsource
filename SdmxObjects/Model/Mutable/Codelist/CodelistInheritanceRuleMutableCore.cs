@@ -22,19 +22,19 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
+using Xml.Schema.Linq;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 {
-    using System;
-    using System.Collections.Generic;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
-    using Xml.Schema.Linq;
-
     /// <summary>
     /// The base implementation of the <see cref="ICodelistInheritanceRuleMutableObject"/> interface
     /// </summary>
@@ -74,7 +74,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             // those checks with Objects?
             if (immutableObject.CodelistRef != null)
             {
-                this._codelist = immutableObject.CodelistRef.CreateMutableInstance();
+                _codelist = immutableObject.CodelistRef.CreateMutableInstance();
             }
             else
             {
@@ -83,34 +83,34 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
             if (immutableObject.CodeSelection != null)
             {
-                this._codeSelection = new CodeSelectionMutableCore(immutableObject.CodeSelection);
+                _codeSelection = new CodeSelectionMutableCore(immutableObject.CodeSelection);
             }
             else
             {
-                this._codeSelection = null;
+                _codeSelection = null;
             }
-            this._prefix = immutableObject.Prefix;
+            _prefix = immutableObject.Prefix;
         }
 
         /// <inheritdoc/>
         public IStructureReference CodelistRef
         {
-            get => this._codelist;
-            set => this._codelist = value;
+            get => _codelist;
+            set => _codelist = value;
         }
 
         /// <inheritdoc/>
         public string Prefix
         {
-            get => this._prefix;
-            set => this._prefix = value;
+            get => _prefix;
+            set => _prefix = value;
         }
 
         /// <inheritdoc/>
         public ICodeSelectionMutableObject CodeSelection
         {
-            get => this._codeSelection;
-            set => this._codeSelection = value;
+            get => _codeSelection;
+            set => _codeSelection = value;
         }
 
         public ICodelistInheritanceRuleMutableObject AddExclusiveInheritenceCascades(string codeId)
@@ -157,7 +157,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 
         public Set<string> GetInclusiveInheritenceCascades()
         {
-            return this._inclusiveInheritenceCascades;
+            return _inclusiveInheritenceCascades;
         }
 
         public List<string> GetInclusiveInheritenceIds()
@@ -179,13 +179,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 
         public ICodelistInheritanceRuleMutableObject SetInclusiveInheritenceCascades(Set<string> codes)
         {
-            this._inclusiveInheritenceCascades = codes;
+            _inclusiveInheritenceCascades = codes;
             return this;
         }
 
         public ICodelistInheritanceRuleMutableObject SetInclusiveInheritenceIds(List<string> ids)
         {
-            this._inclusiveInheritenceIds = ids;
+            _inclusiveInheritenceIds = ids;
             return this;
         }
 

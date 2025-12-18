@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
-
     /// <summary>
     ///     MaintainableSuperObject class
     /// </summary>
@@ -47,10 +47,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             }
 
             // TODO AgencyId should be full agency
-            this.BuiltFrom = maintainable;
-            this.AgencyId = maintainable.AgencyId;
-            this.Version = maintainable.Version;
-            this.Final = maintainable.IsFinal != null && maintainable.IsFinal.IsTrue;
+            BuiltFrom = maintainable;
+            AgencyId = maintainable.AgencyId;
+            Version = maintainable.Version;
+            Final = maintainable.IsFinal != null && maintainable.IsFinal.IsTrue;
         }
 
         /// <summary>

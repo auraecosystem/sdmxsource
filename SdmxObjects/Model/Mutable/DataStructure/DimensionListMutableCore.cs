@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-
     /// <summary>
     ///     The dimension list mutable core.
     /// </summary>
@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// <summary>
         ///     The dimensions.
         /// </summary>
-        private IList<IDimensionMutableObject> _dimensions;
+        private List<IDimensionMutableObject> _dimensions;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="DimensionListMutableCore" /> class.
@@ -48,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         public DimensionListMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DimensionDescriptor))
         {
-            this._dimensions = new List<IDimensionMutableObject>();
+            _dimensions = new List<IDimensionMutableObject>();
         }
 
         /// <summary>
@@ -60,12 +60,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         public DimensionListMutableCore(IDimensionList objTarget)
             : base(objTarget)
         {
-            this._dimensions = new List<IDimensionMutableObject>();
+            _dimensions = new List<IDimensionMutableObject>();
             if (objTarget.Dimensions != null)
             {
                 foreach (IDimension currentDimension in objTarget.Dimensions)
                 {
-                    this._dimensions.Add(new DimensionMutableCore(currentDimension));
+                    _dimensions.Add(new DimensionMutableCore(currentDimension));
                 }
             }
         }
@@ -77,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                return this._dimensions;
+                return _dimensions;
             }
         }
 
@@ -89,12 +89,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// </param>
         public void AddDimension(IDimensionMutableObject dimension)
         {
-            if (this._dimensions == null)
+            if (_dimensions == null)
             {
-                this._dimensions = new List<IDimensionMutableObject>();
+                _dimensions = new List<IDimensionMutableObject>();
             }
 
-            this._dimensions.Add(dimension);
+            _dimensions.Add(dimension);
         }
     }
 }

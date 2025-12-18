@@ -21,15 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
-    #region Using directives
-
-    using System;
-    using System.Collections.Generic;
-
-    #endregion
-
     /// <summary>
     ///     Contains the Data Formats, such as Generic and Compact - without specifying any SDMX schema version
     ///     information
@@ -188,8 +186,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private BaseDataFormat(BaseDataFormatEnumType node, string rootNode)
             : base(node)
         {
-            this._node = node;
-            this._rootNode = rootNode;
+            _node = node;
+            _rootNode = rootNode;
         }
 
         /// <summary>
@@ -210,7 +208,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._rootNode;
+                return _rootNode;
             }
         }
 
@@ -300,7 +298,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <filterpriority>2</filterpriority>
         public override string ToString()
         {
-            switch (this._node)
+            switch (_node)
             {
                 case BaseDataFormatEnumType.Generic:
                     return "Generic";
@@ -314,7 +312,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     return "Cross Sectional";
             }
 
-            return this._node.ToString();
+            return _node.ToString();
         }
     }
 }

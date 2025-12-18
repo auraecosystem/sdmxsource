@@ -22,22 +22,19 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Diff;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Valuelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Valuelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Valuelist
 {
-    using System.Collections.Generic;
-    using System.Collections.ObjectModel;
-    using System.Xml.Linq;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Valuelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Valuelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Diff;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
-    using Org.Sdmxsource.Util;
-
     public class ValueItemObjectCore : ItemCore, IValueItemObject
     {
         private static readonly long serialVersionUID = 1L;
@@ -49,8 +46,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Valuelist
         public ValueItemObjectCore(IValueItemMutableObject sdmxObject, IValueListObject parent, int poistion)
                 : base(sdmxObject, parent)
         {
-            this._id = sdmxObject.Id;
-            this._position = poistion;
+            _id = sdmxObject.Id;
+            _position = poistion;
             if (sdmxObject.Names != null)
             {
                 foreach (ITextTypeWrapperMutableObject mutable in sdmxObject.Names)
@@ -94,8 +91,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Valuelist
             {
                 throw new SdmxSemmanticException("Value Item missing name");
             }
-            this._name = new ReadOnlyCollection<ITextTypeWrapper>(_name);
-            this._description = new ReadOnlyCollection<ITextTypeWrapper>(_description);
+            _name = new ReadOnlyCollection<ITextTypeWrapper>(_name);
+            _description = new ReadOnlyCollection<ITextTypeWrapper>(_description);
 
         }
 
@@ -105,10 +102,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Valuelist
             {
                 return false;
             }
-            if (sdmxObject is IValueItemObject)
+            if (sdmxObject is IValueItemObject that)
             {
                 //If the user has choosen not to include readonly properties, then ignore the name and description
-                IValueItemObject that = (IValueItemObject)sdmxObject;
                 bool returnVal = true;
                 if (!base.Equivalent(_id, that.Id, "Id", diff))
                 {

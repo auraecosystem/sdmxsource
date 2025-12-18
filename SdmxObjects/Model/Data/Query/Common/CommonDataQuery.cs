@@ -21,22 +21,22 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Text;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Query;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Text;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Util;
-
     /// <summary> 
     ///  Implementation of the <see cref="ICommonDataQuery"/>. Use the <see cref="CommonDataQueryBuilder"/> to create an instance 
     /// </summary> 
@@ -591,7 +591,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common
 
                 //NOTE this method is based on old BaseDataQuery.validateQueryComponents();
 
-                ISet<string> componentIds = new HashSet<string>();
+                var componentIds = new HashSet<string>();
                 foreach (IComplexDataQuerySelectionGroup dqsg in commonDataQuery.SelectionGroups)
                 {
                     foreach (IComplexDataQuerySelection dqs in dqsg.Selections)
@@ -648,8 +648,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common
                 }
                 else if (!_dimensionAtObservation.Equals(Api.Constants.DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.All).Value))
                 {
-                    IList<IDataStructureObject> invalidStructures = new List<IDataStructureObject>();
-                    IList<IDataflowObject> invalidDataflows = new List<IDataflowObject>();
+                    var invalidStructures = new List<IDataStructureObject>();
+                    var invalidDataflows = new List<IDataflowObject>();
                     for (int i = 0; i < _dataStructures.Count; i++)
                     {
                         IDataStructureObject dataStructure = _dataStructures[i];

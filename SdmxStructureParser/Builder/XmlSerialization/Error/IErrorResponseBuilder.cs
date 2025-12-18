@@ -21,12 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Xml.Schema.Linq;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Error
 {
-    using System;
-
-    using Xml.Schema.Linq;
-
     /// <summary>
     ///     The error Response Builder interface.
     /// </summary>

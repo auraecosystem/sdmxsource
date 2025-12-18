@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Globalization;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+
 namespace Org.Sdmxsource.Sdmx.Util.Date
 {
-    using System;
-    using System.Globalization;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-
     /// <summary>
     ///     Weekly frequency
     /// </summary>
@@ -94,7 +94,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         public Weekly()
             : base(TimeFormatEnumType.Week)
         {
-            this._gesmesPeriod = new GesmesPeriod(this)
+            _gesmesPeriod = new GesmesPeriod(this)
                                      {
                                          DateFormat = EdiTimeFormat.Week, 
                                          PeriodFormat = "0", 
@@ -239,7 +239,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             int period = yearPeriod.Item2;
 
             var ret = new DateTimeOffset(year, 1, 4, 0, 0, 0, offset).AddDays((period - 1) * 7);
-            int normalizeDayOfWeek = ((int)this._calendar.GetDayOfWeek(ret.DateTime) + 6) % 7;
+            int normalizeDayOfWeek = ((int)_calendar.GetDayOfWeek(ret.DateTime) + 6) % 7;
             ret = ret.AddDays(-normalizeDayOfWeek);
 
             return start ? ret : ret.AddDays(6);
@@ -279,7 +279,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                     }
 
                     // get max ISO week of year
-                    var maxWeeks = this.GetMaxWeeksForYear(year);
+                    var maxWeeks = GetMaxWeeksForYear(year);
 
                     if (result > maxWeeks || result < 1)
                     {
@@ -315,7 +315,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             // TODO use ISOWeek but needs .NET Standard 2.1 or .NET 3.1 or later
             var firstMonday = SetDateToStartOfNextWeek(time);
             var normTime = SetDateToStartOfTheWeek(firstMonday);
-            var weekOfYear = this._calendar.GetWeekOfYear(normTime.Date, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
+            var weekOfYear = _calendar.GetWeekOfYear(normTime.Date, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
             int year = GetWeekYear(weekOfYear, normTime);
             if (time.Offset == TimeSpan.Zero)
             {
@@ -335,7 +335,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
 
         public string ToString(DateTimeOffset time, bool isStartPeriod)
         {
-            return this.ToString(time);
+            return ToString(time);
         }
 
         private static int GetWeekYear(int weekOfYear, DateTimeOffset normTime)
@@ -385,7 +385,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             // Seriously cheat.  If its Monday, Tuesday or Wednesday, then it'll 
             // be the same week# as whatever Thursday, Friday or Saturday are,
             // and we always get those right
-            DayOfWeek day = this._calendar.GetDayOfWeek(startDate);
+            DayOfWeek day = _calendar.GetDayOfWeek(startDate);
             if (day >= DayOfWeek.Monday && day <= DayOfWeek.Wednesday)
             {
                 startDate = startDate.AddDays(3);
@@ -401,7 +401,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <returns>The first monday following this week </returns>
         private DateTimeOffset SetDateToStartOfNextWeek(DateTimeOffset startDate)
         {
-            DayOfWeek day = this._calendar.GetDayOfWeek(startDate.DateTime);
+            DayOfWeek day = _calendar.GetDayOfWeek(startDate.DateTime);
             if (day == DayOfWeek.Monday)
             {
                 return startDate;
@@ -426,13 +426,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// </returns>
         private int GetMaxWeeksForYear(int year)
         {
-            var firstDayOfYear = this._calendar.GetDayOfWeek(new DateTime(year, 1, 1));
+            var firstDayOfYear = _calendar.GetDayOfWeek(new DateTime(year, 1, 1));
             if (firstDayOfYear == DayOfWeek.Thursday)
             {
                 return LongYearWeeks;
             }
 
-            var lastDayOfYear = this._calendar.GetDayOfWeek(new DateTime(year, 12, 31));
+            var lastDayOfYear = _calendar.GetDayOfWeek(new DateTime(year, 12, 31));
             if (lastDayOfYear == DayOfWeek.Thursday)
             {
                 return LongYearWeeks;
@@ -447,11 +447,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             // TODO use ISOWeek but needs .NET Standard 2.1 or .NET 3.1 or later
             var firstMonday = SetDateToStartOfNextWeek(startPeriod);
             var normTime = SetDateToStartOfTheWeek(firstMonday);
-            var weekOfYear = this._calendar.GetWeekOfYear(normTime.Date, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
+            var weekOfYear = _calendar.GetWeekOfYear(normTime.Date, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
             int year = GetWeekYear(weekOfYear, normTime);
 
             var ret = new DateTimeOffset(year, 1, 4, 0, 0, 0, startPeriod.Offset).AddDays((weekOfYear - 1) * 7);
-            int normalizeDayOfWeek = ((int)this._calendar.GetDayOfWeek(ret.DateTime) + 6) % 7;
+            int normalizeDayOfWeek = ((int)_calendar.GetDayOfWeek(ret.DateTime) + 6) % 7;
             return ret.AddDays(-normalizeDayOfWeek);
         }      
     }

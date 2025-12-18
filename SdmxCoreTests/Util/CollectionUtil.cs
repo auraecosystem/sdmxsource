@@ -24,8 +24,6 @@
 
 namespace SdmxCoreTests.Utils
 {
-    using System.Collections.Generic;
-
     /// <summary> 
     /// Utility class providing helper methods to expand the functionality of C# Collections. 
     /// </summary> 

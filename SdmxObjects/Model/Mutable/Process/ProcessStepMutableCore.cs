@@ -21,17 +21,17 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Process;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Process;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-
     /// <summary>
     ///     The process step mutable core.
     /// </summary>
@@ -41,22 +41,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         /// <summary>
         ///     The _input.
         /// </summary>
-        private readonly IList<IInputOutputMutableObject> _input;
+        private readonly List<IInputOutputMutableObject> _input;
 
         /// <summary>
         ///     The _output.
         /// </summary>
-        private readonly IList<IInputOutputMutableObject> _output;
+        private readonly List<IInputOutputMutableObject> _output;
 
         /// <summary>
         ///     The _process steps.
         /// </summary>
-        private readonly IList<IProcessStepMutableObject> _processSteps;
+        private readonly List<IProcessStepMutableObject> _processSteps;
 
         /// <summary>
         ///     The _transitions.
         /// </summary>
-        private readonly IList<ITransitionMutableObject> _transitions;
+        private readonly List<ITransitionMutableObject> _transitions;
 
         /// <summary>
         ///     The _computation.
@@ -69,10 +69,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         public ProcessStepMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ProcessStep))
         {
-            this._input = new List<IInputOutputMutableObject>();
-            this._output = new List<IInputOutputMutableObject>();
-            this._transitions = new List<ITransitionMutableObject>();
-            this._processSteps = new List<IProcessStepMutableObject>();
+            _input = new List<IInputOutputMutableObject>();
+            _output = new List<IInputOutputMutableObject>();
+            _transitions = new List<ITransitionMutableObject>();
+            _processSteps = new List<IProcessStepMutableObject>();
         }
 
         /// <summary>
@@ -84,16 +84,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         public ProcessStepMutableCore(IProcessStepObject objTarget)
             : base(objTarget)
         {
-            this._input = new List<IInputOutputMutableObject>();
-            this._output = new List<IInputOutputMutableObject>();
-            this._transitions = new List<ITransitionMutableObject>();
-            this._processSteps = new List<IProcessStepMutableObject>();
+            _input = new List<IInputOutputMutableObject>();
+            _output = new List<IInputOutputMutableObject>();
+            _transitions = new List<ITransitionMutableObject>();
+            _processSteps = new List<IProcessStepMutableObject>();
 
             if (objTarget.Input != null)
             {
                 foreach (IInputOutputObject currentIo in objTarget.Input)
                 {
-                    this._input.Add(new InputOutputMutableCore(currentIo));
+                    _input.Add(new InputOutputMutableCore(currentIo));
                 }
             }
 
@@ -101,7 +101,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
             {
                 foreach (IInputOutputObject currentIo0 in objTarget.Output)
                 {
-                    this._output.Add(new InputOutputMutableCore(currentIo0));
+                    _output.Add(new InputOutputMutableCore(currentIo0));
                 }
             }
 
@@ -110,7 +110,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
             {
                 foreach (IProcessStepObject processStepObject in objTarget.ProcessSteps)
                 {
-                    this.AddProcessStep(new ProcessStepMutableCore(processStepObject));
+                    AddProcessStep(new ProcessStepMutableCore(processStepObject));
                 }
             }
 
@@ -118,13 +118,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
             {
                 foreach (ITransition t in objTarget.Transitions)
                 {
-                    this.AddTransition(new TransitionMutableCore(t));
+                    AddTransition(new TransitionMutableCore(t));
                 }
             }
 
             if (objTarget.Computation != null)
             {
-                this._computation = new ComputationMutableCore(objTarget.Computation);
+                _computation = new ComputationMutableCore(objTarget.Computation);
             }
         }
 
@@ -135,12 +135,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         {
             get
             {
-                return this._computation;
+                return _computation;
             }
 
             set
             {
-                this._computation = value;
+                _computation = value;
             }
         }
 
@@ -151,7 +151,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         {
             get
             {
-                return this._input;
+                return _input;
             }
         }
 
@@ -162,7 +162,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         {
             get
             {
-                return this._output;
+                return _output;
             }
         }
 
@@ -173,7 +173,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         {
             get
             {
-                return this._processSteps;
+                return _processSteps;
             }
         }
 
@@ -184,7 +184,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         {
             get
             {
-                return this._transitions;
+                return _transitions;
             }
         }
 
@@ -196,7 +196,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         /// </param>
         public void AddProcessStep(IProcessStepMutableObject processStep)
         {
-            this._processSteps.Add(processStep);
+            _processSteps.Add(processStep);
         }
 
         /// <summary>
@@ -207,7 +207,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         /// </param>
         public void AddTransition(ITransitionMutableObject transition)
         {
-            this._transitions.Add(transition);
+            _transitions.Add(transition);
         }
     }
 }

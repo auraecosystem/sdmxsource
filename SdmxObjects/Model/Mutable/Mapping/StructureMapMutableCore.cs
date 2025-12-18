@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
-
     /// <summary>
     ///     The structure map mutable core.
     /// </summary>
@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         /// <summary>
         ///     The components.
         /// </summary>
-        private readonly IList<IComponentMapMutableObject> _components;
+        private readonly List<IComponentMapMutableObject> _components;
 
         /// <summary>
         ///     The extension.
@@ -53,7 +53,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         public StructureMapMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.StructureMap))
         {
-            this._components = new List<IComponentMapMutableObject>();
+            _components = new List<IComponentMapMutableObject>();
         }
 
         /// <summary>
@@ -65,15 +65,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         public StructureMapMutableCore(IStructureMapObject objTarget)
             : base(objTarget)
         {
-            this._components = new List<IComponentMapMutableObject>();
-            this._extension = objTarget.Extension;
+            _components = new List<IComponentMapMutableObject>();
+            _extension = objTarget.Extension;
 
             // create mutable list of component maps
             if (objTarget.Components != null)
             {
                 foreach (IComponentMapObject componentMapObject in objTarget.Components)
                 {
-                    this.AddComponent(new ComponentMapMutableCore(componentMapObject));
+                    AddComponent(new ComponentMapMutableCore(componentMapObject));
                 }
             }
         }
@@ -85,7 +85,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this._components;
+                return _components;
             }
         }
 
@@ -96,12 +96,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this._extension;
+                return _extension;
             }
 
             set
             {
-                this._extension = value;
+                _extension = value;
             }
         }
 
@@ -113,7 +113,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         /// </param>
         public void AddComponent(IComponentMapMutableObject component)
         {
-            this._components.Add(component);
+            _components.Add(component);
         }
 
         // has Component Map objTarget

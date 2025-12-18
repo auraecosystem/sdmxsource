@@ -22,16 +22,16 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.IO;
+using System.Linq;
+
+using NUnit.Framework;
+
+using Org.Sdmxsource.Util.Io;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization;
+
 namespace SdmxStructureParserTests
 {
-    using System.IO;
-    using System.Linq;
-
-    using NUnit.Framework;
-
-    using Org.Sdmxsource.Util.Io;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization;
-
     [TestFixture]
     public class TestRegistrationObject
     {
@@ -47,7 +47,7 @@ namespace SdmxStructureParserTests
             var file = new FileInfo(response);
             using (var dataLocation = new FileReadableDataLocation(file))
             {
-                var responses = this._submitRegistrationResponseBuilder.Build(dataLocation);
+                var responses = _submitRegistrationResponseBuilder.Build(dataLocation);
                 var ri = responses.First();
                 Assert.That(ri.Registration.Id, Is.EqualTo(expectedId));
 

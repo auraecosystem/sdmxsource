@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 {
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers;
-
     /// <summary>
     ///     The reporting taxonomy xml bean builder.
     /// </summary>
@@ -54,14 +54,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             var builtObj = new ReportingTaxonomyType();
 
             // Populate it from inherited super
-            this.AssembleItemScheme(builtObj, buildFrom);
+            AssembleItemScheme(builtObj, buildFrom);
 
             // Populate it using this class's specifics
             foreach (IReportingCategoryObject eachReportingCategoryBean in buildFrom.Items)
             {
                 var newReportingCategory = new ReportingCategory();
                 builtObj.Item.Add(newReportingCategory);
-                this._reportingCategoryAssemblerBean.Assemble(newReportingCategory.Content, eachReportingCategoryBean);
+                _reportingCategoryAssemblerBean.Assemble(newReportingCategory.Content, eachReportingCategoryBean);
             }
 
             return builtObj;

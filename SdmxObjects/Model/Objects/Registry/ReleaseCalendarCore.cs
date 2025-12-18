@@ -21,19 +21,19 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 {
-    using System;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Util;
-
     /// <summary>
     ///     The release calendar core.
     /// </summary>
@@ -69,9 +69,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             if (mutable != null)
             {
-                this._offset = mutable.Offset;
-                this._periodicity = mutable.Periodicity;
-                this._tolerance = mutable.Tolerance;
+                _offset = mutable.Offset;
+                _periodicity = mutable.Periodicity;
+                _tolerance = mutable.Tolerance;
             }
         }
 
@@ -97,9 +97,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 throw new ArgumentNullException("releaseCalendarType");
             }
 
-            this._offset = releaseCalendarType.Offset;
-            this._periodicity = releaseCalendarType.Periodicity;
-            this._tolerance = releaseCalendarType.Tolerance;
+            _offset = releaseCalendarType.Offset;
+            _periodicity = releaseCalendarType.Periodicity;
+            _tolerance = releaseCalendarType.Tolerance;
         }
 
         /// <summary>
@@ -109,7 +109,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this._offset;
+                return _offset;
             }
         }
 
@@ -120,7 +120,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this._periodicity;
+                return _periodicity;
             }
         }
 
@@ -131,7 +131,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this._tolerance;
+                return _tolerance;
             }
         }
 
@@ -161,20 +161,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var that = (IReleaseCalendar)sdmxObject;
-                if (!ObjectUtil.Equivalent(this._offset, that.Offset))
+                if (!ObjectUtil.Equivalent(_offset, that.Offset))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._periodicity, that.Periodicity))
+                if (!ObjectUtil.Equivalent(_periodicity, that.Periodicity))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._tolerance, that.Tolerance))
+                if (!ObjectUtil.Equivalent(_tolerance, that.Tolerance))
                 {
                     return false;
                 }

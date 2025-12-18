@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
 {
-    using System;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-
     /// <summary>
     ///     The level mutable core.
     /// </summary>
@@ -66,12 +66,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         {
             if (level.HasChild())
             {
-                this._childLevel = new LevelMutableCore(level.ChildLevel);
+                _childLevel = new LevelMutableCore(level.ChildLevel);
             }
 
             if (level.CodingFormat != null)
             {
-                this._codingFormat = new TextFormatMutableCore(level.CodingFormat);
+                _codingFormat = new TextFormatMutableCore(level.CodingFormat);
             }
         }
 
@@ -82,12 +82,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         {
             get
             {
-                return this._childLevel;
+                return _childLevel;
             }
 
             set
             {
-                this._childLevel = value;
+                _childLevel = value;
             }
         }
 
@@ -98,12 +98,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         {
             get
             {
-                return this._codingFormat;
+                return _codingFormat;
             }
 
             set
             {
-                this._codingFormat = value;
+                _codingFormat = value;
             }
         }
     }

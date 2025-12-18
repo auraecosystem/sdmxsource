@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IDataTransform.cs" company="EUROSTAT">
 //   Date Created : 2013-05-10
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.DataParser.Model;
+
 namespace Org.Sdmxsource.Sdmx.DataParser.Transform
 {
-    #region Using directives
-
-    using Org.Sdmxsource.Sdmx.DataParser.Model;
-
-    #endregion
-
     /// <summary>
     ///     The DataTransform interface.
     /// </summary>

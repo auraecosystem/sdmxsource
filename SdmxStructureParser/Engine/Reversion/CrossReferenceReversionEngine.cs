@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="CrossReferenceReversionEngine.cs" company="EUROSTAT">
 //   Date Created : 2013-03-20
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,26 +21,26 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.StructureRetrieval.Engine;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.StructureRetrieval.Engine;
-
     /// <summary>
     /// CrossReferenceReversionEngine class
     /// </summary>
@@ -50,66 +50,66 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
         /// <summary>
         /// The categorisation cross reference updater engine
         /// </summary>
-        private readonly ICategorisationCrossReferenceUpdaterEngine categorisationCrossReferenceUpdaterEngine =
+        private readonly CategorisationCrossReferenceUpdaterEngine categorisationCrossReferenceUpdaterEngine =
             new CategorisationCrossReferenceUpdaterEngine();
 
         /// <summary>
         /// The concept scheme cross reference updater engine
         /// </summary>
-        private readonly IConceptSchemeCrossReferenceUpdaterEngine conceptSchemeCrossReferenceUpdaterEngine =
+        private readonly ConceptSchemeCrossReferenceUpdaterEngine conceptSchemeCrossReferenceUpdaterEngine =
             new ConceptSchemeCrossReferenceUpdaterEngine();
 
         /// <summary>
         /// The dataflow cross reference updater engine
         /// </summary>
-        private readonly IDataflowCrossReferenceUpdaterEngine dataflowCrossReferenceUpdaterEngine =
+        private readonly DataflowCrossReferenceUpdaterEngine dataflowCrossReferenceUpdaterEngine =
             new DataflowCrossReferenceUpdaterEngine();
 
         /// <summary>
         /// The data structure cross reference updater engine
         /// </summary>
-        private readonly IDataStructureCrossReferenceUpdaterEngine dataStructureCrossReferenceUpdaterEngine =
+        private readonly DataStructureCrossReferenceUpdaterEngine dataStructureCrossReferenceUpdaterEngine =
             new DataStructureCrossReferenceUpdaterEngine();
 
         /// <summary>
         /// The hierarchic codelist cross reference updater engine
         /// </summary>
-        private readonly IHierarchicCodelistCrossReferenceUpdaterEngine hierarchicCodelistCrossReferenceUpdaterEngine =
+        private readonly HierarchicCodelistCrossReferenceUpdaterEngine hierarchicCodelistCrossReferenceUpdaterEngine =
             new HierarchicCodelistCrossReferenceUpdaterEngine();
 
         /// <summary>
         /// The metadataflow cross reference updater engine
         /// </summary>
-        private readonly IMetadataflowCrossReferenceUpdaterEngine metadataflowCrossReferenceUpdaterEngine =
+        private readonly MetadataflowCrossReferenceUpdaterEngine metadataflowCrossReferenceUpdaterEngine =
             new MetadataflowCrossReferenceUpdaterEngine();
 
         /// <summary>
         /// The metadata structure cross reference updater engine
         /// </summary>
-        private readonly IMetadataStructureCrossReferenceUpdaterEngine metadataStructureCrossReferenceUpdaterEngine =
+        private readonly MetadataStructureCrossReferenceUpdaterEngine metadataStructureCrossReferenceUpdaterEngine =
             new MetadataStructureCrossReferenceUpdaterEngine();
 
         /// <summary>
         /// The process cross reference updater
         /// </summary>
-        private readonly IProcessCrossReferenceUpdater processCrossReferenceUpdater = new ProcessCrossReferenceUpdater();
+        private readonly ProcessCrossReferenceUpdater processCrossReferenceUpdater = new ProcessCrossReferenceUpdater();
 
         /// <summary>
         /// The provision cross reference updater engine
         /// </summary>
-        private readonly IProvisionCrossReferenceUpdaterEngine provisionCrossReferenceUpdaterEngine =
+        private readonly ProvisionCrossReferenceUpdaterEngine provisionCrossReferenceUpdaterEngine =
             new ProvisionCrossReferenceUpdaterEngine();
 
         /// <summary>
         /// The reporting taxonomy bean cross reference updater engine
         /// </summary>
-        private readonly IReportingTaxonomyBeanCrossReferenceUpdaterEngine
+        private readonly ReportingTaxonomyBeanCrossReferenceUpdaterEngine
             reportingTaxonomyBeanCrossReferenceUpdaterEngine = new ReportingTaxonomyBeanCrossReferenceUpdaterEngine();
 
         /// <summary>
         /// The structure set cross reference updater engine
         /// </summary>
-        private readonly IStructureSetCrossReferenceUpdaterEngine structureSetCrossReferenceUpdaterEngine =
+        private readonly StructureSetCrossReferenceUpdaterEngine structureSetCrossReferenceUpdaterEngine =
             new StructureSetCrossReferenceUpdaterEngine();
 
         /// <summary>
@@ -128,7 +128,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
             int resolutionDepth, 
             IIdentifiableRetrievalManager retrievalManager)
         {
-            ICrossReferenceResolverEngine crossReferenceResolver = new CrossReferenceResolverEngineCore();
+            var crossReferenceResolver = new CrossReferenceResolverEngineCore();
             return crossReferenceResolver.ResolveReferences(
                 structures, 
                 resolveAgencies, 
@@ -160,66 +160,66 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
                     break;
                 case SdmxStructureEnumType.Categorisation:
                     return
-                        this.categorisationCrossReferenceUpdaterEngine.UpdateReferences(
+                        categorisationCrossReferenceUpdaterEngine.UpdateReferences(
                             (ICategorisationObject)maintianable, 
                             updateReferences, 
                             newVersionNumber);
                 case SdmxStructureEnumType.ConceptScheme:
                     return
-                        this.conceptSchemeCrossReferenceUpdaterEngine.UpdateReferences(
+                        conceptSchemeCrossReferenceUpdaterEngine.UpdateReferences(
                             (IConceptSchemeObject)maintianable, 
                             updateReferences, 
                             newVersionNumber);
                 case SdmxStructureEnumType.ContentConstraint:
                     break;
                 case SdmxStructureEnumType.Dataflow:
-                    return this.dataflowCrossReferenceUpdaterEngine.UpdateReferences(
+                    return dataflowCrossReferenceUpdaterEngine.UpdateReferences(
                         (IDataflowObject)maintianable, 
                         updateReferences, 
                         newVersionNumber);
                 case SdmxStructureEnumType.Dsd:
                     return
-                        this.dataStructureCrossReferenceUpdaterEngine.UpdateReferences(
+                        dataStructureCrossReferenceUpdaterEngine.UpdateReferences(
                             (IDataStructureObject)maintianable, 
                             updateReferences, 
                             newVersionNumber);
                 case SdmxStructureEnumType.HierarchicalCodelist:
                     return
-                        this.hierarchicCodelistCrossReferenceUpdaterEngine.UpdateReferences(
+                        hierarchicCodelistCrossReferenceUpdaterEngine.UpdateReferences(
                             (IHierarchicalCodelistObject)maintianable, 
                             updateReferences, 
                             newVersionNumber);
                 case SdmxStructureEnumType.MetadataFlow:
-                    return this.metadataflowCrossReferenceUpdaterEngine.UpdateReferences(
+                    return metadataflowCrossReferenceUpdaterEngine.UpdateReferences(
                         (IMetadataFlow)maintianable, 
                         updateReferences, 
                         newVersionNumber);
                 case SdmxStructureEnumType.Msd:
                     return
-                        this.metadataStructureCrossReferenceUpdaterEngine.UpdateReferences(
+                        metadataStructureCrossReferenceUpdaterEngine.UpdateReferences(
                             (IMetadataStructureDefinitionObject)maintianable, 
                             updateReferences, 
                             newVersionNumber);
                 case SdmxStructureEnumType.Process:
-                    return this.processCrossReferenceUpdater.UpdateReferences(
+                    return processCrossReferenceUpdater.UpdateReferences(
                         (IProcessObject)maintianable, 
                         updateReferences, 
                         newVersionNumber);
                 case SdmxStructureEnumType.ProvisionAgreement:
                     return
-                        this.provisionCrossReferenceUpdaterEngine.UpdateReferences(
+                        provisionCrossReferenceUpdaterEngine.UpdateReferences(
                             (IProvisionAgreementObject)maintianable, 
                             updateReferences, 
                             newVersionNumber);
                 case SdmxStructureEnumType.ReportingTaxonomy:
                     return
-                        this.reportingTaxonomyBeanCrossReferenceUpdaterEngine.UpdateReferences(
+                        reportingTaxonomyBeanCrossReferenceUpdaterEngine.UpdateReferences(
                             (IReportingTaxonomyObject)maintianable, 
                             updateReferences, 
                             newVersionNumber);
                 case SdmxStructureEnumType.StructureSet:
                     return
-                        this.structureSetCrossReferenceUpdaterEngine.UpdateReferences(
+                        structureSetCrossReferenceUpdaterEngine.UpdateReferences(
                             (IStructureSetObject)maintianable, 
                             updateReferences, 
                             newVersionNumber);

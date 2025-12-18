@@ -22,11 +22,11 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
 {
-    using System;
-    using System.Collections.Generic;
-
     /// <summary> 
     /// Allows for the linking of other resources to identifiable objects. 
     /// 

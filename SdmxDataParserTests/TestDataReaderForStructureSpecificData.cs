@@ -1,20 +1,15 @@
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text;
 using NUnit.Framework;
 using Org.Sdmxsource.Sdmx.Api.Factory;
 using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
-using Org.Sdmxsource.Sdmx.Api.Model.Data;
 using Org.Sdmxsource.Sdmx.Api.Util;
-using Org.Sdmxsource.Sdmx.DataParser.Engine;
 using Org.Sdmxsource.Sdmx.DataParser.Engine.Reader;
 using Org.Sdmxsource.Sdmx.DataParser.Factory;
 using Org.Sdmxsource.Sdmx.DataParser.Manager;
 using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
 using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
-using Org.Sdmxsource.Sdmx.Util.Date;
 using Org.Sdmxsource.Util.Io;
 
 namespace SdmxDataParserTests
@@ -32,7 +27,7 @@ namespace SdmxDataParserTests
         /// </summary>
         public TestDataReaderForStructureSpecificData()
         {
-            this._factory = new ReadableDataLocationFactory();
+            _factory = new ReadableDataLocationFactory();
         }
 
         [TestCase(@"tests/v30/samples/Data - Simple Data Attributes/ECB_EXR.xml", @"tests/v30/samples/Dataflow/dataflow.xml", @"tests/v30/samples/Data Structure Definition/EXR.xml")]
@@ -52,7 +47,7 @@ namespace SdmxDataParserTests
 
        
 
-            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            using (var sourceData = _factory.GetReadableDataLocation(new FileInfo(file)))
             using (var dataReaderEngine = new CompactDataReaderEngine(sourceData, retrievalManager, null, null))
             {
                 Assert.NotNull(dataReaderEngine.Header);
@@ -119,7 +114,7 @@ namespace SdmxDataParserTests
 
 
 
-            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            using (var sourceData = _factory.GetReadableDataLocation(new FileInfo(file)))
             using (var dataReaderEngine = new CompactDataReaderEngine(sourceData, retrievalManager, null, null))
             {
                 Assert.NotNull(dataReaderEngine.Header);
@@ -145,7 +140,7 @@ namespace SdmxDataParserTests
                             Assert.AreEqual(currentKey.GetAttribute("UNIT").Code, "CAD");
                             Assert.AreEqual(currentKey.GetAttribute("UNIT_MULT").Code, "0");
 
-                            Assert.AreEqual(currentKey.GetAttribute("TITLE").ComplexNodeValues.Count(), 2);
+                            Assert.AreEqual(currentKey.GetAttribute("TITLE").ComplexNodeValues.Count, 2);
                             Assert.AreEqual(currentKey.GetAttribute("TITLE").ComplexNodeValues.ElementAt(1).TextValues.ElementAt(0).Locale, "en");
                             Assert.AreEqual(currentKey.GetAttribute("SOURCE_AGENCY").ComplexNodeValues.ElementAt(0).Code, "4F0");
 
@@ -186,7 +181,7 @@ namespace SdmxDataParserTests
                 structures.Merge(structureWorkspaceDataflow.GetStructureObjects(false));
                 retrievalManager.SaveStructures(structures);
             }
-            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            using (var sourceData = _factory.GetReadableDataLocation(new FileInfo(file)))
             using (var dataReaderEngine = new SdmxDataReaderFactory(new DataInformationManager(), null).GetDataReaderEngine(sourceData, retrievalManager))
             {
                 Assert.NotNull(dataReaderEngine);
@@ -248,7 +243,7 @@ namespace SdmxDataParserTests
                 retrievalManager.SaveStructures(structures);
             }
 
-            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            using (var sourceData = _factory.GetReadableDataLocation(new FileInfo(file)))
             using (var dataReaderEngine = new CompactDataReaderEngine(sourceData, retrievalManager, null, null))
             {
                 Assert.NotNull(dataReaderEngine.Header);
@@ -278,7 +273,7 @@ namespace SdmxDataParserTests
                                 Assert.AreEqual(currentObservation.GetMeasure("MEASURE1").Code, "123.456");
                                 dataReaderEngine.MoveNextObservation();
                                 currentObservation = dataReaderEngine.CurrentObservation;
-                                Assert.AreEqual(currentObservation.GetAttribute("OBS_STATUS").ComplexNodeValues.Count(), 3);
+                                Assert.AreEqual(currentObservation.GetAttribute("OBS_STATUS").ComplexNodeValues.Count, 3);
                                 Assert.AreEqual(currentObservation.GetAttribute("OBS_STATUS").ComplexNodeValues[0].Code, "N");
                                 Assert.IsNotNull(currentObservation.GetMeasure("MEASURE2"));
                                 Assert.AreEqual(currentObservation.GetMeasure("MEASURE2").ComplexNodeValues[0].Code, "30000");

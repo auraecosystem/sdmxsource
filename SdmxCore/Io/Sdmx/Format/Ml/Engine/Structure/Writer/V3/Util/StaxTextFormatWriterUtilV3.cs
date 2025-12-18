@@ -1,18 +1,13 @@
-using System;
 using System.Collections.Generic;
-using System.Text;
+using System.Xml;
+using global::Io.Sdmx.Format.Ml.Constant;
+using global::Io.Sdmx.Utils.Core.Xml;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
 namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Xml;
-    using global::Io.Sdmx.Format.Ml.Constant;
-    using global::Io.Sdmx.Utils.Core.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
     public static class StaxTextFormatWriterUtilV3
     {
         public static void WriteTextFormat(ITextFormat textFormatBean, StaxWriter writer, string elementName)

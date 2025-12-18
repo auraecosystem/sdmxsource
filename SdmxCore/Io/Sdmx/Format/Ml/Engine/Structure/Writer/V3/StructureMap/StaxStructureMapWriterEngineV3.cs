@@ -21,19 +21,19 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 
+using System.Collections.Generic;
+using global::Io.Sdmx.Api.Singleton;
+using global::Io.Sdmx.Core.Sdmx.Api.Model.Structure;
+using global::Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3;
+using global::Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
+using global::Io.Sdmx.Utils.Core.Application;
+using global::Io.Sdmx.Utils.Core.Xml;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Time;
+
 namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.StructureMap
 {
-    using System.Collections.Generic;
-    using global::Io.Sdmx.Api.Singleton;
-    using global::Io.Sdmx.Core.Sdmx.Api.Model.Structure;
-    using global::Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3;
-    using global::Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
-    using global::Io.Sdmx.Utils.Core.Application;
-    using global::Io.Sdmx.Utils.Core.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Time;
-
     public class StaxStructureMapWriterEngineV3 : AbstractV3Writer<IStructureMapV3Object>, IFusionSingleton
     {
         private static StaxStructureMapWriterEngineV3 _instance;
@@ -74,7 +74,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.StructureMap
 
         }
 
-        private void WriteEpochMaps(List<IEpochMapObject> maps, StaxWriter writer)
+        private static void WriteEpochMaps(List<IEpochMapObject> maps, StaxWriter writer)
         {
             foreach (IEpochMapObject map in maps)
             {
@@ -86,7 +86,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.StructureMap
             }
         }
 
-        private void WriteTimePatternMaps(List<ITimePatternMapObject> maps, StaxWriter writer)
+        private static void WriteTimePatternMaps(List<ITimePatternMapObject> maps, StaxWriter writer)
         {
             foreach (ITimePatternMapObject map in maps)
             {
@@ -99,7 +99,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.StructureMap
             }
         }
 
-        private void WriteFrequencyFormatMaps(IList<IEpochMapObject> maps, StaxWriter writer)
+        private static void WriteFrequencyFormatMaps(IList<IEpochMapObject> maps, StaxWriter writer)
         {
             foreach (IEpochMapObject map in maps)
             {
@@ -111,7 +111,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.StructureMap
             }
         }
 
-        private void WriteAbstractTimePatternMap(ITimeComponentMapObject map, StaxWriter writer)
+        private static void WriteAbstractTimePatternMap(ITimeComponentMapObject map, StaxWriter writer)
         {
             if (map.PeriodResolution != null)
             {
@@ -144,7 +144,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.StructureMap
             }
         }
 
-        private void WriteComponentMaps(List<IComponentMapV3Object> maps, StaxWriter writer)
+        private static void WriteComponentMaps(List<IComponentMapV3Object> maps, StaxWriter writer)
         {
             foreach (IComponentMapV3Object map in maps)
             {
@@ -166,7 +166,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.StructureMap
             }
         }
 
-        private void WriteFixedValues(Dictionary<string, string> values, string refLabel, StaxWriter writer)
+        private static void WriteFixedValues(Dictionary<string, string> values, string refLabel, StaxWriter writer)
         {
             foreach (string compId in values.Keys)
             {
@@ -177,7 +177,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.StructureMap
             }
         }
 
-        private void WriteCompRef(string compId, StaxWriter writer, string label)
+        private static void WriteCompRef(string compId, StaxWriter writer, string label)
         {
             writer.WriteElement(Ns, label, compId);
         }

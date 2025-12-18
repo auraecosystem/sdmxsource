@@ -1,13 +1,8 @@
 //Copyright (c) Microsoft Corporation.  All rights reserved.
 
 using System;
-using System.Xml;
-using System.Xml.Schema;
 using System.Xml.Linq;
 using System.Collections.Generic;
-using System.CodeDom;
-using System.CodeDom.Compiler;
-using System.Diagnostics;
 using Xml.Schema.Linq.CodeGen;
 
 namespace Xml.Schema.Linq
@@ -23,7 +18,7 @@ namespace Xml.Schema.Linq
 
         public LinqToXsdSettings(bool nameMangler2) 
         {
-            this.NameMangler2 = nameMangler2;
+            NameMangler2 = nameMangler2;
             namespaceMapping = new Dictionary<string, string>();
         }
 
@@ -56,7 +51,7 @@ namespace Xml.Schema.Linq
                 return clrNamespace;
             }
             clrNamespace = NameGenerator.
-                MakeValidCLRNamespace(xmlNamespace, this.NameMangler2);
+                MakeValidCLRNamespace(xmlNamespace, NameMangler2);
             namespaceMapping.Add(xmlNamespace, clrNamespace);
             return clrNamespace;
         }

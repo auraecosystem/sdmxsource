@@ -21,24 +21,24 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Process;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+using Org.Sdmxsource.Util;
+
+using ProcessStepType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ProcessStepType;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
 {
-    using System;
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Process;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
-    using Org.Sdmxsource.Util;
-
-    using ProcessStepType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ProcessStepType;
-
     /// <summary>
     ///     The computation core.
     /// </summary>
@@ -91,25 +91,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
                 throw new ArgumentNullException("mutableObject");
             }
 
-            this._description = new List<ITextTypeWrapper>();
-            this._localId = mutableObject.LocalId;
-            this._softwareLanguage = mutableObject.SoftwareLanguage;
-            this._softwarePackage = mutableObject.SoftwarePackage;
-            this._softwareVersion = mutableObject.SoftwareVersion;
+            _description = new List<ITextTypeWrapper>();
+            _localId = mutableObject.LocalId;
+            _softwareLanguage = mutableObject.SoftwareLanguage;
+            _softwarePackage = mutableObject.SoftwarePackage;
+            _softwareVersion = mutableObject.SoftwareVersion;
             if (mutableObject.Descriptions != null)
             {
                 foreach (ITextTypeWrapperMutableObject currentTt in mutableObject.Descriptions)
                 {
                     if (!string.IsNullOrWhiteSpace(currentTt.Value))
                     {
-                        this._description.Add(new TextTypeWrapperImpl(currentTt, this));
+                        _description.Add(new TextTypeWrapperImpl(currentTt, this));
                     }
                 }
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException ex)
             {
@@ -146,15 +146,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
                 throw new ArgumentNullException("xmlType");
             }
 
-            this._description = new List<ITextTypeWrapper>();
-            this._localId = xmlType.localID;
-            this._softwareLanguage = xmlType.softwareLanguage;
-            this._softwarePackage = xmlType.softwarePackage;
-            this._softwareVersion = xmlType.softwareVersion;
-            this._description = TextTypeUtil.WrapTextTypeV21(xmlType.Description, this);
+            _description = new List<ITextTypeWrapper>();
+            _localId = xmlType.localID;
+            _softwareLanguage = xmlType.softwareLanguage;
+            _softwarePackage = xmlType.softwarePackage;
+            _softwareVersion = xmlType.softwareVersion;
+            _description = TextTypeUtil.WrapTextTypeV21(xmlType.Description, this);
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException ex)
             {
@@ -191,15 +191,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
                 throw new ArgumentNullException("process");
             }
 
-            this._description = new List<ITextTypeWrapper>();
+            _description = new List<ITextTypeWrapper>();
             if (process.Computation != null)
             {
-                this._description = TextTypeUtil.WrapTextTypeV2(process.Computation, this);
+                _description = TextTypeUtil.WrapTextTypeV2(process.Computation, this);
             }
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException ex)
             {
@@ -218,7 +218,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         {
             get
             {
-                return new List<ITextTypeWrapper>(this._description);
+                return new List<ITextTypeWrapper>(_description);
             }
         }
 
@@ -233,7 +233,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         {
             get
             {
-                return this._localId;
+                return _localId;
             }
         }
 
@@ -244,7 +244,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         {
             get
             {
-                return this._softwareLanguage;
+                return _softwareLanguage;
             }
         }
 
@@ -255,7 +255,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         {
             get
             {
-                return this._softwarePackage;
+                return _softwarePackage;
             }
         }
 
@@ -266,7 +266,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         {
             get
             {
-                return this._softwareVersion;
+                return _softwareVersion;
             }
         }
 
@@ -287,35 +287,35 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var that = (IComputationObject)sdmxObject;
-                if (!this.Equivalent(this._description, that.Description, includeFinalProperties))
+                if (!Equivalent(_description, that.Description, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._localId, that.LocalId))
+                if (!ObjectUtil.Equivalent(_localId, that.LocalId))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._softwarePackage, that.SoftwarePackage))
+                if (!ObjectUtil.Equivalent(_softwarePackage, that.SoftwarePackage))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._softwareLanguage, that.SoftwareLanguage))
+                if (!ObjectUtil.Equivalent(_softwareLanguage, that.SoftwareLanguage))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._softwareVersion, that.SoftwareVersion))
+                if (!ObjectUtil.Equivalent(_softwareVersion, that.SoftwareVersion))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsInternalAnnotable(that, includeFinalProperties);
+                return DeepEqualsInternalAnnotable(that, includeFinalProperties);
             }
 
             return false;
@@ -330,7 +330,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this._description, composites);
+            AddToCompositeSet(_description, composites);
             return composites;
         }
 
@@ -340,7 +340,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (this._description == null)
+            if (_description == null)
             {
                 throw new SdmxSemmanticException("Computation missing mandatory field 'description'");
             }

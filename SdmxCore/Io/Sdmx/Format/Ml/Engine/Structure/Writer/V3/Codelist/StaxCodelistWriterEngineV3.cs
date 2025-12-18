@@ -1,14 +1,11 @@
 using System.Collections.Generic;
-using System.Linq;
 using Io.Sdmx.Api.Singleton;
 using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
 using Io.Sdmx.Format.Ml.Constant;
 using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
 using Io.Sdmx.Utils.Core.Application;
 using Io.Sdmx.Utils.Core.Xml;
-using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
 using Org.Sdmxsource.Sdmx.Api.Constants;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
 
@@ -45,7 +42,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Codelist
             WriteCodelistExtensions(maint.CodelistExtensions, externalLinks, writer);
         }
 
-        private void WriteCodelistExtensions(IList<ICodelistInheritanceRule> codelistExtensions, IExternalMaintainableLinks externalLinks, StaxWriter writer)
+        private static void WriteCodelistExtensions(IList<ICodelistInheritanceRule> codelistExtensions, IExternalMaintainableLinks externalLinks, StaxWriter writer)
         {
             if (codelistExtensions != null)
             {
@@ -92,7 +89,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Codelist
             return "false";
         }
 
-        private void WriteCodes(IList<ICode> codes, IExternalMaintainableLinks externalLinks, StaxWriter writer)
+        private static void WriteCodes(IList<ICode> codes, IExternalMaintainableLinks externalLinks, StaxWriter writer)
         {
             foreach (CodeCore code in codes)
             {

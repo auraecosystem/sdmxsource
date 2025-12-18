@@ -1,12 +1,9 @@
 //Copyright (c) Microsoft Corporation.  All rights reserved.
 
+using System.Xml.Schema;
+
 namespace Xml.Fxt
 {
-    using System;
-    using System.Xml;
-    using System.Xml.Schema;
-    using System.Collections.Generic;
-
     public static class XmlSchemaDmlExtensions
     {
         public static void Add(this XmlSchema that, XmlSchemaType ty)

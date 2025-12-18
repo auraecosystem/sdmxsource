@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Builder;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 {
-    using System;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers;
-
     /// <summary>
     ///     The content constraint xml bean builder.
     /// </summary>
@@ -60,7 +60,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             }
 
             var returnType = new ContentConstraintType();
-            this.Assemble(returnType, buildFrom);
+            Assemble(returnType, buildFrom);
             returnType.type = buildFrom.IsDefiningActualDataPresent
                                   ? ContentConstraintTypeCodeTypeConstants.Actual
                                   : ContentConstraintTypeCodeTypeConstants.Allowed;
@@ -69,14 +69,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             {
                 var cubeRegionType = new CubeRegionType();
                 returnType.CubeRegion.Add(cubeRegionType);
-                this.BuildCubeRegion(cubeRegionType, buildFrom.IncludedCubeRegion, true);
+                BuildCubeRegion(cubeRegionType, buildFrom.IncludedCubeRegion, true);
             }
 
             if (buildFrom.ExcludedCubeRegion != null)
             {
                 var cubeRegionType = new CubeRegionType();
                 returnType.CubeRegion.Add(cubeRegionType);
-                this.BuildCubeRegion(cubeRegionType, buildFrom.ExcludedCubeRegion, false);
+                BuildCubeRegion(cubeRegionType, buildFrom.ExcludedCubeRegion, false);
             }
 
             // FUNC 2.1 Metadata Target Region
@@ -112,7 +112,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 returnType.MetadataTargetRegion.Add(metadataTargetRegionType);
 
                 IMetadataTargetRegion metadataTargetRegion = buildFrom.MetadataTargetRegion;
-                this.BuildMetadataTargetRegion(metadataTargetRegionType, metadataTargetRegion);
+                BuildMetadataTargetRegion(metadataTargetRegionType, metadataTargetRegion);
             }
 
             if (buildFrom.IsDefiningActualDataPresent)
@@ -154,7 +154,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 cubeRegionKeyType.id = currentKv.Id;
                 if (currentKv.TimeRange != null)
                 {
-                    this._timeRangeXmlAssembler.Assemble(
+                    _timeRangeXmlAssembler.Assemble(
                         cubeRegionKeyType.TimeRange = new TimeRangeValueType(),
                         currentKv.TimeRange);
                 }
@@ -199,7 +199,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 var attributeValueSetType = new AttributeValueSetType();
                 cubeRegionType.Attribute.Add(attributeValueSetType);
 
-                this.BuildKeyValues(attributeValueSetType, values);
+                BuildKeyValues(attributeValueSetType, values);
             }
         }
 
@@ -214,7 +214,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 
             if (keyValues.TimeRange != null)
             {
-                this._timeRangeXmlAssembler.Assemble(cvst.TimeRange = new TimeRangeValueType(), keyValues.TimeRange);
+                _timeRangeXmlAssembler.Assemble(cvst.TimeRange = new TimeRangeValueType(), keyValues.TimeRange);
             }
             else
             {
@@ -253,7 +253,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 ComponentValueSetType componentValue = new MetadataAttributeValueSetType();
                 metadataTargetRegionType.Attribute.Add(componentValue);
 
-                this.BuildKeyValues(componentValue, keyValues);
+                BuildKeyValues(componentValue, keyValues);
             }
 
             foreach (IMetadataTargetKeyValues keyValues in metadataTargetRegion.Key)
@@ -261,7 +261,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 var componentValue = new MetadataKeyValueType();
                 metadataTargetRegionType.KeyValue.Add(componentValue);
 
-                this.BuildKeyValues(componentValue, keyValues);
+                BuildKeyValues(componentValue, keyValues);
                 foreach (IDataSetReference dataSetReference in keyValues.DatasetReferences)
                 {
                     var setReference = new SetReferenceType();
@@ -269,7 +269,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                     setReference.ID = dataSetReference.DatasetId;
                     setReference.DataProvider = new DataProviderReferenceType { Ref = new DataProviderRefType() };
 
-                    this.SetReference(setReference.DataProvider.Ref, dataSetReference.DataProviderReference);
+                    SetReference(setReference.DataProvider.Ref, dataSetReference.DataProviderReference);
                 }
             }
         }

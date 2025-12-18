@@ -21,15 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers
 {
-    using System.Collections.Generic;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-
     /// <summary>
     ///     The hierarchical code bean assembler.
     /// </summary>
@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                 assembleFrom = pair.Value;
 
                 // Populate it from inherited super
-                this.AssembleIdentifiable(assembleInto, assembleFrom);
+                AssembleIdentifiable(assembleInto, assembleFrom);
                 if (assembleFrom.CodelistAliasRef != null)
                 {
                     assembleInto.CodelistAliasRef = assembleFrom.CodelistAliasRef;
@@ -73,7 +73,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                     var codeRefType = new CodeRefType();
                     code.SetTypedRef(codeRefType);
 
-                    this.SetReference(codeRefType, crossReference);
+                    SetReference(codeRefType, crossReference);
                 }
 
                 // Children

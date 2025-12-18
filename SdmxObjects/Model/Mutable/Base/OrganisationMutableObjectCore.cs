@@ -21,19 +21,17 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System.Collections.Generic;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Util.Attributes;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 {
-    #region Using directives
-
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Util.Attributes;
-
-    #endregion
-
     /// <summary>
     ///     The organisation mutable object
     /// </summary>
@@ -53,7 +51,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             foreach (IContact contact in organisation.Contacts)
             {
-                this.AddContact(new ContactMutableObjectCore(contact));
+                AddContact(new ContactMutableObjectCore(contact));
             }
         }
 
@@ -73,11 +71,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this._contacts;
+                return _contacts;
             }
             set
             {
-                this._contacts = value;
+                _contacts = value;
             }
         }
 
@@ -87,7 +85,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <param name="contact">The contact.</param>
         public void AddContact(IContactMutableObject contact)
         {
-            this._contacts.Add(contact);
+            _contacts.Add(contact);
         }
     }
 }

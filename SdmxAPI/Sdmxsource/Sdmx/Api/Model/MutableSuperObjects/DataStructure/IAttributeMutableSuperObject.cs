@@ -21,14 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.DataStructure
 {
-    #region Using directives
-
-    using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
-
-    #endregion
-
     /// <summary>
     ///     An Attribute is a item of information used to add additional metadata to a key or observation or
     ///     group.

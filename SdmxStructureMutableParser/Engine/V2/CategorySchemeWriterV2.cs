@@ -21,27 +21,27 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Xml;
+
+using Estat.Sri.SdmxParseBase.Model;
+using Estat.Sri.SdmxXmlConstants;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Util.Extension;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util.Collections;
+
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Xml;
-
-    using Estat.Sri.SdmxParseBase.Model;
-    using Estat.Sri.SdmxXmlConstants;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Util.Extension;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util.Collections;
-
     /// <summary>
     ///     The category scheme writer v 2.
     /// </summary>
@@ -75,7 +75,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 throw new ArgumentNullException("structure");
             }
 
-            this.WriteCategorySchemes(structure.CategorySchemes, structure.Categorisations);
+            WriteCategorySchemes(structure.CategorySchemes, structure.Categorisations);
         }
 
         /// <summary>
@@ -92,7 +92,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <returns>
         ///     The categorisation dictionary
         /// </returns>
-        private static IDictionaryOfLists<string, ICategorisationMutableObject> BuildCategorisationMap(
+        private static DictionaryOfLists<string, ICategorisationMutableObject> BuildCategorisationMap(
             IEnumerable<ICategorisationMutableObject> categorisations, 
             IMaintainableMutableObject itemScheme)
         {
@@ -144,7 +144,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         {
             var parents = new Stack<ICategoryMutableObject>();
             var open = new Dictionary<ICategoryMutableObject, Queue<ICategoryMutableObject>>();
-            this.WriteCategory(item, categorisationMap);
+            WriteCategory(item, categorisationMap);
 
             parents.Push(item);
             open.Add(item, new Queue<ICategoryMutableObject>(item.Items));
@@ -155,7 +155,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 while (remainingCategories.Count > 0)
                 {
                     ICategoryMutableObject current = remainingCategories.Dequeue();
-                    this.WriteCategory(current, categorisationMap);
+                    WriteCategory(current, categorisationMap);
                     parents.Push(current);
                     remainingCategories = new Queue<ICategoryMutableObject>(current.Items);
                     open.Add(current, remainingCategories);
@@ -164,8 +164,8 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 }
 
                 parent = parents.Pop();
-                this.WriteAnnotations(ElementNameTable.Annotations, parent.Annotations);
-                this.WriteEndElement();
+                WriteAnnotations(ElementNameTable.Annotations, parent.Annotations);
+                WriteEndElement();
             }
         }
 
@@ -190,13 +190,13 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 item.Names.Add(new TextTypeWrapperMutableCore { Value = item.Id, Locale = "en" });
             }
 
-            this.WriteItem(ElementNameTable.Category, item);
+            WriteItem(ElementNameTable.Category, item);
             IList<ICategorisationMutableObject> dataflowList;
             if (categorisationMap.TryGetValue(item.Id, out dataflowList))
             {
                 foreach (ICategorisationMutableObject dataflow in dataflowList)
                 {
-                    this.WriteDataflowRef(dataflow.StructureReference);
+                    WriteDataflowRef(dataflow.StructureReference);
                 }
             }
         }
@@ -214,24 +214,24 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             IEnumerable<ICategorySchemeMutableObject> categorySchemes, 
             IEnumerable<ICategorisationMutableObject> categorisations)
         {
-            this.WriteStartElement(this.RootNamespace, ElementNameTable.CategorySchemes);
+            WriteStartElement(RootNamespace, ElementNameTable.CategorySchemes);
             ICategorisationMutableObject[] categorisationMutableObjects =
                 categorisations as ICategorisationMutableObject[] ?? categorisations.ToArray();
             foreach (ICategorySchemeMutableObject itemScheme in categorySchemes)
             {
                 IDictionaryOfLists<string, ICategorisationMutableObject> categorisationMap =
                     BuildCategorisationMap(categorisationMutableObjects, itemScheme);
-                this.WriteMaintainableArtefact(ElementNameTable.CategoryScheme, itemScheme);
+                WriteMaintainableArtefact(ElementNameTable.CategoryScheme, itemScheme);
                 foreach (ICategoryMutableObject item in itemScheme.Items)
                 {
-                    this.TraverseCategoryTree(item, categorisationMap);
+                    TraverseCategoryTree(item, categorisationMap);
                 }
 
-                this.WriteAnnotations(ElementNameTable.Annotations, itemScheme.Annotations);
-                this.WriteEndElement();
+                WriteAnnotations(ElementNameTable.Annotations, itemScheme.Annotations);
+                WriteEndElement();
             }
 
-            this.WriteEndElement();
+            WriteEndElement();
         }
 
         /// <summary>
@@ -242,22 +242,22 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </param>
         private void WriteDataflowRef(IStructureReference dataflowRef)
         {
-            this.WriteStartElement(this.DefaultPrefix, ElementNameTable.DataflowRef);
-            this.TryToWriteElement(this.DefaultPrefix, ElementNameTable.URN, dataflowRef.MaintainableUrn);
-            this.TryToWriteElement(
-                this.DefaultPrefix, 
+            WriteStartElement(DefaultPrefix, ElementNameTable.DataflowRef);
+            TryToWriteElement(DefaultPrefix, ElementNameTable.URN, dataflowRef.MaintainableUrn);
+            TryToWriteElement(
+                DefaultPrefix, 
                 ElementNameTable.AgencyID, 
                 dataflowRef.MaintainableReference.AgencyId);
-            this.TryToWriteElement(
-                this.DefaultPrefix, 
+            TryToWriteElement(
+                DefaultPrefix, 
                 ElementNameTable.DataflowID, 
                 dataflowRef.MaintainableReference.MaintainableId);
-            this.TryToWriteElement(
-                this.DefaultPrefix, 
+            TryToWriteElement(
+                DefaultPrefix, 
                 ElementNameTable.Version, 
                 dataflowRef.MaintainableReference.Version);
 
-            this.WriteEndElement();
+            WriteEndElement();
         }
     }
 }

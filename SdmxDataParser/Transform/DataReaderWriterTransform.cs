@@ -28,27 +28,27 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Data;
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+using Org.Sdmxsource.Sdmx.Util.Date;
+using Org.Sdmxsource.Util;
+
+using Xml.Schema.Linq;
+
 namespace Org.Sdmxsource.Sdmx.DataParser.Transform
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
-    using Org.Sdmxsource.Sdmx.Util.Date;
-    using Org.Sdmxsource.Util;
-
-    using Xml.Schema.Linq;
-
     /// <summary>
     /// The default implementation of <see cref="IDataReaderWriterTransform"/>
     /// </summary>
@@ -59,7 +59,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
 
         public DataReaderWriterTransform(IDataStructureObject dataStructureObject, bool shouldWriteOnlySeries)
         {
-            this._dataStructureObject = dataStructureObject;
+            _dataStructureObject = dataStructureObject;
             _shouldWriteOnlySeries = shouldWriteOnlySeries;
         }
 
@@ -91,7 +91,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
             bool includeHeader,
             bool closeOnCompletion)
         {
-            this.CopyDatasetToWriter(null, dataReaderEngine, dataWriterEngine, pivotDimension, includeObs, maxObs, dataFrom, dateTo, includeHeader, closeOnCompletion, true);
+            CopyDatasetToWriter(null, dataReaderEngine, dataWriterEngine, pivotDimension, includeObs, maxObs, dataFrom, dateTo, includeHeader, closeOnCompletion, true);
         }
 
         /// <summary>
@@ -123,7 +123,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
         /// </param>
         public void CopyToWriter(IDataReaderEngine dataReaderEngine, IDataWriterEngine dataWriterEngine, bool includeObs, int maxObs, DateTime dateFrom, DateTime dateTo, bool copyHeader, bool closeWriter)
         {
-            this.CopyToWriter(dataReaderEngine, dataWriterEngine, null, includeObs, -1, null, null, copyHeader, closeWriter);
+            CopyToWriter(dataReaderEngine, dataWriterEngine, null, includeObs, -1, null, null, copyHeader, closeWriter);
         }
 
         /// <summary>
@@ -143,7 +143,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
         /// </param>
         public void CopyToWriter(IDataReaderEngine dataReaderEngine, IDataWriterEngine dataWriterEngine, bool includeHeader, bool closeOnCompletion)
         {
-            this.CopyToWriter(dataReaderEngine, dataWriterEngine, null, true, -1, null, null, includeHeader, closeOnCompletion);
+            CopyToWriter(dataReaderEngine, dataWriterEngine, null, true, -1, null, null, includeHeader, closeOnCompletion);
         }
 
         /// <summary>
@@ -163,7 +163,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
         /// </param>
         public void CopyToWriter(IDataReaderEngine dataReaderEngine, IDataWriterEngine dataWriterEngine, string pivotDimension, bool closeOnCompletion)
         {
-            this.CopyToWriter(dataReaderEngine, dataWriterEngine, pivotDimension, true, -1, null, null, true, closeOnCompletion);
+            CopyToWriter(dataReaderEngine, dataWriterEngine, pivotDimension, true, -1, null, null, true, closeOnCompletion);
         }
 
         /// <summary>
@@ -273,13 +273,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
 
                     if (!writtenKey)
                     {
-                        this.WriteKeyableToWriter(dataWriterEngine, keyable);
+                        WriteKeyableToWriter(dataWriterEngine, keyable);
                         writtenKey = true;
                     }
 
                     if (!hasMax)
                     {
-                        this.WriteObsToWriter(dataWriterEngine, keyable, obs);
+                        WriteObsToWriter(dataWriterEngine, keyable, obs);
                     }
                     else
                     {
@@ -295,20 +295,20 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
                     int loopCount = obsList.Count > maxObs ? maxObs : obsList.Count;
                     for (int i = 0; i < loopCount; i++)
                     {
-                        this.WriteObsToWriter(dataWriterEngine, keyable, obsList[i]);
+                        WriteObsToWriter(dataWriterEngine, keyable, obsList[i]);
                     }
                 }
 
                 if (!filteredObs && !writtenKey)
                 {
                     // If no observations were filtered and the key was not written, write the key out
-                    this.WriteKeyableToWriter(dataWriterEngine, keyable);
+                    WriteKeyableToWriter(dataWriterEngine, keyable);
                 }
             }
             else
             {
                 // Either it is not a series, or observations are not to be included, either way the key needs to be written out
-                this.WriteKeyableToWriter(dataWriterEngine, keyable);
+                WriteKeyableToWriter(dataWriterEngine, keyable);
             }
         }
 
@@ -331,7 +331,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
         /// </param>
         public void WriteKeyableToWriter(IDataReaderEngine dataReaderEngine, IDataWriterEngine dataWriterEngine, IKeyable keyable, int maxObs)
         {
-            this.WriteKeyableToWriter(dataReaderEngine, dataWriterEngine, keyable, maxObs, DateTime.MinValue, DateTime.MinValue);
+            WriteKeyableToWriter(dataReaderEngine, dataWriterEngine, keyable, maxObs, DateTime.MinValue, DateTime.MinValue);
         }
 
         /// <summary>
@@ -382,7 +382,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
                     throw new SdmxSemmanticException("Dataset is cross sectional, missing cross section value for observation at time '" + keyable.ObsTime);
                 }
 
-                dataWriterEngine.WriteObservation(crossSection.Concept, crossSection.Code, obs.ObservationValue, this.GetAnnotations(obs.Annotations));
+                dataWriterEngine.WriteObservation(crossSection.Concept, crossSection.Code, obs.ObservationValue, GetAnnotations(obs.Annotations));
             }
             else
             {
@@ -391,7 +391,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
                     dataWriterEngine.WriteObservation(obs.ObsTime);
                     foreach (var measureValues in obs.GetMeasures())
                     {
-                        if (measureValues.ComplexNodeValues != null && measureValues.ComplexNodeValues.Any())
+                        if (measureValues.ComplexNodeValues != null && measureValues.ComplexNodeValues.Count > 0)
                         {
                             dataWriterEngine.WriteComplexMeasureValue(measureValues);
                         }
@@ -403,7 +403,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
                 }
                 else
                 {
-                    dataWriterEngine.WriteObservation(DimensionObject.TimeDimensionFixedId, obs.ObsTime, obs.ObservationValue, this.GetAnnotations(obs.Annotations));
+                    dataWriterEngine.WriteObservation(DimensionObject.TimeDimensionFixedId, obs.ObsTime, obs.ObservationValue, GetAnnotations(obs.Annotations));
                 }
             }
 
@@ -418,7 +418,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
 
         private bool HasMultipleMeasures()
         {
-            return this._dataStructureObject != null && this._dataStructureObject.IsCompatible(SdmxSchema.GetFromEnum(SdmxSchemaEnumType.VersionThree)) && _dataStructureObject.Measures.Count != 1;
+            return _dataStructureObject != null && _dataStructureObject.IsCompatible(SdmxSchema.GetFromEnum(SdmxSchemaEnumType.VersionThree)) && _dataStructureObject.Measures.Count != 1;
         }
 
         /// <summary>
@@ -470,7 +470,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
                 var dimensionAtObs = datasetHeader.DataStructureReference.DimensionAtObservation;
                 if (pivotDimension == null || (fromIsTimeSeries && pivotDimension.Equals(DimensionObject.TimeDimensionFixedId)) || dimensionAtObs.Equals(pivotDimension))
                 {
-                    if (forceStartNewDataset || (previousDatasetHeader == null || !this.IsHeaderEqual(datasetHeader, previousDatasetHeader)))
+                    if (forceStartNewDataset || (previousDatasetHeader == null || !IsHeaderEqual(datasetHeader, previousDatasetHeader)))
                     {
                         dataWriterEngine.StartDataset(dataReaderEngine.Dataflow, dataReaderEngine.DataStructure, datasetHeader);
                     }
@@ -508,7 +508,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
                             {
                                 if (includeObs)
                                 {
-                                    this.WriteKeyableToWriter(
+                                    WriteKeyableToWriter(
                                         dataReaderEngine,
                                         dataWriterEngine,
                                         currentKey,
@@ -519,7 +519,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
                                 }
                                 else
                                 {
-                                    this.WriteKeyableToWriter(dataWriterEngine, currentKey);
+                                    WriteKeyableToWriter(dataWriterEngine, currentKey);
                                 }
                             }
                         }
@@ -554,14 +554,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
                     var dsStructureRef = new DatasetStructureReferenceCore(dsId, structureRef, serviceUrl, structureUrl, pivotDimension);
                     var modifiedDatasetHeader = datasetHeader.ModifyDataStructureReference(dsStructureRef);
 
-                    if (previousDatasetHeader == null || !this.IsHeaderEqual(datasetHeader, previousDatasetHeader))
+                    if (previousDatasetHeader == null || !IsHeaderEqual(datasetHeader, previousDatasetHeader))
                     {
                         dataWriterEngine.StartDataset(dataReaderEngine.Dataflow, dataReaderEngine.DataStructure, modifiedDatasetHeader);
                     }
 
                     // The data reader is pivoting on a different dimension then the one we want to pivot on - start algorithm
                     // We are pivoting on a different dimension to the current pivot
-                    this.Pivot(dataReaderEngine, dataWriterEngine, pivotDimension);
+                    Pivot(dataReaderEngine, dataWriterEngine, pivotDimension);
                     return modifiedDatasetHeader;
                 }
             }
@@ -648,7 +648,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
                     }
 
                     attributeValues = dataReaderEngine.DatasetAttributes.ToList();
-                    dsHeader = this.CopyDatasetToWriter(dsHeader, dataReaderEngine, dataWriterEngine, pivotDimension, includeObs, maxObs, dateFrom, dateTo, false, false, startNewDataset);
+                    dsHeader = CopyDatasetToWriter(dsHeader, dataReaderEngine, dataWriterEngine, pivotDimension, includeObs, maxObs, dateFrom, dateTo, false, false, startNewDataset);
                 }
             }
             finally
@@ -682,9 +682,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
         /// The series attribute concepts.
         /// </param>
         /// <returns>
-        /// The <see cref="IKeyable"/>.
+        /// The <see cref="KeyableImpl"/>.
         /// </returns>
-        private IKeyable CreateNewKey(IKeyable keyable, string ignoreConcept, string includeNewConcept, string newConceptValue, bool movingToTimeSeries, List<string> seriesAttributeConcepts)
+        private static KeyableImpl CreateNewKey(IKeyable keyable, string ignoreConcept, string includeNewConcept, string newConceptValue, bool movingToTimeSeries, List<string> seriesAttributeConcepts)
         {
             var newKeyList = keyable.Key;
             IKeyValue removeKv = keyable.Key.FirstOrDefault(kv => kv.Concept.Equals(ignoreConcept));
@@ -701,7 +701,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
         /// <returns>
         /// The array <see cref="IAnnotation" />.
         /// </returns>
-        private IAnnotation[] GetAnnotations(IList<IAnnotation> annotationList)
+        private static IAnnotation[] GetAnnotations(IList<IAnnotation> annotationList)
         {
             if (annotationList.Count == 0)
             {
@@ -732,7 +732,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
         /// <returns>
         /// The <see cref="string"/>.
         /// </returns>
-        private string GetKeyShortCode(IKeyable currentKey, string promoteCode, string ignoreConcept)
+        private static string GetKeyShortCode(IKeyable currentKey, string promoteCode, string ignoreConcept)
         {
             var returnString = currentKey.Key.Where(kv => !kv.Concept.Equals(ignoreConcept)).Aggregate(string.Empty, (current, kv) => current + (kv.Code + ":"));
             returnString += promoteCode;
@@ -752,7 +752,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
         /// <returns>
         /// The <see cref="List{String}" />.
         /// </returns>
-        private List<string> GetSeriesAttributes(string pivotDimension, IDataStructureObject keyFamily)
+        private static List<string> GetSeriesAttributes(string pivotDimension, IDataStructureObject keyFamily)
         {
             return keyFamily.GetSeriesAttributes(pivotDimension).Select(currentAttribute => currentAttribute.Id).ToList();
         }
@@ -769,7 +769,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
         /// <returns>
         /// The <see cref="bool"/>.
         /// </returns>
-        private bool IsHeaderEqual(IDatasetHeader one, IDatasetHeader two)
+        private static bool IsHeaderEqual(IDatasetHeader one, IDatasetHeader two)
         {
             if (one == null)
             {
@@ -796,7 +796,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
                 return false;
             }
 
-            if (!this.IsHeaderEqual(one.DataStructureReference, two.DataStructureReference))
+            if (!IsHeaderEqual(one.DataStructureReference, two.DataStructureReference))
             {
                 return false;
             }
@@ -842,7 +842,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
         /// <returns>
         /// True if they are equal; false otherwise
         /// </returns>
-        private bool IsHeaderEqual(IDatasetStructureReference one, IDatasetStructureReference two)
+        private static bool IsHeaderEqual(IDatasetStructureReference one, IDatasetStructureReference two)
         {
             if (one == null)
             {
@@ -908,7 +908,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
             if (keyFamily != null)
             {
                 // TODO what if there is no Key Family???
-                seriesAttributeConcepts = this.GetSeriesAttributes(pivotDimension, keyFamily);
+                seriesAttributeConcepts = GetSeriesAttributes(pivotDimension, keyFamily);
 
                 ////this.GetObsAttributes(pivotDimension, keyFamily);
             }
@@ -924,7 +924,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
                 if (!key.Series)
                 {
                     // Copy the Group verbatim and continue loop. There is no more useful information that can be obtained from the group
-                    this.WriteKeyableToWriter(dataReaderEngine, dataWriterEngine, key, 0);
+                    WriteKeyableToWriter(dataReaderEngine, dataWriterEngine, key, 0);
                     continue;
                 }
 
@@ -935,12 +935,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
                     var obs = dataReaderEngine.CurrentObservation;
 
                     var currentObsCode = fromIsTimeSeries ? obs.ObsTime : obs.CrossSectionalValue.Code;
-                    var newKeyShortCode = this.GetKeyShortCode(key, currentObsCode, pivotDimension);
-                    var observations = obsMap.ContainsKey(newKeyShortCode) ? obsMap[newKeyShortCode] : new Set<IObservation>();
-                    if (!shortCodes.Contains(newKeyShortCode))
+                    var newKeyShortCode = GetKeyShortCode(key, currentObsCode, pivotDimension);
+                    obsMap.TryGetValue(newKeyShortCode, out var observations);
+                    observations ??= new Set<IObservation>();
+                    if (shortCodes.Add(newKeyShortCode))
                     {
-                        shortCodes.Add(newKeyShortCode);
-                        keyMap.Add(newKeyShortCode, this.CreateNewKey(key, pivotDimension, currentCrossSectionConcept, currentObsCode, pivotIsTime, seriesAttributeConcepts));
+                        keyMap.Add(newKeyShortCode, CreateNewKey(key, pivotDimension, currentCrossSectionConcept, currentObsCode, pivotIsTime, seriesAttributeConcepts));
                         observations = new Set<IObservation>();
                         obsMap.Add(newKeyShortCode, observations);
                     }
@@ -952,12 +952,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
 
             foreach (var currentKey in keyMap.Keys)
             {
-                IKeyable key = keyMap.ContainsKey(currentKey) ? keyMap[currentKey] : null;
-                this.WriteKeyableToWriter(dataWriterEngine, key);
-                var observations = obsMap.ContainsKey(currentKey) ? obsMap[currentKey] : new Set<IObservation>();
+                keyMap.TryGetValue(currentKey, out var key);
+                key ??= null;
+                WriteKeyableToWriter(dataWriterEngine, key);
+                obsMap.TryGetValue(currentKey, out var observations);
+                observations ??= new Set<IObservation>();
                 foreach (var obs in observations)
                 {
-                    this.WriteObsToWriter(dataWriterEngine, key, obs);
+                    WriteObsToWriter(dataWriterEngine, key, obs);
                 }
             }
         }
@@ -974,11 +976,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
         /// <exception cref="SdmxSemmanticException">
         /// Dataset is cross sectional, cross section is missing a time
         /// </exception>
-        private void WriteKeyableToWriter(IDataWriterEngine dataWriterEngine, IKeyable keyable)
+        private static void WriteKeyableToWriter(IDataWriterEngine dataWriterEngine, IKeyable keyable)
         {
             if (keyable.Series)
             {
-                dataWriterEngine.StartSeries(this.GetAnnotations(keyable.Annotations));
+                dataWriterEngine.StartSeries(GetAnnotations(keyable.Annotations));
                 foreach (var kv in keyable.Key)
                 {
                     dataWriterEngine.WriteSeriesKeyValue(kv.Concept, kv.Code);

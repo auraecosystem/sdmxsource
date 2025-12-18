@@ -21,10 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base
 {
-    using System;
-
     /// <summary>
     ///     An Identifiable Object is one which can be identified uniquely with a URN.
     ///     <p />

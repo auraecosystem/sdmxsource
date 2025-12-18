@@ -21,18 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
 {
-    #region Using directives
-
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
-
-    #endregion
-
     /// <summary>
     ///     The complex structure query.
     /// </summary>
@@ -72,14 +70,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
                 throw new SdmxSemmanticException("StructureRefernce cannot be null");
             }
 
-            this._structuRef = structureRef;
+            _structuRef = structureRef;
 
             if (queryMetadata == null)
             {
                 throw new SdmxSemmanticException("StructureQueryMetadata cannot be null");
             }
 
-            this._queryMetadata = queryMetadata;
+            _queryMetadata = queryMetadata;
         }
 
         /// <summary>
@@ -96,14 +94,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
                 throw new SdmxSemmanticException("StructureRefernces cannot be null");
             }
 
-            this._structuRefs = structureRefs;
+            _structuRefs = structureRefs;
 
             if (queryMetadata == null)
             {
                 throw new SdmxSemmanticException("StructureQueryMetadata cannot be null");
             }
 
-            this._queryMetadata = queryMetadata;
+            _queryMetadata = queryMetadata;
         }
 
         /// <summary>
@@ -113,7 +111,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return this._queryMetadata;
+                return _queryMetadata;
             }
         }
 
@@ -124,7 +122,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return this._structuRef ?? this._structuRefs.FirstOrDefault();
+                return _structuRef ?? _structuRefs.FirstOrDefault();
             }
         }
 
@@ -135,7 +133,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return this._structuRefs ?? new HashSet<IComplexStructureReferenceObject> { StructureReference };
+                return _structuRefs ?? new HashSet<IComplexStructureReferenceObject> { StructureReference };
             }
         }
     }

@@ -23,17 +23,16 @@
 // -----------------------------------------------------------------------
 
 using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+using System.Collections.Generic;
+using System.Xml;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Util;
 
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
 {
-    using System.Collections.Generic;
-    using System.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Util;
-
     /// <summary>
     /// Writes a <see cref="IDataStructureObject"/> in Sdmx xml v3.0 format.
     /// </summary>
@@ -49,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
         public DsdArtefactWriterEngine(WriterConfig config)
             : base(config, ROOT)
         {
-            this._componentWriter = new ComponentWriter(this);
+            _componentWriter = new ComponentWriter(this);
         }
 
         /// <summary>
@@ -161,7 +160,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
             }
         }
 
-        private void Write(IMetadataAttributeUsage metadataAttribute, XmlWriter writer)
+        private static void Write(IMetadataAttributeUsage metadataAttribute, XmlWriter writer)
         {
             writer.WriteStartElement("MetadataAttributeUsage", SdmxConstants.StructureNs300);
             AnnotableWriter.WriteAnnotations(metadataAttribute, writer);
@@ -199,7 +198,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
             writer.WriteEndElement(); // END Attribute
         }
 
-        private void WriteUsage(IUsage attribute, XmlWriter writer)
+        private static void WriteUsage(IUsage attribute, XmlWriter writer)
         {
             if (attribute.Usage != null)
             {
@@ -207,7 +206,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
             }
         }
 
-        private void WriteAttributeRelationship(IAttributeRelationship attribute, XmlWriter writer)
+        private static void WriteAttributeRelationship(IAttributeRelationship attribute, XmlWriter writer)
         {
             writer.WriteStartElement("AttributeRelationship", SdmxConstants.StructureNs300);
             switch (attribute.AttachmentLevel)
@@ -251,7 +250,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
             writer.WriteEndElement(); // END Dimension
         }
 
-        private void WriteConceptRole(IList<ICrossReference> conceptRoles, XmlWriter writer)
+        private static void WriteConceptRole(IList<ICrossReference> conceptRoles, XmlWriter writer)
         {
             if (conceptRoles == null)
             {

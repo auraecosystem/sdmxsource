@@ -21,21 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-using System;
-using System.Collections.Generic;
-using System.Text;
+using global::Io.Sdmx.Api.Singleton;
+using global::Io.Sdmx.Core.Sdmx.Api.Model.Structure;
+using global::Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
+using global::Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3;
+using global::Io.Sdmx.Utils.Core.Xml;
+using global::Io.Sdmx.Utils.Core.Application;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 
 namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Hcl
 {
-    using System;
-    using global::Io.Sdmx.Api.Singleton;
-    using global::Io.Sdmx.Core.Sdmx.Api.Model.Structure;
-    using global::Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util;
-    using global::Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3;
-    using global::Io.Sdmx.Utils.Core.Xml;
-    using global::Io.Sdmx.Utils.Core.Application;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-
     public class StaxHierarchyAssociationWriterEngineV3 : AbstractV3Writer<IHierarchyAssociation>, IFusionSingleton
     {
         private static StaxHierarchyAssociationWriterEngineV3 _instance;

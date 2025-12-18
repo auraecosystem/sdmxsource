@@ -5,11 +5,9 @@ using System.Xml;
 using System.Xml.Schema;
 using System.Collections.Generic;
 using System.CodeDom;
-using System.CodeDom.Compiler;
 using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
-using System.Security.Permissions;
 
 namespace Xml.Schema.Linq.CodeGen
 {
@@ -261,7 +259,7 @@ namespace Xml.Schema.Linq.CodeGen
         {
             if (codeNamespace != null)
             {
-                LocalSymbolTable lst = new LocalSymbolTable(this.settings);
+                LocalSymbolTable lst = new LocalSymbolTable(settings);
 
                 CodeTypeDeclaration xroot = CodeDomHelper.CreateTypeDeclaration(rootName, null);
 
@@ -465,11 +463,11 @@ namespace Xml.Schema.Linq.CodeGen
             }
         }
 
-        private bool ForwardProperty(CodeMemberProperty property) {
+        private static bool ForwardProperty(CodeMemberProperty property) {
             return property != null && property.ImplementationTypes.Count == 0; //Its not an interface impl (IXMetaData)
         }
 
-        private CodeTypeDeclaration GetCodeTypeDeclaration(string typeName, CodeNamespace innerTypeCodeNamespace) {
+        private static CodeTypeDeclaration GetCodeTypeDeclaration(string typeName, CodeNamespace innerTypeCodeNamespace) {
             if (innerTypeCodeNamespace == null) {
                 return null;
             }

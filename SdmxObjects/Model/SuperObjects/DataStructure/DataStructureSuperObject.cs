@@ -21,23 +21,23 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Collections.ObjectModel;
-    using System.Linq;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
-    using Org.Sdmxsource.Util.Extensions;
-
     /// <summary>
     ///     DataStructureSuperObject class
     /// </summary>
@@ -54,7 +54,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// <summary>
         ///     The concept codelist map
         /// </summary>
-        private readonly IDictionary<string, ICodelistSuperObject> _conceptCodelistMap =
+        private readonly Dictionary<string, ICodelistSuperObject> _conceptCodelistMap =
             new Dictionary<string, ICodelistSuperObject>();
 
         /// <summary>
@@ -66,7 +66,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// <summary>
         ///     The concept dimension map
         /// </summary>
-        private readonly IDictionary<string, IDimensionSuperObject> _conceptDimensionMap;
+        private readonly Dictionary<string, IDimensionSuperObject> _conceptDimensionMap;
 
         /// <summary>
         ///     The dimensions
@@ -76,7 +76,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// <summary>
         ///     The groups
         /// </summary>
-        private readonly IList<IGroupSuperObject> _groups = new List<IGroupSuperObject>();
+        private readonly List<IGroupSuperObject> _groups = new List<IGroupSuperObject>();
 
         /// <summary>
         ///     The key family
@@ -91,7 +91,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// <summary>
         ///     The referenced codelists
         /// </summary>
-        private readonly ISet<ICodelistSuperObject> _referencedCodelists = new HashSet<ICodelistSuperObject>();
+        private readonly HashSet<ICodelistSuperObject> _referencedCodelists = new HashSet<ICodelistSuperObject>();
 
         /// <summary>
         ///     The SDMX measures
@@ -112,14 +112,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
             IPrimaryMeasureSuperObject primaryMeasure)
             : this(dataStructure, dimensions, attributes, new List<IMeasureSuperObject>())
         {
-            this._primaryMeasure = primaryMeasure;
+            _primaryMeasure = primaryMeasure;
             if (primaryMeasure != null)
             {
-                this._conceptComponentMap.Add(primaryMeasure.Id, primaryMeasure);
+                _conceptComponentMap.Add(primaryMeasure.Id, primaryMeasure);
                 if (primaryMeasure.GetCodelist(true) != null)
                 {
-                    this._conceptCodelistMap.Add(primaryMeasure.Id, primaryMeasure.GetCodelist(true));
-                    this._referencedCodelists.Add(primaryMeasure.GetCodelist(true));
+                    _conceptCodelistMap.Add(primaryMeasure.Id, primaryMeasure.GetCodelist(true));
+                    _referencedCodelists.Add(primaryMeasure.GetCodelist(true));
                 }
             }
         }
@@ -154,22 +154,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
                 throw new ArgumentNullException("primaryMeasure");
             }
 
-            this._keyFamily = dataStructure;
-            this._dimensions = dimensions;
-            this._attributes = attributes;
-            this._measures = measures;
+            _keyFamily = dataStructure;
+            _dimensions = dimensions;
+            _attributes = attributes;
+            _measures = measures;
 
             // Create Mapping of Concept Id To Dimension that refers to that concept
-            this._conceptDimensionMap = new Dictionary<string, IDimensionSuperObject>();
+            _conceptDimensionMap = new Dictionary<string, IDimensionSuperObject>();
 
             foreach (var currentDimension in dimensions)
             {
-                this._conceptDimensionMap.Add(currentDimension.Id, currentDimension);
-                this._conceptComponentMap.Add(currentDimension.Id, currentDimension);
+                _conceptDimensionMap.Add(currentDimension.Id, currentDimension);
+                _conceptComponentMap.Add(currentDimension.Id, currentDimension);
                 if (currentDimension.GetCodelist(true) != null)
                 {
-                    this._conceptCodelistMap.Add(currentDimension.Id, currentDimension.GetCodelist(true));
-                    this._referencedCodelists.Add(currentDimension.GetCodelist(true));
+                    _conceptCodelistMap.Add(currentDimension.Id, currentDimension.GetCodelist(true));
+                    _referencedCodelists.Add(currentDimension.GetCodelist(true));
                 }
             }
 
@@ -177,11 +177,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
             {
                 foreach (var currentBean in attributes)
                 {
-                    this._conceptComponentMap.Add(currentBean.Id, currentBean);
+                    _conceptComponentMap.Add(currentBean.Id, currentBean);
                     if (currentBean.GetCodelist(true) != null)
                     {
-                        this._conceptCodelistMap.Add(currentBean.Id, currentBean.GetCodelist(true));
-                        this._referencedCodelists.Add(currentBean.GetCodelist(true));
+                        _conceptCodelistMap.Add(currentBean.Id, currentBean.GetCodelist(true));
+                        _referencedCodelists.Add(currentBean.GetCodelist(true));
                     }
                 }
             }
@@ -190,18 +190,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
             {
                 foreach (IMeasureSuperObject currentBean in measures)
                 {
-                    this._conceptComponentMap.Add(currentBean.Id, currentBean);
+                    _conceptComponentMap.Add(currentBean.Id, currentBean);
                     if (currentBean.GetCodelist(true) != null)
                     {
-                        this._conceptCodelistMap.Add(currentBean.Id, currentBean.GetCodelist(true));
-                        this._referencedCodelists.Add(currentBean.GetCodelist(true));
+                        _conceptCodelistMap.Add(currentBean.Id, currentBean.GetCodelist(true));
+                        _referencedCodelists.Add(currentBean.GetCodelist(true));
                     }
                 }
             }
 
             foreach (var currentGroup in dataStructure.Groups)
             {
-                this._groups.Add(new GroupSuperObject(currentGroup, this));
+                _groups.Add(new GroupSuperObject(currentGroup, this));
             }
         }
 
@@ -216,7 +216,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             get
             {
-                return new List<IAttributeSuperObject>(this._attributes);
+                return new List<IAttributeSuperObject>(_attributes);
             }
         }
 
@@ -230,7 +230,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             get
             {
-                return this._keyFamily;
+                return _keyFamily;
             }
         }
 
@@ -241,7 +241,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             get
             {
-                return new HashSet<IComponentSuperObject>(this._conceptComponentMap.Values);
+                return new HashSet<IComponentSuperObject>(_conceptComponentMap.Values);
             }
         }
 
@@ -256,9 +256,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
             get
             {
                 var returnSet = base.CompositeObjects;
-                returnSet.Add(this._keyFamily);
+                returnSet.Add(_keyFamily);
 
-                foreach (var dim in this._dimensions)
+                foreach (var dim in _dimensions)
                 {
                     foreach (var dimOb in dim.CompositeObjects)
                     {
@@ -266,7 +266,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
                     }
                 }
 
-                foreach (var attr in this._attributes)
+                foreach (var attr in _attributes)
                 {
                     foreach (var attrOb in attr.CompositeObjects)
                     {
@@ -274,7 +274,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
                     }
                 }
 
-                foreach (var grp in this._groups)
+                foreach (var grp in _groups)
                 {
                     foreach (var grpOb in grp.CompositeObjects)
                     {
@@ -282,7 +282,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
                     }
                 }
 
-                foreach (var pmob in this._primaryMeasure.CompositeObjects)
+                foreach (var pmob in _primaryMeasure.CompositeObjects)
                 {
                     returnSet.Add(pmob);
                 }
@@ -303,7 +303,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             get
             {
-                return this.GetAttribute(AttributeAttachmentLevel.DataSet);
+                return GetAttribute(AttributeAttachmentLevel.DataSet);
             }
         }
 
@@ -314,7 +314,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             get
             {
-                return this._keyFamily;
+                return _keyFamily;
             }
         }
 
@@ -330,7 +330,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             get
             {
-                return new List<IDimensionSuperObject>(this._dimensions);
+                return new List<IDimensionSuperObject>(_dimensions);
             }
         }
 
@@ -345,7 +345,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             get
             {
-                var allGroupAttributes = this.GetAttribute(AttributeAttachmentLevel.Group);
+                var allGroupAttributes = GetAttribute(AttributeAttachmentLevel.Group);
                 return new HashSet<IAttributeSuperObject>(allGroupAttributes);
             }
         }
@@ -361,7 +361,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             get
             {
-                return new List<IGroupSuperObject>(this._groups);
+                return new List<IGroupSuperObject>(_groups);
             }
         }
 
@@ -377,7 +377,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             get
             {
-                return this.GetAttribute(AttributeAttachmentLevel.Observation);
+                return GetAttribute(AttributeAttachmentLevel.Observation);
             }
         }
 
@@ -393,7 +393,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             get
             {
-                return this._measures.First();
+                return _measures[0];
             }
         }
 
@@ -405,7 +405,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             get
             {
-                return new ReadOnlyCollection<IMeasureSuperObject>(this._measures);
+                return new ReadOnlyCollection<IMeasureSuperObject>(_measures);
             }
         }
 
@@ -416,7 +416,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             get
             {
-                return new HashSet<ICodelistSuperObject>(this._referencedCodelists);
+                return new HashSet<ICodelistSuperObject>(_referencedCodelists);
             }
         }
 
@@ -427,8 +427,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             get
             {
-                ISet<IConceptSuperObject> returnConcepts = new HashSet<IConceptSuperObject>();
-                foreach (var currentComponent in this._conceptComponentMap.Values)
+                var returnConcepts = new HashSet<IConceptSuperObject>();
+                foreach (var currentComponent in _conceptComponentMap.Values)
                 {
                     returnConcepts.Add(currentComponent.Concept);
                 }
@@ -448,7 +448,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             get
             {
-                return this.GetAttribute(AttributeAttachmentLevel.DimensionGroup);
+                return GetAttribute(AttributeAttachmentLevel.DimensionGroup);
             }
         }
 
@@ -462,7 +462,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             get
             {
-                foreach (var currentDimension in this._dimensions)
+                foreach (var currentDimension in _dimensions)
                 {
                     if (currentDimension.TimeDimension)
                     {
@@ -483,7 +483,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// </returns>
         public string GetAttributeAttachmentGroup(string id)
         {
-            foreach (var a in this._attributes)
+            foreach (var a in _attributes)
             {
                 if (a.Id.Equals(id))
                 {
@@ -505,7 +505,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// </returns>
         public ICodelistSuperObject GetCodelistByComponentId(string componentId)
         {
-            return this._conceptCodelistMap.GetOrDefault(componentId);
+            return _conceptCodelistMap.GetOrDefault(componentId);
         }
 
         /// <summary>
@@ -518,7 +518,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// </returns>
         public IComponentSuperObject GetComponentById(string componentId)
         {
-            return this._conceptComponentMap.GetOrDefault(componentId);
+            return _conceptComponentMap.GetOrDefault(componentId);
         }
 
         /// <summary>
@@ -531,7 +531,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// </returns>
         public IDimensionSuperObject GetDimensionById(string dimensionId)
         {
-            return this._conceptDimensionMap.GetOrDefault(dimensionId);
+            return _conceptDimensionMap.GetOrDefault(dimensionId);
         }
 
         /// <summary>
@@ -543,10 +543,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// </returns>
         public IList<IDimensionSuperObject> GetDimensions(params SdmxStructureType[] include)
         {
-            if (this._dimensions != null)
+            if (_dimensions != null)
             {
-                IList<IDimensionSuperObject> returnList = new List<IDimensionSuperObject>();
-                foreach (var dim in this._dimensions)
+                var returnList = new List<IDimensionSuperObject>();
+                foreach (var dim in _dimensions)
                 {
                     if (include != null && include.Length > 0)
                     {
@@ -581,9 +581,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// </returns>
         public IGroupSuperObject GetGroup(string id)
         {
-            if (this._groups != null)
+            if (_groups != null)
             {
-                foreach (var currentBean in this._groups)
+                foreach (var currentBean in _groups)
                 {
                     if (currentBean.Id.Equals(id))
                     {
@@ -611,10 +611,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// </returns>
         public IList<IAttributeSuperObject> GetGroupAttributes(string groupId, bool includeDimensionGroups)
         {
-            IList<IAttributeSuperObject> returnList = new List<IAttributeSuperObject>();
-            foreach (var attr in this.BuiltFrom.GetGroupAttributes(groupId, includeDimensionGroups))
+            var returnList = new List<IAttributeSuperObject>();
+            foreach (var attr in BuiltFrom.GetGroupAttributes(groupId, includeDimensionGroups))
             {
-                returnList.Add((IAttributeSuperObject)this.GetComponentById(attr.Id));
+                returnList.Add((IAttributeSuperObject)GetComponentById(attr.Id));
             }
 
             return returnList;
@@ -629,9 +629,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// </returns>
         public string GetGroupId(ISet<string> dimensions)
         {
-            foreach (var g in this._groups)
+            foreach (var g in _groups)
             {
-                ISet<string> grpDims = new HashSet<string>();
+                var grpDims = new HashSet<string>();
                 foreach (var d in g.Dimensions)
                 {
                     grpDims.Add(d.Id);
@@ -651,9 +651,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// </summary>
         /// <param name="type">The type.</param>
         /// <returns>The list of attribute super objects</returns>
-        private IList<IAttributeSuperObject> GetAttribute(AttributeAttachmentLevel type)
+        private List<IAttributeSuperObject> GetAttribute(AttributeAttachmentLevel type)
         {
-            return this._attributes.Where(currentAttribute => currentAttribute.AttachmentLevel.Equals(type)).ToList();
+            return _attributes.Where(currentAttribute => currentAttribute.AttachmentLevel.Equals(type)).ToList();
         }
     }
 }

@@ -21,33 +21,33 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
+using System.Collections.Generic;
+
+using log4net;
+
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Diff;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util.Extensions;
+
+using DataflowRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry.DataflowRefType;
+using DataProviderRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry.DataProviderRefType;
+using DataProviderScheme = Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant.DataProviderScheme;
+using MetadataflowRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry.MetadataflowRefType;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 {
-    using System;
-    using System.Collections.Generic;
-
-    using log4net;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Diff;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util.Extensions;
-
-    using DataflowRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry.DataflowRefType;
-    using DataProviderRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry.DataProviderRefType;
-    using DataProviderScheme = Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant.DataProviderScheme;
-    using MetadataflowRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry.MetadataflowRefType;
-
     /// <summary>
     ///     The provision agreement object core.
     /// </summary>
@@ -91,12 +91,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 if (provisionAgreementMutable.StructureUsage != null)
                 {
-                    this._structureUseage = new CrossReferenceImpl(this, provisionAgreementMutable.StructureUsage);
+                    _structureUseage = new CrossReferenceImpl(this, provisionAgreementMutable.StructureUsage);
                 }
 
                 if (provisionAgreementMutable.DataproviderRef != null)
                 {
-                    this._dataproviderRef = new CrossReferenceImpl(this, provisionAgreementMutable.DataproviderRef);
+                    _dataproviderRef = new CrossReferenceImpl(this, provisionAgreementMutable.DataproviderRef);
                 }
             }
             catch (Exception th)
@@ -106,7 +106,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -115,7 +115,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             if (LOG.IsDebugEnabled)
             {
-                LOG.DebugFormat("IProvisionAgreementObject Built {0}", this.SafeGenerateUrn());
+                LOG.DebugFormat("IProvisionAgreementObject Built {0}", SafeGenerateUrn());
             }
         }
 
@@ -144,13 +144,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 if (provisionAgreementType.StructureUsage != null)
                 {
                     StructureUsageReferenceType structureUsage = provisionAgreementType.StructureUsage;
-                    this._structureUseage = RefUtil.CreateReference(this, structureUsage);
+                    _structureUseage = RefUtil.CreateReference(this, structureUsage);
                 }
 
                 if (provisionAgreementType.DataProvider != null)
                 {
                     DataProviderReferenceType dataProvider = provisionAgreementType.DataProvider;
-                    this._dataproviderRef = RefUtil.CreateReference(this, dataProvider);
+                    _dataproviderRef = RefUtil.CreateReference(this, dataProvider);
                 }
             }
             catch (Exception th)
@@ -160,7 +160,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -169,7 +169,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             if (LOG.IsDebugEnabled)
             {
-                LOG.DebugFormat("IProvisionAgreementObject Built {0}", this.SafeGenerateUrn());
+                LOG.DebugFormat("IProvisionAgreementObject Built {0}", SafeGenerateUrn());
             }
         }
 
@@ -219,11 +219,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     DataflowRefType dataflowRef = provisionAgreementType.DataflowRef;
                     if (dataflowRef.URN != null)
                     {
-                        this._structureUseage = new CrossReferenceImpl(this, dataflowRef.URN);
+                        _structureUseage = new CrossReferenceImpl(this, dataflowRef.URN);
                     }
                     else
                     {
-                        this._structureUseage = new CrossReferenceImpl(
+                        _structureUseage = new CrossReferenceImpl(
                             this, 
                             dataflowRef.AgencyID, 
                             dataflowRef.DataflowID, 
@@ -236,11 +236,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     MetadataflowRefType mdfRef = provisionAgreementType.MetadataflowRef;
                     if (mdfRef.URN != null)
                     {
-                        this._structureUseage = new CrossReferenceImpl(this, mdfRef.URN);
+                        _structureUseage = new CrossReferenceImpl(this, mdfRef.URN);
                     }
                     else
                     {
-                        this._structureUseage = new CrossReferenceImpl(this, mdfRef.AgencyID, mdfRef.MetadataflowID, mdfRef.Version, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow));
+                        _structureUseage = new CrossReferenceImpl(this, mdfRef.AgencyID, mdfRef.MetadataflowID, mdfRef.Version, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow));
                     }
                 }
 
@@ -249,11 +249,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     DataProviderRefType dataProviderRef = provisionAgreementType.DataProviderRef;
                     if (dataProviderRef.URN != null)
                     {
-                        this._dataproviderRef = new CrossReferenceImpl(this, dataProviderRef.URN);
+                        _dataproviderRef = new CrossReferenceImpl(this, dataProviderRef.URN);
                     }
                     else
                     {
-                        this._dataproviderRef = new CrossReferenceImpl(
+                        _dataproviderRef = new CrossReferenceImpl(
                             this, 
                             dataProviderRef.OrganisationSchemeAgencyID, 
                             dataProviderRef.OrganisationSchemeID, 
@@ -264,16 +264,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 }
 
                 // Set Agency ID, Id and Name
-                this.BaseAgencyId = this._structureUseage.MaintainableReference.AgencyId;
+                BaseAgencyId = _structureUseage.MaintainableReference.AgencyId;
 
-                if (this.OriginalId == null)
+                if (OriginalId == null)
                 {
-                    this.OriginalId = Guid.NewGuid().ToString();
+                    OriginalId = Guid.NewGuid().ToString();
                 }
 
-                if (this.Names.Count == 0)
+                if (Names.Count == 0)
                 {
-                    this.AddNames(new TextTypeWrapperImpl("en", this._dataproviderRef.ChildReference.Id + " provising for " + this._structureUseage.MaintainableId, this));
+                    AddNames(new TextTypeWrapperImpl("en", _dataproviderRef.ChildReference.Id + " provising for " + _structureUseage.MaintainableId, this));
                 }
             }
             catch (Exception th)
@@ -283,7 +283,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             try
             {
-                this.Validate();
+                Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -292,7 +292,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             if (LOG.IsDebugEnabled)
             {
-                LOG.DebugFormat("IProvisionAgreementObject Built {0}", this.SafeGenerateUrn());
+                LOG.DebugFormat("IProvisionAgreementObject Built {0}", SafeGenerateUrn());
             }
         }
 
@@ -303,9 +303,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                IList<ICrossReference> returnList = new List<ICrossReference>();
-                returnList.Add(this.StructureUseage);
-                returnList.Add(this.DataproviderRef);
+                var returnList = new List<ICrossReference>();
+                returnList.Add(StructureUseage);
+                returnList.Add(DataproviderRef);
                 return returnList;
             }
         }
@@ -317,7 +317,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this._dataproviderRef;
+                return _dataproviderRef;
             }
         }
 
@@ -339,7 +339,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this._structureUseage;
+                return _structureUseage;
             }
         }
 
@@ -361,21 +361,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 return false;
             }
 
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject.StructureType == StructureType)
             {
                 var retValue = true;
                 var that = (IProvisionAgreementObject)sdmxObject;
-                if (!this.Equivalent(this._structureUseage, that.StructureUseage, "StructureUseage", diffReport))
+                if (!Equivalent(_structureUseage, that.StructureUseage, "StructureUseage", diffReport))
                 {
                     retValue = false;
                 }
 
-                if (!this.Equivalent(this._dataproviderRef, that.DataproviderRef, "DataproviderRef", diffReport))
+                if (!Equivalent(_dataproviderRef, that.DataproviderRef, "DataproviderRef", diffReport))
                 {
                     retValue = false;
                 }
 
-                return this.DeepEqualsMaintainable(that, includeFinalProperties,diffReport) && retValue;
+                return DeepEqualsMaintainable(that, includeFinalProperties,diffReport) && retValue;
             }
 
             return false;
@@ -400,7 +400,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 return this;
             }
 
-            IProvisionAgreementMutableObject mutable = this.MutableInstance;
+            IProvisionAgreementMutableObject mutable = MutableInstance;
             mutable.ExternalReference = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.True);
             if (isServiceUrl)
             {
@@ -447,20 +447,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (!this.IsExternalReference.IsTrue)
+            if (!IsExternalReference.IsTrue)
             {
-                if (this._dataproviderRef == null)
+                if (_dataproviderRef == null)
                 {
                     throw new SdmxSemmanticException("Provision Agreement missing reference to a data provider");
                 }
 
-                if (!this._dataproviderRef.MaintainableReference.Version.Equals(DataProviderScheme.FixedVersion))
+                if (!_dataproviderRef.MaintainableReference.Version.Equals(DataProviderScheme.FixedVersion))
                 {
                     throw new SdmxSemmanticException(
                         "Version 2.0 Data Provider Scheme is no longer supported.  Data Provider Scheme has a fixed version of 1.0 in SDMX 2.1");
                 }
 
-                if (this._structureUseage == null)
+                if (_structureUseage == null)
                 {
                     throw new SdmxSemmanticException(
                         "Provision Agreement missing reference to a data/metadata flows");
