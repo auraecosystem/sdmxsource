@@ -1,5 +1,26 @@
 # Changelog
 
+## sdmxsource.net v10.10.2 (2025-12-22)
+
+### Details v10.10.2
+
+1. Code clean up from NL-CBS
+1. Support for extended Process artefact. (SDMX-JSON format). Note this Process artefact is an extension to the SDMX standard
+1. Bug fixes:
+   1. Improve Dataflow update compatibility check, ensure that wildcards are considered and version extension is ignored.
+   1. Handle corner case with Time period not being last
+
+### Tickets v10.10.2
+
+The following new features added:
+
+- SDMXRI-2857: Cleanup Sdmxsource.net
+- SDMXRI-2823: Extended Process metadata beans/reader/writers  SDMX-JSON 2 (.net) (Metadata,ProcessMetadata,SDMX-JSON-2)
+
+The following bugs have been corrected:
+
+- SDMXRI-2863: SDMXRI minor issues found in v10.10.0-(2025-12-01)
+- SDMXRI-2873: JSON 2.0 writer misbehaves when TimeDimension in DB not on the last position
 
 ## sdmxsource.net v10.10.1 (2025-12-16)
 
