@@ -517,7 +517,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             get
             {
                 IList<IComponent> returnList = new List<IComponent>();
-                returnList.AddAll(_dimensionList.Dimensions);
+                returnList.AddAll(Dimensions);
                 returnList.AddAll(Attributes);
                 returnList.AddAll(Measures); 
                 return returnList;
@@ -569,6 +569,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             get
             {
                 return _dimensionList;
+            }
+        }
+
+        /// <summary>
+        /// Gets the Dimensions
+        /// </summary>
+        public IList<IDimension> Dimensions
+        {
+            get
+            {
+                if (_dimensionList != null)
+                {
+                    return _dimensionList.Dimensions;
+                }
+
+                return new List<IDimension>();
             }
         }
 
