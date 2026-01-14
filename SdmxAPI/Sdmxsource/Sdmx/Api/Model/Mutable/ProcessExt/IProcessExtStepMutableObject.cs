@@ -31,12 +31,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.ProcessExt
     /// </summary>
     public interface IProcessStepExtMutableObject : INameableMutableObject
     {
-     
-        /// <summary>
-        ///   Gets or sets the name
-        /// </summary>
-        string Name { get; set; }
-
+           
         /// <summary>
         ///     Gets or sets the computation.
         /// </summary>

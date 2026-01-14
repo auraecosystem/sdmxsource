@@ -170,7 +170,8 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
                 SdmxStructureEnumType.MetadataProviderScheme,
                 SdmxStructureEnumType.MetadataProvisionAgreement,
                 SdmxStructureEnumType.RepresentationMapV30,
-                SdmxStructureEnumType.StructureMapV30,                
+                SdmxStructureEnumType.StructureMapV30, 
+                SdmxStructureEnumType.ProcessExt
 
             }.Select(e => SdmxStructureType.GetFromEnum(e)).ToList();
 

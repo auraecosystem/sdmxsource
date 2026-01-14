@@ -137,7 +137,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
                 }
                 else if (fieldName.Equals("name"))
                 {
-                    processStep.Name = jReader.GetValueAsString();
+                    processStep.AddName("en", jReader.GetValueAsString());
                 }
                 else if (fieldName.Equals("required"))
                 {

@@ -37,7 +37,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.ProcessExt
     /// </summary>
     public interface IProcessStepExtObject : INameableObject
     {
-        
+      
         /// <summary>
         ///     Gets the computation.
         /// </summary>
