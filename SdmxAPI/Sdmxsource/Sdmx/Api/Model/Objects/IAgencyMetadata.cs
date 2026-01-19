@@ -123,6 +123,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         int NumberProcesses { get; }
 
         /// <summary>
+        ///    Gets the number processess extra.
+        /// </summary>
+        int NumberProcessesExt {  get; }
+
+        /// <summary>
         ///     Gets the number provisions.
         /// </summary>
         int NumberProvisions { get; }

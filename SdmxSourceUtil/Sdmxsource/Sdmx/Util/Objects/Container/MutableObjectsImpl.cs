@@ -36,6 +36,7 @@ using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping.V3;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Process;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ProcessExt;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Valuelist;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects;
@@ -137,6 +138,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         private readonly HashSet<IProcessMutableObject> _processes;
 
         /// <summary>
+        ///     The _processesExt.
+        /// </summary>
+        private readonly HashSet<IProcessExtMutableObject> _processesExt;
+
+        /// <summary>
         ///     The _provision agreement.
         /// </summary>
         private readonly HashSet<IProvisionAgreementMutableObject> _provisionAgreement;
@@ -213,6 +219,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             _metadataflows = new HashSet<IMetadataFlowMutableObject>();
             _metadataStructures = new HashSet<IMetadataStructureDefinitionMutableObject>();
             _processes = new HashSet<IProcessMutableObject>();
+            _processesExt = new HashSet<IProcessExtMutableObject>();
             _structureSet = new HashSet<IStructureSetMutableObject>();
             _structureMapV3 = new HashSet<IStructureMapV3Mutable>();
             _reportingTaxonomy = new HashSet<IReportingTaxonomyMutableObject>();
@@ -283,6 +290,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 returnSet.UnionWith(_metadataflows);
                 returnSet.UnionWith(_metadataStructures);
                 returnSet.UnionWith(_processes);
+                returnSet.UnionWith(_processesExt);
                 returnSet.UnionWith(_structureSet);
                 returnSet.UnionWith(_structureMapV3);
                 returnSet.UnionWith(_reportingTaxonomy);
@@ -489,6 +497,18 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             get
             {
                 return _processes;
+            }
+        }
+
+
+        /// <summary>
+        ///     Gets the processes extra.
+        /// </summary>
+        public ISet<IProcessExtMutableObject> ProcessesExt
+        {
+            get
+            {
+                return _processesExt;
             }
         }
 
@@ -935,6 +955,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 return;
             }
 
+            var processExtMutableObject = identifiableMutableObject as IProcessExtMutableObject;
+            if (processExtMutableObject != null)
+            {
+                AddProcessExt(processExtMutableObject);
+                return;
+            }
+
             var subscription = identifiableMutableObject as ISubscriptionMutableObject;
             if (subscription != null)
             {
@@ -1081,6 +1108,20 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             if (processMutableObject != null)
             {
                 _processes.Add(processMutableObject);
+            }
+        }
+
+        /// <summary>
+        ///     The add process.
+        /// </summary>
+        /// <param name="processExtMutableObject">
+        ///     The process mutable object.
+        /// </param>
+        public void AddProcessExt(IProcessExtMutableObject processExtMutableObject)
+        {
+            if (processExtMutableObject != null)
+            {
+                _processesExt.Add(processExtMutableObject);
             }
         }
 
@@ -1280,6 +1321,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                     return new HashSet<IMaintainableMutableObject>(_metadataStructures);
                 case SdmxStructureEnumType.Process:
                     return new HashSet<IMaintainableMutableObject>(_processes);
+                case SdmxStructureEnumType.ProcessExt:
+                    return new HashSet<IMaintainableMutableObject>(_processesExt);                 
                 case SdmxStructureEnumType.StructureSet:
                     return new HashSet<IMaintainableMutableObject>(_structureSet);
                 case SdmxStructureEnumType.StructureMapV30:
@@ -1472,6 +1515,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         public void RemoveProcess(IProcessMutableObject processMutableObject)
         {
             _processes.Remove(processMutableObject);
+        }
+
+        /// <summary>
+        ///     The remove process.
+        /// </summary>
+        /// <param name="processExtMutableObject">
+        ///     The process mutable object.
+        /// </param>
+        public void RemoveProcessExt(IProcessExtMutableObject processExtMutableObject)
+        {
+            _processesExt.Remove(processExtMutableObject);
         }
 
         /// <summary>

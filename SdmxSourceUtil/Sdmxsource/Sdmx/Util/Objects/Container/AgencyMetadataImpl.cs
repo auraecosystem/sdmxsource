@@ -103,6 +103,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             _structureMap.Add(SdmxStructureEnumType.Msd, objects.GetMetadataStructures(agencyId).Count);
             _structureMap.Add(SdmxStructureEnumType.Dsd, objects.GetDataStructures(agencyId).Count);
             _structureMap.Add(SdmxStructureEnumType.Process, objects.GetProcesses(agencyId).Count);
+            _structureMap.Add(SdmxStructureEnumType.ProcessExt, objects.GetProcessesExt(agencyId).Count);
             _structureMap.Add(
                 SdmxStructureEnumType.ReportingTaxonomy, 
                 objects.GetReportingTaxonomys(agencyId).Count);
@@ -404,6 +405,22 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             set
             {
                 _structureMap.Add(SdmxStructureEnumType.Process, value);
+            }
+        }
+
+        /// <summary>
+        ///     Gets or sets the number processes.
+        /// </summary>
+        public int NumberProcessesExt
+        {
+            get
+            {
+                return _structureMap.GetOrDefault(SdmxStructureEnumType.ProcessExt);
+            }
+
+            set
+            {
+                _structureMap.Add(SdmxStructureEnumType.ProcessExt, value);
             }
         }
 

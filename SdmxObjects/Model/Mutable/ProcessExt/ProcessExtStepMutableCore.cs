@@ -37,11 +37,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ProcessExt
     [Serializable]
     public class ProcessStepExtMutableCore : NameableMutableCore, IProcessStepExtMutableObject
     {
-        /// <summary>
-        ///    The step's name
-        /// </summary>
-        private readonly string _name;     
-
+         
         /// <summary>
         ///    The input
         /// </summary>
@@ -108,8 +104,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ProcessExt
             {
                 this.Computation = new ComputationExtMutableCore(objTarget.Computation);
             }
-
-            Name = objTarget.Name;
+            
         }
    
         /// <summary>
@@ -121,12 +116,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ProcessExt
         ///   Get or Set the Computation
         /// </summary>
         public IComputationExtMutableObject Computation { get; set; }
-
-        /// <summary>
-        ///   Get or sets the Name
-        /// </summary>
-        public string Name { get; set; }
-
+     
         /// <summary>
         ///  Get the input
         /// </summary>

@@ -60,11 +60,10 @@ namespace SdmxCoreTests.TestInstances
 
                     IProcessStepExtMutableObject processStepExt = new ProcessStepExtMutableCore
                     {
-                        Id = processStepId,
-                        Name = processStepName                      
-                    };               
-                 
-                    processStepExt.AddName("en", processStepExt.Name);
+                        Id = processStepId,                                         
+                    };           
+                                                        
+                    processStepExt.AddName("en", processStepName);
                     mutable.AddProcessExtStep(processStepExt);
                 }
             }

@@ -35,6 +35,7 @@ using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping.V3;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Process;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ProcessExt;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
@@ -133,6 +134,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable
         ///     Gets the processes.
         /// </summary>
         ISet<IProcessMutableObject> Processes { get; }
+
+        /// <summary>
+        ///    Get the processes extra.
+        /// </summary>
+        ISet<IProcessExtMutableObject> ProcessesExt { get; }
 
         /// <summary>
         ///     Gets the provisions.
@@ -323,6 +329,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable
         ///     The mutable object to add..
         /// </param>
         void AddProcess(IProcessMutableObject processMutableObject);
+
+        /// <summary>
+        ///     Adds the specified process.
+        /// </summary>
+        /// <param name="processExtMutableObject">
+        ///     The mutable object to add..
+        /// </param>
+        void AddProcessExt(IProcessExtMutableObject processExtMutableObject);
 
         /// <summary>
         ///     Adds the specified provision.
@@ -523,6 +537,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable
         ///     The mutable object to remove..
         /// </param>
         void RemoveProcess(IProcessMutableObject processMutableObject);
+
+        /// <summary>
+        ///     Remove the specified process.
+        /// </summary>
+        /// <param name="processExtMutableObject">
+        ///     The mutable object to remove..
+        /// </param>
+        void RemoveProcessExt(IProcessExtMutableObject processExtMutableObject);
 
         /// <summary>
         ///     Remove the specified provision.
