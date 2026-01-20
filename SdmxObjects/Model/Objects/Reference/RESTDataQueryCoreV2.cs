@@ -478,7 +478,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return _structureReferences[0].IsGeneric();
+                return _structureReferenceIterator.Current.IsGeneric();
             }
         }
 
