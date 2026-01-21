@@ -21,6 +21,7 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
 using NUnit.Framework;
 using Org.Sdmxsource.Util;
 
@@ -171,6 +172,26 @@ namespace SdmxSourceUtilTests
         public void TestWildcardVersion(string version, bool expectedResult)
         {
             Assert.IsTrue(expectedResult == VersionableUtil.VerifyWildcardVersion(version));
+        }
+
+        /// <summary>
+        /// https://github.com/sdmx-twg/sdmx-rest/blob/master/doc/querying_versions.md#unsupported-syntax
+        /// </summary>
+        /// <param name="unsupported"></param>
+        /// <param name="correctString"></param>
+        [TestCase("+.2.3", "+.0.0")]
+        [TestCase("1.+.3", "1.+.0")]
+        [TestCase("~.2", "~.0")]
+        [TestCase("~.2.3", "~.0.0")]
+        [TestCase("1.~.3", "1.~.0")]
+        [TestCase("*.2", "*.0")]
+        [TestCase("*.2.3", "*.0.0")]
+        [TestCase("1.*.3", "1.*.0")]
+        [TestCase("1.0~.3", "1.~.0")]
+        public void TestUnsupportedSyntax(string unsupported, string correctString)
+        {
+            Assert.IsFalse(VersionableUtil.VerifyWildcardVersion(unsupported));
+            Assert.IsTrue(VersionableUtil.VerifyWildcardVersion(correctString));
         }
     }
 }

@@ -41,7 +41,9 @@ namespace Org.Sdmxsource.Util
         //note that json schema regex is different however https://github.com/sdmx-twg/sdmx-json/blob/master/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json#L1837
         //private static readonly Regex _semanticVersionRegex = new Regex("^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$");
         // The following is semantic versioning with wildcards
-        private static readonly Regex _semanticVersionRegex = new Regex(@"^(\+|~(\.0){0,2}|\*(\.0){0,2}|(0|[1-9]\d*)(\.(0|[1-9]\d*))?|(0|[1-9]\d*)(\.(0|[1-9]\d*)){2}(-(([A-Za-z-][A-Za-z0-9-]*)|([A-Za-z0-9-]+[A-Za-z-][A-Za-z0-9-]*)|(0|[1-9][0-9]*))(\.(([A-Za-z-][A-Za-z0-9-]*)|([A-Za-z0-9-]+[A-Za-z-][A-Za-z0-9-]*)|(0|[1-9][0-9]*)))*)?|\+\.0\.0|[1-9]\d*(\.\+\.0|\+(\.(0|[1-9]\d*)){2}|\.(0|[1-9]\d*)(\.\+|\+\.(0|[1-9]\d*)|\.(0|[1-9]\d*)\+))|(0|[1-9]\d*)((\*|~)(\.(0|[1-9]\d*)){1,2}|\.(\*|~)(\.0)?|\.(0|[1-9]\d*)((\*|~)(\.(0|[1-9]\d*))?|\.(0|[1-9]\d*)?(\*|~))))$");
+        private static readonly Regex _semanticVersionRegex = new Regex(@"^(\+|~(\.0){0,2}|\*(\.0){0,2}|(0|[1-9]\d*)(\.(0|[1-9]\d*))?|(0|[1-9]\d*)(\.(0|[1-9]\d*)){2}(-(([A-Za-z-][A-Za-z0-9-]*)|([A-Za-z0-9-]+[A-Za-z-][A-Za-z0-9-]*)|(0|[1-9][0-9]*))(\.(([A-Za-z-][A-Za-z0-9-]*)|([A-Za-z0-9-]+[A-Za-z-][A-Za-z0-9-]*)|(0|[1-9][0-9]*)))*)?|\+\.0\.0|[1-9]\d*(\.\+\.0|\+(\.(0|[1-9]\d*)){2}|\.(0|[1-9]\d*)(\.\+|\+\.(0|[1-9]\d*)|\.(0|[1-9]\d*)\+))|(0|[1-9]\d*)((\*|~)(\.0){1,2}|\.(\*|~)(\.0)?|\.(0|[1-9]\d*)((\*|~)(\.0)?|\.(0|[1-9]\d*)?(\*|~))))$");
+
+
 
         /// <summary>
         /// The regex from SDMX-JSON for artefact semantic version only ( no wildcards). 
@@ -63,13 +65,22 @@ namespace Org.Sdmxsource.Util
         private static readonly Regex _valid2xOnly = new Regex("^[0-9]\\.[0-9]$", RegexOptions.Compiled);
 
         /// <summary>
-        ///     The version regex matching for wildcards.
+        /// The version regex matching for wildcards.
+        /// https://github.com/sdmx-twg/sdmx-rest/blob/master/doc/querying_versions.md
+        /// "The following version query syntax cannot be correctly interpreted and is not supported.
+        /// Using a positive number in version parts after a part that is fully wildcarded with +, ~or *:"
         /// </summary>
         private static readonly Regex _wildcardVersion = new Regex(
-                                        "(^(0|[1-9]\\d*)[+~*]\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$)|" +
-                                        "(^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)[+~*]\\.(0|[1-9]\\d*)$)|" +
-                                        "(^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)[+~*]$)",
-                                        RegexOptions.Compiled);
+                                                                    // major wildcard: X[+~*].0.0
+                                                                    @"^(0|[1-9]\d*)[+~*]\.0\.0$" +
+                                                                    "|" +
+                                                                    // minor wildcard: X.Y[+~*].0
+                                                                    @"^(0|[1-9]\d*)\.(0|[1-9]\d*)[+~*]\.0$" +
+                                                                    "|" +
+                                                                    // patch wildcard: X.Y.Z[+~*]
+                                                                    @"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)[+~*]$",
+                                                                    RegexOptions.Compiled);
+
 
         private static readonly string _draftVersionFormat = "{0}-draft";
 
