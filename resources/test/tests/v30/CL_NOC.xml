@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<message:Structure xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xml="http://www.w3.org/XML/1998/namespace" xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message" xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/common">
+  <message:Header>
+    <message:ID>IREF846130</message:ID>
+    <message:Test>false</message:Test>
+    <message:Prepared>2025-06-30T11:56:59Z</message:Prepared>
+    <message:Sender id="ZZZ" />
+    <message:Receiver id="not_supplied" />
+  </message:Header>
+  <message:Structures>
+    <str:Codelists>
+      <str:Codelist id="CL_NOC" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_NOC(1.0)" version="1.0" agencyID="ESTAT" isExternalReference="false">
+        <com:Name xml:lang="en">NOC</com:Name>
+        <str:Code id="TOTAL" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_NOC(1.0).TOTAL">
+          <com:Annotations>
+            <com:Annotation>
+              <com:AnnotationTitle>Level L</com:AnnotationTitle>
+              <com:AnnotationType>Text</com:AnnotationType>
+              <com:AnnotationText xml:lang="en">L</com:AnnotationText>
+            </com:Annotation>
+            <com:Annotation>
+              <com:AnnotationTitle>Level M</com:AnnotationTitle>
+              <com:AnnotationType>Text</com:AnnotationType>
+              <com:AnnotationText xml:lang="en">M</com:AnnotationText>
+            </com:Annotation>
+            <com:Annotation>
+              <com:AnnotationTitle>Level H</com:AnnotationTitle>
+              <com:AnnotationType>Text</com:AnnotationType>
+              <com:AnnotationText xml:lang="en">H</com:AnnotationText>
+            </com:Annotation>
+          </com:Annotations>
+          <com:Name xml:lang="en">Total</com:Name>
+        </str:Code>
+        <str:Code id="1" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_NOC(1.0).1">
+          <com:Annotations>
+            <com:Annotation>
+              <com:AnnotationTitle>Level L</com:AnnotationTitle>
+              <com:AnnotationType>Text</com:AnnotationType>
+              <com:AnnotationText xml:lang="en">L</com:AnnotationText>
+            </com:Annotation>
+            <com:Annotation>
+              <com:AnnotationTitle>Level M</com:AnnotationTitle>
+              <com:AnnotationType>Text</com:AnnotationType>
+              <com:AnnotationText xml:lang="en">M</com:AnnotationText>
+            </com:Annotation>
+            <com:Annotation>
+              <com:AnnotationTitle>Level H</com:AnnotationTitle>
+              <com:AnnotationType>Text</com:AnnotationType>
+              <com:AnnotationText xml:lang="en">H</com:AnnotationText>
+            </com:Annotation>
+          </com:Annotations>
+          <com:Name xml:lang="en">1 person</com:Name>
+          <str:Parent>TOTAL</str:Parent>
+        </str:Code>
+        <str:Code id="2" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_NOC(1.0).2">
+          <com:Annotations>
+            <com:Annotation>
+              <com:AnnotationTitle>Level L</com:AnnotationTitle>
+              <com:AnnotationType>Text</com:AnnotationType>
+              <com:AnnotationText xml:lang="en">L</com:AnnotationText>
+            </com:Annotation>
+            <com:Annotation>
+              <com:AnnotationTitle>Level M</com:AnnotationTitle>
+              <com:AnnotationType>Text</com:AnnotationType>
+              <com:AnnotationText xml:lang="en">M</com:AnnotationText>
+            </com:Annotation>
+            <com:Annotation>
+              <com:AnnotationTitle>Level H</com:AnnotationTitle>
+              <com:AnnotationType>Text</com:AnnotationType>
+              <com:AnnotationText xml:lang="en">H</com:AnnotationText>
+            </com:Annotation>
+          </com:Annotations>
+          <com:Name xml:lang="en">2 persons</com:Name>
+          <str:Parent>TOTAL</str:Parent>
+        </str:Code>
+        <str:Code id="3-5" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_NOC(1.0).3-5">
+          <com:Annotations>
+            <com:Annotation>
+              <com:AnnotationTitle>Level L</com:AnnotationTitle>
+              <com:AnnotationType>Text</com:AnnotationType>
+              <com:AnnotationText xml:lang="en">L</com:AnnotationText>
+            </com:Annotation>
+            <com:Annotation>
+              <com:AnnotationTitle>Level M</com:AnnotationTitle>
+              <com:AnnotationType>Text</com:AnnotationType>
+              <com:AnnotationText xml:lang="en">M</com:AnnotationText>
+            </com:Annotation>
+            <com:Annotation>
+              <com:AnnotationTitle>Level H</com:AnnotationTitle>
+              <com:AnnotationType>Text</com:AnnotationType>
+              <com:AnnotationText xml:lang="en">H</com:AnnotationText>
+            </com:Annotation>
+          </com:Annotations>
+          <com:Name xml:lang="en">3 to 5 persons</com:Name>
+          <str:Parent>TOTAL</str:Parent>
+        </str:Code>
+        <str:Code id="3" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_NOC(1.0).3">
+          <com:Annotations>
+            <com:Annotation>
+              <com:AnnotationTitle>Level M</com:AnnotationTitle>
+              <com:AnnotationType>Text</com:AnnotationType>
+              <com:AnnotationText xml:lang="en">M</com:AnnotationText>
+            </com:Annotation>
+            <com:Annotation>
+              <com:AnnotationTitle>Level H</com:AnnotationTitle>
+              <com:AnnotationType>Text</com:AnnotationType>
+              <com:AnnotationText xml:lang="en">H</com:AnnotationText>
+            </com:Annotation>
+          </com:Annotations>
+          <com:Name xml:lang="en">3 persons</com:Name>
+          <str:Parent>3-5</str:Parent>
+        </str:Code>
+        <str:Code id="4" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_NOC(1.0).4">
+          <com:Annotations>
+            <com:Annotation>
+              <com:AnnotationTitle>Level M</com:AnnotationTitle>
+              <com:AnnotationType>Text</com:AnnotationType>
+              <com:AnnotationText xml:lang="en">M</com:AnnotationText>
+            </com:Annotation>
+            <com:Annotation>
+              <com:AnnotationTitle>Level H</com:AnnotationTitle>
+              <com:AnnotationType>Text</com:AnnotationType>
+              <com:AnnotationText xml:lang="en">H</com:AnnotationText>
+            </com:Annotation>
+          </com:Annotations>
+          <com:Name xml:lang="en">4 persons</com:Name>
+          <str:Parent>3-5</str:Parent>
+        </str:Code>
+        <str:Code id="5" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_NOC(1.0).5">
+          <com:Annotations>
+            <com:Annotation>
+              <com:AnnotationTitle>Level M</com:AnnotationTitle>
+              <com:AnnotationType>Text</com:AnnotationType>
+              <com:AnnotationText xml:lang="en">M</com:AnnotationText>
+            </com:Annotation>
+            <com:Annotation>
+              <com:AnnotationTitle>Level H</com:AnnotationTitle>
+              <com:AnnotationType>Text</com:AnnotationType>
+              <com:AnnotationText xml:lang="en">H</com:AnnotationText>
+            </com:Annotation>
+          </com:Annotations>
+          <com:Name xml:lang="en">5 persons</com:Name>
+          <str:Parent>3-5</str:Parent>
+        </str:Code>
+        <str:Code id="GE6" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_NOC(1.0).GE6">
+          <com:Annotations>
+            <com:Annotation>
+              <com:AnnotationTitle>Level L</com:AnnotationTitle>
+              <com:AnnotationType>Text</com:AnnotationType>
+              <com:AnnotationText xml:lang="en">L</com:AnnotationText>
+            </com:Annotation>
+            <com:Annotation>
+              <com:AnnotationTitle>Level M</com:AnnotationTitle>
+              <com:AnnotationType>Text</com:AnnotationType>
+              <com:AnnotationText xml:lang="en">M</com:AnnotationText>
+            </com:Annotation>
+            <com:Annotation>
+              <com:AnnotationTitle>Level H</com:AnnotationTitle>
+              <com:AnnotationType>Text</com:AnnotationType>
+              <com:AnnotationText xml:lang="en">H</com:AnnotationText>
+            </com:Annotation>
+          </com:Annotations>
+          <com:Name xml:lang="en">6 and more persons</com:Name>
+          <str:Parent>TOTAL</str:Parent>
+        </str:Code>
+        <str:Code id="6-10" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_NOC(1.0).6-10">
+          <com:Annotations>
+            <com:Annotation>
+              <com:AnnotationTitle>Level M</com:AnnotationTitle>
+              <com:AnnotationType>Text</com:AnnotationType>
+              <com:AnnotationText xml:lang="en">M</com:AnnotationText>
+            </com:Annotation>
+            <com:Annotation>
+              <com:AnnotationTitle>Level H</com:AnnotationTitle>
+              <com:AnnotationType>Text</com:AnnotationType>
+              <com:AnnotationText xml:lang="en">H</com:AnnotationText>
+            </com:Annotation>
+          </com:Annotations>
+          <com:Name xml:lang="en">6 to 10 persons</com:Name>
+          <str:Parent>GE6</str:Parent>
+        </str:Code>
+        <str:Code id="6" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_NOC(1.0).6">
+          <com:Annotations>
+            <com:Annotation>
+              <com:AnnotationTitle>Level H</com:AnnotationTitle>
+              <com:AnnotationType>Text</com:AnnotationType>
+              <com:AnnotationText xml:lang="en">H</com:AnnotationText>
+            </com:Annotation>
+          </com:Annotations>
+          <com:Name xml:lang="en">6 persons</com:Name>
+          <str:Parent>6-10</str:Parent>
+        </str:Code>
+        <str:Code id="7" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_NOC(1.0).7">
+          <com:Annotations>
+            <com:Annotation>
+              <com:AnnotationTitle>Level H</com:AnnotationTitle>
+              <com:AnnotationType>Text</com:AnnotationType>
+              <com:AnnotationText xml:lang="en">H</com:AnnotationText>
+            </com:Annotation>
+          </com:Annotations>
+          <com:Name xml:lang="en">7 persons</com:Name>
+          <str:Parent>6-10</str:Parent>
+        </str:Code>
+        <str:Code id="8" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_NOC(1.0).8">
+          <com:Annotations>
+            <com:Annotation>
+              <com:AnnotationTitle>Level H</com:AnnotationTitle>
+              <com:AnnotationType>Text</com:AnnotationType>
+              <com:AnnotationText xml:lang="en">H</com:AnnotationText>
+            </com:Annotation>
+          </com:Annotations>
+          <com:Name xml:lang="en">8 persons</com:Name>
+          <str:Parent>6-10</str:Parent>
+        </str:Code>
+        <str:Code id="9" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_NOC(1.0).9">
+          <com:Annotations>
+            <com:Annotation>
+              <com:AnnotationTitle>Level H</com:AnnotationTitle>
+              <com:AnnotationType>Text</com:AnnotationType>
+              <com:AnnotationText xml:lang="en">H</com:AnnotationText>
+            </com:Annotation>
+          </com:Annotations>
+          <com:Name xml:lang="en">9 persons</com:Name>
+          <str:Parent>6-10</str:Parent>
+        </str:Code>
+        <str:Code id="10" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_NOC(1.0).10">
+          <com:Annotations>
+            <com:Annotation>
+              <com:AnnotationTitle>Level H</com:AnnotationTitle>
+              <com:AnnotationType>Text</com:AnnotationType>
+              <com:AnnotationText xml:lang="en">H</com:AnnotationText>
+            </com:Annotation>
+          </com:Annotations>
+          <com:Name xml:lang="en">10 persons</com:Name>
+          <str:Parent>6-10</str:Parent>
+        </str:Code>
+        <str:Code id="GE11" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_NOC(1.0).GE11">
+          <com:Annotations>
+            <com:Annotation>
+              <com:AnnotationTitle>Level M</com:AnnotationTitle>
+              <com:AnnotationType>Text</com:AnnotationType>
+              <com:AnnotationText xml:lang="en">M</com:AnnotationText>
+            </com:Annotation>
+            <com:Annotation>
+              <com:AnnotationTitle>Level H</com:AnnotationTitle>
+              <com:AnnotationType>Text</com:AnnotationType>
+              <com:AnnotationText xml:lang="en">H</com:AnnotationText>
+            </com:Annotation>
+          </com:Annotations>
+          <com:Name xml:lang="en">11 or more persons</com:Name>
+          <str:Parent>GE6</str:Parent>
+        </str:Code>
+      </str:Codelist>
+    </str:Codelists>
+  </message:Structures>
+</message:Structure>

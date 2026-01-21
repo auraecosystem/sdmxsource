@@ -90,7 +90,12 @@ namespace SdmxStructureParserTests
             ISdmxObjects sdmxObjects = ReadStructures("tests/v30/ECB_EXR.xml", SdmxSchemaEnumType.VersionThree);
             Assert.That(sdmxObjects.DataStructures, Has.Count.EqualTo(1));
         }
-
+        [Test]
+        public void Read300ParentCodeStartsWithNumber()
+        {
+            ISdmxObjects sdmxObjects = ReadStructures("tests/v30/CL_NOC.xml", SdmxSchemaEnumType.VersionThree);
+            Assert.That(sdmxObjects.Codelists, Has.Count.EqualTo(1));
+        }
         [Test]
         public void Read300samplecodelistUnion()
         {
