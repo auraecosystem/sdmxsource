@@ -23,6 +23,8 @@
 // -----------------------------------------------------------------------
 using System;
 using NUnit.Framework;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Util;
 
 namespace SdmxSourceUtilTests
@@ -188,10 +190,29 @@ namespace SdmxSourceUtilTests
         [TestCase("*.2.3", "*.0.0")]
         [TestCase("1.*.3", "1.*.0")]
         [TestCase("1.0~.3", "1.~.0")]
-        public void TestUnsupportedSyntax(string unsupported, string correctString)
+        [TestCase("2.0*.2", "2.4*.2")]
+        [TestCase("0*.2.4", "1*.2.4")]
+        [TestCase("2.0~.1", "2.1~.1")]
+        public void FormatWildcardVersion(string unsupported, string correctString)
         {
-            Assert.IsFalse(VersionableUtil.VerifyWildcardVersion(unsupported));
-            Assert.IsTrue(VersionableUtil.VerifyWildcardVersion(correctString));
+            var ex = Assert.Throws<SdmxSyntaxException>(() => VersionableUtil.FormatWildcardVersion(unsupported));
+            Assert.That(ex, Is.Not.Null);
+
+            Assert.That(ex.SdmxErrorCode, Is.Not.Null);
+            Assert.That(ex.SdmxErrorCode.EnumType, Is.EqualTo(SdmxErrorCodeEnumType.SyntaxError));
+
+            Assert.DoesNotThrow(() => VersionableUtil.FormatWildcardVersion(correctString));
+        }
+
+        // Pick a few definitely-invalid syntaxes (must fail VerifyWildcardVersion)
+        [TestCase("")]
+        [TestCase(" ")]
+        [TestCase("1..2")]
+        [TestCase("1.*.")]      
+        [TestCase("a.b.c")]     
+        public void FormatWildcardVersion_InvalidSyntax_Throws400(string invalid)
+        {
+            Assert.Throws<SdmxSyntaxException>(() => VersionableUtil.FormatWildcardVersion(invalid));
         }
     }
 }
