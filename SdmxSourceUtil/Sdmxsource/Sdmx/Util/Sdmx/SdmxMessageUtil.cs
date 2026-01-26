@@ -864,7 +864,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
         static string ExtractVersionFromUrl(string url)
         {
             // Regex to match the version number
-            Regex regex = new Regex(@"/schemas/(\d+\.\d+(\.\d+)?)/");
+            Regex regex = new Regex(@"(?:/schemas)?/(\d+\.\d+(?:\.\d+)?)/");
             Match match = regex.Match(url);
 
             if (match.Success)
