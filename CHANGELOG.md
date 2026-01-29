@@ -17,7 +17,7 @@ The following new features added:
 
 The following bugs have been corrected:
 
--SDMXRI-2863:SDMXRI minor issues found in v10.10.0-(2025-12-01
+- SDMXRI-2863: SDMXRI minor issues found in v10.10.0-(2025-12-01)
 
 ## sdmxsource.net v10.10.2 (2025-12-22)
 
