@@ -1,5 +1,24 @@
 # Changelog
 
+## sdmxsource.net v10.11.0 (2026-01-29)
+
+### Details v10.11.0
+
+1. Updated support for wildcarded version queries
+1. Implemented retrieve/persist for a new artefact Process
+1. Fixed bug for dataflow SDMX 3.0 non updating final status
+
+### Tickets v10.11.0
+
+The following new features added:
+
+- SDMXRI-2705: Update SDMX REST 2.1 query for all versions .NET
+- SDMXRI-2825: Extended Process metadata retrieve/persist (.net)
+
+The following bugs have been corrected:
+
+-SDMXRI-2863:SDMXRI minor issues found in v10.10.0-(2025-12-01
+
 ## sdmxsource.net v10.10.2 (2025-12-22)
 
 ### Details v10.10.2
