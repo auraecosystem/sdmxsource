@@ -1048,6 +1048,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
             WriteIdentifiableObject(code);
 
+            WriteAnnotations(code.Annotations);
+
             if (code.ValidFrom!=null)
             {
                 _jsonGenerator.WriteStringField("validFrom", DateUtil.FormatDate(code.ValidFrom.Date, TimeFormatEnumType.DateTime));
