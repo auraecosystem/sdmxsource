@@ -72,7 +72,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     The _dimension list.
         /// </summary>
-        private readonly IDimensionList _dimensionList;
+        private readonly DimensionListCore _dimensionList;
 
         /// <summary>
         ///     Value storage for <see cref="FrequencyDimension"/>
@@ -99,18 +99,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     The _groups.
         /// </summary>
-        private readonly IList<IGroup> _groups;
+        private readonly List<IGroup> _groups;
         private bool _usePrimaryMeasure;
 
         /// <summary>
         ///     The _measure list.
         /// </summary>
-        private readonly IMeasureList _measureList;
+        private readonly MeasureListCore _measureList;
 
         /// <summary>
         ///     The _attribtue list.
         /// </summary>
-        private readonly IAttributeList _attributeList;
+        private readonly AttributeListCore _attributeList;
 
         /// <summary>
         ///     The metadata structure reference
@@ -955,7 +955,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
 
             IList<IAttributeObject> allGroupAttributes = GroupAttributes;
-            IList<IAttributeObject> returnList = new List<IAttributeObject>();
+            var returnList = new List<IAttributeObject>();
 
             foreach (IAttributeObject currentAttribtue in allGroupAttributes)
             {
@@ -1012,7 +1012,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 return ObservationAttributes;
             }
 
-            IList<IAttributeObject> returnList = new List<IAttributeObject>();
+            var returnList = new List<IAttributeObject>();
 
             foreach (IAttributeObject att in DimensionGroupAttributes)
             {
@@ -1053,7 +1053,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 return DimensionGroupAttributes;
             }
 
-            IList<IAttributeObject> returnList = new List<IAttributeObject>();
+            var returnList = new List<IAttributeObject>();
 
             foreach (IAttributeObject att in DimensionGroupAttributes)
             {
@@ -1168,7 +1168,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     }
 
                     // Intensionally no break, as version 2.0 compatability checks also apply to version 1.0
-                    ISet<string> componentIds = new HashSet<string>();
+                    var componentIds = new HashSet<string>();
                     foreach (IComponent currentComponent in Components)
                     {
                         if (currentComponent.ConceptRef.TargetReference
@@ -1215,11 +1215,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///     The type.
         /// </param>
         /// <returns>
-        ///     The <see cref="IList{T}" /> .
+        ///     The <see cref="List{T}" /> .
         /// </returns>
-        private IList<IAttributeObject> GetAttribute(AttributeAttachmentLevel type)
+        private List<IAttributeObject> GetAttribute(AttributeAttachmentLevel type)
         {
-            IList<IAttributeObject> returnList = new List<IAttributeObject>();
+            var returnList = new List<IAttributeObject>();
 
             foreach (IAttributeObject currentAttribtue in Attributes)
             {
@@ -1385,7 +1385,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </exception>
         private void ValidateDimensions(ISet<string> conceptIds, IDictionary<string, IDimension> dimensionMap)
         {
-            ISet<int> dimPos = new HashSet<int>();
+            var dimPos = new HashSet<int>();
             if (!ObjectUtil.ValidCollection(GetDimensions()))
             {
                 throw new SdmxSemmanticException("DSD must have at least one dimension");

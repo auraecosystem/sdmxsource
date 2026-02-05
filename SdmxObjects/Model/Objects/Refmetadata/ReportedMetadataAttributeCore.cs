@@ -39,8 +39,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Refmetadata
     {
 
         private string value;
-        private ITextTypeObject structuredValue;
-        private IList<IReportedMetadataAttributeObject> attributes;
+        private TextTypeCore structuredValue;
+        private List<IReportedMetadataAttributeObject> attributes;
 
 
         public ReportedMetadataAttributeCore(IReportedMetadataAttributeMutableObject sdmxObject, IReportedMetadataSetObject parent)
