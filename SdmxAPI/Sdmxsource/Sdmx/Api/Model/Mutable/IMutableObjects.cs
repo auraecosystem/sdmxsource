@@ -186,6 +186,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable
         ISet<IMetadataProvisionAgreementMutable> MetadataProvisionAgreements { get; }
 
         /// <summary>
+        /// Gets the metadata providerSchemes
+        /// </summary>
+        ISet<IMetadataProviderSchemeMutable> MetadataProviderSchemes { get; }
+
+        /// <summary>
         ///     Adds the specified agency scheme.
         /// </summary>
         /// <param name="agencySchemeMutableObject">
@@ -403,6 +408,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable
         void AddMetadataProvisionAgreement(IMetadataProvisionAgreementMutable metadataProvisionAgreementMutable);
 
         /// <summary>
+        ///  The add metadata provider scheme
+        /// </summary>
+        /// <param name="metadataProviderSchemeMutable"></param>
+        void AddMetadataProviderScheme(IMetadataProviderSchemeMutable metadataProviderSchemeMutable);
+
+        /// <summary>
         ///     Gets all the maintainable objects of a given type
         /// </summary>
         /// <param name="structureType">
@@ -609,6 +620,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable
         /// </summary>
         /// <param name="metadataProvisionAgreementMutable"></param>
         void RemoveMetadataProvisionAgreement(IMetadataProvisionAgreementMutable metadataProvisionAgreementMutable);
+
+        /// <summary>
+        ///  The remove metadata provider scheme
+        /// </summary>
+        /// <param name="metadataProviderSchemeMutable"></param>
+        void RemoveMetadataProviderScheme(IMetadataProviderSchemeMutable metadataProviderSchemeMutable);
 
         // ADD
     }

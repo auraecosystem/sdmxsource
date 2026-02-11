@@ -1093,7 +1093,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         SdmxStructureEnumType.MetadataProviderScheme,
                         new SdmxStructureType(
                         SdmxStructureEnumType.MetadataProviderScheme,
-                        typeof(IMetadataProviderScheme),//TODO: add interface
+                        typeof(IMetadataProviderScheme),                        
                         "base",
                         "MetadataProviderScheme",
                         "Metadata Provider Scheme")
