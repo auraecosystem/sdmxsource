@@ -52,7 +52,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
         private readonly string[] _versionWildcards = { "*", "~", "+" };
 
-        private const string TIME_RANGE_ATTRIBUTE = "TIME_PERIOD";
+        public const string TIME_RANGE_ATTRIBUTE = "TIME_PERIOD";
 
         /// <inheritdoc />
         protected override string AllKeyword => "*";
