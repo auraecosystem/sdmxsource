@@ -393,7 +393,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             if (!string.IsNullOrEmpty(value))
             {
-                _writer.WriteAttributeString(attribute, value);
+                WriteAttributeString(attribute, value);
             }
         }
 
@@ -904,7 +904,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </param>
         protected void WriteAttributeString(string name, string value)
         {
-            _writer.WriteAttributeString(name, value);
+            _writer.WriteAttributeString(name, value.RemoveInvalidXmlChars());
         }
 
         /// <summary>
@@ -946,7 +946,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 throw new ArgumentNullException("name");
             }
 
-            _writer.WriteAttributeString(namespacePrefixPair.Prefix, name, namespacePrefixPair.NS, value);
+            _writer.WriteAttributeString(namespacePrefixPair.Prefix, name, namespacePrefixPair.NS, value.RemoveInvalidXmlChars());
         }
 
         /// <summary>
@@ -983,7 +983,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </param>
         protected void WriteAttributeString(string prefix, string name, string value)
         {
-            _writer.WriteAttributeString(prefix, name, null, value);
+            _writer.WriteAttributeString(prefix, name, null, value.RemoveInvalidXmlChars());
         }
 
         /// <summary>
