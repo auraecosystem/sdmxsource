@@ -2667,7 +2667,35 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             return Filter<IProcessExtObject>.FilterSet(_processesExt, xref, SdmxStructureEnumType.ProcessExt);
         }
-     
+
+        /// <summary>
+        ///     Gets the provision agreements.
+        /// </summary>
+        /// <param name="agencyId">
+        ///     The agency id.
+        /// </param>
+        /// <returns>
+        ///     A copy of the set of requested objects
+        /// </returns>
+        public ISet<IMetadataProviderScheme> GetMetadataProviderSchemes(string agencyId)
+        {
+            return AgencyFilter<IMetadataProviderScheme>.FilterSet(agencyId, _metadataProviderSchemes);
+        }
+
+        /// <summary>
+        ///    Gets the provision agreements.
+        /// </summary>
+        /// <param name="xref"></param>
+        /// <returns></returns>
+        public ISet<IMetadataProviderScheme> GetMetadataProviderSchemes(IMaintainableRefObject xref)
+        {
+            return
+                Filter<IMetadataProviderScheme>.FilterSet(
+                    _metadataProviderSchemes,
+                    xref,
+                    SdmxStructureEnumType.MetadataProviderScheme);
+        }
+
         /// <summary>
         ///     Gets the provision agreements.
         /// </summary>
@@ -3087,6 +3115,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         public void RemoveRepresentationMap(IRepresentationMapObject representationMap)
         {
             _representationMaps.Remove(representationMap);
+        }
+
+        /// <summary>
+        ///   The remove metadata provider scheme
+        /// </summary>
+        /// <param name="metadataProviderScheme"></param>
+        public void RemoveMetadataProviderScheme(IMetadataProviderScheme metadataProviderScheme)
+        {
+            _metadataProviderSchemes.Remove(metadataProviderScheme);
         }
 
         /// <summary>

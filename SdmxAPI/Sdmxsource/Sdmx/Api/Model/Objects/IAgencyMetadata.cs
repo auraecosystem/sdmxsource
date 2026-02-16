@@ -143,6 +143,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         int NumberStructureSets { get; }
 
         /// <summary>
+        ///    Gets the number metadata provider schemes
+        /// </summary>
+        int NumberMetadataProviderSchemes { get; }
+
+        /// <summary>
+        ///   Gets the number metadata provision agreements
+        /// </summary>
+        int NumberMetadataProvisionAgreements { get; }
+
+        /// <summary>
         ///     The get number of maintainable.
         /// </summary>
         /// <param name="structureType">

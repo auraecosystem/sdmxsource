@@ -22,9 +22,7 @@
 // </copyright>
 // -----------------------------------------------------------------------
 using System.Collections.Generic;
-
 using log4net;
-
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
@@ -58,46 +56,51 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
         {
             _log.Debug("Create Codelist Super Bean");
             BuiltFrom = codelist;
-            Codes = new List<ICodeSuperObject>();
+            Codes = [];
             var allCodes = codelist.Items;
+
             if (allCodes != null)
             {
                 var codeChildMap = new Dictionary<ICode, IList<ICode>>();
-                _log.Debug("Create code Child Map");
+                List<ICode> parentCodes = [];
+
+                _log.Debug("Start create code child map");
                 foreach (var currentCode in allCodes)
                 {
                     if (ObjectUtil.ValidString(currentCode.ParentCode))
                     {
-                        var parent = codelist.GetCodeById(currentCode.ParentCode);
-
-                        // Add the child to the parent to the key, and the child to the value
-                        IList<ICode> children;
-                        codeChildMap.TryGetValue(parent, out children);
-                        if (children == null)
-                        {
-                            children = new List<ICode>();
-                            codeChildMap.Add(parent, children);
-                        }
-
-                        children.Add(currentCode);
+                        PopulateCodeChildMap(currentCode, codelist.GetCodeById(currentCode.ParentCode), codeChildMap);
+                    }
+                    else
+                    {
+                        parentCodes.Add(currentCode);
                     }
                 }
+                _log.Debug("End create code child map");
 
-                _log.Debug("Map Created");
-
-                foreach (var currentCode in allCodes)
+                foreach (var parentCode in parentCodes)
                 {
-                    if (!ObjectUtil.ValidString(currentCode.ParentCode))
-                    {
-                        _log.DebugFormat("Create Top Level Code Super Bean: {0}", currentCode.Id);
-                        var code = new CodeSuperObject(this, currentCode, codeChildMap, null);
-                        _log.DebugFormat("Create Top Level Code Super Bean Created: {0}", currentCode.Id);
-                        Codes.Add(code);
-                    }
+                    _log.DebugFormat("Start create Top Level Code Super Bean: {0}", parentCode.Id);
+                    Codes.Add(new CodeSuperObject(this, parentCode, codeChildMap, null));
+                    _log.DebugFormat("End create Top Level Code Super Bean: {0}", parentCode.Id);
                 }
             }
 
             BuildCodeValueMap(Codes);
+        }
+
+        private static void PopulateCodeChildMap(ICode currentCode, ICode parentCode, Dictionary<ICode, IList<ICode>> codeChildMap)
+        {
+            if (parentCode is not null)
+            {
+                if (!codeChildMap.TryGetValue(parentCode, out IList<ICode> children))
+                {
+                    children = [];
+                    codeChildMap.Add(parentCode, children);
+                }
+
+                children.Add(currentCode);
+            }
         }
 
         /// <summary>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Project>
    <PropertyGroup>
-      <VersionPrefix>10.11.0</VersionPrefix>
+      <VersionPrefix>10.11.1</VersionPrefix>
       <Authors>European Commission (Eurostat)</Authors>
       <Description>SDMX library $(ProjectName) .A common library and programming API for working with SDMX data and structural metadata. This is a port from Java of Eurostat's fork of Metadata Technologies SdmxSource v1.1.4.</Description>
       <Copyright>European Commission (Eurostat) 2013</Copyright>

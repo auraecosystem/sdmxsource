@@ -28,7 +28,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Xml;
-
+using Estat.Sri.SdmxParseBase;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 
@@ -220,6 +220,17 @@ namespace SdmxDataParserTests
             }
         }
 
+
+        [TestCase("","")]
+        [TestCase("\u0002", "")]
+        [TestCase("\u0002ok", "ok")]
+        [TestCase("o\u0002k", "ok")]
+        [TestCase("ok\u0002", "ok")]
+        public void SanitizeXmlTest(string input, string result)
+        {
+            Assert.AreEqual(result, XmlSanitizerExtensions.RemoveInvalidXmlChars(input));
+        }
+
         /// <summary>
         /// Test unit for <see cref="CompactDataWriterEngine"/>
         /// </summary>
@@ -276,6 +287,11 @@ namespace SdmxDataParserTests
                             string period = getPeriod(i);
                             dataWriter.WriteObservation(period, i.ToString(CultureInfo.InvariantCulture));
                             dataWriter.WriteAttributeValue("OBS_STATUS", "A");
+
+                            if (format != DataEnumType.EdiTs)
+                            {
+                                dataWriter.WriteAttributeValue("OBS_COM", "A podpora električni energiji, proizvedeni iz obnovljivih virov energije in v soproizvodnji ter B podpora elektro\u0002intenzivnim podjetjem v obliki znižanih prispevkov v podporno shemo za električno energijo - Pomoč za tekoče poslovanje (soproizvodnja)");
+                            }
                         }
                     }
 
