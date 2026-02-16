@@ -198,6 +198,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         private readonly HashSet<IValueListMutableObject> _valueLists;
 
         /// <summary>
+        ///   The metada providerSchemes
+        /// </summary>
+        private readonly HashSet<IMetadataProviderSchemeMutable> _metadataProviderSchemes;
+
+        /// <summary>
         ///     Initializes a new instance of the <see cref="MutableObjectsImpl" /> class.
         /// </summary>
         public MutableObjectsImpl()
@@ -231,6 +236,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             _representationMap = new HashSet<IRepresentationMapMutableObject>();
             _metadataProvisionAgreement = new HashSet<IMetadataProvisionAgreementMutable>();
             _valueLists = new HashSet<IValueListMutableObject>();
+            _metadataProviderSchemes = new HashSet<IMetadataProviderSchemeMutable>();
         }
 
         /// <summary>
@@ -302,6 +308,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 returnSet.UnionWith(_representationMap);
                 returnSet.UnionWith(_metadataProvisionAgreement);
                 returnSet.UnionWith(_valueLists);
+                returnSet.UnionWith(_metadataProviderSchemes);
                 return returnSet;
             }
         }
@@ -436,6 +443,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             get
             {
                 return _hcls;
+            }
+        }
+
+        /// <summary>
+        ///    Gets the metadata providersSchemes
+        /// </summary>
+        public ISet<IMetadataProviderSchemeMutable> MetadataProviderSchemes
+        {
+            get
+            {
+                return _metadataProviderSchemes;
             }
         }
 
@@ -1030,6 +1048,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             {
                 AddValueList(valueList);
             }
+
+            var metadataproviderScheme = identifiableMutableObject as IMetadataProviderSchemeMutable;
+            if( metadataproviderScheme != null)
+            {
+                AddMetadataProviderScheme(metadataproviderScheme);
+            }
         }
 
         /// <summary>
@@ -1256,6 +1280,18 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
+        ///  The add metadata provider scheme
+        /// </summary>
+        /// <param name="metadataProviderSchemeMutable"></param>
+        public void AddMetadataProviderScheme(IMetadataProviderSchemeMutable metadataProviderSchemeMutable)
+        {
+            if (metadataProviderSchemeMutable != null)
+            {
+                _metadataProviderSchemes.Add(metadataProviderSchemeMutable);
+            }
+        }
+
+        /// <summary>
         ///  Add Value List
         /// </summary>
         /// <param name="valueList"></param>
@@ -1339,6 +1375,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                     return new HashSet<IMaintainableMutableObject>(_metadataProvisionAgreement);
                 case SdmxStructureEnumType.ValueList:
                     return new HashSet<IMaintainableMutableObject>(_valueLists);
+                case SdmxStructureEnumType.MetadataProviderScheme:
+                    return new HashSet<IMaintainableMutableObject>(_metadataProviderSchemes);
                 default:
                     throw new ArgumentException(
                         "Can not return structure type:" + sdmxStructureEnumType, 
@@ -1636,6 +1674,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         public void RemoveMetadataProvisionAgreement(IMetadataProvisionAgreementMutable metadataProvisionAgreementMutable)
         {
             _metadataProvisionAgreement.Remove(metadataProvisionAgreementMutable);
+        }
+
+        /// <summary>
+        ///  The remove metadata provider scheme 
+        /// </summary>
+        /// <param name="metadataProviderSchemeMutable"></param>     
+        public void RemoveMetadataProviderScheme(IMetadataProviderSchemeMutable metadataProviderSchemeMutable)
+        {
+            _metadataProviderSchemes.Remove(metadataProviderSchemeMutable);
         }
     }
 }

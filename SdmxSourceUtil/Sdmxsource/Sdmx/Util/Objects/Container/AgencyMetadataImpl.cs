@@ -111,6 +111,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             _structureMap.Add(
                 SdmxStructureEnumType.ProvisionAgreement, 
                 objects.GetProvisionAgreements(agencyId).Count);
+            _structureMap.Add(SdmxStructureEnumType.MetadataProviderScheme, objects.MetadataProviderSchemes.Count);
+            _structureMap.Add(SdmxStructureEnumType.MetadataProvisionAgreement, objects.MetadataProvisionAgreements.Count);
         }
 
         /// <summary>
@@ -469,6 +471,37 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             set
             {
                 _structureMap.Add(SdmxStructureEnumType.StructureSet, value);
+            }
+        }
+
+        /// <summary>
+        ///     Gets or sets the number metadata provider schemes.
+        /// </summary>
+        public int NumberMetadataProviderSchemes
+        {
+            get
+            {
+                return _structureMap.GetOrDefault(SdmxStructureEnumType.MetadataProviderScheme);
+            }
+
+            set
+            {
+                _structureMap.Add(SdmxStructureEnumType.MetadataProviderScheme, value);
+            }
+        }
+
+        /// <summary>
+        ///     Gets or sets the number metadata provider schemes.
+        /// </summary>
+        public int NumberMetadataProvisionAgreements
+        {
+            get
+            {
+                return _structureMap.GetOrDefault(SdmxStructureEnumType.MetadataProvisionAgreement);
+            }
+            set
+            {
+                _structureMap.Add(SdmxStructureEnumType.MetadataProvisionAgreement, value);
             }
         }
 

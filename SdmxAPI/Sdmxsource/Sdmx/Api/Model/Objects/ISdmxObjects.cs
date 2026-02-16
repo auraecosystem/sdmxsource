@@ -286,7 +286,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         ///     Gets all the provision agreements in this container, returns an empty set if no provision agreements exist
         /// </summary>
         ISet<IProvisionAgreementObject> ProvisionAgreements { get; }
-
+  
         /// <summary>
         ///     Gets all the registrations in this container, returns an empty set if no registrations exist
         /// </summary>
@@ -507,6 +507,21 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// </param>
         void AddProvisionAgreement(IProvisionAgreementObject provisionAgreement);
 
+        /// <summary>
+        ///     Adds a metadata provider scheme object to this container, if the metadata provider scheme object already exists in this
+        ///     container then it will be overwritten.
+        /// </summary>
+        /// <param name="metadataProviderScheme">
+        ///     The meta data provider scheme.
+        /// </param>
+        void AddMetadataProviderScheme(IMetadataProviderScheme metadataProviderScheme);
+
+        /// <summary>
+        ///     Adds a metadata provision agreement  object to this container, if the metadata provision agreement object already exists in this
+        ///     container then it will be overwritten.
+        /// </summary>
+        /// <param name="metadataProvisionAgreement"></param>
+        void AddMetadataProvisionAgreement(IMetadataProvisionAgreement metadataProvisionAgreement);
         /// <summary>
         ///     Adds a registration object to this container, if the registration object already exists in this container then it
         ///     will be overwritten.
@@ -997,6 +1012,30 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// </returns>
         ISet<IProvisionAgreementObject> GetProvisionAgreements(IMaintainableRefObject xref);
 
+
+        /// <summary>
+        ///     Gets all the metadata providers schemes in this container that are maintained by the given agency, returns an empty set
+        ///     if no metadata providers schemes exist
+        /// </summary>
+        /// <param name="agencyId">
+        ///     The agency Id.
+        /// </param>
+        /// <returns>
+        ///     The <see cref="ISet{IMetadataProviderScheme}" /> .
+        /// </returns>
+        ISet<IMetadataProviderScheme> GetMetadataProviderSchemes(string agencyId);
+
+        /// <summary>
+        ///     Gets all the metadata providers schemes in this container, returns an empty set if metadata providers schemes exist
+        /// </summary>
+        /// <param name="xref">
+        ///     The reference to the maintainable object.
+        /// </param>
+        /// <returns>
+        ///     The <see cref="ISet{IMetadataProviderScheme}" /> .
+        /// </returns>
+        ISet<IMetadataProviderScheme> GetMetadataProviderSchemes(IMaintainableRefObject xref);
+
         /// <summary>
         ///     Gets all the registrations in this container that are maintained by the given agency, returns an empty set if no
         ///     registrations exist
@@ -1290,6 +1329,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         ///     The sdmx object to remove..
         /// </param>
         void RemoveProvisionAgreement(IProvisionAgreementObject provisionAgreement);
+
+        /// <summary>
+        ///     Removes the metadata provider scheme from the container, if it exists
+        /// </summary>
+        /// <param name="metadataProviderScheme">
+        ///     The sdmx object to remove..
+        /// </param>
+        void RemoveMetadataProviderScheme(IMetadataProviderScheme metadataProviderScheme);
 
         /// <summary>
         ///     Adds a registration object to this container, if the registration object already exists in this container then it
