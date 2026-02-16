@@ -83,23 +83,13 @@ namespace Org.Sdmxsource.Util
         private static readonly Regex _valid2xOnly = new Regex("^[0-9]\\.[0-9]$", RegexOptions.Compiled);
 
         /// <summary>
-        /// The version regex matching for wildcards.
-        /// https://github.com/sdmx-twg/sdmx-rest/blob/master/doc/querying_versions.md
-        /// "The following version query syntax cannot be correctly interpreted and is not supported.
-        /// Using a positive number in version parts after a part that is fully wildcarded with +, ~or *:"
+        ///     The version regex matching for wildcards.
         /// </summary>
         private static readonly Regex _wildcardVersion = new Regex(
-                                                                    // major wildcard: X[+~*].0.0
-                                                                    @"^(0|[1-9]\d*)[+~*]\.0\.0$" +
-                                                                    "|" +
-                                                                    // minor wildcard: X.Y[+~*].0
-                                                                    @"^(0|[1-9]\d*)\.(0|[1-9]\d*)[+~*]\.0$" +
-                                                                    "|" +
-                                                                    // patch wildcard: X.Y.Z[+~*]
-                                                                    @"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)[+~*]$",
-                                                                    RegexOptions.Compiled);
-
-
+                                        "(^(0|[1-9]\\d*)[+~*]\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$)|" +
+                                        "(^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)[+~*]\\.(0|[1-9]\\d*)$)|" +
+                                        "(^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)[+~*]$)",
+                                        RegexOptions.Compiled);
         private static readonly string _draftVersionFormat = "{0}-draft";
 
         /// <summary>
