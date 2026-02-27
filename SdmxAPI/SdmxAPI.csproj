@@ -1,7 +1,7 @@
 
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-	<TargetFrameworks>netstandard2.0;net8.0</TargetFrameworks>
+	<TargetFrameworks>netstandard2.0;net8.0;net10.0</TargetFrameworks>
     <Description>The SDMX Common API library. This package contains only interfaces, constants, enums and Exceptions</Description>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <DocumentationFile>bin\$(Configuration)\$(TargetFramework)\$(AssemblyName).xml</DocumentationFile>
