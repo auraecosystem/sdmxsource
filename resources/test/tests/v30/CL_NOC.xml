@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <message:Structure xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xml="http://www.w3.org/XML/1998/namespace" xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message" xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/common">
   <message:Header>
     <message:ID>IREF846130</message:ID>
@@ -10,6 +10,12 @@
   <message:Structures>
     <str:Codelists>
       <str:Codelist id="CL_NOC" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_NOC(1.0)" version="1.0" agencyID="ESTAT" isExternalReference="false">
+        <com:Annotations>
+          <com:Annotation>
+            <com:AnnotationType>NonFinalArtefact</com:AnnotationType>
+            <com:AnnotationText xml:lang="en">true</com:AnnotationText>
+          </com:Annotation>
+        </com:Annotations>
         <com:Name xml:lang="en">NOC</com:Name>
         <str:Code id="TOTAL" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_NOC(1.0).TOTAL">
           <com:Annotations>

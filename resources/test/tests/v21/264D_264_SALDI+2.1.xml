@@ -9,7 +9,7 @@
   </Header>
   <Structures>
     <Dataflows xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
-      <Dataflow id="264D_264_SALDI" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=IT1:264D_264_SALDI(1.0)" agencyID="IT1" version="1.0" isFinal="true">
+      <Dataflow id="264D_264_SALDI" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=IT1:264D_264_SALDI(1.0)" agencyID="IT1" version="1.0" isFinal="false">
         <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Monthly seasonally adjusted and not adjusted balances</Name>
         <Name xml:lang="it" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Saldi mensili grezzi e destagionalizzati</Name>
         <Structure>
