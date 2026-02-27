@@ -1,5 +1,18 @@
 # Changelog
 
+## sdmxsource.net v10.11.2 (2026-02-27)
+
+### Details v10.11.2
+
+1. Fixed bug in XML writer resulting an exception when written string value has invalid characters (ascii bellow 20, except TAB,LF,NL)
+
+### Tickets v10.11.2
+
+The following bugs have been corrected:
+
+- SDMXRI-2905: Sanitize xml attrbute value to remove invalid characters
+
+
 ## sdmxsource.net v10.11.0 (2026-01-29)
 
 ### Details v10.11.0
