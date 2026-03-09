@@ -1,7 +1,7 @@
 
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>netstandard2.0</TargetFramework>
+    <TargetFrameworks>netstandard2.0</TargetFrameworks>
     <PackageLicenseExpression>MS-PL</PackageLicenseExpression>
     <Copyright>Copyright © 2009 Microsoft</Copyright>
     <Description>Microsoft developed open source tool for generating strongly typed libraries for accessing XML documents. This is a fork maintained by Eurostat for the SdmxSource project.</Description>
