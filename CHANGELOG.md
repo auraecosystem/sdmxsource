@@ -1,6 +1,6 @@
 # Changelog
 
-## sdmxsource.net v10.11.0 (2026-03-09)
+## sdmxsource.net v10.12.0 (2026-03-09)
 
 ### Details v10.12.0
 
