@@ -73,6 +73,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                 case SdmxStructureEnumType.AgencyScheme:
                 case SdmxStructureEnumType.OrganisationUnit:
                 case SdmxStructureEnumType.OrganisationUnitScheme:
+                case SdmxStructureEnumType.MetadataProviderScheme:
                     return true;
                 default:
                     return false;

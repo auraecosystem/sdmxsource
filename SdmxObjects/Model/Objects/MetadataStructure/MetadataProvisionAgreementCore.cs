@@ -133,26 +133,30 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <exception cref="SdmxSemmanticException"></exception>
         private void Validate()
         {
-            if (metaDataProviderRef == null)
+            if (!IsExternalReference.IsTrue)
             {
-                throw new SdmxSemmanticException("The Metadata Provision Agreement is missing a reference to a metadata provider.");
+                if (metaDataProviderRef == null)
+                {
+                    throw new SdmxSemmanticException("The Metadata Provision Agreement is missing a reference to a metadata provider.");
+                }
+                if (!metaDataProviderRef.MaintainableReference.Version.Equals(MetaDataProviderScheme.FixedVersion))
+                {
+                    throw new SdmxSemmanticException("Version 2.0 Data Provider Scheme is no longer supported.  Data Provider Scheme has a fixed version of 1.0 in SDMX 2.1");
+                }
+                if (metadataflowRef == null)
+                {
+                    throw new SdmxSemmanticException("The Metadata Provision Agreement is missing a reference to a Metadataflow");
+                }
+                if (metaDataProviderRef.TargetReference != SdmxStructureEnumType.MetadataProvider)
+                {
+                    throw new SdmxSemmanticException("Illegal reference to '" + metaDataProviderRef.TargetReference + "'. The Metadata Provision Agreement must reference a metadata provider.");
+                }
+                if (metadataflowRef.TargetReference != SdmxStructureEnumType.MetadataFlow)
+                {
+                    throw new SdmxSemmanticException("Illegal reference to '" + metadataflowRef.TargetReference + "'. The Metadata Provision Agreement must reference a Metadataflow.");
+                }
             }
-            if (!metaDataProviderRef.MaintainableReference.Version.Equals(MetaDataProviderScheme.FixedVersion))
-            {
-                throw new SdmxSemmanticException("Version 2.0 Data Provider Scheme is no longer supported.  Data Provider Scheme has a fixed version of 1.0 in SDMX 2.1");
-            }
-            if (metadataflowRef == null)
-            {
-                throw new SdmxSemmanticException("The Metadata Provision Agreement is missing a reference to a Metadataflow");
-            }
-            if (metaDataProviderRef.TargetReference != SdmxStructureEnumType.MetadataProvider)
-            {
-                throw new SdmxSemmanticException("Illegal reference to '" + metaDataProviderRef.TargetReference + "'. The Metadata Provision Agreement must reference a metadata provider.");
-            }
-            if (metadataflowRef.TargetReference != SdmxStructureEnumType.MetadataFlow)
-            {
-                throw new SdmxSemmanticException("Illegal reference to '" + metadataflowRef.TargetReference + "'. The Metadata Provision Agreement must reference a Metadataflow.");
-            }
+            
         }
 
         /// <summary>

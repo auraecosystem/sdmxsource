@@ -1,5 +1,27 @@
 # Changelog
 
+## sdmxsource.net v10.12.0 (2026-03-09)
+
+### Details v10.12.0
+
+1. Various bug fixers.
+1. Implemented retrieve/persist for artefact MetadataProviderScheme
+
+### Tickets v10.12.0
+
+The following new features added:
+
+- SDMXRI-2716 - SDMXRI.NET retrieve/persist MetadataProviderScheme
+
+The following bugs have been corrected:
+
+- SDMXRI-2725 - SDMX-RI.NET - error about invalid xml because of pattern for parent code with SDMX 3.0 structure
+- SDMXRI-2872 - Available constraint wrong endPeriod
+- SDMXRI-2880 - Server error on retrieval of sdmx 3.0 structure with SDMX 2.1 endpoint + detail=allcompletestubs
+- SDMXRI-2881 - Annotations on hierarchical codelists are not stored
+- SDMXRI-2901 - Remove redundant loop for efficiency reasons
+- SDMXRI-2905 - XML writer throws an exception when written string value has invalid characters (ascii bellow 20, except TAB,LF,NL)
+
 ## sdmxsource.net v10.11.0 (2026-01-29)
 
 ### Details v10.11.0
