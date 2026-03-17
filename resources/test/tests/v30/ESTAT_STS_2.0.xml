@@ -10,6 +10,12 @@
   <message:Structures>
     <str:Codelists>
       <str:Codelist id="CL_ADJUSTMENT" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ECB:CL_ADJUSTMENT(1.0)" version="1.0" agencyID="ECB" isExternalReference="false">
+        <com:Annotations>
+          <com:Annotation>
+            <com:AnnotationType>NonFinalArtefact</com:AnnotationType>
+            <com:AnnotationText xml:lang="en">true</com:AnnotationText>
+          </com:Annotation>
+        </com:Annotations>
         <com:Name xml:lang="en">Adjustment indicator code list</com:Name>
         <str:Code id="C" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ECB:CL_ADJUSTMENT(1.0).C">
           <com:Name xml:lang="en">Trend-cycle data, working day adjusted, not seasonally adjusted</com:Name>
@@ -37,6 +43,12 @@
         </str:Code>
       </str:Codelist>
       <str:Codelist id="CL_AREA_EE" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ECB:CL_AREA_EE(1.0)" version="1.0" agencyID="ECB" isExternalReference="false">
+        <com:Annotations>
+          <com:Annotation>
+            <com:AnnotationType>NonFinalArtefact</com:AnnotationType>
+            <com:AnnotationText xml:lang="en">true</com:AnnotationText>
+          </com:Annotation>
+        </com:Annotations>
         <com:Name xml:lang="en">Area code list</com:Name>
         <str:Code id="1A" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ECB:CL_AREA_EE(1.0).1A">
           <com:Name xml:lang="en">International organisations</com:Name>
@@ -1393,6 +1405,12 @@
         </str:Code>
       </str:Codelist>
       <str:Codelist id="CL_COLLECTION" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ECB:CL_COLLECTION(1.0)" version="1.0" agencyID="ECB" isExternalReference="false">
+        <com:Annotations>
+          <com:Annotation>
+            <com:AnnotationType>NonFinalArtefact</com:AnnotationType>
+            <com:AnnotationText xml:lang="en">true</com:AnnotationText>
+          </com:Annotation>
+        </com:Annotations>
         <com:Name xml:lang="en">Collection indicator code list</com:Name>
         <str:Code id="A" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ECB:CL_COLLECTION(1.0).A">
           <com:Name xml:lang="en">Average of observations through period</com:Name>
@@ -1426,6 +1444,12 @@
         </str:Code>
       </str:Codelist>
       <str:Codelist id="CL_DECIMALS" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ECB:CL_DECIMALS(1.0)" version="1.0" agencyID="ECB" isExternalReference="false">
+        <com:Annotations>
+          <com:Annotation>
+            <com:AnnotationType>NonFinalArtefact</com:AnnotationType>
+            <com:AnnotationText xml:lang="en">true</com:AnnotationText>
+          </com:Annotation>
+        </com:Annotations>
         <com:Name xml:lang="en">Decimals codelist</com:Name>
         <str:Code id="0" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ECB:CL_DECIMALS(1.0).0">
           <com:Name xml:lang="en">Zero</com:Name>
@@ -1453,6 +1477,12 @@
         </str:Code>
       </str:Codelist>
       <str:Codelist id="CL_FREQ" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ECB:CL_FREQ(1.0)" version="1.0" agencyID="ECB" isExternalReference="false">
+        <com:Annotations>
+          <com:Annotation>
+            <com:AnnotationType>NonFinalArtefact</com:AnnotationType>
+            <com:AnnotationText xml:lang="en">true</com:AnnotationText>
+          </com:Annotation>
+        </com:Annotations>
         <com:Name xml:lang="en">Frequency code list</com:Name>
         <str:Code id="A" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ECB:CL_FREQ(1.0).A">
           <com:Name xml:lang="en">Annual</com:Name>
@@ -1480,6 +1510,12 @@
         </str:Code>
       </str:Codelist>
       <str:Codelist id="CL_OBS_CONF" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ECB:CL_OBS_CONF(1.0)" version="1.0" agencyID="ECB" isExternalReference="false">
+        <com:Annotations>
+          <com:Annotation>
+            <com:AnnotationType>NonFinalArtefact</com:AnnotationType>
+            <com:AnnotationText xml:lang="en">true</com:AnnotationText>
+          </com:Annotation>
+        </com:Annotations>
         <com:Name xml:lang="en">Observation confidentiality code list</com:Name>
         <str:Code id="C" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ECB:CL_OBS_CONF(1.0).C">
           <com:Name xml:lang="en">Non-publishable and confidential</com:Name>
@@ -1501,6 +1537,12 @@
         </str:Code>
       </str:Codelist>
       <str:Codelist id="CL_OBS_STATUS" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ECB:CL_OBS_STATUS(1.0)" version="1.0" agencyID="ECB" isExternalReference="false">
+        <com:Annotations>
+          <com:Annotation>
+            <com:AnnotationType>NonFinalArtefact</com:AnnotationType>
+            <com:AnnotationText xml:lang="en">true</com:AnnotationText>
+          </com:Annotation>
+        </com:Annotations>
         <com:Name xml:lang="en">Observation status code list</com:Name>
         <str:Code id="A" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ECB:CL_OBS_STATUS(1.0).A">
           <com:Name xml:lang="en">Normal value</com:Name>
@@ -1534,6 +1576,12 @@
         </str:Code>
       </str:Codelist>
       <str:Codelist id="CL_ORGANISATION" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ECB:CL_ORGANISATION(1.0)" version="1.0" agencyID="ECB" isExternalReference="false">
+        <com:Annotations>
+          <com:Annotation>
+            <com:AnnotationType>NonFinalArtefact</com:AnnotationType>
+            <com:AnnotationText xml:lang="en">true</com:AnnotationText>
+          </com:Annotation>
+        </com:Annotations>
         <com:Name xml:lang="en">Organisation code list</com:Name>
         <str:Code id="1A0" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ECB:CL_ORGANISATION(1.0).1A0">
           <com:Name xml:lang="en">International organisations</com:Name>
@@ -3367,6 +3415,12 @@
         </str:Code>
       </str:Codelist>
       <str:Codelist id="CL_UNIT" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ECB:CL_UNIT(1.0)" version="1.0" agencyID="ECB" isExternalReference="false">
+        <com:Annotations>
+          <com:Annotation>
+            <com:AnnotationType>NonFinalArtefact</com:AnnotationType>
+            <com:AnnotationText xml:lang="en">true</com:AnnotationText>
+          </com:Annotation>
+        </com:Annotations>
         <com:Name xml:lang="en">Unit code list</com:Name>
         <str:Code id="ARS" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ECB:CL_UNIT(1.0).ARS">
           <com:Name xml:lang="en">Argentine peso</com:Name>
@@ -3730,6 +3784,12 @@
         </str:Code>
       </str:Codelist>
       <str:Codelist id="CL_AVAILABILITY" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_AVAILABILITY(1.0)" version="1.0" agencyID="ESTAT" isExternalReference="false" validFrom="2007-01-01T00:00:00" validTo="2007-12-31T00:00:00">
+        <com:Annotations>
+          <com:Annotation>
+            <com:AnnotationType>NonFinalArtefact</com:AnnotationType>
+            <com:AnnotationText xml:lang="en">true</com:AnnotationText>
+          </com:Annotation>
+        </com:Annotations>
         <com:Name xml:lang="en">Organisation availability code list</com:Name>
         <str:Code id="A" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_AVAILABILITY(1.0).A">
           <com:Name xml:lang="en">Free</com:Name>
@@ -3784,6 +3844,12 @@
         </str:Code>
       </str:Codelist>
       <str:Codelist id="CL_STS_ACTIVITY" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_STS_ACTIVITY(1.0)" version="1.0" agencyID="ESTAT" isExternalReference="false" validFrom="2007-01-01T00:00:00" validTo="2007-12-31T00:00:00">
+        <com:Annotations>
+          <com:Annotation>
+            <com:AnnotationType>NonFinalArtefact</com:AnnotationType>
+            <com:AnnotationText xml:lang="en">true</com:AnnotationText>
+          </com:Annotation>
+        </com:Annotations>
         <com:Name xml:lang="en">STS Economic Activity code list</com:Name>
         <str:Code id="N100C0" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_STS_ACTIVITY(1.0).N100C0">
           <com:Name xml:lang="en">Mining and quarrying</com:Name>
@@ -5932,6 +5998,12 @@
         </str:Code>
       </str:Codelist>
       <str:Codelist id="CL_STS_BASE_YEAR" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_STS_BASE_YEAR(1.0)" version="1.0" agencyID="ESTAT" isExternalReference="false" validFrom="2007-01-01T00:00:00" validTo="2007-12-31T00:00:00">
+        <com:Annotations>
+          <com:Annotation>
+            <com:AnnotationType>NonFinalArtefact</com:AnnotationType>
+            <com:AnnotationText xml:lang="en">true</com:AnnotationText>
+          </com:Annotation>
+        </com:Annotations>
         <com:Name xml:lang="en">Suffix in short-term stats context code list</com:Name>
         <str:Code id="0000" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_STS_BASE_YEAR(1.0).0000">
           <com:Name xml:lang="en">Unspecified</com:Name>
@@ -6004,6 +6076,12 @@
         </str:Code>
       </str:Codelist>
       <str:Codelist id="CL_STS_INDICATOR" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_STS_INDICATOR(1.0)" version="1.0" agencyID="ESTAT" isExternalReference="false" validFrom="2007-01-01T00:00:00" validTo="2007-12-31T00:00:00">
+        <com:Annotations>
+          <com:Annotation>
+            <com:AnnotationType>NonFinalArtefact</com:AnnotationType>
+            <com:AnnotationText xml:lang="en">true</com:AnnotationText>
+          </com:Annotation>
+        </com:Annotations>
         <com:Name xml:lang="en">Indicators index code</com:Name>
         <str:Code id="CREG" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_STS_INDICATOR(1.0).CREG">
           <com:Name xml:lang="en">Car registrations (not in STS Regulation)</com:Name>
@@ -6082,6 +6160,12 @@
         </str:Code>
       </str:Codelist>
       <str:Codelist id="CL_STS_INSTITUTION" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_STS_INSTITUTION(1.0)" version="1.0" agencyID="ESTAT" isExternalReference="false" validFrom="2007-01-01T00:00:00" validTo="2007-12-31T00:00:00">
+        <com:Annotations>
+          <com:Annotation>
+            <com:AnnotationType>NonFinalArtefact</com:AnnotationType>
+            <com:AnnotationText xml:lang="en">true</com:AnnotationText>
+          </com:Annotation>
+        </com:Annotations>
         <com:Name xml:lang="en">Institution originating STS dataflow code list (ECB)</com:Name>
         <str:Code id="1" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_STS_INSTITUTION(1.0).1">
           <com:Name xml:lang="en">National Statistical Office(s)</com:Name>
@@ -6100,6 +6184,12 @@
         </str:Code>
       </str:Codelist>
       <str:Codelist id="CL_TIME_FORMAT" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_TIME_FORMAT(1.0)" version="1.0" agencyID="ESTAT" isExternalReference="false">
+        <com:Annotations>
+          <com:Annotation>
+            <com:AnnotationType>NonFinalArtefact</com:AnnotationType>
+            <com:AnnotationText xml:lang="en">true</com:AnnotationText>
+          </com:Annotation>
+        </com:Annotations>
         <com:Name xml:lang="en">TIME_FORMAT</com:Name>
         <str:Code id="P1Y" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_TIME_FORMAT(1.0).P1Y">
           <com:Name xml:lang="en">Annual</com:Name>
@@ -6124,6 +6214,12 @@
         </str:Code>
       </str:Codelist>
       <str:Codelist id="CL_UNIT_MULT" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_UNIT_MULT(1.0)" version="1.0" agencyID="ESTAT" isExternalReference="false" validFrom="2007-01-01T00:00:00" validTo="2007-12-31T00:00:00">
+        <com:Annotations>
+          <com:Annotation>
+            <com:AnnotationType>NonFinalArtefact</com:AnnotationType>
+            <com:AnnotationText xml:lang="en">true</com:AnnotationText>
+          </com:Annotation>
+        </com:Annotations>
         <com:Name xml:lang="en">Unit multiplier code list</com:Name>
         <str:Code id="0" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_UNIT_MULT(1.0).0">
           <com:Name xml:lang="en">Units</com:Name>
@@ -6149,131 +6245,137 @@
       </str:Codelist>
     </str:Codelists>
     <str:ConceptSchemes>
-      <str:ConceptScheme agencyID="ESTAT" version="1.0" validFrom="2007-01-01T00:00:00" validTo="2007-12-31T00:00:00" id="STS_SCHEME">
+      <str:ConceptScheme agencyID="ESTAT" version="1.0" validFrom="2007-01-01T00:00:00" validTo="2007-12-31T00:00:00" id="STS_SCHEME" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.ConceptScheme=ESTAT:STS_SCHEME(1.0)">
         <com:Name xml:lang="en">Short Term Statistics Concepts</com:Name>
-        <str:Concept id="ADJUSTMENT">
+        <str:Concept id="ADJUSTMENT" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).ADJUSTMENT">
           <com:Name xml:lang="en">Adjustment indicator</com:Name>
           <com:Description xml:lang="en">Adjustment indicator</com:Description>
         </str:Concept>
-        <str:Concept id="AVAILABILITY">
+        <str:Concept id="AVAILABILITY" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).AVAILABILITY">
           <com:Name xml:lang="en">Availability</com:Name>
           <com:Description xml:lang="en">Availability</com:Description>
         </str:Concept>
-        <str:Concept id="BREAKS">
+        <str:Concept id="BREAKS" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).BREAKS">
           <com:Name xml:lang="en">Breaks</com:Name>
           <com:Description xml:lang="en">Breaks</com:Description>
         </str:Concept>
-        <str:Concept id="COLLECTION">
+        <str:Concept id="COLLECTION" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).COLLECTION">
           <com:Name xml:lang="en">Collection indicator</com:Name>
           <com:Description xml:lang="en">Collection indicator</com:Description>
         </str:Concept>
-        <str:Concept id="COMPILATION">
+        <str:Concept id="COMPILATION" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).COMPILATION">
           <com:Name xml:lang="en">Compilation</com:Name>
           <com:Description xml:lang="en">Compilation</com:Description>
         </str:Concept>
-        <str:Concept id="COVERAGE">
+        <str:Concept id="COVERAGE" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).COVERAGE">
           <com:Name xml:lang="en">Coverage</com:Name>
           <com:Description xml:lang="en">Coverage</com:Description>
         </str:Concept>
-        <str:Concept id="DECIMALS">
+        <str:Concept id="DECIMALS" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).DECIMALS">
           <com:Name xml:lang="en">Decimals</com:Name>
           <com:Description xml:lang="en">Decimals</com:Description>
         </str:Concept>
-        <str:Concept id="DOM_SER_IDS">
+        <str:Concept id="DOM_SER_IDS" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).DOM_SER_IDS">
           <com:Name xml:lang="en">Domestic series ids</com:Name>
           <com:Description xml:lang="en">Domestic series ids</com:Description>
         </str:Concept>
-        <str:Concept id="FREQ">
+        <str:Concept id="FREQ" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).FREQ">
           <com:Name xml:lang="en">Frequency</com:Name>
           <com:Description xml:lang="en">Frequency</com:Description>
         </str:Concept>
-        <str:Concept id="NAT_TITLE">
+        <str:Concept id="NAT_TITLE" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).NAT_TITLE">
           <com:Name xml:lang="en">National language title</com:Name>
           <com:Description xml:lang="en">National language title</com:Description>
         </str:Concept>
-        <str:Concept id="OBS_COM">
+        <str:Concept id="OBS_COM" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).OBS_COM">
           <com:Name xml:lang="en">Observation comment</com:Name>
           <com:Description xml:lang="en">Observation comment</com:Description>
         </str:Concept>
-        <str:Concept id="OBS_CONF">
+        <str:Concept id="OBS_CONF" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).OBS_CONF">
           <com:Name xml:lang="en">Observation confidentiality</com:Name>
           <com:Description xml:lang="en">Observation confidentiality</com:Description>
         </str:Concept>
-        <str:Concept id="OBS_PRE_BREAK">
+        <str:Concept id="OBS_PRE_BREAK" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).OBS_PRE_BREAK">
           <com:Name xml:lang="en">Pre-break observation value</com:Name>
           <com:Description xml:lang="en">Pre-break observation value</com:Description>
         </str:Concept>
-        <str:Concept id="OBS_STATUS">
+        <str:Concept id="OBS_STATUS" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).OBS_STATUS">
           <com:Name xml:lang="en">Observation status</com:Name>
           <com:Description xml:lang="en">Observation status</com:Description>
         </str:Concept>
-        <str:Concept id="OBS_VALUE">
+        <str:Concept id="OBS_VALUE" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).OBS_VALUE">
           <com:Name xml:lang="en">Observation value</com:Name>
           <com:Description xml:lang="en">Observation value</com:Description>
         </str:Concept>
-        <str:Concept id="REF_AREA">
+        <str:Concept id="REF_AREA" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).REF_AREA">
           <com:Name xml:lang="en">Reference area</com:Name>
           <com:Description xml:lang="en">Reference area</com:Description>
         </str:Concept>
-        <str:Concept id="SOURCE_AGENCY">
+        <str:Concept id="SOURCE_AGENCY" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).SOURCE_AGENCY">
           <com:Name xml:lang="en">Source agency</com:Name>
           <com:Description xml:lang="en">Source agency</com:Description>
         </str:Concept>
-        <str:Concept id="SOURCE_PUB">
+        <str:Concept id="SOURCE_PUB" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).SOURCE_PUB">
           <com:Name xml:lang="en">Source publication</com:Name>
           <com:Description xml:lang="en">Source publication</com:Description>
         </str:Concept>
-        <str:Concept id="STS_ACTIVITY">
+        <str:Concept id="STS_ACTIVITY" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).STS_ACTIVITY">
           <com:Name xml:lang="en">Economic Activity code</com:Name>
           <com:Description xml:lang="en">Economic Activity code</com:Description>
         </str:Concept>
-        <str:Concept id="STS_BASE_YEAR">
+        <str:Concept id="STS_BASE_YEAR" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).STS_BASE_YEAR">
           <com:Name xml:lang="en">Series variation in short-term statistics</com:Name>
           <com:Description xml:lang="en">Series variation in short-term statistics</com:Description>
         </str:Concept>
-        <str:Concept id="STS_INDICATOR">
+        <str:Concept id="STS_INDICATOR" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).STS_INDICATOR">
           <com:Name xml:lang="en">STS Indicator</com:Name>
           <com:Description xml:lang="en">STS Indicator</com:Description>
         </str:Concept>
-        <str:Concept id="STS_INSTITUTION">
+        <str:Concept id="STS_INSTITUTION" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).STS_INSTITUTION">
           <com:Name xml:lang="en">Institution originating STS dataflow to ECB</com:Name>
           <com:Description xml:lang="en">Institution originating STS dataflow to ECB</com:Description>
         </str:Concept>
-        <str:Concept id="TIME_FORMAT">
+        <str:Concept id="TIME_FORMAT" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).TIME_FORMAT">
           <com:Name xml:lang="en">Time format code</com:Name>
           <com:Description xml:lang="en">Time format code</com:Description>
         </str:Concept>
-        <str:Concept id="TIME_PERIOD">
+        <str:Concept id="TIME_PERIOD" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).TIME_PERIOD">
           <com:Name xml:lang="en">Time period or range</com:Name>
           <com:Description xml:lang="en">Time period or range</com:Description>
         </str:Concept>
-        <str:Concept id="TITLE">
+        <str:Concept id="TITLE" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).TITLE">
           <com:Name xml:lang="en">Title</com:Name>
           <com:Description xml:lang="en">Title</com:Description>
         </str:Concept>
-        <str:Concept id="TITLE_COMPL">
+        <str:Concept id="TITLE_COMPL" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).TITLE_COMPL">
           <com:Name xml:lang="en">Title complement</com:Name>
           <com:Description xml:lang="en">Title complement</com:Description>
         </str:Concept>
-        <str:Concept id="UNIT">
+        <str:Concept id="UNIT" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).UNIT">
           <com:Name xml:lang="en">Unit</com:Name>
           <com:Description xml:lang="en">Unit</com:Description>
         </str:Concept>
-        <str:Concept id="UNIT_INDEX_BASE">
+        <str:Concept id="UNIT_INDEX_BASE" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).UNIT_INDEX_BASE">
           <com:Name xml:lang="en">Unit index base</com:Name>
           <com:Description xml:lang="en">Unit index base</com:Description>
         </str:Concept>
-        <str:Concept id="UNIT_MULT">
+        <str:Concept id="UNIT_MULT" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).UNIT_MULT">
           <com:Name xml:lang="en">Unit multiplier</com:Name>
           <com:Description xml:lang="en">Unit multiplier</com:Description>
         </str:Concept>
-        <str:Concept id="EXTRA_CONCEPT">
+        <str:Concept id="EXTRA_CONCEPT" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).EXTRA_CONCEPT">
           <com:Name xml:lang="en">Test for SDMXRI-755</com:Name>
         </str:Concept>
       </str:ConceptScheme>
     </str:ConceptSchemes>
     <str:DataConstraints>
       <str:DataConstraint role="Actual" id="CONS_ACTUAL_SSTSCONS_PROD_M_TUTORIAL" urn="urn:sdmx:org.sdmx.infomodel.registry.DataConstraint=ESTAT:CONS_ACTUAL_SSTSCONS_PROD_M_TUTORIAL(2.0)" version="2.0" agencyID="ESTAT" isExternalReference="false">
+        <com:Annotations>
+          <com:Annotation>
+            <com:AnnotationType>NonFinalArtefact</com:AnnotationType>
+            <com:AnnotationText xml:lang="en">true</com:AnnotationText>
+          </com:Annotation>
+        </com:Annotations>
         <com:Name xml:lang="en">Autogenerated for dataflow urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=ESTAT:SSTSCONS_PROD_M_TUTORIAL(2.0)</com:Name>
         <str:ConstraintAttachment>
           <str:Dataflow>urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=ESTAT:SSTSCONS_PROD_M_TUTORIAL(2.0)</str:Dataflow>
@@ -6304,6 +6406,12 @@
         </str:CubeRegion>
       </str:DataConstraint>
       <str:DataConstraint role="Allowed" id="CONS_ALLOWED_SSTSCONS_PROD_M_TUTORIAL" urn="urn:sdmx:org.sdmx.infomodel.registry.DataConstraint=ESTAT:CONS_ALLOWED_SSTSCONS_PROD_M_TUTORIAL(2.0)" version="2.0" agencyID="ESTAT" isExternalReference="false">
+        <com:Annotations>
+          <com:Annotation>
+            <com:AnnotationType>NonFinalArtefact</com:AnnotationType>
+            <com:AnnotationText xml:lang="en">true</com:AnnotationText>
+          </com:Annotation>
+        </com:Annotations>
         <com:Name xml:lang="en">Autogenerated for dataflow urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=ESTAT:SSTSCONS_PROD_M_TUTORIAL(2.0)</com:Name>
         <str:ConstraintAttachment>
           <str:Dataflow>urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=ESTAT:SSTSCONS_PROD_M_TUTORIAL(2.0)</str:Dataflow>
@@ -6335,66 +6443,66 @@
       </str:DataConstraint>
     </str:DataConstraints>
     <str:Dataflows>
-      <str:Dataflow agencyID="ESTAT" version="2.0" id="SSTSCONS_PROD_M_TUTORIAL">
+      <str:Dataflow agencyID="ESTAT" version="2.0" id="SSTSCONS_PROD_M_TUTORIAL" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=ESTAT:SSTSCONS_PROD_M_TUTORIAL(2.0)">
         <com:Name xml:lang="en">Production in construction, total, building construction, civil engineering (Monthly)</com:Name>
         <str:Structure>urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ESTAT:STS(2.0)</str:Structure>
       </str:Dataflow>
     </str:Dataflows>
     <str:DataStructures>
-      <str:DataStructure agencyID="ESTAT" version="2.0" validFrom="2007-11-01T00:00:00" validTo="2007-12-31T00:00:00" id="STS">
+      <str:DataStructure agencyID="ESTAT" version="2.0" validFrom="2007-11-01T00:00:00" validTo="2007-12-31T00:00:00" id="STS" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ESTAT:STS(2.0)">
         <com:Name xml:lang="en">Short Term Statistics</com:Name>
         <str:DataStructureComponents>
-          <str:DimensionList id="DimensionDescriptor">
-            <str:Dimension position="1" id="FREQ">
+          <str:DimensionList id="DimensionDescriptor" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DimensionDescriptor=ESTAT:STS(2.0).DimensionDescriptor">
+            <str:Dimension position="1" id="FREQ" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=ESTAT:STS(2.0).FREQ">
               <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).FREQ</str:ConceptIdentity>
               <str:LocalRepresentation>
                 <str:Enumeration>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ECB:CL_FREQ(1.0)</str:Enumeration>
               </str:LocalRepresentation>
             </str:Dimension>
-            <str:Dimension position="2" id="REF_AREA">
+            <str:Dimension position="2" id="REF_AREA" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=ESTAT:STS(2.0).REF_AREA">
               <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).REF_AREA</str:ConceptIdentity>
               <str:LocalRepresentation>
                 <str:Enumeration>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ECB:CL_AREA_EE(1.0)</str:Enumeration>
               </str:LocalRepresentation>
             </str:Dimension>
-            <str:Dimension position="3" id="ADJUSTMENT">
+            <str:Dimension position="3" id="ADJUSTMENT" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=ESTAT:STS(2.0).ADJUSTMENT">
               <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).ADJUSTMENT</str:ConceptIdentity>
               <str:LocalRepresentation>
                 <str:Enumeration>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ECB:CL_ADJUSTMENT(1.0)</str:Enumeration>
               </str:LocalRepresentation>
             </str:Dimension>
-            <str:Dimension position="4" id="STS_INDICATOR">
+            <str:Dimension position="4" id="STS_INDICATOR" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=ESTAT:STS(2.0).STS_INDICATOR">
               <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).STS_INDICATOR</str:ConceptIdentity>
               <str:LocalRepresentation>
                 <str:Enumeration>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_STS_INDICATOR(1.0)</str:Enumeration>
               </str:LocalRepresentation>
             </str:Dimension>
-            <str:Dimension position="5" id="STS_ACTIVITY">
+            <str:Dimension position="5" id="STS_ACTIVITY" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=ESTAT:STS(2.0).STS_ACTIVITY">
               <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).STS_ACTIVITY</str:ConceptIdentity>
               <str:LocalRepresentation>
                 <str:Enumeration>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_STS_ACTIVITY(1.0)</str:Enumeration>
               </str:LocalRepresentation>
             </str:Dimension>
-            <str:Dimension position="6" id="STS_INSTITUTION">
+            <str:Dimension position="6" id="STS_INSTITUTION" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=ESTAT:STS(2.0).STS_INSTITUTION">
               <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).STS_INSTITUTION</str:ConceptIdentity>
               <str:LocalRepresentation>
                 <str:Enumeration>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_STS_INSTITUTION(1.0)</str:Enumeration>
               </str:LocalRepresentation>
             </str:Dimension>
-            <str:Dimension position="7" id="STS_BASE_YEAR">
+            <str:Dimension position="7" id="STS_BASE_YEAR" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=ESTAT:STS(2.0).STS_BASE_YEAR">
               <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).STS_BASE_YEAR</str:ConceptIdentity>
               <str:LocalRepresentation>
                 <str:Enumeration>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_STS_BASE_YEAR(1.0)</str:Enumeration>
               </str:LocalRepresentation>
             </str:Dimension>
-            <str:TimeDimension id="TIME_PERIOD">
+            <str:TimeDimension id="TIME_PERIOD" urn="urn:sdmx:org.sdmx.infomodel.datastructure.TimeDimension=ESTAT:STS(2.0).TIME_PERIOD">
               <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).TIME_PERIOD</str:ConceptIdentity>
               <str:LocalRepresentation>
                 <str:TextFormat textType="ObservationalTimePeriod" />
               </str:LocalRepresentation>
             </str:TimeDimension>
           </str:DimensionList>
-          <str:Group id="Sibling">
+          <str:Group id="Sibling" urn="urn:sdmx:org.sdmx.infomodel.datastructure.GroupDimensionDescriptor=ESTAT:STS(2.0).Sibling">
             <str:GroupDimension>
               <str:DimensionReference>REF_AREA</str:DimensionReference>
             </str:GroupDimension>
@@ -6414,14 +6522,14 @@
               <str:DimensionReference>STS_BASE_YEAR</str:DimensionReference>
             </str:GroupDimension>
           </str:Group>
-          <str:AttributeList id="AttributeDescriptor">
-            <str:Attribute usage="optional" id="OBS_COM">
+          <str:AttributeList id="AttributeDescriptor" urn="urn:sdmx:org.sdmx.infomodel.datastructure.AttributeDescriptor=ESTAT:STS(2.0).AttributeDescriptor">
+            <str:Attribute usage="optional" id="OBS_COM" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.0).OBS_COM">
               <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).OBS_COM</str:ConceptIdentity>
               <str:AttributeRelationship>
                 <str:Observation />
               </str:AttributeRelationship>
             </str:Attribute>
-            <str:Attribute usage="optional" id="OBS_CONF">
+            <str:Attribute usage="optional" id="OBS_CONF" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.0).OBS_CONF">
               <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).OBS_CONF</str:ConceptIdentity>
               <str:LocalRepresentation>
                 <str:Enumeration>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ECB:CL_OBS_CONF(1.0)</str:Enumeration>
@@ -6430,13 +6538,13 @@
                 <str:Observation />
               </str:AttributeRelationship>
             </str:Attribute>
-            <str:Attribute usage="optional" id="OBS_PRE_BREAK">
+            <str:Attribute usage="optional" id="OBS_PRE_BREAK" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.0).OBS_PRE_BREAK">
               <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).OBS_PRE_BREAK</str:ConceptIdentity>
               <str:AttributeRelationship>
                 <str:Observation />
               </str:AttributeRelationship>
             </str:Attribute>
-            <str:Attribute usage="mandatory" id="OBS_STATUS">
+            <str:Attribute usage="mandatory" id="OBS_STATUS" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.0).OBS_STATUS">
               <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).OBS_STATUS</str:ConceptIdentity>
               <str:LocalRepresentation>
                 <str:Enumeration>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ECB:CL_OBS_STATUS(1.0)</str:Enumeration>
@@ -6445,7 +6553,7 @@
                 <str:Observation />
               </str:AttributeRelationship>
             </str:Attribute>
-            <str:Attribute usage="optional" id="AVAILABILITY">
+            <str:Attribute usage="optional" id="AVAILABILITY" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.0).AVAILABILITY">
               <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).AVAILABILITY</str:ConceptIdentity>
               <str:LocalRepresentation>
                 <str:Enumeration>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_AVAILABILITY(1.0)</str:Enumeration>
@@ -6460,7 +6568,7 @@
                 <str:Dimension>STS_BASE_YEAR</str:Dimension>
               </str:AttributeRelationship>
             </str:Attribute>
-            <str:Attribute usage="optional" id="BREAKS">
+            <str:Attribute usage="optional" id="BREAKS" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.0).BREAKS">
               <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).BREAKS</str:ConceptIdentity>
               <str:AttributeRelationship>
                 <str:Dimension>FREQ</str:Dimension>
@@ -6472,7 +6580,7 @@
                 <str:Dimension>STS_BASE_YEAR</str:Dimension>
               </str:AttributeRelationship>
             </str:Attribute>
-            <str:Attribute usage="optional" id="COLLECTION">
+            <str:Attribute usage="optional" id="COLLECTION" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.0).COLLECTION">
               <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).COLLECTION</str:ConceptIdentity>
               <str:LocalRepresentation>
                 <str:Enumeration>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ECB:CL_COLLECTION(1.0)</str:Enumeration>
@@ -6487,7 +6595,7 @@
                 <str:Dimension>STS_BASE_YEAR</str:Dimension>
               </str:AttributeRelationship>
             </str:Attribute>
-            <str:Attribute usage="optional" id="DOM_SER_IDS">
+            <str:Attribute usage="optional" id="DOM_SER_IDS" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.0).DOM_SER_IDS">
               <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).DOM_SER_IDS</str:ConceptIdentity>
               <str:AttributeRelationship>
                 <str:Dimension>FREQ</str:Dimension>
@@ -6499,7 +6607,7 @@
                 <str:Dimension>STS_BASE_YEAR</str:Dimension>
               </str:AttributeRelationship>
             </str:Attribute>
-            <str:Attribute usage="mandatory" id="TIME_FORMAT">
+            <str:Attribute usage="mandatory" id="TIME_FORMAT" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.0).TIME_FORMAT">
               <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).TIME_FORMAT</str:ConceptIdentity>
               <str:LocalRepresentation>
                 <str:Enumeration>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_TIME_FORMAT(1.0)</str:Enumeration>
@@ -6514,7 +6622,7 @@
                 <str:Dimension>STS_BASE_YEAR</str:Dimension>
               </str:AttributeRelationship>
             </str:Attribute>
-            <str:Attribute usage="optional" id="UNIT_INDEX_BASE">
+            <str:Attribute usage="optional" id="UNIT_INDEX_BASE" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.0).UNIT_INDEX_BASE">
               <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).UNIT_INDEX_BASE</str:ConceptIdentity>
               <str:AttributeRelationship>
                 <str:Dimension>FREQ</str:Dimension>
@@ -6526,19 +6634,19 @@
                 <str:Dimension>STS_BASE_YEAR</str:Dimension>
               </str:AttributeRelationship>
             </str:Attribute>
-            <str:Attribute usage="optional" id="COMPILATION">
+            <str:Attribute usage="optional" id="COMPILATION" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.0).COMPILATION">
               <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).COMPILATION</str:ConceptIdentity>
               <str:AttributeRelationship>
                 <str:Group>Sibling</str:Group>
               </str:AttributeRelationship>
             </str:Attribute>
-            <str:Attribute usage="optional" id="COVERAGE">
+            <str:Attribute usage="optional" id="COVERAGE" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.0).COVERAGE">
               <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).COVERAGE</str:ConceptIdentity>
               <str:AttributeRelationship>
                 <str:Group>Sibling</str:Group>
               </str:AttributeRelationship>
             </str:Attribute>
-            <str:Attribute usage="optional" id="DECIMALS">
+            <str:Attribute usage="optional" id="DECIMALS" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.0).DECIMALS">
               <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).DECIMALS</str:ConceptIdentity>
               <str:LocalRepresentation>
                 <str:Enumeration>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ECB:CL_DECIMALS(1.0)</str:Enumeration>
@@ -6547,13 +6655,13 @@
                 <str:Group>Sibling</str:Group>
               </str:AttributeRelationship>
             </str:Attribute>
-            <str:Attribute usage="optional" id="NAT_TITLE">
+            <str:Attribute usage="optional" id="NAT_TITLE" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.0).NAT_TITLE">
               <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).NAT_TITLE</str:ConceptIdentity>
               <str:AttributeRelationship>
                 <str:Group>Sibling</str:Group>
               </str:AttributeRelationship>
             </str:Attribute>
-            <str:Attribute usage="optional" id="SOURCE_AGENCY">
+            <str:Attribute usage="optional" id="SOURCE_AGENCY" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.0).SOURCE_AGENCY">
               <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).SOURCE_AGENCY</str:ConceptIdentity>
               <str:LocalRepresentation>
                 <str:Enumeration>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ECB:CL_ORGANISATION(1.0)</str:Enumeration>
@@ -6562,25 +6670,25 @@
                 <str:Group>Sibling</str:Group>
               </str:AttributeRelationship>
             </str:Attribute>
-            <str:Attribute usage="optional" id="SOURCE_PUB">
+            <str:Attribute usage="optional" id="SOURCE_PUB" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.0).SOURCE_PUB">
               <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).SOURCE_PUB</str:ConceptIdentity>
               <str:AttributeRelationship>
                 <str:Group>Sibling</str:Group>
               </str:AttributeRelationship>
             </str:Attribute>
-            <str:Attribute usage="optional" id="TITLE">
+            <str:Attribute usage="optional" id="TITLE" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.0).TITLE">
               <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).TITLE</str:ConceptIdentity>
               <str:AttributeRelationship>
                 <str:Group>Sibling</str:Group>
               </str:AttributeRelationship>
             </str:Attribute>
-            <str:Attribute usage="optional" id="TITLE_COMPL">
+            <str:Attribute usage="optional" id="TITLE_COMPL" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.0).TITLE_COMPL">
               <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).TITLE_COMPL</str:ConceptIdentity>
               <str:AttributeRelationship>
                 <str:Group>Sibling</str:Group>
               </str:AttributeRelationship>
             </str:Attribute>
-            <str:Attribute usage="optional" id="UNIT">
+            <str:Attribute usage="optional" id="UNIT" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.0).UNIT">
               <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).UNIT</str:ConceptIdentity>
               <str:LocalRepresentation>
                 <str:Enumeration>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ECB:CL_UNIT(1.0)</str:Enumeration>
@@ -6589,7 +6697,7 @@
                 <str:Group>Sibling</str:Group>
               </str:AttributeRelationship>
             </str:Attribute>
-            <str:Attribute usage="optional" id="UNIT_MULT">
+            <str:Attribute usage="optional" id="UNIT_MULT" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.0).UNIT_MULT">
               <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).UNIT_MULT</str:ConceptIdentity>
               <str:LocalRepresentation>
                 <str:Enumeration>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_UNIT_MULT(1.0)</str:Enumeration>
@@ -6599,8 +6707,8 @@
               </str:AttributeRelationship>
             </str:Attribute>
           </str:AttributeList>
-          <str:MeasureList id="MeasureDescriptor">
-            <str:Measure usage="optional" id="OBS_VALUE">
+          <str:MeasureList id="MeasureDescriptor" urn="urn:sdmx:org.sdmx.infomodel.datastructure.MeasureDescriptor=ESTAT:STS(2.0).MeasureDescriptor">
+            <str:Measure usage="optional" id="OBS_VALUE" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Measure=ESTAT:STS(2.0).OBS_VALUE">
               <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).OBS_VALUE</str:ConceptIdentity>
             </str:Measure>
           </str:MeasureList>

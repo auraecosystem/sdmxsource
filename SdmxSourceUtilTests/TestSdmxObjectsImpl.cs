@@ -842,7 +842,8 @@ namespace SdmxSourceUtilTests
                         SdmxStructureEnumType.CategorySchemeMapV30,
                         SdmxStructureEnumType.ConceptSchemeMapV30,
                         SdmxStructureEnumType.OrganisationSchemeMapV30,
-                        SdmxStructureEnumType.ReportingTaxonomyMapV30
+                        SdmxStructureEnumType.ReportingTaxonomyMapV30,
+                        SdmxStructureEnumType.ProcessExt
                         ))
                 {
                     CollectionAssert.IsNotEmpty(s2.GetMaintainables(structureType.EnumType), structureType.ToString());
