@@ -3,7 +3,7 @@
 pipeline {
   agent { 
     docker { 
-      image 'mcr.microsoft.com/dotnet/sdk:8.0' 
+      image 'mcr.microsoft.com/dotnet/sdk:10.0'
       args '-v $NUGET_REPO/:$NUGET_REPO/ -v $NODEJS_INST:$NODEJS_INST -v $HOME/docker-config/gitconfig-docker:/.gitconfig -v $HOME/docker-config/dotnet-profile.sh:/.profile -v $HOME/.npm:/.npm'
     }
   } 

@@ -34,7 +34,7 @@
             </Header>
             <Structures>
                <Dataflows xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
-                  <Dataflow id="HC01_TYPE_A" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=ESTAT:HC01_TYPE_A(2.0)" agencyID="ESTAT" version="2.0" isFinal="true">
+                  <Dataflow id="HC01_TYPE_A" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=ESTAT:HC01_TYPE_A(2.0)" agencyID="ESTAT" version="2.0" isFinal="false">
                      <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">HC01 TYPE A</Name>
                      <Structure>
                         <Ref id="HC01" version="1.0" agencyID="ESTAT" package="datastructure" class="DataStructure" xmlns=""/>

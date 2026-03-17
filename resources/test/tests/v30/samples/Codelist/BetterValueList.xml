@@ -1,0 +1,128 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<message:Structure xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xml="http://www.w3.org/XML/1998/namespace" xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message" xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/common">
+  <message:Header>
+    <message:ID>IREF325502</message:ID>
+    <message:Test>false</message:Test>
+    <message:Prepared>2025-10-08T17:09:15Z</message:Prepared>
+    <message:Sender id="ZZZ" />
+    <message:Receiver id="not_supplied" />
+  </message:Header>
+  <message:Structures>
+    <str:ValueLists>
+      <str:ValueList id="VL_CURRENCY_SYMBOL" urn="urn:sdmx:org.sdmx.infomodel.codelist.ValueList=EXAMPLE:VL_CURRENCY_SYMBOL(1.0)" version="1.0" agencyID="EXAMPLE" isExternalReference="false">
+        <com:Annotations>
+          <com:Annotation>
+            <com:AnnotationType>NonFinalArtefact</com:AnnotationType>
+            <com:AnnotationText xml:lang="en">true</com:AnnotationText>
+          </com:Annotation>
+        </com:Annotations>
+        <com:Name xml:lang="en">Currency Symbol</com:Name>
+        <com:Description xml:lang="en">Enumerated list of currencies identified by symbol</com:Description>
+        <str:ValueItem id="₽">
+          <com:Name xml:lang="en">RUB</com:Name>
+          <com:Description xml:lang="en">Russian Ruble</com:Description>
+        </str:ValueItem>
+        <str:ValueItem id="₺">
+          <com:Name xml:lang="en">TRY</com:Name>
+          <com:Description xml:lang="en">Turkish Lira</com:Description>
+        </str:ValueItem>
+        <str:ValueItem id="₩">
+          <com:Name xml:lang="en">KRW</com:Name>
+          <com:Description xml:lang="en">South Korean Won</com:Description>
+        </str:ValueItem>
+        <str:ValueItem id="₫">
+          <com:Name xml:lang="en">VND</com:Name>
+          <com:Description xml:lang="en">Vietnamese Đồng</com:Description>
+        </str:ValueItem>
+        <str:ValueItem id="₪">
+          <com:Name xml:lang="en">ILS</com:Name>
+          <com:Description xml:lang="en">Israeli New Shekel</com:Description>
+        </str:ValueItem>
+        <str:ValueItem id="₱">
+          <com:Name xml:lang="en">PHP</com:Name>
+          <com:Description xml:lang="en">Philippine Peso</com:Description>
+        </str:ValueItem>
+        <str:ValueItem id="₹">
+          <com:Name xml:lang="en">INR</com:Name>
+          <com:Description xml:lang="en">Indian Rupee</com:Description>
+        </str:ValueItem>
+        <str:ValueItem id="؋">
+          <com:Name xml:lang="en">AFN</com:Name>
+          <com:Description xml:lang="en">Afghan Afghani</com:Description>
+        </str:ValueItem>
+        <str:ValueItem id="₮">
+          <com:Name xml:lang="en">MNT</com:Name>
+          <com:Description xml:lang="en">Mongolian Tögrög</com:Description>
+        </str:ValueItem>
+        <str:ValueItem id="₭">
+          <com:Name xml:lang="en">LAK</com:Name>
+          <com:Description xml:lang="en">Lao Kip</com:Description>
+        </str:ValueItem>
+        <str:ValueItem id="₴">
+          <com:Name xml:lang="en">UAH</com:Name>
+          <com:Description xml:lang="en">Ukrainian Hryvnia</com:Description>
+        </str:ValueItem>
+        <str:ValueItem id="₦">
+          <com:Name xml:lang="en">NGN</com:Name>
+          <com:Description xml:lang="en">Nigerian Naira</com:Description>
+        </str:ValueItem>
+        <str:ValueItem id="₵">
+          <com:Name xml:lang="en">GHS</com:Name>
+          <com:Description xml:lang="en">Ghanaian Cedi</com:Description>
+        </str:ValueItem>
+        <str:ValueItem id="₲">
+          <com:Name xml:lang="en">PYG</com:Name>
+          <com:Description xml:lang="en">Paraguayan Guaraní</com:Description>
+        </str:ValueItem>
+        <str:ValueItem id="₡">
+          <com:Name xml:lang="en">CRC</com:Name>
+          <com:Description xml:lang="en">Costa Rican Colón</com:Description>
+        </str:ValueItem>
+        <str:ValueItem id="₸">
+          <com:Name xml:lang="en">KZT</com:Name>
+          <com:Description xml:lang="en">Kazakhstani Tenge</com:Description>
+        </str:ValueItem>
+        <str:ValueItem id="₾">
+          <com:Name xml:lang="en">GEL</com:Name>
+          <com:Description xml:lang="en">Georgian Lari</com:Description>
+        </str:ValueItem>
+        <str:ValueItem id="֏">
+          <com:Name xml:lang="en">AMD</com:Name>
+          <com:Description xml:lang="en">Armenian Dram</com:Description>
+        </str:ValueItem>
+        <str:ValueItem id="৳">
+          <com:Name xml:lang="en">BDT</com:Name>
+          <com:Description xml:lang="en">Bangladeshi Taka</com:Description>
+        </str:ValueItem>
+        <str:ValueItem id="៛">
+          <com:Name xml:lang="en">KHR</com:Name>
+          <com:Description xml:lang="en">Cambodian Riel</com:Description>
+        </str:ValueItem>
+        <str:ValueItem id="₼">
+          <com:Name xml:lang="en">AZN</com:Name>
+          <com:Description xml:lang="en">Azerbaijani Manat</com:Description>
+        </str:ValueItem>
+        <str:ValueItem id="R$">
+          <com:Name xml:lang="en">BRL</com:Name>
+          <com:Description xml:lang="en">Brazilian Real</com:Description>
+        </str:ValueItem>
+        <str:ValueItem id="Kč">
+          <com:Name xml:lang="en">CZK</com:Name>
+          <com:Description xml:lang="en">Czech Koruna</com:Description>
+        </str:ValueItem>
+        <str:ValueItem id="zł">
+          <com:Name xml:lang="en">PLN</com:Name>
+          <com:Description xml:lang="en">Polish Złoty</com:Description>
+        </str:ValueItem>
+        <str:ValueItem id="₿">
+          <com:Name xml:lang="en">XBT</com:Name>
+          <com:Description xml:lang="en">Bitcoin sign</com:Description>
+        </str:ValueItem>
+        <str:ValueItem id="🪙">
+          <com:Name xml:lang="en">TEST_SUPP</com:Name>
+          <com:Description xml:lang="en">Supplementary-plane coin glyph</com:Description>
+        </str:ValueItem>
+      </str:ValueList>
+    </str:ValueLists>
+  </message:Structures>
+</message:Structure>
