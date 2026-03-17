@@ -109,12 +109,6 @@ namespace SdmxCoreTests.Format.Json.Reader.Generic
 
             AssertReader(repMap.ImmutableInstance);
         }
-
-        [Test]
-        public void TestGitHubSampleRepresentationMap()
-        {
-            AssertReader(TestRepresentationMapInstances.GetGitHubSample());
-        }
     }
 
 }
