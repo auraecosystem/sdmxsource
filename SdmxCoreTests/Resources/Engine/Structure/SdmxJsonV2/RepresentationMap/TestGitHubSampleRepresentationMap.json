@@ -1,0 +1,129 @@
+{
+  "meta": {
+    "id": "IREF658201",
+    "test": false,
+    "schema": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+    "prepared": "2022-02-19T10:17:08Z",
+    "contentLanguages": [
+      "en"
+    ],
+    "sender": {
+      "id": "FusionRegistry"
+    }
+  },
+  "data": {
+    "representationMaps": [
+      {
+        "id": "$",
+        "version": "0.0",
+        "agencyID": "A.A",
+        "isPartialLanguage": true,
+        "isExternalReference": true,
+        "validFrom": "2017-11-16T11:04:00Z",
+        "validTo": "2017-11-16T11:04:00Z",
+        "name": "a",
+        "names": {
+          "en-GB-oed": "a"
+        },
+        "description": "a",
+        "descriptions": {
+          "en-GB-oed": "a"
+        },
+        "annotations": [
+          {
+            "id": "a",
+            "title": "a",
+            "type": "a",
+            "value": "voluptate ea mollit in irure",
+            "text": "a",
+            "texts": {
+              "en-GB-oed": "a"
+            },
+            "links": [
+              {
+                "href": "http://www.example.org/data.json",
+                "rel": "a",
+                "urn": "urn:sdmx:org.sdmx.infomodel.structuremapping.RepresentationMap=ABC:ABC(1.0)",
+                "uri": "http://www.example.org/data.json",
+                "title": "a",
+                "titles": {
+                  "en-GB-oed": "a"
+                },
+                "type": "a",
+                "hreflang": "en-GB-oed"
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "href": "http://www.example.org/data.json",
+            "rel": "a",
+            "urn": "urn:sdmx:org.sdmx.infomodel.structuremapping.RepresentationMap=ABC:ABC(1.0)",
+            "uri": "http://www.example.org/data.json",
+            "title": "a",
+            "titles": {
+              "en-GB-oed": "a"
+            },
+            "type": "a",
+            "hreflang": "en-GB-oed"
+          }
+        ],
+        "representationMappings": [
+          {
+            "annotations": [
+              {
+                "id": "a",
+                "title": "a",
+                "type": "a",
+                "value": "voluptate ea mollit in irure",
+                "text": "a",
+                "texts": {
+                  "en-GB-oed": "a"
+                },
+                "links": [
+                  {
+                    "href": "http://www.example.org/data.json",
+                    "rel": "a",
+                    "urn": "urn:sdmx:org.sdmx.infomodel.structuremapping.RepresentationMap=ABC:ABC(1.0)",
+                    "uri": "http://www.example.org/data.json",
+                    "title": "a",
+                    "titles": {
+                      "en-GB-oed": "a"
+                    },
+                    "type": "a",
+                    "hreflang": "en-GB-oed"
+                  }
+                ]
+              }
+            ],
+            "sourceValues": [
+              {
+                "value": "ABC",
+                "startIndex": 92034568,
+                "isRegEx": false,
+                "endIndex": 55653822
+              }
+            ],
+            "targetValues": [
+              "ut eu ad aute in",
+              "amet nulla occaecat"
+            ],
+            "validFrom": "2017-11-16T11:04:00Z",
+            "validTo": "2017-11-16T11:04:00Z"
+          }
+        ],
+        "source": [
+          {
+            "codelist": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ABC:ABC(1.0)"
+          }
+        ],
+        "target": [
+          {
+            "dataType": "String"
+          }
+        ]
+      }
+    ]
+  }
+}

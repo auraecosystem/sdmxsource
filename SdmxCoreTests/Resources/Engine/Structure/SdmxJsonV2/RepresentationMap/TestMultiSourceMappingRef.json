@@ -1,0 +1,221 @@
+{
+  "meta": {
+    "id": "IREF584901",
+    "test": false,
+    "schema": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+    "prepared": "2021-07-21T09:08:16Z",
+    "contentLanguages": [
+      "en"
+    ],
+    "sender": {
+      "id": "ZZZ"
+    }
+  },
+  "data": {
+    "representationMaps": [
+      {
+        "id": "ONE2MANY_REPMAP",
+        "agencyID": "ACY",
+        "version": "1.0.0",
+        "isExternalReference": false,
+        "urn": "urn:sdmx:org.sdmx.infomodel.structuremapping.RepresentationMap=ACY:ONE2MANY_REPMAP(1.0.0)",
+        "name": "Test: ONE2MANY_REPMAP",
+        "names": {
+          "en": "Test: ONE2MANY_REPMAP"
+        },
+        "source": [
+          {
+            "dataType": "String"
+          },
+          {
+            "dataType": "String"
+          },
+          {
+            "dataType": "String"
+          },
+          {
+            "dataType": "String"
+          }
+        ],
+        "target": [
+          {
+            "dataType": "String"
+          }
+        ],
+        "representationMappings": [
+          {
+            "sourceValues": [
+              {
+                "value": "A"
+              },
+              {
+                "value": "UK"
+              },
+              {
+                "value": "EMP"
+              },
+              {
+                "value": "EMPL"
+              }
+            ],
+            "targetValues": [
+              "A"
+            ]
+          },
+          {
+            "sourceValues": [
+              {
+                "value": "A"
+              },
+              {
+                "value": "UK"
+              },
+              {
+                "value": "UEMP"
+              },
+              {
+                "value": "EMPL"
+              }
+            ],
+            "targetValues": [
+              "B"
+            ]
+          },
+          {
+            "sourceValues": [
+              {
+                "value": "M"
+              },
+              {
+                "value": "UK"
+              },
+              {
+                "value": "EMP"
+              },
+              {
+                "value": "EMPL"
+              }
+            ],
+            "targetValues": [
+              "C"
+            ]
+          },
+          {
+            "sourceValues": [
+              {
+                "value": "M"
+              },
+              {
+                "value": "UK"
+              },
+              {
+                "value": "UEMP"
+              },
+              {
+                "value": "EMPL"
+              }
+            ],
+            "targetValues": [
+              "D"
+            ]
+          },
+          {
+            "sourceValues": [
+              {
+                "value": "A"
+              },
+              {
+                "value": "FR"
+              },
+              {
+                "value": "EMP"
+              },
+              {
+                "value": "EMPL"
+              }
+            ],
+            "targetValues": [
+              "E"
+            ]
+          },
+          {
+            "sourceValues": [
+              {
+                "value": "A"
+              },
+              {
+                "value": "FR"
+              },
+              {
+                "value": "UEMP"
+              },
+              {
+                "value": "EMPL"
+              }
+            ],
+            "targetValues": [
+              "F"
+            ]
+          },
+          {
+            "sourceValues": [
+              {
+                "value": "A"
+              },
+              {
+                "value": "UK"
+              },
+              {
+                "value": "HOL"
+              },
+              {
+                "value": "LES"
+              }
+            ],
+            "targetValues": [
+              "G"
+            ]
+          },
+          {
+            "sourceValues": [
+              {
+                "value": "A"
+              },
+              {
+                "value": "FR"
+              },
+              {
+                "value": "HOL"
+              },
+              {
+                "value": "LES"
+              }
+            ],
+            "targetValues": [
+              "H"
+            ]
+          },
+          {
+            "sourceValues": [
+              {
+                "value": "A"
+              },
+              {
+                "value": "DE"
+              },
+              {
+                "value": "HOL"
+              },
+              {
+                "value": "LES"
+              }
+            ],
+            "targetValues": [
+              "I"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

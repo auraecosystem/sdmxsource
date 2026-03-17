@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "id": "IREF065801",
+    "test": false,
+    "schema": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+    "prepared": "2021-09-02T18:16:23Z",
+    "contentLanguages": [
+      "en"
+    ],
+    "sender": {
+      "id": "ZZZ"
+    }
+  },
+  "data": {
+    "representationMaps": [
+      {
+        "id": "ONE2ONE_REPMAP",
+        "agencyID": "ACY",
+        "version": "1.0.0",
+        "isExternalReference": false,
+        "urn": "urn:sdmx:org.sdmx.infomodel.structuremapping.RepresentationMap=ACY:ONE2ONE_REPMAP(1.0.0)",
+        "name": "Test: ONE2ONE_REPMAP",
+        "names": {
+          "en": "Test: ONE2ONE_REPMAP"
+        },
+        "source": [
+		{
+			"codelist": "urn:sdmx:org.sdmx.infomodel.codelist.ValueList=ACY:S0(1.0)"
+		}
+		],
+		"target": [
+		{
+			"codelist": "urn:sdmx:org.sdmx.infomodel.codelist.ValueList=ACY:T0(1.0)"
+		}
+		],
+        "representationMappings": [
+          {
+            "sourceValues": [
+              {
+                "value": "GB"
+              }
+            ],
+            "targetValues": [
+              "GBR"
+            ]
+          },
+          {
+            "sourceValues": [
+              {
+                "value": "US"
+              }
+            ],
+            "targetValues": [
+              "USA"
+            ]
+          },
+          {
+            "sourceValues": [
+              {
+                "value": "FR"
+              }
+            ],
+            "targetValues": [
+              "FRA"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -22,7 +22,9 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping.V3;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping.V3;
 using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
@@ -135,7 +137,37 @@ namespace SdmxCoreTests.TestInstances
             RepresentationMapMutableCore mutableInstance = (RepresentationMapMutableCore)GetMultiTargetMapping().MutableInstance;
             return mutableInstance.ReverseMapping(null).ImmutableInstance;    
         }
+        internal static IRepresentationMapObject GetGitHubSample()
+        {
+            RepresentationMapMutableCore repMap =
+                (RepresentationMapMutableCore)TestRepresentationMapUtil.GenerateMap(
+                    new MaintainableRefObjectImpl("A.A", "$", "0.0"),
+                    1,
+                    1,
+                    false);
 
+            repMap.ExternalReference = TertiaryBool.ParseBoolean(true);
+            //repMap.StartDate = /* parsed date object */;
+            //repMap.EndDate = /* parsed date object */;
+
+            repMap.AddName("en-GB-oed", "a");
+            repMap.AddDescription("en-GB-oed", "a");
+
+            var mapping = repMap.AddMappedRelationship();
+            mapping.ValidFrom = "2017-11-16T11:04:00Z";
+            mapping.ValidTo = "2017-11-16T11:04:00Z";
+
+            var sourceValue = mapping.AddSourceValue();
+            sourceValue.Value = "ABC";
+            sourceValue.StartIndex = 92034568;
+            sourceValue.RegEx = false;
+            sourceValue.EndIndex = 55653822;
+
+            mapping.AddTargetValue("ut eu ad aute in");
+
+            return repMap.ImmutableInstance;
+            
+        }
     }
-
 }
+
