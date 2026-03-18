@@ -212,7 +212,7 @@ namespace SdmxObjectsTests
             dsd.Version = matchingVersion;
             var dataflowReference = new StructureReferenceImpl("EXAMPLE", "TEST_ID", wildcardVersion, SdmxStructureEnumType.Dsd);
 
-            Assert.AreEqual(dataflowReference.GetMatch(dsd.ImmutableInstance)!=null,isMatch);
+            Assert.AreEqual(dataflowReference.GetMatch(dsd.ImmutableInstance)!=null, isMatch, "{0} vs {1}", dataflowReference.Version, dsd.Version);
         }
 
         [TestCaseSource(nameof(VerionsRequestTestSource))]
