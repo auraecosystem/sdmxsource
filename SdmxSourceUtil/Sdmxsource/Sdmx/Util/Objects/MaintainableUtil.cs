@@ -440,7 +440,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
             if (VersionableUtil.IsValid2XOnly(maint.Version))
             {
                 var nonFinalAnnotation = maint.Annotations
-                    .FirstOrDefault(a =>
+                    .FirstOrDefault(a => a.Type != null &&
                         a.Type.Equals(CustomV3Annotation.GetFromEnum(CustomV3AnnotationEnumType.NonFinalArtefact).Type));
 
                 if (nonFinalAnnotation != default(IAnnotationMutableObject))
