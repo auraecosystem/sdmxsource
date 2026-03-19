@@ -1,0 +1,78 @@
+{
+  "meta": {
+    "id": "IREF589801",
+    "test": false,
+    "schema": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+    "prepared": "2021-07-21T09:16:26Z",
+    "contentLanguages": [
+      "en"
+    ],
+    "sender": {
+      "id": "ZZZ"
+    }
+  },
+  "data": {
+    "representationMaps": [
+      {
+        "id": "ID",
+        "agencyID": "ACY",
+        "version": "1.0.0",
+        "isExternalReference": false,
+        "urn": "urn:sdmx:org.sdmx.infomodel.structuremapping.RepresentationMap=ACY:ID(1.0.0)",
+        "name": "Test: ID",
+        "names": {
+          "en": "Test: ID"
+        },
+        "source": [
+          {
+            "dataType": "String"
+          }
+        ],
+        "target": [
+          {
+            "dataType": "String"
+          }
+        ],
+        "representationMappings": [
+          {
+            "sourceValues": [
+              {
+                "value": "GB",
+                "isRegEx": true,
+                "startIndex": 1
+              }
+            ],
+            "targetValues": [
+              "GBR"
+            ]
+          },
+          {
+            "sourceValues": [
+              {
+                "value": "US",
+                "isRegEx": true,
+                "endIndex": 3
+              }
+            ],
+            "targetValues": [
+              "USA"
+            ]
+          },
+          {
+            "sourceValues": [
+              {
+                "value": "FR",
+                "isRegEx": true,
+                "startIndex": 1,
+                "endIndex": 3
+              }
+            ],
+            "targetValues": [
+              "FRA"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
