@@ -64,7 +64,9 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             switch (maintainableType.EnumType)
             {
                 case SdmxStructureEnumType.ContentConstraint: return "dataConstraints";
-                case SdmxStructureEnumType.RepresentationMap: return "representationMaps";
+                case SdmxStructureEnumType.RepresentationMap:
+                case SdmxStructureEnumType.RepresentationMapV30:
+                    return "representationMaps";
                 case SdmxStructureEnumType.StructureMap: return "structureMaps";
                 default:
                     return base.GetMaintainableJsonKey(maintainableType);
