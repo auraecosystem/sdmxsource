@@ -209,7 +209,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                 var that = (ICategoryObject)sdmxObject;
                 if (!Equivalent(_categories, that.Items, includeFinalProperties))
                 {
-                    diff.AddDiff(sdmxObject, "categories", _categories, that.Items);
+                    diff?.AddDiff(sdmxObject, "categories", _categories, that.Items);
                     return false;
                 }
 
