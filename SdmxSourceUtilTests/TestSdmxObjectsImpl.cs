@@ -56,7 +56,7 @@ namespace SdmxSourceUtilTests
         ///     Test unit for <see cref="SdmxObjectsImpl" />
         /// </summary>
         [Test]
-        public void Test()
+        public void TestSdmxObjects()
         {
             var s = new SdmxObjectsImpl();
             var s2 = new SdmxObjectsImpl(new HeaderImpl("PAOK", "OLE"));
