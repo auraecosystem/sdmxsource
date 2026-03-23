@@ -1,167 +1,174 @@
 {
-  "meta": {
-    "id": "IREF584501",
-    "test": false,
-    "schema": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
-    "prepared": "2021-07-21T09:07:39Z",
-    "contentLanguages": [
-      "en"
-    ],
-    "sender": {
-      "id": "ZZZ"
-    }
-  },
-  "data": {
-    "representationMaps": [
-      {
-        "id": "ONE2MANY_REPMAP",
-        "agencyID": "ACY",
-        "version": "1.0.0",
-        "isExternalReference": false,
-        "urn": "urn:sdmx:org.sdmx.infomodel.structuremapping.RepresentationMap=ACY:ONE2MANY_REPMAP(1.0.0)",
-        "name": "Test: ONE2MANY_REPMAP",
-        "names": {
-          "en": "Test: ONE2MANY_REPMAP"
-        },
-        "source": [
-          {
-            "dataType": "String"
-          }
-        ],
-        "target": [
-          {
-            "dataType": "String"
-          },
-          {
-            "dataType": "String"
-          },
-          {
-            "dataType": "String"
-          },
-          {
-            "dataType": "String"
-          }
-        ],
-        "representationMappings": [
-          {
-            "sourceValues": [
-              {
-                "value": "A"
-              }
-            ],
-            "targetValues": [
-              "A",
-              "UK",
-              "EMP",
-              "EMPL"
-            ]
-          },
-          {
-            "sourceValues": [
-              {
-                "value": "B"
-              }
-            ],
-            "targetValues": [
-              "A",
-              "UK",
-              "UEMP",
-              "EMPL"
-            ]
-          },
-          {
-            "sourceValues": [
-              {
-                "value": "C"
-              }
-            ],
-            "targetValues": [
-              "M",
-              "UK",
-              "EMP",
-              "EMPL"
-            ]
-          },
-          {
-            "sourceValues": [
-              {
-                "value": "D"
-              }
-            ],
-            "targetValues": [
-              "M",
-              "UK",
-              "UEMP",
-              "EMPL"
-            ]
-          },
-          {
-            "sourceValues": [
-              {
-                "value": "E"
-              }
-            ],
-            "targetValues": [
-              "A",
-              "FR",
-              "EMP",
-              "EMPL"
-            ]
-          },
-          {
-            "sourceValues": [
-              {
-                "value": "F"
-              }
-            ],
-            "targetValues": [
-              "A",
-              "FR",
-              "UEMP",
-              "EMPL"
-            ]
-          },
-          {
-            "sourceValues": [
-              {
-                "value": "G"
-              }
-            ],
-            "targetValues": [
-              "A",
-              "UK",
-              "HOL",
-              "LES"
-            ]
-          },
-          {
-            "sourceValues": [
-              {
-                "value": "H"
-              }
-            ],
-            "targetValues": [
-              "A",
-              "FR",
-              "HOL",
-              "LES"
-            ]
-          },
-          {
-            "sourceValues": [
-              {
-                "value": "I"
-              }
-            ],
-            "targetValues": [
-              "A",
-              "DE",
-              "HOL",
-              "LES"
-            ]
-          }
-        ]
-      }
-    ]
-  }
+	"meta": {
+		"id": "IREF481901",
+		"test": false,
+		"schema": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+		"prepared": "2022-02-20T09:09:53Z",
+		"contentLanguages": [
+			"en"
+		],
+		"sender": {
+			"id": "FusionRegistry"
+		}
+	},
+	"data": {
+		"representationMaps": [
+			{
+				"id": "ONE2MANY_REPMAP",
+				"name": "Test: ONE2MANY_REPMAP",
+				"names": {
+					"en": "Test: ONE2MANY_REPMAP"
+				},
+				"version": "1.0.0",
+				"agencyID": "ACY",
+				"isExternalReference": false,
+				"links": [
+					{
+						"rel": "self",
+						"type": "representationmap",
+						"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+						"urn": "urn:sdmx:org.sdmx.infomodel.structuremapping.RepresentationMap=ACY:ONE2MANY_REPMAP(1.0.0)"
+					}
+				],
+				"source": [
+					{
+						"dataType": "String"
+					}
+				],
+				"target": [
+					{
+						"dataType": "String"
+					},
+					{
+						"dataType": "String"
+					},
+					{
+						"dataType": "String"
+					},
+					{
+						"dataType": "String"
+					}
+				],
+				"representationMappings": [
+					{
+						"sourceValues": [
+							{
+								"value": "A"
+							}
+						],
+						"targetValues": [
+							"A",
+							"UK",
+							"EMP",
+							"EMPL"
+						]
+					},
+					{
+						"sourceValues": [
+							{
+								"value": "B"
+							}
+						],
+						"targetValues": [
+							"A",
+							"UK",
+							"UEMP",
+							"EMPL"
+						]
+					},
+					{
+						"sourceValues": [
+							{
+								"value": "C"
+							}
+						],
+						"targetValues": [
+							"M",
+							"UK",
+							"EMP",
+							"EMPL"
+						]
+					},
+					{
+						"sourceValues": [
+							{
+								"value": "D"
+							}
+						],
+						"targetValues": [
+							"M",
+							"UK",
+							"UEMP",
+							"EMPL"
+						]
+					},
+					{
+						"sourceValues": [
+							{
+								"value": "E"
+							}
+						],
+						"targetValues": [
+							"A",
+							"FR",
+							"EMP",
+							"EMPL"
+						]
+					},
+					{
+						"sourceValues": [
+							{
+								"value": "F"
+							}
+						],
+						"targetValues": [
+							"A",
+							"FR",
+							"UEMP",
+							"EMPL"
+						]
+					},
+					{
+						"sourceValues": [
+							{
+								"value": "G"
+							}
+						],
+						"targetValues": [
+							"A",
+							"UK",
+							"HOL",
+							"LES"
+						]
+					},
+					{
+						"sourceValues": [
+							{
+								"value": "H"
+							}
+						],
+						"targetValues": [
+							"A",
+							"FR",
+							"HOL",
+							"LES"
+						]
+					},
+					{
+						"sourceValues": [
+							{
+								"value": "I"
+							}
+						],
+						"targetValues": [
+							"A",
+							"DE",
+							"HOL",
+							"LES"
+						]
+					}
+				]				
+			}
+		]
+	}
 }
