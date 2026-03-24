@@ -8,7 +8,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util
 {
     public class SdmxJsonComponentUtil
     {
-        public static bool ProcessBean(IComponentMutableObject bean, JsonReader jReader)
+        public static bool ProcessBean(IComponentMutableObject bean, JsonReader jReader, bool isJsonVersion2)
         {
             string fieldName = jReader.GetCurrentFieldName();
             if (SdmxJsonIdentifiableUtil.ProcessBean(bean, jReader))
@@ -33,7 +33,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util
                     representation = new RepresentationMutableCore();
                     bean.Representation = representation;
                 }
-                SdmxJsonRepresentationUtil.ReadRepresentation(representation, jReader);
+                SdmxJsonRepresentationUtil.ReadRepresentation(representation, jReader, isJsonVersion2);
                 return true;
             }
             else if (fieldName.Equals("conceptIdentity"))

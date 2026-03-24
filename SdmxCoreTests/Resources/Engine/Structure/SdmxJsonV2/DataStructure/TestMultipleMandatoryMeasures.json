@@ -39,7 +39,7 @@
 								"localRepresentation": {
 									"format": {
 										"maxLength": 5,
-										"textType": "AlphaNumeric"
+										"dataType": "AlphaNumeric"
 									},
 									"minOccurs": 1,
 									"maxOccurs": 2
