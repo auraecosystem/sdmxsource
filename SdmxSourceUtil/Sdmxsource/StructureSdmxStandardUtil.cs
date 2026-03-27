@@ -21,9 +21,8 @@ namespace Org.Sdmxsource
     {
         public static ISdmxObjects UpdateAnnotationsForIncompatibleArtefacts(IStructureFormat outputFormat, ISdmxObjects requestedObjects)
         {
-            ISdmxObjects objectsWithAnnotations = new SdmxObjectsImpl();
-            objectsWithAnnotations.Header = requestedObjects.Header;
-            objectsWithAnnotations.Action = requestedObjects.Action;
+            // TODO run this before the objects became Immutable or move to the corresponding writers for performance reasons.
+            // we should avoid changing between mutable and immutable as it has a performance impact
             var stubMappings = new List<(IMaintainableObject Source, IMaintainableObject Target)>();
             stubMappings.AddRange(CheckDsds(requestedObjects.DataStructures, outputFormat));
             stubMappings.AddRange(CheckMsd(requestedObjects.MetadataStructures,outputFormat));
@@ -35,7 +34,15 @@ namespace Org.Sdmxsource
             stubMappings.AddRange(CheckHierachy(requestedObjects.Hierarchies, outputFormat));
             //should we also check geospatial_geogridcodelist,geospatial_geographiccodelist,geospatial_geocomponents?
 
-            foreach(var maintanable in requestedObjects.GetAllMaintainables())
+            if (stubMappings.Count == 0)
+            {
+                return requestedObjects;
+            }
+            ISdmxObjects objectsWithAnnotations = new SdmxObjectsImpl();
+            objectsWithAnnotations.Header = requestedObjects.Header;
+            objectsWithAnnotations.Action = requestedObjects.Action;
+
+            foreach (var maintanable in requestedObjects.GetAllMaintainables())
             {
                 var artefactToBeReplaced = stubMappings.FirstOrDefault(x => x.Source == maintanable);
                 if (ShouldReplace(artefactToBeReplaced))
@@ -271,21 +278,26 @@ namespace Org.Sdmxsource
         /// <param name="sdmxObjects"></param>
         public static ISdmxObjects RemoveDuplicatesForOutputVersionPriorTo30(IStructureFormat outputFormat, ISdmxObjects sdmxObjects)
         {
-            ISdmxObjects nonDuplicateArtefacts = new SdmxObjectsImpl();
-            nonDuplicateArtefacts.Header = sdmxObjects.Header;
-            nonDuplicateArtefacts.Action = sdmxObjects.Action;
             if (IsPriorToThreePointZero(outputFormat))
             {
                 //we want to remove the artefacts of the same type with the same URN(agency, id, version)
                 // and if there are such artefacts we remove the one that is not final
-                ISet<IMaintainableObject> maintanable = sdmxObjects.GetAllMaintainables();
-                var duplicatesWhereNotFinal = maintanable.GroupBy(x => (x.StructureType, x.AgencyId,x.Id,VersionableUtil.FormatVersionForSdmx21(x.Version)))
+                var maintanable = sdmxObjects.GetUnSortedMaintainables();
+                var duplicatesWhereNotFinal = new HashSet<IMaintainableObject>(maintanable.GroupBy(x => (x.StructureType, x.AgencyId, x.Id, VersionableUtil.FormatVersionForSdmx21(x.Version)))
                                                          .Where(g => g.Count() > 1) // only duplicates
-                                                         .Select(g =>g.FirstOrDefault(x => !x.IsFinal.IsTrue))
-                                                         .Where(x => x != null)      // remove nulls if no such item found
-                                                         .ToList();
+                                                         .Select(g => g.FirstOrDefault(x => !x.IsFinal.IsTrue))
+                                                         .Where(x => x != null));      // remove nulls if no such item found
 
-                foreach( var maintainable in sdmxObjects.GetAllMaintainables())
+                if (duplicatesWhereNotFinal.Count == 0)
+                {
+                    return sdmxObjects;
+                }
+
+                ISdmxObjects nonDuplicateArtefacts = new SdmxObjectsImpl();
+                nonDuplicateArtefacts.Header = sdmxObjects.Header;
+                nonDuplicateArtefacts.Action = sdmxObjects.Action;
+
+                foreach ( var maintainable in sdmxObjects.GetUnSortedMaintainables())
                 {
                     if (!duplicatesWhereNotFinal.Contains(maintainable))
                     {
