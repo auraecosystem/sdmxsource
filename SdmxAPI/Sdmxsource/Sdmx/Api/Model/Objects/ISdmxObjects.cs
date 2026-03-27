@@ -1340,5 +1340,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Returns a list of Cross References that are not yet in the bucket
         /// </summary>
         List<IStructureReference> ParentsWithUnresolvedCrossReferences { get; }
+
+        /// <summary>
+        /// Gets the list of unsorted maintainables without adding them to a SortedSet
+        /// </summary>
+        /// <returns>An enumeration of all artefacts </returns>
+        IEnumerable<IMaintainableObject> GetUnSortedMaintainables();
     }
 }

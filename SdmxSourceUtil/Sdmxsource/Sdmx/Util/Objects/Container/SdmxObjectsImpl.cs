@@ -429,6 +429,168 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
+        /// Gets the list of unsorted maintainables without adding them to a SortedSet
+        /// </summary>
+        /// <returns>An enumeration of all artefacts </returns>
+        public IEnumerable<IMaintainableObject> GetUnSortedMaintainables()
+        {
+            foreach (var maint in _agencySchemes)
+            {
+                yield return maint;
+            }
+
+            foreach (var maint in _attachmentConstraints)
+            {
+                yield return maint;
+            }
+
+            foreach (var maint in _categorisation)
+            {
+                yield return maint;
+            }
+
+            foreach (var maint in _categorySchemes)
+            {
+                yield return maint;
+            }
+
+            foreach (var maint in _codelists)
+            {
+                yield return maint;
+            }
+
+            foreach (var maint in _geographicCodelists)
+            {
+                yield return maint;
+            }
+
+            foreach (var maint in _geoGridCodelists)
+            {
+                yield return maint;
+            }
+
+            foreach (var maint in _valueLists)
+            {
+                yield return maint;
+            }
+
+            foreach (var maint in _conceptSchemes)
+            {
+                yield return maint;
+            }
+
+            foreach (var maint in _contentConstraints)
+            {
+                yield return maint;
+            }
+
+            foreach (var maint in _dataConsumerSchemes)
+            {
+                yield return maint;
+            }
+
+            foreach (var maint in _dataflows)
+            {
+                yield return maint;
+            }
+
+            foreach (var maint in _dataProviderSchemes)
+            {
+                yield return maint;
+            }
+
+            foreach (var maint in _dataStructures)
+            {
+                yield return maint;
+            }
+
+            foreach (var maint in _hcls)
+            {
+                yield return maint;
+            }
+
+            foreach (var maint in _metadataflows)
+            {
+                yield return maint;
+            }
+
+            foreach (var maint in _metadataStructures)
+            {
+                yield return maint;
+            }
+
+            foreach (var maint in _organisationUnitSchemes)
+            {
+                yield return maint;
+            }
+
+            foreach (var maint in _processes)
+            {
+                yield return maint;
+            }
+
+            foreach (var maint in _processesExt)
+            {
+                yield return maint;
+            }
+
+            foreach (var maint in _provisionAgreement)
+            {
+                yield return maint;
+            }
+
+            foreach (var maint in _registrations)
+            {
+                yield return maint;
+            }
+
+            foreach (var maint in _reportingTaxonomy)
+            {
+                yield return maint;
+            }
+
+            foreach (var maint in _structureSet)
+            {
+                yield return maint;
+            }
+
+            foreach (var maint in _subscriptions)
+            {
+                yield return maint;
+            }
+
+            foreach (var maint in _hierarchies)
+            {
+                yield return maint;
+            }
+
+            foreach (var maint in _hierarchyAssociations)
+            {
+                yield return maint;
+            }
+
+            foreach (var maint in _metadataProviderSchemes)
+            {
+                yield return maint;
+            }
+
+            foreach (var maint in _metadataProvisionAgreements)
+            {
+                yield return maint;
+            }
+
+            foreach (var maint in _representationMaps)
+            {
+                yield return maint;
+            }
+
+            foreach (var maint in _structureMaps)
+            {
+                yield return maint;
+            }
+        }
+
+        /// <summary>
         ///     Gets the attachment constraints.
         /// </summary>
         public ISet<IAttachmentConstraintObject> AttachmentConstraints
