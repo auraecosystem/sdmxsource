@@ -261,6 +261,7 @@ namespace Org.Sdmxsource
 
         private static IMaintainableObject CreateStubWithAnnotation(string requestedVersion, string artefactVersion, IMaintainableObject maintainable)
         {
+            // todo get the NSIWS REST URL + path for the full artefact . For example for 3.0 only artefacts the REST v2 URL and for sdmx 2.x only the REST v1 url
             var uriString = "http://example.com/default";
             var stub = maintainable.GetStub(new Uri(uriString),true);
             var annotationText = $"Artefact incompatible with requested version SMDX {requestedVersion} - please use SDMX {artefactVersion}";
