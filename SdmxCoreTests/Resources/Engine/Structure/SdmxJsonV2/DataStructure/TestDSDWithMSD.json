@@ -85,7 +85,7 @@
 								"id": "TIME_PERIOD",
 								"localRepresentation": {
 									"format": {
-										"textType": "ObservationalTimePeriod"
+										"dataType": "ObservationalTimePeriod"
 									}
 								},
 								"conceptIdentity": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:CS(1.0).T",

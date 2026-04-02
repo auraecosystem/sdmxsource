@@ -37,38 +37,38 @@
                                 ],
                                 "id": "SOURCE",
                                 "localRepresentation": {
-                                    "format": {
-                                        "maxLength": 5,
-                                        "textType": "AlphaNumeric",
-                                        "sentinelValues": [
-                                            {
-                                                "value": "-1",
-                                                "name": "Non-response",
-                                                "names": {
-                                                    "en": "Non-response",
-                                                    "fr": "Non-réponse"
-                                                },
-                                                "description": "Description for non-response.",
-                                                "descriptions": {
-                                                    "en": "Description for non-response.",
-                                                    "fr": "Description de non-réponse."
-                                                }
-                                            },
-                                            {
-                                                "value": "-2",
-                                                "name": "Non-response 2",
-                                                "names": {
-                                                    "en": "Non-response 2",
-                                                    "fr": "Non-réponse 2"
-                                                },
-                                                "description": "Description for non-response 2.",
-                                                "descriptions": {
-                                                    "en": "Description for non-response 2.",
-                                                    "fr": "Description de non-réponse 2."
-                                                }
-                                            }
-                                        ]
-                                    },
+                                  "format": {
+                                    "maxLength": 5,
+                                    "dataType": "AlphaNumeric",
+                                    "sentinelValues": [
+                                      {
+                                        "value": "-1",
+                                        "name": "Non-response",
+                                        "names": {
+                                          "en": "Non-response",
+                                          "fr": "Non-réponse"
+                                        },
+                                        "description": "Description for non-response.",
+                                        "descriptions": {
+                                          "en": "Description for non-response.",
+                                          "fr": "Description de non-réponse."
+                                        }
+                                      },
+                                      {
+                                        "value": "-2",
+                                        "name": "Non-response 2",
+                                        "names": {
+                                          "en": "Non-response 2",
+                                          "fr": "Non-réponse 2"
+                                        },
+                                        "description": "Description for non-response 2.",
+                                        "descriptions": {
+                                          "en": "Description for non-response 2.",
+                                          "fr": "Description de non-réponse 2."
+                                        }
+                                      }
+                                    ]
+                                  },
                                     "minOccurs": 1,
                                     "maxOccurs": 2
                                 },
@@ -231,7 +231,7 @@
                                 "id": "TIME_PERIOD",
                                 "localRepresentation": {
                                     "format": {
-                                        "textType": "ObservationalTimePeriod"
+                                        "dataType": "ObservationalTimePeriod"
                                     }
                                 },
                                 "conceptIdentity": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:CS(1.0).T",

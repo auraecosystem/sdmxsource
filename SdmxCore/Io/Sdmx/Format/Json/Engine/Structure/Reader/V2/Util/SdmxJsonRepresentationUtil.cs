@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
@@ -14,14 +15,14 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util
 {
     public class SdmxJsonRepresentationUtil
     {
-        public static IRepresentationMutableObject ReadRepresentation(JsonReader jReader)
+        public static IRepresentationMutableObject ReadRepresentation(JsonReader jReader, bool isJsonVersion2)
         {
             var representation = new RepresentationMutableCore();
-            ReadRepresentation(representation, jReader);
+            ReadRepresentation(representation, jReader, isJsonVersion2);
             return representation;
         }
 
-        public static void ReadRepresentation(IRepresentationMutableObject representation, JsonReader jReader)
+        public static void ReadRepresentation(IRepresentationMutableObject representation, JsonReader jReader, bool isJsonVersion2)
         {
             string fieldName;
             string value;
@@ -37,7 +38,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util
                     case "format":
                     case "textFormat":
                     case "enumerationFormat":
-                        representation.TextFormat = ReadTextFormat(jReader);
+                        representation.TextFormat = ReadTextFormat(jReader, isJsonVersion2);
                         break;
                     case "enumeration":
                         value = jReader.GetValueAsString();
@@ -133,7 +134,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util
             }
             return sentinelMutableList;
         }
-        public static ITextFormatMutableObject ReadTextFormat(JsonReader jReader)
+        public static ITextFormatMutableObject ReadTextFormat(JsonReader jReader, bool isJsonVersion2)
         {
             var tf = new TextFormatMutableCore();
             string fieldName;
@@ -148,6 +149,15 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util
                 value = jReader.GetValueAsString();
                 switch (fieldName)
                 {
+                    case "dataType":
+                        // This is only valid for SDMX-JSON V2
+                        if (!isJsonVersion2)
+                        {
+                            throw new SdmxSemmanticException("'dataType' is not a valid field for SdmxJson version 1");
+                        }
+                        tf.TextType = TextType.ParseString(value);
+                        break;
+
                     case "textType":
                         tf.TextType = TextType.ParseString(value);
                         break;

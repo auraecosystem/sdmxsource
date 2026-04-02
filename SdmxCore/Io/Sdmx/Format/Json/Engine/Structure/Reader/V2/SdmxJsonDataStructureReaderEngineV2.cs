@@ -145,7 +145,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
                         {
                             break;
                         }
-                        if (SdmxJsonComponentUtil.ProcessBean(measure, jReader))
+                        if (SdmxJsonComponentUtil.ProcessBean(measure, jReader, true))
                         {
                             continue;
                         }
@@ -264,7 +264,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
                     break;
                 }
                 string fieldName = jReader.GetCurrentFieldName();
-                if (SdmxJsonComponentUtil.ProcessBean(dim, jReader))
+                if (SdmxJsonComponentUtil.ProcessBean(dim, jReader, true))
                 {
                     continue;
                 }
@@ -314,7 +314,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
                                 break;
                             }
                             string fieldName = jReader.GetCurrentFieldName();
-                            if (SdmxJsonComponentUtil.ProcessBean(atBean, jReader))
+                            if (SdmxJsonComponentUtil.ProcessBean(atBean, jReader, true))
                             {
                                 continue;
                             }
