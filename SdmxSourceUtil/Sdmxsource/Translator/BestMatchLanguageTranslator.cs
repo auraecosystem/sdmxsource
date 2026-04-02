@@ -391,7 +391,7 @@ namespace Org.Sdmxsource.Translator
 
             if (sdmxObjects != null)
             {
-                var allMaintainables = sdmxObjects.GetAllMaintainables();
+                var allMaintainables = sdmxObjects.GetUnSortedMaintainables();
 
                 foreach (var maintainable in allMaintainables)
                 {

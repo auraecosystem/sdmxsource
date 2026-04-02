@@ -1,14 +1,11 @@
 using System;
-using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Text;
 using NUnit.Framework;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Model.Format;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
@@ -23,14 +20,12 @@ namespace SdmxStructureParserTests
     public class TestWritingConcurrency
     {
         private readonly ISdmxObjects _dataflows;
-        private readonly BestMatchLanguageTranslator _translator;
         private readonly StructureWriterManager _structureWriterManager = new StructureWriterManager(new SdmxJsonStructureWriterFactory(), new SdmxStructureWriterFactory());
         private readonly StructureParsingManager _structureParsingManager = new StructureParsingManager();
 
         public TestWritingConcurrency()
         {
             _dataflows = BuildDataflow();
-            _translator = new BestMatchLanguageTranslator([CultureInfo.GetCultureInfo("en")], _dataflows, CultureInfo.GetCultureInfo("en"));
 
         }
 
@@ -72,7 +67,8 @@ namespace SdmxStructureParserTests
             {
                 case StructureOutputFormatEnumType.JsonV10:
                 case StructureOutputFormatEnumType.JsonV20:
-                    return new SdmxStructureJsonFormat(_translator, format);
+                    var translator = new BestMatchLanguageTranslator([CultureInfo.GetCultureInfo("en")], _dataflows, CultureInfo.GetCultureInfo("en"));
+                    return new SdmxStructureJsonFormat(translator, format);
                 case StructureOutputFormatEnumType.SdmxV21StructureDocument:
                 case StructureOutputFormatEnumType.SdmxV3StructureDocument:
                     return new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(format));
