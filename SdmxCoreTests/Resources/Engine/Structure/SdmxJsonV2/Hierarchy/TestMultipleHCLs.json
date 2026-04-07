@@ -1,0 +1,176 @@
+{
+  "meta": {
+    "id": "IREF887903",
+    "test": false,
+    "schema": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+    "prepared": "2023-09-08T15:59:58Z",
+    "contentLanguages": [
+      "en"
+    ],
+    "sender": {
+      "id": "FusionRegistry"
+    }
+  },
+  "data": {
+    "hierarchies": [
+        {
+            "links": [
+                {
+                    "rel": "self",
+                    "type": "hierarchy",
+                    "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                    "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Hierarchy=ACY:HCY(1.0)"
+                }
+            ],
+            "id": "HCY",
+            "name": "HCY",
+            "names": {
+                "en": "HCY"
+            },
+            "version": "1.0",
+            "agencyID": "ACY",
+            "isExternalReference": false,
+            "annotations": [
+                {
+                    "type": "NonFinalArtefact",
+                    "text": "true",
+                    "texts": {
+                        "en": "true"
+                    }
+                }
+            ],
+            "hasFormalLevels": false,
+            "hierarchicalCodes": [
+                {
+                    "links": [
+                        {
+                            "rel": "self",
+                            "type": "hierarchicalcode",
+                            "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                            "urn": "urn:sdmx:org.sdmx.infomodel.codelist.HierarchicalCode=ACY:HCY(1.0).EUR"
+                        }
+                    ],
+                    "id": "EUR",
+                    "code": "urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_REF(1.0).EUR",
+                    "hierarchicalCodes": [
+                        {
+                            "links": [
+                                {
+                                    "rel": "self",
+                                    "type": "hierarchicalcode",
+                                    "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                                    "urn": "urn:sdmx:org.sdmx.infomodel.codelist.HierarchicalCode=ACY:HCY(1.0).EUR.UK"
+                                }
+                            ],
+                            "id": "UK",
+                            "code": "urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_REF(1.0).UK"
+                        },
+                        {
+                            "links": [
+                                {
+                                    "rel": "self",
+                                    "type": "hierarchicalcode",
+                                    "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                                    "urn": "urn:sdmx:org.sdmx.infomodel.codelist.HierarchicalCode=ACY:HCY(1.0).EUR.FR"
+                                }
+                            ],
+                            "id": "FR",
+                            "code": "urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_REF(1.0).FR"
+                        },
+                        {
+                            "links": [
+                                {
+                                    "rel": "self",
+                                    "type": "hierarchicalcode",
+                                    "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                                    "urn": "urn:sdmx:org.sdmx.infomodel.codelist.HierarchicalCode=ACY:HCY(1.0).EUR.DE"
+                                }
+                            ],
+                            "id": "DE",
+                            "code": "urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_REF(1.0).DE"
+                        }
+                    ]
+                },
+                {
+                    "links": [
+                        {
+                            "rel": "self",
+                            "type": "hierarchicalcode",
+                            "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                            "urn": "urn:sdmx:org.sdmx.infomodel.codelist.HierarchicalCode=ACY:HCY(1.0).ASIA"
+                        }
+                    ],
+                    "id": "ASIA",
+                    "code": "urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_REF(1.0).ASIA"
+                }
+            ]
+        },
+        {
+            "links": [
+                {
+                    "rel": "self",
+                    "type": "hierarchy",
+                    "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                    "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Hierarchy=ACY2:HCY(1.0)"
+                }
+            ],
+            "id": "HCY",
+            "name": "HCY",
+            "names": {
+                "en": "HCY"
+            },
+            "version": "1.0",
+            "agencyID": "ACY2",
+            "isExternalReference": false,
+            "annotations": [
+                {
+                    "type": "NonFinalArtefact",
+                    "text": "true",
+                    "texts": {
+                        "en": "true"
+                    }
+                }
+            ],
+            "hasFormalLevels": false,
+            "hierarchicalCodes": [
+                {
+                    "links": [
+                        {
+                            "rel": "self",
+                            "type": "hierarchicalcode",
+                            "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                            "urn": "urn:sdmx:org.sdmx.infomodel.codelist.HierarchicalCode=ACY2:HCY(1.0).T"
+                        }
+                    ],
+                    "id": "T",
+                    "code": "urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_REF(1.0).T"
+                },
+                {
+                    "links": [
+                        {
+                            "rel": "self",
+                            "type": "hierarchicalcode",
+                            "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                            "urn": "urn:sdmx:org.sdmx.infomodel.codelist.HierarchicalCode=ACY2:HCY(1.0).M"
+                        }
+                    ],
+                    "id": "M",
+                    "code": "urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_REF(1.0).M"
+                },
+                {
+                    "links": [
+                        {
+                            "rel": "self",
+                            "type": "hierarchicalcode",
+                            "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                            "urn": "urn:sdmx:org.sdmx.infomodel.codelist.HierarchicalCode=ACY2:HCY(1.0).F"
+                        }
+                    ],
+                    "id": "F",
+                    "code": "urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_REF(1.0).F"
+                }
+            ]
+        }
+    ]
+  }
+}

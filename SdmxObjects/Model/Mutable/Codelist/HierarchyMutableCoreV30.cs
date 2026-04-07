@@ -92,7 +92,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
             return level;
         }
 
-        public void SetChildLevel(ILevelMutableObject level)
+        public void SetLevel(ILevelMutableObject level)
         {
             this.level = level;
         }

@@ -214,6 +214,13 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer
                                 WriteStructuresOfType(jsonGenerator, representationMapObject, additionalLinks, arrayName,
                                     SdmxJsonRepresentationMapWriterEngineV2.Instance);
                                 break;
+                            case SdmxStructureEnumType.HierarchyV30:
+                                ISet<IHierarchyV30> hierarchyObjects =
+                                new SortedSet<IHierarchyV30>(MaintainableSortByIdentifiers<IHierarchyV30>.Instance);
+                                hierarchyObjects.AddAll(objects.GetMaintainables(maintainableType).Cast<IHierarchyV30>());
+                                WriteStructuresOfType(jsonGenerator, hierarchyObjects, additionalLinks, arrayName,
+                                    SdmxJsonHierarchyWriterEngineV2.Instance);
+                                break;
 
                             //TODO SDMXCORE other types too
                             default: continue;

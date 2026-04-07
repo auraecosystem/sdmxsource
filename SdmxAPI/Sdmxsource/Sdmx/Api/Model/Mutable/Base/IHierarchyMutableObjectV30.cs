@@ -44,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
 
         ILevelMutableObject GetChildLevel();
 
-        void SetChildLevel(ILevelMutableObject level);
+        void SetLevel(ILevelMutableObject level);
 
         /**
          * If true this indicates that the hierarchy has formal levels. In this case, every code should have a level associated with it.
@@ -61,5 +61,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
          * @return
          */
         IHierarchyV30 ImmutableInstance { get; }
+       
     }
 }

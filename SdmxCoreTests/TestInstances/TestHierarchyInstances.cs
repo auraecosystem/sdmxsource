@@ -64,7 +64,7 @@ namespace SdmxCoreTests.TestInstances
                 Id = "LEV1"
             };
             level1.AddName("en", "Root level");
-            hierarchy.SetChildLevel(level1);
+            hierarchy.SetLevel(level1);
 
             var hierarchicalCodeY = new CodeRefMutableCore()
             {
@@ -106,6 +106,42 @@ namespace SdmxCoreTests.TestInstances
             hierarchyAssociation.SetLinkedStructure(new StructureReferenceImpl("EXAMPLE", "DSD_EX", "1.0",Org.Sdmxsource.Sdmx.Api.Constants.SdmxStructureEnumType.Dimension, "AGE"));
             hierarchyAssociation.SetContextStructure(new StructureReferenceImpl("EXAMPLE", "DF_EX", "1.0",Org.Sdmxsource.Sdmx.Api.Constants.SdmxStructureEnumType.Dataflow));
             return hierarchyAssociation.ImmutableInstance;
+        }
+
+        public static IHierarchyV30 TestHCL()
+        {
+            IHierarchyV30 h1 = TestHCLUtil.GenerateHcl("EUR", "ASIA", "EUR.UK", "EUR.FR", "EUR.DE");
+            return h1;
+        }
+
+        public static IHierarchyV30 TestLevels()
+        {
+            IHierarchyV30 h1 = TestHCLUtil.GenerateHcl("EUR", "ASIA", "EUR.UK", "EUR.FR", "EUR.DE");
+            h1 = TestHCLUtil.AddLevels(h1, false, "Continent", "Country");
+            return h1;
+        }
+
+        public static IHierarchyV30 TestFormalLevels()
+        {
+            IHierarchyV30 h1 = TestHCLUtil.GenerateHcl("EUR", "ASIA", "EUR.UK", "EUR.FR", "EUR.DE");
+            h1 = TestHCLUtil.AddLevels(h1, true, "Continent", "Country");
+            return h1;
+        }
+
+        public static IHierarchyV30[] TestMultipleHCLs()
+        {
+            IHierarchyV30 h1 = TestHCLUtil.GenerateHcl("EUR", "ASIA", "EUR.UK", "EUR.FR", "EUR.DE");
+            IHierarchyV30 h2 = TestHCLUtil.GenerateHcl("T", "M", "F");
+            var mutable = h2.MutableInstance;
+            mutable.AgencyId = "ACY2";
+            h2 = mutable.ImmutableInstance;
+            return [h1, h2];
+        }
+
+        public static IHierarchyV30 TestCodeliasAlias()
+        {
+            IHierarchyV30 h1 = TestHCLUtil.GenerateHcl("EUR", "EUR.UK");
+            return h1;
         }
     }
 }
