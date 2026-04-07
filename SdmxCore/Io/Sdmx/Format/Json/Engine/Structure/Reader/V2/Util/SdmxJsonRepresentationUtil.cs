@@ -15,14 +15,14 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util
 {
     public class SdmxJsonRepresentationUtil
     {
-        public static IRepresentationMutableObject ReadRepresentation(JsonReader jReader, bool isJsonVersion2)
+        public static IRepresentationMutableObject ReadRepresentation(JsonReader jReader)
         {
             var representation = new RepresentationMutableCore();
-            ReadRepresentation(representation, jReader, isJsonVersion2);
+            ReadRepresentation(representation, jReader);
             return representation;
         }
 
-        public static void ReadRepresentation(IRepresentationMutableObject representation, JsonReader jReader, bool isJsonVersion2)
+        public static void ReadRepresentation(IRepresentationMutableObject representation, JsonReader jReader)
         {
             string fieldName;
             string value;
@@ -38,7 +38,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util
                     case "format":
                     case "textFormat":
                     case "enumerationFormat":
-                        representation.TextFormat = ReadTextFormat(jReader, isJsonVersion2);
+                        representation.TextFormat = ReadTextFormat(jReader);
                         break;
                     case "enumeration":
                         value = jReader.GetValueAsString();
@@ -134,7 +134,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util
             }
             return sentinelMutableList;
         }
-        public static ITextFormatMutableObject ReadTextFormat(JsonReader jReader, bool isJsonVersion2)
+        public static ITextFormatMutableObject ReadTextFormat(JsonReader jReader)
         {
             var tf = new TextFormatMutableCore();
             string fieldName;
@@ -148,16 +148,8 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2.Util
                 fieldName = jReader.GetCurrentFieldName();
                 value = jReader.GetValueAsString();
                 switch (fieldName)
-                {
+                {           
                     case "dataType":
-                        // This is only valid for SDMX-JSON V2
-                        if (!isJsonVersion2)
-                        {
-                            throw new SdmxSemmanticException("'dataType' is not a valid field for SdmxJson version 1");
-                        }
-                        tf.TextType = TextType.ParseString(value);
-                        break;
-
                     case "textType":
                         tf.TextType = TextType.ParseString(value);
                         break;

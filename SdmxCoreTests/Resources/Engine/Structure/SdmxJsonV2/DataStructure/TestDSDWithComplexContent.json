@@ -93,7 +93,7 @@
 								"id": "AT1_STRING_MULTI",
 								"localRepresentation": {
 									"format": {
-										"textType": "String"
+										"dataType": "String"
 									},
 									"minOccurs": 2,
 									"maxOccurs": 4
@@ -120,7 +120,7 @@
 								"id": "AT2_DOUBLE_MULTI",
 								"localRepresentation": {
 									"format": {
-										"textType": "Double"
+										"dataType": "Double"
 									},
 									"minOccurs": 1,
 									"maxOccurs": 2
@@ -150,7 +150,7 @@
 								"id": "ATT_OBS_CODED_MULTI",
 								"localRepresentation": {
 									"format": {
-										"textType": "String"
+										"dataType": "String"
 									},
 									"minOccurs": 0,
 									"maxOccurs": 2
@@ -187,8 +187,7 @@
 						],
 						"dimensions": [
 							{
-								"position": 1,
-								"type": "Dimension",
+								"position": 1,						
 								"id": "FREQ",
 								"conceptIdentity": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:CS(1.0).FREQ",
 								"links": [
@@ -202,7 +201,6 @@
 							},
 							{
 								"position": 2,
-								"type": "Dimension",
 								"id": "REF_AREA",
 								"conceptIdentity": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:CS(1.0).REF_AREA",
 								"links": [
@@ -216,7 +214,6 @@
 							},
 							{
 								"position": 3,
-								"type": "Dimension",
 								"id": "INDICATOR",
 								"conceptIdentity": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:CS(1.0).INDICATOR",
 								"links": [
@@ -229,14 +226,12 @@
 								]
 							}
 						],
-						"timeDimension": [
-							{
-								"position": 4,
-								"type": "TimeDimension",
+						"timeDimension": 
+							{						
 								"id": "TIME_PERIOD",
 								"localRepresentation": {
 									"format": {
-										"textType": "ObservationalTimePeriod"
+										"dataType": "ObservationalTimePeriod"
 									}
 								},
 								"conceptIdentity": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:CS(1.0).T",
@@ -248,8 +243,7 @@
 										"type": "timedimension"
 									}
 								]
-							}
-						]
+							}			
 					},
 					"measureList": {
 						"id": "MeasureDescriptor",
@@ -280,7 +274,7 @@
 								"usage": "optional",
 								"localRepresentation": {
 									"format": {
-										"textType": "Integer"
+										"dataType": "Integer"
 									},
 									"minOccurs": 2,
 									"maxOccurs": 3
@@ -300,7 +294,7 @@
 								"usage": "optional",
 								"localRepresentation": {
 									"format": {
-										"textType": "XHTML"
+										"dataType": "XHTML"
 									},
 									"minOccurs": 2,
 									"maxOccurs": 3
@@ -320,7 +314,7 @@
 								"usage": "optional",
 								"localRepresentation": {
 									"format": {
-										"textType": "XHTML"
+										"dataType": "XHTML"
 									}
 								},
 								"conceptIdentity": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:CS(1.0).M1_HTML_2_SINGLE",

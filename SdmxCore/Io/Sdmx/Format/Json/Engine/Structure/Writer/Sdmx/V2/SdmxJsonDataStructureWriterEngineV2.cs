@@ -34,6 +34,7 @@ using Io.Sdmx.Utils.Core.Application;
 using System.Collections.Generic;
 using Io.Sdmx.Format.Json.Util;
 using System.Linq;
+using Org.Sdmxsource.Sdmx.Api.Exception;
 
 namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
 {
@@ -215,60 +216,42 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
                 jsonGenerator.WriteArrayFieldStart("dimensions");
                 foreach (IDimension dim in dimensions)
                 {
+                    jsonGenerator.WriteStartObject();
                     WriteDimension(dim, externalLinks, jsonGenerator);
+                    jsonGenerator.WriteEndObject();
                 }
                 jsonGenerator.WriteEndArray();
             }
-
-            IList<IDimension> measureDims = dsd.GetDimensions(SdmxStructureEnumType.MeasureDimension);
-            if (measureDims.Any())
-            {
-                jsonGenerator.WriteArrayFieldStart("measureDimensions");
-                foreach (IDimension dim in measureDims)
-                {
-                    WriteDimension(dim, externalLinks, jsonGenerator);
-                }
-                jsonGenerator.WriteEndArray();
-            }
-
+         
             IList<IDimension> timeDims = dsd.GetDimensions(SdmxStructureEnumType.TimeDimension);
             if (timeDims.Any())
             {
-                jsonGenerator.WriteArrayFieldStart("timeDimension");
-                foreach (IDimension dim in timeDims)
+                if(timeDims.Count > 1)
                 {
-                    WriteDimension(dim, externalLinks, jsonGenerator);
+                    throw new SdmxSemmanticException("SDMX-JSON V2 does not support the writing of multiple Time Dimensions");
                 }
-                jsonGenerator.WriteEndArray();
-            }
 
+                jsonGenerator.WriteObjectFieldStart("timeDimension");
+                WriteDimension(timeDims.First(), externalLinks, jsonGenerator);
+                jsonGenerator.WriteEndObject();
+            }
 
             jsonGenerator.WriteEndObject();
         }
 
         private void WriteDimension(IDimension IdimObject, IExternalMaintainableLinks externalLinks, JsonGenerator jsonGenerator)
         {
-            jsonGenerator.WriteStartObject();  //Start Dimension
-            jsonGenerator.WriteNumberField("position", IdimObject.Position);
-            if (IdimObject.MeasureDimension)
+            if(!IdimObject.MeasureDimension && !IdimObject.TimeDimension)
             {
-                jsonGenerator.WriteStringField("type", "MeasureDimension");
-            }
-            else if (IdimObject.TimeDimension)
-            {
-                jsonGenerator.WriteStringField("type", "TimeDimension");
-            }
-            else
-            {
-                jsonGenerator.WriteStringField("type", "Dimension");
+                // Only "standard" dimensions have a position field in Sdmx-JSON V2
+                jsonGenerator.WriteNumberField("position", IdimObject.Position);
             }
             if (IdimObject.ConceptRole.Any())
             {
                 WriteConceptRoles(jsonGenerator, IdimObject.ConceptRole);
             }
             WriteComponent(IdimObject, externalLinks, jsonGenerator);
-            jsonGenerator.WriteEndObject();
-
+            
         }
 
         private void WriteGroups(IDataStructureObject dsd, IExternalMaintainableLinks externalLinks, JsonGenerator jsonGenerator)

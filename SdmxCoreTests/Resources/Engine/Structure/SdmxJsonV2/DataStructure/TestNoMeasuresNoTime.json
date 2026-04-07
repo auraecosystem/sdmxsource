@@ -35,8 +35,7 @@
 						],
 						"dimensions": [
 							{
-								"position": 1,
-								"type": "Dimension",
+								"position": 1,			
 								"id": "FREQ",
 								"conceptIdentity": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:CS(1.0).FREQ",
 								"links": [
@@ -50,7 +49,6 @@
 							},
 							{
 								"position": 2,
-								"type": "Dimension",
 								"id": "REF_AREA",
 								"conceptIdentity": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:CS(1.0).REF_AREA",
 								"links": [
@@ -64,7 +62,6 @@
 							},
 							{
 								"position": 3,
-								"type": "Dimension",
 								"id": "INDICATOR",
 								"conceptIdentity": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:CS(1.0).INDICATOR",
 								"links": [

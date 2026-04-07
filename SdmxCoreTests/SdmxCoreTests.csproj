@@ -424,6 +424,9 @@
     <None Update="Resources\Engine\Structure\SdmxJsonV2\ProcessExt\TestProcessExt.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <None Update="Resources\Engine\Structure\SdmxJsonV2\ProcessExt\TestProcessExt2.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
     <None Update="Resources\Engine\Structure\SdmxJsonV2\RepresentationMap\Test1to1MappingCodelistRef.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

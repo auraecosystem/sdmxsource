@@ -440,7 +440,7 @@ namespace Io.Sdmx.Format.Json.Util
                 if (tf.TextType != null)
                 {
                     //NOTE SDMXSOURCE_SDMXCORE CHANGE
-                    jsonGenerator.WriteStringField("textType", tf.TextType.Sdmx3);
+                    jsonGenerator.WriteStringField("dataType", tf.TextType.Sdmx3);
                 }
                 if (tf.TimeInterval != null)
                 {

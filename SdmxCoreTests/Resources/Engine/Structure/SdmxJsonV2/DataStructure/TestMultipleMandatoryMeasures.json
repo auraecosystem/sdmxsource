@@ -145,8 +145,7 @@
 						],
 						"dimensions": [
 							{
-								"position": 1,
-								"type": "Dimension",
+								"position": 1,					
 								"id": "FREQ",
 								"localRepresentation": {
 									"enumeration": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=TEST:CL_FREQ(1.0)"
@@ -163,7 +162,6 @@
 							},
 							{
 								"position": 2,
-								"type": "Dimension",
 								"id": "REF_AREA",
 								"localRepresentation": {
 									"enumeration": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=TEST:CL_REF_AREA(1.0)"
@@ -180,7 +178,6 @@
 							},
 							{
 								"position": 3,
-								"type": "Dimension",
 								"id": "INDICATOR",
 								"localRepresentation": {
 									"enumeration": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=TEST:CL_INDICATOR(1.0)"
@@ -196,14 +193,12 @@
 								]
 							}
 						],
-						"timeDimension": [
-							{
-								"position": 4,
-								"type": "TimeDimension",
+						"timeDimension": 
+							{					
 								"id": "TIME_PERIOD",
 								"localRepresentation": {
 									"format": {
-										"textType": "ObservationalTimePeriod"
+										"dataType": "ObservationalTimePeriod"
 									}
 								},
 								"conceptIdentity": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:CS(1.0).T",
@@ -215,8 +210,7 @@
 										"type": "timedimension"
 									}
 								]
-							}
-						]
+							}			
 					},
 					"measureList": {
 						"id": "MeasureDescriptor",

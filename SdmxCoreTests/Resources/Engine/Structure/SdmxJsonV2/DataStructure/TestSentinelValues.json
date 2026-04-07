@@ -173,8 +173,7 @@
                         ],
                         "dimensions": [
                             {
-                                "position": 1,
-                                "type": "Dimension",
+                                "position": 1,                  
                                 "id": "FREQ",
                                 "localRepresentation": {
                                     "enumeration": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=TEST:CL_FREQ(1.0)"
@@ -191,7 +190,6 @@
                             },
                             {
                                 "position": 2,
-                                "type": "Dimension",
                                 "id": "REF_AREA",
                                 "localRepresentation": {
                                     "enumeration": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=TEST:CL_REF_AREA(1.0)"
@@ -207,8 +205,7 @@
                                 ]
                             },
                             {
-                                "position": 3,
-                                "type": "Dimension",
+                                "position": 3,                     
                                 "id": "INDICATOR",
                                 "localRepresentation": {
                                     "enumeration": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=TEST:CL_INDICATOR(1.0)"
@@ -224,10 +221,8 @@
                                 ]
                             }
                         ],
-                        "timeDimensions": [
-                            {
-                                "position": 4,
-                                "type": "TimeDimension",
+                        "timeDimensions": 
+                            {                      
                                 "id": "TIME_PERIOD",
                                 "localRepresentation": {
                                     "format": {
@@ -243,8 +238,7 @@
                                         "type": "timedimension"
                                     }
                                 ]
-                            }
-                        ]
+                            }       
                     },
                     "measureList": {
                         "id": "MeasureDescriptor",

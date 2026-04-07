@@ -88,7 +88,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
                 }
                 else if (fieldName.Equals("coreRepresentation"))
                 {
-                    aConcept.CoreRepresentation = SdmxJsonRepresentationUtil.ReadRepresentation(jReader, true);
+                    aConcept.CoreRepresentation = SdmxJsonRepresentationUtil.ReadRepresentation(jReader);
                 }
                 else if (fieldName.Equals("isoConceptReference"))
                 {
