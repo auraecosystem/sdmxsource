@@ -68,6 +68,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
                 case SdmxStructureEnumType.RepresentationMapV30:
                     return "representationMaps";
                 case SdmxStructureEnumType.StructureMap: return "structureMaps";
+                case SdmxStructureEnumType.HierarchyV30: return "hierarchies";
                 default:
                     return base.GetMaintainableJsonKey(maintainableType);
             }

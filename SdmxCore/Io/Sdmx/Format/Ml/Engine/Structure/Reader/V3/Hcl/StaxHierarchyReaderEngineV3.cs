@@ -109,7 +109,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Hcl
                 }
                 else if (nodeName.Equals("Level"))
                 {
-                    returnBean.SetChildLevel(ProcessChildLevel(reader));
+                    returnBean.SetLevel(ProcessChildLevel(reader));
                 }
                 else
                 {
