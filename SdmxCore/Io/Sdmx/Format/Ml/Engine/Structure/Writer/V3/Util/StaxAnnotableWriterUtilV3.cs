@@ -78,8 +78,10 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util
 
         private static void AddSdmx3Annotation(IMaintainableObject maint, IList<IAnnotation> annotations)
         {
+            var hasType = maint.HasAnnotationType(CustomV3Annotation.GetFromEnum(CustomV3AnnotationEnumType.NonFinalArtefact).Type);
+
             if (!maint.IsFixedVersion && VersionableUtil.IsValid2XOnly(maint.Version)
-                    && !maint.Annotations.Any(ann=>ann.Type.Equals(CustomV3Annotation.GetFromEnum(CustomV3AnnotationEnumType.NonFinalArtefact).Type)))
+                    && !maint.Annotations.Any(ann=>(CustomV3Annotation.GetFromEnum(CustomV3AnnotationEnumType.NonFinalArtefact).Type).Equals(ann.Type)))
             {
                 IAnnotationMutableObject nonFinalAnnotation = new AnnotationMutableCore();
                 nonFinalAnnotation.Type = CustomV3Annotation.GetFromEnum(CustomV3AnnotationEnumType.NonFinalArtefact).Type;
