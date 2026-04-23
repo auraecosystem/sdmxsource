@@ -1,0 +1,336 @@
+{
+    "meta": {
+        "test": false,
+        "schema": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+        "contentLanguages": [
+            "en"
+        ],
+        "sender": {
+            "id": "FusionRegistry"
+        }
+    },
+    "data": {
+        "valueLists": [
+            {
+                "links": [
+                    {
+                        "rel": "self",
+                        "type": "valuelist",
+                        "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                        "urn": "urn:sdmx:org.sdmx.infomodel.codelist.ValueList=EXAMPLE:VL_CURRENCY_SYMBOL(1.0)"
+                    }
+                ],
+                "id": "VL_CURRENCY_SYMBOL",
+                "annotations": [
+                    {
+                        "type": "NonFinalArtefact",
+                        "text": "true",
+                        "texts": {
+                            "en": "true"
+                        }
+                    }
+                ],
+                "name": "Currency Symbol",
+                "names": {
+                    "en": "Currency Symbol"
+                },
+                "description": "Enumerated list of currencies identified by symbol",
+                "descriptions": {
+                    "en": "Enumerated list of currencies identified by symbol"
+                },
+                "version": "1.0",
+                "agencyID": "EXAMPLE",
+                "isExternalReference": false,
+                "isPartial": false,
+                "valueItems": [
+                    {
+                        "name": "RUB",
+                        "names": {
+                            "en": "RUB"
+                        },
+                        "description": "Russian Ruble",
+                        "descriptions": {
+                            "en": "Russian Ruble"
+                        },
+                        "id": "₽"
+                    },
+                    {
+                        "name": "TRY",
+                        "names": {
+                            "en": "TRY"
+                        },
+                        "description": "Turkish Lira",
+                        "descriptions": {
+                            "en": "Turkish Lira"
+                        },
+                        "id": "₺"
+                    },
+                    {
+                        "name": "KRW",
+                        "names": {
+                            "en": "KRW"
+                        },
+                        "description": "South Korean Won",
+                        "descriptions": {
+                            "en": "South Korean Won"
+                        },
+                        "id": "₩"
+                    },
+                    {
+                        "name": "VND",
+                        "names": {
+                            "en": "VND"
+                        },
+                        "description": "Vietnamese Đồng",
+                        "descriptions": {
+                            "en": "Vietnamese Đồng"
+                        },
+                        "id": "₫"
+                    },
+                    {
+                        "name": "ILS",
+                        "names": {
+                            "en": "ILS"
+                        },
+                        "description": "Israeli New Shekel",
+                        "descriptions": {
+                            "en": "Israeli New Shekel"
+                        },
+                        "id": "₪"
+                    },
+                    {
+                        "name": "PHP",
+                        "names": {
+                            "en": "PHP"
+                        },
+                        "description": "Philippine Peso",
+                        "descriptions": {
+                            "en": "Philippine Peso"
+                        },
+                        "id": "₱"
+                    },
+                    {
+                        "name": "INR",
+                        "names": {
+                            "en": "INR"
+                        },
+                        "description": "Indian Rupee",
+                        "descriptions": {
+                            "en": "Indian Rupee"
+                        },
+                        "id": "₹"
+                    },
+                    {
+                        "name": "AFN",
+                        "names": {
+                            "en": "AFN"
+                        },
+                        "description": "Afghan Afghani",
+                        "descriptions": {
+                            "en": "Afghan Afghani"
+                        },
+                        "id": "؋"
+                    },
+                    {
+                        "name": "MNT",
+                        "names": {
+                            "en": "MNT"
+                        },
+                        "description": "Mongolian Tögrög",
+                        "descriptions": {
+                            "en": "Mongolian Tögrög"
+                        },
+                        "id": "₮"
+                    },
+                    {
+                        "name": "LAK",
+                        "names": {
+                            "en": "LAK"
+                        },
+                        "description": "Lao Kip",
+                        "descriptions": {
+                            "en": "Lao Kip"
+                        },
+                        "id": "₭"
+                    },
+                    {
+                        "name": "UAH",
+                        "names": {
+                            "en": "UAH"
+                        },
+                        "description": "Ukrainian Hryvnia",
+                        "descriptions": {
+                            "en": "Ukrainian Hryvnia"
+                        },
+                        "id": "₴"
+                    },
+                    {
+                        "name": "NGN",
+                        "names": {
+                            "en": "NGN"
+                        },
+                        "description": "Nigerian Naira",
+                        "descriptions": {
+                            "en": "Nigerian Naira"
+                        },
+                        "id": "₦"
+                    },
+                    {
+                        "name": "GHS",
+                        "names": {
+                            "en": "GHS"
+                        },
+                        "description": "Ghanaian Cedi",
+                        "descriptions": {
+                            "en": "Ghanaian Cedi"
+                        },
+                        "id": "₵"
+                    },
+                    {
+                        "name": "PYG",
+                        "names": {
+                            "en": "PYG"
+                        },
+                        "description": "Paraguayan Guaraní",
+                        "descriptions": {
+                            "en": "Paraguayan Guaraní"
+                        },
+                        "id": "₲"
+                    },
+                    {
+                        "name": "CRC",
+                        "names": {
+                            "en": "CRC"
+                        },
+                        "description": "Costa Rican Colón",
+                        "descriptions": {
+                            "en": "Costa Rican Colón"
+                        },
+                        "id": "₡"
+                    },
+                    {
+                        "name": "KZT",
+                        "names": {
+                            "en": "KZT"
+                        },
+                        "description": "Kazakhstani Tenge",
+                        "descriptions": {
+                            "en": "Kazakhstani Tenge"
+                        },
+                        "id": "₸"
+                    },
+                    {
+                        "name": "GEL",
+                        "names": {
+                            "en": "GEL"
+                        },
+                        "description": "Georgian Lari",
+                        "descriptions": {
+                            "en": "Georgian Lari"
+                        },
+                        "id": "₾"
+                    },
+                    {
+                        "name": "AMD",
+                        "names": {
+                            "en": "AMD"
+                        },
+                        "description": "Armenian Dram",
+                        "descriptions": {
+                            "en": "Armenian Dram"
+                        },
+                        "id": "֏"
+                    },
+                    {
+                        "name": "BDT",
+                        "names": {
+                            "en": "BDT"
+                        },
+                        "description": "Bangladeshi Taka",
+                        "descriptions": {
+                            "en": "Bangladeshi Taka"
+                        },
+                        "id": "৳"
+                    },
+                    {
+                        "name": "KHR",
+                        "names": {
+                            "en": "KHR"
+                        },
+                        "description": "Cambodian Riel",
+                        "descriptions": {
+                            "en": "Cambodian Riel"
+                        },
+                        "id": "៛"
+                    },
+                    {
+                        "name": "AZN",
+                        "names": {
+                            "en": "AZN"
+                        },
+                        "description": "Azerbaijani Manat",
+                        "descriptions": {
+                            "en": "Azerbaijani Manat"
+                        },
+                        "id": "₼"
+                    },
+                    {
+                        "name": "BRL",
+                        "names": {
+                            "en": "BRL"
+                        },
+                        "description": "Brazilian Real",
+                        "descriptions": {
+                            "en": "Brazilian Real"
+                        },
+                        "id": "R$"
+                    },
+                    {
+                        "name": "CZK",
+                        "names": {
+                            "en": "CZK"
+                        },
+                        "description": "Czech Koruna",
+                        "descriptions": {
+                            "en": "Czech Koruna"
+                        },
+                        "id": "Kč"
+                    },
+                    {
+                        "name": "PLN",
+                        "names": {
+                            "en": "PLN"
+                        },
+                        "description": "Polish Złoty",
+                        "descriptions": {
+                            "en": "Polish Złoty"
+                        },
+                        "id": "zł"
+                    },
+                    {
+                        "name": "XBT",
+                        "names": {
+                            "en": "XBT"
+                        },
+                        "description": "Bitcoin sign",
+                        "descriptions": {
+                            "en": "Bitcoin sign"
+                        },
+                        "id": "₿"
+                    },
+                    {
+                        "name": "TEST_SUPP",
+                        "names": {
+                            "en": "TEST_SUPP"
+                        },
+                        "description": "Supplementary-plane coin glyph",
+                        "descriptions": {
+                            "en": "Supplementary-plane coin glyph"
+                        },
+                        "id": "🪙"
+                    }
+                ]
+            }
+        ]
+    }
+}
