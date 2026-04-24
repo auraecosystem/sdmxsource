@@ -1,5 +1,18 @@
 # Changelog
 
+## sdmxsource.net v10.11.3 (2026-04-24)
+
+### Details v10.11.3
+
+1. Standard compliance optimizations
+
+### Tickets v10.11.3
+
+The following bugs have been corrected:
+
+- SDMXRI-2957: Investigate performance regression NSIWS 10.11.x (.NET)
+
+
 ## sdmxsource.net v10.11.2 (2026-02-27)
 
 ### Details v10.11.2
