@@ -1,5 +1,25 @@
 # Changelog
 
+## sdmxsource.net v10.13.0 (2026-04-24)
+
+### Details v10.12.0
+
+1. Migration to .Net 10
+1. Implemented reader/writer for artefact RepresentationMap
+
+### Tickets v10.12.0
+
+The following new features added:
+
+- SDMXRI-2906 Migrate to .NET 10
+- SDMXRI-2912 SdmxSource .NET RepresentationMap JSON 2.0.0 writer
+- SDMXRI-2914 SdmxSource .NET RepresentationMap .JSON 2.0.0 reader
+- SDMXRI-2954 Registry v2 Query with JSON_V20 output as default format problem .NET
+
+The following bugs have been corrected:
+
+- SDMXRI-2957 Investigate performance regression NSIWS 10.11.x (.NET)
+
 ## sdmxsource.net v10.12.0 (2026-03-09)
 
 ### Details v10.12.0
