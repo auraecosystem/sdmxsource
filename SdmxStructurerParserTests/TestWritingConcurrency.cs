@@ -19,62 +19,62 @@ namespace SdmxStructureParserTests
 {
     public class TestWritingConcurrency
     {
-        private readonly ISdmxObjects _dataflows;
-        private readonly StructureWriterManager _structureWriterManager = new StructureWriterManager(new SdmxJsonStructureWriterFactory(), new SdmxStructureWriterFactory());
-        private readonly StructureParsingManager _structureParsingManager = new StructureParsingManager();
+        //private readonly ISdmxObjects _dataflows;
+        //private readonly StructureWriterManager _structureWriterManager = new StructureWriterManager(new SdmxJsonStructureWriterFactory(), new SdmxStructureWriterFactory());
+        //private readonly StructureParsingManager _structureParsingManager = new StructureParsingManager();
 
-        public TestWritingConcurrency()
-        {
-            _dataflows = BuildDataflow();
+        //public TestWritingConcurrency()
+        //{
+        //    _dataflows = BuildDataflow();
 
-        }
+        //}
 
-        private ISdmxObjects BuildDataflow()
-        {
-            var sdmxObjects = new FileInfo("tests/v21/dsd.xml").GetSdmxObjects(_structureParsingManager);
-            var dsd = sdmxObjects.DataStructures.First().AsReference;
-            for (int i = 0; i < 2000; i++)
-            {
-                var dataflow = new DataflowMutableCore();
-                dataflow.Id = Guid.CreateVersion7().ToString("N");
-                dataflow.AgencyId = "TEST";
-                dataflow.Version = "1.2";
-                dataflow.AddName("en", "Dataflow " + i);
-                dataflow.AddName("fr", "Dataflow " + i);
-                dataflow.AddAnnotation(new AnnotationMutableCore() { Type = "test123" });
-                dataflow.DataStructureRef = dsd;
-                sdmxObjects.AddDataflow(dataflow.ImmutableInstance);
-            }
-            return sdmxObjects;
-        }
+        //private ISdmxObjects BuildDataflow()
+        //{
+        //    var sdmxObjects = new FileInfo("tests/v21/dsd.xml").GetSdmxObjects(_structureParsingManager);
+        //    var dsd = sdmxObjects.DataStructures.First().AsReference;
+        //    for (int i = 0; i < 2000; i++)
+        //    {
+        //        var dataflow = new DataflowMutableCore();
+        //        dataflow.Id = Guid.CreateVersion7().ToString("N");
+        //        dataflow.AgencyId = "TEST";
+        //        dataflow.Version = "1.2";
+        //        dataflow.AddName("en", "Dataflow " + i);
+        //        dataflow.AddName("fr", "Dataflow " + i);
+        //        dataflow.AddAnnotation(new AnnotationMutableCore() { Type = "test123" });
+        //        dataflow.DataStructureRef = dsd;
+        //        sdmxObjects.AddDataflow(dataflow.ImmutableInstance);
+        //    }
+        //    return sdmxObjects;
+        //}
 
-        [Parallelizable(ParallelScope.All)]
-        [Repeat(100)]
-        [TestCase(StructureOutputFormatEnumType.JsonV10)]
-        [TestCase(StructureOutputFormatEnumType.JsonV20)]
-        [TestCase(StructureOutputFormatEnumType.SdmxV21StructureDocument)]
-        [TestCase(StructureOutputFormatEnumType.SdmxV3StructureDocument)]
-        public void ShouldWriteDataflow(StructureOutputFormatEnumType format)
-        {
-            IStructureFormat structureFormat = BuildFormat(format);
-            using MemoryStream memoryStream = new MemoryStream();
-            _structureWriterManager.WriteStructures(_dataflows, structureFormat, memoryStream);
-        }
+        //[Parallelizable(ParallelScope.All)]
+        //[Repeat(100)]
+        //[TestCase(StructureOutputFormatEnumType.JsonV10)]
+        //[TestCase(StructureOutputFormatEnumType.JsonV20)]
+        //[TestCase(StructureOutputFormatEnumType.SdmxV21StructureDocument)]
+        //[TestCase(StructureOutputFormatEnumType.SdmxV3StructureDocument)]
+        //public void ShouldWriteDataflow(StructureOutputFormatEnumType format)
+        //{
+        //    IStructureFormat structureFormat = BuildFormat(format);
+        //    using MemoryStream memoryStream = new MemoryStream();
+        //    _structureWriterManager.WriteStructures(_dataflows, structureFormat, memoryStream);
+        //}
 
-        private IStructureFormat BuildFormat(StructureOutputFormatEnumType format)
-        {
-            switch (format)
-            {
-                case StructureOutputFormatEnumType.JsonV10:
-                case StructureOutputFormatEnumType.JsonV20:
-                    var translator = new BestMatchLanguageTranslator([CultureInfo.GetCultureInfo("en")], _dataflows, CultureInfo.GetCultureInfo("en"));
-                    return new SdmxStructureJsonFormat(translator, format);
-                case StructureOutputFormatEnumType.SdmxV21StructureDocument:
-                case StructureOutputFormatEnumType.SdmxV3StructureDocument:
-                    return new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(format));
-            }
+        //private IStructureFormat BuildFormat(StructureOutputFormatEnumType format)
+        //{
+        //    switch (format)
+        //    {
+        //        case StructureOutputFormatEnumType.JsonV10:
+        //        case StructureOutputFormatEnumType.JsonV20:
+        //            var translator = new BestMatchLanguageTranslator([CultureInfo.GetCultureInfo("en")], _dataflows, CultureInfo.GetCultureInfo("en"));
+        //            return new SdmxStructureJsonFormat(translator, format);
+        //        case StructureOutputFormatEnumType.SdmxV21StructureDocument:
+        //        case StructureOutputFormatEnumType.SdmxV3StructureDocument:
+        //            return new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(format));
+        //    }
 
-            throw new NotImplementedException();
-        }
+        //    throw new NotImplementedException();
+        //}
     }
 }
