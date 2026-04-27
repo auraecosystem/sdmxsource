@@ -2,12 +2,12 @@
 
 ## sdmxsource.net v10.13.0 (2026-04-24)
 
-### Details v10.12.0
+### Details v10.13.0
 
 1. Migration to .Net 10
 1. Implemented reader/writer for artefact RepresentationMap
 
-### Tickets v10.12.0
+### Tickets v10.13.0
 
 The following new features added:
 
