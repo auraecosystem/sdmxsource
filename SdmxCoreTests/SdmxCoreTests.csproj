@@ -496,12 +496,17 @@
     <None Update="Resources\Engine\Structure\SdmxJsonV2\StructureMap\TestTimPatternMapping.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <None Update="Resources\Engine\Structure\SdmxJsonV2\ValueList\TestComplexValueList.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Engine\Structure\SdmxJsonV2\ValueList\TestSymbols.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
 
   <ItemGroup>
     <Folder Include="Format\Json\Engine\Structure\Writer\Generic\" />
     <Folder Include="Resources\Engine\Structure\3.0.0\MetadataProviderScheme\" />
-    <Folder Include="Resources\Engine\Structure\3.0.0\ValueList\" />
     <Folder Include="Resources\Engine\Structure\SdmxJsonV2\RepresentationMap\" />
   </ItemGroup>
 

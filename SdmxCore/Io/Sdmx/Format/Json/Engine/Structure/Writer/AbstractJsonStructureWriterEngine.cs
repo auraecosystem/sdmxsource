@@ -49,6 +49,7 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping.V3;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.ProcessExt;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Valuelist;
 using Org.Sdmxsource.Sdmx.Api.Util;
 using Org.Sdmxsource.Sdmx.Util.Sort;
 using Org.Sdmxsource.Util;
@@ -220,6 +221,13 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer
                                 hierarchyObjects.AddAll(objects.GetMaintainables(maintainableType).Cast<IHierarchyV30>());
                                 WriteStructuresOfType(jsonGenerator, hierarchyObjects, additionalLinks, arrayName,
                                     SdmxJsonHierarchyWriterEngineV2.Instance);
+                                break;
+                            case SdmxStructureEnumType.ValueList:
+                                ISet<IValueListObject> valueLists =
+                                new SortedSet<IValueListObject>(MaintainableSortByIdentifiers<IValueListObject>.Instance);
+                                valueLists.AddAll(objects.GetMaintainables(maintainableType).Cast<IValueListObject>());
+                                WriteStructuresOfType(jsonGenerator, valueLists, additionalLinks, arrayName,
+                                    SdmxJsonValueListWriterEngine.Instance);
                                 break;
 
                             //TODO SDMXCORE other types too

@@ -22,7 +22,9 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Valuelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Valuelist;
 using SdmxCoreTests.TestUtils;
 
 namespace SdmxCoreTests.TestInstances
@@ -65,6 +67,56 @@ namespace SdmxCoreTests.TestInstances
         {
             return GetSymbols("ACY", "VL_SYMBOLS", "1.0.0");
         }
-    }
 
+        internal static IMaintainableObject[] GetComplexSymbols()
+        {
+            var vl = new ValueListMutableCore();
+            TestMaintainableUtil.SetMaintainableProperties(vl, "EXAMPLE", "VL_CURRENCY_SYMBOL", "1.0");
+
+            vl.AddName("en", "Currency Symbol");
+            vl.AddDescription("en", "Enumerated list of currencies identified by symbol");
+
+            void Add(string id, string code, string desc)
+            {
+                var item = new ValueItemMutableCore();
+                item.Id = id;
+                item.AddName("en", code);
+                item.AddDescription("en", desc);
+                vl.AddItem(item);
+            }
+
+            Add("₽", "RUB", "Russian Ruble");
+            Add("₺", "TRY", "Turkish Lira");
+            Add("₩", "KRW", "South Korean Won");
+            Add("₫", "VND", "Vietnamese Đồng");
+            Add("₪", "ILS", "Israeli New Shekel");
+            Add("₱", "PHP", "Philippine Peso");
+            Add("₹", "INR", "Indian Rupee");
+            Add("؋", "AFN", "Afghan Afghani");
+            Add("₮", "MNT", "Mongolian Tögrög");
+            Add("₭", "LAK", "Lao Kip");
+            Add("₴", "UAH", "Ukrainian Hryvnia");
+            Add("₦", "NGN", "Nigerian Naira");
+            Add("₵", "GHS", "Ghanaian Cedi");
+            Add("₲", "PYG", "Paraguayan Guaraní");
+            Add("₡", "CRC", "Costa Rican Colón");
+            Add("₸", "KZT", "Kazakhstani Tenge");
+            Add("₾", "GEL", "Georgian Lari");
+            Add("֏", "AMD", "Armenian Dram");
+            Add("৳", "BDT", "Bangladeshi Taka");
+            Add("៛", "KHR", "Cambodian Riel");
+            Add("₼", "AZN", "Azerbaijani Manat");
+            Add("R$", "BRL", "Brazilian Real");
+            Add("Kč", "CZK", "Czech Koruna");
+            Add("zł", "PLN", "Polish Złoty");
+            Add("₿", "XBT", "Bitcoin sign");
+            Add("🪙", "TEST_SUPP", "Supplementary-plane coin glyph");
+
+            return new IMaintainableObject[]
+            {
+                (IValueListObject)vl.ImmutableInstance
+            };
+        }
+    }
 }
+
