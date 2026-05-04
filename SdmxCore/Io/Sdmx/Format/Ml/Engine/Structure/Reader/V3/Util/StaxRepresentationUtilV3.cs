@@ -63,7 +63,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util
                 {
                     if (nodeName.Equals("TextFormat"))
                     {
-                        bean.TextFormat = StaxTextFormatUtilV3.ProcessBean(reader);
+                        bean.TextFormat = TextFormatUtilV3.ReadTextFormat(reader);
                     }
                     else if (nodeName.Equals("Enumeration"))
                     {
@@ -71,7 +71,7 @@ namespace SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util
                     }
                     else if (nodeName.Equals("EnumerationFormat"))
                     {
-                        bean.TextFormat = StaxTextFormatUtilV3.ProcessBean(reader);
+                        bean.TextFormat = TextFormatUtilV3.ReadTextFormat(reader);
                     }
                     else
                     {

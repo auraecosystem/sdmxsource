@@ -415,6 +415,9 @@
     <None Update="Resources\Engine\Structure\SdmxJsonV2\Hierarchy\TestLevels.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="Resources\Engine\Structure\SdmxJsonV2\Hierarchy\TestHierarchy.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Resources\Engine\Structure\SdmxJsonV2\Hierarchy\TestMultipleHCLs.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
