@@ -55,6 +55,7 @@ namespace SdmxCore.Io.Sdmx.Parsers
             RegisterReader(SdmxJsonStructureMapReaderEngineV2.Instance);
             RegisterReader(SdmxJsonProcessExtReaderEngineV2.Instance);
             RegisterReader(SdmxJsonRepresentationMapReaderEngineV2.Instance);
+            RegisterReader(SdmxJsonHierarchyReaderEngineV2.Instance);
         }
 
         //private void RegisterReader(IJsonMaintainableBeanReaderEngine<IDataStructureObject> instance)
@@ -65,6 +66,10 @@ namespace SdmxCore.Io.Sdmx.Parsers
         protected override IJsonMaintainableBeanReaderEngine<IMaintainableObject> GetReader(string fieldName)
         {
             /* TODO: Handle specific cases for different readers, e.g., geoGridCodelists, geographicCodelists, representationMaps, structureMaps, etc. */
+            if(fieldName == "hierarchies")
+            {
+                return SdmxJsonHierarchyReaderEngineV2.Instance;
+            }
             return base.GetReader(StringUtil.Chop(fieldName));
         }
 

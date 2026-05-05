@@ -1,0 +1,122 @@
+{
+    "meta": {
+        "id": "IREF702301",
+        "test": false,
+        "schema": "https://json.sdmx.org/2.0.0/sdmx-json-structure-schema.json",
+        "prepared": "2024-03-14T00:50:30Z",
+        "contentLanguages": [
+            "en"
+        ],
+        "sender": {
+            "id": "ZZZ"
+        },
+        "receiver": {
+            "id": "not_supplied"
+        }
+    },
+    "data": {
+        "hierarchies": [
+            {
+                "links": [
+                    {
+                        "rel": "self",
+                        "type": "hierarchy",
+                        "uri": "https://json.sdmx.org/2.0.0/sdmx-json-structure-schema.json",
+                        "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Hierarchy=EXAMPLE:HCL_AGE(1.0.0)"
+                    }
+                ],
+                "id": "HCL_AGE",
+                "name": "Example hierarchy using codes from CL_AGE",
+                "names": {
+                    "en": "Example hierarchy using codes from CL_AGE"
+                },
+                "version": "1.0.0",
+                "agencyID": "EXAMPLE",
+                "isExternalReference": false,
+                "hasFormalLevels": false,
+                "level": {
+                    "links": [
+                        {
+                            "rel": "self",
+                            "type": "level",
+                            "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Level=EXAMPLE:HCL_AGE(1.0.0).LEV1"
+                        }
+                    ],
+                    "id": "LEV1",
+                    "name": "Root level",
+                    "names": {
+                        "en": "Root level"
+                    },
+                    "level": {
+                        "links": [
+                            {
+                                "rel": "self",
+                                "type": "level",
+                                "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Level=EXAMPLE:HCL_AGE(1.0.0).LEV2"
+                            }
+                        ],
+                        "id": "LEV2",
+                        "name": "Level 2",
+                        "names": {
+                            "en": "Level 2"
+                        },
+                        "level": {
+                            "links": [
+                                {
+                                    "rel": "self",
+                                    "type": "level",
+                                    "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Level=EXAMPLE:HCL_AGE(1.0.0).LEV3"
+                                }
+                            ],
+                            "id": "LEV3",
+                            "name": "LEV3",
+                            "names": {
+                                "en": "LEV3"
+                            }
+                        }
+                    }
+                },
+                "hierarchicalCodes": [
+                    {
+                        "links": [
+                            {
+                                "rel": "self",
+                                "type": "hierarchicalcode",
+                                "urn": "urn:sdmx:org.sdmx.infomodel.codelist.HierarchicalCode=EXAMPLE:HCL_AGE(1.0.0).Y"
+                            }
+                        ],
+                        "id": "Y",
+                        "code": "urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_AGE(1.0.0).Y",
+                        "level": "LEV1",
+                        "hierarchicalCodes": [
+                            {
+                                "links": [
+                                    {
+                                        "rel": "self",
+                                        "type": "hierarchicalcode",
+                                        "urn": "urn:sdmx:org.sdmx.infomodel.codelist.HierarchicalCode=EXAMPLE:HCL_AGE(1.0.0).M"
+                                    }
+                                ],
+                                "id": "M",
+                                "code": "urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_AGE(1.0.0).M",
+                                "level": "LEV2"
+                            },
+                            {
+                                "links": [
+                                    {
+                                        "rel": "self",
+                                        "type": "hierarchicalcode",
+                                        "urn": "urn:sdmx:org.sdmx.infomodel.codelist.HierarchicalCode=EXAMPLE:HCL_AGE(1.0.0).S"
+                                    }
+                                ],
+                                "id": "S",
+                                "code": "urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_AGE(1.0.0).M",
+                                "level": "LEV2"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

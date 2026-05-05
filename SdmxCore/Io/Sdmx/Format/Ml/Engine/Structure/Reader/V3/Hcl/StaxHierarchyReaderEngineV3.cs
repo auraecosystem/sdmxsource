@@ -33,6 +33,7 @@ using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference;
+using SdmxCore.Io.Sdmx.Format;
 using SdmxCore.Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Util;
 using SdmxCore.IO.Sdmx.Format.Ml.Api.Engine;
 
@@ -163,7 +164,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3.Hcl
                 var nodeName = reader.ElementName;
                 if (nodeName.Equals("CodingFormat"))
                 {
-                    returnBean.CodingFormat = StaxTextFormatUtilV3.ProcessBean(reader);
+                    returnBean.CodingFormat = TextFormatUtilV3.ReadTextFormat(reader);
                     reader.MoveNextNode();
                 }
                 else if (nodeName.Equals("Level"))
