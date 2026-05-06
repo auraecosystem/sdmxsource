@@ -28,7 +28,7 @@ using SdmxCoreTests.TestInstances;
 
 namespace SdmxCoreTests.Format.Json.Engine.Structure.Writer.Generic
 {
-    public class AbstractTestWritingHierarchy : AbstractWriterTests
+    public abstract class AbstractTestWritingHierarchy : AbstractWriterTests
     {
         public AbstractTestWritingHierarchy(string format, IStructureWriterEngine writer)
             : base(SdmxStructureEnumType.HierarchyV30, format, writer)
