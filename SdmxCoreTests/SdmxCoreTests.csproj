@@ -409,6 +409,12 @@
     <None Update="Resources\Engine\Structure\3.0.0\MetadataStructure\TestMsdImportOccurs.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="Resources\Engine\Structure\SdmxJsonV2\HierarchyAssociation\TestAssociationToDimensionContextDataflow.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Engine\Structure\SdmxJsonV2\HierarchyAssociation\TestStub.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
     <None Update="Resources\Engine\Structure\SdmxJsonV2\Hierarchy\TestFormalLevels.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

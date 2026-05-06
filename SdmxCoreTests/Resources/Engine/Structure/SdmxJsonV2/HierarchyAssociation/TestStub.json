@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "id": "IREF732201",
+    "test": false,
+    "schema": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+    "prepared": "2023-03-02T16:07:02Z",
+    "contentLanguages": [
+      "en"
+    ],
+    "sender": {
+      "id": "FusionRegistry"
+    }
+  },
+  "data": {
+    "hierarchyAssociations": [
+      {
+        "links": [
+          {
+            "rel": "self",
+            "href": "https://mystub.com/",
+            "type": "hierarchyassociation",
+            "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+            "urn": "urn:sdmx:org.sdmx.infomodel.codelist.HierarchyAssociation=ACY:H1(1.0.2)"
+          }
+        ],
+        "id": "H1",
+        "name": "TEST",
+        "names": {
+          "en": "TEST"
+        },
+        "version": "1.0.2",
+        "agencyID": "ACY",
+        "isExternalReference": true,
+        "serviceURL":"https://mystub.com/"
+      }
+    ]
+  }
+}

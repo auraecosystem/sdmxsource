@@ -222,6 +222,13 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer
                                 WriteStructuresOfType(jsonGenerator, hierarchyObjects, additionalLinks, arrayName,
                                     SdmxJsonHierarchyWriterEngineV2.Instance);
                                 break;
+                            case SdmxStructureEnumType.HierarchyAssociation:
+                                ISet<IHierarchyAssociation> hierarchyAssociations =
+                                new SortedSet<IHierarchyAssociation>(MaintainableSortByIdentifiers<IHierarchyAssociation>.Instance);
+                                hierarchyAssociations.AddAll(objects.GetMaintainables(maintainableType).Cast<IHierarchyAssociation>());
+                                WriteStructuresOfType(jsonGenerator, hierarchyAssociations, additionalLinks, arrayName,
+                                    SdmxJsonHierarchyAssociationWriterEngineV2.Instance);
+                                break;
                             case SdmxStructureEnumType.ValueList:
                                 ISet<IValueListObject> valueLists =
                                 new SortedSet<IValueListObject>(MaintainableSortByIdentifiers<IValueListObject>.Instance);
