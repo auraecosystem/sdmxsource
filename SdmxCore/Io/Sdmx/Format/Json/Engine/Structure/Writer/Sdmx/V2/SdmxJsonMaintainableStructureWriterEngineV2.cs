@@ -57,6 +57,14 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             {
                 WriteDate(jsonGenerator, "validTo", maintainable.EndDate);
             }
+            if (maintainable.StructureUrl != null)
+            {
+                jsonGenerator.WriteStringField("structureURL", maintainable.StructureUrl.ToString());
+            }
+            if (maintainable.ServiceUrl != null)
+            {
+                jsonGenerator.WriteStringField("serviceURL", maintainable.ServiceUrl.ToString());
+            }
 
             WriteStructureInternal(jsonGenerator, externalLinks, maintainable);
             jsonGenerator.WriteEndObject();
