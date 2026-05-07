@@ -1,0 +1,19 @@
+using SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2;
+using SdmxCore.Io.Sdmx.Parsers;
+using SdmxCoreTests.Format.Json.Reader.Generic;
+
+namespace SdmxCoreTests.Format.Json.Reader.V2
+{
+    /// <summary> 
+    /// Reads in SDMX-JSON version 2.0 format - the files are in src/test/resources/engine/structure/SdmxJsonV2/ValueList 
+    /// and the names follow the test names, which are in the abstract supertype 
+    /// </summary> 
+    public class TestSdmxJsonValueListV2 : AbstractTestReadingValueList
+    {
+
+        public TestSdmxJsonValueListV2() : base("SdmxJsonV2", SdmxJsonStructureReaderManagerV2.Instance)
+        {
+        }
+    }
+
+}
