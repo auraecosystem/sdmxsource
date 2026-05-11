@@ -57,6 +57,7 @@ namespace SdmxCore.Io.Sdmx.Parsers
             RegisterReader(SdmxJsonRepresentationMapReaderEngineV2.Instance);
             RegisterReader(SdmxJsonHierarchyReaderEngineV2.Instance);
             RegisterReader(SdmxJsonValueListReaderEngineV2.Instance);
+            RegisterReader(SdmxJsonHierarchyAssociationEngineV2.Instance);
         }
 
         //private void RegisterReader(IJsonMaintainableBeanReaderEngine<IDataStructureObject> instance)
