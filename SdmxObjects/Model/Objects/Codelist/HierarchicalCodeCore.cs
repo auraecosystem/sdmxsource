@@ -980,10 +980,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 
             if (!string.IsNullOrWhiteSpace(_levelRef))
             {
-                var heirarchy = GetParent<IHierarchy>(false);
+                var hierarchy = GetParent<IHierarchy>(false);
 
-                string[] levelSplit = _levelRef.Split('.');
-                _level = heirarchy.GetLevelAtPosition(levelSplit.Length)?? heirarchy.GetLevelById(_levelRef);
+                //we need the part after the codelist identifier(i.e. after ').' in the value 'urn:sdmx:org.sdmx.infomodel.codelist.Level=EXAMPLE:HCL_AGE(1.0.0-draft).LEV1')
+                string[] split = _levelRef.Split(new[] { ")." }, 2, StringSplitOptions.None);
+
+                string[] levelSplit = split.Length == 2
+                ? split[1].Split(new[] { '.' }, StringSplitOptions.RemoveEmptyEntries)
+                : Array.Empty<string>();
+
+                _level = levelSplit.Length > 0
+                    ? hierarchy.GetLevelAtPosition(levelSplit.Length) ?? hierarchy.GetLevelById(_levelRef)
+                    : hierarchy.GetLevelById(_levelRef);
 
                 if (_level == null)
                 {
@@ -993,13 +1001,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 }
 
                 string levelFullId = _level.GetFullIdPath(false);
-                //if (!levelFullId.Equals(this._levelRef))
-                //{
-                //    throw new SdmxSemmanticException(
-                //        "Hierarchical Code IsError - Could not find level with id '" + this._levelRef
-                //        + "', Level id at depth '" + levelSplit.Length + "' is '" + levelFullId
-                //        + "', ensure the Level Reference is dot '.' seperated e.g. L1.L2.L3 (where L1 is the Id of the first level, L2 is the Id of the second level and L3 is the id of the third level) ");
-                //}
             }
             else
             {

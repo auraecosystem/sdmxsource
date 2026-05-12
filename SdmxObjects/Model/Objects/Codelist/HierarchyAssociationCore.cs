@@ -122,6 +122,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 {
                     throw new SdmxSemmanticException("Hierarchy Association is missing reference to Maintainable");
                 }
+                if (contextRef == default)
+                {
+                    throw new SdmxSemmanticException("A non stub hierarchy association must have a context structure reference");
+                }
+
             }
         }
 
