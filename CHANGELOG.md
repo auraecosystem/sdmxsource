@@ -1,5 +1,22 @@
 # Changelog
 
+## sdmxsource.net v10.14.0 (2026-05-29)
+
+### Details v10.14.0
+
+1. Add support for JSON reader,writer for vaious structures
+
+### Tickets v10.14.0
+
+The following new features added:
+
+- SDMXRI-2908 SdmxSource .NET ValueList JSON 2.0.0 reader
+- SDMXRI-2909 SdmxSource .NET ValueList JSON 2.0.0 writer
+- SDMXRI-2918 SdmxSource .NET Hierarchy JSON 2.0.0 reader
+- SDMXRI-2920 SdmxSource .NET HierarchyAssociation JSON 2.0.0 writer
+- SDMXRI-2922 SdmxSource .NET HierarchyAssociation JSON 2.0.0 reader
+
+
 ## sdmxsource.net v10.13.0 (2026-04-24)
 
 ### Details v10.13.0
