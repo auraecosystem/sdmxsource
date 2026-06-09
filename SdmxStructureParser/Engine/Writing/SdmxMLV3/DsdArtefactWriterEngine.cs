@@ -74,7 +74,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
                 if (ObjectUtil.ValidCollection(dsd.Measures))
                 {
                     writer.WriteStartElement("MeasureList", SdmxConstants.StructureNs300);
-                    base.Write(dsd.MeasureList, writer);
+                    base.WriteIdentifiable(dsd.MeasureList, writer);
                     foreach (IMeasure measure in dsd.Measures)
                     {
                         writer.WriteStartElement("Measure", SdmxConstants.StructureNs300);
@@ -96,7 +96,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
             {
 
                 writer.WriteStartElement("AttributeList", SdmxConstants.StructureNs300);
-                base.Write(dsd.AttributeList, writer);
+                base.WriteIdentifiable(dsd.AttributeList, writer);
                 if (ObjectUtil.ValidCollection(dsd.Attributes))
                 {
                     foreach (IAttributeObject attribute in dsd.Attributes)
@@ -122,7 +122,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
             if (dsd.DimensionList != null)
             {
                 writer.WriteStartElement("DimensionList", SdmxConstants.StructureNs300);
-                base.Write(dsd.DimensionList, writer);
+                base.WriteIdentifiable(dsd.DimensionList, writer);
                 // measure dimension is a normal dimension in SDMX 3.0.0
                 foreach (IDimension dimension in dsd.GetDimensions(SdmxStructureEnumType.Dimension, SdmxStructureEnumType.MeasureDimension))
                 {
@@ -146,7 +146,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
                 foreach (IGroup group in dsd.Groups)
                 {
                     writer.WriteStartElement("Group", SdmxConstants.StructureNs300);
-                    base.Write(group, writer);
+                    base.WriteIdentifiable(group, writer);
                     foreach (string dimensionRef in group.DimensionRefs)
                     {
                         writer.WriteStartElement("GroupDimension", SdmxConstants.StructureNs300);
@@ -163,7 +163,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
         private static void Write(IMetadataAttributeUsage metadataAttribute, XmlWriter writer)
         {
             writer.WriteStartElement("MetadataAttributeUsage", SdmxConstants.StructureNs300);
-            AnnotableWriter.WriteAnnotations(metadataAttribute, writer);
+            AnnotableWriter.WriteAnnotations(metadataAttribute.Annotations, writer);
             //
             writer.WriteStartElement("MetadataAttributeReference", SdmxConstants.StructureNs300);
             writer.WriteString(metadataAttribute.MetadataAttributeReference);

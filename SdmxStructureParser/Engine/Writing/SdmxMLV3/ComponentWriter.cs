@@ -39,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
 
         public void Write(IComponent componentObject, XmlWriter writer)
         {
-            _identifiableWriter.Write(componentObject, writer);
+            _identifiableWriter.WriteIdentifiable(componentObject, writer);
             if (componentObject.ConceptRef != null) 
             {
                 writer.WriteStartElement("ConceptIdentity", SdmxConstants.StructureNs300);

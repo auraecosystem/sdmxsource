@@ -22,26 +22,38 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System.Collections.Generic;
 using System.Xml;
+using Estat.Sri.SdmxParseBase.Engine;
+using Io.Sdmx.Utils.Sdmx.Structure;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Util.Objects;
 using Org.Sdmxsource.Util;
 
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
 {
     public abstract class AnnotableWriter
     {
-        public void Write(IAnnotableObject annotable, XmlWriter writer)
+        public void WriteAnnotable(IAnnotableObject annotable, XmlWriter writer)
         {
-            WriteAnnotations(annotable, writer);
+            WriteAnnotations(annotable.Annotations, writer);
         }
 
-        public static void WriteAnnotations(IAnnotableObject annotable, XmlWriter writer)
+        protected void WriteAnnotable(IMaintainableObject maintainable, XmlWriter writer)
         {
-            if (annotable != null && ObjectUtil.ValidCollection(annotable.Annotations))  
+            IList<IAnnotation> annotations = maintainable.Annotations;
+            MaintainableUtil.AddSdmx3Annotation(maintainable, annotations);
+            WriteAnnotations(annotations, writer);
+        }
+
+        public static void WriteAnnotations(IList<IAnnotation> annotations, XmlWriter writer)
+        {
+            if (ObjectUtil.ValidCollection(annotations))  
             {
                 writer.WriteStartElement("Annotations", SdmxConstants.CommonNs300);
-                foreach (var annotation in annotable.Annotations) 
+                foreach (var annotation in annotations) 
                 {
                     writer.WriteStartElement("Annotation", SdmxConstants.CommonNs300);
                     CommonWriter.WriteAttributeIfNotNull("id", annotation.Id, writer);

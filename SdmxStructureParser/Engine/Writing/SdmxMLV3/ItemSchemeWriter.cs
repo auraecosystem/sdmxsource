@@ -69,7 +69,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
         /// <param name="writer">The xml writer.</param>
         protected void Write(IItemObject item, string parentItem, XmlWriter writer)
         {
-            base.Write(item, writer);
+            base.WriteNameable(item, writer);
             if (ObjectUtil.ValidString(parentItem))
             {
                 writer.WriteStartElement("Parent", SdmxConstants.StructureNs300);

@@ -36,10 +36,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
             _config = config;
         }
 
-        public void Write(IIdentifiableObject identifiableObject, XmlWriter writer)
+        public void WriteIdentifiable(IIdentifiableObject identifiableObject, XmlWriter writer)
         {
             WriteIdentifiableAttribute(identifiableObject, writer, _config);
-            base.Write(identifiableObject, writer);
+            base.WriteAnnotable(identifiableObject, writer);
+        }
+
+        protected void WriteIdentifiable(IMaintainableObject identifiableBean, XmlWriter writer)
+        {
+            WriteIdentifiableAttribute(identifiableBean, writer, _config);
+            base.WriteAnnotable(identifiableBean, writer);
         }
 
         private static void WriteIdentifiableAttribute(IIdentifiableObject identifiableObject, XmlWriter writer, WriterConfig config)
@@ -47,7 +53,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
             CommonWriter.WriteAttributeIfNotNull("id", identifiableObject.Id, writer);
             CommonWriter.WriteUrn(identifiableObject, writer, config);
             CommonWriter.WriteAttributeAsStringIfNotNull("uri", identifiableObject.Uri, writer);
-
         }
     }
 }
