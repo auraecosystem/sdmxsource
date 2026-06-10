@@ -34,9 +34,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
         {
         }
 
-        public virtual void Write(INameableObject what, XmlWriter writer)
+        public virtual void WriteNameable(INameableObject what, XmlWriter writer)
         {
-            base.Write(what, writer);
+            base.WriteIdentifiable(what, writer);
+            WriteText(what, writer);
+        }
+
+        public virtual void WriteNameable(IMaintainableObject what, XmlWriter writer)
+        {
+            base.WriteIdentifiable(what, writer);
             WriteText(what, writer);
         }
 

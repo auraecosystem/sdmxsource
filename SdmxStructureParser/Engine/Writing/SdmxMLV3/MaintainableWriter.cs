@@ -71,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
             WriteMaintainableAttributes(sdmxObject, writer);
             WriteAttributes(sdmxObject, writer);
 
-            base.Write(sdmxObject, writer);
+            base.WriteNameable(sdmxObject, writer);
 
             WriteElements(sdmxObject, writer);
 

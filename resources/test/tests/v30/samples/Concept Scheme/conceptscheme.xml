@@ -9,6 +9,12 @@
     <mes:Structures>
         <str:ConceptSchemes>
             <str:ConceptScheme urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.ConceptScheme=ECB:ECB_CONCEPTS(1.0)" isExternalReference="false" agencyID="ECB" id="ECB_CONCEPTS" version="1.0">
+				<com:Annotations>
+                    <com:Annotation>
+                        <com:AnnotationType>NonFinalArtefact</com:AnnotationType>
+                        <com:AnnotationText xml:lang="en">false</com:AnnotationText>
+                    </com:Annotation>
+                </com:Annotations>
                 <com:Name xml:lang="en">ECB concepts</com:Name>
                 <str:Concept urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ECB:ECB_CONCEPTS(1.0).COUNT_AREA" id="COUNT_AREA">
                     <com:Name xml:lang="en">Counterpart area</com:Name>

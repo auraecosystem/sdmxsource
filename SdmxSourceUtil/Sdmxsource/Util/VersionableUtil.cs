@@ -80,7 +80,7 @@ namespace Org.Sdmxsource.Util
         ///   X.Y.Z is valid in 2.x
         ///  What is not valid in 2.1 is X.Y.Z-extension
         /// </summary>
-        private static readonly Regex _valid2xOnly = new Regex("^[0-9]\\.[0-9]$", RegexOptions.Compiled);
+        private static readonly Regex _valid2xOnly = new Regex("^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$", RegexOptions.Compiled);
 
         /// <summary>
         ///     The version regex matching for wildcards.
