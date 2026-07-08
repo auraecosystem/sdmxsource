@@ -60,6 +60,8 @@ namespace Org.Sdmxsource.Util
 
         private static AsyncLocal<MetadataLevel> _metadataLevel = new AsyncLocal<MetadataLevel>() { Value = MetadataLevel.GetFromEnum(MetadataLevelEnumType.All) };
 
+        private static AsyncLocal<long?> _mappingSetId = new AsyncLocal<long?>();
+
         /// <summary>
         /// Initializes a new instance of the <see cref="HeaderScope" /> class.
         /// </summary>
@@ -95,6 +97,15 @@ namespace Org.Sdmxsource.Util
 
             _writeUrn.Value = writeUrn;
             _requestAborted.Value = requestAborted;
+        }
+
+        /// <summary>
+        /// Gets or sets the mapping set id from the current request route.
+        /// </summary>
+        public static long? MappingSetId
+        {
+            get => _mappingSetId.Value;
+            set => _mappingSetId.Value = value;
         }
 
         /// <summary>
@@ -251,6 +262,7 @@ namespace Org.Sdmxsource.Util
             if (disposing)
             {
                 _range.Value = null;
+                _mappingSetId.Value = null;
             }
         }
     }
