@@ -982,16 +982,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             {
                 var hierarchy = GetParent<IHierarchy>(false);
 
-                //we need the part after the codelist identifier(i.e. after ').' in the value 'urn:sdmx:org.sdmx.infomodel.codelist.Level=EXAMPLE:HCL_AGE(1.0.0-draft).LEV1')
-                string[] split = _levelRef.Split(new[] { ")." }, 2, StringSplitOptions.None);
+                ////we need the part after the codelist identifier(i.e. after ').' in the value 'urn:sdmx:org.sdmx.infomodel.codelist.Level=EXAMPLE:HCL_AGE(1.0.0-draft).LEV1')
+                //string[] split = _levelRef.Split(new[] { ")." }, 2, StringSplitOptions.None);
 
-                string[] levelSplit = split.Length == 2
-                ? split[1].Split(new[] { '.' }, StringSplitOptions.RemoveEmptyEntries)
-                : Array.Empty<string>();
+                //string[] levelSplit = split.Length == 2
+                //? split[1].Split(new[] { '.' }, StringSplitOptions.RemoveEmptyEntries)
+                //: Array.Empty<string>();
 
-                _level = levelSplit.Length > 0
-                    ? hierarchy.GetLevelAtPosition(levelSplit.Length) ?? hierarchy.GetLevelById(_levelRef)
-                    : hierarchy.GetLevelById(_levelRef);
+
+                string[] levelSplit = _levelRef.Split(['.'],StringSplitOptions.RemoveEmptyEntries);
+
+                _level = hierarchy.GetLevelById(_levelRef);
+
+                if (_level == null && levelSplit.Length > 1)
+                {
+                    _level = hierarchy.GetLevelAtPosition(levelSplit.Length);
+                }
 
                 if (_level == null)
                 {

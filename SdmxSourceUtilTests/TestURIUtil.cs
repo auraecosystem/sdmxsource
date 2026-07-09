@@ -63,7 +63,7 @@ namespace SdmxSourceUtilTests
         /// <param name="location">
         /// The location.
         /// </param>
-        [TestCase("https://registry.sdmx.org/schemas/v2_0/SDMXMessage.xsd")]
+        [TestCase("https://xml.sdmx.org/2.0/SDMXMessage.xsd")]
         [Category("RequiresInternet")]
         public void TestGetFileFromUri(string location)
         {

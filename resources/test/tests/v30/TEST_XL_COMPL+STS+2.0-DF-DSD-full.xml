@@ -6246,6 +6246,12 @@
     </str:Codelists>
     <str:ConceptSchemes>
       <str:ConceptScheme agencyID="TEST_XL_COMPL" version="1.0" validFrom="2007-01-01T00:00:00" validTo="2007-12-31T00:00:00" id="STS_SCHEME" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.ConceptScheme=TEST_XL_COMPL:STS_SCHEME(1.0)">
+        <com:Annotations>
+          <com:Annotation>
+            <com:AnnotationType>NonFinalArtefact</com:AnnotationType>
+            <com:AnnotationText xml:lang="en">true</com:AnnotationText>
+          </com:Annotation>
+        </com:Annotations>
         <com:Name xml:lang="en">Short Term Statistics Concepts</com:Name>
         <str:Concept id="ADJUSTMENT" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST_XL_COMPL:STS_SCHEME(1.0).ADJUSTMENT">
           <com:Name xml:lang="en">Adjustment indicator</com:Name>
@@ -6367,12 +6373,24 @@
     </str:ConceptSchemes>
     <str:Dataflows>
       <str:Dataflow agencyID="TEST_XL_COMPL" version="2.0" id="SSTSCONS_PROD_M" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=TEST_XL_COMPL:SSTSCONS_PROD_M(2.0)">
+        <com:Annotations>
+          <com:Annotation>
+            <com:AnnotationType>NonFinalArtefact</com:AnnotationType>
+            <com:AnnotationText xml:lang="en">true</com:AnnotationText>
+          </com:Annotation>
+        </com:Annotations>
         <com:Name xml:lang="en">Production in construction, total, building construction, civil engineering (Monthly)</com:Name>
         <str:Structure>urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=TEST_XL_COMPL:STS(2.0)</str:Structure>
       </str:Dataflow>
     </str:Dataflows>
     <str:DataStructures>
       <str:DataStructure agencyID="TEST_XL_COMPL" version="2.0" validFrom="2007-11-01T00:00:00" validTo="2007-12-31T00:00:00" id="STS" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=TEST_XL_COMPL:STS(2.0)">
+        <com:Annotations>
+          <com:Annotation>
+            <com:AnnotationType>NonFinalArtefact</com:AnnotationType>
+            <com:AnnotationText xml:lang="en">true</com:AnnotationText>
+          </com:Annotation>
+        </com:Annotations>
         <com:Name xml:lang="en">Short Term Statistics</com:Name>
         <str:DataStructureComponents>
           <str:DimensionList id="DimensionDescriptor" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DimensionDescriptor=TEST_XL_COMPL:STS(2.0).DimensionDescriptor">

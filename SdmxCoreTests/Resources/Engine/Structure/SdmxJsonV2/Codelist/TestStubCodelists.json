@@ -40,6 +40,7 @@
         "version": "1.1",
         "agencyID": "ECB",
         "isExternalReference": true,
+        "structureURL": "http://example.com/rest/codelist/ECB/CL_ADJUSTMENT/1.1",
         "validFrom": "2007-01-01T00:00:00",
         "isPartial": false
       },
@@ -70,6 +71,7 @@
         "version": "1.0",
         "agencyID": "ECB",
         "isExternalReference": true,
+        "structureURL": "http://example.com/rest/codelist/ECB/CL_AREAS/1.0",
         "isPartial": false
       }
     ]

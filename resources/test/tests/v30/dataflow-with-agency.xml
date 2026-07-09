@@ -159,6 +159,12 @@ The main objectives of the Bank are listed and prioritized in the Bank of Israel
     </str:AgencySchemes>
     <str:Codelists>
       <str:Codelist id="CL_ACTIVITY" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_ACTIVITY(1.10)" version="1.10" agencyID="ESTAT" isExternalReference="false">
+        <com:Annotations>
+          <com:Annotation>
+            <com:AnnotationType>NonFinalArtefact</com:AnnotationType>
+            <com:AnnotationText xml:lang="en">true</com:AnnotationText>
+          </com:Annotation>
+        </com:Annotations>
         <com:Name xml:lang="en">Industrial activity code list</com:Name>
         <str:Code id="A" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_ACTIVITY(1.10).A">
           <com:Name xml:lang="en">Agriculture, forestry and fishing</com:Name>
@@ -1423,6 +1429,12 @@ This codelist is based on the codelist CL_SEASONAL_ADJUST+1.0 in which the code 
         </str:Code>
       </str:Codelist>
       <str:Codelist id="CL_INSTR_ASSET" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_INSTR_ASSET(1.13)" version="1.13" agencyID="ESTAT" isExternalReference="false">
+        <com:Annotations>
+          <com:Annotation>
+            <com:AnnotationType>NonFinalArtefact</com:AnnotationType>
+            <com:AnnotationText xml:lang="en">true</com:AnnotationText>
+          </com:Annotation>
+        </com:Annotations>
         <com:Name xml:lang="en">Instrument and Assets Classification</com:Name>
         <str:Code id="_Z" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_INSTR_ASSET(1.13)._Z">
           <com:Name xml:lang="en">Not applicable</com:Name>
@@ -3289,6 +3301,12 @@ In some data flow definitions the integrity rules are shown in a different forma
         </str:Code>
       </str:Codelist>
       <str:Codelist id="CL_NA_STO" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_NA_STO(1.15)" version="1.15" agencyID="ESTAT" isExternalReference="false">
+        <com:Annotations>
+          <com:Annotation>
+            <com:AnnotationType>NonFinalArtefact</com:AnnotationType>
+            <com:AnnotationText xml:lang="en">true</com:AnnotationText>
+          </com:Annotation>
+        </com:Annotations>
         <com:Name xml:lang="en">Stocks, Transactions, Other Flows</com:Name>
         <str:Code id="ACT" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_NA_STO(1.15).ACT">
           <com:Name xml:lang="en">Economically active population</com:Name>
@@ -5245,6 +5263,12 @@ IN=IN1+IN2</com:Description>
         </str:Code>
       </str:Codelist>
       <str:Codelist id="CL_NA_TABLEID" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_NA_TABLEID(1.10)" version="1.10" agencyID="ESTAT" isExternalReference="false">
+        <com:Annotations>
+          <com:Annotation>
+            <com:AnnotationType>NonFinalArtefact</com:AnnotationType>
+            <com:AnnotationText xml:lang="en">true</com:AnnotationText>
+          </com:Annotation>
+        </com:Annotations>
         <com:Name xml:lang="en">NA Table IDs</com:Name>
         <str:Code id="ECB_GFS_1A" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_NA_TABLEID(1.10).ECB_GFS_1A">
           <com:Name xml:lang="en">ECB GFS Guideline, Table 1A: Government revenue and expenditure</com:Name>
@@ -22091,6 +22115,12 @@ IN=IN1+IN2</com:Description>
         </str:Code>
       </str:Codelist>
       <str:Codelist id="CL_SECTOR" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_SECTOR(1.14)" version="1.14" agencyID="ESTAT" isExternalReference="false">
+        <com:Annotations>
+          <com:Annotation>
+            <com:AnnotationType>NonFinalArtefact</com:AnnotationType>
+            <com:AnnotationText xml:lang="en">true</com:AnnotationText>
+          </com:Annotation>
+        </com:Annotations>
         <com:Name xml:lang="en">Sector codes</com:Name>
         <str:Code id="_Z" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_SECTOR(1.14)._Z">
           <com:Name xml:lang="en">Not applicable</com:Name>
@@ -23242,6 +23272,12 @@ S1U=S11+S14+S15+S1312+S1313+S1314</com:Description>
         </str:Code>
       </str:Codelist>
       <str:Codelist id="CL_AREA" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_AREA(1.16)" version="1.16" agencyID="IMF" isExternalReference="false">
+        <com:Annotations>
+          <com:Annotation>
+            <com:AnnotationType>NonFinalArtefact</com:AnnotationType>
+            <com:AnnotationText xml:lang="en">true</com:AnnotationText>
+          </com:Annotation>
+        </com:Annotations>
         <com:Name xml:lang="en">Area code list</com:Name>
         <str:Code id="_X" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=IMF:CL_AREA(1.16)._X">
           <com:Name xml:lang="en">Not allocated/ unspecified</com:Name>
@@ -26168,6 +26204,12 @@ W12=W1-1A-W19</com:Description>
         </str:Code>
       </str:Codelist>
       <str:Codelist id="CL_ORGANISATION" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_ORGANISATION(1.13)" version="1.13" agencyID="IMF" isExternalReference="false">
+        <com:Annotations>
+          <com:Annotation>
+            <com:AnnotationType>NonFinalArtefact</com:AnnotationType>
+            <com:AnnotationText xml:lang="en">true</com:AnnotationText>
+          </com:Annotation>
+        </com:Annotations>
         <com:Name xml:lang="en">Compiling organisation code list</com:Name>
         <str:Code id="1A0" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=IMF:CL_ORGANISATION(1.13).1A0">
           <com:Name xml:lang="en">International organisations</com:Name>
@@ -29171,6 +29213,12 @@ W12=W1-1A-W19</com:Description>
         </str:Code>
       </str:Codelist>
       <str:Codelist id="CL_UNIT" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_UNIT(1.17)" version="1.17" agencyID="IMF" isExternalReference="false">
+        <com:Annotations>
+          <com:Annotation>
+            <com:AnnotationType>NonFinalArtefact</com:AnnotationType>
+            <com:AnnotationText xml:lang="en">true</com:AnnotationText>
+          </com:Annotation>
+        </com:Annotations>
         <com:Name xml:lang="en">Unit of measure code list</com:Name>
         <str:Code id="_T" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=IMF:CL_UNIT(1.17)._T">
           <com:Name xml:lang="en">All currencies</com:Name>
@@ -31193,6 +31241,12 @@ W12=W1-1A-W19</com:Description>
     </str:Codelists>
     <str:ConceptSchemes>
       <str:ConceptScheme agencyID="ESTAT" version="1.16" id="CS_NA" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.ConceptScheme=ESTAT:CS_NA(1.16)">
+        <com:Annotations>
+          <com:Annotation>
+            <com:AnnotationType>NonFinalArtefact</com:AnnotationType>
+            <com:AnnotationText xml:lang="en">true</com:AnnotationText>
+          </com:Annotation>
+        </com:Annotations>
         <com:Name xml:lang="en">List of concepts for National Accounts DSDs</com:Name>
         <str:Concept id="FREQ" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(1.16).FREQ">
           <com:Name xml:lang="en">Frequency</com:Name>
@@ -31578,12 +31632,24 @@ W12=W1-1A-W19</com:Description>
     </str:DataConstraints>
     <str:Dataflows>
       <str:Dataflow agencyID="ESTAT" version="6.0" id="NAREG_T1001_A" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=ESTAT:NAREG_T1001_A(6.0)">
+        <com:Annotations>
+          <com:Annotation>
+            <com:AnnotationType>NonFinalArtefact</com:AnnotationType>
+            <com:AnnotationText xml:lang="en">true</com:AnnotationText>
+          </com:Annotation>
+        </com:Annotations>
         <com:Name xml:lang="en">NA Regional Statistics</com:Name>
         <str:Structure>urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ESTAT:NA_REG(6.0)</str:Structure>
       </str:Dataflow>
     </str:Dataflows>
     <str:DataStructures>
       <str:DataStructure agencyID="ESTAT" version="6.0" id="NA_REG" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ESTAT:NA_REG(6.0)">
+        <com:Annotations>
+          <com:Annotation>
+            <com:AnnotationType>NonFinalArtefact</com:AnnotationType>
+            <com:AnnotationText xml:lang="en">true</com:AnnotationText>
+          </com:Annotation>
+        </com:Annotations>
         <com:Name xml:lang="en">NA Regional Statistics</com:Name>
         <str:DataStructureComponents>
           <str:DimensionList id="DimensionDescriptor" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DimensionDescriptor=ESTAT:NA_REG(6.0).DimensionDescriptor">
