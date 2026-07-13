@@ -76,7 +76,7 @@ namespace Org.Sdmxsource.Sdmx.Sdmxobjects.Model.Objects.Base
         ////////////DEEP EQUALS							 //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         //@Override
-        public bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties, IDiffReport diffReport)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties, IDiffReport diffReport)
         {
             if (sdmxObject == null)
             {

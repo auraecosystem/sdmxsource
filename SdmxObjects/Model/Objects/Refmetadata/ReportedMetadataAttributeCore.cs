@@ -106,7 +106,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Refmetadata
         ////////////DEEP EQUALS							 //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         //@Override
-        public bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties, IDiffReport diff)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties, IDiffReport diff)
         {
             if (sdmxObject == null)
             {

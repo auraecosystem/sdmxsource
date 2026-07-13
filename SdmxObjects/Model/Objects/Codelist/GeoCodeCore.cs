@@ -30,6 +30,7 @@ using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
 using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Diff;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
@@ -154,7 +155,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         ////////////DEEP EQUALS							 //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
-        public bool DeepEquals(ISdmxObject obj, bool includeFinalProperties, DiffReport diff)
+        public override bool DeepEquals(ISdmxObject obj, bool includeFinalProperties, IDiffReport diff)
         {
             if (obj == null)
             {
