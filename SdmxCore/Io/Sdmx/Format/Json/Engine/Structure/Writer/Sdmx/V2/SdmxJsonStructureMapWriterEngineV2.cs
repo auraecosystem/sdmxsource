@@ -66,8 +66,15 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
      
         protected override void WriteStructureInternal(JsonGenerator writer, IExternalMaintainableLinks externalLinks, IStructureMapV3Object maint)
         {
-            writer.WriteStringField("source", maint.SourceRef.TargetUrn.ToString());
-            writer.WriteStringField("target", maint.TargetRef.TargetUrn.ToString());
+            SdmxJsonStaticHelper.WriteNonNullString(
+                writer,
+                "source",
+                maint.SourceRef?.TargetUrn?.ToString());
+
+            SdmxJsonStaticHelper.WriteNonNullString(
+                writer,
+                "target",
+                maint.TargetRef?.TargetUrn?.ToString());
 
             WriteEpochMaps(maint.EpochMap, writer);
             WriteTimePatternMaps(maint.TimePatternMaps, writer);

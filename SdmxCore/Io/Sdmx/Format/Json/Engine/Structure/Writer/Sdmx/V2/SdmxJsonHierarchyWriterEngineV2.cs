@@ -150,7 +150,7 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
                     SdmxJsonStaticHelper.WriteNonNullString(
                         jsonGenerator,
                         "level",
-                        hierarchicalCodeBean.GetLevel(false).Urn.ToString());
+                        hierarchicalCodeBean.GetLevel(false).Id);
                 }
 
                 jsonGenerator.WriteEndObject();

@@ -64,6 +64,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
             {SdmxStructureEnumType.OrganisationSchemeMapV30, "organisationschememap"},
             {SdmxStructureEnumType.ContentConstraint, "dataconstraint"},
             {SdmxStructureEnumType.MetadataConstraint, "metadataconstraint"},
+            {SdmxStructureEnumType.StructureSet, "structuremap" },
             {SdmxStructureEnumType.Any, "*"},
         };
         private StringBuilder stringBuilder;
