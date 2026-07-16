@@ -383,6 +383,30 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <returns></returns>
         public ILevelObject GetLevelById(string levelId)
         {
+            ILevelObject currentLevel = _level;
+
+            while (currentLevel != null)
+            {
+                if (currentLevel.GetFullIdPath(false).Equals(levelId))
+                {
+                    return currentLevel;
+                }
+
+                currentLevel = currentLevel.ChildLevel;
+            }
+
+            currentLevel = _level;
+
+            while (currentLevel != null)
+            {
+                if (currentLevel.Id.Equals(levelId))
+                {
+                    return currentLevel;
+                }
+
+                currentLevel = currentLevel.ChildLevel;
+            }
+
             return null;
         }
         /// <summary>
