@@ -160,10 +160,8 @@ pipeline {
             env.BUILD_DATE=new Date().format("yyyy-MM-dd", TimeZone.getTimeZone("UTC"));
           }
         }
-        dir('workdir') {
-          zip(zipFile:"sdmxsource.net_${env.VERSION_CUR}-${env.BUILD_DATE}.zip", dir: "package", archive: false)
-          archiveArtifacts(artifacts: "sdmxsource.net_${env.VERSION_CUR}-${env.BUILD_DATE}.zip", onlyIfSuccessful: true)
-        }
+        zip(zipFile:"sdmxsource.net_${env.VERSION_CUR}-${env.BUILD_DATE}.zip", dir: "workdir/package", archive: false)
+        archiveArtifacts(artifacts: "sdmxsource.net_${env.VERSION_CUR}-${env.BUILD_DATE}.zip", onlyIfSuccessful: true)
       }
     }
   }
