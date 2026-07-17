@@ -39,17 +39,17 @@ pipeline {
         dir ('tools') {
           sh 'chmod +x *.sh'
           sh 'env'
-          env.NUGET_REPO=env.BASE_NUGET_REPO + env.GIT_BRANCH
-          sh '[ ! -d "$NUGET_REPO" ] && mkdir -p "$NUGET_REPO"'
         }
       }
     }
     stage ('Build nuget.config') {
       steps {
-        env.NUGET_REPO=env.BASE_NUGET_REPO + env.GIT_BRANCH
-        sh '[ ! -d "$NUGET_REPO" ] && mkdir -p "$NUGET_REPO"'
-        echo "NUGET_REPO=" + env.NUGET_REPO
+        script {
+          env.NUGET_REPO=env.BASE_NUGET_REPO + env.GIT_BRANCH
+          echo "NUGET_REPO=" + env.NUGET_REPO
+        }
         sh 'test -n "$NUGET_REPO"'
+        sh '[ ! -d "$NUGET_REPO" ] && mkdir -p "$NUGET_REPO"'
         sh './tools/create-nuget-config.sh "$NUGET_REPO"'
       }
     }
