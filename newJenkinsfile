@@ -28,10 +28,6 @@ pipeline {
 //    DOTNET_CLI_HOME = "/tmp/DOTNET_CLI_HOME"
     BASH_ENV='/.profile'
   }
-  tools {
- //   dotnetsdk 'dotnet8'
-    nodejs "Latest"
-  }
   stages {
     stage ('Clean') {
       steps {
@@ -43,6 +39,8 @@ pipeline {
         dir ('tools') {
           sh 'chmod +x *.sh'
           sh 'env'
+          env.NUGET_REPO=env.BASE_NUGET_REPO + env.GIT_BRANCH
+          sh '[ ! -d "$NUGET_REPO" ] && mkdir -p "$NUGET_REPO"'
         }
       }
     }
