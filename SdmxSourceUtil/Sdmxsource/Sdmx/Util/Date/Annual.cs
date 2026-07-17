@@ -288,5 +288,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             string format = time.Offset == TimeSpan.Zero ? SdmxDateTimeFormat : SdmxDateTimeFormatWithOffSet;
             return time.ToString(format, fmt);
         }
+
+        string IPeriodicity.SdmxDateTimeFormat => SdmxDateTimeFormat;
     }
+
 }

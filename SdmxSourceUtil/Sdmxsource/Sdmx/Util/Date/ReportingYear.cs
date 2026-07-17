@@ -274,6 +274,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             return base.EnsureIncludesWholeYear(startPeriod);
         }
-      
+        string IPeriodicity.SdmxDateTimeFormat => SdmxDateTimeFormat;
     }
 }

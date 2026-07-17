@@ -453,6 +453,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             var ret = new DateTimeOffset(year, 1, 4, 0, 0, 0, startPeriod.Offset).AddDays((weekOfYear - 1) * 7);
             int normalizeDayOfWeek = ((int)_calendar.GetDayOfWeek(ret.DateTime) + 6) % 7;
             return ret.AddDays(-normalizeDayOfWeek);
-        }      
+        }
+
+        string IPeriodicity.SdmxDateTimeFormat => SdmxDateTimeFormat;
     }
 }

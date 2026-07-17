@@ -25,7 +25,8 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-
+using System.Text;
+using System.Text.RegularExpressions;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Sdmx.Api.Model.Base;
@@ -942,6 +943,50 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                 returnList.Add(FormatDate(pointer, format));
                 pointer = periodicity.AddPeriod(pointer);
             }
-        }     
+        }
+
+        public static string ToSqlLikePattern(string sdmxDateTimeFormat)
+        {
+            if (string.IsNullOrEmpty(sdmxDateTimeFormat))
+            {
+                throw new ArgumentException(
+                    "SDMX date-time format cannot be null or empty.",
+                    nameof(sdmxDateTimeFormat));
+            }
+
+            // Formats such as:
+            // {0:yyyy}-W{1:00}
+            // {0:yyyy}-D{1:000}
+            if (sdmxDateTimeFormat.Contains("{"))
+            {
+                return Regex.Replace(
+                    sdmxDateTimeFormat,
+                    @"\{\d+:([^}]+)\}",
+                    match => ToSqlLikePattern(match.Groups[1].Value));
+            }
+
+            var result = new StringBuilder(sdmxDateTimeFormat.Length);
+            bool literal = false;
+
+            foreach (char character in sdmxDateTimeFormat)
+            {
+                if (character == '\'')
+                {
+                    literal = !literal;
+                    continue;
+                }
+
+                result.Append(literal ? character : '_');
+            }
+
+            return result.ToString();
+        }
+
+        public static string ToSqlLikePattern(ISdmxDate date)
+        {
+            IPeriodicity periodicity = PeriodicityFactory.Create(date.TimeFormatOfDate.EnumType);
+
+            return ToSqlLikePattern(periodicity.SdmxDateTimeFormat);
+        }
     }
 }

@@ -33,6 +33,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
     /// </summary>
     public class Quarterly : BasePeriodicity, IPeriodicity
     {
+        public const string SdmxDateTimeFormat = "yyyy'-Q'0";
         /// <summary>
         ///     When the period digit starts
         /// </summary>
@@ -193,5 +194,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             return ToString(time);
         }
+        string IPeriodicity.SdmxDateTimeFormat => SdmxDateTimeFormat;
     }
 }

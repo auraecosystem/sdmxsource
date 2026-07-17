@@ -185,5 +185,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <param name="startPeriod"></param>
         /// <returns>The normalized start period</returns>
         DateTimeOffset EnsureBeginingOfPeriod(DateTimeOffset startPeriod);
+
+        /// <summary>
+        /// Gets the complete SDMX date-time format used by this periodicity.
+        /// </summary>
+        string SdmxDateTimeFormat { get; }
     }
 }

@@ -224,6 +224,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             throw new NotImplementedException();
         }
-      
+
+        string IPeriodicity.SdmxDateTimeFormat => "";
     }
 }
