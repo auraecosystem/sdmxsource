@@ -39,6 +39,7 @@ pipeline {
         dir ('tools') {
           sh 'chmod +x *.sh'
           sh 'env'
+          sh 'git config --global --add safe.directory $WORKSPACE'
         }
       }
     }
