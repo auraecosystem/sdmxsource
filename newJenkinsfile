@@ -49,7 +49,7 @@ pipeline {
           echo "NUGET_REPO=" + env.NUGET_REPO
         }
         sh 'test -n "$NUGET_REPO"'
-        sh '[ ! -d "$NUGET_REPO" ] && mkdir -p "$NUGET_REPO"'
+        sh 'mkdir -p "$NUGET_REPO" || true'
         sh './tools/create-nuget-config.sh "$NUGET_REPO"'
       }
     }
