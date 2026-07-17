@@ -161,7 +161,7 @@ pipeline {
           }
         }
         dir('workdir') {
-          zip(zipFile:"sdmxsource.net_${env.VERSION_CUR}-${env.BUILD_DATE}.zip", sourceDir: "package", archive: false)
+          zip(zipFile:"sdmxsource.net_${env.VERSION_CUR}-${env.BUILD_DATE}.zip", dir: "package", archive: false)
           archiveArtifacts(artifacts: "sdmxsource.net_${env.VERSION_CUR}-${env.BUILD_DATE}.zip", onlyIfSuccessful: true)
         }
       }
