@@ -33,6 +33,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
     public class Semester : BasePeriodicity, IPeriodicity
     {
         /// <summary>
+        /// Semester
+        /// </summary>
+        public const string SdmxDateTimeFormat = "yyyy'-S'0";
+        /// <summary>
         ///     When the period digit starts
         /// </summary>
         private const byte DigitStartIndex = 1;
@@ -196,6 +200,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             return ToString(time);
         }
-
+        string IPeriodicity.SdmxDateTimeFormat => SdmxDateTimeFormat;
     }
 }

@@ -35,6 +35,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
     /// </summary>
     public class TriAnnual : BasePeriodicity, IPeriodicity
     {
+        public const string SdmxDateTimeFormat = "yyyy'-T'0";
         /// <summary>
         ///     When the period digit starts
         /// </summary>
@@ -190,6 +191,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         public override string ToString(DateTimeOffset time)
         {
             return PeriodicityHelper.ConvertToString(time, MonthsPerPeriod, PeriodPrefix);
-        }     
+        }
+
+        string IPeriodicity.SdmxDateTimeFormat => SdmxDateTimeFormat;
     }
 }

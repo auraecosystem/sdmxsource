@@ -229,5 +229,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             return ToString(time);
         }
+        string IPeriodicity.SdmxDateTimeFormat => SdmxDateTimeFormat;
     }
 }

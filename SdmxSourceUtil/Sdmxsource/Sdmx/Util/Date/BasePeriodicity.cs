@@ -259,5 +259,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             int startPeriodMonth = period * MonthsPerPeriod - (MonthsPerPeriod - 1);
             return new DateTimeOffset(beginingOfMonth.Year, startPeriodMonth, 1, 0,0,0, TimeSpan.Zero);
         }
+
+        
     }
 }

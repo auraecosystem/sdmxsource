@@ -826,6 +826,47 @@ namespace SdmxSourceUtilTests
             Assert.AreEqual(actual.Day, expectedDayOfMonth);
         }
 
+        [TestCase("yyyy'-'MM", "____-__")]
+        [TestCase("yyyy'-M'MM", "____-M__")]
+        [TestCase("yyyy'-A1'", "____-A1")]
+        [TestCase("yyyy'-'MM'-'dd", "____-__-__")]
+        [TestCase("yyyy'-D'000", "____-D___")]
+        [TestCase("yyyy'-W'00", "____-W__")]
+        [TestCase("yyyy'-Q'0", "____-Q_")]
+        [TestCase("yyyy'-S'0", "____-S_")]
+        [TestCase("yyyy'-T'0", "____-T_")]
+        [TestCase("yyyy'-'MM'-'dd'T'HH':'mm':'ss", "____-__-__T__:__:__")]
+        public void TestToSqlLikePattern(string dateFormat,
+                                         string expectedLikePattern)
+        {
+            string actualLikePattern = DateUtil.ToSqlLikePattern(dateFormat);
 
+            Assert.AreEqual(expectedLikePattern, actualLikePattern);
+        }
+
+
+        [TestCase("2023", "____")]
+        [TestCase("2023-S1", "____-S_")]
+        [TestCase("2023-T1", "____-T_")]
+        [TestCase("2023-Q1", "____-Q_")]
+        [TestCase("2023-01", "____-__")]
+        [TestCase("2023-M01", "____-M__")]
+        [TestCase("2023-W01", "____-W__")]
+        [TestCase("2023-01-01", "____-__-__")]
+        [TestCase("2023-D001", "____-D___")]
+        [TestCase("2023-A1", "____-A1")]
+        [TestCase("2023-01-01T12:30:45", "____-__-__T__:__:__%")]
+        [TestCase("2023-01-01T12:30:45.123", "____-__-__T__:__:__%")]
+        [TestCase("2023-01-01T12:30:45Z", "____-__-__T__:__:__%")]
+        [TestCase("2023-01-01T12:30:45+02:00", "____-__-__T__:__:__%")]
+        public void TestToSqlLikePatternFromSdmxDate(string dateStr,
+                                                    string expectedLikePattern)
+        {
+            ISdmxDate date = new SdmxDateCore(dateStr);
+
+            string actualLikePattern = DateUtil.ToSqlLikePattern(date);
+
+            Assert.AreEqual(expectedLikePattern, actualLikePattern);
+        }
     }
 }
