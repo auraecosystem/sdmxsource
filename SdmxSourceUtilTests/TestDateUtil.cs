@@ -855,7 +855,10 @@ namespace SdmxSourceUtilTests
         [TestCase("2023-01-01", "____-__-__")]
         [TestCase("2023-D001", "____-D___")]
         [TestCase("2023-A1", "____-A1")]
-        [TestCase("2023-01-01T12:30:45", "____-__-__T__:__:__")]
+        [TestCase("2023-01-01T12:30:45", "____-__-__T__:__:__%")]
+        [TestCase("2023-01-01T12:30:45.123", "____-__-__T__:__:__%")]
+        [TestCase("2023-01-01T12:30:45Z", "____-__-__T__:__:__%")]
+        [TestCase("2023-01-01T12:30:45+02:00", "____-__-__T__:__:__%")]
         public void TestToSqlLikePatternFromSdmxDate(string dateStr,
                                                     string expectedLikePattern)
         {

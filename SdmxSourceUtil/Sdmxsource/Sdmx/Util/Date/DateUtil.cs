@@ -984,9 +984,31 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
 
         public static string ToSqlLikePattern(ISdmxDate date)
         {
-            IPeriodicity periodicity = PeriodicityFactory.Create(date.TimeFormatOfDate.EnumType);
+            if (date == null)
+            {
+                throw new ArgumentNullException(nameof(date));
+            }
 
-            return ToSqlLikePattern(periodicity.SdmxDateTimeFormat);
+            if (date.TimeFormatOfDate == TimeFormat.TimeRange)
+            {
+                throw new NotSupportedException(
+                    "A time range does not have a single SQL LIKE pattern.");
+            }
+
+            IPeriodicity periodicity =
+                PeriodicityFactory.Create(date.TimeFormatOfDate.EnumType);
+
+            string pattern = ToSqlLikePattern(periodicity.SdmxDateTimeFormat);
+
+            switch (date.TimeFormatOfDate.EnumType)
+            {
+                case TimeFormatEnumType.Hour:
+                case TimeFormatEnumType.DateTime:
+                    return pattern + "%";
+
+                default:
+                    return pattern;
+            }
         }
     }
 }
