@@ -54,19 +54,6 @@ pipeline {
         sh './tools/create-nuget-config.sh "$NUGET_REPO"'
       }
     }
-    /*
-    stage ('Create tag') {
-      when {
-        expression {return params.forceVersion }
-      }
-      steps {
-        withCredentials([gitUsernamePassword(credentialsId: 'citnet_user_with_token', gitToolName: 'Default')]) {
-             sh 'git fetch'
-             sh 'git checkout $BRANCH_NAME'
-             sh "./tools/tag_n_push.sh a b '${params.forceVersion}'"
-         }
-      }
-    }*/
     stage ('Increment version') {
       when {
         anyOf {
