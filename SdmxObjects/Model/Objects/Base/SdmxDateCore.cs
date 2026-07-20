@@ -107,7 +107,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="rangeType"></param>
         /// <exception cref="ArgumentNullException"></exception>
         /// <exception cref="SdmxNotImplementedException"></exception>
-        protected SdmxDateCore(DateTimeOffset dateWithOffset, TimeFormat timeFormat, bool isStartPeriod, RangeType rangeType)
+        public SdmxDateCore(DateTimeOffset dateWithOffset, TimeFormat timeFormat, bool isStartPeriod, RangeType rangeType)
         {
             if (timeFormat == null)
             {

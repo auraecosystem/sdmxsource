@@ -352,11 +352,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 {
                     var date = _reportingTimePeriod.ToGregorianPeriod(endPeriod, null);
 
-                    _endPeriod = new SdmxDateCore(date.PeriodStart, date.Frequency);
+                    _endPeriod = new SdmxDateCore(date.PeriodStart, date.Frequency,false, RangeType.Inclusive);
                 }
                 else
                 {
-                    _endPeriod = new SdmxDateCore(endPeriod);
+                    _endPeriod = new SdmxDateCore(endPeriod, false);
                 }
             }
             catch (FormatException e)
