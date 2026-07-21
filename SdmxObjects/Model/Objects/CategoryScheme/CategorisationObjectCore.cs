@@ -520,6 +520,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                         StructureType, 
                         "CategoryReference");
                 }
+
+                if (_categoryReference.TargetReference != SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Category))
+                {
+                    throw new SdmxSemmanticException($"Expected Category Reference got reference {_categoryReference.TargetReference}. Target reference must be category.");
+                }
             }
 
             base.ValidateId(true);

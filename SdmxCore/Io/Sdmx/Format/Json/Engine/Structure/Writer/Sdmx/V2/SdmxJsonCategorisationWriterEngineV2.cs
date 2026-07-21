@@ -64,13 +64,13 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             ICrossReference categoryRef = aCategorisation.CategoryReference;
             if (categoryRef != null)
             {
-                jsonGenerator.WriteStringField("source", categoryRef.TargetUrn.AbsoluteUri);
+                jsonGenerator.WriteStringField("target", categoryRef.TargetUrn.AbsoluteUri);
             }
 
             ICrossReference structureRef = aCategorisation.StructureReference;
             if (structureRef != null)
             {
-                jsonGenerator.WriteStringField("target", structureRef.TargetUrn.AbsoluteUri);
+                jsonGenerator.WriteStringField("source", structureRef.TargetUrn.AbsoluteUri);
             }
         }
     }

@@ -22,8 +22,8 @@
         "version": "1.0.0",
         "agencyID": "ACY",
         "isExternalReference": false,
-        "source": "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=TEST:CS(1.0).EXCHANGE_RATES",
-        "target": "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=TEST:DF_EXR(1.0)",
+        "target": "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=TEST:CS(1.0).EXCHANGE_RATES",
+        "source": "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=TEST:DF_EXR(1.0)",
         "links": [
           {
             "rel": "self",

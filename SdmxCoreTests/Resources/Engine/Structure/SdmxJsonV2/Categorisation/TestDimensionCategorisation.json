@@ -22,8 +22,8 @@
         "version": "1.0.0",
         "agencyID": "ACY",
         "isExternalReference": false,
-        "source": "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=TEST:CS(1.0).GEO",
-        "target": "urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=TEST:EXR(1.0).REF_AREA",
+        "target": "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=TEST:CS(1.0).GEO",
+        "source": "urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=TEST:EXR(1.0).REF_AREA",
         "links": [
           {
             "rel": "self",
