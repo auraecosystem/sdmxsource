@@ -57,12 +57,15 @@ namespace SdmxCore.Io.Sdmx.Format.Json.Engine.Structure.Reader.V2
                 string fieldName = jReader.GetCurrentFieldName();
                 string value = jReader.GetValueAsString();
 
-                if (fieldName.Equals("target"))
+                // SDMX CORE CHANGE. Target is for categories and Source for structure reference
+                // See: https://github.com/sdmx-twg/sdmx-ml/blob/v3.0.0/schemas/SDMXStructureCategorisation.xsd#L43
+                // https://github.com/sdmx-twg/sdmx-json/blob/v2.0.0/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json#L2374
+                if (fieldName.Equals("source"))
                 {
                     var structureReference = new StructureReferenceImpl(value);
                     aCategorisation.StructureReference = structureReference;
                 }
-                if (fieldName.Equals("source"))
+                if (fieldName.Equals("target"))
                 {
                     var categoryRef = new StructureReferenceImpl(value);
                     aCategorisation.CategoryReference = categoryRef;
