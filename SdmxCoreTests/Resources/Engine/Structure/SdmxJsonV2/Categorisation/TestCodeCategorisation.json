@@ -22,8 +22,8 @@
         "version": "1.0.0",
         "agencyID": "ACY",
         "isExternalReference": false,
-        "source": "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=TEST:CS(1.0).FREQUENCY",
-        "target": "urn:sdmx:org.sdmx.infomodel.codelist.Code=TEST:CL_FREQ(1.0).A",
+        "target": "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=TEST:CS(1.0).FREQUENCY",
+        "source": "urn:sdmx:org.sdmx.infomodel.codelist.Code=TEST:CL_FREQ(1.0).A",
         "links": [
           {
             "rel": "self",
