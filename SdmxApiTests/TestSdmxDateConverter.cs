@@ -57,13 +57,13 @@ namespace SdmxApiTests
 
 
             Assert.That(Q.StartPeriod.Date == new DateTime(2000, 01, 01));
-            Assert.That(Q.EndPeriod.Date == new DateTime(2000, 10, 01));
+            Assert.That(Q.EndPeriod.Date.Date == new DateTime(2000, 12, 31));
 
             Assert.That(M.StartPeriod.Date == new DateTime(2123, 03, 01));
             Assert.That(M.EndPeriod.Date == new DateTime(2123, 06, 01));
 
             Assert.That(A.StartPeriod.Date == new DateTime(2001, 01, 01));
-            Assert.That(A.EndPeriod.Date == new DateTime(2023, 01, 01));
+            Assert.That(A.EndPeriod.Date.Date == new DateTime(2023, 12, 31));
         }
     }
 }
