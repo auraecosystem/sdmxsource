@@ -1,5 +1,29 @@
 # Changelog
 
+## sdmxsource.net v10.15.0 (2026-07-29)
+
+### Details v10.15.0
+
+1. Fixed handling of SDMX 2.0 structures with two-digit versions, including finality, duplicate detection and test client requests.
+1. Improved mapping set validation when the configured validity period excludes the current date.
+1. Fixed ProcessExt references not being returned when retrieving dataflows with `references=processext`.
+1. Fixed `endPeriod` filtering returning data beyond the requested date range.
+1. Fixed SDMX-JSON 2 categorisation source/target handling that caused dataflows to disappear from the Category Management tree after page refresh.
+
+### Tickets v10.15.0
+
+The following new features added:
+
+- SDMXRI-2986 MAWEB .NET- Mapping set validation fails when validity period excludes today's date
+- SDMXRI-3059 categorisation sdmx-json 2 Port sdmx core bug fix to Ri/sdmxsource (.NET)
+
+The following bugs have been corrected:
+
+- SDMXRI-2995 SDMXRI minor issues found in v10.14.0-(2026-05-29)
+- SDMXRI-3002 .NET- Issues with sdmx 2.0 structures with two-digit versions (final flag, duplicates, test client failure)
+- SDMXRI-3051 .NET- ProcessExt reference is not returned when retrieving dataflow with references=processext
+- SDMXRI-3056 .NET- endPeriod filter returns data beyond the requested date range
+
 ## sdmxsource.net v10.14.0 (2026-05-29)
 
 ### Details v10.14.0
