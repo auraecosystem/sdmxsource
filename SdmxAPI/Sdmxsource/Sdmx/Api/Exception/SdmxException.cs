@@ -148,21 +148,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
                 _errorCode = errorCode;
             }
 
-            if (nestedException != null)
+            if (errorCode == null && nestedException is SdmxException exception)
             {
-                Console.Error.WriteLine(nestedException.StackTrace);
-                if (errorCode == null)
-                {
-                    var exception = nestedException as SdmxException;
-                    if (exception != null)
-                    {
-                        _errorCode = exception.SdmxErrorCode;
-                    }
-                }
-            }
-            else
-            {
-                Console.Error.WriteLine(this);
+                _errorCode = exception.SdmxErrorCode;
             }
         }
 
@@ -219,32 +207,20 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         ///     The arguments
         /// </param>
         public SdmxException(
-            SysException nestedException, 
-            SdmxErrorCode errorCode, 
-            ExceptionCode code, 
+            SysException nestedException,
+            SdmxErrorCode errorCode,
+            ExceptionCode code,
             params object[] args)
             : base(
-                nestedException != null ? nestedException.Message : errorCode != null ? errorCode.ErrorString : null, 
+                nestedException != null ? nestedException.Message : errorCode != null ? errorCode.ErrorString : null,
                 nestedException)
         {
             _exception = nestedException;
             _errorCode = errorCode;
             _args = args;
-            if (nestedException != null)
+            if (errorCode == null && nestedException is SdmxException exception)
             {
-                Console.Error.WriteLine(nestedException.StackTrace);
-                if (errorCode == null)
-                {
-                    var exception = nestedException as SdmxException;
-                    if (exception != null)
-                    {
-                        _errorCode = exception.SdmxErrorCode;
-                    }
-                }
-            }
-            else
-            {
-                Console.Error.WriteLine(this);
+                _errorCode = exception.SdmxErrorCode;
             }
 
             if (code != null)
@@ -370,9 +346,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
                 }
 
                 return string.Format(
-                    CultureInfo.InvariantCulture, 
-                    "{0} - {1}", 
-                    base.Message, 
+                    CultureInfo.InvariantCulture,
+                    "{0} - {1}",
+                    base.Message,
                     GetMessage(_exception, _codeStr, _args));
             }
         }
@@ -436,9 +412,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
 
             return nestedMessage.Length > 0
                        ? string.Format(
-                           CultureInfo.InvariantCulture, 
-                           "{0}\n\n{1}", 
-                           ResolveMessage(code, args, CultureInfo.InvariantCulture), 
+                           CultureInfo.InvariantCulture,
+                           "{0}\n\n{1}",
+                           ResolveMessage(code, args, CultureInfo.InvariantCulture),
                            nestedMessage)
                        : ResolveMessage(code, args, CultureInfo.InvariantCulture);
         }
