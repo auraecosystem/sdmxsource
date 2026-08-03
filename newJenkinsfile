@@ -68,7 +68,7 @@ pipeline {
         }
       }
       steps {
-         withCredentials([gitUsernamePassword(credentialsId: 'citnet_user_with_token', gitToolName: 'Default')]) {
+         withCredentials([gitUsernamePassword(credentialsId: env.GIT_CREDENTIALS_ID, gitToolName: 'Default')]) {
              sh 'git fetch'
              sh 'git checkout $BRANCH_NAME'
          }
@@ -123,7 +123,7 @@ pipeline {
         }
       }
       steps {
-       withCredentials([gitUsernamePassword(credentialsId: 'citnet_user_with_token', gitToolName: 'Default')]) {
+       withCredentials([gitUsernamePassword(credentialsId: env.GIT_CREDENTIALS_ID, gitToolName: 'Default')]) {
           sh './tools/tag_n_push.sh "$OLD_COMMIT" "$NEW_COMMIT" "$NEW_VERSION"'
         }
       }
