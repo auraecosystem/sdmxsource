@@ -2,12 +2,12 @@
 
 pipeline {
   agent {
-        kubernetes {
-            cloud 'sdmxri_java'
-            inheritFrom 'ci-agent'
-            defaultContainer 'dotnet10'
-        }
+    kubernetes {
+      cloud 'sdmxri_java'
+      inheritFrom 'ci-agent'
+      defaultContainer 'dotnet10'
     }
+  }
 
   options {
      buildDiscarder(logRotator(artifactDaysToKeepStr: '10', artifactNumToKeepStr: '5', daysToKeepStr: '10', numToKeepStr: '5'))
@@ -27,6 +27,10 @@ pipeline {
     DEBUG_TYPE="${params.build_config == 'Debug'? 'DebugType=portable': 'Optimize=true'}"
 //    DOTNET_CLI_HOME = "/tmp/DOTNET_CLI_HOME"
     BASH_ENV='/.profile'
+  }
+  tools {
+ //   dotnetsdk 'dotnet8'
+    nodejs "Latest"
   }
   stages {
     stage ('Clean') {
