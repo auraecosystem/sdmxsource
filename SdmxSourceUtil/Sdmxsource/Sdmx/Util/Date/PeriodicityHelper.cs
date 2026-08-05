@@ -187,7 +187,30 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// </returns>
         public static string ConvertToString(DateTimeOffset time, int months, char prefix)
         {
+            return ConvertToString(time, months, prefix, true);
+        }
+
+        /// <summary>
+        /// Convert the specified date to an SDMX period, taking the query boundary direction into account.
+        /// </summary>
+        /// <param name="time">The date to convert.</param>
+        /// <param name="months">The number of months in a period.</param>
+        /// <param name="prefix">The periodicity prefix.</param>
+        /// <param name="isStartPeriod">
+        /// True to round forward to the first complete period starting on or after the date;
+        /// false to use the period containing the date.
+        /// </param>
+        /// <returns>A string with the SDMX Time Period.</returns>
+        public static string ConvertToString(DateTimeOffset time, int months, char prefix, bool isStartPeriod)
+        {
             IFormatProvider fmt = CultureInfo.InvariantCulture;
+
+            if (!isStartPeriod)
+            {
+                int endPeriod = ((time.Month - 1) / months) + 1;
+                return string.Format(fmt, PrefixFormatString, time, prefix, endPeriod);
+            }
+
             if (time.Day > 1)
             {
                 time = time.AddMonths(1);
@@ -195,7 +218,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
 
             int period = ((time.Month - 1) / months) + 1;
             period += ((time.Month - 1) % months) > 0 ? 1 : 0;
-            if (period > (12/months))
+            if (period > (12 / months))
             {
                 return string.Format(fmt, PrefixFormatString, time.AddYears(1), prefix, 1);
             }

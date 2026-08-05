@@ -98,6 +98,44 @@ namespace Org.Sdmxsource.Sdmx.Sdmxobjects.Model.Objects.Base// -----------------
             ISdmxDate converted = inputDate.Convert(TimeFormat.Month);
             Assert.That(converted.DateInSdmxFormat, Is.EqualTo(expectedDate));
         }
+
+        [TestCase("2023-02-28", TimeFormatEnumType.QuarterOfYear, "2023-Q2")]
+        [TestCase("2023-04-01", TimeFormatEnumType.QuarterOfYear, "2023-Q2")]
+        [TestCase("2023-02-28", TimeFormatEnumType.HalfOfYear, "2023-S2")]
+        [TestCase("2023-07-01", TimeFormatEnumType.HalfOfYear, "2023-S2")]
+        [TestCase("2023-02-28", TimeFormatEnumType.ThirdOfYear, "2023-T2")]
+        [TestCase("2023-05-01", TimeFormatEnumType.ThirdOfYear, "2023-T2")]
+        [TestCase("2023-02-28", TimeFormatEnumType.ReportingMonth, "2023-M03")]
+        [TestCase("2023-03-01", TimeFormatEnumType.ReportingMonth, "2023-M03")]
+        [TestCase("2023-02-28", TimeFormatEnumType.ReportingYear, "2024-A1")]
+        [TestCase("2023-01-01", TimeFormatEnumType.ReportingYear, "2023-A1")]
+        [TestCase("2023-02-28", TimeFormatEnumType.Week, "2023-W10")]
+        [TestCase("2023-02-27", TimeFormatEnumType.Week, "2023-W09")]
+        public void ShouldConvertInclusiveStartToPeriod(string inputPeriod, TimeFormatEnumType targetFormat, string expectedPeriod)
+        {
+            ISdmxDate inputDate = SdmxDateCore.AsInclusiveStartPeriod(inputPeriod);
+            ISdmxDate converted = inputDate.Convert(TimeFormat.GetFromEnum(targetFormat));
+            Assert.That(converted.DateInSdmxFormat, Is.EqualTo(expectedPeriod));
+        }
+
+        [TestCase("2023-02-28", TimeFormatEnumType.QuarterOfYear, "2023-Q1")]
+        [TestCase("2023-04-01", TimeFormatEnumType.QuarterOfYear, "2023-Q2")]
+        [TestCase("2023-02-28", TimeFormatEnumType.HalfOfYear, "2023-S1")]
+        [TestCase("2023-07-01", TimeFormatEnumType.HalfOfYear, "2023-S2")]
+        [TestCase("2023-02-28", TimeFormatEnumType.ThirdOfYear, "2023-T1")]
+        [TestCase("2023-05-01", TimeFormatEnumType.ThirdOfYear, "2023-T2")]
+        [TestCase("2023-02-28", TimeFormatEnumType.ReportingMonth, "2023-M02")]
+        [TestCase("2023-03-01", TimeFormatEnumType.ReportingMonth, "2023-M03")]
+        [TestCase("2023-02-28", TimeFormatEnumType.ReportingYear, "2023-A1")]
+        [TestCase("2023-01-01", TimeFormatEnumType.ReportingYear, "2023-A1")]
+        [TestCase("2023-02-28", TimeFormatEnumType.Week, "2023-W09")]
+        [TestCase("2023-02-27", TimeFormatEnumType.Week, "2023-W09")]
+        public void ShouldConvertInclusiveEndToPeriod(string inputPeriod, TimeFormatEnumType targetFormat, string expectedPeriod)
+        {
+            ISdmxDate inputDate = SdmxDateCore.AsInclusiveEndPeriod(inputPeriod);
+            ISdmxDate converted = inputDate.Convert(TimeFormat.GetFromEnum(targetFormat));
+            Assert.That(converted.DateInSdmxFormat, Is.EqualTo(expectedPeriod));
+        }
     }
 
 }

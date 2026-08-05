@@ -218,7 +218,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
 
         public string ToString(DateTimeOffset time, bool isStartPeriod)
         {
-            return ToString(time);
+            if (isStartPeriod)
+            {
+                return ToString(time);
+            }
+
+            if (time.Offset == TimeSpan.Zero)
+            {
+                return time.ToString(SdmxDateTimeFormat, CultureInfo.InvariantCulture);
+            }
+
+            return time.ToString(SdmxDateTimeFormatWithOffset, CultureInfo.InvariantCulture);
         }
 
         string IPeriodicity.SdmxDateTimeFormat => SdmxDateTimeFormat;
