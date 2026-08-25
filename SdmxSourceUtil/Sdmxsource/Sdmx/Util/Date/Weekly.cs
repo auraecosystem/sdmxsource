@@ -311,31 +311,35 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// </returns>
         public override string ToString(DateTimeOffset time)
         {
+            return FormatWeek(SetDateToStartOfNextWeek(time));
+        }
+
+        public string ToString(DateTimeOffset time, bool isStartPeriod)
+        {
+            return isStartPeriod ? ToString(time) : FormatWeek(time);
+        }
+
+        private string FormatWeek(DateTimeOffset time)
+        {
             IFormatProvider fmt = CultureInfo.InvariantCulture;
             // TODO use ISOWeek but needs .NET Standard 2.1 or .NET 3.1 or later
-            var firstMonday = SetDateToStartOfNextWeek(time);
-            var normTime = SetDateToStartOfTheWeek(firstMonday);
+            var normTime = SetDateToStartOfTheWeek(time);
             var weekOfYear = _calendar.GetWeekOfYear(normTime.Date, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
             int year = GetWeekYear(weekOfYear, normTime);
             if (time.Offset == TimeSpan.Zero)
             {
                 return string.Format(
-                    fmt, 
-                    SdmxDateTimeFormat, 
+                    fmt,
+                    SdmxDateTimeFormat,
                     new DateTime(year, 1, 1),
                     weekOfYear);
             }
 
             return string.Format(
-                fmt, 
-                    SdmxDateTimeFormatWithOffset, 
-                    new DateTime(year, 1, 1),
-                    weekOfYear);
-        }
-
-        public string ToString(DateTimeOffset time, bool isStartPeriod)
-        {
-            return ToString(time);
+                fmt,
+                SdmxDateTimeFormatWithOffset,
+                new DateTime(year, 1, 1),
+                weekOfYear);
         }
 
         private static int GetWeekYear(int weekOfYear, DateTimeOffset normTime)

@@ -198,7 +198,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <inheritdoc/>
         public string ToString(DateTimeOffset time, bool isStartPeriod)
         {
-            return ToString(time);
+            return PeriodicityHelper.ConvertToString(time, MonthsPerPeriod, PeriodPrefix, isStartPeriod);
         }
         string IPeriodicity.SdmxDateTimeFormat => SdmxDateTimeFormat;
     }

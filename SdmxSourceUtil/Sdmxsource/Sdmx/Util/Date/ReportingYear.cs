@@ -267,7 +267,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
 
         public string ToString(DateTimeOffset time, bool isStartPeriod)
         {
-            return ToString(time);
+            if (isStartPeriod)
+            {
+                return ToString(time);
+            }
+
+            IFormatProvider fmt = CultureInfo.InvariantCulture;
+            string format = time.Offset == TimeSpan.Zero ? SdmxDateTimeFormat : SdmxDateTimeFormatWithOffSet;
+            return time.ToString(format, fmt);
         }
 
         public override DateTimeOffset EnsureBeginingOfPeriod(DateTimeOffset startPeriod)
