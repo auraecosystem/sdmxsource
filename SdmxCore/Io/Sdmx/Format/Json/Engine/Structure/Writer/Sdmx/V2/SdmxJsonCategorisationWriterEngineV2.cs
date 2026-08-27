@@ -73,7 +73,6 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
                 jsonGenerator.WriteStringField("source", structureRef.TargetUrn.AbsoluteUri);
             }
 
-            //test
         }
     }
 }
