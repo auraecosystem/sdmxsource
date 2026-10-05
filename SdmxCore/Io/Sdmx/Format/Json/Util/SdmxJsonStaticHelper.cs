@@ -26,19 +26,19 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Io.Sdmx.Api.Sdmx.Constants;
-using Org.Sdmxsource.Sdmx.Api.Constants;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Io.Sdmx.Core.Sdmx.Api.Model.Structure;
 using Io.Sdmx.Utils.Core.Object;
 using Io.Sdmx.Utils.Sdmx.Xs;
 using Org.Sdmxsource.Json;
-using SdmxCore.IO.Sdmx.Format.Json.Constant;
-using Org.Sdmxsource.Util;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+using Org.Sdmxsource.Util;
+using SdmxCore.IO.Sdmx.Format.Json.Constant;
 
 namespace Io.Sdmx.Format.Json.Util
 {
@@ -48,7 +48,7 @@ namespace Io.Sdmx.Format.Json.Util
             IExternalMaintainableLinks externalLinks, IIdentifiableObject identifiable, SdmxJsonSchema schema)
         {
             WriteLinks(identifiable, schema, externalLinks, jsonGenerator);
-            jsonGenerator.WriteStringField("id", identifiable.Id);         
+            jsonGenerator.WriteStringField("id", identifiable.Id);
             WriteAnnotable(jsonGenerator, identifiable);
         }
 
@@ -153,7 +153,7 @@ namespace Io.Sdmx.Format.Json.Util
                 {
                     writer.WriteStringField("urn", link.Urn.ToString());
                 }
-               
+
             }
             if (ObjectUtil.ValidCollection(link.GetTitles(false)))
             {
@@ -163,9 +163,9 @@ namespace Io.Sdmx.Format.Json.Util
         }
 
         public static void WriteAnnotable(JsonGenerator jsonGenerator, IAnnotableObject annotable)
-        {            
-            IList<IAnnotation> annotations = annotable.Annotations;   
-            if(annotable is IMaintainableObject maint)
+        {
+            IList<IAnnotation> annotations = annotable.Annotations;
+            if (annotable is IMaintainableObject maint)
             {
                 AddSdmx3Annotation(maint, annotations);
             }
@@ -211,19 +211,23 @@ namespace Io.Sdmx.Format.Json.Util
 
         private static void AddSdmx3Annotation(IMaintainableObject maint, IList<IAnnotation> annotations)
         {
-            if (!maint.IsFixedVersion && VersionableUtil.IsValid2XOnly(maint.Version)
-                    && !maint.Annotations.Any(ann => ann.Type.Equals(CustomV3Annotation.GetFromEnum(CustomV3AnnotationEnumType.NonFinalArtefact).Type)))
+            var nonFinalType =
+                CustomV3Annotation.GetFromEnum(CustomV3AnnotationEnumType.NonFinalArtefact).Type;
+
+            if (!maint.IsFixedVersion
+                && VersionableUtil.IsValid2XOnly(maint.Version)
+                && !(maint.Annotations?.Any(ann =>
+                    string.Equals(ann?.Type, nonFinalType, StringComparison.Ordinal)) ?? false))
             {
-                IAnnotationMutableObject nonFinalAnnotation = new AnnotationMutableCore();
-                nonFinalAnnotation.Type = CustomV3Annotation.GetFromEnum(CustomV3AnnotationEnumType.NonFinalArtefact).Type;
-                if (maint.IsFinal.IsTrue)
+                IAnnotationMutableObject nonFinalAnnotation = new AnnotationMutableCore
                 {
-                    nonFinalAnnotation.AddText("en", "false");
-                }
-                else
-                {
-                    nonFinalAnnotation.AddText("en", "true");
-                }
+                    Type = nonFinalType
+                };
+
+                nonFinalAnnotation.AddText(
+                    "en",
+                    maint.IsFinal.IsTrue ? "false" : "true");
+
                 annotations.Add(new AnnotationObjectCore(nonFinalAnnotation, maint));
             }
         }
@@ -309,7 +313,7 @@ namespace Io.Sdmx.Format.Json.Util
 
         public static void WriteObjectValue(JsonGenerator jsonGenerator, string fieldName, object value)
         {
-            if(value == null)
+            if (value == null)
             {
                 return;
             }
@@ -317,7 +321,7 @@ namespace Io.Sdmx.Format.Json.Util
             if (value is string stringValue)
             {
                 jsonGenerator.WriteStringField(fieldName, stringValue);
-            }               
+            }
             else if (value is int intValue)
             {
                 jsonGenerator.WriteNumberField(fieldName, intValue);
@@ -332,7 +336,7 @@ namespace Io.Sdmx.Format.Json.Util
             }
             else if (value is DateTime)
             {
-                jsonGenerator.WriteStringField(fieldName, new SdmxDateCore(value).DateInSdmxFormat);            
+                jsonGenerator.WriteStringField(fieldName, new SdmxDateCore(value).DateInSdmxFormat);
             }
             else
             {
@@ -457,9 +461,11 @@ namespace Io.Sdmx.Format.Json.Util
             }
         }
 
-        private static void WriteSentinelValues(JsonGenerator jsonGenerator, IList<ISentinelValue> sentinelBeans)  {
+        private static void WriteSentinelValues(JsonGenerator jsonGenerator, IList<ISentinelValue> sentinelBeans)
+        {
             jsonGenerator.WriteArrayFieldStart("sentinelValues");
-            foreach(ISentinelValue sentinelBean in sentinelBeans){
+            foreach (ISentinelValue sentinelBean in sentinelBeans)
+            {
                 jsonGenerator.WriteStartObject();
                 jsonGenerator.WriteStringField("value", sentinelBean.Value);
                 WriteTextTypeWrapperArray(jsonGenerator, sentinelBean.Names, "names");
@@ -469,7 +475,7 @@ namespace Io.Sdmx.Format.Json.Util
             jsonGenerator.WriteEndArray();
         }
 
-public static class RegistryJsonOrganisationWriter
+        public static class RegistryJsonOrganisationWriter
         {
             public static void WriteStructure(JsonGenerator jsonGenerator, IOrganisation identifiable)
             {
