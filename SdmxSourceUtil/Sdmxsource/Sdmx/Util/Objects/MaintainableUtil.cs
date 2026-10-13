@@ -439,9 +439,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         {
             if (VersionableUtil.IsValid2XOnly(maint.Version))
             {
+                var targetType = CustomV3Annotation
+                    .GetFromEnum(CustomV3AnnotationEnumType.NonFinalArtefact).Type;
+
                 var nonFinalAnnotation = maint.Annotations
-                    .FirstOrDefault(a => a.Type != null &&
-                        a.Type.Equals(CustomV3Annotation.GetFromEnum(CustomV3AnnotationEnumType.NonFinalArtefact).Type));
+                    .FirstOrDefault(a => string.Equals(a?.Type, targetType, StringComparison.Ordinal));
 
                 if (nonFinalAnnotation != default(IAnnotationMutableObject))
                 {
