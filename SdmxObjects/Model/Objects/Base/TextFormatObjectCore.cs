@@ -582,7 +582,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             if (sdmxObject.StructureType == StructureType)
             {
                 var that = (ITextFormat)sdmxObject;
-                if (!ObjectUtil.Equivalent(_textType, that.TextType))
+                if (!ObjectUtil.Equivalent(_textType ?? TextEnumType.String, that.TextType ?? TextEnumType.String))
                 {
                     return false;
                 }
