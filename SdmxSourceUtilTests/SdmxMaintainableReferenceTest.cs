@@ -41,13 +41,35 @@ namespace SdmxSourceUtilTests
         // TODO better checks
         [TestCase(SdmxStructureEnumType.CodeList, SdmxStructureEnumType.Dsd, 3, 0)]
         [TestCase(SdmxStructureEnumType.CodeList, SdmxStructureEnumType.ConceptScheme, 5, 0)]
-        [TestCase(SdmxStructureEnumType.Dataflow, SdmxStructureEnumType.Dsd, 2, 1)]
+        // was 2 before SDMXRI-3009 added StructureMapV30 as a parent of Dataflow/DSD (new path Dataflow>StructureMapV30>Dsd)
+        [TestCase(SdmxStructureEnumType.Dataflow, SdmxStructureEnumType.Dsd, 3, 1)]
         [TestCase(SdmxStructureEnumType.ContentConstraint, SdmxStructureEnumType.CodeList, 1, 12)]
         public void ShouldGetCorrectPath(SdmxStructureEnumType source, SdmxStructureEnumType target, int expectedParentAndSiblingPathCount, int expectedDescendantPathCount)
         {
             var fullPaths = SdmxMaintainableReferenceTree.GetSpecificPath(SdmxStructureType.GetFromEnum(source), SdmxStructureType.GetFromEnum(target));
             Assert.That(fullPaths.ParentsAndSiblings.Count, Is.EqualTo(expectedParentAndSiblingPathCount));
             Assert.That(fullPaths.Descendants.Count, Is.EqualTo(expectedDescendantPathCount));
+        }
+
+        // SDMX 3.0.0 StructureMaps reference dataflows/DSDs directly as source/target (no StructureSet wrapper),
+        // so they must be returned as parents, e.g. when querying a dataflow with references=parents
+        [TestCase(SdmxStructureEnumType.Dataflow)]
+        [TestCase(SdmxStructureEnumType.Dsd)]
+        public void ShouldHaveStructureMapV30AsParent(SdmxStructureEnumType structureType)
+        {
+            var parents = SdmxMaintainableReferenceTree.GetParentReferences(SdmxStructureType.GetFromEnum(structureType));
+            Assert.That(parents.Select(p => p.EnumType), Does.Contain(SdmxStructureEnumType.StructureMapV30));
+            Assert.That(parents.Select(p => p.EnumType), Does.Contain(SdmxStructureEnumType.StructureSet));
+        }
+
+        [Test]
+        public void ShouldHaveDataflowToDsdPathViaStructureMapV30()
+        {
+            var fullPaths = SdmxMaintainableReferenceTree.GetSpecificPath(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow), SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd));
+            var paths = fullPaths.ParentsAndSiblings
+                .Select(path => string.Join(">", path.Select(p => p.StructureType.EnumType)))
+                .ToList();
+            Assert.That(paths, Does.Contain("Dataflow>StructureMapV30>Dsd"), string.Join(" | ", paths));
         }
 
         //CategoryScheme->dataflow,metadataflow->
